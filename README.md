@@ -6,6 +6,12 @@ Read a decrypted GTA VI story save, explore its progress on the offline map and 
 
 This snapshot uses the tested Preview 05 desktop source and updated Run 16 collectible-card data. The five additional gang totals under development are outside this snapshot.
 
+## Modified engine
+
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+
+NotHGM does not make, check or support this unofficial build. The editor uses the [modified Python engine](save-library/engine/) included here. The editor loads it directly from source. Keep the [license](save-library/engine/LICENSE) and [original notices](save-library/engine/NOTICE) with redistributed copies. [Support the original project](https://savegarage.dev/support).
+
 ## Run locally
 
 Use Windows 10 or 11 with Python 3.12 x64 and the Microsoft Edge WebView2 Runtime. The desktop preview was tested on Windows 11. From the repository root in PowerShell, run
@@ -29,10 +35,6 @@ Choose **Read my save** and open [SARC0001](save-library/sample-save/SARC0001) t
 The reader evolves as more saves are compared. Unverified mappings, some stunt units and in-game persistence need further checks. Report the tab, expected value, observed value and what happened after export and reopen. Keep personal saves and console IDs out of issues.
 
 ## Credits and licensing
-
-Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
-
-This is an unofficial modified version. NotHGM does not make, check or support this build. [Upstream support](https://savegarage.dev/support).
 
 Thanks to **Skiller** for hash research and **XenonKing** for the pre-made outfits.
 

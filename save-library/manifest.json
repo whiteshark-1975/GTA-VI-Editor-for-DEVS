@@ -495,6 +495,10 @@
     "bytes": 62899,
     "sha256": "600bcc43b5ce1755171b7564393e662c0fe510202ff46b5380cf3f6eb721cab6"
   },
+  "engine/outfitshare.py": {
+    "bytes": 20795,
+    "sha256": "15cf5a9a2e00975d251e13cdafbbf007669b189b8d011fa298f02fea7b417955"
+  },
   "engine/phonecontacts.py": {
     "bytes": 14722,
     "sha256": "87d67f6f2d03abd67cb944a4785120a6eeec76fdc58af8aee63ebd5f91b029db"
@@ -512,8 +516,8 @@
     "sha256": "f64969e06a540c924af90fef1e0ff34267ef8f7607ff33b92f13e360fc9913af"
   },
   "engine/README.md": {
-    "bytes": 1442,
-    "sha256": "840170f4b07f53b980d360a4e1ba9ffa3e944877a495784d0c8ded6a414b7e2e"
+    "bytes": 1529,
+    "sha256": "8297cfa475044af99b0e08c11c1206b01044c7aa06e12e9ed4e990ea3e5e6d51"
   },
   "engine/removeclothes.py": {
     "bytes": 13100,

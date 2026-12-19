@@ -18,18 +18,18 @@ Anyone who conveys this material must keep `LICENSE`, `NOTICE`, and the attribut
 | Feature modules (`*.py`) for `read` / `apply` on a decrypted SARC | Full desktop app + UI + updater |
 | For library / research / local apply scripts | Official releases only at GitHub releases (signed) |
 
-PS5 Data Transfer upload/download is **out of scope** here.
+The editor loads these local modules from app/editor.py. Console transfers, the Shuttle app and official online 3D asset grants are outside this bundle.
 
 ## Use with this library
 
 ```python
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # notes/save-library/engine
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # save-library/engine
 import featurelib as fl, collectibles2, activities2, savedit
 ```
 
-Sample save: `../sample-save/SARC0000` — reference blob, **read only**. Apply on a copy in a new folder.
+Sample save: `../sample-save/SARC0001` — reference blob, **read only**. Apply on a copy in a new folder.
 
 ## Support the upstream (request, not a licence term)
 
