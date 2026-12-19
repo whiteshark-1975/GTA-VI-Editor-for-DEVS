@@ -8,7 +8,9 @@ import featurelib as fl
 
 
 OWNERS = {fl.h(fl.STORY): "Total", fl.h("charjason"): "Jason", fl.h("charlucia"): "Lucia"}
-BASES = {fl.h(base): base for base in ("dist", "time", "distdriving", "distpass", "timesentered")}
+INTEGER_TYPES = {"time":"int64", "timesentered":"int32", "timedriving":"int64",
+                 "numbercrashes":"u32", "stolenvehicletype":"int32"}
+BASES = {fl.h(base): base for base in ("dist", "distdriving", "distpass", *INTEGER_TYPES)}
 MOVEMENT = (
     ("travelled", "Travelled"), ("travelledfoot", "On foot"), ("walking", "Walking"), ("jogging", "Jogging"),
     ("running", "Running"), ("sprinting", "Sprinting"), ("swimming", "Swimming"), ("underwater", "Underwater"),
@@ -33,7 +35,8 @@ SPECS = {
     for group, qualifiers, metrics in (
         ("Movement", MOVEMENT, (("dist", "Distance"), ("time", "Time"), ("timesentered", "Starts"))),
         ("Transport", TRANSPORT, (("dist", "Distance"), ("time", "Time"), ("timesentered", "Entries"))),
-        ("Transport", VEHICLES, (("dist", "Distance"), ("distdriving", "Driving distance"), ("distpass", "Passenger distance"))),
+        ("Transport", VEHICLES, (("dist", "Distance"), ("distdriving", "Driving distance"), ("distpass", "Passenger distance"),
+                                 ("timedriving", "Driving time"), ("numbercrashes", "Crashes"), ("stolenvehicletype", "Stolen"))),
         ("Activities", ACTIVITIES, (("dist", "Distance"), ("time", "Time"), ("timesentered", "Starts"))),
         ("Activities", VEHICLE_ACTIVITIES, (("dist", "Distance"),)),
     )
@@ -66,13 +69,13 @@ def distance_value(value, error):
 
 def _cell(fields, duplicates, base, qualifier, owner):
     group, label = SPECS[base, qualifier]
-    kind = {"time": "int64", "timesentered": "int32"}.get(base, "float")
+    kind = INTEGER_TYPES.get(base, "float")
     field = category_views.game_stat(fields, owner, duplicates, OWNERS[owner], base, kind, qualifier)
     value = field["value"]
-    if kind in ("int32", "int64"):
+    if kind != "float":
         if type(value) is not int or not 0 <= value <= fl.savedit.TYPE_RANGE[kind][1]:
             return None
-        if kind == "int32":
+        if kind != "int64":
             return dict(field, mode="travel_stat", unit="", value=str(value), recordName=label, travelGroup=group)
         return dict(field, mode="travel_stat", unit="ms", trialTime=True, value=str(value), recordName=label, travelGroup=group)
     if type(value) is not float or not 0 <= value <= fl.savedit.TYPE_RANGE[kind][1] or float(distance_text(value)) != value:

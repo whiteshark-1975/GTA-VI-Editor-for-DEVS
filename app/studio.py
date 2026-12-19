@@ -11,6 +11,7 @@ from pathlib import Path
 from editor import EditorError, DEMO_ROOT, valid_atlas_pin
 import ammo
 import category_views
+import checklist
 import compendium
 import discovery
 import progress_fields
@@ -18,6 +19,9 @@ import preset_stunts
 import preset_medals
 import range_awards
 import range_counters
+import weapon_discovery
+import studied_fields
+import robbery_fields
 import vehicles_compendium as vehicles
 import featurelib
 import gang_fields
@@ -778,6 +782,83 @@ def download_bytes(editor, data, verify):
     return data if data == editor.original_path.read_bytes() else checked
 
 
+def check_gang_totals(editor, changes):
+    """Block two sources for one counter, but allow independent linked deltas."""
+    if len(changes)<2 or not any(c["mode"]=="gang" for c in changes):
+        return
+    engine=gang_fields.gangs
+    locations={featurelib.hexid(engine._owner(name)):tab for name,tab,*_ in engine.LOCATIONS if tab}
+    bases=dict(engine.PER_GANG)
+    direct=[]
+    linked=set()
+    raw=set()
+    slot_edits=set()
+    slot_operations=set()
+    refresh_progress=False
+    for edit in changes:
+        path=edit["path"]
+        if edit["mode"] is None:
+            try:
+                if int(edit["section"],16)&featurelib.M32 == featurelib.STATS:
+                    prefix,_,index=path.rpartition("/")
+                    if index.isdecimal():
+                        raw.add(prefix+"/"+str(int(index)))
+            except ValueError:
+                continue
+        if edit["mode"]!="gang":
+            continue
+        slot_match=gang_fields.SLOT_ITEM_PATH.fullmatch(path)
+        if slot_match:
+            owner,slot=slot_match.groups()
+            identity=(owner,int(slot))
+            if identity in slot_edits:
+                raise EditorError("bad_request","This hideout slot has multiple item key edits.")
+            slot_edits.add(identity)
+            continue
+        if not path.startswith("/gang/") or path.count("/")!=3:
+            continue
+        _,_,who,key=path.split("/")
+        if who in locations and key in ("loot","hideout","clear"):
+            slot_operations.add(who)
+        if who in gang_fields.QUAL and key in bases:
+            direct.append((gang_fields.QUAL[who],key))
+            linked.add((engine.ALL,key))
+            refresh_progress |= key=="cleared"
+        elif who in locations and key=="clear":
+            # The legacy helper recounts five totals across all gangs.
+            linked.update((qual,name) for qual in (*gang_fields.QUAL.values(),engine.ALL)
+                          for name in gang_fields.TOTAL_LABELS)
+            refresh_progress=True
+        elif who in locations:
+            keys={"hits":("hits","uniqueHits"),"loot":("itemsFound",),
+                  "hideout":("itemsFound","cleared")}.get(key,())
+            for name in keys:
+                linked.update(((gang_fields.QUAL[locations[who]],name),(engine.ALL,name)))
+            refresh_progress |= key=="hideout"
+    if any(owner in slot_operations for owner,_ in slot_edits):
+        raise EditorError("bad_request","Apply the saved item key separately from linked loot changes at this hideout.")
+    if raw and (linked or direct or slot_edits or slot_operations):
+        fields=category_views.StatFields(editor)
+        slots=slot_edits | {(owner,slot) for owner in slot_operations
+                            for slot in range(1,len(gang_fields.SLOT_KEYS)+1)}
+        for owner,slot in slots:
+            for base in (engine.B_SLOT_ITEM,engine.B_SLOT_TAKEN):
+                field=fields.get("",base,gang_fields.SLOT_KEYS[slot-1],int(owner,16))
+                if field and field["path"] in raw:
+                    raise EditorError("bad_request","Apply the raw slot edit separately from changes to its saved key or linked loot.")
+        for qual,key in set(direct)|linked:
+            field=fields.get("",bases[key],qual)
+            if field and field["path"] in raw:
+                direct.append((qual,key))
+        if refresh_progress:
+            for base,qual in (("totalprogressmade",engine.ALL),checklist.OVERALL):
+                field=fields.get("",base,qual)
+                if field and field["path"] in raw:
+                    raise EditorError("bad_request","Apply the gang clearance edit separately from manual checklist percentages.")
+    if len(set(direct))!=len(direct) or linked.intersection(direct):
+        raise EditorError("bad_request","This gang counter is already affected by another edit. Apply one change first, then review the updated totals.")
+
+
 def batch(editor, body, verify, preview=False):
     original = editor.working_path.read_bytes()
     revision = digest(original)
@@ -794,7 +875,7 @@ def batch(editor, body, verify, preview=False):
                 or (change.get("mode")!="studio" and not isinstance(change.get("section"),str))):
             raise EditorError("bad_request","Incomplete edit. Reload the save before trying again.")
         if change.get("mode") in ("card","collection","robbery","scan","stunt_run_value","kit_collected",
-                                   gang_fields.DISCOVERY_MODE,region_visits.MODE,range_counters.MODE):
+                                   gang_fields.DISCOVERY_MODE,region_visits.MODE,range_counters.MODE,weapon_discovery.MODE):
             target=(change["mode"],change["section"].lower(),change["path"].lower())
             if target in record_targets:
                 raise EditorError("bad_request","This record has multiple changes to the same field. Choose one value.")
@@ -802,6 +883,10 @@ def batch(editor, body, verify, preview=False):
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
     range_counters.check_batch(editor, changes, EditorError)
+    weapon_discovery.check_batch(editor, changes, EditorError)
+    studied_fields.check_batch(editor, changes, EditorError)
+    robbery_fields.check_history_batch(editor._save, changes, EditorError)
+    check_gang_totals(editor, changes)
     edited_discovery = {c["path"].rsplit("/", 1)[0] for c in changes if c["mode"] == gang_fields.DISCOVERY_MODE}
     if any(c["mode"] == "gang" and c["path"].endswith(("/hideout", "/clear"))
            and c["path"].rsplit("/", 1)[0] in edited_discovery for c in changes):
@@ -880,13 +965,18 @@ def batch(editor, body, verify, preview=False):
                     raise EditorError('stale_field','Inventory changed. Reload the save.')
                 expected = digest(stage.working_path.read_bytes())
             if mode == 'variant_owner' and stage._history:
+                batched = change["path"] == "/variant_owner/batch"
+                if batched and not isinstance(expected, dict):
+                    raise EditorError("bad_value", "Invalid ownership request")
+                requested = expected if batched else {change["path"]: expected}
                 old = variant_fields.fields(original)
                 now = variant_fields.fields(stage.working_path.read_bytes())
-                for key in expected:
-                    if (key not in old or key not in now or old[key]['expected'] != expected[key]
+                for key in requested:
+                    if (key not in old or key not in now or old[key]['expected'] != requested[key]
                             or old[key]['value'] != now[key]['value']):
                         raise EditorError('stale_field','Variant ownership changed.')
-                expected = {key:now[key]['expected'] for key in expected}
+                expected = ({key:now[key]['expected'] for key in requested} if batched
+                            else now[change["path"]]["expected"])
             if mode=='studio':
                 data=stage.working_path.read_bytes()
                 if expected!=revision: raise EditorError('stale_field')
@@ -955,7 +1045,8 @@ def batch(editor, body, verify, preview=False):
             offers.extend(watch_rewards.offers(original,stage,changes,EditorError))
             import gang_rewards
             offers.extend(gang_rewards.offers(editor._save,stage,changes,effects))
-        linked_edits=[c["expected"] for c in changes if c.get("mode") in ("weapon_stat","consumption_stat")]
+        linked_edits=[c["expected"] for c in changes if c.get("mode") in ("weapon_stat","consumption_stat")
+                      or (c.get("mode")=="money_stat" and c["expected"][0]==featurelib.h("numpurchased"))]
         if linked_edits:
             import weapon_records
             explicit={c["path"] for c in changes if c.get("section")=="0635cbd9"}
@@ -963,9 +1054,16 @@ def batch(editor, body, verify, preview=False):
                                                 linked_edits,explicit,EditorError)
             if links:
                 from progress_compare import duration
-                labels={v["path"]:(r["label"],v["label"]) for tab in ("guns","melee","explosives")
+                labels={}
+                if any(c[0]==featurelib.h("numpurchased") for c in linked_edits):
+                    import money_history
+                    labels.update({v["path"]:(r["label"],"purchase count") for r in money_history.rows(editor)
+                                   for v in r["values"] if v.get("purchaseCount") and v["label"]=="Total"})
+                weapon_tabs=("guns","melee","explosives") if any(
+                    c[0] in (featurelib.h("kills"),featurelib.h("heldduration")) for c in linked_edits) else ()
+                labels.update({v["path"]:(r["label"],v["label"]) for tab in weapon_tabs
                         for r in editor._weapon_fields(tab) for v in r["values"]
-                        if v["label"] in ("Held time","Kills") and v.get("path")}
+                        if v["label"] in ("Held time","Kills") and v.get("path")})
                 if any(c[0]==featurelib.h("numconsumed") for c in linked_edits):
                     import consumption_records
                     labels.update({v["path"]:(r["description"]+" · "+r["label"],"Count")
@@ -1234,17 +1332,6 @@ CARD_REPORTED_ALIASES={
     'cd135d16':('card-right-wing-005','Red White & Boom (White)'),
     'eabd9406':('card-right-wing-016','Burning Desire (Red)'),
 }
-CARD_DOUBLE_SITES={
-    '20440a6a':('collectible-card-076','card-delights-022'),
-    '9da2089c':('card-right-wing-004','card-right-wing-035'),
-    'e1e95d20':('card-americas-next-top-hooker-011','card-americas-next-top-hooker-036'),
-    '341ce88d':('card-backyard-wrestling-013','card-backyard-wrestling-025'),
-    'd4fbc37a':('card-los-santos-corkers-013','card-los-santos-corkers-033'),
-    '5300b78e':('card-americas-next-top-hooker-022','card-americas-next-top-hooker-037'),
-    '7020e158':('card-vice-city-narcos-028','card-vice-city-narcos-029'),
-    '50f1e1ad':('card-liberty-city-wrath-015','card-liberty-city-wrath-029'),
-    '10f2c7c7':('card-vice-city-manatees-026','card-vice-city-manatees-030'),
-}
 TRIALS=dict(zip(('Ambrosia Raceway','Hamlet BMX','Boone Speedway','Gellhorn Raceway','Gellhorn drag strip',
                  'Mount Kalaga downhill','Mud Club air time','Mud Club drag strip','Mud Club hill climb',
                  'Mud Club dirt track','Mud Club oval','Mud Club swamp run','Waning Sands motocross'),
@@ -1255,32 +1342,70 @@ TRIALS=dict(zip(('Ambrosia Raceway','Hamlet BMX','Boone Speedway','Gellhorn Race
                  'Thrillbilly Mud Club - Oval Trial','Thrillbilly Mud Club - Swamp Run Trial','Waning Sands - Motocross Stunt Run')))
 
 
-def _card_atlas_sites(card, group, measured, names, pins, props):
+def _card_site_observations(group, evidence, pins):
+    """Verified pickup observations keyed by pin, with one count per independent ID."""
+    evidence=evidence if isinstance(evidence,dict) else {}
+    observations=evidence.get('observations')
+    legacy=evidence.get('pin')
+    legacy_valid=isinstance(legacy,str) and valid_atlas_pin(evidence) and len(pins.get((group,legacy),()))==1
+    references={legacy} if isinstance(legacy,str) else set()
+    explicit=set()
+    identities=defaultdict(set)
+    if isinstance(observations,list):
+        for sample in observations:
+            if not isinstance(sample,dict) or not isinstance(sample.get('pin'),str):
+                continue
+            pin=sample['pin']
+            references.add(pin)
+            explicit.add(pin)
+            provenance=sample.get('observationId')
+            reported=pins.get((group,pin),())
+            if not (isinstance(provenance,str) and provenance.strip() and valid_atlas_pin(sample)
+                    and len(reported)==1):
+                continue
+            same_legacy=legacy_valid and pin==legacy and (sample['x'],sample['y'])==(evidence['x'],evidence['y'])
+            if same_legacy or math.hypot(sample['x']-reported[0]['x'],sample['y']-reported[0]['y'])<=15:
+                identities[provenance.strip()].add((pin,sample['x'],sample['y']))
+    grouped=defaultdict(list)
+    for matches in identities.values():
+        if len({match[0] for match in matches})==1:
+            pin,x,y=min(matches)
+            grouped[pin].append((x,y))
+    measured={}
+    for pin, points in grouped.items():
+        x,y=(evidence['x'],evidence['y']) if pin==legacy and legacy_valid else min(points)
+        measured[pin]=dict(x=x,y=y,observations=len(points))
+    if legacy_valid and legacy not in explicit:
+        measured[legacy]=dict(x=evidence['x'],y=evidence['y'],observations=1)
+    return measured,references,legacy
+
+
+def _card_atlas_sites(card, group, evidence, names, pins, props):
     key=card['cardKey']
-    verified=pins[group,measured['pin']] if measured else []
-    if measured and len(verified)!=1:
-        return [],False
-
-    if key in CARD_DOUBLE_SITES:
-        allowed=set(CARD_DOUBLE_SITES[key])
-        sites=[p for p in names[group,normalized(card['label'])] if p['key'] in allowed and len(pins[group,p['key']])==1]
-        if len(sites)!=2 or (measured and measured['pin'] not in {p['key'] for p in sites}):
-            return (verified if measured else sites),False
-        if measured:
-            return sorted(sites,key=lambda p:p['key']!=measured['pin']),False
-        # A nearby observed prop can order reported sites. A pickup still requires a measured record.
-        supported={p['key'] for p in sites if any((not linked or linked==key) and math.hypot(p['x']-x,p['y']-y)<=15
-                                                for linked,x,y in props.get(p['label'],()))}
-        return sorted(sites,key=lambda p:(p['key'] not in supported,p['key'])),len(supported)!=1
-
-    if verified:
-        return verified,False
+    measured,references,legacy=_card_site_observations(group,evidence,pins)
+    candidates=[p for pin in references for p in pins.get((group,pin),())]
+    candidates.extend(names[group,normalized(card['label'])])
     if key in CARD_REPORTED_ALIASES:
         pin, alias=CARD_REPORTED_ALIASES[key]
-        candidates=[p for p in names[group,normalized(alias)] if p['key']==pin and len(pins[group,pin])==1]
-    else:
-        candidates=names[group,normalized(card['label'])]
-    return (candidates if len(candidates)==1 else []),False
+        candidates.extend(p for p in names[group,normalized(alias)] if p['key']==pin)
+
+    def observed_prop(pin):
+        # A nearby prop helps order leads. It does not confirm the item or pickup.
+        return any((not linked or linked==key) and math.hypot(pin['x']-x,pin['y']-y)<=15
+                   for linked,x,y in props.get(pin['label'],()))
+
+    def priority(pin):
+        ident=pin['key']
+        return (ident not in measured, ident!=legacy, -measured.get(ident,{}).get('observations',0),
+                not observed_prop(pin),ident,pin['x'],pin['y'])
+
+    ranked=sorted(candidates,key=priority)
+    locations={}
+    for pin in ranked:
+        locations.setdefault((pin['x'],pin['y']),pin)
+    sites=list(locations.values())
+    uncertain=len(sites)>1 and not measured and sum(observed_prop(p) for p in sites)!=1
+    return sites,measured,references,legacy,uncertain
 
 
 def atlas(e):
@@ -1341,30 +1466,47 @@ def atlas(e):
                 props[label].append((linked,x,y))
     except (OSError,ValueError,TypeError):
         props.clear()
+    cards=[]
+    claims=defaultdict(set)
+    measured_claims=defaultdict(set)
     for row in fields(e,'collections','collectible-cards')['fields']:
         for c in row['detailRows']:
-            flags={v.get('role'):v['value'] for v in c['values']}
             group='card-'+TEAMS.get(row['label'],'')
             special=pickup_pins.get(c["cardKey"])
-            candidates,uncertain=_card_atlas_sites(c,group,special,lookup,pins_by_id,props)
-            if not candidates:
-                continue
-            sites=[]
-            for pin in candidates:
-                measured=special if special and special['pin']==pin['key'] else None
-                point=measured or pin
-                sites.append(dict(id=pin['key'],x=point['x'],y=point['y'],photo=pin.get('photo') or None,
-                                  pickupVerified=bool(measured)))
-            found,sold=flags.get('found'),flags.get('sold')
-            if type(found) is not bool or type(sold) is not bool or (sold and not found):
-                found=sold=None
-            push(candidates[0],'Cards',c['label'],found,
-                 row['label']+(' · Sold' if sold else ''),'collections','collectible-cards',c['label'])
-            out[-1].update(**sites[0],team=row['label'],cardKey=c["cardKey"],sold=sold)
-            if len(sites)==2:
-                out[-1]['sites']=sites
-                if uncertain:
-                    out[-1]['siteUncertain']=True
+            candidates,measured,references,legacy,uncertain=_card_atlas_sites(c,group,special,lookup,pins_by_id,props)
+            if candidates:
+                cards.append((c,row['label'],group,candidates,measured,references,legacy,uncertain))
+                for pin in candidates:
+                    claims[pin['key']].add(c["cardKey"])
+                    if pin['key'] in measured:
+                        measured_claims[pin['key']].add(c["cardKey"])
+    for c,team,group,candidates,measured,references,legacy,uncertain in cards:
+        flags={v.get('role'):v['value'] for v in c['values']}
+        sites=[]
+        for index,pin in enumerate(candidates,1):
+            ident=pin['key']
+            observation=measured.get(ident) if len(measured_claims[ident])==1 else None
+            count=observation["observations"] if observation else 0
+            conflict=len(claims[ident])>1 or len(pins_by_id[group,ident])>1
+            unresolved=not observation and (conflict or ident in references)
+            point=observation or pin
+            site=dict(id=f"card-site-{c['cardKey']}-{index}" if conflict and not observation else ident,
+                      x=point['x'],y=point['y'],photo=pin.get('photo') or None,pickupVerified=bool(observation),
+                      observations=count,
+                      confidence="high" if count>=2 else "medium" if count else "unknown" if unresolved else "low",
+                      worldRecord=c.get("worldRecord") if observation and ident==legacy else None)
+            sites.append(site)
+        found,sold=flags.get('found'),flags.get('sold')
+        if type(found) is not bool or type(sold) is not bool or (sold and not found):
+            found=sold=None
+        push(candidates[0],'Cards',c['label'],found,team+(' · Sold' if sold else ''),
+             'collections','collectible-cards',c['label'])
+        out[-1].update(**sites[0],team=team,cardKey=c["cardKey"],sold=sold,
+                       identityUnresolved=any(site["confidence"]=="unknown" for site in sites))
+        if len(sites)>1:
+            out[-1].update(sites=sites,provisionalSites=any(site["confidence"]=="low" for site in sites))
+            if uncertain:
+                out[-1]['siteUncertain']=True
     for t in next(d for d in e.domains() if d['id']=='gangs')['subnav']:
         for row in fields(e,'gangs',t['id'])['fields']:
             if 'master' in row:

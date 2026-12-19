@@ -43,8 +43,25 @@ async function api(path, options = {}) {
   options={...options,headers:{...options.headers,"X-Editor":"local"}};
   const session=state.requests;
   if(state.session)options={...options,headers:{...options.headers,"X-Editor-Session":state.session}};
-  const response = await fetch(path,session?{signal:session.signal,...options}:options);
-  const payload = await response.json();
+  const opening=["/api/open","/api/open-upload","/api/status","/api/sections"].includes(path);
+  const deadline=opening?new AbortController():null;
+  const abort=()=>deadline.abort();
+  const timer=opening?setTimeout(abort,30000):null;
+  if(opening)session?.signal.addEventListener("abort",abort,{once:true});
+  let response,payload;
+  try{
+    response=await fetch(path,{...options,signal:deadline?.signal||options.signal||session?.signal});
+    payload=await response.json();
+  }catch(error){
+    if(deadline?.signal.aborted&&!session?.signal.aborted)
+      throw new Error("The local editor took too long to respond. Reload to check which save is active before trying again.");
+    throw error;
+  }finally{
+    if(opening){
+      clearTimeout(timer);
+      session?.signal.removeEventListener("abort",abort);
+    }
+  }
   if(session!==state.requests)throw new DOMException("Previous save closed","AbortError");
   if (!response.ok) {
     const stalePlan=payload.error==="stale_field" && ["/api/studio/apply","/api/studio/preview"].includes(path);
@@ -78,6 +95,7 @@ async function openEditor(resuming=false) {
   state.fieldRead=null;
   state.fields=[];
   state.menu=[];
+  state.studiedCounters=[];
   state.domains=[];
   state.sections=[];
   state.total=0;
@@ -483,6 +501,7 @@ async function readFields(request){
   }
   state.total = payload.total;
   state.menu = payload.menu || [];
+  state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
   state.medalTotals = payload.medalTotals;
   state.raceTotals = payload.raceTotals;
@@ -676,6 +695,7 @@ function inputFor(field) {
   }
   if (field.raceUnsigned) input.dataset.raceUnsigned = "1";
   if (field.gameType) input.dataset.gameType=field.gameType;
+  if (field.lootKey) input.dataset.lootKey="1";
   if(field.mode==="arcade_script")input.dataset.arcadeMin=String(field.minimum);
   if (field.trialTime) input.dataset.trialTime = "1";
   if (field.unit) input.dataset.unit = field.unit;
@@ -759,6 +779,7 @@ function parseInput(input) {
       return String(BigInt(raw));
     }
     if(input.dataset.gameType && input.dataset.unit!=="ms"){
+      if(input.dataset.lootKey && /^0x[0-9a-f]{1,8}$/i.test(raw))return String(BigInt(raw));
       const max={u8:255n,int32:2147483647n,u32:4294967295n,int64:9223372036854775807n}[input.dataset.gameType];
       const money=["money","dollars"].includes(input.dataset.unit);
       if(money&&!/^(?:\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:,\d{3})+)$/.test(raw))throw Error("Enter whole dollars, e.g. 12.345");
@@ -1927,6 +1948,78 @@ function renderDrivingHistory(list) {
   filter();
 }
 
+function renderGangTotals(list, header) {
+  const panel = document.createElement("section");
+  panel.className = "gang-summary";
+  const title = document.createElement("h3");
+  title.textContent = header.label + " · Saved totals";
+  const grid = document.createElement("div");
+  grid.className = "gang-summary-grid";
+  for (const item of [...header.gangTotals, ...header.values]) {
+    item.gangSummary = true;
+    const {control, input} = renderRecordControl(item, header.label);
+    if (input) {
+      input.setAttribute("aria-label", header.label + " · " + item.label);
+      bindPendingInput(input, item);
+    }
+    grid.append(control);
+  }
+  const hint = document.createElement("p");
+  hint.className = "muted";
+  hint.textContent = "Edits here also adjust All gangs by the same amount. Cleared affects checklist progress. Individual hideouts stay unchanged.";
+  panel.append(title, grid, hint);
+  const sites = document.createElement("h3");
+  sites.textContent = "Hideouts";
+  list.append(panel, sites);
+}
+
+function renderStudiedCounters(list) {
+  const fields=(state.studiedCounters||[]).filter(f=>
+    f.studiedDomain===state.selectedDomain && f.studiedTab===state.selectedSubnav);
+  if(!fields.length)return;
+  const panel=document.createElement("section");
+  panel.className="studied-panel";
+  const info=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent="Saved discovery counters";
+  const note=document.createElement("small");
+  note.textContent="Changing a count won’t add or remove individual discoveries.";
+  info.append(title,note);
+  panel.append(info);
+  const others=[];
+  for(const field of fields){
+    const label=document.createElement("label");
+    const name=document.createElement("span");
+    name.textContent=field.label;
+    label.append(name);
+    if(field.readOnly || !field.path){
+      label.append("Unavailable");
+    }else{
+      const input=inputFor(field);
+      input.setAttribute("aria-label",field.label+" · Saved counter");
+      label.append(input);
+      bindPendingInput(input,field);
+    }
+    if(!field.studiedChoice || field.studiedChoice===state.selectedTertiary)panel.append(label);
+    else others.push(label);
+  }
+  if(others.length){
+    const details=document.createElement("details");
+    const summary=document.createElement("summary");
+    summary.textContent=(panel.children.length===1?"Show category counters":"Other categories")+" · "+others.length;
+    const grid=document.createElement("div");
+    grid.append(...others);
+    details.append(summary,grid);
+    details.open=others.some(label=>{
+      const input=label.querySelector("input");
+      return input && (state.reviewTarget?.path===input.dataset.path ||
+        fields.some(f=>f.path===input.dataset.path && state.pending.has(pendingKey(f))));
+    });
+    panel.append(details);
+  }
+  list.append(panel);
+}
+
 function renderFields() {
   const list = $("#fieldList");
   if(state.fieldRead){
@@ -1934,6 +2027,7 @@ function renderFields() {
     return;
   }
   list.replaceChildren();
+  renderStudiedCounters(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -1948,7 +2042,7 @@ function renderFields() {
   if (moneyHistory) {
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "Saved lifetime amounts. Wallet balances are under Character. A dash means no verified amount.";
+    note.textContent = "Purchase counts track how often you paid for a service. Other groups show lifetime amounts. Wallet balances are under Character.";
     list.append(note);
   }
   const travel = state.selectedDomain === "stats" && state.selectedSubnav === "travel";
@@ -1999,19 +2093,21 @@ function renderFields() {
   const showBonus = bonus && [bonus.label, bonus.description, bonus.valueLabel].join(" ")
     .toLowerCase().includes((state.query || "").trim().toLowerCase());
   if (state.selectedDomain === "gangs" && menu?.length) {
-    renderGroupedTable(list, menu);
+    if (menu[0].gangTotals) renderGangTotals(list,menu[0]);
+    else renderGroupedTable(list, menu);
     if(menu[0].clearanceIssue){
       const warning=document.createElement("p");
       warning.className="caution";
-      warning.textContent=menu[0].clearanceIssue+". Changes to Cleared are paused to preserve checklist progress.";
+      warning.textContent=menu[0].clearanceIssue+". Hideout clearance changes are paused until the counts agree.";
       list.append(warning);
     }
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "Cleared sets all listed loot. Unchecking it resets the linked pickups. Taken updates the count and matched tasks. Review verified rewards on Apply. Vehicles need an empty indoor garage space.";
+    note.textContent = "Cleared sets all listed loot. Unchecking it resets linked pickups. Taken means collected. Leave it off if you opened a safe but left the loot inside. Edits update counts and matched tasks. Review rewards on Apply. Vehicles need an empty indoor garage space.";
     list.append(note);
   }
   const robbery = state.selectedDomain === "robberies" && menu?.[0]?.values.some(v => v.mode === "robbery");
+  let historyMatches=0;
   if (robbery) {
     renderGroupedTable(list, menu, "Category");
     const note = document.createElement("p");
@@ -2020,10 +2116,10 @@ function renderFields() {
       : "Edit counters and location ticks separately. Ticks leave totals and checklist progress unchanged. A dash means no editable record.";
     if(state.selectedSubnav==="fastfood")note.textContent+=" Hank’s Waffles is a story event. Leave its counters unchanged to preserve story progress.";
     list.append(note);
-    renderRobberyDetails(list,menu[0].robberyDetails||[]);
+    historyMatches=renderRobberyDetails(list,menu[0].robberyDetails||[],menu[0].robberyHistory||[]);
   }
   const hasMenu = !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
-  const matchCount = state.total + (rewardSearch || droneSearch ? menu.length : 0)+
+  const matchCount = state.total + historyMatches + (rewardSearch || droneSearch ? menu.length : 0)+
     (droneSearch && state.droneTotals && droneMatches(state.droneTotals,droneSearch)?1:0);
   $("#fieldTotal").textContent = !state.selectedSection ? "" : state.query || (state.stuntFilters && state.stuntFilter!=="all")
     ? `${matchCount.toLocaleString()} matching ${matchCount === 1 ? "record" : "records"}`
@@ -2092,7 +2188,7 @@ function renderFields() {
   }
   const notices = {
     equipment: "Acquired edits the progress flag only. Inventory stays unchanged.",
-    weapons: state.selectedSubnav === "variants" ? "Tick a character to give both the variant and its required base weapon. Untick to remove that character’s copies and customizations. Some removals affect a linked award. Kit collected edits the saved kit flag only." :
+    weapons: state.selectedSubnav === "variants" ? "The photo tick controls discovery. Tick a character to give the variant and its base weapon. Unticking removes their copies and customizations, sometimes a linked award. Kit collected is separate." :
       "Discovered tracks the collection. Owned means a saved inventory entry for that character. Ammo and equip status are separate.",
     vehicles: state.selectedSubnav === "standouts" && OTHER_VEHICLE_KITS.some(group=>group.id===state.selectedTertiary) ?
       "These kits are outside the Standout count. Kit collected changes only the collection flag. It leaves garage ownership and discovery unchanged. In-game names are unverified." :
@@ -2218,13 +2314,14 @@ function renderFields() {
   }
 
   const end = Math.min(state.offset + state.limit, state.total);
-  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : "0 results";
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : historyMatches?"See robbery history":"0 results";
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
 }
 
-function renderRobberyDetails(list,groups){
+function renderRobberyDetails(list,groups,history){
+  let matched=0;
   const disclosure=(parent,title,cls)=>{
     const details=document.createElement("details");
     details.className=cls;
@@ -2237,6 +2334,25 @@ function renderRobberyDetails(list,groups){
   const active=group=>group.rows.some(row=>row.values.some(field=>state.pending.has(pendingKey(field)) ||
     (state.reviewTarget?.mode==="robbery" && state.reviewTarget.path===field.path)));
   const category=groups.find(group=>group.id==="category");
+  if(history.length){
+    const details=disclosure(list,"All robberies · Hold-ups, cash and county counts","robbery-history");
+    const term=state.query.trim().toLowerCase();
+    const matches=term?history.filter(row=>[row.label,row.description,...row.values.map(v=>v.label)]
+      .some(text=>text?.toLowerCase().includes(term))):[];
+    matched=matches.length;
+    const rows=matches.length&&!active({rows:history})?matches:history;
+    details.open=active({rows:history})||!!matches.length;
+    const note=document.createElement("p");
+    note.className="muted";
+    note.textContent="Shared across all robbery tabs. Where totals are linked, edit either the players or Total in one batch. A dash means no matching counter.";
+    details.append(note);
+    for(const group of new Set(rows.map(row=>row.description))){
+      const heading=document.createElement("h3");
+      heading.textContent=group;
+      details.append(heading);
+      renderGroupedTable(details,rows.filter(row=>row.description===group),"Record");
+    }
+  }
   if(category){
     const details=disclosure(list,"Robbery details","robbery-details");
     details.open=active(category);
@@ -2277,6 +2393,7 @@ function renderRobberyDetails(list,groups){
     };
     list.append(other);
   }
+  return matched;
 }
 
 function renderShootingCounters(list,rows){
@@ -2581,7 +2698,57 @@ function renderHideout(list, row) {
   }
   panel.append(header);
   if (loot.children.length) panel.append(loot);
+  if (row.slotRecords?.length) panel.append(lootSlotDetails(row));
   list.append(panel);
+}
+
+function lootSlotDetails(row) {
+  const box=document.createElement("details");
+  box.className="loot-slots";
+  const summary=document.createElement("summary");
+  summary.textContent="Advanced · Loot slot IDs";
+  const note=document.createElement("p");
+  note.className="muted";
+  note.textContent="Taken tracks collection. A safe can be open with loot left inside. Enter decimal or 0x hex. Zero means empty. Uncheck Taken and apply before changing a taken key. A key edit alone does not grant inventory.";
+  box.append(summary,note);
+  for (const slot of row.slotRecords) {
+    const line=document.createElement("div");
+    const label=document.createElement("span");
+    const status=slot.taken==null ? "Unverified" : slot.taken ? "Taken" :
+      String(slot.item.value)==="0" ? "Unused" : "Not taken";
+    label.textContent=slot.slot+" · "+slot.name+(slot.inferred?" (inferred)":"");
+    const detail=document.createElement("small");
+    detail.textContent=status;
+    detail.className="muted";
+    label.append(detail);
+    const control=document.createElement("div");
+    const item={...slot.item,lootKey:true,siteName:row.label};
+    if(slot.taken==null || !item.path) {
+      control.textContent="Unavailable";
+    } else {
+      const input=inputFor(item);
+      input.inputMode="text";
+      input.spellcheck=false;
+      input.readOnly=Boolean(item.readOnly || slot.taken);
+      input.setAttribute("aria-label",row.label+" · Slot "+slot.slot+" item key");
+      const hex=document.createElement("small");
+      hex.className="muted";
+      control.append(input,hex);
+      const show=()=>{
+        try {
+          const value=parseInput(input);
+          hex.textContent=(value===String(item.value)?"":"Pending · ")+"0x"+BigInt(value).toString(16).padStart(8,"0");
+        } catch { hex.textContent=""; }
+      };
+      if(!input.readOnly)bindPendingInput(input,item);
+      input.addEventListener("input",show);
+      show();
+      if(state.pending.has(pendingKey(item)) || state.reviewTarget?.path===item.path)box.open=true;
+    }
+    line.append(label,control);
+    box.append(line);
+  }
+  return box;
 }
 
 function photoTile(parent, field) {
@@ -3360,6 +3527,9 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     const label = document.createElement("td");
     label.className = "record-label";
     let description = field.description === "Ms" ? "HH:MM:SS.mmm" : field.description;
+    if(field.robberyHistory)description=field.values.some(v=>v.linkedTotal)?"Player edits update Total":"";
+    if(moneyHistory && field.values.some(v=>v.purchaseCount))
+      description=field.values.some(v=>v.linkedTotal)?"Player edits update Total unless you enter it separately":"Purchases";
     if(trials){
       const medal=field.values.find(v=>v.mode==="race_medal");
       const reward={coal_roll:"Coal Roll",red_headlights:"Red Headlights"}[medal?.rewardGroup];
@@ -3395,7 +3565,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       const bound = renderRecordControl(main, field.label);
       if (bound.input) {
         bound.input.setAttribute("aria-label", field.label + " · " + primary);
-        bound.input.title = primary + " · " + field.label;
+        bound.input.title = main.mode==="weapon_discovery" ? "Show in weapon compendium · "+field.label : primary + " · " + field.label;
         controls.push(bound);
       }
       if(tile){
@@ -3631,6 +3801,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
           cell.append(action);
         }
       } else {
+        if(travel)cell.classList.add("missing-owner");
         cell.textContent = "—";
       }
       row.append(cell);
@@ -3844,7 +4015,8 @@ function tableColumns(fields) {
   const labels = [];
   if (state.selectedDomain === "vehicles" && state.selectedSubnav !== "driving-history" &&
       !fields.some(field=>field.vehicleKit)) labels.push("Discovered", "Driven");
-  const preferred = state.selectedDomain === "vehicles"
+  const preferred = fields[0]?.robberyHistory ? ["Total","Jason","Lucia","With partner"]
+    : state.selectedDomain === "vehicles"
     ? state.selectedSubnav === "driving-history" ? ["Total", "Jason", "Lucia"] : []
     : state.selectedDomain === "activities"
     ? ["Discovered", "Jumped", "Jumped with challenge", "Times completed"]
@@ -4300,7 +4472,14 @@ function renderRecordControl(item, recordName) {
       if(item.rangeAwardRecorded===true && !item.value)messages.push("Not owned in applied save");
     }
     if(item.hint)messages.push(item.hint);
-    note.textContent=input.title=messages.join(" · ");
+    const updateNote=()=>{
+      const staged=input.checked!==item.value;
+      const parts=staged?messages.filter(message=>message!=="Not owned in applied save"):[...messages];
+      if(staged)parts.push(input.checked?"Pending addition":"Pending removal");
+      note.textContent=input.title=parts.join(" · ");
+    };
+    input.addEventListener("change",updateNote);
+    updateNote();
     control.append(label, input, note);
     return {control, input, item};
   }
@@ -4616,6 +4795,9 @@ function pendingDetails(c) {
   }
   if(item.mode==="character" && item.actionLabels?.[value])
     return {title,change:item.actionLabels[value]+(item.vest?" · Changes saved outfit or inventory":"")};
+  if(item.mode==="weapon_discovery"){
+    return {title,change:value?"Add to weapon compendium":"Remove from weapon compendium"};
+  }
   if(item.mode==="variant_owner"){
     const operation=value?"Not owned → Owned":"Owned → Removed";
     const notes=[operation];
@@ -4644,6 +4826,11 @@ function pendingDetails(c) {
     return ["money","dollars"].includes(item.unit) ? "$" + text : text;
   }
   const wallet=item.mode==="character" && item.unit==="money" && !c.error;
+  if(item.robberyHistory && item.linkedTotal && !c.error){
+    const difference=BigInt(value)-BigInt(item.value);
+    return {title,change:show(item.value)+" → "+show(value)+" · Total "+
+      (difference<0n?"−":"+")+show(String(difference<0n?-difference:difference))};
+  }
   return {title, change:show(item.value) + " → " + (c.error ? String(value) : show(value)) +
     (wallet?" · "+BigInt(value)+" whole dollars in "+item.label+"’s wallet. Linked cash totals update. Bank and savings stay unchanged.":"")};
 }
@@ -5052,7 +5239,7 @@ $("#saveFile").addEventListener("change", async () => {
     toast("Finish active edits before opening another save.",true);
     return;
   }
-  $("#selectedFile").textContent = file.name;
+  $("#selectedFile").textContent = file.name+" · Opening a working copy…";
   $("#openError").textContent = "";
   $("#openPanel").inert=true;
   try {
@@ -5065,7 +5252,10 @@ $("#saveFile").addEventListener("change", async () => {
     await openEditor();
   } catch (error) {
     $("#openError").textContent = file.name+" · "+error.message;
-  } finally { $("#openPanel").inert=false; }
+  } finally {
+    $("#openPanel").inert=false;
+    $("#selectedFile").textContent=file.name;
+  }
 });
 
 $("#sectionSelect").addEventListener("change", () => {

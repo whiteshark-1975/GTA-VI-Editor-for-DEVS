@@ -1,5 +1,7 @@
 """Per-hideout save counters and linked key loot, independent of inventory."""
 import json
+import math
+import re
 from pathlib import Path
 
 import featurelib as fl
@@ -107,12 +109,17 @@ SECTION = "0635cbd9"
 DISCOVERY_MODE = "gang_discovered"
 DISCOVERY_BASE = "ganglocationdiscovered"
 LABELS = {"goodsStolen": "Operation goods stolen", "encounters": "Encounters", "membersKilled": "Members killed"}
+TOTAL_LABELS = {"discovered": "Hideouts discovered", "cleared": "Hideouts cleared", "hits": "Successful hits",
+                "uniqueHits": "Unique hideouts hit", "itemsFound": "Key loot found"}
+HEADER_LABELS = LABELS | TOTAL_LABELS
+GANG_TOTAL_BASES = dict(gangs.PER_GANG)
 NAMES = {key: name for key, _, name, _ in gangs.GANGS}
 QUAL = {key: q for key, q, _, _ in gangs.GANGS}
 
 
 # The engine iterates qualifiers by hash, not by the numbered task slot.
 SLOT_KEYS = tuple(fl.h(f"enterprisetaskslot{i}") for i in range(1, 5))
+SLOT_ITEM_PATH = re.compile(r"/gang/([0-9a-f]{8})/slot/([1-4])/item")
 
 
 def field(label, key, value, kind="integer", **more):
@@ -124,18 +131,22 @@ def field(label, key, value, kind="integer", **more):
     return item
 
 
+def loot_name(owner, key, slot):
+    task = SITE_TASKS.get((owner, key))
+    known = TASKS[fl.hexid(owner)][task]["label"] if task else gangs.ITEM_LABELS.get(key)
+    known = LOOT_LABELS.get((fl.hexid(owner), key), known)
+    inferred = INFERRED.get((owner, key)) if not known else None
+    return known or inferred or f"Unidentified loot {slot}", bool(inferred)
+
+
 def slots(stats, owner):
     result = []
     for i, slot in enumerate(SLOT_KEYS, 1):
         key = stats.value(gangs.B_SLOT_ITEM, slot, owner)
         taken = stats.value(gangs.B_SLOT_TAKEN, slot, owner)
         if key and type(taken) is bool:
-            task = SITE_TASKS.get((owner, key & fl.M32))
-            known = TASKS[fl.hexid(owner)][task]["label"] if task else gangs.ITEM_LABELS.get(key & fl.M32)
-            known = LOOT_LABELS.get((fl.hexid(owner), key & fl.M32), known)
-            inferred = INFERRED.get((owner, key & fl.M32)) if not known else None
-            result.append(dict(slot=i, key=str(key), taken=taken, inferred=bool(inferred),
-                               name=known or inferred or f"Unidentified loot {i}"))
+            name, inferred = loot_name(owner, key & fl.M32, i)
+            result.append(dict(slot=i, key=str(key), taken=taken, inferred=inferred, name=name))
     return result
 
 
@@ -201,6 +212,82 @@ def clearance_issue(report):
     return ""
 
 
+def source_path(root, saved):
+    group = saved["group"]
+    nested = "$data/" if isinstance(root[group][savedit.K_VAL], dict) else ""
+    return f"/{fl.CODE}/{fl.key(fl.STATS)}/{group}/{savedit.K_VAL}/{nested}{saved['row']}"
+
+
+def slot_pair(stats, duplicates, owner, slot):
+    qualifier = SLOT_KEYS[slot - 1]
+    key_base, taken_base = gangs.B_SLOT_ITEM, gangs.B_SLOT_TAKEN
+    if any((base, qualifier, owner) in duplicates for base in (key_base, taken_base)):
+        return None
+    item = stats.row(key_base, qualifier, owner)
+    taken = stats.row(taken_base, qualifier, owner)
+    if (item and item["type"] == "u32" and type(item["value"]) is int and 0 <= item["value"] <= fl.M32
+            and taken and taken["type"] == "bool" and type(taken["value"]) is bool):
+        return item, taken
+    return None
+
+
+def slot_records(stats, duplicates, root, unique_stats, loc):
+    ident = loc["id"]
+    owner = int(ident, 16)
+    record_name = loc["mapName"] or loc["label"]
+    records = []
+    for slot in range(1, len(SLOT_KEYS) + 1):
+        pair = slot_pair(stats, duplicates, owner, slot) if unique_stats else None
+        path = f"{ident}/slot/{slot}/item"
+        if not pair:
+            records.append(dict(slot=slot, name="Unavailable", taken=None, inferred=False,
+                                item=field("Item key", path, None)))
+            continue
+        saved, flag = pair
+        key, taken = saved["value"], flag["value"]
+        name, inferred = loot_name(owner, key, slot) if key else ("Empty", False)
+        item = field("Item key", path, key, gameType="u32", expected=[ident, slot, key, taken],
+                     sourcePath=source_path(root, saved), recordName=f"{record_name} · Slot {slot}",
+                     readOnly=taken)
+        if taken:
+            item["hint"] = "Uncheck Taken and apply that change before editing this item key."
+        records.append(dict(slot=slot, name=name, taken=taken, inferred=inferred, item=item))
+    return records
+
+
+def verified_total(stats, duplicates, base, qualifier, kind="int32"):
+    if (fl.h(base), fl.h(qualifier), fl.h(gangs.STORY)) in duplicates:
+        return None
+    saved = stats.row(base, qualifier, gangs.STORY)
+    if not saved or saved["type"] != kind:
+        return None
+    amount = saved["value"]
+    if kind == "int32" and type(amount) is int and 0 <= amount <= savedit.TYPE_RANGE[kind][1]:
+        return saved
+    if kind == "float" and type(amount) is float and math.isfinite(amount):
+        return saved
+    return None
+
+
+def verified_clearance_progress(stats, duplicates):
+    return (verified_total(stats, duplicates, *checklist.OVERALL, "float") is not None and
+            all(verified_total(stats, duplicates, checklist.TP, line["qual"], "float")
+                for line in checklist.LINES))
+
+
+def header_field(stats, duplicates, root, unique_stats, tab, key, label):
+    base = GANG_TOTAL_BASES[key]
+    saved = verified_total(stats, duplicates, base, QUAL[tab]) if unique_stats else None
+    ready = saved and verified_total(stats, duplicates, base, gangs.ALL)
+    if ready and key == "cleared":
+        ready = verified_clearance_progress(stats, duplicates)
+    item = field(label, f"{tab}/{key}", saved["value"] if ready else None,
+                 unit="money" if key == "goodsStolen" else None, recordName=NAMES[tab])
+    if ready:
+        item.update(sourcePath=source_path(root, saved), expected=saved["value"])
+    return item
+
+
 def discovery_field(stats, duplicates, root, loc):
     owner = int(loc["id"], 16)
     if (fl.h(DISCOVERY_BASE), 0, owner) in duplicates:
@@ -208,13 +295,10 @@ def discovery_field(stats, duplicates, root, loc):
     saved = stats.row(DISCOVERY_BASE, 0, owner)
     if not saved or saved["type"] != "bool" or type(saved["value"]) is not bool:
         return None
-    group = saved["group"]
-    nested = "$data/" if isinstance(root[group][savedit.K_VAL], dict) else ""
-    source_path = f"/{fl.CODE}/{fl.key(fl.STATS)}/{group}/{savedit.K_VAL}/{nested}{saved['row']}"
     return dict(label="Discovered (saved flag)", type="boolean", value=saved["value"], section=SECTION,
                 mapDiscovered=None if loc["mapFlags"] is None else bool(int(loc["mapFlags"],16) & gangs.FS_DISCOVERED),
                 operationDiscovered=loc["enterprise"]["discovered"] if loc["enterprise"] else None,
-                mode=DISCOVERY_MODE, path=f"/gang/{loc['id']}/discovered", sourcePath=source_path,
+                mode=DISCOVERY_MODE, path=f"/gang/{loc['id']}/discovered", sourcePath=source_path(root, saved),
                 expected=[loc["id"], saved["value"]])
 
 
@@ -229,9 +313,11 @@ def page(data, tab):
     unique_stats = sum(entry[0] == fl.STATS for entry in save.ents) == 1
     tasks = task_rows(save)
     gang = next(g for g in report["gangs"] if g["key"] == tab)
-    counters = [field(label, tab + "/" + key, gang["counters"][key],
-                      unit="money" if key == "goodsStolen" else None) for key, label in LABELS.items()]
+    counters = [header_field(stats, duplicates, root, unique_stats, tab, key, label)
+                for key, label in LABELS.items()]
     header = dict(label=gang["name"], description="Gang stats", sectionName="Gangs", values=counters)
+    header["gangTotals"] = [header_field(stats, duplicates, root, unique_stats, tab, key, label)
+                            for key, label in TOTAL_LABELS.items()]
     header["clearanceIssue"] = clearance_issue(report)
     rows = []
     for loc in report["locations"]:
@@ -254,7 +340,8 @@ def page(data, tab):
                 values.append(discovered)
         row = dict(label=loc["mapName"] or loc["label"], description=gang["name"], sectionName=gang["name"],
                    master=hideout_control(loc, loot, task_table),
-                   taskRows=task_table, valueLabel=" ".join(titles + [x["name"] for x in loot]), values=values)
+                   taskRows=task_table, valueLabel=" ".join(titles + [x["name"] for x in loot]), values=values,
+                   slotRecords=slot_records(stats, duplicates, root, unique_stats, loc))
         if ident in PHOTOS["sites"]:
             row["photo"] = PHOTOS["sites"][ident]
         if ident == BONUS:
@@ -357,11 +444,56 @@ def patch_hideout(save, loc, cleared, progress, error):
             save.set_text(section, text)
 
 
+def update_slot(editor, save, report, stats, path, match, value, expected, error):
+    from category_views import duplicate_stat_keys
+
+    ident, slot_text = match.groups()
+    owner, slot = int(ident, 16), int(slot_text)
+    matches = [loc for loc in report["locations"] if loc["id"] == ident and visible(loc) and loc["gang"]]
+    if len(matches) != 1 or sum(entry[0] == fl.STATS for entry in save.ents) != 1:
+        raise error("not_editable", "This path does not match a unique saved hideout slot.")
+    duplicates = duplicate_stat_keys(stats)
+    pair = slot_pair(stats, duplicates, owner, slot)
+    if not pair:
+        raise error("not_editable", "The item key or its paired Taken flag is missing or ambiguous.")
+    current, taken = (record["value"] for record in pair)
+    if (type(expected) is not list or [type(value) for value in expected] != [str, int, int, bool]
+            or expected != [ident, slot, current, taken]):
+        raise error("stale_field", "Reload the hideout to check the item key and Taken flag.")
+    if type(value) not in (str, int) or re.fullmatch(r"[0-9]+", str(value)) is None:
+        raise error("bad_value", "Enter an unsigned whole number.")
+    if len(str(value)) > 10 or int(value) > fl.M32:
+        raise error("out_of_range", "Enter an item key from 0 to 4294967295.")
+    new = int(value)
+    if current == new:
+        return {"changed": False, "value": new}
+    if taken:
+        raise error("not_editable", "Uncheck Taken and apply that change before editing this item key.")
+    loc = matches[0]
+    label = (loc["mapName"] or loc["label"]) + f" · Slot {slot} · Item key"
+    if not stats.set(gangs.B_SLOT_ITEM, SLOT_KEYS[slot - 1], new, label, owner):
+        raise error("not_editable", "Missing saved item key.")
+    text, log = stats.apply()
+    if len(log) != 1:
+        raise error("write_failed", "Unexpected change while writing the item key.")
+    save.set_text(fl.STATS, text)
+    built = save.build()
+    verified = fl.Stats(fl.Save(built).text(fl.STATS))
+    after = slot_pair(verified, duplicate_stat_keys(verified), owner, slot)
+    if not after or after[0]["value"] != new or after[1]["value"] is not taken:
+        raise error("write_failed", "The item key or its paired Taken flag could not be verified.")
+    editor._commit(built, SECTION, path, label, current, new)
+    return {"changed": True, "value": new, "history": editor._history[-1]}
+
+
 def update(editor, section, path, value, expected, error):
     data = editor.working_path.read_bytes()
     report = gangs.read(data)
     save = fl.Save(data)
     stats = fl.Stats(save.text(fl.STATS))
+    slot_match = SLOT_ITEM_PATH.fullmatch(path) if section == SECTION else None
+    if slot_match:
+        return update_slot(editor, save, report, stats, path, slot_match, value, expected, error)
     parts = path.split("/")
     task_edit = section == ENTERPRISES and len(parts) == 5
     if parts[:2] != ["", "gang"] or not (task_edit or (section == SECTION and len(parts) == 4)):
@@ -369,6 +501,7 @@ def update(editor, section, path, value, expected, error):
     owner, key = parts[2], parts[-1]
     loc = next((x for x in report["locations"] if visible(x) and x["id"] == owner), None)
     changes = {}
+    cleared_total_edit = False
 
     def number(raw):
         if type(raw) not in (int, str):
@@ -465,14 +598,24 @@ def update(editor, section, path, value, expected, error):
         current = dict(cleared=loc["cleared"], count=loc["itemsFound"], taken=before,
                        progress=current["progress"])
         new["progress"] = progress
-    elif owner in QUAL and key in LABELS:
-        base = dict(gangs.GANG_STAT)[key]
-        current = stats.value(base, QUAL[owner])
+    elif owner in QUAL and key in HEADER_LABELS:
+        from category_views import duplicate_stat_keys
+
+        duplicates = duplicate_stat_keys(stats)
+        base = GANG_TOTAL_BASES[key]
+        saved = verified_total(stats, duplicates, base, QUAL[owner])
+        aggregate = verified_total(stats, duplicates, base, gangs.ALL)
+        if not saved or not aggregate or sum(entry[0] == fl.STATS for entry in save.ents) != 1:
+            raise error("not_editable", "The gang counter or its All gangs total could not be verified.")
+        cleared_total_edit = key == "cleared"
+        if cleared_total_edit and not verified_clearance_progress(stats, duplicates):
+            raise error("not_editable", "The linked checklist percentages could not be verified.")
+        current = saved["value"]
         check(current)
         new = number(value)
-        label = next(g["name"] for g in report["gangs"] if g["key"] == owner) + " / " + LABELS[key]
+        label = NAMES[owner] + " / " + HEADER_LABELS[key]
         changes[base, QUAL[owner], gangs.STORY] = new
-        adjust(base, gangs.ALL, new - current)
+        changes[base, gangs.ALL, gangs.STORY] = number(aggregate["value"] + new - current)
     elif loc and key in ("hits", "loot", "clear"):
         ident = int(owner, 16)
         label = loc["label"] + " / " + key
@@ -526,7 +669,7 @@ def update(editor, section, path, value, expected, error):
     for (base, qual, who), amount in changes.items():
         if not stats.set(base, qual, amount, label, who):
             raise error("not_editable", "Missing gang stat")
-    if key == "hideout" and cleared != loc["cleared"]:
+    if cleared_total_edit or (key == "hideout" and cleared != loc["cleared"]):
         total = stats.value("ganglocationscleared", gangs.ALL)
         if not stats.set("totalprogressmade", gangs.ALL, fl.pct32(total, gangs.OF), label) or checklist.refresh_overall(stats) is None:
             raise error("not_editable", "Missing checklist progress")
@@ -535,6 +678,9 @@ def update(editor, section, path, value, expected, error):
     verified = fl.Stats(fl.Save(built).text(fl.STATS))
     if any(verified.value(*k) != v for k, v in changes.items()):
         raise error("write_failed", "Gang stat verification failed")
+    if cleared_total_edit and any(not savedit._same("float", verified.value(*identity), stats.value(*identity))
+                                  for identity in (("totalprogressmade", gangs.ALL), checklist.OVERALL)):
+        raise error("write_failed", "Gang checklist verification failed.")
     if key == "hideout":
         result = gangs.read(built)
         after = next(x for x in result["locations"] if x["id"] == owner)

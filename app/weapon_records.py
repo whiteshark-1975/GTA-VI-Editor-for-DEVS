@@ -97,7 +97,10 @@ def linked_totals(editor, edited, identities, explicit, error):
     current=fl.Stats(edited)
     result=[]
     for base,q,owner,kind,_ in identities:
-        if owner not in (0x25350e5c,0xb3634b85) or base not in (fl.h("kills"),fl.h("heldduration"),fl.h("numconsumed")):
+        if owner not in (0x25350e5c,0xb3634b85):
+            continue
+        if base not in (fl.h("kills"),fl.h("heldduration"),fl.h("numconsumed")) and not (
+                base == fl.h("numpurchased") and kind == "u32"):
             continue
         owners=(fl.h(fl.STORY),0xb3634b85,0x25350e5c)
         if any((base,q,o) in duplicates for o in owners):

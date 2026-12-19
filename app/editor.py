@@ -81,9 +81,11 @@ import money_history
 import travel_history
 import region_visits
 import range_counters
+import studied_fields
 import combat_history
 import wanted_history
 import weapon_records  # noqa: E402
+import weapon_discovery
 import menu_counts  # noqa: E402
 import scan_records  # noqa: E402
 
@@ -889,6 +891,7 @@ class SaveEditor:
                     except featurelib.FeatureError:
                         continue  # Unknown for this character only.
             self._weapon_data_cache = dict(entries=entries, inventory=inventory,
+                discoverable=weapon_discovery.eligible(self._save),
                 states=weaponunlocks._lists(self._save)[0])
         cache = self._weapon_data_cache
         if category=="guns" and "setups" not in cache:
@@ -927,6 +930,12 @@ class SaveEditor:
             if tab == "melee":
                 group = "Menu records" if "standard" in entry["counts"] and name != "weaponspec_melee_baton_default" else "Additional records"
             record = category_views.row(label, group if category != "explosives" else "Explosives", entry["discovered"])
+            if q in cache["discoverable"]:
+                record["values"][0] = dict(label="Discovered", type="boolean", value=False, expected=False,
+                                           section=weapon_discovery.SECTION, mode=weapon_discovery.MODE,
+                                           path=f"/discover-weapon/{q:08x}", recordName=label)
+            elif entry["discovered"]:
+                record["values"][0]["hint"] = "Already discovered. This checkbox only adds missing discoveries."
             detail = variant_fields.base_detail(name)
             if detail:
                 record["description"] += " · " + detail
@@ -1792,6 +1801,7 @@ class SaveEditor:
             menu = gang_menu
         elif domain == "robberies" and not raw:
             menu, summary = robbery_menu, robbery_summary
+            menu[0]["robberyHistory"] = robbery_fields.history_rows(self._save)
         else:
             menu = [] if raw else menu_counts.progress(self, domain, subnav, choice, rows)
         menu_count = menu_counts.tab_size(domain, subnav, ANIMAL_PAGES) if subnav else menu_counts.TOTALS.get(domain)
@@ -1927,6 +1937,7 @@ class SaveEditor:
             item_photos.decorate(domain, subnav, menu)
         total = len(rows)
         offset = max(0, offset)
+        studied_counters = studied_fields.rows(self, domain, subnav, choice) if not raw else []
         return {
             "section": hash_value,
             "name": self.section_names.get(hash_value, f"Section {hash_value}"),
@@ -1948,6 +1959,7 @@ class SaveEditor:
             **({"gymActivity":gym_activity} if gym_activity else {}),
             **({"resprays":resprays} if resprays else {}),
             **({"shopCategories":shop_categories} if shop_categories is not None else {}),
+            **({"studiedCounters": studied_counters} if studied_counters else {}),
             "menu": menu,
             "offset": offset,
             "limit": limit,
@@ -2038,6 +2050,11 @@ class SaveEditor:
         expected: Any,
         mode: str | None = None,
     ) -> dict[str, Any]:
+        if mode == weapon_discovery.MODE:
+            try:
+                return weapon_discovery.update(self, hash_value, pointer, value, expected, EditorError)
+            except weapon_discovery.READ_ERRORS as exc:
+                raise EditorError("not_editable", "The saved weapon discovery could not be verified.") from exc
         if mode == region_visits.MODE:
             try:
                 return region_visits.update(self, hash_value, pointer, value, expected, EditorError)
@@ -2248,12 +2265,12 @@ class SaveEditor:
             if field is None or field["path"] != pointer or field["expected"] != expected:
                 raise EditorError("stale_field", "This animal statistic changed. Reload before editing.")
             expected = current
-        if mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE):
+        if mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE,studied_fields.MODE):
             lookup={"consumption_stat":consumption_records.control,"driving_stat":driving_records.control,"weapon_stat":weapon_records.control,
                     "game_stat":category_views.game_control,"shop_stat":shop_records.control,
                     "money_stat":money_history.control,"travel_stat":travel_history.control,"combat_stat":combat_history.control,
                     "wanted_stat":wanted_history.control,"kit_collected":category_views.kit_collected_control,
-                    range_counters.MODE:range_counters.control}[mode]
+                    range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control}[mode]
             field = lookup(self,pointer) if hash_value=="0635cbd9" else None
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
             if field and field.get("unit")=="ms" and type(field["value"]) is str:
@@ -2291,7 +2308,7 @@ class SaveEditor:
             new_value = self._coerce(value, current)
         elif mode == "travel_stat" and field["type"] == "number":
             new_value = travel_history.distance_value(value, EditorError)
-        elif mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE):
+        elif mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE,studied_fields.MODE):
             if field["type"]=="integer" and (type(value) not in (str,int) or not re.fullmatch(r"[0-9]{1,19}",str(value))):
                 raise EditorError("bad_value","Enter a nonnegative whole number.")
             if field["type"]=="boolean" and type(value) is not bool:
@@ -2388,7 +2405,8 @@ class SaveEditor:
             if mode in ("game_stat","driving_stat","weapon_stat","arcade_script","travel_stat") and type(new_value) is float:
                 replacement = format(new_value,".6f").encode("ascii")
             updated = featurelib.splice(text, start, end, replacement)
-            if mode in ("weapon_stat","consumption_stat") and not getattr(self,"_staging",False):
+            if (mode in ("weapon_stat","consumption_stat") or
+                    (mode=="money_stat" and field.get("purchaseCount"))) and not getattr(self,"_staging",False):
                 links=weapon_records.linked_totals(self,updated,[field["expected"]],set(),EditorError)
                 for linked,old,new in links:
                     a,b=self._locate(updated,linked.split("/")[1:])
@@ -2410,6 +2428,8 @@ class SaveEditor:
             label = field["label"]
         elif mode == range_counters.MODE:
             label = f"{field['recordName']} · {field['label']}"
+        elif mode == studied_fields.MODE:
+            label = field["recordName"] + " · Studied" if not field["recordName"].endswith(" studied") else field["recordName"]
         else:
             label = match["label"] if mode=="arcade_script" else self._named_field_label(hash_value, pointer) or self._label(tokens)
         self._commit(built, hash_value, pointer, label, current, new_value)

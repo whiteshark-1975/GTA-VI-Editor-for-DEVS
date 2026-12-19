@@ -12,6 +12,8 @@ import range_access
 import range_counters
 import range_awards
 import gangs
+import gang_fields
+import studied_fields
 import robbery_fields
 import card_world
 import card_inventory
@@ -255,6 +257,14 @@ def named_stats(save,group,specs):
 
 def robbery_counts(save):
     rf=robbery_fields
+    for row in rf.history_rows(save):
+        for field in row["values"]:
+            if field.get("readOnly") or not field.get("path"):
+                continue
+            value = str(field["value"])
+            if field.get("unit") == "money":
+                value = "$" + format(int(value), ",").replace(",", ".")
+            yield ("Robbery history", field["path"]), " · ".join((row["description"], row["label"], field["label"])), value
     stats=fl.Stats(save.text(fl.STATS))
     repeated=category_views.duplicate_stat_keys(stats)
     def amount(base,q):
@@ -303,7 +313,7 @@ def robbery_flags(save):
         yield ("Robbery flags",key),label,value
 
 
-def location_counters(save):
+def location_counters(save, gang_targets=None):
     """Keep location flags, gang summaries and stunt summaries independent."""
     stats=fl.Stats(save.text(fl.STATS))
     repeated=category_views.duplicate_stat_keys(stats)
@@ -319,8 +329,16 @@ def location_counters(save):
         for base,name,dtype in (("numfound","Discovered","int32"),("uniquestuntscompleted","Completed","int16"),
                                 ("stuntscompleted","Total runs","u32")):
             yield ("Stunt counters",q,base),label+" · "+name,checked(base,q,"story000",dtype)
-    labels=dict(discovered="Discovered",cleared="Cleared",hits="Hits",itemsFound="Key loot found",uniqueHits="Unique hits")
+    labels=gang_fields.HEADER_LABELS
     group_names={k:name for k,_,name,_ in gangs.GANGS}
+    if gang_targets is not None:
+        root=fl.payload(stats.txt,fl.STATS)
+        unique=sum(e[0]==fl.STATS for e in save.ents)==1
+        for tab,q in gang_fields.QUAL.items():
+            for key,label in labels.items():
+                item=gang_fields.header_field(stats,repeated,root,unique,tab,key,label)
+                if item.get("path"):
+                    gang_targets[q,gang_fields.GANG_TOTAL_BASES[key]]=(tab,item["path"])
     for q,title in [(gangs.ALL,"All gangs")]+[(q,name) for _,q,name,_ in gangs.GANGS]:
         for key,base in gangs.PER_GANG:
             if key in labels:
@@ -333,7 +351,27 @@ def location_counters(save):
         title=group_names[gang]+" · "+label
         for base,key,dtype in (("ganglocationdiscovered","discovered","bool"),("ganglocationcleared","cleared","bool"),
                                ("successfulhits","hits","int32"),("uniqueitemsfound","itemsFound","int32")):
-            yield ("Hideouts",owner,base),title+" · "+labels[key],checked(base,0,owner,dtype)
+            site_labels={"discovered":"Discovered","cleared":"Cleared","hits":"Hits","itemsFound":"Key loot found"}
+            yield ("Hideouts",owner,base),title+" · "+site_labels[key],checked(base,0,owner,dtype)
+        for slot in range(1,5):
+            pair=gang_fields.slot_pair(stats,repeated,owner,slot)
+            identity=("Loot slots",gang,owner,slot)
+            caption=f"{title} · Slot {slot}"
+            if not pair:
+                yield identity,caption,UNVERIFIED
+                continue
+            item,flag=pair
+            yield identity,caption,(item["value"],flag["value"])
+
+
+def describe_slot(owner,slot,pair):
+    key,taken=pair
+    name,inferred=gang_fields.loot_name(owner,key,slot) if key else ("Empty",False)
+    if inferred:
+        name+=" (inferred)"
+    if key or taken:
+        name+=" · "+("Taken" if taken else "Not taken")
+    return name
 
 
 def shooting(save):
@@ -924,6 +962,10 @@ def history_changes(editor,left,right,before,after,issues):
         for row in money_history.rows(view):
             yield dict(row, values=[field for field in row["values"] if not field.get("readOnly")])
 
+    def studied(view,raw):
+        for item in studied_fields.all_fields(view):
+            yield dict(label=item["studiedDomain"].title(),values=[item],tab=item["studiedTab"])
+
     def index(save,raw,reader):
         view=copy.copy(editor)
         view._save=save
@@ -947,16 +989,18 @@ def history_changes(editor,left,right,before,after,issues):
                     value="Yes" if n else "No"
                 elif v.get("unit")=="ms":
                     value=duration(int(n))
-                elif v.get("mode")=="money_stat":
+                elif v.get("mode")=="money_stat" and not v.get("purchaseCount"):
                     value="$"+format(int(n),",").replace(",",".")
                 elif v.get("mode")=="travel_stat" and v.get("unit")=="m":
                     value=f"{n} m"
                 else:
                     value=str(n)+("%" if v.get("unit")=="percent" else "")
-                records[key]=(label,value,v["path"],v["mode"],row.get("tab"))
+                records[key]=(label,value,v["path"],v["mode"],row.get("tab"),
+                              v.get("studiedDomain"),v.get("studiedChoice"))
         return records,skipped
 
-    for group,reader in (("Consumption",lambda view,_:consumption_records.rows(view)),
+    for group,reader in (("Discovery counters",studied),
+                         ("Consumption",lambda view,_:consumption_records.rows(view)),
                          ("Shops & venues",lambda view,_:shop_records.rows(view)),
                          ("Money history",money),
                          ("Travel",lambda view,_:travel_history.rows(view)),
@@ -974,8 +1018,10 @@ def history_changes(editor,left,right,before,after,issues):
                 previous=old.get(key)
                 if not record or not previous or record[1]==previous[1]:
                     continue
-                label,value,path,mode,tab=record
+                label,value,path,mode,tab,area,choice=record
                 change=dict(group=group,label=label,before=previous[1],after=value,target=path,control=mode)
+                if area:
+                    change.update(area=area,choice=choice)
                 if tab:
                     change["tab"]=tab
                 yield change
@@ -1037,9 +1083,12 @@ def compare(editor,before,after):
                 continue
             sets=[]
             unavailable={}
+            gang_targets={}
             for s,raw in ((left,before),(right,after)):
                 records={}
-                for key,label,value in read(raw if read in (base_weapons,weapon_variants,wallet_values,card_owners,character_values,training_values,gym_documents) else s):
+                source=raw if read in (base_weapons,weapon_variants,wallet_values,card_owners,character_values,training_values,gym_documents) else s
+                counters=location_counters(s,gang_targets) if read is location_counters and s is right else read(source)
+                for key,label,value in counters:
                     if key in records:
                         raise ValueError("Duplicate comparison key")
                     if value is UNVERIFIED:
@@ -1143,8 +1192,23 @@ def compare(editor,before,after):
                                           course=act.RANGE_LABELS[owner[len(venues[owner]):-len("range")]])
                     if key[0] in ("Ahol","1010"):
                         change["target"]=f"/collection/{key[1]:08x}"
+                    if key[0]=="Gang counters" and key[1:] in gang_targets:
+                        tab, target = gang_targets[key[1:]]
+                        change.update(tab=tab, target=target)
+                    if key[0]=="Loot slots":
+                        _,tab,owner,slot=key
+                        ident=fl.hexid(owner)
+                        change["before"]=describe_slot(owner,slot,change["before"])
+                        change["after"]=describe_slot(owner,slot,change["after"])
+                        if change["before"]==change["after"]:
+                            change["after"]+=" (different item key)"
+                        if ident!=gang_fields.BONUS or any(
+                                loc["id"]==ident and gang_fields.visible(loc) for loc in gangs.read(after)["locations"]):
+                            change.update(tab=tab,target=f"/gang/{ident}/slot/{slot}/item")
                     if key[0]=="Robbery totals":
                         change.update(tab=key[1],target=f"/robbery/{key[1]}/{key[2]}")
+                    if key[0]=="Robbery history":
+                        change.update(tab=robbery_fields.DETAIL_HOME,target=key[1])
                     if key[0]=="Robbery details":
                         change.update(tab=key[1],target=robbery_fields.detail_target(*key[1:]))
                     if key[0]=="Robbery counts":

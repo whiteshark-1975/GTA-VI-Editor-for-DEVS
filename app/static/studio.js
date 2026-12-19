@@ -1680,6 +1680,18 @@ function review(entries){
         locate({area:"activities",tab:"racing"});
         state.editGroup=c.item.raceGroup||null;
       });
+    if(c.item.lootKey && c.origin?.area==="gangs"){
+      node(line.firstElementChild,"small","Experimental slot ID edit · Leaves Taken, tasks and inventory unchanged.");
+      button(line,"Go to loot slot",()=>locate({area:"gangs",tab:c.origin.tab,query:c.item.siteName}));
+    }
+    if(c.item.mode==="studied_stat"){
+      node(line.firstElementChild,"small","Saved counter only · Individual discoveries stay unchanged.");
+      button(line,"Go to discovery counter",()=>locate({area:c.item.studiedDomain,tab:c.item.studiedTab,choice:c.item.studiedChoice}));
+    }
+    if(c.item.gangSummary && c.origin?.area==="gangs"){
+      node(line.firstElementChild,"small","Gang total · Also adjusts All gangs. Individual hideouts stay unchanged.");
+      button(line,"Go to gang total",()=>locate({area:"gangs",tab:c.origin.tab}));
+    }
     if(c.item.hideoutLoot && c.origin?.area==="gangs")
       button(line,"Go to hideout",()=>locate({area:"gangs",tab:c.origin.tab}));
     if(c.item.mode==="gang_discovered" && c.origin?.area==="gangs"){
@@ -1834,6 +1846,9 @@ function progressComparison(data,options){
       "Drone routes":["Open route",{area:"activities",tab:"top-fun-drones"},"game_stat"],
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
+      "Gang counters":["Open gang total",{area:"gangs",tab:entry.tab},"gang"],
+      "Discovery counters":["Open discovery counter",{area:entry.area,tab:entry.tab,choice:entry.choice},"studied_stat"],
+      "Loot slots":["Open loot slot",{area:"gangs",tab:entry.tab},"gang"],
       "Range medal counters":["Open saved counter",{area:"activities",tab:"shooting-ranges",choice:entry.venue},"range_counter"],
       "Range access counters":["Open saved counter",{area:"activities",tab:"shooting-ranges",choice:entry.venue},"range_counter"],
       "Shooting courses":[{highestmedal:"Open medal",bestscore:"Open best",timescompleted:"Open finishes",unlocked:"Open access"}[entry.control],
@@ -1845,6 +1860,7 @@ function progressComparison(data,options){
       Ahol:["Open artwork",{area:"collections",tab:"ahol-street-art",query:entry.label},"collection"],
       "1010":["Open mural",{area:"collections",tab:"1010-murals",query:entry.label},"collection"],
       "Robbery totals":["Open total",{area:"robberies",tab:entry.tab},"robbery"],
+      "Robbery history":["Open counter",{area:"robberies",tab:entry.tab},"robbery"],
       "Robbery details":["Open detail",{area:"robberies",tab:entry.tab},"robbery"],
       "Robbery counts":["Open counter",{area:"robberies",tab:entry.tab},"robbery"],
       Cards:["Open card",{area:"collections",tab:"collectible-cards",query},"card","found"],
@@ -2772,7 +2788,7 @@ function cardHunt(parent,track){
           }
           else if(!c.pin)node(text,"small",atlas.length?"No matching map pin":"Map unavailable");
           else{
-            if(c.pin.sites?.length>1)node(text,"small","2 sites · choose on the map");
+            if(c.pin.sites?.length>1)node(text,"small",c.pin.sites.length+" sites · choose on the map");
             const go=button(item,c.pin.pickupVerified?"Recorded pickup location":"Reported location",()=>{
               shortlistMap(go,{card:c.pin.id});
             });
@@ -3112,6 +3128,12 @@ globalThis.linkVehicleSpot=(parent,row)=>{
   }).catch(()=>{});
 };
 const marks={"Cars":"◆","Cards":"▣","Hideouts":"▲","Stunt jumps":"★","BASE jumps":"▼","Race challenges":"⚑","Garages":"⌂","Landmarks":"●","Sculptures":"✦","Curiosities":"⬟","Peewees Billboards":"▤"};
+const cardEvidence={
+  high:["High","#62df91"],medium:["Medium","#ffe16b"],low:["Low","#ff983e"],unknown:["Unverified","#aab5c5"]
+};
+function siteEvidence(site){
+  return cardEvidence[site.confidence]||cardEvidence.unknown;
+}
 function atlas(data,tool,options){
   const target=data.find(p=>p.id===(options.card||options.vehicle));
   if(options.shortlist){
@@ -3128,13 +3150,21 @@ function atlas(data,tool,options){
     pin.site=site;
     pin.x=site.x;pin.y=site.y;pin.photo=site.photo;
     pin.pickupVerified=site.pickupVerified===true;
+    pin.confidence=site.confidence;
   }
-  for(const pin of data)if(pin.group==="Cards"&&pin.sites?.length===2){
+  for(const pin of data)if(pin.group==="Cards"&&pin.sites?.length>1){
     const id=routeMemory.sites.get(stopKey(pin));
     setSite(pin,pin.sites.find(s=>s.id===id)||pin.sites[0]);
   }
-  const siteNote=p=>p.site?" · Site "+(p.sites.indexOf(p.site)+1)+"/2 · "+
-    (p.pickupVerified?"Recorded pickup":"Reported")+" · X "+p.x+" / Y "+p.y:"";
+  const siteNote=p=>p.group==="Cards"?(p.site?" · Site "+(p.sites.indexOf(p.site)+1)+"/"+p.sites.length:"")+" · "+
+    (p.pickupVerified?"Recorded pickup":"Reported")+" · Location confidence "+siteEvidence(p)[0]+" · X "+p.x+" / Y "+p.y:"";
+  // Keep the checklist and route keyed by card. Only the map expands alternate sites.
+  const points=()=>routeOnly?filtered:filtered.flatMap(pin=>pin.site?
+    pin.sites.map(s=>s===pin.site?pin:{...pin,...s,id:s.id,site:s,card:pin}):pin);
+  function cardTotals(rows){
+    const sites=rows.reduce((n,p)=>n+(p.sites?.length||1),0);
+    return rows.length+(rows.length===1?" card":" cards")+" · "+sites+(sites===1?" site":" sites");
+  }
   let routeOnly=false;
   const lootCache=new Map();
   async function showLoot(pin,box){
@@ -3242,6 +3272,15 @@ function atlas(data,tool,options){
   const side=node(frame,"div","","map-side");
   const layers=node(side,"div","","map-layers");
   if(options.shortlist)layers.hidden=true;
+  const confidenceKey=node(side,"details","","card-confidence-key");
+  node(confidenceKey,"summary","Card location confidence");
+  node(confidenceKey,"small","The dot rates the location. The ring shows your save progress.");
+  for(const [key,reason] of Object.entries({high:"Repeated pickups",medium:"One matched pickup",low:"Reported site",unknown:"Unverified or conflicting"})){
+    const [label,tint]=cardEvidence[key];
+    const legendLine=node(confidenceKey,"small");
+    node(legendLine,"strong","● "+label).style.color=tint;
+    legendLine.append(" · "+reason);
+  }
   const variants=pins=>new Set(pins.filter(p=>p.group==="Cars"&&p.done===false).map(p=>p.tab+"|"+p.label)).size;
   const top=row(layers);
   button(top,"Show all",()=>isolate("",false));
@@ -3343,10 +3382,10 @@ function atlas(data,tool,options){
     if(images.size>220)for(const k of [...images.keys()].slice(0,80))images.delete(k);
     let visible=0;
     const cells=new Map();
-    for(const p of filtered){
+    for(const p of points()){
       const [x,y]=xy(p);if(x<0||x>w||y<0||y>h)continue;
       visible++;
-      const key=scale<.32&&!routeOnly?Math.floor(x/43)+","+Math.floor(y/43):p.id;
+      const key=scale<.32&&!routeOnly?Math.floor(x/43)+","+Math.floor(y/43):(p.site?.id||p.id);
       if(!cells.has(key))cells.set(key,{items:[],x:0,y:0});
       const cell=cells.get(key);cell.items.push(p);cell.x+=x;cell.y+=y;
     }
@@ -3367,6 +3406,7 @@ function atlas(data,tool,options){
       ctx.strokeStyle=shade;ctx.lineWidth=2;ctx.stroke();
       ctx.fillStyle=shade;ctx.font=n>1?"bold 12px Segoe UI":"bold 14px Segoe UI Symbol";
       ctx.fillText(n>1?String(n):marks[items[0].group]||"●",x,y);
+      if(n===1 && items[0].group==="Cards" && !routeOnly)confidenceDot(items[0],x,y);
     }
     if(route.size&&routeOnly){
       const path=filtered.filter(p=>p.done===false);
@@ -3381,6 +3421,7 @@ function atlas(data,tool,options){
         ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fillStyle="#101b32";ctx.fill();
         ctx.strokeStyle=color(p);ctx.lineWidth=2;ctx.stroke();
         ctx.fillStyle="white";ctx.fillText(String(stopNumbers.get(p)),x,y);
+        if(p.group==="Cards")confidenceDot(p,x,y);
       });
     }
     recover.hidden=visible>0||!filtered.length;
@@ -3388,8 +3429,13 @@ function atlas(data,tool,options){
       const [x,y]=xy(selected);ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.strokeStyle="white";ctx.lineWidth=3;ctx.stroke();
     }
   }
+  function confidenceDot(p,x,y){
+    ctx.beginPath();ctx.arc(x+10,y-10,5,0,Math.PI*2);
+    ctx.fillStyle=siteEvidence(p)[1];ctx.fill();
+    ctx.strokeStyle="#091827";ctx.lineWidth=1.5;ctx.stroke();
+  }
   function fit(){
-    const basis=filtered;
+    const basis=points();
     if(!basis.length){redraw();return;}
     const xs=basis.map(p=>p.x),ys=basis.map(p=>p.y);
     cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2;
@@ -3421,6 +3467,11 @@ function atlas(data,tool,options){
     if(options.shortlist&&route.has(id))node(popup,"small","In My route · Open Leonida map to review your stops.");
   }
   function choose(p,focus){
+    if(p?.card){
+      routeMemory.sites.set(stopKey(p.card),p.site.id);
+      setSite(p.card,p.site);
+      p=p.card;
+    }
     if(p){filteredPin=undefined;notice.hidden=true;}
     selected=p;popup.replaceChildren();
     for(const [i,b] of [...list.querySelectorAll("button")].entries()){
@@ -3443,10 +3494,17 @@ function atlas(data,tool,options){
     const detail=stage?p.detail.split(" · ").filter(s=>!["Discovered","Jumped","Landed"].includes(s)).join(" · "):p.detail;
     node(popup,"p",[p.group,stage||(p.done===true?doneLabel:p.done===false?"Open":"Unknown"),detail].filter(Boolean).join(" · "));
     if(p.group==="Cards"){
-      node(popup,"p",p.pickupVerified?"Location matched to a recorded pickup":"Reported location");
+      const location=p.site||p;
+      const [level,tint]=siteEvidence(location);
+      const confidence=node(popup,"p","● "+level+" location confidence","card-confidence");
+      confidence.style.color=tint;
+      confidence.dataset.level=location.confidence||"unknown";
+      const observed=location.observations;
+      const source=p.pickupVerified?"Location matched to a recorded pickup":"Reported location";
+      node(popup,"small",source+(Number.isInteger(observed)?" · "+observed+" confirmed pickup"+(observed===1?"":"s"):""));
       if(p.site){
         const switcher=select(popup,"Card location",p.sites.map((s,i)=>[s.id,"Site "+(i+1)+" · "+
-          (s.pickupVerified?"Recorded":"Reported")+" · "+Math.round(s.x)+", "+Math.round(s.y)]),()=>{
+          (s.pickupVerified?"Recorded":"Reported")+" · "+siteEvidence(s)[0]+" · "+Math.round(s.x)+", "+Math.round(s.y)]),()=>{
           const site=p.sites.find(s=>s.id===switcher.value);
           if(!site)return;
           routeMemory.sites.set(stopKey(p),site.id);
@@ -3456,7 +3514,7 @@ function atlas(data,tool,options){
         });
         switcher.classList.add("card-site");
         switcher.value=p.site.id;
-        node(popup,"small",(p.siteUncertain?"Both sites have been seen in different saves. Neither is confirmed for this save. ":"")+
+        node(popup,"small",(p.siteUncertain?"The location in this save is uncertain. ":"")+
           "Your route uses the selected site.");
       }
     }
@@ -3519,6 +3577,7 @@ function atlas(data,tool,options){
   }
   function filter(){
     notice.hidden=true;filteredPin=undefined;
+    confidenceKey.hidden=!(options.card || group.value==="Cards");
     const term=input.value.trim().toLowerCase();
     team.hidden=options.shortlist||group.value!=="Cards";
     layerMenu();
@@ -3559,7 +3618,7 @@ function atlas(data,tool,options){
       if(hideCompleted)filtered=filtered.filter(p=>p.done!==true);
     }
     syncTools();
-    count.textContent=group.value==="Cars"&&!routeOnly?
+    count.textContent=cards&&!routeOnly?cardTotals(filtered):group.value==="Cars"&&!routeOnly?
       remaining+(remaining===1?" spot":" spots")+" left · "+variants(scope)+(variants(scope)===1?" variant":" variants")+" left":filtered.length+" / "+(stunt&&!routeOnly?scope.length:data.length)+(data.length===1?" pin":" pins");
     empty.replaceChildren();
     empty.hidden=!!filtered.length;
@@ -3583,8 +3642,9 @@ function atlas(data,tool,options){
       if(!routeOnly&&p.group!==lastGroup){
         lastGroup=p.group;
         const section=node(list,"details","","atlas-section");
-        const size=filtered.filter(x=>x.group===p.group).length;
-        node(section,"summary",marks[p.group]+"  "+p.group+" · "+size+(size===1?" spot":" spots"),"pin-heading");
+        const bucket=filtered.filter(x=>x.group===p.group);
+        const total=p.group==="Cards"?cardTotals(bucket):bucket.length+(bucket.length===1?" spot":" spots");
+        node(section,"summary",marks[p.group]+"  "+p.group+" · "+total,"pin-heading");
         section.open=!!term||!!group.value||!closed.has(p.group);
         section.ontoggle=()=>{
           if(section.isConnected&&!term&&!group.value){
@@ -3595,6 +3655,15 @@ function atlas(data,tool,options){
       }
       const b=button(holder,(routeOnly?stopNumbers.get(p)+". ":"")+p.label,()=>choose(p,true));
       b.style.borderLeft="3px solid "+color(p);
+      if(p.group==="Cards"&&!routeOnly){
+        const locations=p.sites||[p];
+        const evidence=node(b,"small","","card-location-grades");
+        locations.forEach((site,i)=>{
+          const [label,tint]=siteEvidence(site);
+          const caption=locations.length>1?"Site "+(i+1):"Location";
+          node(evidence,"span",caption+" · "+label).style.color=tint;
+        });
+      }
       node(b,"small",stuntStatus(p)||p.group+" · "+(isPending(p)?"Pending · open":p.done===true?(p.group==="Cars"?"Discovered":p.group==="Cards"?(p.sold?"Sold":"Found"):"Complete"):p.done===false?"Open":"Unknown"));
     }
     fit();
@@ -3622,6 +3691,8 @@ function atlas(data,tool,options){
     drag=null;
   };
   function resize(){
+    const dock=window.matchMedia("(max-width:850px)").matches?frame:view;
+    if(popup.parentNode!==dock)dock.append(popup);
     w=view.clientWidth;h=view.clientHeight;
     const ratio=window.devicePixelRatio||1;
     canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);redraw();

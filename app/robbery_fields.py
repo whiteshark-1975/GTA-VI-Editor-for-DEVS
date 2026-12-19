@@ -39,6 +39,25 @@ COMBINED_DETAILS = {
     "hold-ups": ("Hold-ups", "holdupsrobbery"),
     "smash-and-grabs": ("Smash and grabs", "smashngrabsrobbery"),
 }
+HISTORY_OWNERS = {
+    "total": (fl.STORY, "Total"), "jason": ("charjason", "Jason"),
+    "lucia": ("charlucia", "Lucia"), "partner": ("withpartner", "With partner"),
+}
+HISTORY_SPECS = {
+    "shops": ("Shop robberies", "Robberies", "robbed", "shop", "u32"),
+    "clean": ("Clean robberies", "Robberies", "robbed", "clean", "u32"),
+    "bank-vaults": ("Bank vault robberies", "Robberies", "bankvaultrobbed", 0, "u32"),
+    **{f"county-{county}": (f"{county.title()} County", "Robberies by county", "robbed",
+                           f"region_{county}_county", "u32")
+       for county in ("kelly", "leonard", "lummox", "mariana", "vicedale")},
+    "hold-ups": ("Completed hold-ups", "Hold-ups", "holdups", 0, "u32"),
+    "attempted-hold-ups": ("Attempted hold-ups", "Hold-ups", "attemptedholdups", 0, "u32"),
+    "cash-all": ("All hold-up cash", "Hold-up cash", "holdupcash", 0, "int32"),
+    "cash-civilian": ("Civilian hold-up cash", "Hold-up cash", "holdupcash", "civilian", "int32"),
+    "cash-criminal": ("Criminal hold-up cash", "Hold-up cash", "holdupcash", "criminal", "int32"),
+    "cash-law": ("Law enforcement hold-up cash", "Hold-up cash", "holdupcash", "law", "int32"),
+}
+PERSONAL_OWNERS = {"jason", "lucia"}
 
 
 def location_details():
@@ -120,6 +139,163 @@ def detail_counters(tab, group):
 
 def detail_target(tab, group, base):
     return f"/robbery/{tab}/details/{group}/{base}"
+
+
+def _stat_path(root, record):
+    group = record["group"]
+    nested = "$data/" if isinstance(root[group][fl.savedit.K_VAL], dict) else ""
+    return f"/{fl.CODE}/{fl.key(fl.STATS)}/{group}/{fl.savedit.K_VAL}/{nested}{record['row']}"
+
+
+def _history_stat(stats, duplicates, base, qualifier, owner, kind):
+    identity = tuple(fl.h(part) for part in (base, qualifier, owner))
+    if identity in duplicates:
+        return None
+    saved = stats.row(*identity)
+    if (saved and saved["type"] == kind and type(saved["value"]) is int
+            and 0 <= saved["value"] <= fl.savedit.TYPE_RANGE[kind][1]):
+        return saved
+    return None
+
+
+def _history_field(stats, duplicates, root, record, who):
+    name, _, base, qualifier, kind = HISTORY_SPECS[record]
+    owner, label = HISTORY_OWNERS[who]
+    saved = _history_stat(stats, duplicates, base, qualifier, owner, kind)
+    if saved is None:
+        return None
+    identity = [fl.h(part) for part in (base, qualifier, owner)]
+    item = dict(label=label, recordName=name, type="integer", value=saved["value"], gameType=kind,
+                unit="money" if base == "holdupcash" else "", mode="robbery", section="940e954d",
+                path=f"/robbery/history/{record}/{who}", sourcePath=_stat_path(root, saved),
+                expected=[*identity, kind, str(saved["value"])], robberyHistory=True, robberyDetail=True)
+    if who in PERSONAL_OWNERS:
+        try:
+            if _history_linked_total(stats, duplicates, base, qualifier, kind, saved):
+                item["linkedTotal"] = True
+        except fl.FeatureError:
+            item.update(readOnly=True, hint="The shared robbery totals are missing, ambiguous or unsupported.")
+    return item
+
+
+def history_rows(save):
+    """Verified robbery activity counters, independent of mapped location records."""
+    if sum(entry[0] == fl.STATS for entry in save.ents) != 1:
+        return []
+    stats = fl.Stats(save.text(fl.STATS))
+    duplicates = category_views.duplicate_stat_keys(stats)
+    root = fl.payload(stats.txt, fl.STATS)
+    rows = []
+    for record, (label, group, *_spec) in HISTORY_SPECS.items():
+        values = [item for owner in HISTORY_OWNERS
+                  if (item := _history_field(stats, duplicates, root, record, owner)) is not None]
+        if values:
+            rows.append(dict(label=label, description=group, sectionName="Robbery history",
+                             robberyHistory=True, values=values))
+    return rows
+
+
+def check_history_batch(save, changes, error):
+    """Reject explicit writes that compete with the same linked history total."""
+    history = [c for c in changes if c.get("mode") == "robbery" and c["path"].startswith("/robbery/history/")]
+    if not history or len(changes) < 2:
+        return
+    fields = [v for row in history_rows(save) for v in row["values"]]
+    by_path = {v["path"]: v for v in fields}
+    by_source = {v["sourcePath"]: v for v in fields}
+    selected = defaultdict(dict)
+    for change in changes:
+        raw = change.get("mode") is None
+        path = change["path"]
+        if raw:
+            prefix, _, index = path.rpartition("/")
+            try:
+                if not index.isdecimal() or int(change["section"], 16) & fl.M32 != fl.STATS:
+                    continue
+                field = by_source.get(f"{prefix}/{int(index)}")
+            except ValueError:
+                continue
+        else:
+            field = by_path.get(path) if change.get("mode") == "robbery" else None
+        if not field:
+            continue
+        record, owner = field["path"].split("/")[-2:]
+        previous = selected[record]
+        if owner in previous:
+            raise error("bad_request", "This robbery history counter has multiple edits. Choose one value.")
+        previous[owner] = raw
+    for owners in selected.values():
+        if "total" in owners and PERSONAL_OWNERS.intersection(owners):
+            raise error("bad_request", "Apply an explicit robbery Total separately from character edits to that record.")
+        if PERSONAL_OWNERS <= owners.keys() and owners["jason"] != owners["lucia"]:
+            raise error("bad_request", "Apply raw robbery history edits separately from linked character counters.")
+
+
+def _history_linked_total(stats, duplicates, base, qualifier, kind, current):
+    owners = tuple(HISTORY_OWNERS[key][0] for key in ("total", "jason", "lucia"))
+    identities = [(fl.h(base), fl.h(qualifier), fl.h(owner)) for owner in owners]
+    if any(key in duplicates for key in identities):
+        raise fl.FeatureError("layout_changed", "The shared robbery totals are ambiguous.")
+    if any(stats.row(*key) is None for key in identities):
+        return None
+    entries = [_history_stat(stats, duplicates, *key, kind) for key in identities]
+    if any(entry is None for entry in entries):
+        raise fl.FeatureError("layout_changed", "The shared robbery totals have unsupported values or types.")
+    total, jason, lucia = entries
+    if (total["group"] == jason["group"] == lucia["group"] == current["group"]
+            and total["owner"] == 0 and {jason["owner"], lucia["owner"]} == {1, 2}
+            and total["value"] == jason["value"] + lucia["value"]):
+        return total
+    return None
+
+
+def _update_history(editor, save, path, record, who, value, expected, error):
+    if record not in HISTORY_SPECS or who not in HISTORY_OWNERS:
+        raise error("not_editable", "Unknown robbery history counter.")
+    if sum(entry[0] == fl.STATS for entry in save.ents) != 1:
+        raise error("not_editable", "Missing or ambiguous robbery Stats section.")
+    stats = fl.Stats(save.text(fl.STATS))
+    duplicates = category_views.duplicate_stat_keys(stats)
+    root = fl.payload(stats.txt, fl.STATS)
+    item = _history_field(stats, duplicates, root, record, who)
+    if item is None or item.get("readOnly"):
+        raise error("not_editable", "Missing or ambiguous robbery history counter.")
+    if (type(expected) is not list or [type(value) for value in expected] != [int, int, int, str, str]
+            or expected != item["expected"]):
+        raise error("stale_field", "Reload robbery history before editing this counter.")
+    if type(value) not in (str, int):
+        raise error("bad_value", "Use a whole number.")
+    current = item["value"]
+    new = editor._coerce(value, current)
+    label, _, base, qualifier, kind = HISTORY_SPECS[record]
+    limit = fl.savedit.TYPE_RANGE[kind][1]
+    if not 0 <= new <= limit:
+        raise error("bad_value", f"Enter a counter from 0 to {limit}.")
+    if new == current:
+        return {"changed": False, "value": current}
+    owner, column = HISTORY_OWNERS[who]
+    label = f"{label} · {column}"
+    saved = stats.row(base, qualifier, owner)
+    scheduled = {(saved["group"], saved["row"]): new}
+    verified = {(base, qualifier, owner): new}
+    if item.get("linkedTotal"):
+        total = stats.row(base, qualifier, fl.STORY)
+        new_total = total["value"] + new - current
+        if not 0 <= new_total <= limit:
+            raise error("bad_value", f"The linked Total must remain from 0 to {limit}.")
+        scheduled[(total["group"], total["row"])] = new_total
+        verified[(base, qualifier, fl.STORY)] = new_total
+    stats.set(base, qualifier, new, label, owner)
+    text, log = stats.apply()
+    if len(log) != len(scheduled) or {(v["group"], v["row"]): v["to"] for v in log} != scheduled:
+        raise error("write_failed", "Robbery history changed unexpected counters.")
+    save.set_text(fl.STATS, text)
+    built = save.build()
+    after = fl.Stats(fl.Save(built).text(fl.STATS))
+    if any(after.value(*identity) != amount for identity, amount in verified.items()):
+        raise error("write_failed", "Robbery history verification failed.")
+    editor._commit(built, "940e954d", path, label, current, new)
+    return {"changed": True, "value": new, "history": editor._history[-1]}
 
 
 def review_counts(raw, stats):
@@ -253,6 +429,9 @@ def fields(save, tab):
 
 def update(editor, section, path, value, expected, error):
     parts = path.split("/")
+    if section == "940e954d" and len(parts) == 5 and parts[:3] == ["", "robbery", "history"]:
+        save = fl.Save(editor.working_path.read_bytes())
+        return _update_history(editor, save, path, parts[3], parts[4], value, expected, error)
     if section != "940e954d" or len(parts) < 4 or parts[2] not in PAGES:
         raise error("bad_value", "Invalid robbery field")
     tab = parts[2]

@@ -10,6 +10,7 @@ from datetime import datetime
 from uuid import uuid4
 import os, sys
 import socket
+import io
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer as BaseHTTPServer
 from pathlib import Path
 from typing import Any
@@ -37,6 +38,19 @@ def serialized(method):
     @wraps(method)
     def run(self):
         if self.path.startswith('/api/'):
+            # A half-sent file must never hold the editor session lock.
+            if urllib.parse.urlsplit(self.path).path == "/api/open-upload" and method.__name__ == "do_POST":
+                try:
+                    size=int(self.headers.get("Content-Length","0"))
+                    if not 0 < size <= 10*1024*1024:
+                        raise ValueError
+                    body=self.rfile.read(size)
+                    if len(body)!=size:
+                        raise ValueError
+                except (ValueError,TimeoutError):
+                    json_response(self,400,{"error":"bad_request","detail":"Incomplete or oversized upload. Choose the save again."})
+                    return
+                self._upload_body=io.BytesIO(body)
             exporting=urllib.parse.urlsplit(self.path).path=="/api/release-export"
             if exporting and not _export_lock.acquire(blocking=False):
                 json_response(self,409,{"error":"export_busy","detail":"A release export is already in progress."})
@@ -92,7 +106,7 @@ def read_json(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     if length <= 0 or length > 10 * 1024 * 1024:
         raise EditorError("bad_request")
     try:
-        value = json.loads(handler.rfile.read(length))
+        value = json.loads(getattr(handler,"_upload_body",handler.rfile).read(length))
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise EditorError("bad_request", str(exc)) from exc
     if not isinstance(value, dict):
@@ -205,6 +219,7 @@ def backed_up(candidate: SaveEditor) -> SaveEditor:
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "GTAVisaveDemo/1"
+    timeout = 20
 
     def allow_request(self):
         host = f"{HOST}:{self.server.server_port}"

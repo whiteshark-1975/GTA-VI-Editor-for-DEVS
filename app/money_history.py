@@ -1,4 +1,4 @@
-"""Saved lifetime money counters and their existing Contacts and Completion routes."""
+"""Saved lifetime money and purchase counters and their existing linked routes."""
 import category_views
 import featurelib as fl
 import fencing
@@ -8,7 +8,9 @@ import meanings
 EARNED = "lifetimemoneyearned"
 SPENT = "lifetimemoneyspent"
 LOST = "lifetimemoneylost"
-GROUPS = {EARNED: "Earned", SPENT: "Spent", LOST: "Lost"}
+PURCHASED = "numpurchased"
+PURCHASE_GROUP = "Purchase counts"
+GROUPS = {EARNED: "Earned", SPENT: "Spent", LOST: "Lost", PURCHASED: PURCHASE_GROUP}
 BASES = {fl.h(base): base for base in GROUPS}
 OWNERS = {fl.h(fl.STORY): "Total", fl.h("charjason"): "Jason", fl.h("charlucia"): "Lucia"}
 CONTACTS = {
@@ -53,6 +55,11 @@ LABELS = {
         0: "Total lost", "buckme": "BuckMe funds lost", "busted": "Lost on arrest", "mugged": "Mugging losses",
         "pocket": "Pocket cash lost", "respawn": "Respawn losses", "stashbag": "Impounded stash bag value lost", "wasted": "Lost on death",
     },
+    PURCHASED: {
+        "taxis": "Taxi rides", "transport": "Public transport", "rentals": "Vehicle rentals", "dances": "Dances",
+        "rydeme": "RydeMe trips", "vehiclerecharge": "Vehicle recharges", "vehiclerecover": "Vehicle recoveries",
+        "vehicleregistration": "Vehicle registrations", "vehiclerefuel": "Vehicle refuels",
+    },
 }
 LABEL_BY_HASH = {base: {fl.h(key): (key, label) for key, label in labels.items()} for base, labels in LABELS.items()}
 UNIDENTIFIED = {EARNED: "Unidentified earnings category", SPENT: "Unidentified spending category", LOST: "Unidentified loss category"}
@@ -77,7 +84,36 @@ def _linked(base, category, owner):
                                or category in COLLECTION_SALES)
 
 
+def _linked_purchase_total(fields, duplicates, qualifier):
+    base = fl.h(PURCHASED)
+    identities = [(base, qualifier, fl.h(owner)) for owner in (fl.STORY, "charlucia", "charjason")]
+    if any(key in duplicates for key in identities):
+        return False
+    records = [fields.stats.row(*key) for key in identities]
+    if not all(row and row["type"] == "u32" and type(row["value"]) is int
+               and 0 <= row["value"] <= fl.M32 for row in records):
+        return False
+    total, lucia, jason = records
+    return (total["group"] == lucia["group"] == jason["group"]
+            and [row["owner"] for row in records] == [0, 1, 2]
+            and total["value"] == lucia["value"] + jason["value"])
+
+
 def _cell(fields, duplicates, base, qualifier, owner):
+    if base == PURCHASED:
+        category = LABEL_BY_HASH[base].get(qualifier)
+        if category is None:
+            return None
+        _, label = category
+        field = category_views.game_stat(fields, owner, duplicates, OWNERS[owner], base, "u32", qualifier)
+        value = field["value"]
+        if type(value) is not int or not 0 <= value <= fl.M32:
+            return None
+        item = dict(field, mode="money_stat", value=str(value), unit="", recordName=label,
+                    purchaseCount=True, sourcePath=field["path"])
+        if owner != fl.h(fl.STORY) and _linked_purchase_total(fields, duplicates, qualifier):
+            item["linkedTotal"] = True
+        return item
     category, label = LABEL_BY_HASH[base].get(qualifier, (None, meanings.QUALIFIER.get(qualifier, UNIDENTIFIED[base])))
     owner_label = OWNERS.get(owner, "Proceeds")
     field = category_views.game_stat(fields, owner, duplicates, owner_label, base, "int64", qualifier)
@@ -97,7 +133,8 @@ def rows(editor):
     fields = category_views.StatFields(editor)
     duplicates = category_views.duplicate_stat_keys(fields.stats)
     keys = sorted({(base, q, owner if owner in CONTACT_OWNERS else None) for bhash, q, owner in fields.stats.where
-                   if (base := BASES.get(bhash)) and (owner in OWNERS or (base == EARNED and owner in CONTACT_OWNERS))},
+                   if (base := BASES.get(bhash)) and (owner in OWNERS or (base == EARNED and owner in CONTACT_OWNERS))
+                   and (base != PURCHASED or q in LABEL_BY_HASH[PURCHASED])},
                   key=lambda key: (key[0], key[1], key[2] or 0))
     result = []
     for base, qualifier, contact in keys:
@@ -105,7 +142,8 @@ def rows(editor):
                   if (cell := _cell(fields, duplicates, base, qualifier, owner)) is not None]
         if not values:
             continue
-        _, label = LABEL_BY_HASH[base].get(qualifier, (None, meanings.QUALIFIER.get(qualifier, UNIDENTIFIED[base])))
+        label = values[0]["recordName"] if base == PURCHASED else LABEL_BY_HASH[base].get(
+            qualifier, (None, meanings.QUALIFIER.get(qualifier, UNIDENTIFIED[base])))[1]
         group = GROUPS[base]
         description = group
         if contact:
@@ -127,7 +165,7 @@ def control(editor, path):
         return None
     group = fields.stats.groups.get(parts[3])
     index = int(parts[-1])
-    if group is None or group["type"] != "int64" or index >= len(group["value"]):
+    if group is None or group["type"] not in ("int64", "u32") or index >= len(group["value"]):
         return None
     base = BASES.get(fields.stats.tables["base"][group["base"][index]])
     owner = fields.stats.tables["owner"][group["owner"][index]]

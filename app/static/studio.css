@@ -76,6 +76,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffd080;outline-offset:3p
 .map-loot{line-height:1.55;margin-bottom:12px}
 .map-loot .missing{color:#ffc04c}
 .atlas-popup select{width:100%;margin-top:8px}
+.card-confidence-key{margin:4px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px}
+.card-confidence-key summary{cursor:pointer}
+.card-confidence-key small{display:block;line-height:1.5;margin:4px 0}
+.atlas-popup .card-confidence{font-size:13px;font-weight:650;margin:6px 0 2px}
 .garage-id .fleet-spec{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;margin-top:4px}
 .garage-car .garage-grid{height:auto}
 #studio.atlas .atlas-frame{height:clamp(330px,calc(92vh - 232px),1100px)}
@@ -410,6 +414,7 @@ body[data-area=stats] #fieldList .travel-history-table .record-control .input-un
   body[data-area=stats] #fieldList :is(.travel-history-table,.money-history-table,.combat-history-table,.wanted-history-table).adaptive-stats td[data-caption]{display:grid;grid-template-columns:minmax(50px,1fr) minmax(0,2.4fr);align-items:center}
   body[data-area=stats] #fieldList :is(.travel-history-table,.money-history-table,.combat-history-table,.wanted-history-table).adaptive-stats td[data-caption] .record-control{justify-content:flex-end}
   body[data-area=stats] #fieldList .money-history-link{grid-column:2}
+  body[data-area=stats] #fieldList .travel-history-table.adaptive-stats td[data-caption].missing-owner{display:none}
 }
 body[data-area=stats] .editor-table th:first-child{width:31%}
 body[data-area=stats] .editor-table th:not(:first-child){text-align:right}
@@ -722,7 +727,7 @@ button.unlock-action.staged:disabled{opacity:1;color:#ffda8b;border-color:#96734
   #fieldList .loot-table .item-identity{min-width:0;gap:6px;flex-direction:column;align-items:flex-start}
   #fieldList .loot-table .item-photo{max-width:100%}
   #fieldList .loot-table input[type=checkbox]{width:21px;min-width:21px;margin:0}
-  body[data-area=robberies] #fieldList :is(.robbery-details,.robbery-secondary-category) > .editor-table,
+  body[data-area=robberies] #fieldList :is(.robbery-details,.robbery-secondary-category,.robbery-history) > .editor-table,
   body:is([data-area=gangs],[data-area=collections],[data-area=challenges],[data-area=equipment],[data-area=robberies],[data-area=cheats]) #fieldList > .editor-table:not(.adaptive-stats,.stacked-stats,.loot-table,.visual-records){
     display:block;width:100%;
     & > thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -1165,3 +1170,36 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .challenge-milestones,.challenge-milestones>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .challenge-milestones .spawn-toggle input[type=checkbox]{width:20px;min-width:20px;height:20px}
 .challenge-milestones .spawn-toggle input[type=checkbox]{accent-color:#58ded1}
+.gang-summary{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:14px;margin-bottom:18px}
+.gang-summary h3{margin:0 0 12px}
+.gang-summary .muted{margin:12px 0 0;font-size:12px;line-height:1.45}
+.studied-panel{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-bottom:14px}
+.studied-panel>div{flex:1 1 270px}
+.studied-panel small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+.studied-panel label{display:grid;grid-template-columns:1fr minmax(70px,auto);align-items:center;gap:6px 12px;color:var(--muted);font-size:13px;flex:1 1 210px;max-width:330px}
+#fieldList .studied-panel input{width:8em;max-width:100%;min-width:0;padding:7px;text-align:right;font-variant-numeric:tabular-nums}
+.studied-panel .race-input-error{grid-column:1/-1;color:var(--error,#ff9999)}
+.studied-panel details{flex-basis:100%}
+.studied-panel summary{cursor:pointer;font-size:13px}
+.studied-panel details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px 24px;margin-top:12px}
+.loot-slots{padding:10px 14px;border-top:1px solid var(--border);font-size:13px}
+.loot-slots summary{cursor:pointer;color:var(--muted)}
+.loot-slots p{max-width:76ch;line-height:1.5}
+.loot-slots>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,35%);align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}
+.loot-slots small{display:block;margin-top:3px}
+.loot-slots>div>div{text-align:right;min-width:0}
+#fieldList .loot-slots input{width:100%;min-width:0;padding:7px;text-align:right;font:13px monospace}
+.loot-slots input:read-only{color:var(--muted);background:transparent}
+.gang-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#fieldList .gang-summary-grid .record-control{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;min-width:0;position:relative}
+#fieldList .gang-summary-grid label{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+#fieldList .gang-summary-grid input{min-width:0;width:100%;max-width:none;text-align:right;font-variant-numeric:tabular-nums;padding:7px 9px}
+#fieldList .gang-summary-grid input:has(+.currency){padding-left:22px}
+#fieldList .gang-summary-grid .currency{position:absolute;left:8px;bottom:8px;pointer-events:none}
+@container records (max-width:680px){.gang-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.atlas-list .card-location-grades{display:flex;flex-wrap:wrap;gap:3px 8px}
+@media(max-width:850px){
+  #studio.atlas .atlas-frame:has(>.atlas-popup:not(:empty)){grid-template-rows:340px auto 220px}
+  #studio.atlas .atlas-frame>.atlas-popup{position:static;grid-row:2;max-height:none;max-width:100%;min-width:0;box-shadow:none}
+}
+.card-location-grades span{white-space:nowrap;margin-right:8px}

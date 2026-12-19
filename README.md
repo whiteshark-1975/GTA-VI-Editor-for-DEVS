@@ -1,12 +1,12 @@
 # GTA VI Editor for DEVS
 
-**Whiteshark Gaming · Windows x64 · Developer Preview 05**
+**Whiteshark Gaming · Windows x64 · Developer Preview 06**
 
-[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 05](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-05)
+[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 06](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-06)
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
 
-This snapshot uses the tested Preview 05 desktop source and updated Run 16 collectible-card data. The five additional gang totals under development are outside this snapshot.
+In **Weapons → Variants**, search for **Nightmare KZ-59**. Tick the photo to add a missing discovery. Tick Lucia or Jason to give that character the weapon. Use **Apply changes** once, then export the working copy. A shooting range award alone does not establish ownership. Existing discoveries are read-only.
 
 ## Modified engine
 
