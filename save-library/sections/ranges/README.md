@@ -18,9 +18,9 @@ Two venue summaries and twelve courses. Check difficulty qualifiers and reward r
 
 ## Reference logic
 
-- [range_access.py.txt](../../sections/ranges/range_access.py.txt)
-- [range_awards.py.txt](../../sections/ranges/range_awards.py.txt)
-- [range_counters.py.txt](../../sections/ranges/range_counters.py.txt)
+- [range_access.py](../../../app/range_access.py)
+- [range_awards.py](../../../app/range_awards.py)
+- [range_counters.py](../../../app/range_counters.py)
 - [rangerewards.py](../../engine/rangerewards.py)
 
 ## Constants

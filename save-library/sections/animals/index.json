@@ -9,6 +9,6 @@
     "sections/animals/animal-variants.json",
     "generated/ref-animals.json",
     "generated/animals-aquatic-subset.json",
-    "sections/animals/animal_discovery.py.txt"
+    "../app/animal_discovery.py"
   ]
 }

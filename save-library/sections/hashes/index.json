@@ -2,7 +2,7 @@
   "title": "Hash lookup and pairing methods",
   "entry": "sections/hashes/README.md",
   "files": [
-    "generated/hashes-and-pairings.tsv",
+    "generated/hashes-and-pairings.zip",
     "sections/hashes/lookup.md",
     "sections/hashes/PAIRED-HASHES.md",
     "04-hash-identification.md",

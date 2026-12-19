@@ -8,7 +8,6 @@ Fishing records and WAiNK scans have separate keys. Preserve the Cal challenge s
 
 - [28-fishing-and-never-touch.md](../../28-fishing-and-never-touch.md)
 
-## Catalogs
+## Reader
 
-- [sample-fishing-log.json](../../generated/sample-fishing-log.json)
-- [sample-fishing-scan.json](../../generated/sample-fishing-scan.json)
+See [the fishing records guide](../../28-fishing-and-never-touch.md) for per-species fields.

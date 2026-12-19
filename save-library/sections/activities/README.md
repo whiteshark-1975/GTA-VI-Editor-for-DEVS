@@ -35,8 +35,8 @@ A content ID can be 64 bits. Preserve the original value as text. A pool may be 
 
 ## Reference logic
 
-- [arcade_fields.py.txt](../../sections/activities/arcade_fields.py.txt)
-- [gym_fields.py.txt](../../sections/activities/gym_fields.py.txt)
+- [arcade_fields.py](../../../app/arcade_fields.py)
+- [gym_fields.py](../../../app/gym_fields.py)
 - [activities.py](../../engine/activities.py)
 - [activities2.py](../../engine/activities2.py)
 - [hoops.py](../../engine/hoops.py)

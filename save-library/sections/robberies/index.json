@@ -5,7 +5,7 @@
     "sections/robberies/records.md",
     "sections/robberies/robberies-fields.tsv",
     "generated/robberies-catalog.json",
-    "sections/robberies/robbery_fields.py.txt",
+    "../app/robbery_fields.py",
     "engine/robberies.py",
     "generated/named/full/robberies__BANK_TYPES.json",
     "generated/named/full/robberies__LINE_ORDER.json",

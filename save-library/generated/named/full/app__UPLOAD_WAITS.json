@@ -1,8 +1,0 @@
-{
-  "source": "engine/app.py UPLOAD_WAITS",
-  "count": 2,
-  "data": [
-    "waiting_console",
-    "console_connected"
-  ]
-}

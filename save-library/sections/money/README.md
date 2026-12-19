@@ -19,7 +19,7 @@ Check balances against ledger records.
 
 ## Reference logic
 
-- [money_history.py.txt](../../sections/money/money_history.py.txt)
+- [money_history.py](../../../app/money_history.py)
 - [money.py](../../engine/money.py)
 - [fencing.py](../../engine/fencing.py)
 

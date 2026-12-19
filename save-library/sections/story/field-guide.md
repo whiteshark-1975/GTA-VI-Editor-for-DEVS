@@ -14,4 +14,4 @@ The shared sample, an early story save and a Chapter 4 checkpoint each have 143 
 
 The task title dictionary covers 134 of the 143 owners. Keep the nine unnamed results separate. In particular, do not infer a title by matching a zero time or another shared value. A controlled replay with a known objective and a changed grade is needed to interpret the flags and medal scale.
 
-See [local record definitions](../stats/category_views.py.txt) for the owner checks and [editor validation](../format/editor.py.txt) for stale-value handling. Never add a missing result solely because another owner with the same title has one.
+See [local record definitions](../../../app/category_views.py) for the owner checks and [editor validation](../../../app/editor.py) for stale-value handling. Never add a missing result solely because another owner with the same title has one.

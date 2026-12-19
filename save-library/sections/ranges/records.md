@@ -123,5 +123,5 @@ Also: `RACE_POOL` / `RACE_CONTENT`, `RANGE_CONTENT` (12), `MUD_CONTENT`, `POOL_N
 
 Full sets the unlock-list bit for a race, range, or drone the lists already contain. A ContentPools object the save does not already have is not created. That object is what a first visit adds. The apply does not invent it ([06](../../06-completion-dead-angles.md)).
 
-Sample SARC0000 live: `generated/sample-contentpools-live.json` (21 pools). Bret / story / meditation: [31](../../31-contentpools-bret-story.md).
+Bret / story / meditation: [31](../../31-contentpools-bret-story.md).
 

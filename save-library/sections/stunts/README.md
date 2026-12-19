@@ -25,5 +25,5 @@ Use base-jumps.tsv. Best times are milliseconds and must be strictly below par. 
 
 ## Reference logic
 
-- [preset_stunts.py.txt](../../sections/stunts/preset_stunts.py.txt)
-- [preset_medals.py.txt](../../sections/stunts/preset_medals.py.txt)
+- [preset_stunts.py](../../../app/preset_stunts.py)
+- [preset_medals.py](../../../app/preset_medals.py)

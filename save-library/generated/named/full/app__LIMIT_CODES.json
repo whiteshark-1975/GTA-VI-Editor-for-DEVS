@@ -1,8 +1,0 @@
-{
-  "source": "engine/app.py LIMIT_CODES",
-  "count": 2,
-  "data": [
-    "key_rate_limited",
-    "garlic_rate_limited"
-  ]
-}

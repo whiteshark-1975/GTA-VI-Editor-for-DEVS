@@ -28,9 +28,9 @@ Work on a copy. Check expected values, rebuild, parse and compare unrelated fiel
 
 ## Reference logic
 
-- [progress_compare.py.txt](../../sections/format/progress_compare.py.txt)
-- [editor.py.txt](../../sections/format/editor.py.txt)
-- [studio.py.txt](../../sections/format/studio.py.txt)
+- [progress_compare.py](../../../app/progress_compare.py)
+- [editor.py](../../../app/editor.py)
+- [studio.py](../../../app/studio.py)
 - [xboxsave.py](../../engine/xboxsave.py)
 - [featurelib.py](../../engine/featurelib.py)
 - [jsonedit.py](../../engine/jsonedit.py)

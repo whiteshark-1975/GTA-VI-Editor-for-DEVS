@@ -1,8 +1,0 @@
-{
-  "source": "engine/curlshim.py SYSTEM_CA_DIRS",
-  "count": 2,
-  "data": [
-    "/apex/com.android.conscrypt/cacerts",
-    "/system/etc/security/cacerts"
-  ]
-}

@@ -62,7 +62,7 @@ The project build runs `tools/editor_fields.py` against a temporary copy of the 
 
 ## Lifetime crimes
 
-Stats → Wanted history → Lifetime crimes uses `crimecountlifetime` (`0x87217f52`). The approved sample has 51 qualifiers with three owners each, giving 153 controls. The [field inventory](wanted-fields.tsv) includes each owner's hash, qualifier, label and storage type. See [the editor reader](wanted_history.py.txt) for the accepted identities.
+Stats → Wanted history → Lifetime crimes uses `crimecountlifetime` (`0x87217f52`). The approved sample has 51 qualifiers with three owners each, giving 153 controls. The [field inventory](wanted-fields.tsv) includes each owner's hash, qualifier, label and storage type. See [the editor reader](../../../app/wanted_history.py) for the accepted identities.
 
 Each owner has a separate nonnegative signed 32-bit count. Select the owner explicitly. Total is stored independently and the `totalreported` qualifier is a distinct record. Neither can be reconstructed by summing the visible counts. For example, Lucia’s ATM robbery count has the `atmrobbery` qualifier and Lucia owner. A one-field edit leaves Jason and Total unchanged. The reader omits ambiguous and invalid records. These values describe history and do not set active stars or trigger a robbery.
 

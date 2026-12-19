@@ -21,7 +21,7 @@ Distinguish challenge counters from the underlying records.
 
 ## Reference logic
 
-- [challenge_rewards.py.txt](../../sections/challenges/challenge_rewards.py.txt)
+- [challenge_rewards.py](../../../app/challenge_rewards.py)
 - [challenges.py](../../engine/challenges.py)
 - [cheatdata.py](../../engine/cheatdata.py)
 - [trophydata.py](../../engine/trophydata.py)

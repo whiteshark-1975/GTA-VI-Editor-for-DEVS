@@ -15,7 +15,7 @@ Fast Food reached 23/23 at West Vice-Dale Marbles. Convenience Stores reached 72
 
 ## Reference logic
 
-- [robbery_fields.py.txt](../../sections/robberies/robbery_fields.py.txt)
+- [robbery_fields.py](../../../app/robbery_fields.py)
 - [robberies.py](../../engine/robberies.py)
 
 ## Constants

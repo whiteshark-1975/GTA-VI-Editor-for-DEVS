@@ -10,7 +10,7 @@ Garage family (16): `generated/garage-modules-index.json`.
 
 ## Sample save
 
-`sample-save/SARC0000` is a reference save. **Read only.** Most `generated/sample-*-live.json` files are already reads of that blob.
+Use a copy of `sample-save/SARC0001`. Earlier SARC0000 observations are historical.
 
 ## Hash ID queues (honest unknown)
 
@@ -34,12 +34,11 @@ Method: [04](04-hash-identification.md). Pins already known: [19](19-unique-unid
 
 `generated/CATALOG-INDEX.json` — all generated JSON + sizes.  
 `generated/domain-coverage.json` — domain → chapter map.  
-`generated/LIBRARY-AUDIT.json` — machine audit (sample present, apply count, NEEDS, branding scan).
 
 ## What “complete” means here
 
-- Every major domain has a chapter + engine/live extract
+- Use the topic guides and editor source for each domain.
 - Every `apply()` module is indexed
 - Known hashes are catalogued; unknown hashes are queued (not dropped)
-- Operator reproduce path (editor session + PS5 shuttle) is written end-to-end
+- The public source covers local editing only. Console transfer tools are excluded.
 - Standing gaps that need **in-game** binary-elim (Unique members, race→group) are explicit — not silently skipped

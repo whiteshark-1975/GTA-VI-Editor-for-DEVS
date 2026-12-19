@@ -26,4 +26,4 @@ Use waink-r10-crosswalk.tsv for the 140 test IDs. Only the 92 additions have ind
 
 ## Reference logic
 
-- [scan_records.py.txt](../../sections/waink/scan_records.py.txt)
+- [scan_records.py](../../../app/scan_records.py)

@@ -10,6 +10,6 @@
     "generated/contentpools-race-range-map.json",
     "generated/named/race-challenges.json",
     "generated/race-groups-map.json",
-    "sections/racing/race_results.py.txt"
+    "../app/race_results.py"
   ]
 }

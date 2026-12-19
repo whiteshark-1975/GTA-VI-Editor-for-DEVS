@@ -1,8 +1,0 @@
-{
-  "source": "engine/updater.py LAUNCHERS",
-  "count": 2,
-  "data": {
-    "windows": "Start Save Garage.bat",
-    "macos": "Start Save Garage.command"
-  }
-}

@@ -13,7 +13,7 @@
     "generated/fog-named.json",
     "generated/permanent-stat-upgrades-world.json",
     "generated/teleport-catalog.json",
-    "sections/map/region_visits.py.txt",
+    "../app/region_visits.py",
     "engine/discovery.py",
     "engine/fog.py",
     "engine/fogdata.py",

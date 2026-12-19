@@ -28,8 +28,8 @@ Use the compendium key for discovery and the model hash for the vehicle. Check D
 
 ## Reference logic
 
-- [driving_records.py.txt](../../sections/vehicles/driving_records.py.txt)
-- [vehicle_kit_records.py.txt](../../sections/vehicles/vehicle_kit_records.py.txt)
+- [driving_records.py](../../../app/driving_records.py)
+- [vehicle_kit_records.py](../../../app/vehicle_kit_records.py)
 - [vehicles_compendium.py](../../engine/vehicles_compendium.py)
 - [vehiclenames.py](../../engine/vehiclenames.py)
 - [vehstats.py](../../engine/vehstats.py)

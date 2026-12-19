@@ -19,4 +19,4 @@ Use the Progress page grouping. Check discovery and activity statistics separate
 
 ## Reference logic
 
-- [animal_discovery.py.txt](../../sections/animals/animal_discovery.py.txt)
+- [animal_discovery.py](../../../app/animal_discovery.py)

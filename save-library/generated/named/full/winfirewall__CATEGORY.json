@@ -1,9 +1,0 @@
-{
-  "source": "engine/winfirewall.py CATEGORY",
-  "count": 3,
-  "data": {
-    "public": "Public",
-    "private": "Private",
-    "domainauthenticated": "Domain"
-  }
-}

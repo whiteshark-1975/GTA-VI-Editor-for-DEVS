@@ -23,7 +23,7 @@ Use the discovery section and category key. Fog, discovery and progress flags ar
 
 ## Reference logic
 
-- [region_visits.py.txt](../../sections/map/region_visits.py.txt)
+- [region_visits.py](../../../app/region_visits.py)
 - [discovery.py](../../engine/discovery.py)
 - [fog.py](../../engine/fog.py)
 - [fogdata.py](../../engine/fogdata.py)

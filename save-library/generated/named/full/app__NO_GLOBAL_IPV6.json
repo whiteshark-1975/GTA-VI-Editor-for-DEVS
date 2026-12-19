@@ -1,8 +1,0 @@
-{
-  "source": "engine/app.py NO_GLOBAL_IPV6",
-  "count": 2,
-  "data": [
-    "[compat] this computer has no global ipv6 address",
-    "[compat] wanted a global ipv6 data address but found none"
-  ]
-}

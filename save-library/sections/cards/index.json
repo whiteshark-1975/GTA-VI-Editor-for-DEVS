@@ -7,8 +7,8 @@
     "generated/carddata-catalog.json",
     "generated/collectible-cards.json",
     "generated/named/cards.json",
-    "sections/cards/card_inventory.py.txt",
-    "sections/cards/card_world.py.txt",
+    "../app/card_inventory.py",
+    "../app/card_world.py",
     "engine/carddata.py",
     "generated/named/full/carddata__CARDS.json",
     "generated/named/full/carddata__TEAM_NAMES.json"

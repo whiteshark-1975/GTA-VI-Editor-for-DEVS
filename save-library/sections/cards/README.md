@@ -17,8 +17,8 @@ Read discovery, found, sold and each inventory separately.
 
 ## Reference logic
 
-- [card_inventory.py.txt](../../sections/cards/card_inventory.py.txt)
-- [card_world.py.txt](../../sections/cards/card_world.py.txt)
+- [card_inventory.py](../../../app/card_inventory.py)
+- [card_world.py](../../../app/card_world.py)
 - [carddata.py](../../engine/carddata.py)
 
 ## Constants

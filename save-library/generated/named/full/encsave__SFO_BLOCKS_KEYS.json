@@ -1,8 +1,0 @@
-{
-  "source": "engine/encsave.py SFO_BLOCKS_KEYS",
-  "count": 2,
-  "data": [
-    "SAVEDATA_BLOCKS",
-    "SYSTEM_BLOCKS"
-  ]
-}

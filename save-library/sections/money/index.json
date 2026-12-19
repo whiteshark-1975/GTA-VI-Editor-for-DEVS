@@ -9,7 +9,7 @@
     "generated/money-ledger-deep.json",
     "generated/money-ledger-keywalk.json",
     "generated/money-sec-hashes.json",
-    "sections/money/money_history.py.txt",
+    "../app/money_history.py",
     "engine/money.py",
     "engine/fencing.py",
     "generated/named/full/fencing__BUYERS.json",

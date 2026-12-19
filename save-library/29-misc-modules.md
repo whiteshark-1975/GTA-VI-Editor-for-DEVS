@@ -11,7 +11,7 @@ Indexed in `generated/engine-modules.json`. Short notes for modules not given th
 | `lookrepair` / `invrepair` | Repair damaged looks / inventory layouts | Use when `items_layout` / damaged views |
 | `invslots` | Slot layout helpers | |
 | `removeclothes` | Strip garments | Deny lists: `generated/garment-story-deny.json` |
-| `storyblock` | Mission-sold guns/clothes still pending | `generated/sample-storyblock-live.json` |
+| `storyblock` | Mission-sold guns/clothes still pending | Historical storyblock observation |
 | Bret decks | Target decks counter `a49f352b` / 15 | `generated/bret-target-decks.json` · [31](31-contentpools-bret-story.md) |
 | Meditation | `totalmeditations` (PS5-tested) | `generated/meditation-stat.json` |
 | `mmchar` | Multiplayer/character bridge bits if present | Story saves may no-op |
@@ -21,8 +21,8 @@ Indexed in `generated/engine-modules.json`. Short notes for modules not given th
 | `rangerewards` | Range unlock awards | Pair with range score fills |
 | `hideoutwatches` + `gangs` | Watch stuck on board | Clear with gang/hideout repair only when proven |
 
-| `tasks` / `checklist` | Side-task counter + 100% lines | `tasks-catalog.json`, `sample-checklist-live.json` |
-| `sidemissions` | Optional / Hit 'n' Run style tasks | `sample-sidemissions-live.json` |
+| `tasks` / `checklist` | Side-task counter + 100% lines | `tasks-catalog.json`, Historical checklist observation |
+| `sidemissions` | Optional / Hit 'n' Run style tasks | Historical sidemissions observation |
 | `world` | World flags | `world-catalog.json` |
 | `phonecontacts` | Contacts list | `phonecontacts-catalog.json` |
 | `savebrowse` | Browse/helper (rarely needed) | in `apply-modules-index.json` |

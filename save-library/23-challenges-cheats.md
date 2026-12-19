@@ -23,7 +23,6 @@ Unmatched cheat IDs = hash ID work ([04](04-hash-identification.md)).
 | File | Role |
 |------|------|
 | `generated/challenges-full.json` | Challenge categories / awards |
-| `generated/sample-challenges-live.json` | Sample SARC0000 read |
 | `generated/cheatdata-catalog.json` | Cheat table |
 | `generated/trophydata-catalog.json` | Trophy definitions (+ sample) |
 | `generated/completiondata-catalog.json` | Completion data helpers |

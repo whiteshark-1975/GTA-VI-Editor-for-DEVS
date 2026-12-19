@@ -8,7 +8,6 @@ Section holds `contentPoolStates`: one object per pool the game has opened.
 |------|------|
 | `generated/contentpool-names.json` | Engine pool name map (19) |
 | `generated/activities2-pools.json` | Static race/range/drone pool tables |
-| `generated/sample-contentpools-live.json` | **This library’s sample SARC0000** — 21 pools present |
 
 Unlock joaats (races): finished / third / second / first; ranges: bronze / silver / gold; also dnf / failed.
 
@@ -41,7 +40,7 @@ No per-deck ContentIds cracked yet — counter line only. Decks are texts listin
 
 ## Story block
 
-Mission-gated guns/clothes the story still sells or gives. Live dump: `generated/sample-storyblock-live.json`.
+Mission-gated guns/clothes the story still sells or gives. 
 
 Use to **free stall / shop inventory** mid-playthrough — not to skip story. Pair with garment deny lists below.
 

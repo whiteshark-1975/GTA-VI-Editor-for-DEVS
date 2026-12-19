@@ -24,9 +24,9 @@ Identify loot by hideout and label. Taken, task progress, Resolved, map disclosu
 
 ## Reference logic
 
-- [gang_fields.py.txt](../../sections/gangs/gang_fields.py.txt)
-- [gang_task_names.py.txt](../../sections/gangs/gang_task_names.py.txt)
-- [gang_rewards.py.txt](../../sections/gangs/gang_rewards.py.txt)
+- [gang_fields.py](../../../app/gang_fields.py)
+- [gang_task_names.py](../../../app/gang_task_names.py)
+- [gang_rewards.py](../../../app/gang_rewards.py)
 - [gangs.py](../../engine/gangs.py)
 - [gangloot.py](../../engine/gangloot.py)
 - [hideoutwatches.py](../../engine/hideoutwatches.py)

@@ -7,7 +7,6 @@
 | File | What |
 |------|------|
 | `generated/socialposts-engine.json` | Engine constants + sample live read |
-| `generated/sample-social-missed-live.json` | Live `events` / chapter from sample SARC0000 |
 
 Prefer `socialposts.read` / `apply` — do not invent posts. States: `missed` / `done` / `open` / `unopened` (chapter-gated).
 
@@ -16,7 +15,7 @@ Prefer `socialposts.read` / `apply` — do not invent posts. States: `missed` / 
 | Module | Role | Dump |
 |--------|------|------|
 | `storyfixes.py` | Story repair flags | — |
-| `storyblock.py` | Mission-sold guns/clothes | `sample-storyblock-live.json` · [31](31-contentpools-bret-story.md) |
+| `storyblock.py` | Mission-sold guns/clothes | Historical storyblock observation · [31](31-contentpools-bret-story.md) |
 | `encounters.py` | Cooldown encounters | — |
 | `sidemissions.py` | Side missions / Hit 'n' Run pools | — |
 | `heistprep.py` | Heist prep / towers | `heistprep-catalog.json` |

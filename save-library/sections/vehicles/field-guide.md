@@ -4,7 +4,7 @@
 
 The [vehicle field list](vehicles-fields.tsv) records 303 Boolean `kitcollected` entries for the Total owner. Resolve each qualifier against its exact internal name. The 254 matching [Standout presets](../../generated/standout-pairings.tsv) have a checkbox on their own row. The remaining 27 of 281 Standouts have no matching flag in this sample. An absent flag is not an unchecked box.
 
-The Standouts selector also offers **Other saved kits**. Its 28 additional presets and 21 modifications stay outside the Progress count. [Local descriptions](vehicle_kit_records.py.txt) come from verified internal names. They do not establish the in-game titles. In particular, the fishing Squalo preset is different from the Typhoon Squalo preset. Two CMM modifications have no confirmed model label.
+The Standouts selector also offers **Other saved kits**. Its 28 additional presets and 21 modifications stay outside the Progress count. [Local descriptions](../../../app/vehicle_kit_records.py) come from verified internal names. They do not establish the in-game titles. In particular, the fishing Squalo preset is different from the Typhoon Squalo preset. Two CMM modifications have no confirmed model label.
 
 In the reviewed late-game SARC0001, 190 vehicle preset flags and 19 modification flags were set while the vehicle `kitscollected` counter read 255. Read discovery, Driven, garage ownership, fitted modifications and the aggregate counters independently. The [weapon variant flags](../guns/ownership.md) share the same stat base but have their own qualifiers.
 

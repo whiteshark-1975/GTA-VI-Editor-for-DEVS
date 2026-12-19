@@ -11,7 +11,7 @@
     "generated/challenges-meta.json",
     "generated/cheatdata-catalog.json",
     "generated/trophydata-catalog.json",
-    "sections/challenges/challenge_rewards.py.txt",
+    "../app/challenge_rewards.py",
     "engine/challenges.py",
     "engine/cheatdata.py",
     "engine/trophydata.py",

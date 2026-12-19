@@ -14,7 +14,7 @@ per species that was actually landed (don’t invent species the save never regi
 | Layer | What | Catalog |
 |-------|------|---------|
 | Records Spec `fish` | `totalcaught` / qual `fish` (count) | `records-stats-catalog.json` |
-| Per-species log | `biggestcaught` + `totalcaught` + `biggestcaughtid` per `discoverable_name_*` | **`generated/sample-fishing-log.json`** |
+| Per-species log | `biggestcaught` + `totalcaught` + `biggestcaughtid` per `discoverable_name_*` | **Historical fishing observation** |
 | Animal discovery | aquatic DiscoverableMemory flags | `animals-aquatic-subset.json` |
 
 Sample SARC0000: **73** fishing-log rows; `totalcaught.fish` = 48 (story000). Qualifiers look like `discoverable_name_bass_largemouth` (float kg weights on `biggestcaught`).

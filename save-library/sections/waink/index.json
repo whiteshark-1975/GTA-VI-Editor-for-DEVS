@@ -16,6 +16,6 @@
     "generated/waink-phase1-group-06.json",
     "generated/waink-r02-observations.json",
     "generated/waink-tracker-r10.json",
-    "sections/waink/scan_records.py.txt"
+    "../app/scan_records.py"
   ]
 }

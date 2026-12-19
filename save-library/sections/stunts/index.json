@@ -15,7 +15,7 @@
     "generated/ref-knife-flights.json",
     "generated/ref-stunt-jumps.json",
     "generated/ref-under-the-bridge.json",
-    "sections/stunts/preset_stunts.py.txt",
-    "sections/stunts/preset_medals.py.txt"
+    "../app/preset_stunts.py",
+    "../app/preset_medals.py"
   ]
 }

@@ -19,7 +19,7 @@ Read each character separately. Capacity, current health and armour are differen
 
 ## Reference logic
 
-- [character_fields.py.txt](../../sections/characters/character_fields.py.txt)
+- [character_fields.py](../../../app/character_fields.py)
 - [player.py](../../engine/player.py)
 - [growth.py](../../engine/growth.py)
 - [levels.py](../../engine/levels.py)

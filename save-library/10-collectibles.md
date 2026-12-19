@@ -25,8 +25,6 @@ Set sizes: `generated/collectibles2-sets.json`
 | INF303 | 303 | meteorites family (one listed twice) |
 
 | Meta dump | `generated/collectibles2-meta.json` | FLAMINGOS map (125), Kenton, gated sets, line labels |
-| Live sample | `generated/sample-collectibles2-live.json` | Categories/lines from included SARC0000 |
-| Checklist live | `generated/sample-checklist-live.json` | Sample at 100% stored=computed |
 
 Scan hash list: `generated/scan146-indexed.json` 
 Overview hashes (mixed): `generated/ref-collectibles.json` 

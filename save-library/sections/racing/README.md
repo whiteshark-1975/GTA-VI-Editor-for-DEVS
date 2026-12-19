@@ -20,4 +20,4 @@ The six Racing groups have 40 unique events. The 13 medal challenges are separat
 
 ## Reference logic
 
-- [race_results.py.txt](../../sections/racing/race_results.py.txt)
+- [race_results.py](../../../app/race_results.py)

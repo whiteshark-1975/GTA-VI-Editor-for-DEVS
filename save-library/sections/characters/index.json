@@ -9,7 +9,7 @@
     "generated/gyms.json",
     "generated/levels-catalog.json",
     "generated/mmchar-catalog.json",
-    "sections/characters/character_fields.py.txt",
+    "../app/character_fields.py",
     "engine/player.py",
     "engine/growth.py",
     "engine/levels.py",

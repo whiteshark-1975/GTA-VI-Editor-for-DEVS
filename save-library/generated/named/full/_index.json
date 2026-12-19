@@ -1,5 +1,5 @@
 {
-  "count": 574,
+  "count": 495,
   "tables": [
     {
       "file": "itemcatalog__ITEMS.json",
@@ -800,18 +800,6 @@
       "count": 18
     },
     {
-      "file": "reapply__PICKS.json",
-      "module": "reapply",
-      "name": "PICKS",
-      "count": 18
-    },
-    {
-      "file": "app__STATE.json",
-      "module": "app",
-      "name": "STATE",
-      "count": 17
-    },
-    {
       "file": "gundata__LUCIA.json",
       "module": "gundata",
       "name": "LUCIA",
@@ -833,12 +821,6 @@
       "file": "charlooksnpc__ROLES.json",
       "module": "charlooksnpc",
       "name": "ROLES",
-      "count": 16
-    },
-    {
-      "file": "curlshim__ALIASES.json",
-      "module": "curlshim",
-      "name": "ALIASES",
       "count": 16
     },
     {
@@ -872,12 +854,6 @@
       "count": 16
     },
     {
-      "file": "app__CLOCK_KEEPS.json",
-      "module": "app",
-      "name": "CLOCK_KEEPS",
-      "count": 15
-    },
-    {
       "file": "collectibles2__WYMAN_SHELLS_ALL.json",
       "module": "collectibles2",
       "name": "WYMAN_SHELLS_ALL",
@@ -902,12 +878,6 @@
       "count": 14
     },
     {
-      "file": "app__SESSION_FIELDS.json",
-      "module": "app",
-      "name": "SESSION_FIELDS",
-      "count": 14
-    },
-    {
       "file": "gamekits__RECIPES.json",
       "module": "gamekits",
       "name": "RECIPES",
@@ -923,12 +893,6 @@
       "file": "activities2__RACE_CHALLENGES.json",
       "module": "activities2",
       "name": "RACE_CHALLENGES",
-      "count": 13
-    },
-    {
-      "file": "app__JOB.json",
-      "module": "app",
-      "name": "JOB",
       "count": 13
     },
     {
@@ -1028,12 +992,6 @@
       "count": 11
     },
     {
-      "file": "copyedits__PARTS.json",
-      "module": "copyedits",
-      "name": "PARTS",
-      "count": 11
-    },
-    {
       "file": "garagemods__NEW_157.json",
       "module": "garagemods",
       "name": "NEW_157",
@@ -1062,12 +1020,6 @@
       "module": "sharecode2_data",
       "name": "SET1_CRC",
       "count": 11
-    },
-    {
-      "file": "app__STATIC_TYPES.json",
-      "module": "app",
-      "name": "STATIC_TYPES",
-      "count": 10
     },
     {
       "file": "barber__NAME_TONES.json",
@@ -1124,12 +1076,6 @@
       "count": 10
     },
     {
-      "file": "winfirewall__VENDORS.json",
-      "module": "winfirewall",
-      "name": "VENDORS",
-      "count": 10
-    },
-    {
       "file": "activities2__RACE_CHALLENGE_UNLOCKS.json",
       "module": "activities2",
       "name": "RACE_CHALLENGE_UNLOCKS",
@@ -1139,18 +1085,6 @@
       "file": "activities2__VC_RACES.json",
       "module": "activities2",
       "name": "VC_RACES",
-      "count": 9
-    },
-    {
-      "file": "app__NEEDS_SIGNIN.json",
-      "module": "app",
-      "name": "NEEDS_SIGNIN",
-      "count": 9
-    },
-    {
-      "file": "app__SIGNIN.json",
-      "module": "app",
-      "name": "SIGNIN",
       "count": 9
     },
     {
@@ -1211,12 +1145,6 @@
       "file": "activities2__RACE_MEDAL_INT.json",
       "module": "activities2",
       "name": "RACE_MEDAL_INT",
-      "count": 8
-    },
-    {
-      "file": "app__MAP_ART_TYPES.json",
-      "module": "app",
-      "name": "MAP_ART_TYPES",
       "count": 8
     },
     {
@@ -1292,12 +1220,6 @@
       "count": 8
     },
     {
-      "file": "reapply__ACTIVITY_LINES.json",
-      "module": "reapply",
-      "name": "ACTIVITY_LINES",
-      "count": 8
-    },
-    {
       "file": "storyhair__BEARDS.json",
       "module": "storyhair",
       "name": "BEARDS",
@@ -1319,12 +1241,6 @@
       "file": "activities2__VC_CONTENT.json",
       "module": "activities2",
       "name": "VC_CONTENT",
-      "count": 7
-    },
-    {
-      "file": "app__QUEUE_STAGES.json",
-      "module": "app",
-      "name": "QUEUE_STAGES",
       "count": 7
     },
     {
@@ -1367,12 +1283,6 @@
       "file": "garageplatedesigns__GROUPS.json",
       "module": "garageplatedesigns",
       "name": "GROUPS",
-      "count": 7
-    },
-    {
-      "file": "garlic__PROXY_SCHEMES.json",
-      "module": "garlic",
-      "name": "PROXY_SCHEMES",
       "count": 7
     },
     {
@@ -1427,30 +1337,6 @@
       "file": "activities2__RACE_GROUPS.json",
       "module": "activities2",
       "name": "RACE_GROUPS",
-      "count": 6
-    },
-    {
-      "file": "app__PLATFORM_MODES.json",
-      "module": "app",
-      "name": "PLATFORM_MODES",
-      "count": 6
-    },
-    {
-      "file": "app__PLATFORM_README.json",
-      "module": "app",
-      "name": "PLATFORM_README",
-      "count": 6
-    },
-    {
-      "file": "app__PLATFORM_TARGETS.json",
-      "module": "app",
-      "name": "PLATFORM_TARGETS",
-      "count": 6
-    },
-    {
-      "file": "app__TURN_OUTCOMES.json",
-      "module": "app",
-      "name": "TURN_OUTCOMES",
       "count": 6
     },
     {
@@ -1550,12 +1436,6 @@
       "count": 5
     },
     {
-      "file": "app__PLATFORM_NAMES.json",
-      "module": "app",
-      "name": "PLATFORM_NAMES",
-      "count": 5
-    },
-    {
       "file": "barber__BEARD_COLOUR_WORN.json",
       "module": "barber",
       "name": "BEARD_COLOUR_WORN",
@@ -1622,12 +1502,6 @@
       "count": 5
     },
     {
-      "file": "garlic__PROXY_VARS.json",
-      "module": "garlic",
-      "name": "PROXY_VARS",
-      "count": 5
-    },
-    {
       "file": "gtatitles__REGIONS.json",
       "module": "gtatitles",
       "name": "REGIONS",
@@ -1667,12 +1541,6 @@
       "file": "npcgarments__SWAPPED_LOOKS.json",
       "module": "npcgarments",
       "name": "SWAPPED_LOOKS",
-      "count": 5
-    },
-    {
-      "file": "relayworker__STATES.json",
-      "module": "relayworker",
-      "name": "STATES",
       "count": 5
     },
     {
@@ -1778,36 +1646,6 @@
       "count": 4
     },
     {
-      "file": "app__DECRYPTS.json",
-      "module": "app",
-      "name": "DECRYPTS",
-      "count": 4
-    },
-    {
-      "file": "app__OUTFIT_ART_EXTS.json",
-      "module": "app",
-      "name": "OUTFIT_ART_EXTS",
-      "count": 4
-    },
-    {
-      "file": "app__OUTFIT_ART_ORDER.json",
-      "module": "app",
-      "name": "OUTFIT_ART_ORDER",
-      "count": 4
-    },
-    {
-      "file": "app__OWN_STATS.json",
-      "module": "app",
-      "name": "OWN_STATS",
-      "count": 4
-    },
-    {
-      "file": "app__QUEUE_RETRY_WAITS.json",
-      "module": "app",
-      "name": "QUEUE_RETRY_WAITS",
-      "count": 4
-    },
-    {
       "file": "barber__SLOT.json",
       "module": "barber",
       "name": "SLOT",
@@ -1835,12 +1673,6 @@
       "file": "collectibles2__OCIO_COUNTS.json",
       "module": "collectibles2",
       "name": "OCIO_COUNTS",
-      "count": 4
-    },
-    {
-      "file": "ed25519__ZERO.json",
-      "module": "ed25519",
-      "name": "ZERO",
       "count": 4
     },
     {
@@ -1946,12 +1778,6 @@
       "count": 4
     },
     {
-      "file": "platforms__PLATFORMS.json",
-      "module": "platforms",
-      "name": "PLATFORMS",
-      "count": 4
-    },
-    {
       "file": "player__KEYS.json",
       "module": "player",
       "name": "KEYS",
@@ -1997,12 +1823,6 @@
       "file": "savedit__STUNT_RUN_BASES.json",
       "module": "savedit",
       "name": "STUNT_RUN_BASES",
-      "count": 4
-    },
-    {
-      "file": "saveline__LANES.json",
-      "module": "saveline",
-      "name": "LANES",
       "count": 4
     },
     {
@@ -2063,42 +1883,6 @@
       "file": "activities2__VC_SEEN.json",
       "module": "activities2",
       "name": "VC_SEEN",
-      "count": 3
-    },
-    {
-      "file": "app__ECHO_LINES.json",
-      "module": "app",
-      "name": "ECHO_LINES",
-      "count": 3
-    },
-    {
-      "file": "app__OWN_CHECK.json",
-      "module": "app",
-      "name": "OWN_CHECK",
-      "count": 3
-    },
-    {
-      "file": "app__PATH_INFO.json",
-      "module": "app",
-      "name": "PATH_INFO",
-      "count": 3
-    },
-    {
-      "file": "app__QUEUE_KINDS.json",
-      "module": "app",
-      "name": "QUEUE_KINDS",
-      "count": 3
-    },
-    {
-      "file": "app__TIMED_STAGES.json",
-      "module": "app",
-      "name": "TIMED_STAGES",
-      "count": 3
-    },
-    {
-      "file": "app__UNSUPPORTED_REQUEST.json",
-      "module": "app",
-      "name": "UNSUPPORTED_REQUEST",
       "count": 3
     },
     {
@@ -2222,12 +2006,6 @@
       "count": 3
     },
     {
-      "file": "garlic__NOT_CAPACITY.json",
-      "module": "garlic",
-      "name": "NOT_CAPACITY",
-      "count": 3
-    },
-    {
       "file": "gtatitles__KNOWN.json",
       "module": "gtatitles",
       "name": "KNOWN",
@@ -2300,12 +2078,6 @@
       "count": 3
     },
     {
-      "file": "localworker__OPERATIONS.json",
-      "module": "localworker",
-      "name": "OPERATIONS",
-      "count": 3
-    },
-    {
       "file": "magstyleunlocks__GROUP_ITEMS.json",
       "module": "magstyleunlocks",
       "name": "GROUP_ITEMS",
@@ -2333,12 +2105,6 @@
       "file": "phonecontacts__SIMS.json",
       "module": "phonecontacts",
       "name": "SIMS",
-      "count": 3
-    },
-    {
-      "file": "platforms__XBOX_FORMAT.json",
-      "module": "platforms",
-      "name": "XBOX_FORMAT",
       "count": 3
     },
     {
@@ -2414,36 +2180,6 @@
       "count": 3
     },
     {
-      "file": "updater__ASSETS.json",
-      "module": "updater",
-      "name": "ASSETS",
-      "count": 3
-    },
-    {
-      "file": "updater__LINUX_TOP.json",
-      "module": "updater",
-      "name": "LINUX_TOP",
-      "count": 3
-    },
-    {
-      "file": "winfirewall__CATEGORY.json",
-      "module": "winfirewall",
-      "name": "CATEGORY",
-      "count": 3
-    },
-    {
-      "file": "winfirewall__NEEDED.json",
-      "module": "winfirewall",
-      "name": "NEEDED",
-      "count": 3
-    },
-    {
-      "file": "winfirewall__OUR_PROGRAMS.json",
-      "module": "winfirewall",
-      "name": "OUR_PROGRAMS",
-      "count": 3
-    },
-    {
       "file": "activities2__DRONE_CHILD.json",
       "module": "activities2",
       "name": "DRONE_CHILD",
@@ -2489,66 +2225,6 @@
       "file": "activities__UNIQUE.json",
       "module": "activities",
       "name": "UNIQUE",
-      "count": 2
-    },
-    {
-      "file": "app__ENC_TRANSIENT.json",
-      "module": "app",
-      "name": "ENC_TRANSIENT",
-      "count": 2
-    },
-    {
-      "file": "app__GARLIC_REFUSED.json",
-      "module": "app",
-      "name": "GARLIC_REFUSED",
-      "count": 2
-    },
-    {
-      "file": "app__JOB_THREAD.json",
-      "module": "app",
-      "name": "JOB_THREAD",
-      "count": 2
-    },
-    {
-      "file": "app__KEY_REFUSED.json",
-      "module": "app",
-      "name": "KEY_REFUSED",
-      "count": 2
-    },
-    {
-      "file": "app__LIMIT_CODES.json",
-      "module": "app",
-      "name": "LIMIT_CODES",
-      "count": 2
-    },
-    {
-      "file": "app__NO_GLOBAL_IPV6.json",
-      "module": "app",
-      "name": "NO_GLOBAL_IPV6",
-      "count": 2
-    },
-    {
-      "file": "app__PATH_JOBS.json",
-      "module": "app",
-      "name": "PATH_JOBS",
-      "count": 2
-    },
-    {
-      "file": "app__SAVED_EDITS.json",
-      "module": "app",
-      "name": "SAVED_EDITS",
-      "count": 2
-    },
-    {
-      "file": "app__TURN.json",
-      "module": "app",
-      "name": "TURN",
-      "count": 2
-    },
-    {
-      "file": "app__UPLOAD_WAITS.json",
-      "module": "app",
-      "name": "UPLOAD_WAITS",
       "count": 2
     },
     {
@@ -2603,12 +2279,6 @@
       "file": "charlooksdata__OWN.json",
       "module": "charlooksdata",
       "name": "OWN",
-      "count": 2
-    },
-    {
-      "file": "cloudcheck__NORMAL_BLOCKS.json",
-      "module": "cloudcheck",
-      "name": "NORMAL_BLOCKS",
       "count": 2
     },
     {
@@ -2678,18 +2348,6 @@
       "count": 2
     },
     {
-      "file": "curlshim__SYSTEM_CA_DIRS.json",
-      "module": "curlshim",
-      "name": "SYSTEM_CA_DIRS",
-      "count": 2
-    },
-    {
-      "file": "encsave__SFO_BLOCKS_KEYS.json",
-      "module": "encsave",
-      "name": "SFO_BLOCKS_KEYS",
-      "count": 2
-    },
-    {
       "file": "equip__HIDES.json",
       "module": "equip",
       "name": "HIDES",
@@ -2750,33 +2408,9 @@
       "count": 2
     },
     {
-      "file": "garlic__ANSWER_ARGS.json",
-      "module": "garlic",
-      "name": "ANSWER_ARGS",
-      "count": 2
-    },
-    {
-      "file": "garlic__LOCAL_FILE_EXITS.json",
-      "module": "garlic",
-      "name": "LOCAL_FILE_EXITS",
-      "count": 2
-    },
-    {
-      "file": "garlic__REVOKE_SINCE.json",
-      "module": "garlic",
-      "name": "REVOKE_SINCE",
-      "count": 2
-    },
-    {
       "file": "garments__BODY_WHO.json",
       "module": "garments",
       "name": "BODY_WHO",
-      "count": 2
-    },
-    {
-      "file": "outfitshare__WHO.json",
-      "module": "garments",
-      "name": "WHO_CODE",
       "count": 2
     },
     {
@@ -2936,12 +2570,6 @@
       "count": 2
     },
     {
-      "file": "localworker__USES.json",
-      "module": "localworker",
-      "name": "USES",
-      "count": 2
-    },
-    {
       "file": "magstyleunlocks__TATTOOS_KNOWN.json",
       "module": "magstyleunlocks",
       "name": "TATTOOS_KNOWN",
@@ -3014,18 +2642,6 @@
       "count": 2
     },
     {
-      "file": "outfitshare__WHO.json",
-      "module": "outfitshare",
-      "name": "WHO",
-      "count": 2
-    },
-    {
-      "file": "platforms__PARTS.json",
-      "module": "platforms",
-      "name": "PARTS",
-      "count": 2
-    },
-    {
       "file": "player__BODY_SLOTS.json",
       "module": "player",
       "name": "BODY_SLOTS",
@@ -3077,18 +2693,6 @@
       "file": "savedit__STUNT_OPTIONS.json",
       "module": "savedit",
       "name": "STUNT_OPTIONS",
-      "count": 2
-    },
-    {
-      "file": "saveline__DRAIN_RECHECK.json",
-      "module": "saveline",
-      "name": "DRAIN_RECHECK",
-      "count": 2
-    },
-    {
-      "file": "saveline__RESERVED.json",
-      "module": "saveline",
-      "name": "RESERVED",
       "count": 2
     },
     {
@@ -3170,12 +2774,6 @@
       "count": 2
     },
     {
-      "file": "updater__LAUNCHERS.json",
-      "module": "updater",
-      "name": "LAUNCHERS",
-      "count": 2
-    },
-    {
       "file": "vehiclenames__GERMAN.json",
       "module": "vehiclenames",
       "name": "GERMAN",
@@ -3206,45 +2804,9 @@
       "count": 2
     },
     {
-      "file": "winfirewall__MS_WORDS.json",
-      "module": "winfirewall",
-      "name": "MS_WORDS",
-      "count": 2
-    },
-    {
       "file": "activities2__EXTRAS.json",
       "module": "activities2",
       "name": "EXTRAS",
-      "count": 1
-    },
-    {
-      "file": "app__JOB_FAILED_CODES.json",
-      "module": "app",
-      "name": "JOB_FAILED_CODES",
-      "count": 1
-    },
-    {
-      "file": "app__PAIRING_TMP.json",
-      "module": "app",
-      "name": "PAIRING_TMP",
-      "count": 1
-    },
-    {
-      "file": "app__PROC.json",
-      "module": "app",
-      "name": "PROC",
-      "count": 1
-    },
-    {
-      "file": "app__RELAY.json",
-      "module": "app",
-      "name": "RELAY",
-      "count": 1
-    },
-    {
-      "file": "app__SRV.json",
-      "module": "app",
-      "name": "SRV",
       "count": 1
     },
     {
@@ -3350,12 +2912,6 @@
       "count": 1
     },
     {
-      "file": "localworker__DECRYPT_PARAMS.json",
-      "module": "localworker",
-      "name": "DECRYPT_PARAMS",
-      "count": 1
-    },
-    {
       "file": "magstyleunlocks__GROUPS_NOT_WRITTEN.json",
       "module": "magstyleunlocks",
       "name": "GROUPS_NOT_WRITTEN",
@@ -3365,12 +2921,6 @@
       "file": "outfits__RETIRED.json",
       "module": "outfits",
       "name": "RETIRED",
-      "count": 1
-    },
-    {
-      "file": "reapply__MEDAL_INT_LINES.json",
-      "module": "reapply",
-      "name": "MEDAL_INT_LINES",
       "count": 1
     },
     {
@@ -3407,30 +2957,6 @@
       "file": "tasks__SEEN_IN.json",
       "module": "tasks",
       "name": "SEEN_IN",
-      "count": 1
-    },
-    {
-      "file": "updater__FINAL.json",
-      "module": "updater",
-      "name": "FINAL",
-      "count": 1
-    },
-    {
-      "file": "updater__FIRST_RUN.json",
-      "module": "updater",
-      "name": "FIRST_RUN",
-      "count": 1
-    },
-    {
-      "file": "updater__RUN_LOCK.json",
-      "module": "updater",
-      "name": "RUN_LOCK",
-      "count": 1
-    },
-    {
-      "file": "updater__SHELLS.json",
-      "module": "updater",
-      "name": "SHELLS",
       "count": 1
     },
     {
@@ -3623,331 +3149,6 @@
       "why": "not a plain table"
     },
     {
-      "file": "app.py",
-      "name": "MAX_RECOVERY",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "FROZEN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DESKTOP",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "ROOT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "MAC",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DATA",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "ASSET_GRANTS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DT_PORTS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DT_ANNOUNCE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DT_ADVERTISE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "NETIFS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "PORT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "BIND",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "ALLOW_NETS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "OK_HOSTS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "TOKEN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "COOKIE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "SHELL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "SHELL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "CLOSED_PAGE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "MAP_ART_DIR",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "GTA_TITLES",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "WORLD_KEYS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "NOWIN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "PY",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "INPROC",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "FW_PROGRAM",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "LAST_SEEN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "LOCK",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DEV_KEY",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "ACCOUNT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "G",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "QUEUE_WAIT_MAX",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "TOKEN_PROVIDER",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "POOL_KEYS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "POOL_CRYPT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "OFFDEVICE_SERVICES",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "UPDATER",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "RESTART",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "CHOICE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "CANCEL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "LINE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "HOME",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "CONSOLE_DIR_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "FW_PAIR_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "GT_PAIR_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "PSN_ACCOUNT_PREFIX",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DISK_FULL_ERRNO",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DENIED_ERRNO",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DISK_MIN_FREE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "EDIT_MIN_FREE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "PATH_ERRNO",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "TOOL_FULL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "TOOL_DENIED",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "TOOL_NAME",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "SLOT_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "OUTFIT_ART_MAX",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "RESTORE_HOURS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "DECRYPT_STALE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "BACKUP_MIGRATION",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "SEARCH_LINE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "GLOBAL_IPV6",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "REQUEST",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "XBOX_ID_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "app.py",
-      "name": "BROWSER_ENV",
-      "why": "not a plain table"
-    },
-    {
       "file": "assetgrant.py",
       "name": "URL",
       "why": "not a plain table"
@@ -4065,16 +3266,6 @@
     {
       "file": "barberdata.py",
       "name": "ALL_BEARD_COLOURS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "bootstrap.py",
-      "name": "TOP",
-      "why": "not a plain table"
-    },
-    {
-      "file": "bootstrap.py",
-      "name": "FORBIDDEN",
       "why": "not a plain table"
     },
     {
@@ -4220,16 +3411,6 @@
     {
       "file": "checklist.py",
       "name": "ITEM_CHECKS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "cloudcheck.py",
-      "name": "BLOCK",
-      "why": "not a plain table"
-    },
-    {
-      "file": "cloudcheck.py",
-      "name": "FULL_SET_BYTES",
       "why": "not a plain table"
     },
     {
@@ -4445,91 +3626,6 @@
     {
       "file": "consumables.py",
       "name": "LABEL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "curlshim.py",
-      "name": "VERSION_LINE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "drafts.py",
-      "name": "KEY",
-      "why": "not a plain table"
-    },
-    {
-      "file": "drafts.py",
-      "name": "MAX_DRAFT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "drafts.py",
-      "name": "MAX_TOTAL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "drafts.py",
-      "name": "MAX_AGE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "drafts.py",
-      "name": "SECRETISH",
-      "why": "not a plain table"
-    },
-    {
-      "file": "ed25519.py",
-      "name": "P",
-      "why": "not a plain table"
-    },
-    {
-      "file": "ed25519.py",
-      "name": "L",
-      "why": "not a plain table"
-    },
-    {
-      "file": "ed25519.py",
-      "name": "D",
-      "why": "not a plain table"
-    },
-    {
-      "file": "ed25519.py",
-      "name": "SQRT_M1",
-      "why": "not a plain table"
-    },
-    {
-      "file": "ed25519.py",
-      "name": "B",
-      "why": "not a plain table"
-    },
-    {
-      "file": "encsave.py",
-      "name": "IMAGE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "encsave.py",
-      "name": "PFS_MAGIC",
-      "why": "not a plain table"
-    },
-    {
-      "file": "encsave.py",
-      "name": "PFS_BLOCK",
-      "why": "not a plain table"
-    },
-    {
-      "file": "encsave.py",
-      "name": "MAX_IMAGE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "encsave.py",
-      "name": "MAX_UPLOAD",
-      "why": "not a plain table"
-    },
-    {
-      "file": "encsave.py",
-      "name": "ACCOUNT_RE",
       "why": "not a plain table"
     },
     {
@@ -5033,51 +4129,6 @@
       "why": "not a plain table"
     },
     {
-      "file": "garlic.py",
-      "name": "subprocess",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "USER_AGENT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "NOWIN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "TOKEN_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "DEVICE_CODE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "USER_CODE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "INSTALL_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "HEAD",
-      "why": "not a plain table"
-    },
-    {
-      "file": "garlic.py",
-      "name": "CURL_RELATIVE",
-      "why": "not a plain table"
-    },
-    {
       "file": "garmentdrops.py",
       "name": "DROPPED",
       "why": "not a plain table"
@@ -5105,26 +4156,6 @@
     {
       "file": "growth.py",
       "name": "OWNER",
-      "why": "not a plain table"
-    },
-    {
-      "file": "gtatitles.py",
-      "name": "TITLE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "gtatitles.py",
-      "name": "CONTENT_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "gtatitles.py",
-      "name": "SAVE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "gtatitles.py",
-      "name": "NAME_RE",
       "why": "not a plain table"
     },
     {
@@ -5343,36 +4374,6 @@
       "why": "not a plain table"
     },
     {
-      "file": "inproc.py",
-      "name": "CURRENT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "inproc.py",
-      "name": "TOOL_OF",
-      "why": "not a plain table"
-    },
-    {
-      "file": "installtoken.py",
-      "name": "TOKEN_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "installtoken.py",
-      "name": "INSTALL_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "installtoken.py",
-      "name": "ENROLL_URL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "installtoken.py",
-      "name": "NOWIN",
-      "why": "not a plain table"
-    },
-    {
       "file": "invrepair.py",
       "name": "SEC",
       "why": "not a plain table"
@@ -5543,61 +4544,6 @@
       "why": "not a plain table"
     },
     {
-      "file": "localworker.py",
-      "name": "MAX_FRAME",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "MAX_ARCHIVE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "MAX_UNPACKED",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "CHUNK",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "SAFE_INTEGER",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "HOST_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "VALUE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "ACCOUNT_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "NAME_PART_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "BAD_ZIP",
-      "why": "not a plain table"
-    },
-    {
-      "file": "localworker.py",
-      "name": "NOT_HELPER",
-      "why": "not a plain table"
-    },
-    {
       "file": "lookrepair.py",
       "name": "PIERCING",
       "why": "not a plain table"
@@ -5610,16 +4556,6 @@
     {
       "file": "lookrepair.py",
       "name": "STORY_PIERCINGS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "main.py",
-      "name": "FROZEN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "main.py",
-      "name": "BASE",
       "why": "not a plain table"
     },
     {
@@ -5655,36 +4591,6 @@
     {
       "file": "moddedlooks.py",
       "name": "COSTUME_LOOKS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "models3d.py",
-      "name": "ASSETS_BASE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "models3d.py",
-      "name": "OK_EXTENSIONS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "models3d.py",
-      "name": "NEEDS_DECODER",
-      "why": "not a plain table"
-    },
-    {
-      "file": "models3d.py",
-      "name": "DECODED",
-      "why": "not a plain table"
-    },
-    {
-      "file": "models3d.py",
-      "name": "GRANT_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "models3d.py",
-      "name": "IMPORTMAP",
       "why": "not a plain table"
     },
     {
@@ -5750,16 +4656,6 @@
     {
       "file": "money.py",
       "name": "PARSED_MAX",
-      "why": "not a plain table"
-    },
-    {
-      "file": "netifs.py",
-      "name": "Address",
-      "why": "not a plain table"
-    },
-    {
-      "file": "netifs.py",
-      "name": "BSD",
       "why": "not a plain table"
     },
     {
@@ -5903,101 +4799,6 @@
       "why": "not a plain table"
     },
     {
-      "file": "outfitshare.py",
-      "name": "VERSION2",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "PREFIX",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "LETTER",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "MAX_FILE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "HEX8",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "B64",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "CTRL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "INVISIBLE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "DASHES",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "HEAD",
-      "why": "not a plain table"
-    },
-    {
-      "file": "outfitshare.py",
-      "name": "PIECE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "SAVES",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "STORY_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "CONTAINER_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "VERSION_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "MAX_UPLOAD",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "MAX_UNPACKED",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "DEVICE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "platforms.py",
-      "name": "SLOT_NAME_RE",
-      "why": "not a plain table"
-    },
-    {
       "file": "player.py",
       "name": "NAME",
       "why": "not a plain table"
@@ -6045,71 +4846,6 @@
     {
       "file": "rangerewards.py",
       "name": "AWARDS",
-      "why": "not a plain table"
-    },
-    {
-      "file": "reapply.py",
-      "name": "APPLY",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "RELAY_URL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "TOKEN_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "NOWIN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "CRYPT_URL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "STATUS_URL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "NAME_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "ACCOUNT_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "CODE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "POOL_BASE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "POOL_KEYS_URL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "POOL_CRYPT_URL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "relayworker.py",
-      "name": "POOL_STATUS_URL",
       "why": "not a plain table"
     },
     {
@@ -6280,16 +5016,6 @@
     {
       "file": "savedit.py",
       "name": "STUNT_KIND_OF",
-      "why": "not a plain table"
-    },
-    {
-      "file": "saveline.py",
-      "name": "URL",
-      "why": "not a plain table"
-    },
-    {
-      "file": "saveline.py",
-      "name": "NOWIN",
       "why": "not a plain table"
     },
     {
@@ -6628,76 +5354,6 @@
       "why": "not a plain table"
     },
     {
-      "file": "updater.py",
-      "name": "PUBLIC_KEY",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "CHECK_EVERY",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "ASSET_LIMIT",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "NOWIN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "PLATFORM",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "EXECUTABLE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "FROZEN",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "VERSION_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "SUMS_LINE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "NAME_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "BUNDLE_RE",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "WIN_RESERVED",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "HELD",
-      "why": "not a plain table"
-    },
-    {
-      "file": "updater.py",
-      "name": "UNSAFE_TEXT",
-      "why": "not a plain table"
-    },
-    {
       "file": "vehiclenames.py",
       "name": "BY_HASH",
       "why": "not a plain table"
@@ -6885,21 +5541,6 @@
     {
       "file": "weaponunlocks.py",
       "name": "GAME_UNHELD",
-      "why": "not a plain table"
-    },
-    {
-      "file": "winfirewall.py",
-      "name": "RULE_TCP_PUBLIC",
-      "why": "not a plain table"
-    },
-    {
-      "file": "winfirewall.py",
-      "name": "RULE_UDP_PUBLIC",
-      "why": "not a plain table"
-    },
-    {
-      "file": "winfirewall.py",
-      "name": "NOWIN",
       "why": "not a plain table"
     },
     {

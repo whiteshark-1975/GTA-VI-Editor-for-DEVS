@@ -37,13 +37,13 @@ Read menu.tsv for the Progress list. Variant rows include the parent and slot. T
 
 ## Reference logic
 
-- [variant_fields.py.txt](../../sections/guns/variant_fields.py.txt)
-- [gun_finish_catalog.py.txt](../../sections/guns/gun_finish_catalog.py.txt)
-- [gun_labels.py.txt](../../sections/guns/gun_labels.py.txt)
-- [gun_setup_catalog.py.txt](../../sections/guns/gun_setup_catalog.py.txt)
-- [gun_setups.py.txt](../../sections/guns/gun_setups.py.txt)
-- [k17_appearance.py.txt](../../sections/guns/k17_appearance.py.txt)
-- [weapon_records.py.txt](../../sections/guns/weapon_records.py.txt)
+- [variant_fields.py](../../../app/variant_fields.py)
+- [gun_finish_catalog.py](../../../app/gun_finish_catalog.py)
+- [gun_labels.py](../../../app/gun_labels.py)
+- [gun_setup_catalog.py](../../../app/gun_setup_catalog.py)
+- [gun_setups.py](../../../app/gun_setups.py)
+- [k17_appearance.py](../../../app/k17_appearance.py)
+- [weapon_records.py](../../../app/weapon_records.py)
 - [ammo.py](../../engine/ammo.py)
 - [guns.py](../../engine/guns.py)
 - [gungear.py](../../engine/gungear.py)
