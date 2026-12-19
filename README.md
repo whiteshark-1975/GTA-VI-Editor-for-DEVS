@@ -10,7 +10,7 @@ This snapshot uses the tested Preview 05 desktop source and updated Run 16 colle
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-NotHGM does not make, check or support this unofficial build. The editor uses the [modified Python engine](save-library/engine/) included here. The editor loads it directly from source. Keep the [license](save-library/engine/LICENSE) and [original notices](save-library/engine/NOTICE) with redistributed copies. [Support the original project](https://savegarage.dev/support).
+NotHGM does not make, check or support this unofficial build. The editor uses the [modified Python engine](save-library/engine/) included here. The editor loads it directly from source. Follow development in the [Whiteshark engine fork](https://github.com/whiteshark-1975/save-garage). The [pinned engine revision](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine) matches the bundled files byte for byte. Keep the [license](save-library/engine/LICENSE) and [original notices](save-library/engine/NOTICE) with redistributed copies. [Support the original project](https://savegarage.dev/support).
 
 ## Run locally
 
