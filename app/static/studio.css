@@ -694,6 +694,22 @@ button.unlock-action.staged:disabled{opacity:1;color:#ffda8b;border-color:#96734
 #fieldList .adaptive-stats:not(.gallery-mode .visual-records) tbody>tr:has(>td:nth-child(11)) td:nth-child(11){grid-column:auto}
 
 }
+#fieldList .range-courses .range-course-values{align-self:start}
+#fieldList .range-courses .range-course-values .record-control{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#fieldList .range-courses .range-course-values .record-control+.record-control{margin-top:8px}
+#fieldList .range-courses .range-course-values .record-control label{display:block;color:#cedff0;font-size:12px;line-height:1.35;white-space:normal}
+#fieldList .range-courses .range-course-values[data-caption]::before{display:none}
+#fieldList .range-courses .range-course-values .record-control:has([data-unit="%"]) label::after{content:" (%)"}
+#fieldList .range-courses .range-course-values .record-control:has([data-unit="%"]) .input-unit{display:none}
+@container records (max-width:799px){
+  #fieldList table.range-courses.stacked-stats tbody>tr:not([hidden]) td.record-label{display:grid;grid-template-columns:1fr;gap:4px;grid-column:1/-1}
+  #fieldList table.range-courses td.record-label .item-photo{width:100%;max-width:230px;margin:0}
+  #fieldList .range-courses td.range-course-values:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #fieldList .range-courses td.range-course-values:last-child .record-control{margin-top:0}
+}
+@container records (max-width:659px){
+  #fieldList .range-courses .range-course-values input:not([type=checkbox]){min-height:44px}
+}
 @container records (min-width:800px){
   #fieldList .stacked-stats tbody>tr:not([hidden]){grid-template-columns:minmax(175px,23%) repeat(5,minmax(0,1fr))}
   #fieldList .stacked-stats tbody>tr:has(>td:nth-child(8)) .record-label{grid-row:1/span 2}
@@ -768,7 +784,9 @@ button.unlock-action.staged:disabled{opacity:1;color:#ffda8b;border-color:#96734
 body[data-area=stats] #fieldList .editor-table:has(input[data-mode=card]){min-width:0}
 
 #fieldList .record-control:has(.par-action){flex-wrap:wrap}
-#fieldList .par-action{display:block;flex:1 0 100%;grid-column:1/-1;font-size:12px;padding:5px 3px;color:var(--accent);white-space:normal}
+#fieldList .par-action{display:block;flex:1 0 100%;grid-column:1/-1;font-size:12px;padding:5px 8px;color:var(--accent);background:#102a34;border:1px solid #34717c;white-space:normal}
+#fieldList .par-action:hover:not(:disabled){background:#163d48;border-color:var(--accent)}
+#fieldList .par-action:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #fieldList .par-action[hidden]{display:none}
 
 dialog.linked-rewards{width:min(440px,92vw);box-sizing:border-box;border:1px solid var(--border);border-radius:16px;background:var(--surface-2);color:inherit;padding:22px}

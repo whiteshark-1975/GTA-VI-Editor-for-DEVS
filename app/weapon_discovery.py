@@ -6,6 +6,7 @@ from collections import Counter
 import category_views as cv
 import compendium as c
 import featurelib as fl
+import variant_fields
 
 
 MODE = "weapon_discovery"
@@ -15,19 +16,80 @@ TOTAL = (c.STUDIED, c.C_WEAPONS)
 STANDARD = (c.STUDIED, c.C_STANDARD)
 PROGRESS = ("totalprogressmade", "weaponsdiscovered")
 READ_ERRORS = (fl.money.SaveError, ValueError, TypeError, KeyError, IndexError, AttributeError)
-# Verified flag 1 in the historical console-save corpus. The engine's fixed
-# SEEN set predates those captures and still ranks the exact variant as named.
-OBSERVED = {0x619a96e0: "weaponkit_autorifle_assault_shop_featured_01"}
+# Each entry has one flag-1 sighting in the full reference SARC0001.
+# Its 196 total and 66 standard match the canonical menu. The named extra
+# melee records below have no counter contribution. Extras with conflicting
+# engine counter roles stay locked.
+OBSERVED = {
+    0x619a96e0: ("weaponkit_autorifle_assault_shop_featured_01", ("weapons",)),
+    0x62dd0d81: ("weaponkit_autorifle_carbine_excon_puzzbwsh_01", ("weapons",)),
+    0x0dcc553c: ("weaponkit_heavy_gpmg_puzzscp3_01", ("weapons",)),
+    0x6267136c: ("weaponkit_melee_bat_reward_candysuxx_01", ("weapons",)),
+    0x6e8770ba: ("weaponkit_melee_knife_combat_excon_discohtot_01", ("weapons",)),
+    0x02679e44: ("weaponkit_melee_knife_diver_discoapp2", ("weapons",)),
+    0x8d73e454: ("weaponkit_melee_knife_diver_excon_discosc_01", ("weapons",)),
+    0x50f88a6e: ("weaponkit_melee_knife_fixed_character_donnie_01", ("weapons",)),
+    0xb8c92e0f: ("weaponkit_melee_knife_fixed_excon_secrelm3_01", ("weapons",)),
+    0x83c4ecc5: ("weaponkit_melee_knife_fixed_ie_puzzthp_01", ("weapons",)),
+    0xf71dd6de: ("weaponkit_pistol_civilian_character_lucia_prologue", ("weapons",)),
+    0x4b76ed28: ("weaponkit_pistol_civilian_reward_3am_01", ("weapons",)),
+    0x51d3a2e9: ("weaponkit_pistol_fiftycal_excon_discopt1_01", ("weapons",)),
+    0x0eb9aede: ("weaponkit_pistol_polymer_auto_excon_discomdd_01", ("weapons",)),
+    0x9e7557a0: ("weaponkit_pistol_polymer_auto_ie_dump_01", ("weapons",)),
+    0x520e3438: ("weaponkit_pistol_polymer_character_dwnply_01", ("weapons",)),
+    0xda248785: ("weaponkit_pistol_service_character_brian_01", ("weapons",)),
+    0x70c4d65d: ("weaponkit_pistol_service_character_raul_01", ("weapons",)),
+    0x5a297b68: ("weaponkit_pistol_service_excon_dtmku_01", ("weapons",)),
+    0xe60b1c1f: ("weaponkit_pistol_service_excon_puzzbwpb_01", ("weapons",)),
+    0xa8151ff9: ("weaponkit_pistol_service_excon_puzzmba2_01", ("weapons",)),
+    0x95ce7b6c: ("weaponkit_pistol_service_excon_puzzmba2_02", ("weapons",)),
+    0x017f9fed: ("weaponkit_pistol_service_excon_secreotrbf_01", ("weapons",)),
+    0x24708d4a: ("weaponkit_revolver_civilian_excon_puzzscp1d_01", ("weapons",)),
+    0xb45b016e: ("weaponkit_revolver_civilian_excon_secreotrcf_01", ("weapons",)),
+    0xec552a26: ("weaponkit_shotgun_assault_mission_dtchdt_01", ("weapons",)),
+    0x1eac0ce3: ("weaponkit_shotgun_pumpaction_short_reward_s4s_01", ("weapons",)),
+    0x11a1b24a: ("weaponkit_shotgun_sbs_standard_excon_discomc_01", ("weapons",)),
+    0xe0fb4976: ("weaponkit_smg_compact_ie_psmug_01", ("weapons",)),
+    0xc40f3ec4: ("weaponkit_smg_heavy_excon_puzzys_01", ("weapons",)),
+    0x555e2464: ("weaponkit_smg_micro_reward_excon_01", ("weapons",)),
+    0x21c5830f: ("weaponkit_smg_tactical_shop_featured_01", ("weapons",)),
+    0xf80bfc1e: ("weaponkit_sniper_hunter_adv_excon_secresdr3_01", ("weapons",)),
+    0x73196453: ("weaponkit_sniper_hunter_excon_secresdr2_01", ("weapons",)),
+    0x1d0118bb: ("weaponkit_sniper_hunter_shop_featured_01", ("weapons",)),
+    0xe96513dc: ("weaponkit_sniper_service_excon_secresdr4_01", ("weapons",)),
+    0x5e50e4e2: ("weaponkit_tacrifle_hunting_excon_puzzscp2_01", ("weapons",)),
+    0xdbcadd80: ("weaponkit_tacrifle_sporting_excon_discotif_01", ("weapons",)),
+    0xd39bacd9: ("weaponspec_melee_crowbar_01a", ()),
+    0x673fe88a: ("weaponspec_melee_golfclub_default", ("weapons", "standard")),
+    0xdfd9e0ba: ("weaponspec_melee_hammer_default", ("weapons", "standard")),
+    0xe107d85a: ("weaponspec_melee_pipewrench_default", ("weapons", "standard")),
+    0xfb1f3128: ("weaponspec_melee_shovel_01a", ()),
+    0x57df654f: ("weaponspec_melee_shovel_02a", ()),
+    0x027df103: ("weaponspec_melee_sledgehammer_01a", ()),
+    0x44b3e022: ("weaponspec_melee_spade_01a", ()),
+    0xcd41efd4: ("weaponspec_melee_spade_02a", ()),
+    0xf575ff13: ("weaponspec_melee_switchblade_default", ("weapons", "standard")),
+}
 
 
 def _candidate_map():
     entries = c.CANDIDATES[c.T_WEAPONS]
     counts = Counter(entry["hash"] for entry in entries)
-    return {entry["hash"]: entry for entry in entries
-            if entry["name"] and entry["label"] and counts[entry["hash"]] == 1
-            and entry["name"].startswith(("weaponkit_", "weaponspec_"))
-            and fl.h(entry["name"]) == entry["hash"]
-            and (entry["grade"] == "seen" or OBSERVED.get(entry["hash"]) == entry["name"])}
+    candidates = {}
+    for entry in entries:
+        key, name = entry["hash"], entry["name"]
+        if counts[key] != 1 or not name or not name.startswith(("weaponkit_", "weaponspec_")):
+            continue
+        if fl.h(name) != key:
+            continue
+        if key in OBSERVED:
+            if OBSERVED[key] != (name, entry["counts"]):
+                continue
+        elif entry["grade"] != "seen":
+            continue
+        if label := variant_fields.base_name(entry):
+            candidates[key] = dict(entry, label=label)
+    return candidates
 
 
 def _state(save):

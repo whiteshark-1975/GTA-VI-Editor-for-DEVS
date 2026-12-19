@@ -82,6 +82,7 @@ import travel_history
 import region_visits
 import range_counters
 import studied_fields
+import stunt_examples
 import combat_history
 import wanted_history
 import weapon_records  # noqa: E402
@@ -1549,6 +1550,18 @@ class SaveEditor:
                                                   group="Run", display_value=value)
                         field.update(gameType="int64", expected=[f"{stunt_hash:08x}", value])
                         values.append(field)
+                sample = stunt_examples.RESULTS.get(stunt_hash)
+                if sample:
+                    suggestions = dict(zip(stunt_examples.LABELS, sample))
+                    for field in values:
+                        suggested = suggestions.get(field["label"])
+                        if suggested is None or suggested <= 0 or field.get("readOnly"):
+                            continue
+                        if field["label"] == "Best time" and (
+                            not field.get("maxBestMs") or round(suggested * 1000) > field["maxBestMs"]
+                        ):
+                            continue
+                        field["suggested"] = str(suggested)
                 rows.append({
                     "label": pin["label"] if pin else f"{labels[kind]} {position}",
                     "unverified": group_id == "base" and pin is not None and not pin["hash"],

@@ -6,6 +6,91 @@ import featurelib as fl
 
 
 MODE = "range_counter"
+
+
+def stage_results(stage, changes, error):
+    """Write a page of course results with one Stats rebuild. Mixed edits use the normal writer."""
+    import range_access
+    if len(changes) < 2:
+        return False
+    if any(c.get("section") != "0635cbd9" or c["mode"] not in (None, "range_completed", "range_medal")
+           for c in changes):
+        return False
+    save = fl.Save(stage.working_path.read_bytes())
+    stats = fl.Stats(save.text(fl.STATS))
+    repeated = cv.duplicate_stat_keys(stats)
+    audit = range_access.medal_audit(stats)
+    if audit is None:
+        return False
+    _, levels, before, issues = audit
+    blocked = range_access.medal_issues(stats)
+    root = cv.StatFields(stage).root
+    paths, groups = {}, {}
+    types = dict(bestscore="int32", recentscore="int32", shots="u32",
+                 hits="u32", accuracy="float", bullseyes="int32")
+    for venue, course, tier in act._courses():
+        name = act.course_id(course,tier)
+        paths["range_medal","/medal/"+name] = ("highestmedal",tier,course)
+        finish = ("timescompleted",tier,course)
+        if not range_access.unique(stats,repeated,*finish,"u32"):
+            return False
+        paths["range_completed","/completed/"+name] = finish
+        for owner in (venue,course):
+            groups.setdefault(owner,[]).append(finish)
+        for base, kind in types.items():
+            key = (base,tier,course)
+            if range_access.unique(stats,repeated,*key,kind):
+                group,index = stats.where[tuple(map(fl.h,key))]
+                paths[None,stage._stat_value_path(root,group,index)] = key
+    if any((c["mode"],c["path"]) not in paths for c in changes):
+        return False
+    edits = {}
+    for c in changes:
+        key = paths[c["mode"],c["path"]]
+        base,tier,course = key
+        old = stats.value(*key)
+        if key in edits or isinstance(c["expected"],bool) or c["expected"] != old:
+            raise error("stale_field","Reload the shooting range results before editing.")
+        value = stage._coerce(c["value"],old)
+        if base == "highestmedal":
+            if type(c["value"]) is not int or value not in (2,3,4):
+                raise error("bad_value","Choose Bronze, Silver or Gold")
+            reasons = blocked.get(act.course_id(course,tier),{}).get(value)
+            if reasons:
+                raise error("stale_field","Totals differ from course records. "+" · ".join(reasons))
+            levels[course,tier] = value
+        elif base == "timescompleted" and not 0 <= value <= 4294967295:
+            raise error("out_of_range","Invalid shooting range result.")
+        elif base in types and not 0 <= value <= {"float":100,"int32":2147483647,"u32":4294967295}[types[base]]:
+            return False  # Preserve the individual editor's rules for nonstandard raw data.
+        edits[key] = value
+    for key,count in act._medal_counts(levels).items():
+        if before[key] != count:
+            if key in issues:
+                raise error("stale_field","Totals differ from course records. "+issues[key])
+            edits[key] = count
+    for owner,members in groups.items():
+        old = sum(stats.value(*k)>0 for k in members)
+        new = sum(edits.get(k,stats.value(*k))>0 for k in members)
+        if old != new:
+            key = ("uniquechallengescompleted",0,owner)
+            if not range_access.unique(stats,repeated,*key,"u32") or stats.value(*key) != old:
+                raise error("stale_field","Completion totals differ from course records.")
+            edits[key] = new
+    for (base,tier,owner),value in edits.items():
+        if not stats.set(base,tier,value,"Range results",owner):
+            raise error("not_editable","Missing course record.")
+    save.set_text(fl.STATS,stats.apply()[0])
+    built = save.build()
+    checked = fl.Stats(fl.Save(built).text(fl.STATS))
+    for key,value in edits.items():
+        actual = checked.value(*key)
+        if (fl.f32(actual) != fl.f32(value) if key[0]=="accuracy" else actual != value):
+            raise error("write_failed","Range result verification failed.")
+    stage._commit(built,"0635cbd9","/range-results","Shooting range results",None,len(changes))
+    return True
+
+
 OVERALL_VENUE = "rodgers"
 MEDALS = tuple((act.MEDALS[level].title(), base, "u32") for base, level in act.MEDAL_BASES) + (
     ("Total medals", act.TOTAL_MEDALS, "u32"),

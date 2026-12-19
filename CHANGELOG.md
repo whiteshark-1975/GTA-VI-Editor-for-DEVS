@@ -4,6 +4,18 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
+## [Developer Preview 07](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07) · 2026-12-19
+
+- **Shooting Ranges** — Auto-set Gold and editable results across 42 difficulty records at Rodgers and Griffin. Fill missing scores, times, shots and hits, record a first finish and update linked totals. Existing finish counts and pending edits are preserved. Course access stays separate.
+- **Stunts** — Fill blank results for one location at a time across all four stunt groups. Review suggested BASE jump times before applying.
+- **Weapons** — Add 47 more verified discoveries using the photo checkbox. Unverified entries are labeled read-only.
+
+Extract the full Windows x64 ZIP and run **Whiteshark GTA VI Editor.exe**. Use a decrypted story save and keep a backup. Suggested results come from a completed reference save. In-game persistence and Windows 10 compatibility still need confirmation.
+
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-07) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+
+Windows ZIP SHA-256 `08da3514236a8d43b77570ee5b9e41d517b5b5fc0e29660e2b291c24464cf94f`
+
 ## [Developer Preview 06](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-06) · 2026-12-19
 
 - Add missing weapon discoveries from the photo checkbox, including Nightmare KZ-59. Discovery updates the relevant compendium count. Existing discoveries stay locked.

@@ -1,10 +1,12 @@
 # GTA VI Editor for DEVS
 
-**Whiteshark Gaming · Windows x64 · Developer Preview 06**
+**Whiteshark Gaming · Windows x64 · Developer Preview 07**
 
-[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 06](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-06)
+[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 07](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07)
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
+
+In **Activities → Shooting Ranges**, choose Rodgers or Griffin. Filter to a course or keep the entire venue visible. **Auto-set values** stages results for every difficulty of the displayed courses. Use **Stats for** to review each tier, then **Apply changes**. Access and rewards are separate. In **Stunts**, Auto-set works one location at a time.
 
 In **Weapons → Variants**, search for **Nightmare KZ-59**. Tick the photo to add a missing discovery. Tick Lucia or Jason to give that character the weapon. Use **Apply changes** once, then export the working copy. A shooting range award alone does not establish ownership. Existing discoveries are read-only.
 

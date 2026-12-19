@@ -953,7 +953,8 @@ def batch(editor, body, verify, preview=False):
                 stage._commit(adjusted,"0635cbd9","/medals","Activity medals",None,summary)
         time_changes=[]
         fittings=[c for c in changes if c.get("mode")=="gun_setup"]
-        for change in changes:
+        staged_ranges = not preset and range_counters.stage_results(stage, changes, EditorError)
+        for change in ([] if staged_ranges else changes):
             mode = change.get('mode')
             if mode=="gun_setup":
                 continue

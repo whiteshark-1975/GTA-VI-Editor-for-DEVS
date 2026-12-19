@@ -3563,6 +3563,19 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     const main = primary && field.values.find(v => v.label === primary);
     if (main) {
       const bound = renderRecordControl(main, field.label);
+      if (main.readOnly && main.type === "boolean" && !main.value) {
+        const reason = main.hint || "No verified edit is available for this save.";
+        const status = document.createElement("small");
+        status.className = "caution";
+        status.textContent = primary + " · Read only";
+        caption.append(status);
+        status.title = reason;
+        const locked = bound.lockedTick;
+        if (locked) {
+          locked.title = reason;
+          locked.setAttribute("aria-description", reason);
+        }
+      }
       if (bound.input) {
         bound.input.setAttribute("aria-label", field.label + " · " + primary);
         bound.input.title = main.mode==="weapon_discovery" ? "Show in weapon compendium · "+field.label : primary + " · " + field.label;
@@ -3960,6 +3973,48 @@ function bindStuntReview(row, caption, controls, jump, challenge) {
   const found = field("Discovered"), count = field("Times completed");
   const par = field("Par time beaten");
   const best = controls.find(c => c.item.maxBestMs != null);
+  const examples = controls.filter(c => c.item.suggested != null && !c.input.disabled);
+  if (examples.length) {
+    const fill = document.createElement("button");
+    fill.type = "button";
+    fill.className = "par-action";
+    fill.textContent = "Auto-set values";
+    fill.setAttribute("aria-label", "Auto-set values · " + jump.item.stuntLocation.name);
+    fill.title = "Fill empty run stats from a completed example for this location. Stage discovery and completion. Keep your edits and existing results.";
+    caption.append(fill);
+    fill.onclick = () => {
+      const touched = c => state.pending.has(pendingKey(c.item));
+      const flags = controls.filter(c => c.item.type === "boolean");
+      if (flags.some(c => touched(c) && !c.input.checked)) {
+        toast("You have an unchecked result pending. Review it before auto-setting this stunt.", true);
+        return;
+      }
+      let changed = 0;
+      for (const c of examples) {
+        if (touched(c) || !/^0(?:\.0+)?$/.test(c.input.value.trim())) continue;
+        c.input.value = c.item.suggested;
+        c.input.dispatchEvent(new Event("input", {bubbles:true}));
+        changed++;
+      }
+      function mark(input) {
+        if (!input || input.checked || input.disabled) return;
+        input.checked = true;
+        input.dispatchEvent(new Event("change", {bubbles:true}));
+        changed++;
+      }
+      mark(found);
+      mark(jump.input);
+      if (par && best && /^\d+(?:\.\d{1,3})?$/.test(best.input.value)) {
+        const [seconds, fraction=""] = best.input.value.split(".");
+        const ms = BigInt(seconds + fraction.padEnd(3,"0"));
+        if (ms > 0n && ms <= BigInt(best.item.maxBestMs)) {
+          mark(par);
+          mark(challenge?.input);
+        }
+      }
+      toast(changed ? "Example staged for this stunt. Review the values before Apply changes." : "No empty values to fill.");
+    };
+  }
   const note = document.createElement("small");
   note.className = "stunt-review";
   note.setAttribute("role", "status");
@@ -4130,18 +4185,116 @@ function rangeProgressText(row) {
   return "Saved tiers · "+count(row.finished)+" finished · "+count(row.gold)+" gold";
 }
 
+// Best, bullseyes, accuracy, recent, shots and hits from the recorded
+// all-gold SARC0001 runs. The game's medal thresholds are unverified.
+const rangeAutoBenchmarks = {
+  "griffin3pointrange/beginner": [27017, 34, 90, 27017, 70, 63],
+  "griffin3pointrange/intermediate": [28318, 29, 78.974358, 28318, 195, 154],
+  "griffin3pointrange/advanced": [44274, 12, 90.740738, 45686, 54, 49],
+  "griffinhookrange/beginner": [34376, 10, 83.116882, 34376, 77, 64],
+  "griffinhookrange/intermediate": [46849, 6, 89.795921, 46849, 49, 44],
+  "griffinhookrange/advanced": [44767, 10, 89.189186, 44767, 111, 99],
+  "griffinlooprange/beginner": [59680, 9, 88.235291, 59680, 17, 15],
+  "griffinlooprange/intermediate": [64518, 10, 86.407768, 64518, 103, 89],
+  "griffinlooprange/advanced": [56764, 10, 83.67347, 56764, 49, 41],
+  "griffincompoundrange/intermediate": [70501, 6, 83.720932, 70501, 86, 72],
+  "griffincompoundrange/advanced": [77497, 9, 83.898308, 77497, 118, 99],
+  "griffincompoundrange/master": [58700, 5, 87.5, 58700, 32, 28],
+  "griffinmazerange/intermediate": [58606, 10, 87.050362, 58606, 139, 121],
+  "griffinmazerange/advanced": [48602, 7, 88.0597, 48602, 67, 59],
+  "griffinmazerange/master": [78794, 7, 83.018867, 78794, 53, 44],
+  "griffinvillarange/intermediate": [37792, 9, 55.555557, 37792, 27, 15],
+  "griffinvillarange/advanced": [68927, 8, 90.163933, 68927, 61, 55],
+  "griffinvillarange/master": [79964, 6, 85, 79964, 40, 34],
+  "rodgersalienrange/beginner": [2124, 5, 85.897438, 2124, 78, 67],
+  "rodgersalienrange/intermediate": [1788, 8, 87.619049, 1788, 105, 92],
+  "rodgersalienrange/advanced": [2104, 10, 91.25, 2104, 80, 73],
+  "rodgersalienrange/master": [2569, 10, 86.440681, 2569, 59, 51],
+  "rodgerscopsandrobbersrange/beginner": [1275, 10, 80, 1275, 25, 20],
+  "rodgerscopsandrobbersrange/intermediate": [1801, 8, 91.666664, 1801, 24, 22],
+  "rodgerscopsandrobbersrange/advanced": [2140, 5, 91.071426, 2140, 112, 102],
+  "rodgerscopsandrobbersrange/master": [2104, 6, 88.888885, 2104, 27, 24],
+  "rodgershuntingrange/beginner": [1200, 5, 88.235291, 1200, 17, 15],
+  "rodgershuntingrange/intermediate": [2882, 9, 85.365852, 2882, 41, 35],
+  "rodgershuntingrange/advanced": [3361, 5, 89.024391, 3361, 82, 73],
+  "rodgershuntingrange/master": [3104, 5, 92.079208, 3104, 101, 93],
+  "rodgersmarketrange/beginner": [1874, 8, 85.567009, 1874, 97, 83],
+  "rodgersmarketrange/intermediate": [2961, 6, 89.583336, 2961, 48, 43],
+  "rodgersmarketrange/advanced": [2516, 6, 80.952377, 2516, 63, 51],
+  "rodgersmarketrange/master": [3364, 7, 87.837837, 3364, 74, 65],
+  "rodgerssaloonrange/beginner": [2099, 5, 83.333336, 2099, 72, 60],
+  "rodgerssaloonrange/intermediate": [2858, 7, 86, 2858, 50, 43],
+  "rodgerssaloonrange/advanced": [1428, 8, 90.56604, 1428, 106, 96],
+  "rodgerssaloonrange/master": [3071, 10, 87.179489, 3071, 39, 34],
+  "rodgersundeadrange/beginner": [3300, 10, 64.566933, 3300, 127, 82],
+  "rodgersundeadrange/intermediate": [2189, 7, 84.615387, 2189, 26, 22],
+  "rodgersundeadrange/advanced": [2468, 6, 90.410957, 2468, 73, 66],
+  "rodgersundeadrange/master": [3291, 6, 86.904762, 3291, 84, 73],
+};
+
+function stageRangeAutoValues(rows) {
+  let staged = 0;
+  for (const {row, medal, stageMedal, target} of rows) {
+    const saved = rangeAutoBenchmarks[row.course];
+    if (!saved) continue;
+    if (stageMedal && !state.pending.has(pendingKey(medal)) && Number.isInteger(medal.value) &&
+        medal.value >= 0 && medal.value < 4 && !medal.blockedMedals?.[4] && stageMedal(4)) staged++;
+
+    const field = label => row.values.find(item => item.label === label);
+    const effective = item => {
+      if (!item) return;
+      const pending = state.pending.get(pendingKey(item));
+      const value = pending?.error ? undefined : pending?.value ?? item.value;
+      if (value !== undefined && /^\d+$/.test(String(value))) return Number(value);
+    };
+    function stage(item, value, comparison) {
+      if (!item?.path || item.readOnly || !Number.isFinite(item.value) || item.value < 0 ||
+          state.pending.has(pendingKey(item)) || !Number.isFinite(value) || value <= 0 ||
+          !comparison(item.value, value)) return;
+      item.rangeTarget = target;
+      const {input} = renderRecordControl(item, row.label+" · "+row.difficulty);
+      if (!input || input.disabled) return;
+      bindPendingInput(input,item);
+      input.value = String(value);
+      input.dispatchEvent(new Event("input",{bubbles:true}));
+      if (state.pending.has(pendingKey(item))) staged++;
+    }
+    const empty = current => current === 0;
+    const higher = (current, value) => current < value;
+    const remaining = row.course.startsWith("griffinvillarange/");
+    const timed = row.course.startsWith("griffin") || row.course.startsWith("rodgersmarketrange/");
+    const best = field(timed ? "Best time" : "Best score");
+    stage(best, saved[0], timed && !remaining ? (current, value) => current === 0 || current > value : higher);
+    stage(field("Bullseyes"), saved[1], higher);
+    stage(field("Accuracy"), saved[2], higher);
+
+    const completed = field("Times completed");
+    if (completed?.mode === "range_completed") stage(completed, 1, empty);
+    const firstFinish = completed?.value === 0 && effective(completed) === 1;
+    stage(field(timed ? "Recent time" : "Recent score"), firstFinish ? effective(best) : saved[3], empty);
+
+    const shots = field("Shots"), hits = field("Hits");
+    const hitsValue = effective(hits);
+    if (hitsValue !== undefined && hitsValue <= saved[4]) stage(shots, saved[4], empty);
+    if (effective(shots) >= saved[5]) stage(hits, saved[5], empty);
+  }
+  return staged;
+}
+
 function renderRangeCourses(list, courses) {
   const note=document.createElement("p");
   note.className="muted";
-  note.textContent="Medals update linked totals only. Scores and times stay separate. Wrap flags don’t identify an owner or confirm shop availability.";
+  note.textContent="Medals and completed runs update their linked totals. Range access, scores, times and accuracy are saved separately.";
   if(courses.some(c=>c.values.some(v=>v.readOnly&&v.level)))
     note.textContent+=" Medal editing paused. A missing or unknown medal prevents checking the shared totals.";
   list.append(note);
+  const autoRows=[];
+  const refreshStats=[];
   const table = document.createElement("table");
   table.className = "editor-table range-courses stacked-stats";
   const head = document.createElement("thead");
   const titles = document.createElement("tr");
-  for (const name of ["Course", "Medals", "Stats for", "Best", "Bullseyes", "Accuracy"]) {
+  for (const name of ["Course", "Medals", "Stats for", "Results", "Shots and hits", "Accuracy and runs"]) {
     const th = document.createElement("th");
     th.textContent = name;
     titles.append(th);
@@ -4182,10 +4335,11 @@ function renderRangeCourses(list, courses) {
         || row.values.find(v => v.label === "Master trophy");
       if (!medal) continue;
       medal.rangeTarget={key,difficulty:row.difficulty};
-      const {control} = medal.readOnly ? renderRecordControl(medal) : renderTrophy(medal, () => {
+      const {control, stage} = medal.readOnly ? renderRecordControl(medal) : renderTrophy(medal, () => {
         choices.value = option.value;
         showStats();
       });
+      autoRows.push({row,medal,stageMedal:stage,target:medal.rangeTarget});
       if(medal.readOnly){
         control.classList.add(medal.hint?"paused-medal":"unknown-medal");
         control.textContent=option.textContent+" · "+medal.value;
@@ -4198,12 +4352,16 @@ function renderRangeCourses(list, courses) {
       choices.value = row.difficulty;
       state.rangeLevels.set(key, row.difficulty);
       for (const [button, difficulty] of buttons) button.dataset.active = String(row.difficulty === difficulty);
-      const best = row.values.find(v => v.label === "Best time" || v.label === "Best score");
-      [best, ...["Bullseyes", "Accuracy"].map(label => row.values.find(v => v.label === label))]
-        .forEach((item, index) => {
-          const cell = stats[index];
-          cell.replaceChildren();
-          if (!item) { cell.textContent = "—"; return; }
+      const fields = [
+        row.values.filter(v => /^(Best|Recent) (time|score)$/.test(v.label)),
+        ["Shots", "Hits", "Bullseyes"].map(label => row.values.find(v => v.label === label)),
+        ["Accuracy", "Times completed"].map(label => row.values.find(v => v.label === label)),
+      ];
+      fields.forEach((items, index) => {
+        const cell = stats[index];
+        cell.className = "range-course-values";
+        cell.replaceChildren();
+        for (const item of items.filter(Boolean)) {
           item.rangeTarget={key,difficulty:row.difficulty};
           const {control, input} = renderRecordControl(item,course.label+" · "+row.difficulty);
           if (input) {
@@ -4211,11 +4369,13 @@ function renderRangeCourses(list, courses) {
             bindPendingInput(input, item);
           }
           cell.append(control);
-        });
+        }
+      });
     }
     choices.value = state.rangeLevels.get(key) || rows[0].difficulty;
     choices.addEventListener("change", ()=>{showStats();refreshApplyLabel();});
     showStats();
+    refreshStats.push(showStats);
     level.append(choices);
     name.className="record-label";
     [medals,level,...stats].forEach((cell,i)=>cell.setAttribute("data-caption",titles.children[i+1].textContent));
@@ -4223,6 +4383,27 @@ function renderRangeCourses(list, courses) {
     body.append(tr);
   }
   table.append(head, body);
+  if(autoRows.some(({row})=>Object.hasOwn(rangeAutoBenchmarks,row.course))){
+    const bar=document.createElement("div");
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="secondary range-auto-values";
+    button.textContent="Auto-set values";
+    const summary=document.createElement("p");
+    summary.className="muted";
+    summary.setAttribute("role","status");
+    summary.textContent="Stage Gold and results for all "+autoRows.length+" difficulties across the courses shown. Unplayed difficulties get one finish. Access stays unchanged.";
+    button.addEventListener("click",()=>{
+      if(state.applying || state.historyBusy || state.fieldRead)return;
+      const staged=stageRangeAutoValues(autoRows);
+      for(const refresh of refreshStats)refresh();
+      refreshApplyButton();
+      summary.textContent=staged?staged+" "+(staged===1?"value":"values")+" staged. Review pending edits before applying.":
+        "No more eligible improvements for the courses shown.";
+    });
+    bar.append(button,summary);
+    list.append(bar);
+  }
   list.append(table);
 }
 
@@ -4253,16 +4434,22 @@ function renderTrophy(item, onChange) {
     const cycle=[...(original<2?[original]:[]),2,3,4].filter(n=>!item.blockedMedals?.[n]);
     return cycle[(cycle.indexOf(value)+1)%cycle.length];
   }
-  control.addEventListener("click", () => {
-    value = next();
+  function stage(target) {
+    if(target===value || item.blockedMedals?.[target] || ![original,2,3,4].includes(target))return false;
+    value = target;
     if (value === original) state.pending.delete(key);
     else state.pending.set(key, {item, input: control, value});
     draw();
-    onChange?.();
-    refreshApplyButton();
+    return true;
+  }
+  control.addEventListener("click", () => {
+    if(stage(next())){
+      onChange?.();
+      refreshApplyButton();
+    }
   });
   draw();
-  return {control};
+  return {control,stage};
 }
 
 // Each of these hideouts can have two safe tasks but only one saved Taken flag.
@@ -4433,7 +4620,7 @@ function renderRecordControl(item, recordName) {
       note.textContent = item.hint;
       control.append(note);
     }
-    return { control, input: null, item };
+    return { control, input: null, item, lockedTick: tick };
   }
   if (item.readOnly) {
     const value = document.createElement("output");
