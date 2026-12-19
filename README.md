@@ -6,6 +6,57 @@
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
 
+## Explore the editor
+
+[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
+
+| Section | What to look for |
+|---|---|
+| Stats | Compare current balances with earnings and spending. Inspect completion, shops, travel, combat and wanted history. |
+| Character | Check health, armour, bar capacities, strength, skills and relationship. Use individual controls or **Max Love**. |
+| Garage | Locate stored vehicles by property and parking space, inspect their saved configuration or use **Add vehicle** in an eligible space. |
+| Wardrobe | Change the active look, edit saved outfits piece by piece, manage ownership and try body or face presets. |
+| Vehicles | Check discovery and driven status separately. Look up cars by class, bikes, watercraft, aircraft, service vehicles and standouts. |
+| Weapons | Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
+| Animals | Check which species you have seen and which still need examination, by category. |
+| Equipment | Inspect acquisition flags for tools such as the metal detector and key cloner. |
+| Collections | Check who holds each card and compare it with pickup evidence. Explore street art, murals and underwater discoveries. |
+| Activities | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. Stage editable example results for ranges and stunts. |
+| Contacts | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
+| Gangs | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
+| Robberies | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
+| Challenges | Find individual objectives and progress across eight groups. |
+| Story Recap | Review saved results, including optional and withdrawn entries. Some records lack a completion value. |
+| Cheats | Review menu unlocks by type. An unlock flag alone cannot establish use. |
+
+Availability varies by save. Read-only evidence, unsupported combinations and missing records can limit editing. See the [999% save’s full section index](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save) for real examples of all 16 sections.
+
+## Outfit editor and body changer
+
+Open **Wardrobe**, choose **Lucia** or **Jason**, then pick the task below. Each character has a separate wardrobe, active appearance and set of saved looks.
+
+| What you want to do | Where to go | What changes |
+|---|---|---|
+| Change clothes immediately | **Wearing now** | Swap a layer, use **Take off** to keep a piece in inventory, or **Give + wear** to add and equip a missing item. |
+| Build a custom outfit | **Saved outfits → Edit pieces** | Choose a slot, mix wardrobe, costume and NPC pieces, then review the list. Worn slots and slots with unidentified pieces are protected. |
+| Replace a complete look | **Outfit library** | Filter by Story, Modded or NPC and choose a destination. Replacing a slot can add missing garments. **Clear slot** removes a saved look. |
+| Browse pre-made outfits and faces | **XENO catalogue** | Explore XenonKing’s catalogue. Choose a slot for a complete look or **Use face** for a supported face match. Face changes keep hair, body and clothing. |
+| Add one costume component | **NPC pieces** | Search for a piece and choose a saved outfit. Check for overlapping layers. The game may hide or remove experimental pieces. |
+| Manage ownership | **All** or a clothing category | Search for garments, watches, hats and accessories. Tick or untick ownership where the mapping is verified. |
+| Change appearance | **Body** | Search community, cast and NPC presets. Some allow separate face, hair, body and worn outfit choices. Full appearance presets replace the whole look. The story character stays the same. |
+
+### Try two looks on a spare copy
+
+**Lucia as Mandy.** Open **Body**, search for Mandy and choose the entry with individual checkboxes. Leave only **Face** selected to keep Lucia’s hair, body and clothing. Other Mandy entries offer a complete appearance or are view only.
+
+**Jason as an alien.** Search for Alien under Jason. Compare **Colonies reference**, **eight-piece variant** and **separate eye mesh**. These experimental options replace the active look, including clothing. Saved outfit slots remain separate. The eye glow is unverified and some parts can disappear on reload.
+
+Use **Apply changes** for the body change separately from clothing edits. **Restore original look**, when available, uses the appearance and outfit from the start of the current session. Keep the original file before exporting. Reopening an edited export starts a new session.
+
+[Compare Lucia and Jason’s 20 saved looks and available body presets on the 999% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/wardrobe.md).
+
+## Shooting ranges, stunts and weapons
+
 In **Activities → Shooting Ranges**, choose Rodgers or Griffin. Filter to a course or keep the entire venue visible. **Auto-set values** stages results for every difficulty of the displayed courses. Use **Stats for** to review each tier, then **Apply changes**. Access and rewards are separate. In **Stunts**, Auto-set works one location at a time.
 
 In **Weapons → Variants**, search for **Nightmare KZ-59**. Tick the photo to add a missing discovery. Tick Lucia or Jason to give that character the weapon. Use **Apply changes** once, then export the working copy. A shooting range award alone does not establish ownership. Existing discoveries are read-only.
