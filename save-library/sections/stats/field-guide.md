@@ -68,7 +68,7 @@ Each owner has a separate nonnegative signed 32-bit count. Select the owner expl
 
 ## Studied counters
 
-Use the qualifier with the Total owner and the `studied` base. A blank qualifier label in the field table can still have an internal name in the [pairing file](../../generated/hashes-and-pairings.zip). These counters describe groups. They are unsuitable for identifying individual animals.
+Use the qualifier with the Total owner and the `studied` base. A blank qualifier label in the field table can still have an internal name in the hash lookup ([part 1](../../generated/hashes-and-pairings-1.tsv) and [part 2](../../generated/hashes-and-pairings-2.tsv)). These counters describe groups. They are unsuitable for identifying individual animals.
 
 - `0x4fa68fa3` covers the animal pages excluding Other. The normal discovery operation checks both counts against actual entries and updates the applicable totals together.
 - `vehicles` and `weapons` are broad totals. Keep them separate from base vehicles and standard weapons. Vehicle page counters with names starting in `progressmenuvehicle` must be checked by qualifier. Page sums disagree with observed totals on some saves.

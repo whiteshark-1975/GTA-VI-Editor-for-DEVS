@@ -1,6 +1,6 @@
 # Single-file lookup
 
-[Open hashes-and-pairings.tsv](../../generated/hashes-and-pairings.zip). Read with a UTF-8 TSV parser, preserving ID as text. Match the complete ID and namespace. Decimal indexes are separate from Hash32 and Hash64.
+Hash lookup ([part 1](../../generated/hashes-and-pairings-1.tsv) and [part 2](../../generated/hashes-and-pairings-2.tsv)). Read with a UTF-8 TSV parser, preserving ID as text. Match the complete ID and namespace. Decimal indexes are separate from Hash32 and Hash64.
 
 | Status | Meaning |
 |---|---|

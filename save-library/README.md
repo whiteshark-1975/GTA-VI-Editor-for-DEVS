@@ -4,13 +4,13 @@
 
 [Local engine rules](03-engine-modules.md) · [Packaged modules](sections/format/packaged-engine.tsv) · [Editor field index](sections/stats/field-index.tsv)
 
-[Single hash and pairing file](generated/hashes-and-pairings.zip) · [Column guide](sections/hashes/lookup.md)
+Hash lookup ([part 1](generated/hashes-and-pairings-1.tsv) and [part 2](generated/hashes-and-pairings-2.tsv)) · [Column guide](sections/hashes/lookup.md)
 
 Topic guides link directly to the editor source where available. Start with the relevant field guide, then check the reader and writer for that topic. Shared validation and export logic is under [Format](sections/format/README.md). Run the editor from the repository root. The equipment and outfit references include pre-made outfits by XenonKing. Thanks to Skiller for hash research.
 
 Start with one section. For example, [Guns](sections/guns/README.md) covers the menu, extra discovery records, ownership, ammo, parent weapons, slots and unlocks. [Hash lookup](sections/hashes/README.md) contains the cross-domain tables. The 191 open records refer to tracked pairing work, not every unidentified game hash.
 
-The only real save included is [SARC0001](sample-save/SARC0001). Keep it read-only and experiment on a copy. Its SHA-256 is in manifest.json. Historical reports describe their own snapshots and may differ from this save. The desktop editor is in ../app. Extract generated/hashes-and-pairings.zip into generated/ for local TSV lookup.
+The only real save included is [SARC0001](sample-save/SARC0001). Keep it read-only and experiment on a copy. Its SHA-256 is in manifest.json. Historical reports describe their own snapshots and may differ from this save. The desktop editor is in ../app. To recreate the single TSV, run `python save-library/join_hashes.py` from the repository root.
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 

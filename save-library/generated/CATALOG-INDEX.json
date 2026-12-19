@@ -305,8 +305,12 @@
       "bytes": 1199
     },
     {
-      "file": "hashes-and-pairings.zip",
-      "bytes": 17478013
+      "file": "hashes-and-pairings-1.tsv",
+      "bytes": 75916138
+    },
+    {
+      "file": "hashes-and-pairings-2.tsv",
+      "bytes": 75915833
     },
     {
       "file": "hashmap-07bcec962e7d-additions.tsv",
@@ -2761,5 +2765,5 @@
       "bytes": 1380
     }
   ],
-  "file_count": 690
+  "file_count": 691
 }

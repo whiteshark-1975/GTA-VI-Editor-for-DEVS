@@ -29,7 +29,7 @@ catalog recipe. Rebuild and reparse checks do not prove in-game behavior.
 
 All 130 named compendium IDs match the 130 editor mappings. The additional
 ID `fa12e791` has the internal name `weaponkit_thrown_bomb_001` in
-`generated/hashes-and-pairings.tsv`. Across 48 distinct saves, one Lucia record
+the two hash tables in `generated/`. Across 48 distinct saves, one Lucia record
 has parent `517ab3f0` and one Jason record has parent `25eae03c`, both in
 slot `4542510e`. No display name is confirmed. See the [R7 comparison plan](sections/guns/kit-observations.md).
 

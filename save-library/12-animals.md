@@ -14,7 +14,7 @@
 
 ## Catalog and identity
 
-[Animal pages](sections/animals/animal-pages.json) holds the eight ordered lists. [Animal reference](generated/ref-animals.json) contains 255 named Progress items with page, hash, internal name, label and original evidence grade. The [shared hash lookup](generated/hashes-and-pairings.zip) contains all 255 internal names. Grade describes the original evidence. Read the actual flag from the loaded save.
+[Animal pages](sections/animals/animal-pages.json) holds the eight ordered lists. [Animal reference](generated/ref-animals.json) contains 255 named Progress items with page, hash, internal name, label and original evidence grade. The hash lookup ([part 1](generated/hashes-and-pairings-1.tsv) and [part 2](generated/hashes-and-pairings-2.tsv)) contains all 255 internal names. Grade describes the original evidence. Read the actual flag from the loaded save.
 
 The original 245 qualifiers include 232 standard entries, eight Other entries and five qualifiers outside Progress. The engine includes 15 additional verified Other names. The five lookup-only qualifiers remain in `nonMenu` for identification. Never append them as Progress items. All five are present among the 22 extra memory records in both the project and packaged SARC0001 samples. The other 17 extra records are outside this five-name list. Preserve all 22. Membership varies by save. The five are Two-Headed Gator, Tabby, House Cat, Frankenfish and the second Karkinos. They have real memory flags. Their individual counter effects have not been isolated.
 

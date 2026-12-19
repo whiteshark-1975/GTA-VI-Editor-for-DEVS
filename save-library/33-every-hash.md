@@ -1,6 +1,6 @@
 # 33 — Every hash
 
-Use [hashes-and-pairings.tsv](generated/hashes-and-pairings.zip) for a single-file lookup. [Column guide](sections/hashes/lookup.md). The raw merged index is the input to this export.
+Use Hash lookup ([part 1](generated/hashes-and-pairings-1.tsv) and [part 2](generated/hashes-and-pairings-2.tsv)) or run `python save-library/join_hashes.py` from the repository root for one file. [Column guide](sections/hashes/lookup.md). The raw merged index is the input to this export.
 
 The docs. Each file under `generated/named/` is the full list. A hash with a name has `label` and `grade: named`. A hash we have and have not named is still in the file, `label: null`, `grade: unknown`. Nothing is shortened to a count or a sample.
 

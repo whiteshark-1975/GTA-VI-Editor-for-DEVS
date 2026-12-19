@@ -23,7 +23,7 @@ Choose **Read my save** and open [SARC0001](save-library/sample-save/SARC0001) t
 
 - [Desktop source](app/) and [local save engine](save-library/engine/)
 - [Library index](save-library/README.md) and [field dictionaries](save-library/sections/stats/field-index.tsv)
-- [Hashes and pairings](save-library/generated/hashes-and-pairings.zip) · extract the TSV into the same folder for local searches. Preserve IDs as strings.
+- Hash lookup ([part 1](save-library/generated/hashes-and-pairings-1.tsv) and [part 2](save-library/generated/hashes-and-pairings-2.tsv)) · run `python save-library/join_hashes.py` to recreate one verified TSV. Preserve IDs as strings.
 - [Card evidence](save-library/11-collectible-cards.md) · 226 linked pickups and 351 observed world records. A saved inventory item alone cannot prove map clearance.
 
 The reader evolves as more saves are compared. Unverified mappings, some stunt units and in-game persistence need further checks. Report the tab, expected value, observed value and what happened after export and reopen. Keep personal saves and console IDs out of issues.

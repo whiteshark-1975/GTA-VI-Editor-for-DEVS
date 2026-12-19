@@ -2,11 +2,11 @@
 
 [All topics](../README.md) · [AI file list](index.json)
 
-Start with hashes-and-pairings.tsv. Use ID and namespace together. Preserve leading zeros. Exact hash reproduction proves spelling only. Keep candidate labels separate.
+Search both TSV parts below. Use ID and namespace together. Preserve leading zeros. Exact hash reproduction proves spelling only. Keep candidate labels separate.
 
 ## Guides and data
 
-- [hashes-and-pairings.tsv](../../generated/hashes-and-pairings.zip)
+- Hash lookup ([part 1](../../generated/hashes-and-pairings-1.tsv) and [part 2](../../generated/hashes-and-pairings-2.tsv))
 - [lookup.md](../../sections/hashes/lookup.md)
 - [PAIRED-HASHES.md](../../sections/hashes/PAIRED-HASHES.md)
 - [04-hash-identification.md](../../04-hash-identification.md)

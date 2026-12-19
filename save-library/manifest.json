@@ -40,8 +40,8 @@
     "sha256": "d15eb9115236ce07d1217f46449efecdc9cbc7d07fac17f2736673f655229524"
   },
   "12-animals.md": {
-    "bytes": 9617,
-    "sha256": "5e442e55026cebee7c8e2e02b7680196688aff1e97ce7af809ce6777ccb58a72"
+    "bytes": 9671,
+    "sha256": "925a58b0ce32b17c93436abfe7233f64e45ee97d5fee6709c4b328c940a87484"
   },
   "13-weapons-discovery.md": {
     "bytes": 2866,
@@ -120,8 +120,8 @@
     "sha256": "086f47f1395ff64f767fd0242864ac05599d5bf95691316b3b9098a5d630159d"
   },
   "33-every-hash.md": {
-    "bytes": 7592,
-    "sha256": "dc10a2c784e06db5eb9f2c96064c9ab2f9150611e8b4c51af01b9a6297c641d3"
+    "bytes": 7698,
+    "sha256": "58766674da75ccb260c6c40b5a72f02a1657685a82612ad5767dccc87a231b4d"
   },
   "34-hash-resolving-methods.md": {
     "bytes": 1914,
@@ -752,8 +752,8 @@
     "sha256": "3dcd5cca6916eff9d823964e5db8ba5ac8b12993f0e4e379125a83ccf948b17f"
   },
   "generated/CATALOG-INDEX.json": {
-    "bytes": 60165,
-    "sha256": "458cf2e2d4574ede921113611ab307fe39ac5e1b820b39889d0e54ab43fa8b2c"
+    "bytes": 60251,
+    "sha256": "837907ab4113c3d417b61f55cb0e3802a8f2ae7d813d54e4c031bb531825b61d"
   },
   "generated/challenges-catalog.json": {
     "bytes": 1502,
@@ -987,9 +987,13 @@
     "bytes": 1199,
     "sha256": "0937de5cf1c9c39bbd78bb976908997b8a3468fd774dcc647a337dc7b366615d"
   },
-  "generated/hashes-and-pairings.zip": {
-    "bytes": 17478013,
-    "sha256": "e2cde64732ad7acbca28477725d344ce84b9caeb31064f6ec0edb9ed698f4dba"
+  "generated/hashes-and-pairings-1.tsv": {
+    "bytes": 75916138,
+    "sha256": "7158c514a35eaebef6b8586ecb9c2dfa2e629ca27d5decb413856065d2909b5c"
+  },
+  "generated/hashes-and-pairings-2.tsv": {
+    "bytes": 75915833,
+    "sha256": "29ff05200e37f2f96ad9cd1586f6616ee324cd2a4359ddbc891c4a80947cf136"
   },
   "generated/hashmap-07bcec962e7d-additions.tsv": {
     "bytes": 1165690,
@@ -3447,9 +3451,13 @@
     "bytes": 2570,
     "sha256": "8c74269302272e7ca7d07eafbb65fb28c53799679025a6ba145b649f2687bcb9"
   },
+  "join_hashes.py": {
+    "bytes": 960,
+    "sha256": "1c4cf7bce363fcbbfe77829ec47b2f0cae41b4af3f669a12f0dc56cffc427489"
+  },
   "README.md": {
-    "bytes": 1792,
-    "sha256": "6b2b62ad50d1a84c9461a4b2cb56e4f9bcd229e7a4c1aea25b461e8a8af573bb"
+    "bytes": 1850,
+    "sha256": "68527180bdafd0c21a9033c421a9409bbe24fd1e8ff6fc90a89f697e8d68ecee"
   },
   "sample-save/SARC0001": {
     "bytes": 2570336,
@@ -3720,20 +3728,20 @@
     "sha256": "7a713794cbe213294db7d4d46852f678f5fe244392f78e4efc51d4fa56c7787e"
   },
   "sections/hashes/index.json": {
-    "bytes": 1250,
-    "sha256": "0b1ef00907b5c1000b0f3a48d085a8a6bbde83cb16d757a988ec06633517054b"
+    "bytes": 1296,
+    "sha256": "0064059fa35791689ac52bab7c0de36a5977204213526a3ad8e7b16fe0929e19"
   },
   "sections/hashes/lookup.md": {
-    "bytes": 1491,
-    "sha256": "903bcd092d88db06e649baaadcb61610d87591edb7b166cfc60172b9d4c29895"
+    "bytes": 1541,
+    "sha256": "5ef699712b8c4d9b1de14ef9bfd3bbb51eacedaffb67ec5989cc7174afaff108"
   },
   "sections/hashes/PAIRED-HASHES.md": {
     "bytes": 762,
     "sha256": "17e3d2033bfb7e7d4e9aa3413e1c21efbfa9aa31988d5b27281179ec94128c20"
   },
   "sections/hashes/README.md": {
-    "bytes": 2163,
-    "sha256": "ac1d67e303aa8c412c789ba68510fcbee6de3c25ff17c2e4ac1cea388653f9d7"
+    "bytes": 2211,
+    "sha256": "cb59853e51e830f5137635c48524c7c37043191281753eb6a982a6f6dc888e27"
   },
   "sections/inventory/equipment-fields.tsv": {
     "bytes": 1446,
@@ -3860,8 +3868,8 @@
     "sha256": "ad00a2251c2d1c7a7abaf25ca47c9d2b9a0416c18df2512f0b0f3a706af9e64f"
   },
   "sections/stats/field-guide.md": {
-    "bytes": 8165,
-    "sha256": "f58efa99d8765f5fbe32d0d753bce472c056c5a5c728cdc06683c3fa2d5869ba"
+    "bytes": 8231,
+    "sha256": "c574f446d30dc9ee36e59488c5c8ad90bc29d721041d38ffb4497d6cc869a1ea"
   },
   "sections/stats/field-index.tsv": {
     "bytes": 1329,
@@ -4005,6 +4013,6 @@
   },
   "VARIANT-OWNERSHIP.md": {
     "bytes": 2153,
-    "sha256": "acfcdb858e56b9fe12c9f96c4c1c2acf6fa7d7af036c81ac44b8c9e3c1b48c66"
+    "sha256": "bab0ace25bd5b40594cff8a02e4a3319c395115fbce545deda8b24d4582f30e0"
   }
 }

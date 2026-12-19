@@ -34,4 +34,5 @@ SARC[0-9]*
 *.swp
 *.rar
 *.zip
-!/save-library/generated/hashes-and-pairings.zip
+
+/save-library/generated/hashes-and-pairings.tsv
