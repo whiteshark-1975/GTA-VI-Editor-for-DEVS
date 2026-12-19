@@ -2,6 +2,8 @@
 
 **Whiteshark Gaming · Windows x64 · Developer Preview 05**
 
+[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 05](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-05)
+
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
 
 This snapshot uses the tested Preview 05 desktop source and updated Run 16 collectible-card data. The five additional gang totals under development are outside this snapshot.

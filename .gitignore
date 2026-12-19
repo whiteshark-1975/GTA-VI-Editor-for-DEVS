@@ -36,3 +36,5 @@ SARC[0-9]*
 *.zip
 
 /save-library/generated/hashes-and-pairings.tsv
+!/VERSION
+!/CHANGELOG.md
