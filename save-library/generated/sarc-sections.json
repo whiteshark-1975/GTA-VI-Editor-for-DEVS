@@ -1,0 +1,501 @@
+{
+  "source": "notes/save-library/sample-save/SARC0000",
+  "file_size": 2550640,
+  "section_count": 82,
+  "sections": [
+    {
+      "index": 0,
+      "hash": "029bbf82",
+      "name": "MasterVersion",
+      "text_len": 75
+    },
+    {
+      "index": 1,
+      "hash": "6ac593ca",
+      "name": "FogOfWar",
+      "text_len": 38071
+    },
+    {
+      "index": 2,
+      "hash": "765fb4e3",
+      "name": "SimpleVariables",
+      "text_len": 305
+    },
+    {
+      "index": 3,
+      "hash": "d3f59a5e",
+      "name": "Inventory",
+      "text_len": 590355
+    },
+    {
+      "index": 4,
+      "hash": "6df5d2cf",
+      "name": "UnlockItem packed block 0",
+      "text_len": 22552
+    },
+    {
+      "index": 5,
+      "hash": "7f587594",
+      "name": "UnlockItem packed block 1",
+      "text_len": 19999
+    },
+    {
+      "index": 6,
+      "hash": "038b7dfc",
+      "name": "UnlockItem packed block 2 (empty)",
+      "text_len": 128
+    },
+    {
+      "index": 7,
+      "hash": "84ca8078",
+      "name": "UnlockItem packed block 3 (empty)",
+      "text_len": 128
+    },
+    {
+      "index": 8,
+      "hash": "148e710f",
+      "name": "UnlocksMarkedNew",
+      "text_len": 118
+    },
+    {
+      "index": 9,
+      "hash": "7dae2735",
+      "name": "MiniMap",
+      "text_len": 480
+    },
+    {
+      "index": 10,
+      "hash": "e528fe31",
+      "name": "PlayerPed",
+      "text_len": 234
+    },
+    {
+      "index": 11,
+      "hash": "dbf71c51",
+      "name": "Compendium",
+      "text_len": 16260
+    },
+    {
+      "index": 12,
+      "hash": "56e4cf96",
+      "name": "PersChars",
+      "text_len": 122527
+    },
+    {
+      "index": 13,
+      "hash": "00894282",
+      "name": "StuntJumps",
+      "text_len": 52
+    },
+    {
+      "index": 14,
+      "hash": "9eb34864",
+      "name": "RadioStations",
+      "text_len": 79948
+    },
+    {
+      "index": 15,
+      "hash": "72194fcc",
+      "name": "Garages",
+      "text_len": 67
+    },
+    {
+      "index": 16,
+      "hash": "7e56d644",
+      "name": "Vehicles",
+      "text_len": 69255
+    },
+    {
+      "index": 17,
+      "hash": "c3fe6d91",
+      "name": "PersistentDataStore",
+      "text_len": 83
+    },
+    {
+      "index": 18,
+      "hash": "b2a81841",
+      "name": "Camera",
+      "text_len": 132
+    },
+    {
+      "index": 19,
+      "hash": "227edfca",
+      "name": "AIDialogue",
+      "text_len": 443
+    },
+    {
+      "index": 20,
+      "hash": "3000010d",
+      "name": "Challenges",
+      "text_len": 26249
+    },
+    {
+      "index": 21,
+      "hash": "e4fcc5fa",
+      "name": "Collectibles tables (Unique+Infinite)",
+      "text_len": 41011
+    },
+    {
+      "index": 22,
+      "hash": "5399d3f4",
+      "name": "Persistence",
+      "text_len": 85335
+    },
+    {
+      "index": 23,
+      "hash": "b86613ff",
+      "name": "Audio",
+      "text_len": 3803
+    },
+    {
+      "index": 24,
+      "hash": "fdc1a7e8",
+      "name": "Factions",
+      "text_len": 82
+    },
+    {
+      "index": 25,
+      "hash": "ba7a26ca",
+      "name": "ContentPools",
+      "text_len": 32182
+    },
+    {
+      "index": 26,
+      "hash": "e576e2f2",
+      "name": "Phone contacts list",
+      "text_len": 2965
+    },
+    {
+      "index": 27,
+      "hash": "8496351d",
+      "name": "ContentTags",
+      "text_len": 43998
+    },
+    {
+      "index": 28,
+      "hash": "940e954d",
+      "name": "Discovery",
+      "text_len": 54696
+    },
+    {
+      "index": 29,
+      "hash": "749dffa7",
+      "name": "Cooldowns",
+      "text_len": 40565
+    },
+    {
+      "index": 30,
+      "hash": "22a87829",
+      "name": "PlayerCharacter",
+      "text_len": 734
+    },
+    {
+      "index": 31,
+      "hash": "dee848ca",
+      "name": "Enterprises",
+      "text_len": 22589
+    },
+    {
+      "index": 32,
+      "hash": "996ec08e",
+      "name": "Photos",
+      "text_len": 4587
+    },
+    {
+      "index": 33,
+      "hash": "f3b0a9d2",
+      "name": "InGameMedia",
+      "text_len": 1204
+    },
+    {
+      "index": 34,
+      "hash": "f3401149",
+      "name": "NonInteractiveEvents",
+      "text_len": 149
+    },
+    {
+      "index": 35,
+      "hash": "3a4cbf5d",
+      "name": "Robbery",
+      "text_len": 67082
+    },
+    {
+      "index": 36,
+      "hash": "0635cbd9",
+      "name": "Stats",
+      "text_len": 355436
+    },
+    {
+      "index": 37,
+      "hash": "9653b39d",
+      "name": "PlayerAppearance",
+      "text_len": 85156
+    },
+    {
+      "index": 38,
+      "hash": "d9851844",
+      "name": "ScriptFlow",
+      "text_len": 113206
+    },
+    {
+      "index": 39,
+      "hash": "bb410330",
+      "name": "Script objectives / ObjectiveLabel block",
+      "text_len": 540
+    },
+    {
+      "index": 40,
+      "hash": "b9d00096",
+      "name": "ScriptCellphoneGallery",
+      "text_len": 506
+    },
+    {
+      "index": 41,
+      "hash": "94038a79",
+      "name": "ScriptNewsApp",
+      "text_len": 16194
+    },
+    {
+      "index": 42,
+      "hash": "557e6aef",
+      "name": "ScriptSocialMedia",
+      "text_len": 143398
+    },
+    {
+      "index": 43,
+      "hash": "d78473bf",
+      "name": "ScriptTextMessage",
+      "text_len": 212471
+    },
+    {
+      "index": 44,
+      "hash": "c2789fda",
+      "name": "ScriptSaveBlock (empty array bank)",
+      "text_len": 185
+    },
+    {
+      "index": 45,
+      "hash": "96f1a1c3",
+      "name": "ScriptCellphoneSim",
+      "text_len": 12652
+    },
+    {
+      "index": 46,
+      "hash": "bc20f32c",
+      "name": "DynamicLocationSaveData",
+      "text_len": 759
+    },
+    {
+      "index": 47,
+      "hash": "c5c89169",
+      "name": "ScriptContentPersistent",
+      "text_len": 40228
+    },
+    {
+      "index": 48,
+      "hash": "63872e4a",
+      "name": "ScriptPersistentProps",
+      "text_len": 453
+    },
+    {
+      "index": 49,
+      "hash": "7459c1a4",
+      "name": "ScriptShops",
+      "text_len": 895
+    },
+    {
+      "index": 50,
+      "hash": "6296c122",
+      "name": "ScriptBankLedger",
+      "text_len": 32158
+    },
+    {
+      "index": 51,
+      "hash": "dd2f5bec",
+      "name": "ScriptFence",
+      "text_len": 6043
+    },
+    {
+      "index": 52,
+      "hash": "e20d2759",
+      "name": "ScriptOutfits",
+      "text_len": 5723
+    },
+    {
+      "index": 53,
+      "hash": "46f14889",
+      "name": "ScriptCharacterPhysique",
+      "text_len": 20800
+    },
+    {
+      "index": 54,
+      "hash": "39f9d084",
+      "name": "ScriptVehicleTracking",
+      "text_len": 1107
+    },
+    {
+      "index": 55,
+      "hash": "8f773abc",
+      "name": "ScriptArcadeGames",
+      "text_len": 1190
+    },
+    {
+      "index": 56,
+      "hash": "d7bab5ff",
+      "name": "ScriptEntityInteraction",
+      "text_len": 1990
+    },
+    {
+      "index": 57,
+      "hash": "a59a2a6d",
+      "name": "ScriptAmbientInteraction",
+      "text_len": 994
+    },
+    {
+      "index": 58,
+      "hash": "f0e30b1d",
+      "name": "ScriptTutorials",
+      "text_len": 11113
+    },
+    {
+      "index": 59,
+      "hash": "86572177",
+      "name": "ScriptAmbientObjective",
+      "text_len": 46879
+    },
+    {
+      "index": 60,
+      "hash": "20c37cf5",
+      "name": "ScriptAppearanceDirector",
+      "text_len": 1375
+    },
+    {
+      "index": 61,
+      "hash": "e9bcf3c7",
+      "name": "ScriptHeist",
+      "text_len": 2151
+    },
+    {
+      "index": 62,
+      "hash": "138c815f",
+      "name": "ScriptLaw",
+      "text_len": 270
+    },
+    {
+      "index": 63,
+      "hash": "ec2a7ce9",
+      "name": "ScriptInitialSpawn",
+      "text_len": 330
+    },
+    {
+      "index": 64,
+      "hash": "f74954e3",
+      "name": "ScriptPlayerCharacterSchedule",
+      "text_len": 275
+    },
+    {
+      "index": 65,
+      "hash": "5299e475",
+      "name": "ScriptGameCompletion",
+      "text_len": 20360
+    },
+    {
+      "index": 66,
+      "hash": "a9bfefa7",
+      "name": "ScriptSaveBlock (empty)",
+      "text_len": 66
+    },
+    {
+      "index": 67,
+      "hash": "e83610aa",
+      "name": "ScriptMissionChallenges",
+      "text_len": 130
+    },
+    {
+      "index": 68,
+      "hash": "c99f0815",
+      "name": "Content link SourceContent/TargetContent",
+      "text_len": 191
+    },
+    {
+      "index": 69,
+      "hash": "82d20a80",
+      "name": "ScriptCachedTimer",
+      "text_len": 512
+    },
+    {
+      "index": 70,
+      "hash": "e239d1ec",
+      "name": "ScriptUGCPhotos",
+      "text_len": 1290
+    },
+    {
+      "index": 71,
+      "hash": "4d0260c2",
+      "name": "ScriptPartnerSwitcher",
+      "text_len": 104
+    },
+    {
+      "index": 72,
+      "hash": "822c98af",
+      "name": "ScriptPartnerFencing",
+      "text_len": 187
+    },
+    {
+      "index": 73,
+      "hash": "930cf081",
+      "name": "ScriptTemperament",
+      "text_len": 314
+    },
+    {
+      "index": 74,
+      "hash": "4bd07eca",
+      "name": "ScriptVehicleSummoner",
+      "text_len": 131
+    },
+    {
+      "index": 75,
+      "hash": "f7b54200",
+      "name": "ScriptMediaDisplay",
+      "text_len": 944
+    },
+    {
+      "index": 76,
+      "hash": "8aea0b6b",
+      "name": "ScriptSportsActivities",
+      "text_len": 338
+    },
+    {
+      "index": 77,
+      "hash": "ded7dcd6",
+      "name": "ScriptTimeOfDayCheckpoint",
+      "text_len": 97
+    },
+    {
+      "index": 78,
+      "hash": "56115c7a",
+      "name": "ScriptChitChat",
+      "text_len": 4881
+    },
+    {
+      "index": 79,
+      "hash": "1f85d07f",
+      "name": "ScriptItemEffect",
+      "text_len": 66
+    },
+    {
+      "index": 80,
+      "hash": "658093ff",
+      "name": "ScriptPodcastEpisode",
+      "text_len": 3683
+    },
+    {
+      "index": 81,
+      "hash": "1ed95b5e",
+      "name": "ScriptRadioFlow",
+      "text_len": 12280
+    }
+  ],
+  "named": 82,
+  "unnamed": 0
+}

@@ -1,0 +1,36 @@
+{
+  "module": "mmchar",
+  "feature": "mmchar",
+  "consts": {
+    "BASE": "44e21c90",
+    "FEATURE": "mmchar",
+    "KIT_TXT": "{\"$0x65121749\":{\"$data\":\"0x%08x\"},\"$0x3eaddcd7\":{\"$data\":\"0x%08x\"}}",
+    "K_KITS": "$0xfb5bb20d",
+    "K_MODEL": "$0x4e97df33",
+    "K_OUTFITS": "$0x32fe6867",
+    "K_SAVED": "$0x05d6ce7c",
+    "LOOKS": "9653b39d",
+    "MAX_KITS": "00000fa0",
+    "MODELS": {
+      "count": 8
+    },
+    "PED": "e528fe31",
+    "REPLACES": {
+      "count": 2
+    },
+    "WHO": {
+      "count": 2
+    },
+    "WORKING": {
+      "count": 3
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "risk",
+    "characters",
+    "models",
+    "model",
+    "modelName"
+  ]
+}

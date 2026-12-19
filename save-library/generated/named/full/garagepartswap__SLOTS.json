@@ -1,0 +1,33 @@
+{
+  "source": "engine/garagepartswap.py SLOTS",
+  "count": 27,
+  "data": [
+    "bumper_f",
+    "bumper_r",
+    "splitter",
+    "skirts",
+    "skirt_splitter",
+    "spoiler",
+    "roof_spoiler",
+    "diffuser",
+    "bonnet",
+    "intakes",
+    "exhaust",
+    "grill",
+    "bullbars",
+    "skidplate",
+    "snorkel",
+    "wings",
+    "wing_mirrors",
+    "roof",
+    "roof_attachments",
+    "roof_accessories",
+    "lights_roof",
+    "aerials",
+    "aerial_mounts",
+    "towing",
+    "truckbed_accessories",
+    "rims",
+    "livery"
+  ]
+}

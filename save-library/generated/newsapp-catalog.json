@@ -1,0 +1,20 @@
+{
+  "module": "newsapp",
+  "consts": {
+    "FEATURE": "news",
+    "INNER": "$0x45a134ec",
+    "K_ARTICLES": "$0xfd98f03c",
+    "K_FLAGS": "$0x6fe7bcc4",
+    "K_ID": "$0x4e58752b",
+    "READ": 1,
+    "SCRIPT": "$0x24d043f2",
+    "SEC": 2483260025
+  },
+  "sample_live": {
+    "feature": "news",
+    "articles": 292,
+    "unread": 0,
+    "canMarkRead": false,
+    "risk": "experimental"
+  }
+}

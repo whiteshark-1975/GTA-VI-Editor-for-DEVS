@@ -1,0 +1,26 @@
+{
+  "source": "engine/fencing.py LINES",
+  "count": 4,
+  "data": {
+    "narcotics": [
+      "solddrugs",
+      100000,
+      "NARCOTICS FENCED"
+    ],
+    "jewelry": [
+      "soldjewelry",
+      100000,
+      "JEWELRY FENCED"
+    ],
+    "markedbills": [
+      "soldcash",
+      250000,
+      "MARKED BILLS FENCED"
+    ],
+    "vehicles": [
+      "soldvehicles",
+      200000,
+      "VEHICLES FENCED"
+    ]
+  }
+}

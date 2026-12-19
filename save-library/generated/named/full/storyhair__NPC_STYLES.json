@@ -1,0 +1,55 @@
+{
+  "source": "engine/storyhair.py NPC_STYLES",
+  "count": 6,
+  "data": [
+    [
+      "d0ca3df5",
+      "Very long straight, centre part",
+      "hairlob_fr1_040_straight_l09_non_sm_n",
+      [
+        "Camila Fuentes",
+        "Gator Trainer"
+      ]
+    ],
+    [
+      "9e2dd625",
+      "Very long straight, centre part, second style",
+      "hairlob_fr1_041_straight_l09_non_sm_n",
+      [
+        "Gator Trainer"
+      ]
+    ],
+    [
+      "f8a00219",
+      "Very long straight, swept back",
+      "hairlob_fr1_023_straight_l09_non_sb_m",
+      [
+        "Blair"
+      ]
+    ],
+    [
+      "9b3c1601",
+      "Very long straight, like Jojo’s",
+      "cs_jojo_hairbob_fr1_000_straight_l09_non_sm_m",
+      [
+        "Jojo"
+      ]
+    ],
+    [
+      "274607d2",
+      "Long straight, side part",
+      "hairlob_fr1_013_straight_l08_non_sl_n",
+      [
+        "Andrea"
+      ]
+    ],
+    [
+      "1e21faa6",
+      "Long straight with bangs, like Vicki’s",
+      "cs_vicki_hairlob_fr1_000_straight_l08_non_sf_n",
+      [
+        "Vicki"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "engine/robberies.py STICKUP_TYPES",
+  "count": 3,
+  "data": [
+    "convenience",
+    "liquor",
+    "fastfood"
+  ]
+}

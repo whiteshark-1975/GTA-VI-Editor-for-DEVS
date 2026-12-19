@@ -1,0 +1,10 @@
+{
+  "source": "engine/garage.py STANDOUT_SPOT_WHY",
+  "count": 4,
+  "data": {
+    "edition": "it's an edition garage",
+    "safehouse": "it's a story safehouse",
+    "unavailable": "it's a garage the game never sells",
+    "story": "it's a story property"
+  }
+}

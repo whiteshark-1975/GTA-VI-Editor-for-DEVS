@@ -1,0 +1,27 @@
+# Collectible cards
+
+[All topics](../README.md) · [AI file list](index.json)
+
+Read discovery, found, sold and each inventory separately.
+
+## Guides and data
+
+- [11-collectible-cards.md](../../11-collectible-cards.md)
+- [card-world.tsv](../../generated/card-world.tsv)
+
+## Catalogs
+
+- [carddata-catalog.json](../../generated/carddata-catalog.json)
+- [collectible-cards.json](../../generated/collectible-cards.json)
+- [cards.json](../../generated/named/cards.json)
+
+## Reference logic
+
+- [card_inventory.py.txt](../../sections/cards/card_inventory.py.txt)
+- [card_world.py.txt](../../sections/cards/card_world.py.txt)
+- [carddata.py](../../engine/carddata.py)
+
+## Constants
+
+- [carddata__CARDS.json](../../generated/named/full/carddata__CARDS.json)
+- [carddata__TEAM_NAMES.json](../../generated/named/full/carddata__TEAM_NAMES.json)

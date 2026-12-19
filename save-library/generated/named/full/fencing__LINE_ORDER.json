@@ -1,0 +1,10 @@
+{
+  "source": "engine/fencing.py LINE_ORDER",
+  "count": 4,
+  "data": [
+    "narcotics",
+    "jewelry",
+    "markedbills",
+    "vehicles"
+  ]
+}

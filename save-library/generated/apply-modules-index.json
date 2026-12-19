@@ -1,0 +1,856 @@
+{
+  "count": 55,
+  "modules": [
+    {
+      "module": "activities",
+      "has_read": true,
+      "feature": "activities",
+      "live_keys": [
+        "feature",
+        "meditation",
+        "checklist",
+        "overall",
+        "possible",
+        "risk",
+        "notes"
+      ],
+      "overall": 100.0,
+      "risk": "low-medium"
+    },
+    {
+      "module": "activities2",
+      "has_read": true,
+      "feature": "activities2",
+      "live_keys": [
+        "feature",
+        "lines",
+        "vc",
+        "overall",
+        "possible",
+        "risk",
+        "notes",
+        "extras"
+      ],
+      "overall": 100.0,
+      "risk": "medium"
+    },
+    {
+      "module": "ammo",
+      "has_read": true,
+      "feature": "missing_ammo",
+      "live_keys": [
+        "feature",
+        "characters",
+        "itemLimit",
+        "itemMax",
+        "itemSeen",
+        "itemHeadroom",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "barber",
+      "has_read": true,
+      "feature": "barber",
+      "live_keys": [
+        "feature",
+        "characters",
+        "offer",
+        "risk",
+        "swatches",
+        "beardsSold",
+        "beardsOffered"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "challenges",
+      "has_read": true,
+      "feature": "challenges",
+      "live_keys": [
+        "feature",
+        "categories",
+        "done",
+        "of",
+        "possible",
+        "counter",
+        "checklist",
+        "percent",
+        "otherSets",
+        "records",
+        "risk",
+        "notes"
+      ],
+      "risk": "medium-high"
+    },
+    {
+      "module": "charlooks",
+      "has_read": true,
+      "feature": "charlooks",
+      "live_keys": [
+        "presets",
+        "characters"
+      ]
+    },
+    {
+      "module": "checklist",
+      "has_read": true,
+      "feature": "checklist",
+      "live_keys": [
+        "feature",
+        "lines",
+        "overall",
+        "complete",
+        "of",
+        "possible",
+        "risk",
+        "notes",
+        "items"
+      ],
+      "overall": {
+        "label": "100% COMPLETION",
+        "stored": 100.0,
+        "computed": 100.0,
+        "consistent": true
+      },
+      "risk": "low"
+    },
+    {
+      "module": "collectibles2",
+      "has_read": true,
+      "feature": "collectibles",
+      "live_keys": [
+        "feature",
+        "saveTime",
+        "categories",
+        "other",
+        "repairs",
+        "lines",
+        "tables",
+        "possible",
+        "risk",
+        "notes"
+      ],
+      "risk": "medium"
+    },
+    {
+      "module": "compendium",
+      "has_read": true,
+      "feature": "compendium",
+      "live_keys": [
+        "feature",
+        "types",
+        "counters",
+        "checklist",
+        "people",
+        "equipment",
+        "flagMeaning",
+        "risk",
+        "notes"
+      ],
+      "risk": "medium"
+    },
+    {
+      "module": "consumables",
+      "has_read": true,
+      "feature": "consumables",
+      "live_keys": [
+        "feature",
+        "characters",
+        "itemLimit",
+        "itemMax",
+        "itemSeen",
+        "itemHeadroom",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "discovery",
+      "has_read": true,
+      "feature": "discovery",
+      "live_keys": [
+        "feature",
+        "categories",
+        "counts",
+        "possible",
+        "otherDiscovered",
+        "risk",
+        "notes"
+      ],
+      "risk": "medium"
+    },
+    {
+      "module": "encounters",
+      "has_read": true,
+      "feature": "encounters",
+      "live_keys": [
+        "feature",
+        "families",
+        "records",
+        "others",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "equip",
+      "has_read": false,
+      "feature": "equip"
+    },
+    {
+      "module": "fencing",
+      "has_read": true,
+      "feature": "fencing",
+      "live_keys": [
+        "feature",
+        "lines",
+        "soldfence",
+        "earned",
+        "vehiclesFencedCount",
+        "trackers",
+        "overall",
+        "possible",
+        "risk",
+        "notes"
+      ],
+      "overall": 100.0,
+      "risk": "medium-low"
+    },
+    {
+      "module": "fog",
+      "has_read": true,
+      "feature": "fog",
+      "live_keys": [
+        "feature",
+        "regions",
+        "named",
+        "cells",
+        "unknown",
+        "known",
+        "knownNamed",
+        "knownCells",
+        "mapTotal",
+        "missing",
+        "visited",
+        "visitedMissing",
+        "namedRegions",
+        "leaveDefault",
+        "problem",
+        "risk"
+      ],
+      "risk": "tested"
+    },
+    {
+      "module": "gangs",
+      "has_read": true,
+      "feature": "gangs",
+      "live_keys": [
+        "feature",
+        "checklist",
+        "allGangs",
+        "gangs",
+        "frontsCategory",
+        "locations",
+        "counted",
+        "sectionsInSync",
+        "left",
+        "editable",
+        "risk",
+        "clearFound",
+        "why",
+        "notes"
+      ],
+      "risk": "not offered"
+    },
+    {
+      "module": "garage",
+      "has_read": true,
+      "feature": "garage",
+      "live_keys": [
+        "feature",
+        "problem",
+        "risk",
+        "size",
+        "autosaveMax",
+        "itemLimit",
+        "itemReserve",
+        "itemMax",
+        "itemHeadroom",
+        "itemSeen",
+        "maxVehicles",
+        "upgrades",
+        "trunkCatalog",
+        "trunks",
+        "plates",
+        "appNames",
+        "share",
+        "crashWarnText",
+        "crashWarnCallText",
+        "perfWords",
+        "condition",
+        "paintFinishes",
+        "standouts",
+        "items",
+        "itemsFree"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "garagetracker",
+      "has_read": true,
+      "live_keys": [
+        "task",
+        "experimental",
+        "tested",
+        "missing",
+        "state"
+      ]
+    },
+    {
+      "module": "growth",
+      "has_read": true,
+      "feature": "growth",
+      "live_keys": [
+        "max",
+        "characters",
+        "problem"
+      ]
+    },
+    {
+      "module": "gungear",
+      "has_read": true,
+      "feature": "gungear",
+      "live_keys": [
+        "lucia",
+        "jason"
+      ]
+    },
+    {
+      "module": "guns",
+      "has_read": true,
+      "feature": "guns",
+      "live_keys": [
+        "feature",
+        "characters",
+        "discover",
+        "itemLimit",
+        "itemReserve",
+        "itemMax",
+        "itemSeen",
+        "itemHeadroom",
+        "notOffered",
+        "legendaryWorking",
+        "addWorking",
+        "addedTo",
+        "risk",
+        "standout",
+        "standoutList"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "gyms",
+      "has_read": true,
+      "feature": "gyms",
+      "live_keys": [
+        "feature",
+        "gyms",
+        "owned",
+        "possible",
+        "counter",
+        "freeGyms",
+        "risk",
+        "notes"
+      ],
+      "risk": "medium"
+    },
+    {
+      "module": "heistprep",
+      "has_read": true,
+      "feature": "heistPrep",
+      "live_keys": [
+        "feature",
+        "heists",
+        "risk",
+        "towers",
+        "intel",
+        "charges"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "hideoutwatches",
+      "has_read": true,
+      "feature": "hideoutWatches",
+      "live_keys": [
+        "feature",
+        "locations",
+        "risk",
+        "offered",
+        "keep"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "hoops",
+      "has_read": true,
+      "feature": "hoops",
+      "live_keys": [
+        "feature",
+        "hoops",
+        "found",
+        "scored",
+        "total",
+        "possible",
+        "counters",
+        "countyTotals",
+        "checklist",
+        "percent",
+        "countyKnown",
+        "countySource",
+        "map",
+        "mapToComplete",
+        "shots",
+        "eris",
+        "risk",
+        "notes"
+      ],
+      "risk": "medium"
+    },
+    {
+      "module": "invrepair",
+      "has_read": true,
+      "feature": "invrepair",
+      "live_keys": [
+        "feature",
+        "characters",
+        "risk",
+        "fixed",
+        "unfixed"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "invslots",
+      "has_read": false,
+      "feature": "slotsCleanup"
+    },
+    {
+      "module": "items",
+      "has_read": true,
+      "feature": "items",
+      "live_keys": [
+        "feature",
+        "characters",
+        "guidDigits",
+        "itemLimit",
+        "itemMax",
+        "itemSeen",
+        "itemHeadroom",
+        "size",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "levels",
+      "has_read": true,
+      "feature": "levels",
+      "live_keys": [
+        "feature",
+        "characters",
+        "max",
+        "charMax",
+        "weightMax",
+        "weightOffered",
+        "problem",
+        "repair",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "lookrepair",
+      "has_read": true,
+      "feature": "lookrepair",
+      "live_keys": [
+        "problem",
+        "detail",
+        "lucia"
+      ]
+    },
+    {
+      "module": "mmchar",
+      "has_read": true,
+      "feature": "mmchar",
+      "live_keys": [
+        "feature",
+        "risk",
+        "characters",
+        "models",
+        "model",
+        "modelName"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "nails",
+      "has_read": true,
+      "feature": "nails",
+      "live_keys": [
+        "feature",
+        "risk",
+        "characters"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "newsapp",
+      "has_read": true,
+      "feature": "news",
+      "live_keys": [
+        "feature",
+        "articles",
+        "unread",
+        "canMarkRead",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "outfiteditor",
+      "has_read": true,
+      "feature": "outfit_editor",
+      "live_keys": [
+        "feature",
+        "characters",
+        "maxKits",
+        "generic",
+        "trunkPieces",
+        "maskPieces",
+        "armourPieces",
+        "barePieces",
+        "notShown",
+        "layers",
+        "pieceLayers",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "outfits",
+      "has_read": true,
+      "feature": "outfits",
+      "live_keys": [
+        "feature",
+        "characters",
+        "types",
+        "slots",
+        "limit",
+        "itemLimit",
+        "itemMax",
+        "itemSeen",
+        "itemHeadroom",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "phonecontacts",
+      "has_read": true,
+      "feature": "contacts",
+      "live_keys": [
+        "feature",
+        "contacts",
+        "onPhones",
+        "restore",
+        "add",
+        "listRows",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "player",
+      "has_read": true,
+      "feature": "player",
+      "live_keys": [
+        "feature",
+        "characters",
+        "relationship",
+        "meterSlot",
+        "meterFull",
+        "skillSlots",
+        "skillMin",
+        "skillMax",
+        "skillChoices",
+        "profileMin",
+        "profileMax",
+        "profileNewGame",
+        "vestArmour",
+        "profiles",
+        "profileLevelMin",
+        "profileLevelMax",
+        "relationshipForceLevel",
+        "profileForceLevel",
+        "risk"
+      ],
+      "risk": {
+        "profileForce": "experimental",
+        "profileLevel": "experimental",
+        "meter": "caution",
+        "skills": "experimental",
+        "profile": {
+          "jason": "tested",
+          "lucia": "experimental"
+        },
+        "relationship": "tested",
+        "vest": "tested",
+        "wearVest": "experimental",
+        "removeVest": "tested"
+      }
+    },
+    {
+      "module": "radio",
+      "has_read": true,
+      "feature": "radio",
+      "live_keys": [
+        "feature",
+        "stations",
+        "rows",
+        "lockedMusic",
+        "lockedTalk",
+        "vault",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "rangerewards",
+      "has_read": true,
+      "feature": "rangeRewards",
+      "live_keys": [
+        "feature",
+        "risk",
+        "total",
+        "courses",
+        "gold",
+        "given",
+        "missing",
+        "rewards",
+        "eligible",
+        "canGive",
+        "problem"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "removeclothes",
+      "has_read": false,
+      "feature": "removeClothing"
+    },
+    {
+      "module": "robberies",
+      "has_read": true,
+      "feature": "robberies",
+      "live_keys": [
+        "feature",
+        "lines",
+        "types",
+        "locationsHit",
+        "locations",
+        "largeBanks",
+        "vaultBanks",
+        "likelyVaults",
+        "itemsAgree",
+        "flagStateEntries",
+        "overall",
+        "possible",
+        "risk",
+        "notes"
+      ],
+      "overall": 100.0,
+      "risk": "medium"
+    },
+    {
+      "module": "savebrowse",
+      "has_read": false
+    },
+    {
+      "module": "savedit",
+      "has_read": false
+    },
+    {
+      "module": "shopintros",
+      "has_read": true,
+      "feature": "shopIntros",
+      "live_keys": [
+        "feature",
+        "shops",
+        "seen",
+        "missing",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "sidemissions",
+      "has_read": true,
+      "feature": "sidemissions",
+      "live_keys": [
+        "feature",
+        "status",
+        "tested",
+        "chapter",
+        "tasks",
+        "count",
+        "records",
+        "counter",
+        "of"
+      ]
+    },
+    {
+      "module": "socialposts",
+      "has_read": true,
+      "feature": "missedEvents",
+      "live_keys": [
+        "feature",
+        "events",
+        "values",
+        "default",
+        "risk",
+        "chapter"
+      ],
+      "risk": "tested"
+    },
+    {
+      "module": "storyblock",
+      "has_read": true,
+      "feature": "storyBlock",
+      "live_keys": [
+        "feature",
+        "known",
+        "missions",
+        "pending",
+        "room",
+        "roomCap",
+        "risk"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "storyfixes",
+      "has_read": true,
+      "feature": "storyFixes",
+      "live_keys": [
+        "feature",
+        "fixes",
+        "risk",
+        "chapter"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "storyhair",
+      "has_read": true,
+      "feature": "storyhair",
+      "live_keys": [
+        "characters",
+        "repair",
+        "storyColour",
+        "barberColour",
+        "styles"
+      ]
+    },
+    {
+      "module": "tasks",
+      "has_read": true,
+      "feature": "tasks",
+      "live_keys": [
+        "feature",
+        "checklist",
+        "counter",
+        "records",
+        "done",
+        "missing",
+        "threshold",
+        "left",
+        "leftToShow100",
+        "pool",
+        "knownMissing",
+        "unidentified",
+        "sideMissions",
+        "notPassed",
+        "editable",
+        "risk",
+        "why",
+        "notes"
+      ],
+      "risk": "not offered"
+    },
+    {
+      "module": "tattoos",
+      "has_read": true,
+      "feature": "tattoos",
+      "live_keys": [
+        "feature",
+        "risk",
+        "offer",
+        "characters",
+        "problem",
+        "detail",
+        "seenMost",
+        "kitsMost"
+      ],
+      "risk": "experimental"
+    },
+    {
+      "module": "teleport",
+      "has_read": true,
+      "feature": "teleport",
+      "live_error": "Historical local path omitted"
+    },
+    {
+      "module": "vehicles_compendium",
+      "has_read": true,
+      "feature": "vehicles_compendium",
+      "live_keys": [
+        "feature",
+        "checklist",
+        "percent",
+        "studiedVehicles",
+        "listed",
+        "pages",
+        "extraPages",
+        "candidates",
+        "needed",
+        "all",
+        "min",
+        "pageSum",
+        "pagesConsistent",
+        "possible",
+        "risk",
+        "notes"
+      ],
+      "risk": "medium"
+    },
+    {
+      "module": "weaponunlocks",
+      "has_read": false,
+      "feature": "variant_unlock"
+    },
+    {
+      "module": "world",
+      "has_read": true,
+      "live_keys": [
+        "clock",
+        "health",
+        "healthMax",
+        "armour",
+        "armourMax"
+      ]
+    }
+  ]
+}

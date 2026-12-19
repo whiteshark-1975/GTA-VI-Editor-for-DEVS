@@ -1,0 +1,12 @@
+{
+  "source": "engine/barber.py LABEL",
+  "count": 6,
+  "data": {
+    "style": "Hairstyle",
+    "colour": "Hair colour",
+    "beard": "Beard",
+    "beardColour": "Beard colour",
+    "brows": "Brows",
+    "lashes": "Lashes"
+  }
+}

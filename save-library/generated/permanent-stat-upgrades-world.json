@@ -1,0 +1,17 @@
+{
+  "note": "World permanent max-stat sources (story/easter). Usually NOT bulk-editable as simple counters — couple to mission/event flags. Do not invent unlock rows.",
+  "sources": [
+    {"id": "ufo_abduction", "stats": ["health", "stamina", "focus"], "trigger": "flashing car NW of Starlet Motel ~2AM → UFO questline → free alien"},
+    {"id": "satanic_ritual", "stats": ["health"], "trigger": "Port Gellhorn red-light garage ~10PM; also Hellspawn Comshot"},
+    {"id": "noflushers_bathroom", "stats": ["stamina"], "trigger": "Corsair Key men's room QR #NOFLUSHERS → Dr. Merle quests"},
+    {"id": "mutated_strawberries", "stats": ["stamina"], "trigger": "McKittrick Farm / Collect Chemicals for Kyle — accept berry"},
+    {"id": "mushroom_obstacle", "stats": ["stamina"], "trigger": "Scoop container S of Lake Tallaloko, Millport"},
+    {"id": "experimental_drug_comment", "stats": ["health"], "trigger": "Mill Station Radar Base lab — community report; verify"},
+    {"id": "capri_fountain_comment", "stats": ["health", "stamina", "focus"], "trigger": "Capri fountain — community report; once per char"}
+  ],
+  "activity_permanent": {
+    "health": "Strength workouts",
+    "stamina": "Cardio workouts",
+    "focus": "Shooting ranges, fishing, basketball, pool, golf, meditation"
+  }
+}

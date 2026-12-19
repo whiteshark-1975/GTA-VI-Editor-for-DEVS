@@ -1,0 +1,15 @@
+{
+  "source": "engine/collectibles2.py WYMAN_SHELLS",
+  "count": 2,
+  "data": {
+    "transgressor": [
+      1167233275,
+      1405594981,
+      2955732526
+    ],
+    "mamba": [
+      3529735912,
+      1355335816
+    ]
+  }
+}

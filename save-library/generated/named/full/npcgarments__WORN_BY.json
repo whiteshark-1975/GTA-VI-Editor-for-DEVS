@@ -1,0 +1,131 @@
+{
+  "source": "engine/npcgarments.py WORN_BY",
+  "count": 39,
+  "data": {
+    "020ebcbf": [
+      "Billy"
+    ],
+    "08fe0fb2": [
+      "Dre'Quan"
+    ],
+    "1a65c1c9": [
+      "Bret Vogel"
+    ],
+    "1e997123": [
+      "Baelux"
+    ],
+    "315c9c28": [
+      "Andy"
+    ],
+    "3499e239": [
+      "Bush"
+    ],
+    "37b17a36": [
+      "Bret Vogel"
+    ],
+    "3aa10747": [
+      "Andy"
+    ],
+    "47d51af3": [
+      "DWNPLY"
+    ],
+    "48fc8111": [
+      "Dre'Quan"
+    ],
+    "4c0b8e04": [
+      "Dre'Quan"
+    ],
+    "5ccac468": [
+      "Bret Vogel"
+    ],
+    "6491111f": [
+      "Baelux"
+    ],
+    "6be78b02": [
+      "Dre'Quan"
+    ],
+    "7de11499": [
+      "Boobie Ike"
+    ],
+    "7e50cbdd": [
+      "Dre'Quan"
+    ],
+    "8ee389ac": [
+      "Andrés"
+    ],
+    "92d3d2bd": [
+      "Valentina"
+    ],
+    "9305fdd5": [
+      "Baelux"
+    ],
+    "93dded5e": [
+      "Baelux"
+    ],
+    "99a5b881": [
+      "Bret Vogel"
+    ],
+    "a38843c0": [
+      "Boobie Ike"
+    ],
+    "a4dd177d": [
+      "Dre'Quan"
+    ],
+    "ad9d1171": [
+      "Baelux"
+    ],
+    "b13139e2": [
+      "Baelux"
+    ],
+    "b66271fa": [
+      "Bret Vogel"
+    ],
+    "be52f479": [
+      "Dre'Quan"
+    ],
+    "c3b33db2": [
+      "Andy"
+    ],
+    "c68c5e66": [
+      "Baelux"
+    ],
+    "d19134d7": [
+      "Valentina"
+    ],
+    "dc079929": [
+      "DWNPLY"
+    ],
+    "dca6ca06": [
+      "Asher Billysgang"
+    ],
+    "e3908e4b": [
+      "Dre'Quan"
+    ],
+    "e6756d72": [
+      "Annabelle",
+      "Baelux",
+      "Celine",
+      "Connie",
+      "Emelda",
+      "Evelyn",
+      "Iris",
+      "Isabella",
+      "Random event character"
+    ],
+    "e832a1b2": [
+      "Valentina"
+    ],
+    "eb9fdc74": [
+      "Bret Vogel"
+    ],
+    "ecac0e87": [
+      "Valentina"
+    ],
+    "edbb4cec": [
+      "Valentina"
+    ],
+    "f32d1fa9": [
+      "Boobie Ike"
+    ]
+  }
+}

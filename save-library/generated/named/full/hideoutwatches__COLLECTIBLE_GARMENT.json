@@ -1,0 +1,14 @@
+{
+  "source": "engine/hideoutwatches.py COLLECTIBLE_GARMENT",
+  "count": 2,
+  "data": {
+    "blancgiroux005": [
+      "lucia",
+      "garment_s01_watchblancgiroux_fr1_000_001"
+    ],
+    "blancgiroux003": [
+      "jason",
+      "garment_s01_watchblancgiroux_mr1_001_001"
+    ]
+  }
+}

@@ -1,0 +1,1095 @@
+{
+  "count": 16,
+  "modules": [
+    {
+      "module": "garage",
+      "has_read": true,
+      "has_apply": true,
+      "doc_first_line": "Add vehicles to garages and give garages and properties, written the way the game writes them (community runtime feature",
+      "tables": {
+        "ADVANCED_TRACKER": "bcd8a25f",
+        "AUTOSAVE_MAX": "001fbd00",
+        "CALLED_TRACKER_WORDS": {
+          "count": 2,
+          "sample": {
+            "499debec": "aircraft",
+            "6cfddd3e": "military"
+          }
+        },
+        "CALL_CLASSES_EXP": {
+          "count": 10
+        },
+        "CRASH_WARN_CALL": {
+          "count": 6,
+          "sample": {
+            "ddc0337e": "community (Discord, 10 Dec 2026): crashed on the ScooterBrothers white transition screen, at 30/40",
+            "cb84df29": "community (Discord, 10 Dec 2026), as the Sandking XL. Also the only record community runtime has for it is Jason's story Ganado's, and every Ganado in the 165 saves read (the story car, 17 distinct rows) has its story kit row (b4afce1f at slotid_vmod_ganado_base_kits, equipped), which an added one lacks: a likely cause, not proven",
+            "067bc037": "community (Discord, 10 Dec 2026), as the Sandking XL",
+            "36f2d2cf": "hearts4icecoffee (Discord): the '19 Buffalo crashed when called",
+            "edd516c6": "vzfg (Discord): the police '07 Buffalo crashed when ordered from ScooterBrothers",
+            "8777ee43": "vzfg (Discord): crashed when ordered from ScooterBrothers"
+          }
+        },
+        "EDITIONS": {
+          "count": 3,
+          "sample": {
+            "fe6d9e0b": 13,
+            "0bba2261": 13,
+            "2bd3b846": 13
+          }
+        },
+        "EXCLUSIVE": "ab5bbf65",
+        "EXPERIMENTAL_KINDS": {
+          "count": 4
+        },
+        "GARAGES": {
+          "count": 3,
+          "sample": {
+            "b614395b": 1,
+            "87d55cde": 2,
+            "fb904456": 3
+          }
+        },
+        "GD_TRUNK": {
+          "count": 334,
+          "sample": {
+            "48434af0": null,
+            "6e7590fc": null,
+            "7fc98542": null,
+            "9d45fc69": null,
+            "b18b6fb0": null,
+            "8316534f": null,
+            "4c80eb0e": null,
+            "32e37f93": null
+          }
+        },
+        "GUID_GAP": "000003e8",
+        "HELD_BACK": {
+          "count": 1,
+          "sample": {
+            "5e2e6cb6": "crashed the game when called on a PS5 (1.48.0)"
+          }
+        },
+        "IMPOUND_STORAGE": "f773fc77",
+        "INSTALLED_PART_SLOTS": {
+          "count": 28
+        },
+        "INTEGRATED_TRACKER": "3a402c7e",
+        "ITEM_BUDGET": "00001574",
+        "ITEM_HEADROOM": "0000012c",
+        "ITEM_LIMIT": "00000fff",
+        "ITEM_MAX": "00001574",
+        "ITEM_RESERVE": "0000012c",
+        "K_LEDGER_LISTS": {
+          "count": 3
+        },
+        "LISTS": {
+          "count": 5
+        },
+        "LUCIA": "c0000002",
+        "M32": "ffffffff",
+        "M64": "ffffffff",
+        "MAIN_COLUMNS": {
+          "count": 6
+        },
+        "MODELS": {
+          "count": 334,
+          "sample": {
+            "48434af0": 11,
+            "6e7590fc": 11,
+            "7fc98542": 11,
+            "9d45fc69": 11,
+            "b18b6fb0": 11,
+            "8316534f": 11,
+            "4c80eb0e": 11,
+            "32e37f93": 11
+          }
+        },
+        "MOVE_OUT_BITS": "00001c00",
+        "OWNER_JASON": "072b3ff4",
+        "OWNER_LABEL": {
+          "count": 3,
+          "sample": {
+            "00000000": "Shared",
+            "072b3ff4": "Jason",
+            "d058819f": "Lucia"
+          }
+        },
+        "OWNER_LUCIA": "d058819f",
+        "OWNER_MAP": {
+          "count": 2,
+          "sample": {
+            "jason": "072b3ff4",
+            "lucia": "d058819f"
+          }
+        },
+        "PLATE_EDIT": {
+          "count": 3
+        },
+        "POLICE_GROUPS": {
+          "count": 6
+        },
+        "POLICE_SPEC": {
+          "count": 24,
+          "sample": {
+            "fdaebf27": "186742c0",
+            "d09e6bcd": "780f5bbd",
+            "2189d250": "f8dbaf0a",
+            "17b17bf8": "70612be3",
+            "ab092c04": "d64503b7",
+            "194c4397": "4990d39e",
+            "edd516c6": "f2ecaa9d",
+            "36f2d2cf": "d5b0c1fb"
+          }
+        },
+        "PROPERTIES": {
+          "count": 39,
+          "sample": {
+            "72254fb4": 12,
+            "82398b06": 12,
+            "bb1c2bf6": 12,
+            "3ce76600": 12,
+            "d11302f8": 12,
+            "4035403b": 12,
+            "846ae545": 12,
+            "7223969a": 12
+          }
+        },
+        "PROPERTY_STORAGE": "bad2e902",
+        "PSPEC_CLASH": {
+          "count": 4,
+          "sample": {
+            "edition": "an edition car",
+            "standout": "a standout",
+            "call": "a ScooterBrothers call",
+            "norecord": "no car record"
+          }
+        },
+        "REAL_ESTATE": "bde010d8",
+        "REAL_ESTATE_X706": "d56f4a89",
+        "REGISTRATION_ITEM": "1b0f3a0e",
+        "SEC_INV": "d3f59a5e",
+        "SEC_LEDGER": "6296c122",
+        "SEC_TRACK": "39f9d084",
+        "SEC_VEH": "7e56d644",
+        "SIREN_KEYS": {
+          "count": 4
+        },
+        "SLOT_DEFAULT": "c1e908d2",
+        "SPECIAL_VEHICLES": {
+          "count": 8
+        },
+        "SPOT": {
+          "count": 3
+        },
+        "SPOT_INDEX": {
+          "count": 3,
+          "sample": {
+            "2255fa35": 0,
+            "1142580e": 1,
+            "a772847c": 2
+          }
+        },
+        "SPOT_ORDER": {
+          "count": 6,
+          "sample": {
+            "(1, False)": 1,
+            "(2, False)": 2,
+            "(3, False)": 3,
+            "(1, True)": 1,
+            "(2, True)": 2,
+            "(3, True)": 3
+          }
+        },
+        "STANDOUT_SPOT_WHY": {
+          "count": 4,
+          "sample": {
+            "edition": "it's an edition garage",
+            "safehouse": "it's a story safehouse",
+            "unavailable": "it's a garage the game never sells",
+            "story": "it's a story property"
+          }
+        },
+        "SWAP_MAX": "00000190",
+        "SWAP_ROW_SLOTS": {
+          "count": 2
+        },
+        "S_AMBIENT": "bbaa729f",
+        "S_GARAGE": "48c26615",
+        "S_PROPERTY": "e99f1e83",
+        "S_REGISTRATION": "7c8b37cc",
+        "S_STASH_CONTENT": "e2f17c38",
+        "S_TRUNK": "23c538be",
+        "TRACKER_ITEMS": {
+          "count": 2,
+          "sample": {
+            "2650b00f": "advanced",
+            "24532939": "integrated"
+          }
+        },
+        "TRACKER_WORDS": {
+          "count": 2,
+          "sample": {
+            "bcd8a25f": "advanced",
+            "3a402c7e": "integrated"
+          }
+        },
+        "TRUNK_BAGS": {
+          "count": 3
+        },
+        "TRUNK_CATALOG": {
+          "count": 5,
+          "sample": {
+            "sizes": 5,
+            "qtyMax": 99,
+            "bags": 3,
+            "commodities": 16,
+            "presets": 6
+          }
+        },
+        "TRUNK_COMMODITIES": {
+          "count": 16
+        },
+        "TRUNK_FROM": {
+          "count": 157,
+          "sample": {
+            "8777ee43": "game",
+            "fdaebf27": "game",
+            "e8ee6ce3": "garagedata",
+            "b98738f8": "saves",
+            "32f45821": "game",
+            "d3d366b1": "saves",
+            "258c9364": "game",
+            "08852855": "saves"
+          }
+        },
+        "TRUNK_ITEM": {
+          "count": 4,
+          "sample": {
+            "00000002": "37055c7c",
+            "00000004": "53511513",
+            "00000006": "d9f82267",
+            "0000000a": "c6986959"
+          }
+        },
+        "TRUNK_PRESETS": {
+          "count": 6
+        },
+        "TRUNK_SIZES": {
+          "count": 4,
+          "sample": {
+            "00000002": "37055c7c",
+            "00000004": "53511513",
+            "00000006": "d9f82267",
+            "0000000a": "c6986959"
+          }
+        },
+        "TRUNK_SIZE_BY_ITEM": {
+          "count": 4,
+          "sample": {
+            "37055c7c": 2,
+            "53511513": 4,
+            "d9f82267": 6,
+            "c6986959": 10
+          }
+        },
+        "TRUNK_SLOTS": {
+          "count": 10
+        },
+        "TRUNK_SLOT_INDEX": {
+          "count": 10,
+          "sample": {
+            "4161789e": 0,
+            "334bdc73": 1,
+            "56fc23d3": 2,
+            "487186be": 3,
+            "7a26ea28": 4,
+            "69d54985": 5,
+            "0082f6e2": 6,
+            "f2b8db4e": 7
+          }
+        },
+        "UNOWN_ORIGIN_WHY": {
+          "count": 2,
+          "sample": {
+            "bought": "bought in the game: the price isn\u2019t refunded and it isn\u2019t tested that the website sells it again",
+            "unknown": "the save doesn\u2019t show who gave it, so it may have been bought in the game"
+          }
+        },
+        "UNOWN_WHY": {
+          "count": 7,
+          "sample": {
+            "safehouse": "a story safehouse: the story gives it",
+            "story": "a story property: the story gives it",
+            "story_given": "the story gives this garage, Vice City Real Estate doesn\u2019t sell it",
+            "edition": "an edition garage: it comes with the edition",
+            "impound": "an impound lot: every save has it",
+            "unavailable": "a garage the game never puts on sale",
+            "not_sold": "Vice City Real Estate doesn\u2019t sell it"
+          }
+        },
+        "UPGRADES": {
+          "count": 3,
+          "sample": {
+            "turbo": 6,
+            "transmission": 6,
+            "nitrous": 6
+          }
+        },
+        "UPGRADE_ORDER": {
+          "count": 3
+        },
+        "VEHICLE_STORAGE_PERSONAL": "9d966c16",
+        "VEHICLE_STORAGE_POOL": "d74179c5",
+        "VEH_COLUMNS": {
+          "count": 19
+        },
+        "WEAR_ROWS": {
+          "count": 5
+        }
+      },
+      "live_keys": [
+        "feature",
+        "problem",
+        "risk",
+        "size",
+        "autosaveMax",
+        "itemLimit",
+        "itemReserve",
+        "itemMax",
+        "itemHeadroom",
+        "itemSeen",
+        "maxVehicles",
+        "upgrades",
+        "trunkCatalog",
+        "trunks",
+        "plates",
+        "appNames",
+        "share",
+        "crashWarnText",
+        "crashWarnCallText",
+        "perfWords",
+        "condition",
+        "paintFinishes",
+        "standouts",
+        "items",
+        "itemsFree",
+        "vehicles",
+        "untag",
+        "numberClashes",
+        "spots",
+        "freeSpots",
+        "propertiesOwned",
+        "garageRemoval",
+        "properties",
+        "catalogue",
+        "slotDefault",
+        "mods",
+        "sirens",
+        "policeLooks",
+        "special",
+        "editionCars"
+      ],
+      "live_vehicle_count": 27
+    },
+    {
+      "module": "garagearmed",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Armed builds of the callable vehicles whose record carries no weapon mount (garage.py ARMED BUILDS; EXPERIMENTAL,",
+      "tables": {
+        "ARMED": {
+          "count": 5,
+          "sample": {
+            "2189d250": 13,
+            "2f03547b": 13,
+            "a09e15fd": 13,
+            "d4ae63d9": 13,
+            "d80f4a44": 13
+          }
+        }
+      }
+    },
+    {
+      "module": "garagedata",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Vehicles and properties for garage.py: GENERATED by gen_garagedata.py (dev_scratch), do not edit by hand.",
+      "tables": {
+        "DONORS": {
+          "count": 56,
+          "sample": {
+            "08852855": 8,
+            "0bba2261": 8,
+            "0d4e5f4d": 8,
+            "1044926f": 8,
+            "16186345": 8,
+            "17df5ec2": 8,
+            "20fe4623": 8,
+            "28b67aca": 8
+          }
+        },
+        "EDITION_CARS": {
+          "count": 3,
+          "sample": {
+            "dominatorbuggy": 12,
+            "elegy": 12,
+            "stanier55": 12
+          }
+        },
+        "MODELS": {
+          "count": 334
+        },
+        "PROPERTIES": {
+          "count": 39
+        }
+      }
+    },
+    {
+      "module": "garagelooks",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Game configuration looks (garage.py GAME CONFIGURATION LOOKS; 1.52.0, EXPERIMENTAL, NOT TESTED ON A PS5): the",
+      "tables": {
+        "BODY_KIT": {
+          "count": 3,
+          "sample": {
+            "(3247039025, 2006831855)": 1,
+            "(3247039025, 2379677537)": 1,
+            "(3247039025, 2166482427)": 1
+          }
+        },
+        "CONFIG": {
+          "count": 3,
+          "sample": {
+            "(3247039025, 2006831855)": 7,
+            "(3247039025, 2379677537)": 6,
+            "(3247039025, 2166482427)": 5
+          }
+        },
+        "LOOKS": {
+          "count": 3,
+          "sample": {
+            "(3247039025, 2006831855)": 8,
+            "(3247039025, 2379677537)": 8,
+            "(3247039025, 2166482427)": 8
+          }
+        },
+        "NOTE": {
+          "count": 3,
+          "sample": {
+            "(3247039025, 2006831855)": "wide arches and the whale-tail wing; the blue one, closest to the street racer's Comet",
+            "(3247039025, 2379677537)": "wide arches and the whale-tail wing",
+            "(3247039025, 2166482427)": "wide arches, the whale-tail wing with its hood and intake"
+          }
+        }
+      }
+    },
+    {
+      "module": "garagemods",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "The mod slots of the Garage's mod editor (garage.py MODS; EXPERIMENTAL, not tested on a PS5). Data only: what",
+      "tables": {
+        "GROUPS": {
+          "count": 32,
+          "sample": {
+            "donk": "020845bc0365474a05824dac083c540811d9eab712e2e7711334e911162b6cd619faf7851f958632210a04bb24bf0d0d26c10e012ec7a036359eabbc3c893abd41b3c6f643b5481d4c215f454f6e626b52e5e88a559eebf05a7afbf8603201166bc61b1a7204a4bb7c9639aa81eac57f83f64b7a9f5705b3a1438540a4438c14ab9318cfac99a038b6392fffbaee368dbc64ba72cad4dcaedad2774ddc06fac6e3e08959e7a71652e7d11332f5fdb2fff7062fa4ff574046",
+            "highend": "077259570f84e6d4143472db18a4fbc01c2402be2090881b23438d4d25e390813074256e32d52ca43668b49b3830351a4509d0d949a2db0f55f572b05acb7d606361813c65930fdf6605167f675595a474fcaeb27d1bc130818b4aeb870548838f4d65939357eb689af48061a1c30b52abf69255acbc9e01ade52642b409afdfbe2840d8d0735b4ed136ece5d99cf7f5daff7a86e2b4ffd1e2da9028e34300e9e99799f6ec2ba022f59935a5fd474259fde4428f",
+            "hotrod": "03acd96a0e22ff52113af48612da88c92959a70b35bebd91449c6c4c44cd5df2501303355228f8a95a1717415ed4a0b8685cb3cc6b53aafe748fcc2e77aac3ac834a69a39620fe54983e828fbce14bd4be94517acb7be909d98e076ddcdd1cc7df101031e7aea3aeedfb2e07",
+            "industrial": "3db44ac48e1b6a8d9d4708d8b28fba01beb3ccc1f786be66",
+            "lowrider": "0a6d1cc90cef1e25119d2b251af0c0ec1d9d3c6922ab488922edcdc62899d57a30f165153546f27837c673d3439f124c549eb12b555baec96007413c66e855be6786d23f719167687588f61f783b73a878c7797c7ad800bd84750a17883b14878b9b9a688d6422b59032a136963eadaa98b83c7d9ef8c8fe9f21c630a7885321adefdcb0af56e1debccf7a6fbf6d89e7c4058c53c4758a1bcd37a57bd8f8b639e7cc5aa8e7ffd12feecee1e5f6237756fa3975a2",
+            "misc": "2a545d32",
+            "motorbike_classic": "9af2cf26",
+            "motorbike_custom": "10ae558a21fc7826bea1316d"
+          }
+        },
+        "LABELS": {
+          "count": 58,
+          "sample": {
+            "bumper_f": "Front bumper",
+            "bumper_r": "Rear bumper",
+            "splitter": "Splitter",
+            "skirts": "Side skirts",
+            "skirt_splitter": "Skirt splitter",
+            "spoiler": "Spoiler",
+            "roof_spoiler": "Roof spoiler",
+            "diffuser": "Diffuser"
+          }
+        },
+        "LISTS": {
+          "count": 35,
+          "sample": {
+            "bonnet_catches": "34459fc4422abb924e64d40678dca8f59483604295cfe2df",
+            "boost": "1b6f6504587b20f4",
+            "engine:bike": "78871b1f86e837e1d11fcc53df3a6888",
+            "engine:donk": "a6445f6ca80762f2c2fb98dad4aa3c37",
+            "engine:hiend": "05f7b77f11edcf6b202b6be6ad4b8624",
+            "engine:lowrider": "2894c4fc55231e1c71f2d7bb84e1fd99",
+            "engine:muscle": "194a586eaf0083dcb2780acfc0b22743",
+            "engine:offroad": "2711e7f7b46a82a2e138dc3eefeb79a3"
+          }
+        },
+        "LOOSE": {
+          "count": 49,
+          "sample": {
+            "aerial_mounts": "2eb87ff8399395ae472630d353a1c9ca67ef84ac84acbe2685f4ae6f9a38e93ebdb1b033d2c8da61",
+            "aerials": "0a682baf0daf756311541eb61eabaf97207ebd0b2abfd18d2cf770cd35b3bd273c01741046efeeca4f230572523ec24057c2c65f65e9d98f660562e46d7ffadb71ecffe081b5bb878c5a94c990632f03a1f51d0cab0fd233af707013bee314a6d9992f45dc6db76ef7a90631",
+            "bonnet": "088e95110fb967481b45809e28bb0a14303ec48e3e1e6051568c74ed587490d269b40d186e1cbdb3c5f3edecd57e8a88e8519879ebe6bbe3",
+            "bonnet_catches": "34459fc4422abb924e64d40678dca8f59483604295cfe2df",
+            "boost": "1b6f6504587b20f4",
+            "bullbars": "133e4116292f6cf834251d184a47a1a453c3bf9c56e03ad16ce00e8dca5dc98bd6c4e259f6d9884d",
+            "bumper_f": "04b6407422aed6e23ca5a71c3fece641632238bc946de78b98a192a29ec8a54ca2602c7facd34668b084c8c8c7982e93cc6fdfdce116761fe3bc1c51f39e5677f5edf853f6ce0e0b",
+            "bumper_r": "05f013d50ba1e28b0bca3cf916d1b5982687a934283f255a5fc8e967628851e76ea49ed97433f53a771144987c74e5b07f943eab87b081728d22bfc094199a48a695e79fdc980478"
+          }
+        },
+        "MODS": {
+          "count": 315,
+          "sample": {
+            "00abb0c0": 17,
+            "00e83c17": 22,
+            "015e402d": 4,
+            "0273c534": 2,
+            "02e19879": 17,
+            "0443b4f4": 27,
+            "04ce68ac": 29,
+            "05071b2d": 2
+          }
+        },
+        "NEW": {
+          "count": 31
+        },
+        "NEW_157": {
+          "count": 11
+        },
+        "NOT_3D": {
+          "count": 18
+        },
+        "SHARED": {
+          "count": 24
+        },
+        "SLOTS": {
+          "count": 58
+        }
+      }
+    },
+    {
+      "module": "garagepaint",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "The game's paint finishes, the mod shop's Paint Type (garage.py PAINT FINISH, 1.57.0; EXPERIMENTAL, not tested on",
+      "tables": {
+        "FINISHES": {
+          "count": 40,
+          "sample": {
+            "0201d444": 9,
+            "10222876": 9,
+            "105470e9": 9,
+            "19289399": 9,
+            "204510ce": 9,
+            "2a7f85b0": 9,
+            "30bf7a04": 9,
+            "366f3d22": 9
+          }
+        },
+        "LAYERS": {
+          "count": 3
+        },
+        "OFFER": {
+          "count": 27
+        },
+        "PART_ITEM": {
+          "count": 117,
+          "sample": {
+            "05aad0d5": "af7cbb2b",
+            "05cd2593": "c671e0d0",
+            "105bb800": "b34c3e84",
+            "11682522": "d5ca7221",
+            "13dc3a69": "c671e0d0",
+            "147395c8": "a6efcf0a",
+            "14be0963": "f98f5243",
+            "15931dde": "fee854b0"
+          }
+        },
+        "SEEN": {
+          "count": 7,
+          "sample": {
+            "0201d444": 4,
+            "105470e9": 2,
+            "366f3d22": 1,
+            "44c6d9d1": 2,
+            "5af00623": 1,
+            "d97f8340": 2,
+            "fb08c65a": 2
+          }
+        }
+      }
+    },
+    {
+      "module": "garagepartswap",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Where parts are mounted, for the Mod shop's \"Parts from other cars\" (garage.py PARTS FROM OTHER CARS;",
+      "tables": {
+        "BONES": {
+          "count": 159
+        },
+        "MOUNTS": {
+          "count": 165,
+          "sample": {
+            "00": "30cad5a674ebb47e",
+            "011b8e": "58d909bda1301a6ab45040aac596e337",
+            "02": "060ae03b26e910372cb5bf253c9d5ef05a9665fb67ee009e755b506f8452851c92b421dfa7890d1eb4063c47b5caa9a1ebd83d67",
+            "0248": "2e33aab036c78fe33fde4e05",
+            "03186d": "7787aa1e",
+            "043e": "21a05f5233a80df0522493f85b279f7966a2f871b4172a23b7c9455dca14fd52eb30aafb",
+            "05": "7efefcae8aa94496",
+            "06": "2d960b0740bf31595a17b7308f4721ce979e28cebba73b4ac69706bfc72b5252"
+          }
+        },
+        "SKELETON": {
+          "count": 315,
+          "sample": {
+            "00abb0c0": "40100000000000220000420000000000000",
+            "00e83c17": "46240108220090011231000508000000011905",
+            "015e402d": "40100000000000200000000000000000000",
+            "0273c534": "80044000000000000302000200100000000000",
+            "02e19879": "242040100800080001331000408000000000c05",
+            "0443b4f4": "242040100020090011231000508000080403c05",
+            "04ce68ac": "a46240108220890011231000508000020411805",
+            "05071b2d": "140060520040000000210000802000090003000"
+          }
+        },
+        "SLOTS": {
+          "count": 27
+        }
+      }
+    },
+    {
+      "module": "garageplatedesigns",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Every plate design the game has (the Mod shop's plate design slot, plate_front_rear; garage.py MODS, EXPERIMENTAL).",
+      "tables": {
+        "BY_DESIGN": {
+          "count": 94,
+          "sample": {
+            "0c5c5f5a": 6,
+            "f68e33be": 6,
+            "0f1064c2": 6,
+            "333e05a7": 6,
+            "b6660a8a": 6,
+            "28125021": 6,
+            "c10861d4": 6,
+            "f62cb498": 6
+          }
+        },
+        "DESIGNS": {
+          "count": 94
+        },
+        "GROUPS": {
+          "count": 7
+        },
+        "WORD": {
+          "count": 188,
+          "sample": {
+            "403f7765": 2,
+            "ebabfe73": 2,
+            "7a19eb1d": 2,
+            "ce6fc3fb": 2,
+            "2d08d0f8": 2,
+            "78f898f6": 2,
+            "f6f10845": 2,
+            "c56e03b4": 2
+          }
+        }
+      }
+    },
+    {
+      "module": "garageplates",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "The game's plate_text part words (garage.py, PLATES): data only.",
+      "tables": {
+        "PLATE_TEXT_SLOT": "a622a940"
+      }
+    },
+    {
+      "module": "garagepolice",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Police looks for the Garage: the game's own patrol-car parts on a normal car (community runtime feature data, engine only;",
+      "tables": {
+        "POLICE_ITEMS": {
+          "count": 30,
+          "sample": {
+            "e5dd19fe": "airgator",
+            "4231b522": "aleutian",
+            "3ca9a91a": "ambulance2",
+            "37073fb9": "apc",
+            "77ef9c79": "bison1800",
+            "3b6b5f28": "bison900",
+            "514f90bc": "blast",
+            "b5a818d2": "buffalo"
+          }
+        },
+        "POLICE_MARKERS": {
+          "count": 2
+        },
+        "POLICE_MODELS": {
+          "count": 30
+        },
+        "ROOF_BARS": {
+          "count": 5
+        },
+        "ROOF_BAR_BY_HASH": {
+          "count": 5,
+          "sample": {
+            "5d95d924": "cmn_siren_roofbar1_01",
+            "b7ec0dd7": "cmn_siren_roofbar1_02",
+            "60199928": "cmn_siren_roofbar1_02_tinted_rb",
+            "e858eeb0": "cmn_siren_roofbar1_03",
+            "2d16f82b": "cmn_siren_roofbar1_05"
+          }
+        }
+      }
+    },
+    {
+      "module": "garagepolicekit",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "The game's police liveries (by department), light pattern sets and siren sound parts per police model, for",
+      "tables": {
+        "DEPARTMENTS": {
+          "count": 19,
+          "sample": {
+            "vcpd": "Vice City Police",
+            "vbpd": "Vice Beach Police",
+            "vdpd": "Vice-Dale Police",
+            "belville": "Belville Police",
+            "capri": "City of Capri Police",
+            "waning": "Waning Sands Police",
+            "ambrosia": "Ambrosia Police",
+            "watson": "Watson Bay Police"
+          }
+        },
+        "LIGHTS_SLOT": "2964c66a",
+        "LIVERY_SLOT": "805d8f10",
+        "MODELS": {
+          "count": 16,
+          "sample": {
+            "1044926f": 3,
+            "36f2d2cf": 3,
+            "57a536c6": 3,
+            "17b17bf8": 3,
+            "98f65a5e": 3,
+            "33f2dea5": 3,
+            "194c4397": 3,
+            "6827cf72": 3
+          }
+        },
+        "SIREN_SLOT": "6bb95519"
+      }
+    },
+    {
+      "module": "garagepolicevariants",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Police looks for the Garage (garage.py POLICE VARIANTS): the game's own police standouts (its \"Law & Order\" set)",
+      "tables": {
+        "BY_KEY": {
+          "count": 40,
+          "sample": {
+            "2f56bea2": 20,
+            "a5088879": 20,
+            "1f500350": 20,
+            "5ba69094": 20,
+            "a5c7ced3": 20,
+            "0846075e": 20,
+            "f6f6c993": 20,
+            "854b47c9": 20
+          }
+        },
+        "BY_PRESET": {
+          "count": 3,
+          "sample": {
+            "2f56bea2": 20,
+            "a5088879": 20,
+            "1f500350": 20
+          }
+        },
+        "TRACKER_ITEMS": {
+          "count": 2
+        },
+        "VARIANTS": {
+          "count": 40
+        }
+      }
+    },
+    {
+      "module": "garagestock",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "Stock vehicle build parts for garage.py (generated; do not edit by hand).",
+      "tables": {
+        "STOCK": {
+          "count": 238,
+          "sample": {
+            "8316534f": 11,
+            "4c80eb0e": 11,
+            "5d0aac8f": 11,
+            "8777ee43": 11,
+            "fdaebf27": 11,
+            "2d6d913b": 11,
+            "45d56ada": 11,
+            "b98738f8": 11
+          }
+        }
+      }
+    },
+    {
+      "module": "garagetracker",
+      "has_read": true,
+      "has_apply": true,
+      "doc_first_line": "Unlock tracker removal early: the game's removal of an advanced tracker, which lets a mod shop customise a car that",
+      "tables": {
+        "SCP_BOOLS": {
+          "count": 2
+        },
+        "SEC_AO": "86572177",
+        "SEC_SCP": "c5c89169",
+        "SEC_UNLOCK": "6df5d2cf",
+        "TASK": "e3d0f7e5",
+        "UNLOCK_OR": {
+          "count": 1,
+          "sample": {
+            "143011d4": 2
+          }
+        },
+        "UNLOCK_SET": {
+          "count": 1,
+          "sample": {
+            "74113c00": 15
+          }
+        }
+      },
+      "live_keys": [
+        "task",
+        "experimental",
+        "tested",
+        "missing",
+        "state"
+      ]
+    },
+    {
+      "module": "garagetrunks",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "The trunk the game gives each car model (garage.py TRUNKS OF ADDED CARS). GENERATED by tools/gen_garagetrunks.py",
+      "tables": {
+        "ESTIMATE": {
+          "count": 5,
+          "sample": {
+            "bandito": 2,
+            "blast": 2,
+            "outlaw": 2,
+            "spritz": 2,
+            "trotter": 2
+          }
+        },
+        "GAME": {
+          "count": 93,
+          "sample": {
+            "akane": 2,
+            "aleutian": 2,
+            "arcturus": 2,
+            "astron": 2,
+            "banshee": 2,
+            "bfinjection4": 2,
+            "bison": 2,
+            "bison1800": 2
+          }
+        },
+        "GAME_DIFFERS": {
+          "count": 1,
+          "sample": {
+            "ganado": 2
+          }
+        },
+        "SEEN": {
+          "count": 54,
+          "sample": {
+            "allander": 4,
+            "animus": 4,
+            "asterope2": 4,
+            "baller2": 4,
+            "baller8": 4,
+            "caracara4x4": 4,
+            "carbonizzare": 4,
+            "chavosxs": 4
+          }
+        },
+        "TYPE": {
+          "count": 5,
+          "sample": {
+            "boxville": 2,
+            "coquette2": 2,
+            "mambagt": 2,
+            "marshall": 2,
+            "wymankitcar": 2
+          }
+        },
+        "TYPES": {
+          "count": 4,
+          "sample": {
+            "5a35c197": 4,
+            "a53b57a1": 4,
+            "effb6d24": 4,
+            "f8c87d86": 4
+          }
+        }
+      }
+    },
+    {
+      "module": "garagevariants",
+      "has_read": false,
+      "has_apply": false,
+      "doc_first_line": "The game's vehicle variants added in 1.54.0 (garage.py GAME VARIANTS; EXPERIMENTAL). What is checked and left",
+      "tables": {
+        "CALLED": {
+          "count": 16,
+          "sample": {
+            "(2449479409, 230104415)": 8,
+            "(710198397, 1008927349)": 8,
+            "(2349563986, 3169084364)": 8,
+            "(2634305738, 2001301955)": 8,
+            "(2349563986, 3237853043)": 8,
+            "(3568198617, 1739398243)": 8,
+            "(2999939664, 1665088995)": 8,
+            "(3080461301, 3845861460)": 8
+          }
+        },
+        "CONFIG": {
+          "count": 224,
+          "sample": {
+            "(1141395928, 637373062)": 4,
+            "(196747873, 3431258701)": 18,
+            "(1177543287, 563735175)": 6,
+            "(3816328113, 4069440551)": 8,
+            "(2272783939, 115431562)": 5,
+            "(393854451, 586918275)": 1,
+            "(3526923154, 3967715727)": 14,
+            "(3793963399, 3206658417)": 7
+          }
+        },
+        "DROPPED": {
+          "count": 19,
+          "sample": {
+            "(987469656, 1427401229)": 1,
+            "(987469656, 1121338769)": 1,
+            "(987469656, 2025861476)": 2,
+            "(987469656, 1719340250)": 1,
+            "(1353236194, 2358875977)": 0,
+            "(1353236194, 2642560076)": 2,
+            "(3114996886, 1829170071)": 7,
+            "(3114996886, 2111409468)": 4
+          }
+        },
+        "FROM_SAVE": {
+          "count": 1,
+          "sample": {
+            "(2272783939, 115431562)": "a car share code dangar._. (Discord) took from their own save, 10 Dec 2026"
+          }
+        },
+        "GAME_STOCK": {
+          "count": 23,
+          "sample": {
+            "d09e6bcd": 12,
+            "2189d250": 12,
+            "d3d366b1": 12,
+            "194c4397": 12,
+            "e5ba6858": 12,
+            "05071b2d": 12,
+            "015e402d": 12,
+            "d7278283": 12
+          }
+        },
+        "LOOKS": {
+          "count": 5,
+          "sample": {
+            "(1141395928, 637373062)": 8,
+            "(196747873, 3431258701)": 8,
+            "(1177543287, 563735175)": 8,
+            "(3816328113, 4069440551)": 8,
+            "(2272783939, 115431562)": 8
+          }
+        },
+        "MISSION": {
+          "count": 19,
+          "sample": {
+            "(987469656, 1427401229)": 8,
+            "(987469656, 1121338769)": 8,
+            "(987469656, 2025861476)": 8,
+            "(987469656, 1719340250)": 8,
+            "(1353236194, 2358875977)": 8,
+            "(1353236194, 2642560076)": 8,
+            "(3114996886, 1829170071)": 8,
+            "(3114996886, 2111409468)": 8
+          }
+        },
+        "MODEL3D": {
+          "count": 19,
+          "sample": {
+            "(987469656, 1427401229)": "5b653ef6",
+            "(987469656, 1121338769)": "5b653ef6",
+            "(987469656, 2025861476)": "5b653ef6",
+            "(987469656, 1719340250)": "5b653ef6",
+            "(1353236194, 2358875977)": "0d84c659",
+            "(1353236194, 2642560076)": "85e85c24",
+            "(3114996886, 1829170071)": "6e7590fc",
+            "(3114996886, 2111409468)": "6e7590fc"
+          }
+        },
+        "NOTE": {
+          "count": 41,
+          "sample": {
+            "(1141395928, 637373062)": "the hard roof; the game keeps it as OriginalPresets 25fd8a86 (GitHub #137, nichtlegacy)",
+            "(196747873, 3431258701)": "the body kit with the wide arches",
+            "(1177543287, 563735175)": "the body kit with the wide arches",
+            "(3816328113, 4069440551)": "the pig ears and light bar on the roof (impaler5 roof c8351e9e), the front plow (impaler5_scoop), cyan headlights and pink exhaust flames: the car of the heist on the track (Discord request, 1.57.0)",
+            "(2272783939, 115431562)": "the anime wrap (livery part 31c04842: four anime stickers), street rims (rim_street_020): the car parked at a house in the Keys; the game keeps it as OriginalPresets 06e1588a (a player's share code, Discord request, 1.57.0)",
+            "(3087195462, 3971031615)": "GitHub #170: clips and explodes when its garage door is opened; call it with ScooterBrothers",
+            "(2449479409, 230104415)": "called with ScooterBrothers in a road car's slot: a garage holds no Aircraft",
+            "(710198397, 1008927349)": "called with ScooterBrothers in a road car's slot: a garage holds no Aircraft"
+          }
+        },
+        "POLICE_SPEC": {
+          "count": 24,
+          "sample": {
+            "fdaebf27": "186742c0",
+            "d09e6bcd": "780f5bbd",
+            "2189d250": "f8dbaf0a",
+            "17b17bf8": "70612be3",
+            "ab092c04": "d64503b7",
+            "194c4397": "4990d39e",
+            "edd516c6": "f2ecaa9d",
+            "36f2d2cf": "d5b0c1fb"
+          }
+        },
+        "STANDOUTS": {
+          "count": 184,
+          "sample": {
+            "(393854451, 586918275)": 8,
+            "(3526923154, 3967715727)": 8,
+            "(3793963399, 3206658417)": 8,
+            "(2795967114, 3847951246)": 8,
+            "(71546100, 4294299401)": 8,
+            "(788045382, 2577908112)": 8,
+            "(3720360830, 3825670501)": 8,
+            "(3854198872, 3350627093)": 8
+          }
+        }
+      }
+    }
+  ]
+}

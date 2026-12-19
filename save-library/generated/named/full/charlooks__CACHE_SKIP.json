@@ -1,0 +1,10 @@
+{
+  "source": "engine/charlooks.py CACHE_SKIP",
+  "count": 4,
+  "data": {
+    "missing": "the character's entry has no render cache",
+    "short": "the render cache has fewer entries than the 23 every game-written save on hand has",
+    "entry": "an entry of the render cache is written in a way the game writes none on hand",
+    "layout": "the render cache is laid out differently from every game-written save on hand, so taking the look off again couldn't give it back byte for byte"
+  }
+}

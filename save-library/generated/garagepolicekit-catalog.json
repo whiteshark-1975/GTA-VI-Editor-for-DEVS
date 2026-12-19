@@ -1,0 +1,37 @@
+{
+  "module": "garagepolicekit",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "The game's police liveries (by department), light pattern sets and siren sound parts per police model, for",
+  "tables": {
+    "DEPARTMENTS": {
+      "count": 19,
+      "sample": {
+        "vcpd": "Vice City Police",
+        "vbpd": "Vice Beach Police",
+        "vdpd": "Vice-Dale Police",
+        "belville": "Belville Police",
+        "capri": "City of Capri Police",
+        "waning": "Waning Sands Police",
+        "ambrosia": "Ambrosia Police",
+        "watson": "Watson Bay Police"
+      }
+    },
+    "LIGHTS_SLOT": "2964c66a",
+    "LIVERY_SLOT": "805d8f10",
+    "MODELS": {
+      "count": 16,
+      "sample": {
+        "1044926f": 3,
+        "36f2d2cf": 3,
+        "57a536c6": 3,
+        "17b17bf8": 3,
+        "98f65a5e": 3,
+        "33f2dea5": 3,
+        "194c4397": 3,
+        "6827cf72": 3
+      }
+    },
+    "SIREN_SLOT": "6bb95519"
+  }
+}

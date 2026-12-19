@@ -1,0 +1,20 @@
+{
+  "source": "engine/activities2.py DRONE_FEES",
+  "count": 14,
+  "data": [
+    "ambrosia",
+    "balsero",
+    "buckskin_swamp",
+    "capri",
+    "dalton_island",
+    "downtown",
+    "draper_island",
+    "hamlet",
+    "millport",
+    "moreau",
+    "port_gellhorn",
+    "vice_beach",
+    "waning_sands",
+    "watson_bay"
+  ]
+}

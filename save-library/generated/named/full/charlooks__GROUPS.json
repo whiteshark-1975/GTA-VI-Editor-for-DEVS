@@ -1,0 +1,9 @@
+{
+  "source": "engine/charlooks.py GROUPS",
+  "count": 3,
+  "data": [
+    "face",
+    "hair",
+    "body"
+  ]
+}

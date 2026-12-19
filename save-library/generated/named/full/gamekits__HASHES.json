@@ -1,0 +1,15 @@
+{
+  "source": "engine/gamekits.py HASHES",
+  "count": 9,
+  "data": {
+    "weaponkit_tacrifle_marksman_adv_001": 337716864,
+    "slotid_weaponkit_tacrifle_marksman_adv": 365605071,
+    "weaponmod_tacrifle_marksman_stock_modular_01": 592604505,
+    "weaponmod_tacrifle_marksman_frame_modular_01": 946229643,
+    "slotid_weaponmod_tacrifle_marksman_frame_adv": 4032777858,
+    "weaponmod_tacrifle_marksman_hguard_modular_01": 1211978933,
+    "slotid_weaponmod_tacrifle_marksman_hguard_adv": 4063550201,
+    "weaponmod_tacrifle_marksman_trigger_modular_01": 3046448070,
+    "slotid_weaponmod_tacrifle_marksman_trigger_adv": 94774625
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "source": "engine/weapontypes.py TYPES",
+  "count": 13,
+  "data": {
+    "pistol": [
+      "Pistol",
+      "handgun sidearm"
+    ],
+    "revolver": [
+      "Revolver",
+      "handgun sidearm wheelgun"
+    ],
+    "smg": [
+      "SMG",
+      "submachine gun machine pistol"
+    ],
+    "assault_rifle": [
+      "Assault rifle",
+      "rifle automatic"
+    ],
+    "tactical_rifle": [
+      "Tactical rifle",
+      "rifle marksman"
+    ],
+    "small_game_rifle": [
+      "Small game rifle",
+      "rifle hunting"
+    ],
+    "sniper_rifle": [
+      "Sniper rifle",
+      "sniper rifle"
+    ],
+    "shotgun": [
+      "Shotgun",
+      "scattergun"
+    ],
+    "machine_gun": [
+      "Machine gun",
+      "LMG MG heavy"
+    ],
+    "launcher": [
+      "Launcher",
+      "RPG rocket explosive heavy"
+    ],
+    "special": [
+      "Special weapon",
+      "other"
+    ],
+    "thrown": [
+      "Throwable",
+      "thrown throw explosive"
+    ],
+    "melee": [
+      "Melee",
+      "close combat hand"
+    ]
+  }
+}

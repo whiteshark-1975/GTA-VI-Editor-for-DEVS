@@ -1,0 +1,40 @@
+{
+  "module": "garageplatedesigns",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "Every plate design the game has (the Mod shop's plate design slot, plate_front_rear; garage.py MODS, EXPERIMENTAL).",
+  "tables": {
+    "BY_DESIGN": {
+      "count": 94,
+      "sample": {
+        "0c5c5f5a": 6,
+        "f68e33be": 6,
+        "0f1064c2": 6,
+        "333e05a7": 6,
+        "b6660a8a": 6,
+        "28125021": 6,
+        "c10861d4": 6,
+        "f62cb498": 6
+      }
+    },
+    "DESIGNS": {
+      "count": 94
+    },
+    "GROUPS": {
+      "count": 7
+    },
+    "WORD": {
+      "count": 188,
+      "sample": {
+        "403f7765": 2,
+        "ebabfe73": 2,
+        "7a19eb1d": 2,
+        "ce6fc3fb": 2,
+        "2d08d0f8": 2,
+        "78f898f6": 2,
+        "f6f10845": 2,
+        "c56e03b4": 2
+      }
+    }
+  }
+}

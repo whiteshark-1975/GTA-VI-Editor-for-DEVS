@@ -1,0 +1,9 @@
+{
+  "source": "engine/activities2.py KNOWN_RACE_GROUP",
+  "count": 3,
+  "data": {
+    "c85c8052": "vcgroup",
+    "ba1e9b50": "vcgroup",
+    "ff7f818a": "thrillbillymudclubgroup"
+  }
+}

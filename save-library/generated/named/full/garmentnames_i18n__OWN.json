@@ -1,0 +1,438 @@
+{
+  "source": "engine/garmentnames_i18n.py OWN",
+  "count": 108,
+  "data": {
+    "013863ac": [
+      "885a4b06",
+      null
+    ],
+    "01f714f7": [
+      "ac9092b2",
+      null
+    ],
+    "0516a00e": [
+      "fde438f5",
+      null
+    ],
+    "0ce3804e": [
+      "40ddd9c4",
+      null
+    ],
+    "0e4ce3c3": [
+      null,
+      "07bb1885"
+    ],
+    "0e9967bd": [
+      "edb4a2b7",
+      null
+    ],
+    "156cf7e4": [
+      "7daea743",
+      null
+    ],
+    "19755ec5": [
+      "e49c4186",
+      null
+    ],
+    "19d8a7c9": [
+      "400d63d6",
+      null
+    ],
+    "1ad5fdea": [
+      "b8e83dc5",
+      null
+    ],
+    "1fc2bdc5": [
+      "fb778092",
+      null
+    ],
+    "244b45c4": [
+      "c863fccc",
+      null
+    ],
+    "263f0272": [
+      "7b4adef4",
+      null
+    ],
+    "270b4a67": [
+      "6f0c1759",
+      null
+    ],
+    "2a9b05d6": [
+      "c71018bc",
+      null
+    ],
+    "2ce33000": [
+      "82bfbe3d",
+      null
+    ],
+    "30a7eef2": [
+      "127c3e86",
+      null
+    ],
+    "31c2262f": [
+      "1efedeee",
+      null
+    ],
+    "3266b406": [
+      null,
+      "d62aa645"
+    ],
+    "38a6622f": [
+      "3a26ad0c",
+      null
+    ],
+    "3de761db": [
+      "fb778092",
+      null
+    ],
+    "3dfbafe8": [
+      "eaa5f0bb",
+      null
+    ],
+    "3e8d9b11": [
+      "400d63d6",
+      null
+    ],
+    "40a55083": [
+      null,
+      "44c90708"
+    ],
+    "4236d4c5": [
+      "e79e3827",
+      null
+    ],
+    "46127608": [
+      "e79e3827",
+      null
+    ],
+    "4653283c": [
+      "eaa5f0bb",
+      null
+    ],
+    "47ac5d37": [
+      "7daea743",
+      null
+    ],
+    "4e518cbe": [
+      "56b2ed2f",
+      null
+    ],
+    "4e59de31": [
+      "cec8c243",
+      null
+    ],
+    "4e9d3f8e": [
+      "5c44862e",
+      null
+    ],
+    "4f789b23": [
+      "31a82e2e",
+      null
+    ],
+    "50b58792": [
+      "3035c2fb",
+      null
+    ],
+    "51a9c1be": [
+      "613cffd7",
+      "d50e4dc7"
+    ],
+    "52473de9": [
+      "669806ce",
+      null
+    ],
+    "55006528": [
+      "85c9ea13",
+      null
+    ],
+    "559a9c1b": [
+      "3a26ad0c",
+      null
+    ],
+    "56d51673": [
+      "3035c2fb",
+      null
+    ],
+    "5aacbc83": [
+      "e3428025",
+      null
+    ],
+    "5d17c2fa": [
+      "d629c561",
+      null
+    ],
+    "5eb98caf": [
+      null,
+      "c3553239"
+    ],
+    "62aa5568": [
+      "85c9ea13",
+      null
+    ],
+    "62d46413": [
+      "613cffd7",
+      "d50e4dc7"
+    ],
+    "64d617b9": [
+      null,
+      "222dc162"
+    ],
+    "6b6e1203": [
+      "85c9ea13",
+      null
+    ],
+    "6dc2d25e": [
+      "8a92bee6",
+      null
+    ],
+    "6dcb9fcf": [
+      null,
+      "00497b7e"
+    ],
+    "6fa0a94b": [
+      "c20f5013",
+      null
+    ],
+    "7010c858": [
+      "f228205d",
+      null
+    ],
+    "70f67eb2": [
+      "ef81c864",
+      null
+    ],
+    "71a6b15a": [
+      null,
+      "222dc162"
+    ],
+    "7354430c": [
+      "fbc73785",
+      null
+    ],
+    "7714ce5e": [
+      "ddace62b",
+      null
+    ],
+    "77da5ffb": [
+      "fbc73785",
+      null
+    ],
+    "7e50cbdd": [
+      null,
+      "888e89da"
+    ],
+    "805fa312": [
+      "5c44862e",
+      null
+    ],
+    "82c4094b": [
+      "7daea743",
+      null
+    ],
+    "858eaa22": [
+      "7daea743",
+      null
+    ],
+    "8e52bb0f": [
+      "613cffd7",
+      "449bbcd6"
+    ],
+    "984fa1ba": [
+      "85c9ea13",
+      null
+    ],
+    "a014f893": [
+      "85c9ea13",
+      null
+    ],
+    "a01cb964": [
+      "92802c47",
+      null
+    ],
+    "a084b664": [
+      "a993a9a2",
+      null
+    ],
+    "a62a09e1": [
+      "669806ce",
+      null
+    ],
+    "a6fb1d31": [
+      null,
+      "7e947a9e"
+    ],
+    "aa791c1d": [
+      null,
+      "e9b98713"
+    ],
+    "ac9949e0": [
+      "aba38e9c",
+      null
+    ],
+    "ad9d1171": [
+      "68638928",
+      null
+    ],
+    "b26283a4": [
+      "edb4a2b7",
+      null
+    ],
+    "b3a4937e": [
+      "fbc73785",
+      null
+    ],
+    "b540b9bc": [
+      null,
+      "28664e43"
+    ],
+    "b5de0ed8": [
+      "b4357019",
+      null
+    ],
+    "b7e76c0a": [
+      "e79e3827",
+      null
+    ],
+    "b8c5b8b6": [
+      null,
+      "bdb19fc7"
+    ],
+    "ba4d4518": [
+      "62e1f71e",
+      null
+    ],
+    "be0ca13f": [
+      "c863fccc",
+      null
+    ],
+    "c33746a1": [
+      "5d935c4a",
+      null
+    ],
+    "caae4e2b": [
+      "c863fccc",
+      null
+    ],
+    "cba930ef": [
+      "0cf86166",
+      null
+    ],
+    "d205d43a": [
+      "58c13932",
+      null
+    ],
+    "d3b703de": [
+      "9feafbe4",
+      null
+    ],
+    "d82d0308": [
+      "00a4db6e",
+      null
+    ],
+    "d91ed529": [
+      "db5c677a",
+      null
+    ],
+    "da27df92": [
+      "0301f94c",
+      null
+    ],
+    "dd1de611": [
+      "e79e3827",
+      null
+    ],
+    "de400605": [
+      "3739a7b5",
+      null
+    ],
+    "def65190": [
+      "7890f79d",
+      null
+    ],
+    "e3908e4b": [
+      null,
+      "4c289cf2"
+    ],
+    "e3f0b72f": [
+      "da82bea9",
+      null
+    ],
+    "e45f1913": [
+      "e79e3827",
+      null
+    ],
+    "e54125f5": [
+      "31f99d92",
+      null
+    ],
+    "e93f48a4": [
+      "94cf3a2a",
+      null
+    ],
+    "ea28ef04": [
+      "e3428025",
+      null
+    ],
+    "eb8912ca": [
+      "127c3e86",
+      null
+    ],
+    "ed57623c": [
+      "400d63d6",
+      null
+    ],
+    "ee156d7e": [
+      "c863fccc",
+      null
+    ],
+    "efcfaed9": [
+      null,
+      "d50e4dc7"
+    ],
+    "f1c72ab8": [
+      null,
+      "d50e4dc7"
+    ],
+    "f402de5f": [
+      "b8e83dc5",
+      null
+    ],
+    "f9036acf": [
+      "b162f351",
+      null
+    ],
+    "fafbe696": [
+      "edb4a2b7",
+      null
+    ],
+    "fc2ef652": [
+      "a8e98de1",
+      null
+    ],
+    "fc8bb906": [
+      "43b33531",
+      null
+    ],
+    "fca9407c": [
+      null,
+      "5228a1c7"
+    ],
+    "fd894a4c": [
+      null,
+      "a84500e5"
+    ],
+    "fed108bc": [
+      "85202b63",
+      null
+    ],
+    "fef82fbe": [
+      "e9a41281",
+      null
+    ],
+    "ff589435": [
+      "2c144088",
+      null
+    ]
+  }
+}

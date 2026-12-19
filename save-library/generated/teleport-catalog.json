@@ -1,0 +1,32 @@
+{
+  "module": "teleport",
+  "feature": "teleport",
+  "consts": {
+    "AXES": {
+      "count": 3
+    },
+    "CHARACTERS": {
+      "count": 2
+    },
+    "FEATURE": "teleport",
+    "K_LAST_CHAR": "$0x72f469e2",
+    "K_LAST_POS": "$0x2118c848",
+    "K_MODEL": "$0x4e97df33",
+    "K_POS": "$0x0c928991",
+    "K_SPAWN_DATA": "$0xdee94c27",
+    "LEVELS": {
+      "count": 3
+    },
+    "MARKER_LABEL": {
+      "count": 5
+    },
+    "PED": "e528fe31",
+    "ROAD_BIT": "00008000",
+    "SCRIPT": "$0x24d043f2",
+    "SPAWN": "ec2a7ce9",
+    "Z_RANGE": {
+      "count": 2
+    }
+  },
+  "sample_live_error": "Historical local path omitted"
+}

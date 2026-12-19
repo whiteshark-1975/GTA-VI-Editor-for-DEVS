@@ -1,0 +1,9 @@
+{
+  "source": "engine/savedit.py AMMO_NONLETHAL",
+  "count": 3,
+  "data": {
+    "pistol_rubber": 100,
+    "rifle_rubber": 300,
+    "sniper_non_lethal": 80
+  }
+}

@@ -1,0 +1,123 @@
+View,Rows,Editable fields checked,Read-only fields,Inferred,Provisional,Unresolved labels,Repeated label and description,Errors
+Stats / All Stats,91,211,0,0,0,0,0,0
+Stats / Completion,55,1985,594,0,0,2,0,0
+Character,23,43,0,0,0,0,0,0
+Vehicles / Cars,157,157,157,0,0,0,0,0
+Vehicles / Cars / Coupes,18,18,18,0,0,0,0,0
+Vehicles / Cars / Muscle,26,26,26,0,0,0,0,0
+Vehicles / Cars / Off-road,8,8,8,0,0,0,0,0
+Vehicles / Cars / Pickups,17,17,17,0,0,0,0,0
+Vehicles / Cars / Sedans,29,29,29,0,0,0,0,0
+Vehicles / Cars / Sports,13,13,13,0,0,0,0,0
+Vehicles / Cars / Supercars,9,9,9,0,0,0,0,0
+Vehicles / Cars / SUVs,23,23,23,0,0,0,0,0
+Vehicles / Cars / Vans,14,14,14,0,0,0,0,0
+Vehicles / Bikes,29,29,29,0,0,0,0,0
+Vehicles / Watercraft,28,28,28,0,0,0,0,0
+Vehicles / Aircraft,16,16,16,0,0,0,0,0
+Vehicles / Service,47,47,47,0,0,0,0,0
+Vehicles / Service / Trucks,11,11,11,0,0,0,0,0
+Vehicles / Service / Utility,9,9,9,0,0,0,0,0
+Vehicles / Service / Emergency,7,7,7,0,0,0,0,0
+Vehicles / Service / Military,8,8,8,0,0,0,0,0
+Vehicles / Service / Industrial,6,6,6,0,0,0,0,0
+Vehicles / Service / Transport,6,6,6,0,0,0,0,0
+Vehicles / Standouts,281,281,281,0,0,0,0,0
+Vehicles / Standouts / Ultra-Luxe,19,19,19,0,0,0,0,0
+Vehicles / Standouts / Street Racer,17,17,17,0,0,0,0,0
+Vehicles / Standouts / Stock Car,7,7,7,0,0,0,0,0
+Vehicles / Standouts / Race Bikes,11,11,11,0,0,0,0,0
+Vehicles / Standouts / Demolition Derby,6,6,6,0,0,0,0,0
+Vehicles / Standouts / Mudder,6,6,6,0,0,0,0,0
+Vehicles / Standouts / Donks,5,5,5,0,0,0,0,0
+Vehicles / Standouts / Lowriders,5,5,5,0,0,0,0,0
+Vehicles / Standouts / Hot Rods,10,10,10,0,0,0,0,0
+Vehicles / Standouts / Ripped & Shredded,13,13,13,0,0,0,0,0
+Vehicles / Standouts / Retro,20,20,20,0,0,0,0,0
+Vehicles / Standouts / All-Terrain,17,17,17,0,0,0,0,0
+Vehicles / Standouts / DriveShaft Famous,8,8,8,0,0,0,0,0
+Vehicles / Standouts / Chopper,7,7,7,0,0,0,0,0
+Vehicles / Standouts / Topper,6,6,6,0,0,0,0,0
+Vehicles / Standouts / Blinged Up,15,15,15,0,0,0,0,0
+Vehicles / Standouts / Girlypop,16,16,16,0,0,0,0,0
+Vehicles / Standouts / Patriot,12,12,12,0,0,0,0,0
+Vehicles / Standouts / Swamp Style,10,10,10,0,0,0,0,0
+Vehicles / Standouts / Leonida Man,30,30,30,0,0,0,0,0
+Vehicles / Standouts / Fine Art,17,17,17,0,0,0,0,0
+Vehicles / Standouts / Law & Order,5,5,5,0,0,0,0,0
+Vehicles / Standouts / Clout Chaser,8,8,8,0,0,0,0,0
+Vehicles / Standouts / Pedal Power,6,6,6,0,0,0,0,0
+Vehicles / Standouts / Throwback,5,5,5,0,0,0,0,0
+Weapons / Guns,57,228,171,0,0,0,0,0
+Weapons / Melee,20,64,60,0,0,0,0,0
+Weapons / Explosives,4,16,12,0,0,0,0,0
+Weapons / Variants,130,103,390,0,0,0,0,0
+Animals / Hunting,61,183,61,0,0,0,0,0
+Animals / Fishing,35,140,35,0,0,0,0,0
+Animals / Mammals,18,54,18,0,0,0,0,0
+Animals / Cats & Dogs,34,170,34,0,0,0,0,0
+Animals / Reptiles & Amphibians,6,18,6,0,0,0,0,0
+Animals / Birds,60,180,60,0,0,0,0,0
+Animals / Aquatic,18,54,18,0,0,0,0,0
+Animals / Other,23,39,23,0,0,0,0,0
+Equipment,12,12,12,0,0,0,0,0
+Collections / Collectible Cards,18,1920,570,0,0,0,0,0
+Collections / WAiNK Locations,140,140,10,0,99,43,0,0
+Collections / Ahol Street Art,112,112,112,0,0,0,0,0
+Collections / 1010 Murals,5,5,5,0,0,0,0,0
+Collections / Exploration,68,239,350,0,0,0,0,0
+Collections / Kenton Treasures,41,41,57,0,0,0,0,0
+Activities / Sports,117,234,130,0,0,0,0,0
+Activities / Racing,41,200,0,0,30,1,0,0
+Activities / Race Challenges,13,28,17,0,0,0,0,0
+Activities / Shooting Ranges,42,382,46,0,0,0,0,0
+Activities / Shooting Ranges / Rodgers Ranch & Shooting Range,24,218,26,0,0,0,0,0
+Activities / Shooting Ranges / Griffin Shooting Range,18,164,20,0,0,0,0,0
+Activities / Games,4,9,4,0,0,0,0,0
+Activities / Stunts,397,2977,33,0,0,0,0,0
+Activities / Stunts / Stunt Jumps,130,1300,0,0,0,0,0,0
+Activities / Stunts / Under the Bridge,202,1212,0,0,0,0,0,0
+Activities / Stunts / Knife Flights,40,240,0,0,0,0,0,0
+Activities / Stunts / BASE Jumps,25,225,25,0,0,0,0,0
+Activities / Top Fun Drones,42,154,70,0,0,0,0,0
+Contacts,10,30,4,0,0,0,0,0
+Gangs / Kingfishers,3,27,3,0,0,0,0,0
+Gangs / Kolt & Associates,5,58,5,0,0,0,0,0
+Gangs / M7,2,27,2,0,0,0,0,0
+Gangs / La Polilla Negra,2,28,2,0,0,0,0,0
+Gangs / Final Chapter,4,44,4,0,0,0,0,0
+Gangs / San4San,5,46,5,0,0,0,0,0
+Gangs / PTT Youngin$,2,16,2,0,0,0,0,0
+Gangs / Guardia Brothers,3,39,3,0,0,0,0,0
+Gangs / Other criminals,13,106,13,0,0,0,0,0
+Robberies / Convenience Stores,71,358,0,1,0,0,0,0
+Robberies / Liquor Stores,14,73,0,0,0,0,0,0
+Robberies / Fast Food Joints,22,97,12,0,0,0,0,0
+Robberies / Jewelry Stores,20,103,0,0,0,0,0,0
+Robberies / Pawn Shops,15,78,0,0,0,0,0,0
+Robberies / ATMs,0,2,0,0,0,0,0,0
+Robberies / Payday Loans,7,38,0,0,0,0,0,0
+Robberies / Fleeca Banks,8,54,0,0,0,0,0,0
+Robberies / ShoreFront Banks,6,42,0,0,0,0,0,0
+Robberies / Lombanks,6,42,0,0,0,0,0,0
+Robberies / Independent Banks,2,17,0,0,0,0,0,0
+Challenges / Combat,10,1,11,0,0,0,0,0
+Challenges / Criminal,10,1,11,0,0,0,0,0
+Challenges / Exploration,10,1,11,0,0,0,0,0
+Challenges / Fitness,10,1,11,0,0,0,0,0
+Challenges / Shopping,10,1,11,0,0,0,0,0
+Challenges / Sports,10,1,11,0,0,0,0,0
+Challenges / Survival,10,1,11,0,0,0,0,0
+Challenges / Vehicle,10,1,11,0,0,0,0,0
+Story Recap / Prologue,1,2,2,0,0,0,0,0
+Story Recap / Chapter 1,57,34,79,0,0,26,0,0
+Story Recap / Chapter 2,17,18,28,0,0,6,0,0
+Story Recap / Chapter 3,98,64,122,0,0,57,0,0
+Story Recap / Chapter 4,48,54,73,0,0,11,0,0
+Story Recap / Chapter 5,134,26,142,0,0,109,0,0
+Story Recap / Unassigned,44,2,44,0,0,44,0,0
+Cheats / Player,10,10,20,0,0,0,0,0
+Cheats / Combat,11,11,22,0,0,0,0,0
+Cheats / Spawn Vehicle,21,21,42,0,0,0,0,0
+Cheats / Environment,3,3,6,0,0,0,0,0
+Cheats / Screen Filter,16,16,32,0,0,0,0,0

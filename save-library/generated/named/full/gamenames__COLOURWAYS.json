@@ -1,0 +1,26 @@
+{
+  "source": "engine/gamenames.py COLOURWAYS",
+  "count": 20,
+  "data": {
+    "0e4ce3c3": "Black Satin",
+    "3266b406": "Cream",
+    "40a55083": "Plum Jacquard",
+    "51a9c1be": "Black",
+    "5eb98caf": "Dark Taupe",
+    "62d46413": "Black",
+    "64d617b9": "Emerald Green",
+    "6dcb9fcf": "Olive",
+    "71a6b15a": "Emerald Green",
+    "7e50cbdd": "Taupe",
+    "8e52bb0f": "Dark Slate",
+    "a6fb1d31": "Oyster Satin",
+    "aa791c1d": "Walnut",
+    "b540b9bc": "Navy Velvet",
+    "b8c5b8b6": "Black Pinstripe",
+    "e3908e4b": "Earthy Green",
+    "efcfaed9": "Black",
+    "f1c72ab8": "Black",
+    "fca9407c": "Black & Gold Jacquard",
+    "fd894a4c": "Pastel Blue"
+  }
+}

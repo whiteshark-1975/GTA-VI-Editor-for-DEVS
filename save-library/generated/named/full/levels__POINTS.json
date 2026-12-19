@@ -1,0 +1,9 @@
+{
+  "source": "engine/levels.py POINTS",
+  "count": 3,
+  "data": {
+    "muscle": "$0x6d5fdcac",
+    "cardio": "$0xbbacaf36",
+    "focus": "$0x168792d9"
+  }
+}

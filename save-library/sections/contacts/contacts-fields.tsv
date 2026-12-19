@@ -1,0 +1,31 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+contacts		Bret Vogel	Animals sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0xd1164ed2	cs_bret_vogel	u32		direct	Control
+contacts		Bret Vogel	Cash earned	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0xd1164ed2	cs_bret_vogel	int64	money	direct	Control
+contacts		Bret Vogel	Species sold	0x5b5eeffe	Total	0xb842cfe7	uniquehuntinganimalssold	0x3a0eb4fd	animal	u32		direct	Control
+contacts		Bret Vogel	Target decks completed	0x5b5eeffe	Total	0xa49f352b	huntingsetscompleted	0xd1164ed2	cs_bret_vogel	u32	/ 15	direct	Control
+contacts		Brian Heder	Jobs completed	0x2913c629	brian	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32		direct	Control
+contacts		Donnie Carter	Lost drug signals tracked	0x715d2c95	donnie	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32		direct	Control
+contacts		Dunk Porter	Tips completed	0x7031448e	dunk	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32		direct	Control
+contacts		Kenton Rees	Doubloons sold	0x5b5eeffe	Total	0x3a9437fc	fenced	0x38cf0a34	doubloons	u32	/ 99	direct	Control
+contacts		Kenton Rees	Meteorites sold	0x5b5eeffe	Total	0x3a9437fc	fenced	0x3c1c995e	meteorites	u32		direct	Control
+contacts		Moses Watkins	Vehicles fenced	0x9c8cb2dc	moses	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		direct	Control
+contacts		Pete Wozniak	Drug drops completed	0xc13b3e9b	pilotpete	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32		direct	Control
+contacts		Randy Kozlov	Vehicles fenced	0xc71dbe0e	randy	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		direct	Control
+contacts		Yasmani Cabrera	Robbery tips completed	0x0907ba2d	yasmani	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32		direct	Control
+contacts | stats/money-history	Contact sales	Brian Heder | Brian Heder / Total fencing proceeds	Cash from drop-offs | Proceeds	0x2913c629	brian	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Donnie Carter | Donnie Carter / Total fencing proceeds	Cash from drop-offs | Proceeds	0x715d2c95	donnie	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Dunk Porter | Dunk Porter / Jewelry fenced	Jewelry fenced | Proceeds	0x7031448e	dunk	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Dunk Porter | Dunk Porter / Marked bills fenced	Marked bills fenced | Proceeds	0x7031448e	dunk	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Dunk Porter | Dunk Porter / Narcotics fenced	Narcotics fenced | Proceeds	0x7031448e	dunk	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Dunk Porter | Dunk Porter / Total fencing proceeds	Cash earned | Proceeds	0x7031448e	dunk	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Moses Watkins | Moses Watkins / Total fencing proceeds	Cash earned | Proceeds	0x9c8cb2dc	moses	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Randy Kozlov | Randy Kozlov / Total fencing proceeds	Cash earned | Proceeds	0xc71dbe0e	randy	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Tyrone Russo | Tyrone Russo / Jewelry fenced	Jewelry fenced | Proceeds	0x909572cc	tyrone	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Tyrone Russo | Tyrone Russo / Marked bills fenced	Marked bills fenced | Proceeds	0x909572cc	tyrone	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Tyrone Russo | Tyrone Russo / Narcotics fenced	Narcotics fenced | Proceeds	0x909572cc	tyrone	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Tyrone Russo | Tyrone Russo / Total fencing proceeds	Cash earned | Proceeds	0x909572cc	tyrone	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Yasmani Cabrera | Yasmani Cabrera / Jewelry fenced	Jewelry fenced | Proceeds	0x0907ba2d	yasmani	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Yasmani Cabrera | Yasmani Cabrera / Marked bills fenced	Marked bills fenced | Proceeds	0x0907ba2d	yasmani	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Yasmani Cabrera | Yasmani Cabrera / Narcotics fenced	Narcotics fenced | Proceeds	0x0907ba2d	yasmani	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Contact sales	Yasmani Cabrera | Yasmani Cabrera / Total fencing proceeds	Cash earned | Proceeds	0x0907ba2d	yasmani	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	direct | linked sale	Control
+contacts | stats/money-history	Earned	Kenton Rees | Kenton treasure sales	Cash earned | Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x064b814a	soldkentontreasures	int64	money	direct | linked sale	Control

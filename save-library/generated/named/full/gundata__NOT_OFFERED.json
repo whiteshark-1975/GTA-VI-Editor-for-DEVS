@@ -1,0 +1,17 @@
+{
+  "source": "engine/gundata.py NOT_OFFERED",
+  "count": 2,
+  "data": {
+    "lucia": [
+      "weaponspec_heavy_gpmg_default",
+      "weaponspec_melee_bat_metal"
+    ],
+    "jason": [
+      "weaponspec_heavy_combatmg_default",
+      "weaponspec_heavy_gpmg_default",
+      "weaponspec_melee_bat_default",
+      "weaponspec_melee_bat_metal",
+      "weaponspec_smg_compact_short"
+    ]
+  }
+}

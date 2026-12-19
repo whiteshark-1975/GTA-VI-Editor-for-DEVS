@@ -1,0 +1,8 @@
+{
+  "source": "engine/garage.py UNOWN_ORIGIN_WHY",
+  "count": 2,
+  "data": {
+    "bought": "bought in the game: the price isn’t refunded and it isn’t tested that the website sells it again",
+    "unknown": "the save doesn’t show who gave it, so it may have been bought in the game"
+  }
+}

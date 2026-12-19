@@ -1,0 +1,31 @@
+{
+  "source": "engine/vehicles_compendium.py OTHER_PAGES",
+  "count": 7,
+  "data": {
+    "Emergency": [
+      855181986
+    ],
+    "Military": [
+      8775478
+    ],
+    "Trucks": [
+      2917852771,
+      3929558996
+    ],
+    "Transport Vehicles": [
+      2335195933,
+      1884002911
+    ],
+    "Industrial": [
+      3177474082,
+      2345839187
+    ],
+    "Off-Road Vehicles": [
+      2898642217,
+      2059993428
+    ],
+    "base model 865b7f60 (Taxi, Transport Vehicles) and one more entry": [
+      310212865
+    ]
+  }
+}

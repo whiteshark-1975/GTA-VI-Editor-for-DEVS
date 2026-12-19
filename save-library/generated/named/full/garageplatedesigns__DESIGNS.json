@@ -1,0 +1,758 @@
+{
+  "source": "engine/garageplatedesigns.py DESIGNS",
+  "count": 94,
+  "data": [
+    [
+      "0c5c5f5a",
+      "leonida",
+      "Leonida Classic Green",
+      1077901157,
+      3953917555,
+      true
+    ],
+    [
+      "f68e33be",
+      "leonida",
+      "Leonida Classic Red",
+      2048518941,
+      3463431163,
+      true
+    ],
+    [
+      "0f1064c2",
+      "leonida",
+      "Leonida Classic White",
+      755552504,
+      2029558006,
+      true
+    ],
+    [
+      "333e05a7",
+      "leonida",
+      "Leonida Oranges",
+      4142991429,
+      3312321460,
+      true
+    ],
+    [
+      "b6660a8a",
+      "specialty",
+      "Allied Crystal",
+      4086535857,
+      1487460035,
+      false
+    ],
+    [
+      "28125021",
+      "specialty",
+      "American Rifle Membership",
+      623566242,
+      1970807060,
+      false
+    ],
+    [
+      "c10861d4",
+      "specialty",
+      "Discover Leonida's Swamps",
+      3426092034,
+      1122346461,
+      true
+    ],
+    [
+      "f62cb498",
+      "specialty",
+      "Do You Believe?",
+      2949634555,
+      840059780,
+      false
+    ],
+    [
+      "c0bc63ad",
+      "specialty",
+      "Don't Crap, It's a Trap",
+      15081692,
+      4178117864,
+      false
+    ],
+    [
+      "7b304e73",
+      "specialty",
+      "Donate Blood. Save Lives.",
+      2990012981,
+      2862741865,
+      false
+    ],
+    [
+      "cc9ee455",
+      "specialty",
+      "Down in the Fairway",
+      2627951709,
+      1603785361,
+      true
+    ],
+    [
+      "9e22fd41",
+      "specialty",
+      "Explore Our Beaches",
+      3600094610,
+      450168053,
+      true
+    ],
+    [
+      "2104a921",
+      "specialty",
+      "Flock Climate Change",
+      3323773780,
+      1301933384,
+      false
+    ],
+    [
+      "dc48cc2b",
+      "specialty",
+      "Fred's Pictures",
+      2163374317,
+      2808867396,
+      false
+    ],
+    [
+      "a00df464",
+      "specialty",
+      "Gellhorn International Raceway",
+      1184432477,
+      311356624,
+      true
+    ],
+    [
+      "72fb1d94",
+      "specialty",
+      "Get Your Rod Out",
+      2332260422,
+      279737399,
+      true
+    ],
+    [
+      "4f8b4b6a",
+      "specialty",
+      "He Must Be Found",
+      3489747465,
+      203929956,
+      false
+    ],
+    [
+      "d87bcca7",
+      "specialty",
+      "Hollow Earther to the Core",
+      3552265779,
+      3590695796,
+      false
+    ],
+    [
+      "9a634e57",
+      "specialty",
+      "I Dig the Truth!",
+      3781026168,
+      1474047775,
+      false
+    ],
+    [
+      "dfe9315f",
+      "specialty",
+      "I'm Keeping It Endangered",
+      4118825937,
+      3355664098,
+      true
+    ],
+    [
+      "213f6ee0",
+      "specialty",
+      "Keep Leonida Pollinated",
+      3401597576,
+      1610224940,
+      true
+    ],
+    [
+      "914141a8",
+      "specialty",
+      "Leonida Bass",
+      1707075041,
+      2828978710,
+      true
+    ],
+    [
+      "8313a54d",
+      "specialty",
+      "Leonida Flamingo",
+      1875278318,
+      3077629882,
+      true
+    ],
+    [
+      "723fb6e5",
+      "specialty",
+      "Manifest Yourself",
+      2711536862,
+      552097888,
+      false
+    ],
+    [
+      "4d066586",
+      "specialty",
+      "Never Stop for the Mark of the Beast",
+      1015328598,
+      3107885146,
+      false
+    ],
+    [
+      "2c46da55",
+      "specialty",
+      "Never Yield",
+      397406237,
+      2746634844,
+      false
+    ],
+    [
+      "c0a43b9e",
+      "specialty",
+      "Palus Dei",
+      581578551,
+      2129221585,
+      false
+    ],
+    [
+      "086a2bea",
+      "specialty",
+      "Protect Leonida's Waters",
+      474949024,
+      1338389058,
+      true
+    ],
+    [
+      "392dadf9",
+      "specialty",
+      "Protect Marine Life",
+      4003838374,
+      1365165330,
+      true
+    ],
+    [
+      "876a058f",
+      "specialty",
+      "Protect Our Parks",
+      55576932,
+      1801841352,
+      false
+    ],
+    [
+      "9938d714",
+      "specialty",
+      "Ring the Alarm",
+      3416970075,
+      2704113017,
+      false
+    ],
+    [
+      "bcfc2885",
+      "specialty",
+      "Run the Red White & Blue",
+      857043315,
+      1806265292,
+      false
+    ],
+    [
+      "3cb0301a",
+      "specialty",
+      "Stay In Your Lane",
+      2017822402,
+      1948300832,
+      true
+    ],
+    [
+      "33e06c9c",
+      "specialty",
+      "Vice City Oceanarium",
+      2447448478,
+      1288287429,
+      true
+    ],
+    [
+      "5d776b2f",
+      "specialty",
+      "We Are Not Alone",
+      4165362077,
+      4239104853,
+      false
+    ],
+    [
+      "ac3d667a",
+      "specialty",
+      "We Bite Back",
+      1759054306,
+      1945651243,
+      false
+    ],
+    [
+      "0e100a67",
+      "specialty",
+      "We Got Gators",
+      2567324806,
+      3935072507,
+      true
+    ],
+    [
+      "2296ea7d",
+      "specialty",
+      "You Flush They Wipe",
+      2169541882,
+      2345014062,
+      false
+    ],
+    [
+      "658e643c",
+      "schools",
+      "Ambrosia Copperheads",
+      3130233944,
+      2346522684,
+      true
+    ],
+    [
+      "5eacf9c4",
+      "schools",
+      "B.E.N.D.S.",
+      412805878,
+      4095311184,
+      true
+    ],
+    [
+      "6de7c5cd",
+      "schools",
+      "Capri City Jackals",
+      81149169,
+      2656696879,
+      true
+    ],
+    [
+      "f4ac0f32",
+      "schools",
+      "Cognitio Sapientia",
+      1109804989,
+      347428,
+      true
+    ],
+    [
+      "2b568019",
+      "schools",
+      "Diving Institute",
+      426323433,
+      1825457001,
+      true
+    ],
+    [
+      "f5ab075a",
+      "schools",
+      "Griffin Shooting School",
+      1690919869,
+      1968592618,
+      true
+    ],
+    [
+      "cae93bad",
+      "schools",
+      "Leonida State College Red",
+      1516795969,
+      1268704342,
+      true
+    ],
+    [
+      "1548d06b",
+      "schools",
+      "Leonida State College White",
+      1684737110,
+      507808162,
+      true
+    ],
+    [
+      "9dffb91b",
+      "schools",
+      "Novak Burgess",
+      779720759,
+      362950028,
+      true
+    ],
+    [
+      "49cb2f57",
+      "schools",
+      "UVC Black",
+      3903745557,
+      3700173224,
+      true
+    ],
+    [
+      "81201e08",
+      "schools",
+      "UVC Laetum Municipium",
+      3606039192,
+      3272865460,
+      true
+    ],
+    [
+      "9b65d293",
+      "schools",
+      "UVC White and Blue",
+      3017213031,
+      3997093133,
+      true
+    ],
+    [
+      "d3f8aa0a",
+      "schools",
+      "Vice City Flamingos",
+      398338962,
+      1155958483,
+      true
+    ],
+    [
+      "d507ef20",
+      "schools",
+      "Vice City Narcos",
+      3653565076,
+      3218792979,
+      true
+    ],
+    [
+      "9d38127b",
+      "states",
+      "Alderney",
+      4216302968,
+      2300598581,
+      false
+    ],
+    [
+      "e3190364",
+      "states",
+      "Gloriana Classic Green Rim",
+      1636603215,
+      2425164531,
+      true
+    ],
+    [
+      "8ea35a86",
+      "states",
+      "Gloriana Classic Red",
+      3045539139,
+      2186180214,
+      true
+    ],
+    [
+      "f3e6a4ff",
+      "states",
+      "Gloriana Classic White",
+      2471098569,
+      174294686,
+      true
+    ],
+    [
+      "56b2c587",
+      "states",
+      "Gloriana Dolphin White",
+      908745071,
+      706049691,
+      true
+    ],
+    [
+      "2379df1a",
+      "states",
+      "Gloriana Dolphin Yellow",
+      1373966560,
+      1282161488,
+      true
+    ],
+    [
+      "67f1e805",
+      "states",
+      "Gloriana State Motto",
+      1213005236,
+      4099869487,
+      true
+    ],
+    [
+      "1aa6858e",
+      "states",
+      "Liberty City",
+      3305884533,
+      976083519,
+      false
+    ],
+    [
+      "3d2d4635",
+      "states",
+      "New Austin",
+      4085154851,
+      2543910823,
+      false
+    ],
+    [
+      "6b4367f1",
+      "states",
+      "North Yankton",
+      286708103,
+      1972507399,
+      false
+    ],
+    [
+      "50158b27",
+      "states",
+      "San Andreas",
+      1392849508,
+      394828072,
+      false
+    ],
+    [
+      "10989b24",
+      "military",
+      "Female Veteran",
+      3496080250,
+      4280659615,
+      false
+    ],
+    [
+      "3c9d03d4",
+      "military",
+      "Mile Zero Air Station",
+      4134855722,
+      1974321462,
+      false
+    ],
+    [
+      "5019d2b6",
+      "military",
+      "Navy Orca",
+      2011325919,
+      363474577,
+      false
+    ],
+    [
+      "940e94be",
+      "military",
+      "Support Our Troops",
+      2546773576,
+      1664585836,
+      false
+    ],
+    [
+      "b0030285",
+      "military",
+      "U.S. Air Force",
+      3632244282,
+      162845679,
+      false
+    ],
+    [
+      "eed78b45",
+      "military",
+      "U.S. Army",
+      4280699234,
+      783767015,
+      false
+    ],
+    [
+      "7bfe2d65",
+      "military",
+      "U.S. Army Marauders",
+      1383959664,
+      2090627959,
+      false
+    ],
+    [
+      "b5b47242",
+      "military",
+      "U.S. Marine Corps",
+      1123674512,
+      1861935844,
+      false
+    ],
+    [
+      "6d1917c7",
+      "military",
+      "U.S. Navy",
+      3528019134,
+      3308738324,
+      false
+    ],
+    [
+      "d916d0dd",
+      "military",
+      "United States Space Corps",
+      3971495362,
+      2156072587,
+      false
+    ],
+    [
+      "c3383638",
+      "military",
+      "Veteran",
+      1810871152,
+      621534388,
+      false
+    ],
+    [
+      "28abd926",
+      "service",
+      "City Government",
+      1457515728,
+      4109346945,
+      false
+    ],
+    [
+      "562ee75d",
+      "service",
+      "County Government",
+      2656559401,
+      1033332843,
+      false
+    ],
+    [
+      "7ed91886",
+      "service",
+      "State Government",
+      3803566799,
+      3753771102,
+      false
+    ],
+    [
+      "1679e42c",
+      "service",
+      "State Trooper",
+      1842734614,
+      2613441823,
+      false
+    ],
+    [
+      "09d139d5",
+      "service",
+      "Support Firefighters",
+      2302964250,
+      239567246,
+      false
+    ],
+    [
+      "c8cf2512",
+      "service",
+      "Supporting Our City's Heroes",
+      366344458,
+      1824217790,
+      false
+    ],
+    [
+      "ea6fa7ae",
+      "service",
+      "U.S. Government",
+      2342121941,
+      1146437579,
+      false
+    ],
+    [
+      "031e1559",
+      "dealer",
+      "Budget Friendly",
+      1318449234,
+      21014438,
+      false
+    ],
+    [
+      "4a0d71e3",
+      "dealer",
+      "Gas Saver",
+      450602343,
+      199545442,
+      false
+    ],
+    [
+      "8dac57bb",
+      "dealer",
+      "Giorgio Gallo Black",
+      299275966,
+      2474586481,
+      false
+    ],
+    [
+      "eed51a0b",
+      "dealer",
+      "Giorgio Gallo Black Emblem",
+      1143274330,
+      2302549231,
+      false
+    ],
+    [
+      "2115fe8c",
+      "dealer",
+      "Giorgio Gallo Red",
+      910843813,
+      3066820618,
+      false
+    ],
+    [
+      "d4c265e6",
+      "dealer",
+      "Giorgio Gallo Red Emblem",
+      3026213807,
+      1285366702,
+      false
+    ],
+    [
+      "9b86f370",
+      "dealer",
+      "Giorgio Gallo Sunburst",
+      537277213,
+      3851900324,
+      false
+    ],
+    [
+      "a84a0cf6",
+      "dealer",
+      "Giorgio Gallo Sunburst Emblem",
+      2070309308,
+      4084265303,
+      false
+    ],
+    [
+      "c94f2b75",
+      "dealer",
+      "Low Mileage",
+      4244919193,
+      3394826646,
+      false
+    ],
+    [
+      "048b4dfe",
+      "dealer",
+      "Super Value",
+      2929147229,
+      2102115884,
+      false
+    ],
+    [
+      "99d72abc",
+      "dealer",
+      "Well Equipped",
+      3073080427,
+      3922062911,
+      false
+    ],
+    [
+      "d74ee3b0",
+      "dealer",
+      "Xtra Clean",
+      3079536308,
+      1935430316,
+      false
+    ],
+    [
+      "0911c683",
+      "dealer",
+      "Xtra Low Mileage",
+      3678279357,
+      3795620576,
+      false
+    ]
+  ]
+}

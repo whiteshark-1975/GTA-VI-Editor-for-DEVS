@@ -1,0 +1,46 @@
+{
+  "source": "engine/challenges.py CATEGORIES",
+  "count": 8,
+  "data": [
+    [
+      4124050639,
+      "combat",
+      "Combat"
+    ],
+    [
+      121447424,
+      "criminal",
+      "Criminal"
+    ],
+    [
+      2369969727,
+      "exploration",
+      "Exploration"
+    ],
+    [
+      2990968971,
+      "fitness",
+      "Fitness"
+    ],
+    [
+      284040998,
+      "shopping",
+      "Shopping"
+    ],
+    [
+      3352102128,
+      "sports",
+      "Sports"
+    ],
+    [
+      2947229416,
+      "survival",
+      "Survival"
+    ],
+    [
+      4198313943,
+      "vehicle",
+      "Vehicle"
+    ]
+  ]
+}

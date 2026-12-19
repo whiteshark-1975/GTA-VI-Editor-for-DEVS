@@ -1,0 +1,303 @@
+{
+  "module": "ammo",
+  "consts": {
+    "ALL": [
+      1950175060,
+      1681219929,
+      1820140472,
+      218444191,
+      2416459067,
+      1285032059,
+      2076936533,
+      1788949567,
+      2680539266,
+      264231535,
+      1472022927,
+      387910905,
+      2129054369,
+      2527496304,
+      2019232123
+    ],
+    "AMOUNT": {
+      "pistol": 100,
+      "revolver": 100,
+      "smg": 300,
+      "rifle": 300,
+      "shotgun": 100,
+      "sniper": 80,
+      "marksman": 120,
+      "mg": 200,
+      "minigun": 300,
+      "sporting": 200,
+      "launched_grenade": 12,
+      "special_flare": 5,
+      "special_stun": 12,
+      "launched_rpg": 5,
+      "speargun": 10,
+      "pistol_rubber": 100,
+      "rifle_rubber": 300,
+      "sniper_non_lethal": 80
+    },
+    "BY_HASH": {
+      "1950175060": "pistol",
+      "1681219929": "revolver",
+      "1820140472": "smg",
+      "218444191": "rifle",
+      "2416459067": "shotgun",
+      "1285032059": "sniper",
+      "2076936533": "marksman",
+      "1788949567": "mg",
+      "2680539266": "minigun",
+      "264231535": "sporting",
+      "1472022927": "launched_grenade",
+      "387910905": "special_flare",
+      "2129054369": "special_stun",
+      "2527496304": "launched_rpg",
+      "2019232123": "speargun",
+      "3265725530": "pistol_rubber",
+      "807665719": "rifle_rubber",
+      "2200453483": "sniper_non_lethal"
+    },
+    "CHARACTERS": [
+      [
+        "lucia",
+        "Lucia",
+        0
+      ],
+      [
+        "jason",
+        "Jason",
+        1
+      ]
+    ],
+    "FEATURE": "missing_ammo",
+    "FULL": {
+      "1950175060": 100,
+      "1681219929": 100,
+      "1820140472": 300,
+      "218444191": 300,
+      "2416459067": 100,
+      "1285032059": 80,
+      "2076936533": 120,
+      "1788949567": 200,
+      "2680539266": 300,
+      "264231535": 200,
+      "1472022927": 12,
+      "387910905": 5,
+      "2129054369": 12,
+      "2527496304": 5,
+      "2019232123": 10,
+      "3265725530": 100,
+      "807665719": 300,
+      "2200453483": 80
+    },
+    "ITEM_HEADROOM": 300,
+    "ITEM_LIMIT": 4095,
+    "ITEM_MAX": 5492,
+    "ITEM_NAME": {
+      "1950175060": "ammo_pistol",
+      "1681219929": "ammo_revolver",
+      "1820140472": "ammo_smg",
+      "218444191": "ammo_rifle",
+      "2416459067": "ammo_shotgun",
+      "1285032059": "ammo_sniper",
+      "2076936533": "ammo_marksman",
+      "1788949567": "ammo_mg",
+      "2680539266": "ammo_minigun",
+      "264231535": "ammo_sporting",
+      "1472022927": "ammo_launched_grenade",
+      "387910905": "ammo_special_flare",
+      "2129054369": "ammo_special_stun",
+      "2527496304": "ammo_launched_rpg",
+      "2019232123": "ammo_launched_spear",
+      "3265725530": "ammo_pistol_rubber",
+      "807665719": "ammo_rifle_rubber",
+      "2200453483": "ammo_sniper_non_lethal"
+    },
+    "LABEL": {
+      "1950175060": "Pistol ammo",
+      "1681219929": "Revolver ammo",
+      "1820140472": "SMG ammo",
+      "218444191": "Assault rifle ammo",
+      "2416459067": "Shotgun ammo",
+      "1285032059": "Sniper rifle ammo",
+      "2076936533": "Tactical rifle ammo",
+      "1788949567": "Machine gun ammo",
+      "2680539266": "Minigun ammo",
+      "264231535": "Small game rifle ammo",
+      "1472022927": "Grenade launcher ammo",
+      "387910905": "Flare gun ammo",
+      "2129054369": "Coil Shocker charge",
+      "2527496304": "RPG ammo",
+      "2019232123": "Speargun ammo",
+      "3265725530": "Rubber pistol ammo",
+      "807665719": "Rubber assault rifle ammo",
+      "2200453483": "Sniper rifle non-lethal ammo"
+    },
+    "M32": 4294967295,
+    "NAME": {
+      "lucia": "Lucia",
+      "jason": "Jason"
+    },
+    "NONLETHAL": {
+      "pistol_rubber": 100,
+      "rifle_rubber": 300,
+      "sniper_non_lethal": 80
+    },
+    "NTH": {
+      "lucia": 0,
+      "jason": 1
+    },
+    "ORDER": [
+      1950175060,
+      1681219929,
+      1820140472,
+      218444191,
+      2416459067,
+      1285032059,
+      2076936533,
+      1788949567,
+      2680539266,
+      264231535,
+      1472022927,
+      387910905,
+      2129054369,
+      2527496304,
+      2019232123,
+      3265725530,
+      807665719,
+      2200453483
+    ],
+    "Q": "$0xe3fead7a",
+    "SEC": 3556088414,
+    "SLOT_AMMO": 2953934914,
+    "SPECIAL": {
+      "launched_grenade": 12,
+      "special_flare": 5,
+      "special_stun": 12,
+      "launched_rpg": 5,
+      "speargun": 10
+    },
+    "STANDARD": [
+      "pistol",
+      "revolver",
+      "smg",
+      "rifle",
+      "shotgun",
+      "sniper",
+      "marksman",
+      "mg",
+      "minigun",
+      "sporting"
+    ]
+  },
+  "sample_live": {
+    "feature": "missing_ammo",
+    "characters": [
+      {
+        "key": "lucia",
+        "name": "Lucia",
+        "problem": null,
+        "items": 4642,
+        "itemsFree": 1150,
+        "missing": [
+          {
+            "id": "171f0cf9",
+            "type": "special_flare",
+            "name": "ammo_special_flare",
+            "label": "Flare gun ammo",
+            "full": 5,
+            "special": true,
+            "nonLethal": false
+          },
+          {
+            "id": "c2a7045a",
+            "type": "pistol_rubber",
+            "name": "ammo_pistol_rubber",
+            "label": "Rubber pistol ammo",
+            "full": 100,
+            "special": false,
+            "nonLethal": true
+          },
+          {
+            "id": "30240037",
+            "type": "rifle_rubber",
+            "name": "ammo_rifle_rubber",
+            "label": "Rubber assault rifle ammo",
+            "full": 300,
+            "special": false,
+            "nonLethal": true
+          },
+          {
+            "id": "8328416b",
+            "type": "sniper_non_lethal",
+            "name": "ammo_sniper_non_lethal",
+            "label": "Sniper rifle non-lethal ammo",
+            "full": 80,
+            "special": false,
+            "nonLethal": true
+          }
+        ]
+      },
+      {
+        "key": "jason",
+        "name": "Jason",
+        "problem": null,
+        "items": 3871,
+        "itemsFree": 1921,
+        "missing": [
+          {
+            "id": "57bd498f",
+            "type": "launched_grenade",
+            "name": "ammo_launched_grenade",
+            "label": "Grenade launcher ammo",
+            "full": 12,
+            "special": true,
+            "nonLethal": false
+          },
+          {
+            "id": "7ee6caa1",
+            "type": "special_stun",
+            "name": "ammo_special_stun",
+            "label": "Coil Shocker charge",
+            "full": 12,
+            "special": true,
+            "nonLethal": false
+          },
+          {
+            "id": "c2a7045a",
+            "type": "pistol_rubber",
+            "name": "ammo_pistol_rubber",
+            "label": "Rubber pistol ammo",
+            "full": 100,
+            "special": false,
+            "nonLethal": true
+          },
+          {
+            "id": "30240037",
+            "type": "rifle_rubber",
+            "name": "ammo_rifle_rubber",
+            "label": "Rubber assault rifle ammo",
+            "full": 300,
+            "special": false,
+            "nonLethal": true
+          },
+          {
+            "id": "8328416b",
+            "type": "sniper_non_lethal",
+            "name": "ammo_sniper_non_lethal",
+            "label": "Sniper rifle non-lethal ammo",
+            "full": 80,
+            "special": false,
+            "nonLethal": true
+          }
+        ]
+      }
+    ],
+    "itemLimit": 4095,
+    "itemMax": 5492,
+    "itemSeen": 5492,
+    "itemHeadroom": 300,
+    "risk": "experimental"
+  }
+}

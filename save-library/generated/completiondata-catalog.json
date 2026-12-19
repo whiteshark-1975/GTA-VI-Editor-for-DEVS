@@ -1,0 +1,20 @@
+{
+  "module": "completiondata",
+  "consts": {
+    "BASE_JUMPS": {
+      "count": 25
+    },
+    "BRIDGES_AND_KNIFE_FLIGHTS": {
+      "count": 242
+    },
+    "KNIFE_FLIGHTS": {
+      "count": 40
+    },
+    "STUNT_JUMPS": {
+      "count": 130
+    },
+    "UNDER_BRIDGES": {
+      "count": 202
+    }
+  }
+}

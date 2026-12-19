@@ -1,0 +1,1596 @@
+{
+  "source": "engine/barberdata.py NAMES",
+  "count": 397,
+  "named": 397,
+  "unnamed": 0,
+  "items": [
+    {
+      "key": "00186f21",
+      "value": "Muted Platinum Rose"
+    },
+    {
+      "key": "0099fbbc",
+      "value": "Platinum-Pink Ombré Straight Lob"
+    },
+    {
+      "key": "0106d882",
+      "value": "Intense Orange"
+    },
+    {
+      "key": "013d77f8",
+      "value": "Pencil Mustache"
+    },
+    {
+      "key": "02851771",
+      "value": "Copper Brown"
+    },
+    {
+      "key": "02a9c05c",
+      "value": "Small Nick Buzz Cut"
+    },
+    {
+      "key": "02f45b60",
+      "value": "Chestnut Brown"
+    },
+    {
+      "key": "04978c49",
+      "value": "Long Straight Ponytail"
+    },
+    {
+      "key": "04bcfef3",
+      "value": "Circle Beard & Goatee"
+    },
+    {
+      "key": "0532d9d4",
+      "value": "Wavy High Ponytail & Braids"
+    },
+    {
+      "key": "0666cda6",
+      "value": "Graffiti Buzz Cut"
+    },
+    {
+      "key": "0776d216",
+      "value": "Two-Tone Faux Hawk"
+    },
+    {
+      "key": "078c943a",
+      "value": "Half Horseshoe Mustache"
+    },
+    {
+      "key": "07ac3411",
+      "value": "Platinum Twin Line Faux Hawk"
+    },
+    {
+      "key": "07f3877b",
+      "value": "Bun & Asymmetrical Side Fringe"
+    },
+    {
+      "key": "088f6611",
+      "value": "Blonde-Brown Ombré"
+    },
+    {
+      "key": "0892669c",
+      "value": "Dark Chestnut Brown"
+    },
+    {
+      "key": "08b64701",
+      "value": "Orange & Yellow Tiger Buzz Cut"
+    },
+    {
+      "key": "08fe0e70",
+      "value": "Leopard Print"
+    },
+    {
+      "key": "09002d44",
+      "value": "Jet Black"
+    },
+    {
+      "key": "090ccd62",
+      "value": "Sleek Braided Cornrows"
+    },
+    {
+      "key": "0a04cd26",
+      "value": "Flicked Bob & Top Braids"
+    },
+    {
+      "key": "0a583c2e",
+      "value": "Light Brown"
+    },
+    {
+      "key": "0ad3d798",
+      "value": "Aqua Blue Twinkle Buzz Cut"
+    },
+    {
+      "key": "0c517518",
+      "value": "Wavy High Ponytail"
+    },
+    {
+      "key": "0cb68ee6",
+      "value": "Full Beard & Chin Puff"
+    },
+    {
+      "key": "0dd7d3d0",
+      "value": "Light Blonde"
+    },
+    {
+      "key": "0e566bda",
+      "value": "Lilac"
+    },
+    {
+      "key": "0ed3b80b",
+      "value": "High Twin Buns"
+    },
+    {
+      "key": "0f893530",
+      "value": "Dark Chestnut Brown"
+    },
+    {
+      "key": "1037c777",
+      "value": "Beaded Cornrows Fade"
+    },
+    {
+      "key": "1121b4aa",
+      "value": "Vivid Copper Brown"
+    },
+    {
+      "key": "11399dac",
+      "value": "Chevron Woodsprite"
+    },
+    {
+      "key": "1184d696",
+      "value": "Brown Ash"
+    },
+    {
+      "key": "12647b3d",
+      "value": "Strawberry Blonde"
+    },
+    {
+      "key": "140a2f46",
+      "value": "Straight Lob & Wide Headband"
+    },
+    {
+      "key": "1435edb4",
+      "value": "Undercut Pixie Cut"
+    },
+    {
+      "key": "14cea566",
+      "value": "Jet Black"
+    },
+    {
+      "key": "16c26e5d",
+      "value": "X Design Buzz Cut"
+    },
+    {
+      "key": "18661102",
+      "value": "Light Blonde"
+    },
+    {
+      "key": "195a26f5",
+      "value": "Heavy Growth"
+    },
+    {
+      "key": "19d15847",
+      "value": "Pink & Blonde Mosaic Faux Hawk"
+    },
+    {
+      "key": "1a13788b",
+      "value": "Straight Side Ponytail"
+    },
+    {
+      "key": "1a89f2ea",
+      "value": "Wavy Slick Back"
+    },
+    {
+      "key": "1b4dbfc8",
+      "value": "Long Wavy Side Part"
+    },
+    {
+      "key": "1d013211",
+      "value": "Buzz Cut"
+    },
+    {
+      "key": "1dacd69d",
+      "value": "Warm Jet Black"
+    },
+    {
+      "key": "1db87671",
+      "value": "Buzz Cut"
+    },
+    {
+      "key": "1df8fc92",
+      "value": "Sessanta Nove Buzz Cut"
+    },
+    {
+      "key": "1e259c1d",
+      "value": "Black Paisley"
+    },
+    {
+      "key": "1f0805bf",
+      "value": "Ash Blonde"
+    },
+    {
+      "key": "1fd12783",
+      "value": "Flat Top Mullet"
+    },
+    {
+      "key": "2049fb9c",
+      "value": "Surgical Line Buzz Cut"
+    },
+    {
+      "key": "211ec1b3",
+      "value": "Wavy Mullet"
+    },
+    {
+      "key": "22d3d80e",
+      "value": "Bright Copper Brown"
+    },
+    {
+      "key": "24100908",
+      "value": "Line Design Buzz Cut"
+    },
+    {
+      "key": "24cdc4d4",
+      "value": "Boxed Beard"
+    },
+    {
+      "key": "254bc70b",
+      "value": "High Bun & MyMy Clip"
+    },
+    {
+      "key": "25c88d91",
+      "value": "Rainbow Kitsch Buzz Cut"
+    },
+    {
+      "key": "263707e6",
+      "value": "Pastel Peach Blonde"
+    },
+    {
+      "key": "27cb6724",
+      "value": "Floral Bun & Wavy Framing"
+    },
+    {
+      "key": "2800ef5a",
+      "value": "Tousled Quiff"
+    },
+    {
+      "key": "282b1106",
+      "value": "Elongated Star Buzz Cut"
+    },
+    {
+      "key": "28d014d8",
+      "value": "Broken Line Faux Hawk"
+    },
+    {
+      "key": "2944b2bf",
+      "value": "Pale Light Blonde"
+    },
+    {
+      "key": "29bd2a5f",
+      "value": "Taupe"
+    },
+    {
+      "key": "29c6bda7",
+      "value": "Black-Blonde Ombré Web Skullet"
+    },
+    {
+      "key": "2b7910ff",
+      "value": "Copper Brown"
+    },
+    {
+      "key": "2e1280d4",
+      "value": "Pastel Pink"
+    },
+    {
+      "key": "2ee74408",
+      "value": "Cornrows Fade"
+    },
+    {
+      "key": "2f59d6c2",
+      "value": "Blonde Leopard Buzz Cut"
+    },
+    {
+      "key": "302259c5",
+      "value": "Intense Bleach Blonde"
+    },
+    {
+      "key": "304fc071",
+      "value": "Leopard Print"
+    },
+    {
+      "key": "30808f68",
+      "value": "Intense Light Blonde"
+    },
+    {
+      "key": "30940296",
+      "value": "Blonde Balayage"
+    },
+    {
+      "key": "30d31103",
+      "value": "Platinum Undercut Mullet"
+    },
+    {
+      "key": "30e2175c",
+      "value": "Red Tiger Buzz Cut"
+    },
+    {
+      "key": "317da28b",
+      "value": "Rose Buzz Cut"
+    },
+    {
+      "key": "321a31ce",
+      "value": "Pink-Blonde Ombré"
+    },
+    {
+      "key": "3233c81b",
+      "value": "Vivid Copper Brown"
+    },
+    {
+      "key": "32e4d122",
+      "value": "Short Ponytail & Bangs"
+    },
+    {
+      "key": "338d8b6a",
+      "value": "Denim Blue"
+    },
+    {
+      "key": "33c163f6",
+      "value": "Black Paisley"
+    },
+    {
+      "key": "33f2e31e",
+      "value": "Royale"
+    },
+    {
+      "key": "34540d68",
+      "value": "Jackals Faux Hawk"
+    },
+    {
+      "key": "34af6b37",
+      "value": "Unkempt Full Beard"
+    },
+    {
+      "key": "34e9bb0d",
+      "value": "Jet Black"
+    },
+    {
+      "key": "35c8dfd6",
+      "value": "Short Stubble"
+    },
+    {
+      "key": "3697b067",
+      "value": "Surgical Line Faux Hawk"
+    },
+    {
+      "key": "36b094f3",
+      "value": "Dark Brown Balayage"
+    },
+    {
+      "key": "36daeace",
+      "value": "Top Knot & Twist Framing"
+    },
+    {
+      "key": "37c7ec24",
+      "value": "Balayage Blonde"
+    },
+    {
+      "key": "3a7a2f01",
+      "value": "Vivid Copper Brown"
+    },
+    {
+      "key": "3a9d2ad2",
+      "value": "Neon Yellow Web Buzz Cut"
+    },
+    {
+      "key": "3b76e107",
+      "value": "Skullet"
+    },
+    {
+      "key": "3bfaceda",
+      "value": "Cedar"
+    },
+    {
+      "key": "3c481c27",
+      "value": "Dark Brown Variegated"
+    },
+    {
+      "key": "3cbfd9b5",
+      "value": "Extra Light Blonde"
+    },
+    {
+      "key": "3cf07332",
+      "value": "Backswept Spiky"
+    },
+    {
+      "key": "3f0a22d4",
+      "value": "Bleached Cobra Faux Hawk"
+    },
+    {
+      "key": "413607ac",
+      "value": "Unkempt Circle Beard"
+    },
+    {
+      "key": "416aca84",
+      "value": "Ash Blonde"
+    },
+    {
+      "key": "419ffb4e",
+      "value": "Two Hearts Buzz Cut"
+    },
+    {
+      "key": "41dbfd38",
+      "value": "Bleach Blonde Highlights"
+    },
+    {
+      "key": "41dd638c",
+      "value": "Adorn Print"
+    },
+    {
+      "key": "42a9a6b5",
+      "value": "Intense Blonde Balayage"
+    },
+    {
+      "key": "43376406",
+      "value": "Close Sides Tousled Quiff"
+    },
+    {
+      "key": "43404776",
+      "value": "Shaggy Mullet"
+    },
+    {
+      "key": "43987b75",
+      "value": "Heavy Stubble"
+    },
+    {
+      "key": "4471cc0f",
+      "value": "White Dotted Faux Hawk"
+    },
+    {
+      "key": "448d8e9b",
+      "value": "Intense Platinum Flat Top"
+    },
+    {
+      "key": "450d4aca",
+      "value": "Cobra Buzz Cut"
+    },
+    {
+      "key": "458f434e",
+      "value": "Intense Light Blonde"
+    },
+    {
+      "key": "45d17a9b",
+      "value": "Copper Brown"
+    },
+    {
+      "key": "46d958d3",
+      "value": "Intense Platinum"
+    },
+    {
+      "key": "474b29d9",
+      "value": "Off Black"
+    },
+    {
+      "key": "480737a0",
+      "value": "Brown Balayage"
+    },
+    {
+      "key": "481ccfc9",
+      "value": "Snakeskin Buzz Cut"
+    },
+    {
+      "key": "48a1c06f",
+      "value": "Rose Gold Blonde"
+    },
+    {
+      "key": "49424d94",
+      "value": "Scalp Web Buzz Cut"
+    },
+    {
+      "key": "4bccdd45",
+      "value": "Long Straightened"
+    },
+    {
+      "key": "4c110104",
+      "value": "Intense Jet Black"
+    },
+    {
+      "key": "4c3b26b0",
+      "value": "Clasped Bun & Wavy Bangs"
+    },
+    {
+      "key": "4c4ecae2",
+      "value": "Layered Flow"
+    },
+    {
+      "key": "4c940760",
+      "value": "Straight High Ponytail"
+    },
+    {
+      "key": "4d45ddc3",
+      "value": "Intersected Line Faux Hawk"
+    },
+    {
+      "key": "4dc45c70",
+      "value": "Subtle Stripes Buzz Cut"
+    },
+    {
+      "key": "4df17c18",
+      "value": "Brown-Blonde Ombré"
+    },
+    {
+      "key": "4ef34235",
+      "value": "Light Blue"
+    },
+    {
+      "key": "4f7220bc",
+      "value": "Mutton Chops"
+    },
+    {
+      "key": "4fb4048f",
+      "value": "Skinny Box Braids"
+    },
+    {
+      "key": "4fdcecf8",
+      "value": "Wavy Center Part"
+    },
+    {
+      "key": "5042810f",
+      "value": "Textured Caesar Cut"
+    },
+    {
+      "key": "5063c02a",
+      "value": "Choppy Mullet"
+    },
+    {
+      "key": "52459a07",
+      "value": "Chevron Beardstache"
+    },
+    {
+      "key": "52782a30",
+      "value": "Shaped Full Beard"
+    },
+    {
+      "key": "52aa6880",
+      "value": "Pink Beams Faux Hawk"
+    },
+    {
+      "key": "5437de07",
+      "value": "Fluoro Web Buzz Cut"
+    },
+    {
+      "key": "55b83094",
+      "value": "Horseshoe Woodsprite"
+    },
+    {
+      "key": "55ea8b7b",
+      "value": "Red Braided Cornrows Top Knot"
+    },
+    {
+      "key": "56d3ee57",
+      "value": "Star Dazzle Buzz Cut"
+    },
+    {
+      "key": "57a81e4c",
+      "value": "Vivid Copper Brown"
+    },
+    {
+      "key": "57dca7c7",
+      "value": "Pink Tiger Buzz Cut"
+    },
+    {
+      "key": "580efb3e",
+      "value": "Intense Platinum"
+    },
+    {
+      "key": "58af07f4",
+      "value": "Black-Blonde Ombré"
+    },
+    {
+      "key": "597b4e72",
+      "value": "Bleached Mid Length Slick Back"
+    },
+    {
+      "key": "59a05b59",
+      "value": "Straight Middle Part Clipped"
+    },
+    {
+      "key": "59a58b7f",
+      "value": "Long Wavy & Loose Bun"
+    },
+    {
+      "key": "5a3e1ae1",
+      "value": "Light Green"
+    },
+    {
+      "key": "5a9576b6",
+      "value": "Magenta & Black"
+    },
+    {
+      "key": "5b0c7950",
+      "value": "Warm Platinum Mosaic Faux Hawk"
+    },
+    {
+      "key": "5b204000",
+      "value": "Balayage Blonde"
+    },
+    {
+      "key": "5b6e6ff1",
+      "value": "Undercut Slick Back"
+    },
+    {
+      "key": "5dc7f8d4",
+      "value": "Jet Black"
+    },
+    {
+      "key": "5e3fe0ce",
+      "value": "Lilac Blue"
+    },
+    {
+      "key": "5ff9f58b",
+      "value": "Green & Red Shards Buzz Cut"
+    },
+    {
+      "key": "60f85e8e",
+      "value": "Blonde Ash"
+    },
+    {
+      "key": "61adddbe",
+      "value": "Rose High Twin Buns"
+    },
+    {
+      "key": "6291e9e3",
+      "value": "Red Angular Design Faux Hawk"
+    },
+    {
+      "key": "6324c736",
+      "value": "Caesar Cut"
+    },
+    {
+      "key": "637514cf",
+      "value": "Vivid Copper Brown"
+    },
+    {
+      "key": "63b962ee",
+      "value": "Mid Length Slick Back"
+    },
+    {
+      "key": "645aa814",
+      "value": "Long Straight Ear Tuck"
+    },
+    {
+      "key": "646dac8e",
+      "value": "Copper Brown"
+    },
+    {
+      "key": "6478eda0",
+      "value": "Dusty Pink & Brown"
+    },
+    {
+      "key": "655ef880",
+      "value": "Long Bangs Pixie Cut"
+    },
+    {
+      "key": "673142a6",
+      "value": "Chevron Mustache"
+    },
+    {
+      "key": "684bd597",
+      "value": "Blonde-Brown Side Part Curtains"
+    },
+    {
+      "key": "685f13e9",
+      "value": "Bleached Geo Diamond Faux Hawk"
+    },
+    {
+      "key": "699ad875",
+      "value": "Lumberjack"
+    },
+    {
+      "key": "69d7cbbd",
+      "value": "Black Ear Web Buzz Cut"
+    },
+    {
+      "key": "69e79daa",
+      "value": "Golden Blonde"
+    },
+    {
+      "key": "6a8a0aab",
+      "value": "Rainbow Leopard Buzz Cut"
+    },
+    {
+      "key": "6b322b61",
+      "value": "Golden Dark Blonde"
+    },
+    {
+      "key": "6b5d21de",
+      "value": "Platinum Blonde"
+    },
+    {
+      "key": "6d0dc655",
+      "value": "Balayage Blonde"
+    },
+    {
+      "key": "6d1ee72f",
+      "value": "Braided Cornrows"
+    },
+    {
+      "key": "6dece159",
+      "value": "Flat Top"
+    },
+    {
+      "key": "6e624bb7",
+      "value": "Platinum Rose"
+    },
+    {
+      "key": "6eb6a199",
+      "value": "Light Brown Highlights"
+    },
+    {
+      "key": "6ee5e30b",
+      "value": "Tapered Beard"
+    },
+    {
+      "key": "6f655a02",
+      "value": "Garibaldi"
+    },
+    {
+      "key": "6fce18c7",
+      "value": "Intense Red"
+    },
+    {
+      "key": "70c5acd5",
+      "value": "Vivid Copper Brown"
+    },
+    {
+      "key": "73dc9fb7",
+      "value": "Mullet Faux Hawk"
+    },
+    {
+      "key": "74bfad8b",
+      "value": "Silver & Faint Blue"
+    },
+    {
+      "key": "755eaf1b",
+      "value": "High Fade Side Swept"
+    },
+    {
+      "key": "75e3010b",
+      "value": "High Loose Bun & Wavy Framing"
+    },
+    {
+      "key": "76a70332",
+      "value": "Dark Brown"
+    },
+    {
+      "key": "78a8f1d5",
+      "value": "Undercut Side Part Quiff"
+    },
+    {
+      "key": "78a96960",
+      "value": "Cheetah Hearts Buzz Cut"
+    },
+    {
+      "key": "79c707cf",
+      "value": "Loose Bun & Stray Curls"
+    },
+    {
+      "key": "7b4871c8",
+      "value": "Woolly Boxed Beard"
+    },
+    {
+      "key": "7c47ae26",
+      "value": "Bleached Flames Buzz Cut"
+    },
+    {
+      "key": "7d4f9f5e",
+      "value": "Faux Hawk"
+    },
+    {
+      "key": "7da27d1c",
+      "value": "Square Goatee"
+    },
+    {
+      "key": "7e926c2d",
+      "value": "Light Brown"
+    },
+    {
+      "key": "7f2549e1",
+      "value": "Balayage Blonde"
+    },
+    {
+      "key": "800aef08",
+      "value": "Faint Platinum Rose"
+    },
+    {
+      "key": "8092d98e",
+      "value": "Goddess Box Braids"
+    },
+    {
+      "key": "83aa2aea",
+      "value": "Dark Chestnut Brown"
+    },
+    {
+      "key": "84947373",
+      "value": "Light Blonde"
+    },
+    {
+      "key": "8513909b",
+      "value": "Cream Paisley"
+    },
+    {
+      "key": "866e9471",
+      "value": "Sage Paisley"
+    },
+    {
+      "key": "877ba630",
+      "value": "Dutch Braid Cornrows"
+    },
+    {
+      "key": "8806044f",
+      "value": "5 O'Clock Shadow"
+    },
+    {
+      "key": "88b22352",
+      "value": "Vivid Copper Brown"
+    },
+    {
+      "key": "88eb8e49",
+      "value": "Adorn Print"
+    },
+    {
+      "key": "88f3b695",
+      "value": "Bright Pink"
+    },
+    {
+      "key": "89a8d826",
+      "value": "Voluminous Curly Lob"
+    },
+    {
+      "key": "89d3bd7c",
+      "value": "Straight Side Part"
+    },
+    {
+      "key": "8b49eecc",
+      "value": "Light Blonde Wavy Spikes"
+    },
+    {
+      "key": "8b570c29",
+      "value": "Wispy Horseshoe & Growth"
+    },
+    {
+      "key": "8bb23c23",
+      "value": "Diamond Faux Hawk"
+    },
+    {
+      "key": "8bf319bd",
+      "value": "Hipster Mustache"
+    },
+    {
+      "key": "8bfe8fc2",
+      "value": "French Braid Updo"
+    },
+    {
+      "key": "8c5b9dda",
+      "value": "Friendly Mutton Chops"
+    },
+    {
+      "key": "8efb448a",
+      "value": "Backswept Mullet"
+    },
+    {
+      "key": "8f1ea0da",
+      "value": "Spiky Twin Buns"
+    },
+    {
+      "key": "8f2d6608",
+      "value": "Muted Ash Blonde"
+    },
+    {
+      "key": "8f309024",
+      "value": "Tousled Caesar Cut"
+    },
+    {
+      "key": "8f63638e",
+      "value": "Warm Platinum"
+    },
+    {
+      "key": "8f9032d6",
+      "value": "Long Wavy Ponytail & Framing"
+    },
+    {
+      "key": "8fa094ef",
+      "value": "Spiky Bun"
+    },
+    {
+      "key": "8fedd572",
+      "value": "Platinum Flames Buzz Cut"
+    },
+    {
+      "key": "90c24643",
+      "value": "Zig Zag Faux Hawk"
+    },
+    {
+      "key": "9121fb18",
+      "value": "Wavy Topknot"
+    },
+    {
+      "key": "922b201d",
+      "value": "Intense Jet Black"
+    },
+    {
+      "key": "9321322f",
+      "value": "Short Undercut High Ponytail"
+    },
+    {
+      "key": "935c3e48",
+      "value": "Beachy Waves"
+    },
+    {
+      "key": "947d308e",
+      "value": "Cream Paisley"
+    },
+    {
+      "key": "95eef727",
+      "value": "Copper Brown"
+    },
+    {
+      "key": "963f2722",
+      "value": "Flowing Off-Center Part"
+    },
+    {
+      "key": "96aa2f0d",
+      "value": "High Top Knot"
+    },
+    {
+      "key": "96ca28cb",
+      "value": "Half Horseshoe & Chin Patch"
+    },
+    {
+      "key": "96d13416",
+      "value": "Blue Dotty"
+    },
+    {
+      "key": "96d6a1f0",
+      "value": "Smart Stubble"
+    },
+    {
+      "key": "98834a42",
+      "value": "Beachy Waves"
+    },
+    {
+      "key": "990817b3",
+      "value": "Voluminous Curls"
+    },
+    {
+      "key": "99b2e8fc",
+      "value": "Platinum Surgical Line Buzz Cut"
+    },
+    {
+      "key": "99f3dad5",
+      "value": "Shaggy Rock Star"
+    },
+    {
+      "key": "9a08ddde",
+      "value": "Crew Cut & Light Spikes"
+    },
+    {
+      "key": "9a1ff76a",
+      "value": "Black Parallel Bars Faux Hawk"
+    },
+    {
+      "key": "9ab945d0",
+      "value": "Undercut Curly Bob"
+    },
+    {
+      "key": "9c1fba16",
+      "value": "Van Dyke"
+    },
+    {
+      "key": "9ceefe09",
+      "value": "Copper Brown Highlights"
+    },
+    {
+      "key": "9eb901a1",
+      "value": "Intense Brown Highlights"
+    },
+    {
+      "key": "a0803a27",
+      "value": "French Crop"
+    },
+    {
+      "key": "a0fb660a",
+      "value": "Skin Fade Buzz Cut"
+    },
+    {
+      "key": "a16f66bc",
+      "value": "Tied Box Braids"
+    },
+    {
+      "key": "a1a05ca2",
+      "value": "Brown with Blonde Highlights"
+    },
+    {
+      "key": "a20bacf8",
+      "value": "Jet Black"
+    },
+    {
+      "key": "a215192a",
+      "value": "Dark Blonde"
+    },
+    {
+      "key": "a21a9b35",
+      "value": "Slick Back Ear Tuck"
+    },
+    {
+      "key": "a4058799",
+      "value": "Surgical Line Close Buzz Cut"
+    },
+    {
+      "key": "a4a8f773",
+      "value": "Light Blonde"
+    },
+    {
+      "key": "a4c2048e",
+      "value": "Blue Snakeskin Buzz Cut"
+    },
+    {
+      "key": "a5b50d5c",
+      "value": "Zebra Stripes Buzz Cut"
+    },
+    {
+      "key": "a5e30dc0",
+      "value": "Inverted Flames Buzz Cut"
+    },
+    {
+      "key": "a67523e5",
+      "value": "Black"
+    },
+    {
+      "key": "a6beb8f3",
+      "value": "Wavy Ponytail"
+    },
+    {
+      "key": "a7316c3c",
+      "value": "Jet Black"
+    },
+    {
+      "key": "aa57d686",
+      "value": "Shaped Stubble"
+    },
+    {
+      "key": "ab8f7bdd",
+      "value": "Black Web Faux Hawk"
+    },
+    {
+      "key": "ab945cbe",
+      "value": "Undercut Top Knot"
+    },
+    {
+      "key": "acbf2958",
+      "value": "Pixie Cut"
+    },
+    {
+      "key": "ae3555cf",
+      "value": "Cecilia Chop"
+    },
+    {
+      "key": "ae3d0233",
+      "value": "Messy Fringe Side Swept"
+    },
+    {
+      "key": "ae893a57",
+      "value": "Short Slick Back"
+    },
+    {
+      "key": "aef8b93e",
+      "value": "Short Undercut Pompadour"
+    },
+    {
+      "key": "afa8b4c2",
+      "value": "Intense Dark Brown"
+    },
+    {
+      "key": "afc035f6",
+      "value": "Dark Strawberry Blonde"
+    },
+    {
+      "key": "b0af6339",
+      "value": "Designer Stubble"
+    },
+    {
+      "key": "b213371a",
+      "value": "Shoulder Length Wavy Side Part"
+    },
+    {
+      "key": "b3d8a9a3",
+      "value": "Blonde Leopard Buzz Cut"
+    },
+    {
+      "key": "b54c9127",
+      "value": "90s Preppy"
+    },
+    {
+      "key": "b5617cb0",
+      "value": "Copper Brown"
+    },
+    {
+      "key": "b5a160bd",
+      "value": "Patchy Chevron & Goatee"
+    },
+    {
+      "key": "b5c4cb2a",
+      "value": "Braided Cornrows Top Knot"
+    },
+    {
+      "key": "b82fe78d",
+      "value": "Curly High Bun & Center Part"
+    },
+    {
+      "key": "b85b7b98",
+      "value": "Long Curly Ponytail"
+    },
+    {
+      "key": "b8e9c6d3",
+      "value": "Warm Dark Blonde"
+    },
+    {
+      "key": "b90973e9",
+      "value": "Untrimmed Growth"
+    },
+    {
+      "key": "ba1e795f",
+      "value": "Door Knocker"
+    },
+    {
+      "key": "bd0ee48c",
+      "value": "Dutch Braids"
+    },
+    {
+      "key": "bd5de29f",
+      "value": "Spiky Bun & Framing"
+    },
+    {
+      "key": "bd83d07c",
+      "value": "Balayage Blonde"
+    },
+    {
+      "key": "bf6ff707",
+      "value": "Sleek Bun"
+    },
+    {
+      "key": "bf9d1d54",
+      "value": "Long Straight & Loose Bun"
+    },
+    {
+      "key": "c03607ff",
+      "value": "Leopard Print"
+    },
+    {
+      "key": "c070c50c",
+      "value": "Brown Highlights"
+    },
+    {
+      "key": "c095a5d1",
+      "value": "Blue Shooting Star Faux Hawk"
+    },
+    {
+      "key": "c0c178e0",
+      "value": "Long Braided Cornrows"
+    },
+    {
+      "key": "c128c443",
+      "value": "Blue Stars Buzz Cut"
+    },
+    {
+      "key": "c176c4e7",
+      "value": "Flames Buzz Cut"
+    },
+    {
+      "key": "c25487c9",
+      "value": "Straight Quiff"
+    },
+    {
+      "key": "c3aec1fa",
+      "value": "Long Wavy Ear Tuck"
+    },
+    {
+      "key": "c3b55dbd",
+      "value": "Spiky Fringe Flick"
+    },
+    {
+      "key": "c45d63f4",
+      "value": "Light Blonde"
+    },
+    {
+      "key": "c498014d",
+      "value": "Light Blonde"
+    },
+    {
+      "key": "c68cbd2b",
+      "value": "Light Blonde"
+    },
+    {
+      "key": "c803c0b1",
+      "value": "Long High-Volume Center Part"
+    },
+    {
+      "key": "c81a2fcb",
+      "value": "Long Slick Back"
+    },
+    {
+      "key": "c8a2dc68",
+      "value": "Platinum-Brown Ombré"
+    },
+    {
+      "key": "c8c8b6d7",
+      "value": "Straight Rear Knot"
+    },
+    {
+      "key": "c973cdf1",
+      "value": "Single Heart Buzz Cut"
+    },
+    {
+      "key": "ca00e972",
+      "value": "Dark Brown"
+    },
+    {
+      "key": "cab3fbd3",
+      "value": "Green"
+    },
+    {
+      "key": "cad7df59",
+      "value": "Side Part Curly Bob"
+    },
+    {
+      "key": "cbb610ee",
+      "value": "Golden Bleach Blonde"
+    },
+    {
+      "key": "cc198669",
+      "value": "High Ponytail & Loose Strands"
+    },
+    {
+      "key": "cc9f8ab2",
+      "value": "Crew Cut"
+    },
+    {
+      "key": "cce8414e",
+      "value": "Induction Cut"
+    },
+    {
+      "key": "ccf95e21",
+      "value": "Warm Brown Highlights"
+    },
+    {
+      "key": "cd6ea270",
+      "value": "Cherry Hearts"
+    },
+    {
+      "key": "cdb118a2",
+      "value": "Lilac-Brown 90s Beachy Waves"
+    },
+    {
+      "key": "cea0725e",
+      "value": "Blonde Balayage"
+    },
+    {
+      "key": "cf1d6034",
+      "value": "Jackals Buzz Cut"
+    },
+    {
+      "key": "cf536098",
+      "value": "Yellow Leopard Buzz Cut"
+    },
+    {
+      "key": "cfaef1ba",
+      "value": "Thick Cornrows & Low Bun"
+    },
+    {
+      "key": "d037834b",
+      "value": "Long Wavy & Choppy Bangs"
+    },
+    {
+      "key": "d04280bc",
+      "value": "Intense Light Blonde"
+    },
+    {
+      "key": "d085bcc8",
+      "value": "Intense Jet Black"
+    },
+    {
+      "key": "d09f1c74",
+      "value": "Pencil Mustache & Chin Apron"
+    },
+    {
+      "key": "d1259691",
+      "value": "Light Growth"
+    },
+    {
+      "key": "d34b1c10",
+      "value": "Horseshoe & Growth"
+    },
+    {
+      "key": "d3ec9fe9",
+      "value": "Bleached Flames Buzz Cut"
+    },
+    {
+      "key": "d456fdad",
+      "value": "Dark Blonde-Brown Ombré"
+    },
+    {
+      "key": "d4d9b2d2",
+      "value": "Mid Fade Mohawk"
+    },
+    {
+      "key": "d5ce1398",
+      "value": "Short Slick Back"
+    },
+    {
+      "key": "d5dc5561",
+      "value": "Wavy Side Part & Gold Pin"
+    },
+    {
+      "key": "d682827d",
+      "value": "Dark Brown Variegated"
+    },
+    {
+      "key": "d6b0b4d1",
+      "value": "Mid Length Wavy Ear Tuck"
+    },
+    {
+      "key": "d710692a",
+      "value": "Hot Rod Flames Buzz Cut"
+    },
+    {
+      "key": "d76daa15",
+      "value": "Yeard"
+    },
+    {
+      "key": "d7c5362a",
+      "value": "Surf Center Part"
+    },
+    {
+      "key": "d86ed7cb",
+      "value": "Textured Bed Head"
+    },
+    {
+      "key": "d8c4d7b9",
+      "value": "Shaved Close Mohawk"
+    },
+    {
+      "key": "db36e947",
+      "value": "Curly Pixie Cut"
+    },
+    {
+      "key": "db488b59",
+      "value": "Textured Spiky"
+    },
+    {
+      "key": "dbf7cd16",
+      "value": "Front Swept Textured Faux Hawk"
+    },
+    {
+      "key": "dd5b5249",
+      "value": "High Pinned Bun & Wavy Framing"
+    },
+    {
+      "key": "de12559e",
+      "value": "Copper Blonde"
+    },
+    {
+      "key": "de15f555",
+      "value": "Medium Red"
+    },
+    {
+      "key": "de67b66d",
+      "value": "Bleach Blonde Balayage"
+    },
+    {
+      "key": "deea2f5c",
+      "value": "Straight Bob"
+    },
+    {
+      "key": "df1c327e",
+      "value": "Medium Growth"
+    },
+    {
+      "key": "df486839",
+      "value": "Wavy Side Part & Black Pin"
+    },
+    {
+      "key": "e1040419",
+      "value": "Green Scorpion Faux Hawk"
+    },
+    {
+      "key": "e13b8318",
+      "value": "Neon Pink Brain Buzz Cut"
+    },
+    {
+      "key": "e177ac06",
+      "value": "Shaggy Ear Tuck"
+    },
+    {
+      "key": "e1a4dcb9",
+      "value": "Jet Black"
+    },
+    {
+      "key": "e219b9ad",
+      "value": "Circle Beard & Growth"
+    },
+    {
+      "key": "e2796878",
+      "value": "Wavy Pixie Cut"
+    },
+    {
+      "key": "e2e1e38b",
+      "value": "Shaggy Side Fringe"
+    },
+    {
+      "key": "e2fdc745",
+      "value": "High Top Knot & Bangs"
+    },
+    {
+      "key": "e40e9604",
+      "value": "Copper Brown"
+    },
+    {
+      "key": "e49d6de7",
+      "value": "Pink"
+    },
+    {
+      "key": "e4ebc50d",
+      "value": "Woolly Full Beard"
+    },
+    {
+      "key": "e5ac8e82",
+      "value": "Quad Line Faux Hawk"
+    },
+    {
+      "key": "e5b081a3",
+      "value": "Straight Classic"
+    },
+    {
+      "key": "e69792b9",
+      "value": "Straight Side Ponytail & Clip"
+    },
+    {
+      "key": "e6a55669",
+      "value": "Black Web Fade & Mohawk"
+    },
+    {
+      "key": "e6b433d3",
+      "value": "Green"
+    },
+    {
+      "key": "e77f53fc",
+      "value": "Side Part Curtains"
+    },
+    {
+      "key": "e8159104",
+      "value": "Sharp Line Design Buzz Cut"
+    },
+    {
+      "key": "e82dc9f9",
+      "value": "Medium Bleach Blonde"
+    },
+    {
+      "key": "e8cb50f5",
+      "value": "Braided Cornrows"
+    },
+    {
+      "key": "e9320a85",
+      "value": "Extra Light Blonde"
+    },
+    {
+      "key": "eac54d48",
+      "value": "Tousled Lob & Bangs"
+    },
+    {
+      "key": "ebf192e4",
+      "value": "Ear Web Buzz Cut"
+    },
+    {
+      "key": "ec17ada7",
+      "value": "Mousy Dark Brown"
+    },
+    {
+      "key": "ec21f1bd",
+      "value": "Light Copper Blonde"
+    },
+    {
+      "key": "edf796f8",
+      "value": "Geometric Buzz Cut"
+    },
+    {
+      "key": "effad56f",
+      "value": "Patchy Horseshoe & Goatee"
+    },
+    {
+      "key": "f002201b",
+      "value": "Messy Mullet"
+    },
+    {
+      "key": "f1739e53",
+      "value": "Pale Brown"
+    },
+    {
+      "key": "f1cc5e21",
+      "value": "Straight Lob"
+    },
+    {
+      "key": "f2dd4d8d",
+      "value": "Messy Ponytail & Bangs"
+    },
+    {
+      "key": "f37f3a4b",
+      "value": "Short Straight Ponytail"
+    },
+    {
+      "key": "f627ee5c",
+      "value": "Shoulder Length Swept Back"
+    },
+    {
+      "key": "f83d3604",
+      "value": "Straight Side Ponytail & Pin"
+    },
+    {
+      "key": "f95f2035",
+      "value": "Curly Bun & Framing"
+    },
+    {
+      "key": "f9eb6d74",
+      "value": "Bleach Blonde"
+    },
+    {
+      "key": "fa00b62e",
+      "value": "Bun & Forehead Curl"
+    },
+    {
+      "key": "fb564b9f",
+      "value": "Brown with Blonde Highlights"
+    },
+    {
+      "key": "fbbf3287",
+      "value": "Angular Lines Buzz Cut"
+    },
+    {
+      "key": "fbe074e4",
+      "value": "90s Beachy Waves"
+    },
+    {
+      "key": "fc0bf729",
+      "value": "Shoulder Length Textured Bob"
+    },
+    {
+      "key": "fc48b3fd",
+      "value": "Light Brown"
+    },
+    {
+      "key": "fc93c855",
+      "value": "Pastel Lilac"
+    },
+    {
+      "key": "fc9ebb2e",
+      "value": "Rainbow Sessanta Nove Buzz Cut"
+    },
+    {
+      "key": "fdc422d2",
+      "value": "Long Wavy & Side Braids"
+    },
+    {
+      "key": "fe4ada00",
+      "value": "High Top Ponytail & Baby Hair"
+    },
+    {
+      "key": "fe4c15fc",
+      "value": "Dark Blonde Ombré"
+    },
+    {
+      "key": "ff092f84",
+      "value": "Zigzag Cornrows"
+    },
+    {
+      "key": "ff32a24a",
+      "value": "Blonde Ash"
+    }
+  ]
+}

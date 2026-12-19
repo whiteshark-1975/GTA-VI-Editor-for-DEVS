@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96"><defs>
+ <radialGradient id="glow"><stop stop-color="#ffc275" stop-opacity=".85"/><stop offset="1" stop-color="#8d4322" stop-opacity="0"/></radialGradient>
+ <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4" stroke="#000" opacity=".34"/></pattern></defs>
+ <circle cx="90" cy="48" r="76" fill="url(#glow)"/>
+ <circle cx="90" cy="44" r="36" fill="#ffb756"/>
+<path fill="#6c3823" d="M0 86l43-40 19 15 16-8 13 12 37-30 32 30v31H0Z"/>
+<path fill="#271723" d="M81 96l1-23-8-17-10-6-4-10 16 6 7 6h14l7-6 16-6-4 10-10 6-8 17 2 23Z"/>
+<path d="M85 54L66 32 49 24l-4-11m21 19-4-20m13 30-1-18m21 30 19-22 17-8 4-11m-21 19 4-20m-13 30 1-18" fill="none" stroke="#271723" stroke-width="4"/>
+<path d="M81 58l5 3m13-3-5 3" stroke="#ffc275" stroke-width="2"/><path fill="url(#screen)" d="M0 0h160v96H0z"/></svg>

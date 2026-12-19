@@ -1,0 +1,26 @@
+{
+  "source": "engine/hideoutwatches.py LOCATION_GARMENT",
+  "count": 5,
+  "data": {
+    "compoundkoltbowlingalley": [
+      "jason",
+      "garment_s01_watchcrowex_mr1_002_002"
+    ],
+    "compoundlapolillanegrafishwarehouse": [
+      "lucia",
+      "garment_s01_watchcrowex_fr1_002_001"
+    ],
+    "compoundguardiabrothersstagingpoint": [
+      "lucia",
+      "garment_s01_watchcrowex_fr1_000_001"
+    ],
+    "compoundguardiabrothersdistributioncenter": [
+      "jason",
+      "garment_s01_watchblancgiroux_mr1_000_003"
+    ],
+    "compoundcriminalweaponsexport": [
+      "lucia",
+      "garment_s01_watchcrowex_fr1_002_003"
+    ]
+  }
+}

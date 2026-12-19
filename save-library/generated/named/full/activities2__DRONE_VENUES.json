@@ -1,0 +1,20 @@
+{
+  "source": "engine/activities2.py DRONE_VENUES",
+  "count": 14,
+  "data": [
+    "ambrosia",
+    "balsero",
+    "buckskinswamp",
+    "capri",
+    "daltonisland",
+    "downtown",
+    "draperisland",
+    "hamlet",
+    "millport",
+    "moreausawmill",
+    "portgellhorn",
+    "vicebeach",
+    "waningsands",
+    "watsonbay"
+  ]
+}

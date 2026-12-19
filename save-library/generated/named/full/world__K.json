@@ -1,0 +1,12 @@
+{
+  "source": "engine/world.py K",
+  "count": 6,
+  "data": {
+    "hour": "$0xc8893d05",
+    "minute": "$0xfb8c5018",
+    "second": "$0xae65d6cb",
+    "day": "$0xdbcb068b",
+    "month": "$0xbb64a995",
+    "year": "$0x9ebbbabf"
+  }
+}

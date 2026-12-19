@@ -1,0 +1,32 @@
+{
+  "title": "Hash lookup and pairing methods",
+  "entry": "sections/hashes/README.md",
+  "files": [
+    "generated/hashes-and-pairings.tsv",
+    "sections/hashes/lookup.md",
+    "sections/hashes/PAIRED-HASHES.md",
+    "04-hash-identification.md",
+    "33-every-hash.md",
+    "34-hash-resolving-methods.md",
+    "generated/open-pairings-20261217.tsv",
+    "generated/NEEDS-BY-DOMAIN.json",
+    "generated/NEEDS-TRANSLATION.json",
+    "engine/hashnames.py",
+    "engine/gamelabels.py",
+    "engine/gamenames.py",
+    "engine/meanings.py",
+    "engine/textlabels.py",
+    "generated/named/full/gamelabels__GAME_LABELS.json",
+    "generated/named/full/gamelabels__OWNER_LABELS.json",
+    "generated/named/full/gamelabels__QUALIFIER_LABELS.json",
+    "generated/named/full/gamenames__COLOURWAYS.json",
+    "generated/named/full/gamenames__ITEMS.json",
+    "generated/named/full/gamenames__VEHICLES.json",
+    "generated/named/full/hashnames__KIND_WORDS.json",
+    "generated/named/full/meanings__BASE.json",
+    "generated/named/full/meanings__OWNER.json",
+    "generated/named/full/meanings__QUALIFIER.json",
+    "generated/named/full/textlabels__SUFFIX_TEXT.json",
+    "generated/named/full/textlabels__TEXT.json"
+  ]
+}

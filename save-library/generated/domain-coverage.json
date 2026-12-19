@@ -1,0 +1,87 @@
+{
+  "domains": {
+    "paths_format_engine": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05"
+    ],
+    "completion": [
+      "06",
+      "07"
+    ],
+    "poi_discovery": [
+      "08",
+      "14"
+    ],
+    "collectibles": [
+      "10",
+      "10b",
+      "11",
+      "19"
+    ],
+    "animals": [
+      "12"
+    ],
+    "weapons": [
+      "13"
+    ],
+    "vehicles_garage": [
+      "15"
+    ],
+    "stunts": [
+      "16"
+    ],
+    "races_ranges_drones_bret": [
+      "17",
+      "31"
+    ],
+    "gangs_robberies_radio": [
+      "18"
+    ],
+    "records_stats": [
+      "20"
+    ],
+    "gym_player_news": [
+      "21"
+    ],
+    "outfits_tattoos": [
+      "22"
+    ],
+    "challenges_cheats": [
+      "23"
+    ],
+    "fog": [
+      "24"
+    ],
+    "inventory": [
+      "25"
+    ],
+    "social_story_heist": [
+      "26",
+      "31"
+    ],
+    "money": [
+      "27"
+    ],
+    "fishing": [
+      "28"
+    ],
+    "misc_apply": [
+      "29"
+    ],
+    "reproduce": [
+      "30",
+      "01"
+    ],
+    "sample_save": [
+      "sample-save/SARC0000"
+    ]
+  },
+  "apply_modules": 55,
+  "generated_json_count": 163,
+  "chapters_md": 33,
+  "needs_translation": 119,
+  "sample_sarc": "notes/save-library/sample-save/SARC0000"
+}

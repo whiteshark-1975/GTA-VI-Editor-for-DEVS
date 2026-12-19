@@ -1,0 +1,23 @@
+{
+  "source": "engine/app.py STATE",
+  "count": 17,
+  "data": {
+    "console": null,
+    "paired": false,
+    "pairingStatus": "unpaired",
+    "session": null,
+    "user": null,
+    "entryId": null,
+    "title": null,
+    "fileCount": 0,
+    "slots": [],
+    "skipped": [],
+    "users": [],
+    "readyToUpload": false,
+    "network": null,
+    "reuseSummary": null,
+    "platform": null,
+    "encrypted": null,
+    "titleCopy": null
+  }
+}

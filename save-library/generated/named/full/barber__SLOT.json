@@ -1,0 +1,10 @@
+{
+  "source": "engine/barber.py SLOT",
+  "count": 4,
+  "data": {
+    "style": 1746169791,
+    "colour": 3291007269,
+    "beard": 518959704,
+    "beardColour": 273537802
+  }
+}

@@ -1,0 +1,2118 @@
+{
+  "source": "engine/sidemissionsdata.py TASKS",
+  "count": 264,
+  "data": {
+    "028f9e1c": {
+      "title": "Brother to Brother",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 4
+    },
+    "02905077": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "03254783": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "03cdad54": {
+      "title": "Thrillbillies",
+      "type": 3,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "03e164e7": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "05e84bf3": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "07acfa38": {
+      "title": "AudaCity Stunts: Downtown",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "091ae05f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "097c1c6b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "098d243f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "0a446cf9": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "0ac6ee7f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "0ad0eaab": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "0ae48390": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "0d1f3bb2": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "0eefd7ab": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "0fec2270": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "0ff67528": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "1138ca67": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "11609837": {
+      "title": "Spin on This",
+      "type": 3,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "174e9b2c": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 5
+    },
+    "19a16c3e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 4
+    },
+    "1a132d06": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 8
+    },
+    "1b32e06f": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "1bb53970": {
+      "title": "Save for the Future",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 6
+    },
+    "1c4349ab": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "1e386bf3": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 7
+    },
+    "2007429b": {
+      "title": "Collect your '55 Vapid Stanier",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "209c39e5": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "21069d86": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "217ef147": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "2227ebc8": {
+      "title": "Join Lucia at the Gym",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 1
+    },
+    "2590efe8": {
+      "title": "Collect your Dominator Buggy",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 5
+    },
+    "289fcf0e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "290e33a6": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "2a08cd77": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "2d34b0c8": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "2e0fed44": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "2e23d67a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "2e5ff1f3": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "30d513e9": {
+      "title": "Pick Up Groceries",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 9
+    },
+    "31263507": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "33049e46": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 4,
+      "players": 2
+    },
+    "33ff3889": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "381a4ecf": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 2,
+      "players": 5
+    },
+    "3ab5a176": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "3b109e57": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "3d64d46a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "3d8b5d44": {
+      "title": "Bumper to Bumper",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "40253df7": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "408331e8": {
+      "title": "The Impaler",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 3
+    },
+    "44531107": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "449725be": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": false,
+      "chapter": 1,
+      "players": 9
+    },
+    "45376922": {
+      "title": "Aerial Application",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 1
+    },
+    "45a85dea": {
+      "title": "The AudaCity",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "45d4c7e1": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "46951099": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "4705fc2b": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "47dc640a": {
+      "title": "Join a Street Race",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "480b310b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "4929db58": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "4a4d3b03": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 4
+    },
+    "4ac3eb03": {
+      "title": "The Last Mile: Passing the Torch",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 6
+    },
+    "4c7df6fd": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "4d41c9ff": {
+      "title": "Collect Felipe's Gift",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 1
+    },
+    "4ff06eed": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "50c7efbc": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 7
+    },
+    "50f6730a": {
+      "title": "Risen From the Ashes",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "52c636b8": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "5388ced9": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "55224cae": {
+      "title": "Get the Chop",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 7
+    },
+    "5683b21c": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "56b7e1ba": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "56fa677a": {
+      "title": "That's Where The Money Is...",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 7
+    },
+    "57079dae": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "570aea4d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "57b4d816": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "583727df": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "58ccf915": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "599547a1": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "5a2b9258": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "5a4f945e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "5b0fb82f": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 2
+    },
+    "5bcc93ee": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "5c964afd": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 7
+    },
+    "5cdf28ed": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "5cfad5eb": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "5dcd3cd3": {
+      "title": "Dre'Quan's Gift",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 6
+    },
+    "5e0d9ae1": {
+      "title": "Help Lucia at the Old Hotel",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 1
+    },
+    "5e11feed": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 2,
+      "players": 8
+    },
+    "5e14f15d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "5e20ff85": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "5efd1f79": {
+      "title": "Hometown Heroes",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 3
+    },
+    "5f2ef18a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 1
+    },
+    "5fba7155": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "6066fa13": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "60a1ba5e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "610ac10e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 6
+    },
+    "612225c1": {
+      "title": "Catching a Whale",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "64048fc1": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "64715a0e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "6494f783": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "64957eea": {
+      "title": "Keepsake",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 8
+    },
+    "64c2deb8": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "65531245": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": false,
+      "chapter": 5,
+      "players": 5
+    },
+    "6599a934": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "666760c3": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 7
+    },
+    "66e63152": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "69804b7d": {
+      "title": "Delivery Day",
+      "type": 3,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "6f54bf34": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 7
+    },
+    "6fd436c1": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "71fc5129": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "72acea45": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 7
+    },
+    "72e6111f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "7304820e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "73179d99": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "74ed2fe5": {
+      "title": "The Last Mile: Over and Out",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "779dd79b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 7
+    },
+    "78acbaf5": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "78bbbfa1": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "795a52f3": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 7
+    },
+    "79e44764": {
+      "title": "Find the Lost Drugs",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 9
+    },
+    "7ad3b9c8": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "7b152b0e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "7e622a74": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "8037df2a": {
+      "title": "Hazardous Materials",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "822e57a2": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 4,
+      "players": 5
+    },
+    "8286bde8": {
+      "title": "Treasure Hunter - Rivals",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "83598d66": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 4
+    },
+    "836a10e6": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "845ad609": {
+      "title": "Mall Rats",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "8565561c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "86e4d4e8": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 4
+    },
+    "8729196d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "873335fd": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 4,
+      "players": 2
+    },
+    "88632bb4": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "88ad3c46": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "8913a1db": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 7
+    },
+    "897e7590": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 4,
+      "players": 7
+    },
+    "8acced29": {
+      "title": "Maritime Disputes",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "8b8f432d": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "8bc5133b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 4,
+      "players": 5
+    },
+    "8c9379f4": {
+      "title": "Collect your Venturas BLVD Elegy",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "8cfa0575": {
+      "title": "Explore Capri Together",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "8d124c2a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "8d14cfe4": {
+      "title": "The Last Mile: Stormy Weather",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "8da04fdf": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 4
+    },
+    "8eac8c4d": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "8ee40b3d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "8f059c6c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "8f5d7f92": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "900bf652": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "90622fbc": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "9112e319": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "916b0d74": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "91c2cad4": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "92cecf8d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "94e786df": {
+      "title": "Twist Wrist, Smash, Grab",
+      "type": 3,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "95463fc5": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "9549652c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "96765f4b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "98e8a73a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "99028af8": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "9d73bcef": {
+      "title": "Save for the Future",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 6
+    },
+    "9f66e473": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "a1eb7c68": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "a21f22b2": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "a3bc7019": {
+      "title": "Veteran Hunted",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "a486f097": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "a730a754": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "a9bedeed": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "ab1b9db3": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "abd9a24f": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 2,
+      "players": 4
+    },
+    "ac68011a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "ad8c8a22": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "ae396d9d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "aeb2b8db": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "aeea021d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "b032b1ad": {
+      "title": "Aerial Application",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "b16a68e5": {
+      "title": "Puff Puff Pass",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 4
+    },
+    "b2a9a1a6": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "b2ad7e36": {
+      "title": "Recover Stashed Cocaine",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 9
+    },
+    "b341c48b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "b3b6405f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "b71da82f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "b8ac868a": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "b9c704b2": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "ba09494d": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "bb0ffb33": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 1
+    },
+    "c1805a52": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 4,
+      "players": 5
+    },
+    "c1c831b6": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "c2343101": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "c51d119d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "c638c4cf": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "c655f1b7": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 2,
+      "players": 7
+    },
+    "c6a4785b": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "c7a4a8c4": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 2,
+      "players": 7
+    },
+    "c7f145b7": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "c8ba9f48": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "c91f1802": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "c947d8fb": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "c9b60901": {
+      "title": "Non-Disclosure Agreement",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "caa30a1e": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "cb5f0cbb": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "cbc12cb3": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "cc05398b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "cc55096c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "cd211559": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 6
+    },
+    "cef46b49": {
+      "title": "Read the Label",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 4
+    },
+    "cefc4c5f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "cf994383": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "d06a1205": {
+      "title": "PEACH!",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 5
+    },
+    "d1d619dd": {
+      "title": "Buddy...?",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "d271b609": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "d313bfa1": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "d5836920": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "d5dace3b": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "d6626766": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "d6b633ab": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "d6fcdb62": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "d96bef2a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "da52f942": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "daf120c1": {
+      "title": "AudaCity Stunts: VCIA",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "dd3cb651": {
+      "title": "Go Home and Sleep",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 4
+    },
+    "dfa27b73": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 2,
+      "players": 8
+    },
+    "dfdfe85f": {
+      "title": "Sisters of the Sea",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "e01768b1": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "e144e151": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "e2665bed": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 7
+    },
+    "e295b9c3": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "e33d3464": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "e344a48c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "e39be3a9": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "e3a0dd4c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "e3d0f7e5": {
+      "title": "¡Dale Mamba!",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 7
+    },
+    "e48d057c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "e4ef6e2f": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 3
+    },
+    "e6a95b8d": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "e6f825a6": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 4
+    },
+    "e77dd015": {
+      "title": "If the Clothes Fit",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 9
+    },
+    "e80be548": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "e88f1c14": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "e8e69f02": {
+      "title": "Mansion Thrax",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "e97d8b07": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "e9ced5a4": {
+      "title": "Save for the Future",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 7
+    },
+    "ea2ff965": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "ebc96712": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "ec6ad8fd": {
+      "title": null,
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 1
+    },
+    "ed1441f7": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "ee5fe964": {
+      "title": "The Last Mile: Hostile Takeover",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "f02a3848": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "f0399f7a": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "f10c61e4": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 4,
+      "players": 4
+    },
+    "f2045e41": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 3
+    },
+    "f2476212": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 2
+    },
+    "f51ef13e": {
+      "title": "Flowers For a Lady",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 1,
+      "players": 8
+    },
+    "f618ee38": {
+      "title": "Save for the Future",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 3,
+      "players": 8
+    },
+    "f71397dc": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 5
+    },
+    "f77b801c": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 3,
+      "players": 3
+    },
+    "f7806a93": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 9
+    },
+    "fc713ce7": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 5
+    },
+    "fe519aab": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 1,
+      "players": 6
+    },
+    "ff4b8007": {
+      "title": null,
+      "type": 2,
+      "objective": true,
+      "map": true,
+      "chapter": 5,
+      "players": 4
+    },
+    "ff9d7107": {
+      "title": "It's a Date!",
+      "type": 2,
+      "objective": false,
+      "map": true,
+      "chapter": 4,
+      "players": 7
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source": "engine/tasks.py STORY_TITLES",
+  "count": 20,
+  "data": {
+    "cc9c15c2": "Behind on Payments",
+    "489055b6": "Blood Sweat and Gear",
+    "23bf8778": "Checking Out",
+    "e5a812fe": "Coming Home",
+    "d30cf4ae": "Crosstown Traffic",
+    "0094c57a": "Donnie's Drop",
+    "eab842ac": "Donnie's Drop",
+    "3aa96629": "Down to Earth",
+    "3ad0562c": "Dubious Provenance",
+    "c90e04b5": "Dubious Provenance",
+    "af46f8c6": "Fully Catered",
+    "5cb7db5c": "Gear Up",
+    "d244cb70": "Just a Scratch",
+    "e48c934a": "Just a Scratch",
+    "98c85f2a": "Prologue",
+    "9530ab91": "The End of the Road",
+    "96f9a142": "The End of the Road",
+    "9fd04b65": "The End of the Road",
+    "bbbbebf6": "Tourist Trap",
+    "360a9f27": "VCIA Takedown"
+  }
+}

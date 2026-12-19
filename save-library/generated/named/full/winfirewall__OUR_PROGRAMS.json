@@ -1,0 +1,9 @@
+{
+  "source": "engine/winfirewall.py OUR_PROGRAMS",
+  "count": 3,
+  "data": [
+    "python.exe",
+    "pythonw.exe",
+    "savegarage.exe"
+  ]
+}

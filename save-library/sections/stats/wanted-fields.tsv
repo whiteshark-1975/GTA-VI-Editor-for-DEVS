@@ -1,0 +1,259 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+stats/wanted		1 star · Died or busted	Jason	0x25350e5c	Jason	0xecd8759c	diedorbustedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Died or busted	Lucia	0xb3634b85	Lucia	0xecd8759c	diedorbustedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Died or busted	Total	0x5b5eeffe	Total	0xecd8759c	diedorbustedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Evaded	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Evaded	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Evaded	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Longest time wanted	Jason	0x25350e5c	Jason	0xa34c03a5	longesttimeinwantedlevel	0xd52465d7	level1	int64	ms	wanted_stat	Control
+stats/wanted		1 star · Longest time wanted	Lucia	0xb3634b85	Lucia	0xa34c03a5	longesttimeinwantedlevel	0xd52465d7	level1	int64	ms	wanted_stat	Control
+stats/wanted		1 star · Longest time wanted	Total	0x5b5eeffe	Total	0xa34c03a5	longesttimeinwantedlevel	0xd52465d7	level1	int64	ms	wanted_stat	Control
+stats/wanted		1 star · Reached	Jason	0x25350e5c	Jason	0xf0be0038	reachedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Reached	Lucia	0xb3634b85	Lucia	0xf0be0038	reachedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Reached	Total	0x5b5eeffe	Total	0xf0be0038	reachedwantedlevel	0xd52465d7	level1	int32		wanted_stat	Control
+stats/wanted		1 star · Time wanted	Jason	0x25350e5c	Jason	0x4771a1ee	timeinwantedlevel	0xd52465d7	level1	int64	ms	wanted_stat	Control
+stats/wanted		1 star · Time wanted	Lucia	0xb3634b85	Lucia	0x4771a1ee	timeinwantedlevel	0xd52465d7	level1	int64	ms	wanted_stat	Control
+stats/wanted		1 star · Time wanted	Total	0x5b5eeffe	Total	0x4771a1ee	timeinwantedlevel	0xd52465d7	level1	int64	ms	wanted_stat	Control
+stats/wanted		2 stars · Died or busted	Jason	0x25350e5c	Jason	0xecd8759c	diedorbustedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Died or busted	Lucia	0xb3634b85	Lucia	0xecd8759c	diedorbustedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Died or busted	Total	0x5b5eeffe	Total	0xecd8759c	diedorbustedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Evaded	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Evaded	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Evaded	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Longest time wanted	Jason	0x25350e5c	Jason	0xa34c03a5	longesttimeinwantedlevel	0x0655c839	level2	int64	ms	wanted_stat	Control
+stats/wanted		2 stars · Longest time wanted	Lucia	0xb3634b85	Lucia	0xa34c03a5	longesttimeinwantedlevel	0x0655c839	level2	int64	ms	wanted_stat	Control
+stats/wanted		2 stars · Longest time wanted	Total	0x5b5eeffe	Total	0xa34c03a5	longesttimeinwantedlevel	0x0655c839	level2	int64	ms	wanted_stat	Control
+stats/wanted		2 stars · Reached	Jason	0x25350e5c	Jason	0xf0be0038	reachedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Reached	Lucia	0xb3634b85	Lucia	0xf0be0038	reachedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Reached	Total	0x5b5eeffe	Total	0xf0be0038	reachedwantedlevel	0x0655c839	level2	int32		wanted_stat	Control
+stats/wanted		2 stars · Time wanted	Jason	0x25350e5c	Jason	0x4771a1ee	timeinwantedlevel	0x0655c839	level2	int64	ms	wanted_stat	Control
+stats/wanted		2 stars · Time wanted	Lucia	0xb3634b85	Lucia	0x4771a1ee	timeinwantedlevel	0x0655c839	level2	int64	ms	wanted_stat	Control
+stats/wanted		2 stars · Time wanted	Total	0x5b5eeffe	Total	0x4771a1ee	timeinwantedlevel	0x0655c839	level2	int64	ms	wanted_stat	Control
+stats/wanted		3 stars · Died or busted	Jason	0x25350e5c	Jason	0xecd8759c	diedorbustedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Died or busted	Lucia	0xb3634b85	Lucia	0xecd8759c	diedorbustedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Died or busted	Total	0x5b5eeffe	Total	0xecd8759c	diedorbustedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Evaded	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Evaded	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Evaded	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Longest time wanted	Jason	0x25350e5c	Jason	0xa34c03a5	longesttimeinwantedlevel	0xb87eac8c	level3	int64	ms	wanted_stat	Control
+stats/wanted		3 stars · Longest time wanted	Lucia	0xb3634b85	Lucia	0xa34c03a5	longesttimeinwantedlevel	0xb87eac8c	level3	int64	ms	wanted_stat	Control
+stats/wanted		3 stars · Longest time wanted	Total	0x5b5eeffe	Total	0xa34c03a5	longesttimeinwantedlevel	0xb87eac8c	level3	int64	ms	wanted_stat	Control
+stats/wanted		3 stars · Reached	Jason	0x25350e5c	Jason	0xf0be0038	reachedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Reached	Lucia	0xb3634b85	Lucia	0xf0be0038	reachedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Reached	Total	0x5b5eeffe	Total	0xf0be0038	reachedwantedlevel	0xb87eac8c	level3	int32		wanted_stat	Control
+stats/wanted		3 stars · Time wanted	Jason	0x25350e5c	Jason	0x4771a1ee	timeinwantedlevel	0xb87eac8c	level3	int64	ms	wanted_stat	Control
+stats/wanted		3 stars · Time wanted	Lucia	0xb3634b85	Lucia	0x4771a1ee	timeinwantedlevel	0xb87eac8c	level3	int64	ms	wanted_stat	Control
+stats/wanted		3 stars · Time wanted	Total	0x5b5eeffe	Total	0x4771a1ee	timeinwantedlevel	0xb87eac8c	level3	int64	ms	wanted_stat	Control
+stats/wanted		4 stars · Died or busted	Jason	0x25350e5c	Jason	0xecd8759c	diedorbustedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Died or busted	Lucia	0xb3634b85	Lucia	0xecd8759c	diedorbustedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Died or busted	Total	0x5b5eeffe	Total	0xecd8759c	diedorbustedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Evaded	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Evaded	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Evaded	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Longest time wanted	Jason	0x25350e5c	Jason	0xa34c03a5	longesttimeinwantedlevel	0x7e12b7b1	level4	int64	ms	wanted_stat	Control
+stats/wanted		4 stars · Longest time wanted	Lucia	0xb3634b85	Lucia	0xa34c03a5	longesttimeinwantedlevel	0x7e12b7b1	level4	int64	ms	wanted_stat	Control
+stats/wanted		4 stars · Longest time wanted	Total	0x5b5eeffe	Total	0xa34c03a5	longesttimeinwantedlevel	0x7e12b7b1	level4	int64	ms	wanted_stat	Control
+stats/wanted		4 stars · Reached	Jason	0x25350e5c	Jason	0xf0be0038	reachedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Reached	Lucia	0xb3634b85	Lucia	0xf0be0038	reachedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Reached	Total	0x5b5eeffe	Total	0xf0be0038	reachedwantedlevel	0x7e12b7b1	level4	int32		wanted_stat	Control
+stats/wanted		4 stars · Time wanted	Jason	0x25350e5c	Jason	0x4771a1ee	timeinwantedlevel	0x7e12b7b1	level4	int64	ms	wanted_stat	Control
+stats/wanted		4 stars · Time wanted	Lucia	0xb3634b85	Lucia	0x4771a1ee	timeinwantedlevel	0x7e12b7b1	level4	int64	ms	wanted_stat	Control
+stats/wanted		4 stars · Time wanted	Total	0x5b5eeffe	Total	0x4771a1ee	timeinwantedlevel	0x7e12b7b1	level4	int64	ms	wanted_stat	Control
+stats/wanted		5 stars · Died or busted	Jason	0x25350e5c	Jason	0xecd8759c	diedorbustedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Died or busted	Lucia	0xb3634b85	Lucia	0xecd8759c	diedorbustedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Died or busted	Total	0x5b5eeffe	Total	0xecd8759c	diedorbustedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Evaded	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Evaded	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Evaded	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Longest time wanted	Jason	0x25350e5c	Jason	0xa34c03a5	longesttimeinwantedlevel	0x66a188cf	level5	int64	ms	wanted_stat	Control
+stats/wanted		5 stars · Longest time wanted	Lucia	0xb3634b85	Lucia	0xa34c03a5	longesttimeinwantedlevel	0x66a188cf	level5	int64	ms	wanted_stat	Control
+stats/wanted		5 stars · Longest time wanted	Total	0x5b5eeffe	Total	0xa34c03a5	longesttimeinwantedlevel	0x66a188cf	level5	int64	ms	wanted_stat	Control
+stats/wanted		5 stars · Reached	Jason	0x25350e5c	Jason	0xf0be0038	reachedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Reached	Lucia	0xb3634b85	Lucia	0xf0be0038	reachedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Reached	Total	0x5b5eeffe	Total	0xf0be0038	reachedwantedlevel	0x66a188cf	level5	int32		wanted_stat	Control
+stats/wanted		5 stars · Time wanted	Jason	0x25350e5c	Jason	0x4771a1ee	timeinwantedlevel	0x66a188cf	level5	int64	ms	wanted_stat	Control
+stats/wanted		5 stars · Time wanted	Lucia	0xb3634b85	Lucia	0x4771a1ee	timeinwantedlevel	0x66a188cf	level5	int64	ms	wanted_stat	Control
+stats/wanted		5 stars · Time wanted	Total	0x5b5eeffe	Total	0x4771a1ee	timeinwantedlevel	0x66a188cf	level5	int64	ms	wanted_stat	Control
+stats/wanted		6 stars · Died or busted	Jason	0x25350e5c	Jason	0xecd8759c	diedorbustedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Died or busted	Lucia	0xb3634b85	Lucia	0xecd8759c	diedorbustedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Died or busted	Total	0x5b5eeffe	Total	0xecd8759c	diedorbustedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Evaded	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Evaded	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Evaded	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Longest time wanted	Jason	0x25350e5c	Jason	0xa34c03a5	longesttimeinwantedlevel	0xe067fc5a	level6	int64	ms	wanted_stat	Control
+stats/wanted		6 stars · Longest time wanted	Lucia	0xb3634b85	Lucia	0xa34c03a5	longesttimeinwantedlevel	0xe067fc5a	level6	int64	ms	wanted_stat	Control
+stats/wanted		6 stars · Longest time wanted	Total	0x5b5eeffe	Total	0xa34c03a5	longesttimeinwantedlevel	0xe067fc5a	level6	int64	ms	wanted_stat	Control
+stats/wanted		6 stars · Reached	Jason	0x25350e5c	Jason	0xf0be0038	reachedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Reached	Lucia	0xb3634b85	Lucia	0xf0be0038	reachedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Reached	Total	0x5b5eeffe	Total	0xf0be0038	reachedwantedlevel	0xe067fc5a	level6	int32		wanted_stat	Control
+stats/wanted		6 stars · Time wanted	Jason	0x25350e5c	Jason	0x4771a1ee	timeinwantedlevel	0xe067fc5a	level6	int64	ms	wanted_stat	Control
+stats/wanted		6 stars · Time wanted	Lucia	0xb3634b85	Lucia	0x4771a1ee	timeinwantedlevel	0xe067fc5a	level6	int64	ms	wanted_stat	Control
+stats/wanted		6 stars · Time wanted	Total	0x5b5eeffe	Total	0x4771a1ee	timeinwantedlevel	0xe067fc5a	level6	int64	ms	wanted_stat	Control
+stats/wanted		Any level · Died or busted	Jason	0x25350e5c	Jason	0xecd8759c	diedorbustedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Died or busted	Lucia	0xb3634b85	Lucia	0xecd8759c	diedorbustedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Died or busted	Total	0x5b5eeffe	Total	0xecd8759c	diedorbustedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Longest time wanted	Jason	0x25350e5c	Jason	0xa34c03a5	longesttimeinwantedlevel	0xdf3407b5	any	int64	ms	wanted_stat	Control
+stats/wanted		Any level · Longest time wanted	Lucia	0xb3634b85	Lucia	0xa34c03a5	longesttimeinwantedlevel	0xdf3407b5	any	int64	ms	wanted_stat	Control
+stats/wanted		Any level · Longest time wanted	Total	0x5b5eeffe	Total	0xa34c03a5	longesttimeinwantedlevel	0xdf3407b5	any	int64	ms	wanted_stat	Control
+stats/wanted		Any level · Stars gained	Jason	0x25350e5c	Jason	0xf0be0038	reachedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Stars gained	Lucia	0xb3634b85	Lucia	0xf0be0038	reachedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Stars gained	Total	0x5b5eeffe	Total	0xf0be0038	reachedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Stars lost	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Stars lost	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Stars lost	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0xdf3407b5	any	int32		wanted_stat	Control
+stats/wanted		Any level · Time wanted	Jason	0x25350e5c	Jason	0x4771a1ee	timeinwantedlevel	0xdf3407b5	any	int64	ms	wanted_stat	Control
+stats/wanted		Any level · Time wanted	Lucia	0xb3634b85	Lucia	0x4771a1ee	timeinwantedlevel	0xdf3407b5	any	int64	ms	wanted_stat	Control
+stats/wanted		Any level · Time wanted	Total	0x5b5eeffe	Total	0x4771a1ee	timeinwantedlevel	0xdf3407b5	any	int64	ms	wanted_stat	Control
+stats/wanted		Crime · ATM robbery	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x84386a09	atmrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · ATM robbery	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x84386a09	atmrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · ATM robbery	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x84386a09	atmrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Accomplice	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x09cae121	accomplice	int32		wanted_stat	Control
+stats/wanted		Crime · Accomplice	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x09cae121	accomplice	int32		wanted_stat	Control
+stats/wanted		Crime · Accomplice	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x09cae121	accomplice	int32		wanted_stat	Control
+stats/wanted		Crime · Assault	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x4929d77a	assault	int32		wanted_stat	Control
+stats/wanted		Crime · Assault	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x4929d77a	assault	int32		wanted_stat	Control
+stats/wanted		Crime · Assault	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x4929d77a	assault	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on an animal	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x8ce68c05	assaultanimal	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on an animal	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x8ce68c05	assaultanimal	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on an animal	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x8ce68c05	assaultanimal	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xdd4d4560	assaultlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xdd4d4560	assaultlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xdd4d4560	assaultlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on livestock	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xe9ebda3a	assaultlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on livestock	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xe9ebda3a	assaultlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Assault on livestock	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xe9ebda3a	assaultlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Attempted murder	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x09d98be5	attemptedmurder	int32		wanted_stat	Control
+stats/wanted		Crime · Attempted murder	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x09d98be5	attemptedmurder	int32		wanted_stat	Control
+stats/wanted		Crime · Attempted murder	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x09d98be5	attemptedmurder	int32		wanted_stat	Control
+stats/wanted		Crime · Attempted murder of law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xae223c89	attemptedmurderlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Attempted murder of law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xae223c89	attemptedmurderlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Attempted murder of law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xae223c89	attemptedmurderlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Bank robbery	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xff8e60ab	bankrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Bank robbery	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xff8e60ab	bankrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Bank robbery	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xff8e60ab	bankrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Burglary	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xb07acd63	burglary	int32		wanted_stat	Control
+stats/wanted		Crime · Burglary	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xb07acd63	burglary	int32		wanted_stat	Control
+stats/wanted		Crime · Burglary	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xb07acd63	burglary	int32		wanted_stat	Control
+stats/wanted		Crime · Dangerous driving	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x7a5c1352	dangerousdriving	int32		wanted_stat	Control
+stats/wanted		Crime · Dangerous driving	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x7a5c1352	dangerousdriving	int32		wanted_stat	Control
+stats/wanted		Crime · Dangerous driving	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x7a5c1352	dangerousdriving	int32		wanted_stat	Control
+stats/wanted		Crime · Destruction of a law enforcement vehicle	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x8b5bea39	vehicledestructionlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Destruction of a law enforcement vehicle	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x8b5bea39	vehicledestructionlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Destruction of a law enforcement vehicle	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x8b5bea39	vehicledestructionlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Drug abuse	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x1cd62f51	drugabuse	int32		wanted_stat	Control
+stats/wanted		Crime · Drug abuse	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x1cd62f51	drugabuse	int32		wanted_stat	Control
+stats/wanted		Crime · Drug abuse	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x1cd62f51	drugabuse	int32		wanted_stat	Control
+stats/wanted		Crime · Explosion	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xdd91088f	explosion	int32		wanted_stat	Control
+stats/wanted		Crime · Explosion	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xdd91088f	explosion	int32		wanted_stat	Control
+stats/wanted		Crime · Explosion	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xdd91088f	explosion	int32		wanted_stat	Control
+stats/wanted		Crime · Failure to comply	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x85fffaa9	failuretocomply	int32		wanted_stat	Control
+stats/wanted		Crime · Failure to comply	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x85fffaa9	failuretocomply	int32		wanted_stat	Control
+stats/wanted		Crime · Failure to comply	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x85fffaa9	failuretocomply	int32		wanted_stat	Control
+stats/wanted		Crime · Grave robbery	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x695c8ff3	graverobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Grave robbery	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x695c8ff3	graverobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Grave robbery	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x695c8ff3	graverobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Hit and run	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x17e681dd	hitandrun	int32		wanted_stat	Control
+stats/wanted		Crime · Hit and run	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x17e681dd	hitandrun	int32		wanted_stat	Control
+stats/wanted		Crime · Hit and run	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x17e681dd	hitandrun	int32		wanted_stat	Control
+stats/wanted		Crime · Horse theft	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xf88371ba	thefthorse	int32		wanted_stat	Control
+stats/wanted		Crime · Horse theft	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xf88371ba	thefthorse	int32		wanted_stat	Control
+stats/wanted		Crime · Horse theft	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xf88371ba	thefthorse	int32		wanted_stat	Control
+stats/wanted		Crime · Intimidation	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x43ac174c	intimidation	int32		wanted_stat	Control
+stats/wanted		Crime · Intimidation	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x43ac174c	intimidation	int32		wanted_stat	Control
+stats/wanted		Crime · Intimidation	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x43ac174c	intimidation	int32		wanted_stat	Control
+stats/wanted		Crime · Jailbreak	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x8f99cf4c	jailbreak	int32		wanted_stat	Control
+stats/wanted		Crime · Jailbreak	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x8f99cf4c	jailbreak	int32		wanted_stat	Control
+stats/wanted		Crime · Jailbreak	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x8f99cf4c	jailbreak	int32		wanted_stat	Control
+stats/wanted		Crime · Kidnapping	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xcf0f9a94	kidnapping	int32		wanted_stat	Control
+stats/wanted		Crime · Kidnapping	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xcf0f9a94	kidnapping	int32		wanted_stat	Control
+stats/wanted		Crime · Kidnapping	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xcf0f9a94	kidnapping	int32		wanted_stat	Control
+stats/wanted		Crime · Kidnapping of law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xcafd1b97	kidnappinglaw	int32		wanted_stat	Control
+stats/wanted		Crime · Kidnapping of law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xcafd1b97	kidnappinglaw	int32		wanted_stat	Control
+stats/wanted		Crime · Kidnapping of law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xcafd1b97	kidnappinglaw	int32		wanted_stat	Control
+stats/wanted		Crime · Livestock theft	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xddad05ff	theftlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Livestock theft	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xddad05ff	theftlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Livestock theft	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xddad05ff	theftlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Looting	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xd4c63c5c	looting	int32		wanted_stat	Control
+stats/wanted		Crime · Looting	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xd4c63c5c	looting	int32		wanted_stat	Control
+stats/wanted		Crime · Looting	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xd4c63c5c	looting	int32		wanted_stat	Control
+stats/wanted		Crime · Murder	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x2a1d4bf0	murder	int32		wanted_stat	Control
+stats/wanted		Crime · Murder	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x2a1d4bf0	murder	int32		wanted_stat	Control
+stats/wanted		Crime · Murder	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x2a1d4bf0	murder	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of an animal	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x66a074ff	murderanimal	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of an animal	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x66a074ff	murderanimal	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of an animal	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x66a074ff	murderanimal	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xc287a3e0	murderlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xc287a3e0	murderlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xc287a3e0	murderlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of livestock	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x0daecdf6	murderlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of livestock	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x0daecdf6	murderlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Murder of livestock	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x0daecdf6	murderlivestock	int32		wanted_stat	Control
+stats/wanted		Crime · Partner decoy	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x4f233feb	partnerdecoy	int32		wanted_stat	Control
+stats/wanted		Crime · Partner decoy	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x4f233feb	partnerdecoy	int32		wanted_stat	Control
+stats/wanted		Crime · Partner decoy	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x4f233feb	partnerdecoy	int32		wanted_stat	Control
+stats/wanted		Crime · Rampage	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x99be14c5	rampage	int32		wanted_stat	Control
+stats/wanted		Crime · Rampage	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x99be14c5	rampage	int32		wanted_stat	Control
+stats/wanted		Crime · Rampage	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x99be14c5	rampage	int32		wanted_stat	Control
+stats/wanted		Crime · Rampage against law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x53a48be2	rampagelaw	int32		wanted_stat	Control
+stats/wanted		Crime · Rampage against law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x53a48be2	rampagelaw	int32		wanted_stat	Control
+stats/wanted		Crime · Rampage against law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x53a48be2	rampagelaw	int32		wanted_stat	Control
+stats/wanted		Crime · Resisting arrest	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x433e0e33	resistarrest	int32		wanted_stat	Control
+stats/wanted		Crime · Resisting arrest	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x433e0e33	resistarrest	int32		wanted_stat	Control
+stats/wanted		Crime · Resisting arrest	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x433e0e33	resistarrest	int32		wanted_stat	Control
+stats/wanted		Crime · Robbery	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xc44a908a	robbery	int32		wanted_stat	Control
+stats/wanted		Crime · Robbery	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xc44a908a	robbery	int32		wanted_stat	Control
+stats/wanted		Crime · Robbery	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xc44a908a	robbery	int32		wanted_stat	Control
+stats/wanted		Crime · Stolen goods	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x76247d46	stolengoods	int32		wanted_stat	Control
+stats/wanted		Crime · Stolen goods	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x76247d46	stolengoods	int32		wanted_stat	Control
+stats/wanted		Crime · Stolen goods	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x76247d46	stolengoods	int32		wanted_stat	Control
+stats/wanted		Crime · Theft	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x65d2641d	theft	int32		wanted_stat	Control
+stats/wanted		Crime · Theft	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x65d2641d	theft	int32		wanted_stat	Control
+stats/wanted		Crime · Theft	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x65d2641d	theft	int32		wanted_stat	Control
+stats/wanted		Crime · Threatening	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x608654e8	threaten	int32		wanted_stat	Control
+stats/wanted		Crime · Threatening	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x608654e8	threaten	int32		wanted_stat	Control
+stats/wanted		Crime · Threatening	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x608654e8	threaten	int32		wanted_stat	Control
+stats/wanted		Crime · Threatening law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x5fc15014	threatenlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Threatening law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x5fc15014	threatenlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Threatening law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x5fc15014	threatenlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Total reported	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xc06bbbd7	totalreported	int32		wanted_stat	Control
+stats/wanted		Crime · Total reported	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xc06bbbd7	totalreported	int32		wanted_stat	Control
+stats/wanted		Crime · Total reported	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xc06bbbd7	totalreported	int32		wanted_stat	Control
+stats/wanted		Crime · Train robbery	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x7b90b7d3	trainrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Train robbery	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x7b90b7d3	trainrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Train robbery	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x7b90b7d3	trainrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Trespassing	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x41aac99d	trespass	int32		wanted_stat	Control
+stats/wanted		Crime · Trespassing	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x41aac99d	trespass	int32		wanted_stat	Control
+stats/wanted		Crime · Trespassing	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x41aac99d	trespass	int32		wanted_stat	Control
+stats/wanted		Crime · Unarmed assault	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xdb18c40e	unarmedassault	int32		wanted_stat	Control
+stats/wanted		Crime · Unarmed assault	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xdb18c40e	unarmedassault	int32		wanted_stat	Control
+stats/wanted		Crime · Unarmed assault	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xdb18c40e	unarmedassault	int32		wanted_stat	Control
+stats/wanted		Crime · Unarmed assault on law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xb4d61b2c	unarmedassaultlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Unarmed assault on law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xb4d61b2c	unarmedassaultlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Unarmed assault on law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xb4d61b2c	unarmedassaultlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Unpaid toll	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x823b6f26	unpaidtoll	int32		wanted_stat	Control
+stats/wanted		Crime · Unpaid toll	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x823b6f26	unpaidtoll	int32		wanted_stat	Control
+stats/wanted		Crime · Unpaid toll	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x823b6f26	unpaidtoll	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x0f00bc17	vandalism	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x0f00bc17	vandalism	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x0f00bc17	vandalism	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism against law enforcement	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x0c4f9f31	vandalismlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism against law enforcement	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x0c4f9f31	vandalismlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism against law enforcement	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x0c4f9f31	vandalismlaw	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism of a law enforcement vehicle	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xad1ac468	vandalismvehiclelaw	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism of a law enforcement vehicle	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xad1ac468	vandalismvehiclelaw	int32		wanted_stat	Control
+stats/wanted		Crime · Vandalism of a law enforcement vehicle	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xad1ac468	vandalismvehiclelaw	int32		wanted_stat	Control
+stats/wanted		Crime · Vault robbery	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xdac1fba7	vaultrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Vault robbery	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xdac1fba7	vaultrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Vault robbery	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xdac1fba7	vaultrobbery	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle destruction	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x2580047f	vehicledestruction	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle destruction	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x2580047f	vehicledestruction	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle destruction	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x2580047f	vehicledestruction	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle theft	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x92858a5c	theftvehicle	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle theft	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x92858a5c	theftvehicle	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle theft	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x92858a5c	theftvehicle	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle vandalism	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0xa8f8ebf4	vandalismvehicle	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle vandalism	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0xa8f8ebf4	vandalismvehicle	int32		wanted_stat	Control
+stats/wanted		Crime · Vehicle vandalism	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0xa8f8ebf4	vandalismvehicle	int32		wanted_stat	Control
+stats/wanted		Crime · Weapon possession	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x4903aaf2	weaponpossession	int32		wanted_stat	Control
+stats/wanted		Crime · Weapon possession	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x4903aaf2	weaponpossession	int32		wanted_stat	Control
+stats/wanted		Crime · Weapon possession	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x4903aaf2	weaponpossession	int32		wanted_stat	Control

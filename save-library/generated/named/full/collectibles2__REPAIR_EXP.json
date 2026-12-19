@@ -1,0 +1,11 @@
+{
+  "source": "engine/collectibles2.py REPAIR_EXP",
+  "count": 5,
+  "data": {
+    "wyman_shells": "wymanshells",
+    "hideout_watches": "hideoutwatches",
+    "cards_back": "cardsback",
+    "magazine_styles_unlock": "magstyleunlock",
+    "magazine_styles_back": "magstylesback"
+  }
+}

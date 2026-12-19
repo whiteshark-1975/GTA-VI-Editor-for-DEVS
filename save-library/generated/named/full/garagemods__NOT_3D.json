@@ -1,0 +1,24 @@
+{
+  "source": "engine/garagemods.py NOT_3D",
+  "count": 18,
+  "data": [
+    "wheel_rim_size",
+    "respray_ext_bumper_f",
+    "respray_ext_bumper_r",
+    "respray_ext_bonnet",
+    "respray_ext_mirrors",
+    "respray_ext_trim1",
+    "respray_ext_roof",
+    "respray_ext_spoiler_body",
+    "respray_ext_bedliner",
+    "respray_eng_exh_tips",
+    "respray_int_stitching",
+    "respray_wheel_brake_caliper",
+    "light_tint_front",
+    "exhaust_vfx",
+    "engine",
+    "transmission",
+    "boost",
+    "tyres_sidewall_sticker"
+  ]
+}

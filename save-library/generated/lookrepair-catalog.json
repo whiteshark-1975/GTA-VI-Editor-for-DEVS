@@ -1,0 +1,15 @@
+{
+  "module": "lookrepair",
+  "feature": "lookrepair",
+  "consts": {
+    "FEATURE": "lookrepair",
+    "STORY_PIERCINGS": {
+      "count": 2
+    }
+  },
+  "sample_live_keys": [
+    "problem",
+    "detail",
+    "lucia"
+  ]
+}

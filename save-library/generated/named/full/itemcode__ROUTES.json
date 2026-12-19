@@ -1,0 +1,12 @@
+{
+  "source": "engine/itemcode.py ROUTES",
+  "count": 6,
+  "data": [
+    "barber",
+    "wardrobe",
+    "weapons",
+    "outfit",
+    "saved_outfit",
+    "none"
+  ]
+}

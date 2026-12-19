@@ -1,0 +1,1820 @@
+{
+  "source": "engine/compendium.py + sections/animals/animal-pages.json",
+  "count": 255,
+  "named": 255,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "5822a301",
+      "internal": "discoverable_name_alligator_rare_albino",
+      "label": "Albino American Alligator",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "df411a45",
+      "internal": "discoverable_name_alligator_american",
+      "label": "American Alligator",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "00b907d4",
+      "internal": "discoverable_name_caiman_rare_albino",
+      "label": "Albino Spectacled Caiman",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "165901f7",
+      "internal": "discoverable_name_bear_americanblack",
+      "label": "American Black Bear",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "3627b478",
+      "internal": "discoverable_name_crocodile_american",
+      "label": "American Crocodile",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "cde64dea",
+      "internal": "discoverable_name_fox_americanred",
+      "label": "Red Fox",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "71165689",
+      "internal": "discoverable_name_fox_rare_black",
+      "label": "Black Fox",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "51a7ec17",
+      "internal": "discoverable_name_iguana_green_rare_blue",
+      "label": "Blue Axanthic Iguana",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "5587611d",
+      "internal": "discoverable_name_turtle_floridabox",
+      "label": "Box Turtle",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "a986d6ec",
+      "internal": "discoverable_name_goose_canada",
+      "label": "Canada Goose",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "2d7f701d",
+      "internal": "discoverable_name_toad_cane",
+      "label": "Cane Toad",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "4ac7e236",
+      "internal": "discoverable_name_snake_corn",
+      "label": "Corn Snake",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "bdca9b8c",
+      "internal": "discoverable_name_snake_easterncoral",
+      "label": "Eastern Coral Snake",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "355331fa",
+      "internal": "discoverable_name_rabbit_easterncottontail",
+      "label": "Eastern Cottontail Rabbit",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "9ad2d0c6",
+      "internal": "discoverable_name_snake_easterndiamondbackrattle",
+      "label": "Eastern Diamondback Rattlesnake",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "420acb0e",
+      "internal": "discoverable_name_squirrel_easterngray",
+      "label": "Eastern Gray Squirrel",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "615b0213",
+      "internal": "discoverable_name_skunk_easternspotted",
+      "label": "Eastern Spotted Skunk",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "ac3d0087",
+      "internal": "discoverable_name_opossum_virginia",
+      "label": "Gloriana Opossum",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "65d7cc8d",
+      "internal": "discoverable_name_fox_rare_golden",
+      "label": "Golden Fox",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "8431ef2c",
+      "internal": "discoverable_name_fox_gray",
+      "label": "Gray Fox",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "b3667cdd",
+      "internal": "discoverable_name_iguana_green",
+      "label": "Green Iguana",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "f744c689",
+      "internal": "discoverable_name_turtle_rare_gulfcoast",
+      "label": "Gulf Coast Box Turtle",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "a7efba2b",
+      "internal": "discoverable_name_bobcat_rare_black",
+      "label": "Leonida Black Bobcat",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "a21653a7",
+      "internal": "discoverable_name_bobcat_florida",
+      "label": "Leonida Bobcat",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "0b50cead",
+      "internal": "discoverable_name_panther_rare_black",
+      "label": "Leonida Black Panther",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "5f35f70b",
+      "internal": "discoverable_name_snake_cottonmouth",
+      "label": "Leonida Cottonmouth Snake",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "8a1f42bf",
+      "internal": "discoverable_name_snake_floridaking",
+      "label": "Leonida Kingsnake",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "246aeef1",
+      "internal": "discoverable_name_panther_florida",
+      "label": "Leonida Panther",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "2e92cfed",
+      "internal": "discoverable_name_turkey_floridawild",
+      "label": "Leonida Wild Turkey",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "3161f5be",
+      "internal": "discoverable_name_turkey_male_rare_white",
+      "label": "Leonida Wild White Tom",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "3aa89429",
+      "internal": "discoverable_name_rabbit_marsh",
+      "label": "Marsh Rabbit",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "e8227060",
+      "internal": "discoverable_name_duck_rare_colorful",
+      "label": "Mosaic Mottled Duck",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "6d96dc11",
+      "internal": "discoverable_name_duck_mottled",
+      "label": "Mottled Duck",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "8f654394",
+      "internal": "discoverable_name_monitor_nile",
+      "label": "Nile Monitor",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "a99ef737",
+      "internal": "discoverable_name_armadillo_ninebanded",
+      "label": "Nine-Banded Armadillo",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "62ac7c3d",
+      "internal": "discoverable_name_otter_northamericanriver",
+      "label": "North American River Otter",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "4a86d088",
+      "internal": "discoverable_name_raccoon_rare_albino",
+      "label": "Northern Albino Raccoon",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "ee9f2447",
+      "internal": "discoverable_name_coyote_rare_northernblack",
+      "label": "Northern Black Coyote",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "e084c821",
+      "internal": "discoverable_name_coyote",
+      "label": "Northern Coyote",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "83fdec2b",
+      "internal": "discoverable_name_raccoon_northern",
+      "label": "Northern Raccoon",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "c3eab4fd",
+      "internal": "discoverable_name_coyote_rare_northernsilver",
+      "label": "Northern Silver Coyote",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "21d94d34",
+      "internal": "discoverable_name_nutria",
+      "label": "Nutria",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "46c560e0",
+      "internal": "discoverable_name_deer_whitetailed_male_rare_piebald",
+      "label": "Piebald Whitetail Buck",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "ca90372f",
+      "internal": "discoverable_name_muskrat_roundtailed",
+      "label": "Round-Tailed Muskrat",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "e41ea0bc",
+      "internal": "discoverable_name_turtle_floridasnapping",
+      "label": "Snapping Turtle",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "6c94f124",
+      "internal": "discoverable_name_turtle_floridasoftshell",
+      "label": "Softshell Turtle",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "88af0c2e",
+      "internal": "discoverable_name_rabbit_rare_whiteblack",
+      "label": "Soot-Spotted Cottontail Rabbit",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "d168511d",
+      "internal": "discoverable_name_caiman_spectacled",
+      "label": "Spectacled Caiman",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "3583dd57",
+      "internal": "discoverable_name_boar_rare_spotted",
+      "label": "Spotted Wild Boar",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "cb57b1a2",
+      "internal": "discoverable_name_iguana_green_rare_red",
+      "label": "Super Red Iguana",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "e5764c5d",
+      "internal": "discoverable_name_otter_rare_white",
+      "label": "North American White River Otter",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "5bacfb3d",
+      "internal": "discoverable_name_group_deer_whitetailed",
+      "label": "Whitetail Deer",
+      "grade": "seen",
+      "page": "hunting"
+    },
+    {
+      "hash": "367d1200",
+      "internal": "discoverable_name_boar_wild",
+      "label": "Wild Boar",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "62c90b38",
+      "internal": "discoverable_name_alligator_legendary_swamp",
+      "label": "Unique Swamp Alligator",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "151d06a0",
+      "internal": "discoverable_name_bear_americanblack_legendary",
+      "label": "Unique Black Bear",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "9cffb50a",
+      "internal": "discoverable_name_boar_legendary",
+      "label": "Unique Wild Boar",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "c038cabb",
+      "internal": "discoverable_name_coyote_legendary",
+      "label": "Unique Coyote",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "3c1dae67",
+      "internal": "discoverable_name_crocodile_legendary",
+      "label": "Unique Crocodile",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "6e8f7845",
+      "internal": "discoverable_name_deer_legendary",
+      "label": "Unique Buck",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "fdc10b19",
+      "internal": "discoverable_name_fox_legendary",
+      "label": "Unique White Fox",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "71d3bbd3",
+      "internal": "discoverable_name_panther_legendary",
+      "label": "Unique Panther",
+      "grade": "named",
+      "page": "hunting"
+    },
+    {
+      "hash": "d00869fd",
+      "internal": "discoverable_name_eel_american",
+      "label": "American Eel",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "78c24538",
+      "internal": "discoverable_name_spadefish_atlantic",
+      "label": "Atlantic Spadefish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "61747f94",
+      "internal": "discoverable_name_mackerel_atlanticspanish",
+      "label": "ATLANTIC SPANISH MACKEREL",
+      "grade": "seen",
+      "page": "fishing"
+    },
+    {
+      "hash": "15e797b3",
+      "internal": "discoverable_name_tarpon_atlantic",
+      "label": "Atlantic Tarpon",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "45635700",
+      "internal": "discoverable_name_herring_atlanticthread",
+      "label": "Atlantic Thread Herring",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "c6195bdf",
+      "internal": "discoverable_name_drum_black",
+      "label": "Black Drum",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "3f3adef9",
+      "internal": "discoverable_name_grouper_black",
+      "label": "Black Grouper",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "2ad85b94",
+      "internal": "discoverable_name_bluegill_generic",
+      "label": "Bluegill",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "eca84d50",
+      "internal": "discoverable_name_grunt_bluestriped",
+      "label": "Bluestriped Grunt",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "dbc7d34d",
+      "internal": "discoverable_name_sugarfish",
+      "label": "Candy Fish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "4b6e5b0d",
+      "internal": "discoverable_name_catfish_channel",
+      "label": "Channel Catfish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "8ed6592c",
+      "internal": "discoverable_name_cobia_generic",
+      "label": "Cobia",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "34ac23da",
+      "internal": "discoverable_name_snook_common",
+      "label": "Common Snook",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "56aaa2a6",
+      "internal": "discoverable_name_barracuda_great",
+      "label": "Great Barracuda",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "f714ec29",
+      "internal": "discoverable_name_jack_greateramber",
+      "label": "Greater Amberjack",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "c58fba09",
+      "internal": "discoverable_name_eel_greenmoray",
+      "label": "Green Moray Eel",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "1dfc64a1",
+      "internal": "discoverable_name_hogfish",
+      "label": "Hogfish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "7eaa62c0",
+      "internal": "discoverable_name_chubsucker_lake",
+      "label": "Lake Chubsucker",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "cc618a71",
+      "internal": "discoverable_name_bass_largemouth",
+      "label": "Largemouth Bass",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "e8b31a63",
+      "internal": "discoverable_name_gar_florida",
+      "label": "Leonida Gar",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "bd605cc5",
+      "internal": "discoverable_name_porgy_littlehead",
+      "label": "Littlehead Porgy",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "b862bacb",
+      "internal": "discoverable_name_dolphinfish_common",
+      "label": "Mahi-Mahi",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "e7b0e759",
+      "internal": "discoverable_name_snapper_northern_red",
+      "label": "Northern Red Snapper",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "b739ba37",
+      "internal": "discoverable_name_permit_generic",
+      "label": "Permit",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "baed459c",
+      "internal": "discoverable_name_lionfish_red",
+      "label": "Red Lionfish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "a4f1cff2",
+      "internal": "discoverable_name_sunfish_redbreast",
+      "label": "Redbreast Sunfish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "f9630b59",
+      "internal": "discoverable_name_pickerel_redfin",
+      "label": "Redfin Pickerel",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "b79b226b",
+      "internal": "discoverable_name_bass_rocksea",
+      "label": "Rock Sea Bass",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "b07a757b",
+      "internal": "discoverable_name_salt_fish",
+      "label": "Salt Fish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "835084a5",
+      "internal": "discoverable_name_eel_spottedmoray",
+      "label": "Spotted Moray Eel",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "a241d267",
+      "internal": "discoverable_name_parrotfish_stoplight",
+      "label": "Stoplight Parrotfish",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "04f5c87c",
+      "internal": "discoverable_name_bass_striped",
+      "label": "Striped Bass",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "005c83f5",
+      "internal": "discoverable_name_grouper_tiger",
+      "label": "Tiger Grouper",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "b53ba1cf",
+      "internal": "discoverable_name_tuna_yellowfin",
+      "label": "Yellowfin Tuna",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "540498dd",
+      "internal": "discoverable_name_snapper_yellowtail",
+      "label": "Yellowtail Snapper",
+      "grade": "named",
+      "page": "fishing"
+    },
+    {
+      "hash": "8daa9fe7",
+      "internal": "discoverable_name_goat_alpine",
+      "label": "Alpine Goat",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "cabe972f",
+      "internal": "discoverable_name_horse",
+      "label": "American Quarter Horse",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "83d91ead",
+      "internal": "discoverable_name_tiger_bengal",
+      "label": "Bengal Tiger",
+      "grade": "seen",
+      "page": "mammals"
+    },
+    {
+      "hash": "cb49e3be",
+      "internal": "discoverable_name_bat_bigbrown",
+      "label": "Big Brown Bat",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "404c5502",
+      "internal": "discoverable_name_dolphin_bottlenose",
+      "label": "Bottlenose Dolphin",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "3c0a41cc",
+      "internal": "discoverable_name_rat_brown",
+      "label": "Brown Rat",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "d0b25953",
+      "internal": "discoverable_name_chimpanzee_western",
+      "label": "Western Chimpanzee",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "b3d54f69",
+      "internal": "discoverable_name_sheep_gulfcoast_female",
+      "label": "Gulf Coast Ewe",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "3a399858",
+      "internal": "discoverable_name_group_holstein_cattle",
+      "label": "Holstein Cattle",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "6d1ffbe3",
+      "internal": "discoverable_name_mouse",
+      "label": "House Mouse",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "8951565d",
+      "internal": "discoverable_name_whale_humpback",
+      "label": "Humpback Whale",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "90823389",
+      "internal": "discoverable_name_manatee_florida",
+      "label": "Leonida Manatee",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "70d0e1ad",
+      "internal": "discoverable_name_orca",
+      "label": "Orca",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "5a1374b0",
+      "internal": "discoverable_name_pig_americanyorkshire",
+      "label": "American Yorkshire Pig",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "eb64c942",
+      "internal": "discoverable_name_macaque_rhesus",
+      "label": "Rhesus Macaque",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "9cdf771f",
+      "internal": "discoverable_name_dolphin_shortbeakedcommon",
+      "label": "Short-Beaked Common Dolphin",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "9b2f2869",
+      "internal": "discoverable_name_whale_sperm",
+      "label": "Sperm Whale",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "ef2c47e1",
+      "internal": "discoverable_name_monkey_whiteheadedcapuchin",
+      "label": "White-Headed Capuchin",
+      "grade": "named",
+      "page": "mammals"
+    },
+    {
+      "hash": "81b93766",
+      "internal": "discoverable_name_cat_americanshorthair",
+      "label": "American Shorthair",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "4ad63e19",
+      "internal": "discoverable_name_cat_balinese",
+      "label": "Balinese",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "07cc8fb1",
+      "internal": "discoverable_name_cat_bengal",
+      "label": "Bengal",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "27d25e3a",
+      "internal": "discoverable_name_cat_blotchedtabby",
+      "label": "Blotched Tabby",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "33bcc265",
+      "internal": "discoverable_name_cat_bombay",
+      "label": "Bombay",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "6540c48f",
+      "internal": "discoverable_name_cat_mainecoon",
+      "label": "Bullworth Longhair",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "8491d7e5",
+      "internal": "discoverable_name_cat_calico",
+      "label": "CALICO",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "8e62cb7b",
+      "internal": "discoverable_name_cat_chocolatelonghair",
+      "label": "Chocolate Longhair",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "85e2c0e2",
+      "internal": "discoverable_name_cat_creamlonghair",
+      "label": "Cream Longhair",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "4e4be138",
+      "internal": "discoverable_name_cat_gingerlonghair",
+      "label": "Ginger Longhair",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "00d46bcb",
+      "internal": "discoverable_name_cat_gingertabby",
+      "label": "Ginger Tabby",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "d64bc5c6",
+      "internal": "discoverable_name_cat_mackereltabby",
+      "label": "Mackerel Tabby",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "fd3719c8",
+      "internal": "discoverable_name_cat_persian",
+      "label": "Persian",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "b78afa00",
+      "internal": "discoverable_name_cat_ragdoll",
+      "label": "Ragdoll",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "cda001f1",
+      "internal": "discoverable_name_cat_redtabby",
+      "label": "Red Tabby",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "e9d5a97a",
+      "internal": "discoverable_name_cat_russianblue",
+      "label": "Russian Blue",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "1bb6d54c",
+      "internal": "discoverable_name_cat_stripedtabby",
+      "label": "Striped Tabby",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "0ab89353",
+      "internal": "discoverable_name_dog_americanpitbullterrier",
+      "label": "American Pit Bull Terrier",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "66deba3e",
+      "internal": "discoverable_name_dog_americanfoxhound",
+      "label": "AMERICAN FOXHOUND",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "462e72d1",
+      "internal": "discoverable_name_dog_australianshepherd",
+      "label": "Australian Shepherd",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "951a7ccf",
+      "internal": "discoverable_name_dog_belgianmalinois",
+      "label": "Belgian Malinois",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "a05d2912",
+      "internal": "discoverable_name_dog_bordercollie",
+      "label": "Border Collie",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "70a85a94",
+      "internal": "discoverable_name_dog_boxer",
+      "label": "Boxer",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "0724cbb5",
+      "internal": "discoverable_name_dog_catahoulacur",
+      "label": "Catahoula Cur",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "777b2590",
+      "internal": "discoverable_name_dog_chihuahua",
+      "label": "Chihuahua",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "f314ad72",
+      "internal": "discoverable_name_dog_dobermanpinscher",
+      "label": "Doberman Pinscher",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "10ec6eed",
+      "internal": "discoverable_name_dog_frenchbulldog",
+      "label": "French Bulldog",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "87c6b9bb",
+      "internal": "discoverable_name_dog_germanshepherd",
+      "label": "GERMAN SHEPHERD",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "2cc8014b",
+      "internal": "discoverable_name_dog_carolina",
+      "label": "Gloriana Dog",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "3a230028",
+      "internal": "discoverable_name_dog_labradorretriever",
+      "label": "Labrador Retriever",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "eeb34a87",
+      "internal": "discoverable_name_dog_maltese",
+      "label": "Maltese Dog",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "2e21307c",
+      "internal": "discoverable_name_dog_rottweiler",
+      "label": "Rottweiler",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "1c9b6a91",
+      "internal": "discoverable_name_dog_standardpoodle",
+      "label": "Standard Poodle",
+      "grade": "named",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "5974ddb3",
+      "internal": "discoverable_name_dog_yorkshireterrier",
+      "label": "Yorkshire Terrier",
+      "grade": "seen",
+      "page": "cats-dogs"
+    },
+    {
+      "hash": "413e3af9",
+      "internal": "discoverable_name_frog_americanbull",
+      "label": "American Bullfrog",
+      "grade": "named",
+      "page": "reptiles-amphibians"
+    },
+    {
+      "hash": "cf5fb808",
+      "internal": "discoverable_name_tortoise_gopher",
+      "label": "Gopher Tortoise",
+      "grade": "named",
+      "page": "reptiles-amphibians"
+    },
+    {
+      "hash": "ba294a22",
+      "internal": "discoverable_name_frog_americangreentree",
+      "label": "Green Tree Frog",
+      "grade": "named",
+      "page": "reptiles-amphibians"
+    },
+    {
+      "hash": "f3a27289",
+      "internal": "discoverable_name_turtle_greensea",
+      "label": "Green Sea Turtle",
+      "grade": "named",
+      "page": "reptiles-amphibians"
+    },
+    {
+      "hash": "f0c86a2b",
+      "internal": "discoverable_name_frog_southernleopard",
+      "label": "Southern Leopard Frog",
+      "grade": "named",
+      "page": "reptiles-amphibians"
+    },
+    {
+      "hash": "44f307a3",
+      "internal": "discoverable_name_toad_southern",
+      "label": "Southern Toad",
+      "grade": "named",
+      "page": "reptiles-amphibians"
+    },
+    {
+      "hash": "73fc7c74",
+      "internal": "discoverable_name_anhinga",
+      "label": "American Anhinga",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "f50c5205",
+      "internal": "discoverable_name_owl_americanbarn",
+      "label": "American Barn Owl",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "5596ec3d",
+      "internal": "discoverable_name_crow_american",
+      "label": "American Crow",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "250b3f7a",
+      "internal": "discoverable_name_flamingo_american",
+      "label": "American Flamingo",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "29b9dfd5",
+      "internal": "discoverable_name_finch_american_gold",
+      "label": "American Goldfinch",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "251bb470",
+      "internal": "discoverable_name_duck_americanpekin",
+      "label": "American Pekin Duck",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "f2913183",
+      "internal": "discoverable_name_robin_american",
+      "label": "American Robin",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "d2bb603f",
+      "internal": "discoverable_name_ibis_whiteamerican",
+      "label": "American White Ibis",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "a25587d6",
+      "internal": "discoverable_name_pelican_americanwhite",
+      "label": "American White Pelican",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "70032674",
+      "internal": "discoverable_name_eagle_bald",
+      "label": "Bald Eagle",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "caca9025",
+      "internal": "discoverable_name_chickadee_carolina",
+      "label": "Black-Capped Chickadee",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "82536152",
+      "internal": "discoverable_name_vulture_black",
+      "label": "Black Vulture",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "37b83a0a",
+      "internal": "discoverable_name_jay_floridablue",
+      "label": "Blue Jay",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "574144c5",
+      "internal": "discoverable_name_parrot_blueyellowmacaw",
+      "label": "Blue-and-Yellow Macaw",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "e992ee83",
+      "internal": "discoverable_name_tern_caspian",
+      "label": "Caspian Tern",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "7a8b913f",
+      "internal": "discoverable_name_loon_common",
+      "label": "Common Loon",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "0266fdf6",
+      "internal": "discoverable_name_caracara_crested",
+      "label": "Crested Caracara",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "07cea999",
+      "internal": "discoverable_name_chicken_cubalaya",
+      "label": "Cubalaya Chicken",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "35837f52",
+      "internal": "discoverable_name_cormorant_doublecrested",
+      "label": "Double-Crested Cormorant",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "23703141",
+      "internal": "discoverable_name_pelican_easternbrown",
+      "label": "Eastern Brown Pelican",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "cd829785",
+      "internal": "discoverable_name_owl_easterngreathorned",
+      "label": "Eastern Great Horned Owl",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "4ec70a32",
+      "internal": "discoverable_name_ibis_glossy",
+      "label": "Glossy Ibis",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "7c7681e7",
+      "internal": "discoverable_name_eagle_golden",
+      "label": "Golden Eagle",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "c76702d8",
+      "internal": "discoverable_name_heron_greatblue",
+      "label": "Great Blue Heron",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "1f5018c9",
+      "internal": "discoverable_name_egret_great",
+      "label": "Great Egret",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "0b5affda",
+      "internal": "discoverable_name_gull_americanherring",
+      "label": "Herring Gull",
+      "grade": "seen",
+      "page": "birds"
+    },
+    {
+      "hash": "9c1fd4cc",
+      "internal": "discoverable_name_finch_house",
+      "label": "House Finch",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "8b81e831",
+      "internal": "discoverable_name_sparrow_house",
+      "label": "House Sparrow",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "31043138",
+      "internal": "discoverable_name_peafowl_indian_male",
+      "label": "Indian Peacock",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "7e11fcbc",
+      "internal": "discoverable_name_killdeer_generic",
+      "label": "Killdeer",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "4f586774",
+      "internal": "discoverable_name_gull_laughing",
+      "label": "Laughing Gull",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "c412574d",
+      "internal": "discoverable_name_chicken_leghorn",
+      "label": "Leghorn Chicken",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "c1717516",
+      "internal": "discoverable_name_frigatebird_magnificent",
+      "label": "Magnificent Frigatebird",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "fbafeb0d",
+      "internal": "discoverable_name_parakeet_monk",
+      "label": "Monk Parakeet",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "cb9e409a",
+      "internal": "discoverable_name_oriole_baltimore",
+      "label": "New World Oriole",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "1543a59f",
+      "internal": "discoverable_name_cardinal_northern",
+      "label": "Northern Cardinal",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "a6ed44da",
+      "internal": "discoverable_name_gannet_northern",
+      "label": "Northern Gannet",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "9c02e9f5",
+      "internal": "discoverable_name_mockingbird_northern",
+      "label": "Northern Mockingbird",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "d70829b9",
+      "internal": "discoverable_name_oriole_orchard",
+      "label": "Orchard Oriole",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "5b723672",
+      "internal": "discoverable_name_falcon_americanperegrine",
+      "label": "Peregrine Falcon",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "daa2f025",
+      "internal": "discoverable_name_gallinule_americanpurple",
+      "label": "Purple Gallinule",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "86e79b81",
+      "internal": "discoverable_name_woodpecker_redbellied",
+      "label": "Red-Bellied Woodpecker",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "0032ec29",
+      "internal": "discoverable_name_woodpecker_redcockaded",
+      "label": "Red-Cockaded Woodpecker",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "6b0d5e1b",
+      "internal": "discoverable_name_parrot_redcrowned",
+      "label": "Red-Crowned Parrot",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "d191726a",
+      "internal": "discoverable_name_hawk_redshouldered",
+      "label": "Red-Shouldered Hawk",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "9107c3c0",
+      "internal": "discoverable_name_hawk_redtailed",
+      "label": "Red-Tailed Hawk",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "333ad4e7",
+      "internal": "discoverable_name_pigeon_rock",
+      "label": "Rock Pigeon",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "b38b403f",
+      "internal": "discoverable_name_spoonbill_roseate",
+      "label": "Roseate Spoonbill",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "c0705a06",
+      "internal": "discoverable_name_sanderling",
+      "label": "Sanderling",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "b0cd019e",
+      "internal": "discoverable_name_parrot_scarletmacaw",
+      "label": "Scarlet Macaw",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "c9216f81",
+      "internal": "discoverable_name_jay_scrub",
+      "label": "Scrub Jay",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "9f93fe80",
+      "internal": "discoverable_name_oriole_spotbreasted",
+      "label": "Spot-Breasted Oriole",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "e054f679",
+      "internal": "discoverable_name_sandpiper_spotted",
+      "label": "Spotted Sandpiper",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "5bf9f6cf",
+      "internal": "discoverable_name_heron_tricolored",
+      "label": "Tricolored Heron",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "a32f6045",
+      "internal": "discoverable_name_swan_trumpeter",
+      "label": "Trumpeter Swan",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "2b8cb794",
+      "internal": "discoverable_name_vulture_turkey",
+      "label": "Turkey Vulture",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "8d4ec948",
+      "internal": "discoverable_name_osprey_western",
+      "label": "Western Osprey",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "19156725",
+      "internal": "discoverable_name_crane_whooping",
+      "label": "Whooping Crane",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "5ea27276",
+      "internal": "discoverable_name_stork_wood",
+      "label": "Wood Stork",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "444188b1",
+      "internal": "discoverable_name_cockatoo_yellowcrested",
+      "label": "Yellow-Crested Cockatoo",
+      "grade": "named",
+      "page": "birds"
+    },
+    {
+      "hash": "c4e9b61a",
+      "internal": "discoverable_name_tuna_atlanticbluefin",
+      "label": "Atlantic Bluefin Tuna",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "e799f1ce",
+      "internal": "discoverable_name_grouper_atlanticgoliath",
+      "label": "Atlantic Goliath Grouper",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "6949e56c",
+      "internal": "discoverable_name_sailfish_atlantic",
+      "label": "Atlantic Sailfish",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "e4dc33ca",
+      "internal": "discoverable_name_stingray_atlantic",
+      "label": "Atlantic Stingray",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "c67a7afc",
+      "internal": "discoverable_name_shark_blacktip",
+      "label": "Blacktip Shark",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "2deb48ec",
+      "internal": "discoverable_name_crab_blueland",
+      "label": "Blue Land Crab",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "1532cfac",
+      "internal": "discoverable_name_shark_bull",
+      "label": "Bull Shark",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "9c7fc79a",
+      "internal": "discoverable_name_ray_giantoceanicmanta",
+      "label": "Giant Oceanic Manta Ray",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "4f2851c2",
+      "internal": "discoverable_name_shark_hammerhead",
+      "label": "Great Hammerhead Shark",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "bcb3feb3",
+      "internal": "discoverable_name_carp_koi",
+      "label": "Koi",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "1d0911a5",
+      "internal": "discoverable_name_crab_floridastone",
+      "label": "Leonida Stone Crab",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "c8120fbc",
+      "internal": "discoverable_name_jellyfish_moon",
+      "label": "Moon Jellyfish",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "fed1b338",
+      "internal": "discoverable_name_swordfish_northatlantic",
+      "label": "North Atlantic Swordfish",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "26e9ec5b",
+      "internal": "discoverable_name_shark_nurse",
+      "label": "Nurse Shark",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "940b96f3",
+      "internal": "discoverable_name_jellyfish_manowar",
+      "label": "Portuguese Man O' War",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "cee70e5d",
+      "internal": "discoverable_name_ray_spottedeagle",
+      "label": "Spotted Eagle Ray",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "50e64db9",
+      "internal": "discoverable_name_shark_tiger",
+      "label": "Tiger Shark",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "46f4d7cf",
+      "internal": "discoverable_name_damselfish_yellowtail",
+      "label": "Yellowtail Damselfish",
+      "grade": "named",
+      "page": "aquatic"
+    },
+    {
+      "hash": "21e97bc5",
+      "internal": "discoverable_name_cat_poi_discocp",
+      "label": "Patriot Cat",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "e3a5015b",
+      "internal": "discoverable_name_dog_poi_cowboy",
+      "label": "Ride 'em Chihuahua",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "e409b818",
+      "internal": "discoverable_name_snake_burmesepython",
+      "label": "Burmese Python",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "c5fbfcaf",
+      "internal": "discoverable_name_dog_poi_discoufohp",
+      "label": "Alien Frenchie",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "1da0f549",
+      "internal": "discoverable_name_dog_poi_doodled",
+      "label": "Cartoon Labrador",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "fd510874",
+      "internal": "discoverable_name_dog_poi_salon",
+      "label": "Diva Poodle",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "c491966e",
+      "internal": "discoverable_name_dodo",
+      "label": "Dodo",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "de1af919",
+      "internal": "discoverable_name_dog_poi_rainbow",
+      "label": "Rainbow Poodle",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "39ec6d4a",
+      "internal": "discoverable_name_dog_poi_discodho",
+      "label": "Gertrude",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "9d60cdcb",
+      "internal": "discoverable_name_crab_mutated",
+      "label": "Karkinos",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "c28c0d30",
+      "internal": "discoverable_name_raccoon_poi_leonida",
+      "label": "Snowbird Raccoon",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "79f5bf4a",
+      "internal": "discoverable_name_pig_poi_dress",
+      "label": "Pretty Pig",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "e6220f54",
+      "internal": "discoverable_name_cat_poi_secrepc",
+      "label": "Gomez",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "fb4df66c",
+      "internal": "discoverable_name_cat_poi_baby",
+      "label": "Baby Bonnet Cat",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "d54dbad6",
+      "internal": "discoverable_name_crocodile_mutated",
+      "label": "Mutated American Crocodile",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "d2281996",
+      "internal": "discoverable_name_pelican_mutated",
+      "label": "Mutated Eastern Brown Pelican",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "aabfb011",
+      "internal": "discoverable_name_seagull_mutated",
+      "label": "Mutated American Herring Gull",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "de6b234d",
+      "internal": "discoverable_name_duck_mutated",
+      "label": "Mutated Mottled Duck",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "df47f33b",
+      "internal": "discoverable_name_polarbear",
+      "label": "Polar Bear",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "34d1110d",
+      "internal": "discoverable_name_dog_poi_discohh",
+      "label": "Festive Poodle",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "f0c99c40",
+      "internal": "discoverable_name_dog_poi_policedressup",
+      "label": "Police Poodle",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "e279a358",
+      "internal": "discoverable_name_dog_poi_badgroom",
+      "label": "Bob-cut Maltese",
+      "grade": "named",
+      "page": "other"
+    },
+    {
+      "hash": "2ca149b5",
+      "internal": "discoverable_name_raccoon_poi_patriotic",
+      "label": "Star-Spangled Raccoon",
+      "grade": "named",
+      "page": "other"
+    }
+  ],
+  "nonMenu": [
+    {
+      "hash": "857c0438",
+      "internal": "discoverable_name_alligator_twoheaded",
+      "label": "Two-Headed Gator"
+    },
+    {
+      "hash": "d44d8182",
+      "internal": "discoverable_name_cat_feral",
+      "label": "Tabby"
+    },
+    {
+      "hash": "9fa41c79",
+      "internal": "discoverable_name_crab_secrearo",
+      "label": "Karkinos"
+    },
+    {
+      "hash": "6db22e99",
+      "internal": "discoverable_name_frankenfish_standard",
+      "label": "Frankenfish"
+    },
+    {
+      "hash": "c8b62bda",
+      "internal": "discoverable_name_group_cat",
+      "label": "House Cat"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "source": "engine/mm_gmods154.py SLOTS",
+  "count": 27,
+  "data": [
+    [
+      "bumper_f",
+      "Front bumper"
+    ],
+    [
+      "bumper_r",
+      "Rear bumper"
+    ],
+    [
+      "splitter",
+      "Splitter"
+    ],
+    [
+      "skirts",
+      "Side skirts"
+    ],
+    [
+      "skirt_splitter",
+      "Skirt splitter"
+    ],
+    [
+      "spoiler",
+      "Spoiler"
+    ],
+    [
+      "roof_spoiler",
+      "Roof spoiler"
+    ],
+    [
+      "diffuser",
+      "Diffuser"
+    ],
+    [
+      "bonnet",
+      "Hood"
+    ],
+    [
+      "intakes",
+      "Intakes"
+    ],
+    [
+      "exhaust",
+      "Exhaust"
+    ],
+    [
+      "grill",
+      "Grille"
+    ],
+    [
+      "bullbars",
+      "Bull bar"
+    ],
+    [
+      "skidplate",
+      "Skid plate"
+    ],
+    [
+      "snorkel",
+      "Snorkel"
+    ],
+    [
+      "wings",
+      "Wings"
+    ],
+    [
+      "wing_mirrors",
+      "Mirrors"
+    ],
+    [
+      "roof",
+      "Roof"
+    ],
+    [
+      "roof_attachments",
+      "Roof rack"
+    ],
+    [
+      "roof_accessories",
+      "Roof accessories"
+    ],
+    [
+      "lights_roof",
+      "Roof lights"
+    ],
+    [
+      "aerials",
+      "Aerial"
+    ],
+    [
+      "aerial_mounts",
+      "Aerial mount"
+    ],
+    [
+      "towing",
+      "Towing"
+    ],
+    [
+      "truckbed_accessories",
+      "Truck bed"
+    ],
+    [
+      "rims",
+      "Rims"
+    ],
+    [
+      "livery",
+      "Livery"
+    ]
+  ]
+}

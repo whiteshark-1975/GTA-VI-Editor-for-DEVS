@@ -1,0 +1,545 @@
+{
+  "current": "R10",
+  "records": {
+    "G8": {
+      "counts": {
+        "Wheels": 1
+      },
+      "stored": true
+    },
+    "G9": {
+      "counts": {
+        "Mattresses": 2,
+        "Tires": 1,
+        "Wheels": 1,
+        "Fridges": 1,
+        "Armchairs": 2,
+        "TVs": 1,
+        "Containers": 2,
+        "Cones": 1,
+        "Buckets": 1,
+        "Pallets": 1
+      },
+      "stored": true,
+      "test_sha256": "8d978f3a938486cd354ba60f70e5f243e2ac3a397bb6e530fa244c856682ae9d",
+      "active_hashes": [
+        "0xfde58ff0",
+        "0x2a396897",
+        "0x17f3440b",
+        "0x961ac05c",
+        "0x44831d2e",
+        "0x7548feb9",
+        "0x62f65a14",
+        "0x0804243d",
+        "0x48aa2474",
+        "0x3b3d099a",
+        "0xa4fd5d19",
+        "0xd5743e02",
+        "0x803f939e"
+      ],
+      "unreported": [
+        "Chairs"
+      ],
+      "individual_pairs": [],
+      "notes": "Palleys interpreted as Pallets. In-game TVs reported 1/6, map lists 8. Category counts only.",
+      "reported_totals": {
+        "Mattresses": 10,
+        "Tires": 8,
+        "Wheels": 9,
+        "Fridges": 9,
+        "Armchairs": 7,
+        "TVs": 6,
+        "Containers": 15,
+        "Cones": 13,
+        "Buckets": 11,
+        "Pallets": 13
+      }
+    },
+    "G10": {
+      "counts": {
+        "Tires": 2,
+        "Wheels": 2,
+        "Containers": 1,
+        "Cones": 1,
+        "Buckets": 1,
+        "Pallets": 2,
+        "Chairs": 4
+      },
+      "stored": true,
+      "test_sha256": "aa25cb92e5756fd090180d563ae020c6627d238b88eea46288f5acc8800f775b",
+      "active_hashes": [
+        "0xb2057729",
+        "0x33e67ae1",
+        "0x25d2deba",
+        "0x1004b31e",
+        "0x00a61461",
+        "0xc9e48f43",
+        "0xd2c2a0ff",
+        "0x9d43b602",
+        "0xf8136ba0",
+        "0x0c7d9474",
+        "0x673f49f6",
+        "0x31dd5f33",
+        "0x3ab370df"
+      ],
+      "individual_pairs": [],
+      "notes": "Category counts only. No denominators reported. Bycket interpreted as Buckets."
+    },
+    "G11": {
+      "counts": {
+        "Mattresses": 3,
+        "Tires": 2,
+        "Wheels": 3,
+        "Fridges": 1,
+        "TVs": 1,
+        "Containers": 2,
+        "Buckets": 1,
+        "Pallets": 1
+      },
+      "stored": true,
+      "test_sha256": "9ae517e5fd1d512bbc13c1bcea6d9e2528ef395af0f77efa99cc490aada5bc66",
+      "active_hashes": [
+        "0xfde58ff0",
+        "0xb2057729",
+        "0x5403237e",
+        "0xa62a47cb",
+        "0x3188dd62",
+        "0x3b3bf0c8",
+        "0x21cfbdf8",
+        "0x6b2b50ae",
+        "0x25d64605",
+        "0x0f801959",
+        "0x5ac72fe6",
+        "0xa414c280",
+        "0x7b43f0df",
+        "0x489b8b8f"
+      ],
+      "individual_pairs": [],
+      "notes": "Category counts only. No denominators reported."
+    },
+    "G12": {
+      "counts": {
+        "Mattresses": 1,
+        "Tires": 1,
+        "Wheels": 2,
+        "Fridges": 1,
+        "Armchairs": 1,
+        "TVs": 1,
+        "Containers": 2,
+        "Cones": 4,
+        "Chairs": 1
+      },
+      "stored": true,
+      "test_sha256": "fc03a85a96a59b146b976888ec3765f39d4ae2834584eccd8d60c65d834dbfdb",
+      "active_hashes": [
+        "0x2a396897",
+        "0x33e67ae1",
+        "0x5403237e",
+        "0x84228624",
+        "0x92ed23b9",
+        "0xa8b04f3f",
+        "0xb3526483",
+        "0xcb6a14b2",
+        "0xd928b02f",
+        "0xefe5dda9",
+        "0xfe7b7ad4",
+        "0xb7fb6da1",
+        "0xa5c0c92c",
+        "0x2a6bd15c"
+      ],
+      "individual_pairs": [],
+      "notes": "Category counts only. No denominators reported."
+    },
+    "G13": {
+      "counts": {
+        "Mattresses": 1,
+        "Tires": 1,
+        "Wheels": 1,
+        "Armchairs": 1,
+        "TVs": 2,
+        "Containers": 2,
+        "Buckets": 4,
+        "Pallets": 2
+      },
+      "stored": true,
+      "test_sha256": "229f12dfdf7030ac47796b0feb70f53d6b35d34d9dc8d155590dcd959f29916b",
+      "active_hashes": [
+        "0x17f3440b",
+        "0x25d2deba",
+        "0xa62a47cb",
+        "0x84228624",
+        "0x5ee33a4a",
+        "0x86e10a45",
+        "0xadaf57e1",
+        "0x6343430a",
+        "0x981cacbc",
+        "0xb450e52c",
+        "0xa8f9ce7e",
+        "0x9f373af9",
+        "0x853d0705",
+        "0xaaa1de4a"
+      ],
+      "individual_pairs": [],
+      "notes": "Category counts only. Interpreted marezss as Mattresses and heel as Wheels."
+    },
+    "G14": {
+      "counts": {
+        "Mattresses": 1,
+        "Fridges": 1,
+        "Armchairs": 2,
+        "Containers": 3,
+        "Cones": 2,
+        "Buckets": 1,
+        "Pallets": 3,
+        "Chairs": 1
+      },
+      "stored": true,
+      "test_sha256": "a162d2a507866096f13f4e087a00c364680ca7dd8a6210fe26ea854d424f3d47",
+      "active_hashes": [
+        "0x961ac05c",
+        "0x1004b31e",
+        "0x3188dd62",
+        "0x92ed23b9",
+        "0x5ee33a4a",
+        "0xad5ee3c4",
+        "0x3f1b873f",
+        "0x513dab83",
+        "0xcd0fa329",
+        "0xded946bc",
+        "0xf1966c36",
+        "0x83160f33",
+        "0x13cb309f",
+        "0x2580d40a"
+      ],
+      "individual_pairs": [],
+      "notes": "Category counts only. No denominators reported."
+    },
+    "R1": {
+      "counts": {
+        "Mattresses": 1,
+        "Tires": 1,
+        "Fridges": 1,
+        "Armchairs": 1,
+        "TVs": 1,
+        "Containers": 3,
+        "Buckets": 2,
+        "Pallets": 2,
+        "Chairs": 0,
+        "Cones": 0,
+        "Wheels": 0
+      },
+      "stored": true,
+      "test_sha256": "20b9cd885afa689f6250ffc98bac1b388a970191fc2573c01e18431985e5f2d2",
+      "active_hashes": [
+        "0x44831d2e",
+        "0x00a61461",
+        "0x3b3bf0c8",
+        "0xa8b04f3f",
+        "0x86e10a45",
+        "0xad5ee3c4",
+        "0xb47a70db",
+        "0xa22a4c3b",
+        "0x11d42bd1",
+        "0xfe0b043f",
+        "0x6c4760ba",
+        "0x5a793d1e",
+        "0xd67e3526",
+        "0xc4af9189"
+      ],
+      "zero_by_omission": [
+        "Chairs",
+        "Cones",
+        "Wheels"
+      ],
+      "unaccounted_count": 2,
+      "individual_pairs": [],
+      "notes": "Omitted categories count as zero. The in-game report totals 12 of 14 active records. The two remaining pieces are unresolved."
+    },
+    "R2": {
+      "counts": {
+        "Mattresses": 1,
+        "Tires": 1,
+        "Wheels": 2,
+        "Fridges": 2,
+        "TVs": 2,
+        "Cones": 2,
+        "Buckets": 1,
+        "Pallets": 2,
+        "Chairs": 1
+      },
+      "stored": true,
+      "test_sha256": "a165b2485731062a941a52fca4a959d6767b821d94dcecdf7478c2062f3bddcd",
+      "active_hashes": [
+        "0x7548feb9",
+        "0xc9e48f43",
+        "0x21cfbdf8",
+        "0xb3526483",
+        "0xadaf57e1",
+        "0x3f1b873f",
+        "0xb47a70db",
+        "0x3561f2ec",
+        "0x2331ce8c",
+        "0x7f9ff867",
+        "0x11849c32",
+        "0x1742a7ae",
+        "0x2910cb4a",
+        "0xbccd72c1"
+      ],
+      "individual_pairs": [],
+      "explicit_zero_fields": [
+        "Armchairs",
+        "Containers"
+      ]
+    },
+    "R3": {
+      "counts": {
+        "Mattresses": 2,
+        "Tires": 0,
+        "Wheels": 1,
+        "Fridges": 2,
+        "Armchairs": 1,
+        "Containers": 1,
+        "Cones": 1,
+        "Buckets": 2,
+        "Pallets": 1,
+        "Chairs": 3
+      },
+      "stored": true,
+      "test_sha256": "a3af57ea244ba908ef537acbafbd912faeb0dc6897ed43eed3e4dd6e2c6b4f4b",
+      "active_hashes": [
+        "0xd2c2a0ff",
+        "0x6b2b50ae",
+        "0xcb6a14b2",
+        "0x6343430a",
+        "0x513dab83",
+        "0xa22a4c3b",
+        "0x3561f2ec",
+        "0x4e9e1664",
+        "0x61613bea",
+        "0x732bdf7f",
+        "0xedf5d511",
+        "0x00e3faed",
+        "0x1c6ab0de",
+        "0x2eb05569"
+      ],
+      "individual_pairs": []
+    },
+    "R4": {
+      "counts": {
+        "Mattresses": 3,
+        "Wheels": 1,
+        "Fridges": 1,
+        "Armchairs": 1,
+        "TVs": 1,
+        "Containers": 2,
+        "Cones": 4,
+        "Pallets": 1
+      },
+      "stored": true,
+      "test_sha256": "11f67722360e51eb148ea13107a398626026d06762822f87edeb6972d396f028",
+      "active_hashes": [
+        "0x62f65a14",
+        "0x25d64605",
+        "0xd928b02f",
+        "0x981cacbc",
+        "0xcd0fa329",
+        "0x11d42bd1",
+        "0x2331ce8c",
+        "0x4e9e1664",
+        "0xb08d5921",
+        "0xc2ddfdc2",
+        "0x53bf9f87",
+        "0x656fc2e7",
+        "0xa2793d01",
+        "0xb44b60a5"
+      ],
+      "individual_pairs": []
+    },
+    "R5": {
+      "counts": {
+        "Armchairs": 2,
+        "TVs": 1,
+        "Containers": 4,
+        "Cones": 2,
+        "Buckets": 1,
+        "Pallets": 3,
+        "Chairs": 1
+      },
+      "stored": true,
+      "test_sha256": "d33f7fe78c413fc78c053143c43b4e87704263e6cb574724d3f6dcdbd39d27b7",
+      "active_hashes": [
+        "0x0804243d",
+        "0x9d43b602",
+        "0xefe5dda9",
+        "0xb450e52c",
+        "0xded946bc",
+        "0xfe0b043f",
+        "0x7f9ff867",
+        "0x61613bea",
+        "0xb08d5921",
+        "0x45280260",
+        "0x58df29ce",
+        "0xb96088dd",
+        "0xc71ba453",
+        "0xd5d541c6"
+      ],
+      "individual_pairs": []
+    },
+    "R6": {
+      "counts": {
+        "Tires": 3,
+        "Wheels": 1,
+        "Fridges": 2,
+        "Cones": 1,
+        "Buckets": 1,
+        "Pallets": 4,
+        "Chairs": 2
+      },
+      "stored": true,
+      "test_sha256": "26e033f6cdda55e0698bd3ef9c96c11749658c4268fe0d97b4cabfc5aa612100",
+      "active_hashes": [
+        "0x48aa2474",
+        "0xf8136ba0",
+        "0x0f801959",
+        "0xa8f9ce7e",
+        "0xf1966c36",
+        "0x6c4760ba",
+        "0x11849c32",
+        "0x732bdf7f",
+        "0xc2ddfdc2",
+        "0x45280260",
+        "0x73cc7dae",
+        "0x02681aeb",
+        "0x10253665",
+        "0x1eead3f0"
+      ],
+      "individual_pairs": []
+    },
+    "R7": {
+      "counts": {
+        "Mattresses": 3,
+        "Fridges": 1,
+        "TVs": 1,
+        "Containers": 4,
+        "Cones": 2,
+        "Buckets": 1,
+        "Pallets": 1,
+        "Chairs": 1
+      },
+      "stored": true,
+      "test_sha256": "30da2e98f2286d27001e9fa683c16b115aef5ec952414cdcdf3e2321f6d807f1",
+      "active_hashes": [
+        "0x3b3d099a",
+        "0x0c7d9474",
+        "0x5ac72fe6",
+        "0xfe7b7ad4",
+        "0x83160f33",
+        "0x5a793d1e",
+        "0x1742a7ae",
+        "0xedf5d511",
+        "0x53bf9f87",
+        "0x58df29ce",
+        "0x73cc7dae",
+        "0x40da97cf",
+        "0x4b43aca1",
+        "0x590e4836"
+      ],
+      "individual_pairs": []
+    },
+    "R8": {
+      "counts": {
+        "Mattresses": 1,
+        "Tires": 3,
+        "Fridges": 1,
+        "Armchairs": 1,
+        "TVs": 1,
+        "Cones": 2,
+        "Buckets": 2,
+        "Pallets": 1,
+        "Chairs": 2
+      },
+      "stored": true,
+      "test_sha256": "e2d6c8bda67e461857c0733faf78c07c652011c91c7f7dc22d8266f7a9f7973c",
+      "active_hashes": [
+        "0xa4fd5d19",
+        "0x673f49f6",
+        "0xa414c280",
+        "0xb7fb6da1",
+        "0x9f373af9",
+        "0xd67e3526",
+        "0x2910cb4a",
+        "0x00e3faed",
+        "0x656fc2e7",
+        "0xb96088dd",
+        "0x02681aeb",
+        "0x40da97cf",
+        "0xd8714a9e",
+        "0x42399e2d"
+      ],
+      "individual_pairs": []
+    },
+    "R9": {
+      "counts": {
+        "Mattresses": 1,
+        "Wheels": 2,
+        "Fridges": 1,
+        "Armchairs": 1,
+        "TVs": 2,
+        "Containers": 1,
+        "Cones": 3,
+        "Buckets": 1,
+        "Chairs": 2
+      },
+      "stored": true,
+      "test_sha256": "b30ccfa8d42978535f6796a13ecada37adbfd9dc43528c199004c22e3c16aa6d",
+      "active_hashes": [
+        "0xd5743e02",
+        "0x31dd5f33",
+        "0x7b43f0df",
+        "0xa5c0c92c",
+        "0x853d0705",
+        "0x13cb309f",
+        "0xbccd72c1",
+        "0x1c6ab0de",
+        "0xa2793d01",
+        "0xc71ba453",
+        "0x10253665",
+        "0x4b43aca1",
+        "0xd8714a9e",
+        "0xb096fae6"
+      ],
+      "individual_pairs": []
+    },
+    "R10": {
+      "counts": {
+        "Tires": 1,
+        "Fridges": 1,
+        "Armchairs": 1,
+        "TVs": 2,
+        "Containers": 3,
+        "Cones": 1,
+        "Buckets": 3,
+        "Pallets": 2
+      },
+      "stored": true,
+      "test_sha256": "b2972d149dfc480ead08c8551c21a54c1bfb2672fcd0d6db992780f61f11f9d8",
+      "active_hashes": [
+        "0x803f939e",
+        "0x3ab370df",
+        "0x489b8b8f",
+        "0x2a6bd15c",
+        "0xaaa1de4a",
+        "0x2580d40a",
+        "0xc4af9189",
+        "0x2eb05569",
+        "0xb44b60a5",
+        "0xd5d541c6",
+        "0x1eead3f0",
+        "0x590e4836",
+        "0x42399e2d",
+        "0xb096fae6"
+      ],
+      "individual_pairs": []
+    }
+  }
+}

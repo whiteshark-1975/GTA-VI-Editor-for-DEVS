@@ -1,0 +1,9 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+challenges/combat		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0xf5d004cf		int32		direct	Control
+challenges/criminal		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x073d2400		int32		direct	Control
+challenges/exploration		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x8d42de3f		int32		direct	Control
+challenges/fitness		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0xb246908b		int32		direct	Control
+challenges/shopping		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x10ee1f26		int32		direct	Control
+challenges/sports		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0xc7cd04f0		int32		direct	Control
+challenges/survival		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0xafab26e8		int32		direct	Control
+challenges/vehicle		Category	Counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0xfa3d2fd7		int32		direct	Control

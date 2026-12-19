@@ -1,0 +1,202 @@
+{
+  "CARDS": {
+    "count": 480,
+    "sample": [
+      "00f01fa2",
+      "02d39699",
+      "0343c784",
+      "048d7be0",
+      "049e23a3"
+    ]
+  },
+  "MAGAZINES": {
+    "count": 11,
+    "sample": [
+      [
+        "cars",
+        390112102
+      ],
+      [
+        "conspiracy",
+        84292438
+      ],
+      [
+        "fishing",
+        1258670765
+      ]
+    ]
+  },
+  "WATCHES": {
+    "count": 34,
+    "sample": [
+      [
+        "blancgiroux001",
+        2033695975
+      ],
+      [
+        "blancgiroux002",
+        1428780231
+      ],
+      [
+        "blancgiroux003",
+        1123799148
+      ]
+    ]
+  },
+  "MAGSTYLES": {
+    "count": 39,
+    "sample": [
+      [
+        "tattoo001",
+        2069590157
+      ],
+      [
+        "tattoo002",
+        4223201634
+      ],
+      [
+        "tattoo003",
+        3993458175
+      ]
+    ]
+  },
+  "FLAMINGOS": {
+    "count": 125,
+    "sample": [
+      [
+        "001a",
+        3562794944
+      ],
+      [
+        "001b",
+        2116633436
+      ],
+      [
+        "001c",
+        1875027599
+      ]
+    ]
+  },
+  "SCAN146": {
+    "count": 146,
+    "sample": [
+      "b74f8002",
+      "b7397fd6",
+      "a173544a",
+      "92aeb6c1",
+      "6cf96b53"
+    ]
+  },
+  "HOOPS": {
+    "count": 100,
+    "sample": [
+      "4bb47669",
+      "5a4b139e",
+      "6a4db3a3",
+      "880fef27",
+      "94cd88a2"
+    ]
+  },
+  "AHOL": {
+    "count": 112,
+    "sample": [
+      "fde58ff0",
+      "2a396897",
+      "17f3440b",
+      "961ac05c",
+      "44831d2e"
+    ]
+  },
+  "BOOKSWAPS": {
+    "count": 7,
+    "sample": [
+      [
+        "001",
+        1463895778
+      ],
+      [
+        "002",
+        2633519695
+      ],
+      [
+        "003",
+        3015868387
+      ]
+    ]
+  },
+  "WYMAN": {
+    "count": 5,
+    "sample": [
+      [
+        "kitcar",
+        1581283771
+      ],
+      [
+        "mamba",
+        3428456737
+      ],
+      [
+        "riata",
+        3534441341
+      ]
+    ]
+  },
+  "WYMAN_SHELLS_ALL": {
+    "count": 15,
+    "sample": [
+      "19bdda73",
+      "572e80f9",
+      "0860b7b9",
+      "6c6cab75",
+      "e821aa64"
+    ]
+  },
+  "KENTON_TREASURES": {
+    "count": 30,
+    "sample": [
+      "82c98b2b",
+      "6582624d",
+      "ee45df9f",
+      "d6057100",
+      "df7ca845"
+    ]
+  },
+  "DOUBLOONS_OCIO": {
+    "count": 4,
+    "sample": [
+      "62d8e946",
+      "398596a0",
+      "4753323b",
+      "cd743e73"
+    ]
+  },
+  "GOLD_DOUBLOONS": {
+    "count": 99,
+    "sample": [
+      "7bdb3000",
+      "6ea9959d",
+      "ee851556",
+      "5952eaf0",
+      "4ae84e1b"
+    ]
+  },
+  "INF303": {
+    "count": 303,
+    "sample": [
+      "a31e6f88",
+      "a680766c",
+      "33e01129",
+      "4aef3f47",
+      "5934dbd2"
+    ]
+  },
+  "MAGAZINE_UNNAMED": {
+    "count": 1,
+    "sample": [
+      [
+        "bddb04f2",
+        3185247474
+      ]
+    ]
+  }
+}

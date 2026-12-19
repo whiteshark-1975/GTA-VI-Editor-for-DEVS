@@ -1,0 +1,21 @@
+{
+  "source": "engine/gamekits.py LABELS",
+  "count": 15,
+  "data": {
+    "cf339c0d": "Hillinger M306 TMR",
+    "62315124": "Kozlov KVGA-12",
+    "1cdd313e": "Hillinger Heathen",
+    "b46f4efe": "Girardi ES18",
+    "a96d4140": "Scorpio Akulus",
+    "8a47693c": "Goodwin Comshot 12",
+    "f6f083a9": "Fairview FF-50",
+    "c4e9d4ed": "Shrewsbury SMS-01",
+    "58a6daa2": "Klose K17 MCD",
+    "78f78bad": "AdB PD-90",
+    "acbf3e81": "Hillinger M306",
+    "7115d13a": "Deever Tech GLR40",
+    "1fef3cbd": "Hauners H-AT",
+    "517ab3f0": "Molotov",
+    "82ace2d4": "Flash Grenade"
+  }
+}

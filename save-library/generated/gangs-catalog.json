@@ -1,0 +1,90 @@
+{
+  "module": "gangs",
+  "feature": "gangs",
+  "consts": {
+    "ALL": "336165a1",
+    "B_SLOT_ITEM": "6112a557",
+    "B_SLOT_TAKEN": "0e3a164e",
+    "CATEGORY_SIZES": {
+      "count": 10
+    },
+    "CLEAR_TESTED": "community tester, PS5, Dec 2026 (upstream change): the save loads, the three places stay in step, and a second write changes nothing. Not tested: the map icons, rewards and trophies.",
+    "CRACKED": {
+      "count": 1
+    },
+    "FEATURE": "gangs",
+    "FRONTS_CATEGORY": "d3044985",
+    "FS_DISCOVERED": "00000200",
+    "FS_TIP": "00000100",
+    "FS_TRANSIENT": "00000c00",
+    "GANGS": {
+      "count": 9
+    },
+    "ITEM_LABELS": {
+      "count": 60
+    },
+    "K_BITS": "$0x78807d00",
+    "K_CATS": "$0x713b0597",
+    "K_DATA": "$0xb411fa7e",
+    "K_DISCOVERED": "$0x78807d00",
+    "K_FLAGSTATE": "$0xe7c7e525",
+    "K_GANGS": "$0x3ee0477d",
+    "K_ID": "$0xe30a73b2",
+    "K_KNOWN": "$0xbbedf3bc",
+    "K_NAME": "$0xacec22be",
+    "K_RECOVERY": "$0x61616409",
+    "K_ROBBED": "$0xe3dfd9a4",
+    "K_STATEFLAGS": "$0x56df0684",
+    "K_STATUS": "$0x943db143",
+    "K_TASKS": "$0xd17401d0",
+    "K_TASKS_UNLOCKED": "$0x7b0409ef",
+    "K_TASK_PROGRESS": "$0x928c3ffd",
+    "K_TASK_RESOLVED": "$0x249b7b4d",
+    "K_TIP": "$0x03ba57ab",
+    "LOCATIONS": {
+      "count": 44
+    },
+    "MAP_NAMES": {
+      "count": 39
+    },
+    "NOT_COUNTED": {
+      "count": 5
+    },
+    "PER_GANG": {
+      "count": 8
+    },
+    "SEC_DISCOVERY": "940e954d",
+    "SEC_ENTERPRISES": "dee848ca",
+    "SLOTS": {
+      "count": 4
+    },
+    "STORY": "story000",
+    "ST_CLEARED": "00000800",
+    "ST_CLEAR_SET": "000008ba",
+    "ST_TRANSIENT": "00000400",
+    "ST_UNSEEN_CLEARED": "00000200",
+    "TOTALS": {
+      "count": 9
+    },
+    "TS_CLEARED": "00000800",
+    "WATCH_LABELS": {
+      "count": 3
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "checklist",
+    "allGangs",
+    "gangs",
+    "frontsCategory",
+    "locations",
+    "counted",
+    "sectionsInSync",
+    "left",
+    "editable",
+    "risk",
+    "clearFound",
+    "why",
+    "notes"
+  ]
+}

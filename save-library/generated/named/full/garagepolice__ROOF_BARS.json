@@ -1,0 +1,26 @@
+{
+  "source": "engine/garagepolice.py ROOF_BARS",
+  "count": 5,
+  "data": [
+    [
+      1570101540,
+      "cmn_siren_roofbar1_01"
+    ],
+    [
+      3085700567,
+      "cmn_siren_roofbar1_02"
+    ],
+    [
+      1612290344,
+      "cmn_siren_roofbar1_02_tinted_rb"
+    ],
+    [
+      3898142384,
+      "cmn_siren_roofbar1_03"
+    ],
+    [
+      756480043,
+      "cmn_siren_roofbar1_05"
+    ]
+  ]
+}

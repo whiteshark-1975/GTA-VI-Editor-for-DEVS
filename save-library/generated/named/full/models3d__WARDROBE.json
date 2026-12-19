@@ -1,0 +1,8 @@
+{
+  "source": "engine/models3d.py WARDROBE",
+  "count": 2,
+  "data": {
+    "lucia": "wardrobe/lucia.json",
+    "jason": "wardrobe/jason.json"
+  }
+}

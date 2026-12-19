@@ -1,0 +1,77 @@
+{
+  "module": "challenges",
+  "feature": "challenges",
+  "consts": {
+    "AWARD_SET": "348d4be2",
+    "BY_TRACKER": {
+      "count": 62
+    },
+    "BY_UNLOCK": {
+      "count": 62
+    },
+    "B_COUNTER": "a1a4b648",
+    "CATEGORIES": {
+      "count": 8
+    },
+    "CATEGORY_OF": {
+      "count": 8
+    },
+    "CHEATS": {
+      "count": 25
+    },
+    "CHEATS_UNMATCHED": {
+      "count": 23
+    },
+    "CHEATS_UNMATCHED_IDS": {
+      "count": 23
+    },
+    "CHEAT_PAIRS": {
+      "count": 7
+    },
+    "CHEAT_SET": "d6d53427",
+    "CHEAT_TEXT": {
+      "count": 62
+    },
+    "FEATURE": "challenges",
+    "KNOWN": {
+      "count": 8
+    },
+    "K_BASE": "$0xf489d8ba",
+    "K_DONE": "$0x5b6d61b8",
+    "K_ID": "$0xb96168ee",
+    "K_ITEM": "$0xf50c1b43",
+    "K_LIST": "$0x272d68ad",
+    "K_PARAM": "$0xb7440b46",
+    "K_SCOPE": "$0x24d122e8",
+    "K_SCORE": "$0x7f35e4f5",
+    "K_SETID": "$0xe3232852",
+    "K_SETS": "$0x0d01aa6b",
+    "K_SRC": "$0x371c022c",
+    "K_SUB": "$0xa0f018c6",
+    "K_UNLOCK_IDS": "$0xc17a88eb",
+    "K_UNLOCK_STATES": "$0xd681b464",
+    "MARKER": "ca39875f",
+    "OTHER_SETS": {
+      "count": 3
+    },
+    "REWARDS": {
+      "count": 9
+    },
+    "SEC": "3000010d",
+    "STORY": "5b5eeffe"
+  },
+  "sample_live_keys": [
+    "feature",
+    "categories",
+    "done",
+    "of",
+    "possible",
+    "counter",
+    "checklist",
+    "percent",
+    "otherSets",
+    "records",
+    "risk",
+    "notes"
+  ]
+}

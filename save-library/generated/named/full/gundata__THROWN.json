@@ -1,0 +1,14 @@
+{
+  "source": "engine/gundata.py THROWN",
+  "count": 2,
+  "data": {
+    "weaponspec_thrown_bomb_default": [
+      "ammo_thrown_bomb",
+      4
+    ],
+    "weaponspec_thrown_grenade_default": [
+      "ammo_thrown_grenade",
+      5
+    ]
+  }
+}

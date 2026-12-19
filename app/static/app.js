@@ -1,0 +1,6825 @@
+class PendingEdits extends Map {
+  set(key,edit){
+    if(edit.item && !["studio","time_record","region_visit"].includes(edit.item.mode) && state.selectedDomain){
+      const page=edit.input?.closest?.(".crew-panel")?.dataset?.page;
+      edit.origin={area:state.selectedDomain,tab:state.selectedSubnav,page,choice:state.selectedTertiary,
+        wardrobe:edit.item.mode==="wardrobe"?state.wardrobeView?.group:undefined,
+        garage:state.selectedDomain==="garage"?state.garageTab||0:undefined,
+        section:state.selectedDomain==="advanced"?state.selectedSection:undefined};
+      edit.listFilter=$("#fieldSearch")?.value?.trim()||"";
+      edit.listOffset=state.offset;
+    }
+    return super.set(key,edit);
+  }
+}
+const state = {
+  sections: [],
+  domains: [],
+  selectedDomain: null,
+  selectedSubnav: null,
+  selectedTertiary: null,
+  selectedSection: null,
+  fields: [],
+  offset: 0,
+  limit: 100,
+  total: 0,
+  pending: new PendingEdits(),
+  rangeLevels: new Map(),
+};
+
+const $ = (selector) => document.querySelector(selector);
+
+function toast(message, isError = false) {
+  const element = $("#toast");
+  element.textContent = message;
+  element.className = `toast visible${isError ? " error" : ""}`;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => {
+    element.className = "toast";
+  }, 2600);
+}
+
+async function api(path, options = {}) {
+  options={...options,headers:{...options.headers,"X-Editor":"local"}};
+  const session=state.requests;
+  if(state.session)options={...options,headers:{...options.headers,"X-Editor-Session":state.session}};
+  const response = await fetch(path,session?{signal:session.signal,...options}:options);
+  const payload = await response.json();
+  if(session!==state.requests)throw new DOMException("Previous save closed","AbortError");
+  if (!response.ok) {
+    const stalePlan=payload.error==="stale_field" && ["/api/studio/apply","/api/studio/preview"].includes(path);
+    if(payload.error==="session_changed" || stalePlan){
+      const notice=$("#sessionWarning");
+      notice.hidden=false;
+      const message=stalePlan?"The save or preview changed. Reload and preview again before applying.":payload.detail;
+      notice.textContent=message+(state.pending.size?" Your pending edits are still here. Reloading discards them.":"");
+    }
+    throw Object.assign(new Error(payload.detail || payload.error || "Request failed"),{code:payload.error});
+  }
+  return payload;
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(String(reader.result).split(",", 2)[1]));
+    reader.addEventListener("error", () => reject(reader.error || new Error("Could not read file")));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function openEditor(resuming=false) {
+  historyNames.clear();
+  state.session=null;
+  $("#sessionWarning").hidden=true;
+  state.requests?.abort();
+  state.requests=new AbortController();
+  ++fieldRequest;
+  state.fieldRead=null;
+  state.fields=[];
+  state.menu=[];
+  state.domains=[];
+  state.sections=[];
+  state.total=0;
+  state.offset=0;
+  state.selectedSection=null;
+  $("#fieldList").replaceChildren();
+  $("#domainList").replaceChildren();
+  $("#subnavList").replaceChildren();
+  $("#fieldSearch").value="";
+  state.snapshot=null;
+  $("#openPanel").hidden = true;
+  $("#editorPanel").hidden = false;
+  state.pending.clear();
+  state.wardrobeView=null;
+  state.awardReturn=null;
+  state.reviewTarget=null;
+  state.characterPage=null;
+  state.garageTab=0;
+  state.fleetFilter="";
+  state.vehicleGarage=null;
+  state.rangeLevels.clear();
+  state.protectOutfits=false;
+  refreshApplyButton();
+  await refreshStatus();
+  await loadSections();
+  if(!resuming)toast("Working copy created. Your original is unchanged.");
+}
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+}
+
+async function refreshStatus() {
+  const { editor } = await api("/api/status");
+  if (!editor) return;
+  state.sourceName=editor.sourceName;
+  state.downloadName=editor.downloadName || editor.sourceName;
+  $("#sourceName").textContent = "Working copy · " + editor.sourceName+" · "+editor.revision.slice(0,8);
+  const backup=$("#backupPath");
+  if(backup){
+    backup.hidden=!editor.backup;
+    backup.textContent=editor.backup?"Original backed up to "+editor.backup:"";
+  }
+  $("#sectionCount").textContent = editor.sectionCount;
+  $("#fieldCount").textContent = editor.fieldCount.toLocaleString();
+  $("#historyCount").textContent = editor.historyCount;
+  $("#workingSize").textContent = formatBytes(editor.size);
+  state.canUndo=editor.canUndo;
+  state.hasHistory=editor.historyCount>0;
+  state.working = editor.working;
+  state.revision = editor.revision;
+  state.snapshot = editor.snapshot;
+  state.session = editor.session;
+  state.canRedo = editor.canRedo;
+  refreshApplyButton();
+  $("#downloadLink").hidden = false;
+  globalThis.updateStudio?.();
+}
+
+async function loadSections() {
+  const { sections } = await api("/api/sections");
+  state.sections = sections;
+  const { domains } = await api("/api/domains");
+  state.domains = domains;
+  renderDomains();
+  const requested = new URLSearchParams(location.search).get("area");
+  const initial = domains.find(domain => domain.nav !== false && domain.id === requested);
+  if (domains.length) selectDomain(initial || domains[0], new URLSearchParams(location.search).get("tab"));
+}
+
+function renderDomains() {
+  const list = $("#domainList");
+  list.replaceChildren();
+  for (const domain of state.domains) {
+    if (domain.nav === false) continue;
+    const button = document.createElement("button");
+    button.className = `domain-button${state.selectedDomain === domain.id ? " active" : ""}`;
+    button.innerHTML = `<strong>${escapeHtml(domain.title)}</strong>`;
+    button.setAttribute("data-area",domain.id);
+    addMenuCount(button, domain.menuCount);
+    button.addEventListener("click", () => selectDomain(domain));
+    list.append(button);
+  }
+  markPendingTabs();
+}
+
+function selectDomain(domain, requestedTab = null) {
+  ++fieldRequest;
+  state.fieldRead=null;
+  state.selectedDomain = domain.id;
+  document.body?.setAttribute("data-area",domain.id);
+  state.selectedTertiary = null;
+
+  $("#fieldSearch").value = "";
+  renderTertiary(null);
+  state.selectedSubnav = null;
+  renderDomains();
+  renderSubnav(domain);
+  const select = $("#sectionSelect");
+  select.hidden = domain.id !== "advanced";
+  select.replaceChildren();
+  const available = domain.sections
+    .map((hash) => state.sections.find((section) => section.hash === hash))
+    .filter(Boolean);
+  if (!available.length) {
+    state.selectedSection = null;
+    state.fields = [];
+    state.total = 0;
+    state.offset = 0;
+    $("#sectionTitle").textContent = domain.title;
+    renderFields();
+    const option = document.createElement("option");
+    option.textContent = "No sections in this area";
+    select.append(option);
+    return;
+  }
+  for (const section of available) {
+    const option = document.createElement("option");
+    option.value = section.hash;
+    option.textContent = section.name + " — " + section.fieldCount.toLocaleString() + " fields";
+    select.append(option);
+  }
+  $("#sectionEyebrow").textContent = domain.title;
+  $("#sectionTitle").textContent = domain.description;
+  const firstSubnav = domain.subnav?.find(tab => tab.id === requestedTab) || domain.subnav?.[0];
+  if (firstSubnav) {
+    selectSubnav(firstSubnav);
+  } else {
+    selectSection(available[0]);
+  }
+}
+
+function addMenuCount(button, count, scope = "") {
+  if (!count && !(scope && count===0)) return;
+  const badge = document.createElement("small");
+  badge.className = "menu-count";
+  badge.title = scope || "In-game menu total";
+  badge.textContent = String(count);
+  button.append(badge);
+}
+
+function renderSubnav(domain) {
+  const list = $("#subnavList");
+  list.dataset.domain = domain.id;
+  list.replaceChildren();
+  for (const item of domain.subnav || []) {
+    const button = document.createElement("button");
+    button.className = `subnav-button${state.selectedSubnav === item.id ? " active" : ""}`;
+    button.textContent = item.title;
+    button.setAttribute("aria-pressed", String(state.selectedSubnav === item.id));
+    addMenuCount(button, item.menuCount);
+    button.addEventListener("click", () => selectSubnav(item));
+    button.dataset.tabId=item.id;
+    list.append(button);
+  }
+  markPendingTabs();
+}
+
+function selectSubnav(item, initialQuery) {
+  state.selectedSubnav = item.id;
+  const savedSearch = state.selectedDomain === "wardrobe" ? state.wardrobeView?.pages?.[item.id]?.search : "";
+  $("#fieldSearch").value = typeof initialQuery === "string" ? initialQuery : savedSearch || "";
+  state.selectedTertiary = null;
+  renderSubnav(state.domains.find((domain) => domain.id === state.selectedDomain));
+  renderTertiary(item);
+  const section = state.sections.find((value) => value.hash === item.section);
+  if (section) selectSection(section);
+}
+
+const OTHER_VEHICLE_KITS = [
+  {id:"kit-modifications", title:"Modifications"},
+  {id:"kit-presets", title:"Presets"},
+];
+
+function renderTertiary(item) {
+  // Keep existing working sessions usable until the Python server restarts.
+  if (item?.id === "stunts" && !item.children?.length) {
+    item = { ...item, children: [
+      { id: "jumps", title: "Stunt Jumps" },
+      { id: "bridges", title: "Under the Bridge" },
+      { id: "knife", title: "Knife Flights" },
+      { id: "base", title: "BASE Jumps" },
+    ] };
+  }
+  const categories = $("#carCategories");
+  categories.replaceChildren();
+  categories.dataset.kind = item?.id === "shooting-ranges" ? "venues" : "categories";
+  categories.hidden = !(item?.children?.length && item.id !== "standouts");
+  if (!categories.hidden) {
+    categories.setAttribute("aria-label", item.title + " categories");
+    state.selectedTertiary = item.children[0].id;
+    for (const child of item.children) {
+      const button = document.createElement("button");
+      button.className = "subnav-button";
+      button.textContent = child.title;
+      button.dataset.draftKey=state.selectedDomain+"/"+item.id+"/"+child.id;
+      if (child.courseCount) {
+        const count = document.createElement("small");
+        count.className = "menu-count";
+        count.textContent = child.courseCount + " courses";
+        button.append(count);
+      } else addMenuCount(button, child.menuCount);
+      button.setAttribute("aria-pressed", String(child.id === state.selectedTertiary));
+      button.addEventListener("click", () => {
+        state.selectedTertiary = child.id;
+        for (const sibling of categories.children) sibling.setAttribute("aria-pressed", String(sibling === button));
+        $("#fieldSearch").value = "";
+        selectSection(state.sections.find(section => section.hash === item.section));
+      });
+      categories.append(button);
+    }
+    markPendingTabs();
+  }
+  const list = $("#tertiaryList");
+  const select = $("#tertiarySelect");
+  select.replaceChildren();
+  list.hidden = !(state.selectedDomain === "vehicles" && state.selectedSubnav === "standouts"
+    && item?.id === "standouts" && item.children?.length);
+  if (list.hidden) return;
+  for (const child of [{id: "", title: "All standouts"}, ...item.children]) {
+    const option = document.createElement("option");
+    option.value = child.id;
+    option.textContent = child.target ? child.title + " · " + child.target : child.title;
+    select.append(option);
+  }
+  const other=document.createElement("optgroup");
+  other.label="Other saved kits";
+  for(const {id,title} of OTHER_VEHICLE_KITS){
+    const option=document.createElement("option");
+    option.value=id;
+    option.textContent=title;
+    other.append(option);
+  }
+  select.append(other);
+}
+
+$("#tertiarySelect").addEventListener("change", () => {
+  if (state.selectedDomain !== "vehicles" || state.selectedSubnav !== "standouts") return;
+  state.selectedTertiary = $("#tertiarySelect").value;
+  state.offset = 0;
+  $("#fieldSearch").value = "";
+  loadFields().catch(error => {if(error.name!=="AbortError")toast(error.message,true);});
+});
+
+$("#advancedButton").addEventListener("click", () => {
+  const advanced = state.domains.find(domain => domain.id === "advanced");
+  if (advanced) selectDomain(advanced);
+});
+
+function selectSection(section) {
+  state.editGroup = null;
+  state.shopCategory = "";
+  state.stuntFilter = "all";
+  state.artFilter = "all";
+  state.artCandidate = "";
+  state.scanFilter = "all";
+  $("#fieldList").scrollTop = 0;
+  $("#fieldList").scrollLeft = 0;
+  state.selectedSection = section.hash;
+  state.limit = state.selectedSubnav === "stunts" ? 25 : state.selectedSubnav === "shops-venues" ? 50
+    : state.selectedDomain === "advanced" ? 100 : 500;
+  state.offset = 0;
+  $("#sectionSelect").value = section.hash;
+  const domain = state.domains.find((item) => item.id === state.selectedDomain);
+  $("#sectionEyebrow").textContent = state.selectedSubnav === "shooting-ranges" ? "Activities / Shooting Ranges"
+    : domain?.id === "advanced" ? section.hash : domain?.title || "Editor";
+  const tab = domain?.subnav?.find(item => item.id === state.selectedSubnav);
+  const category = tab?.id !== "standouts" && tab?.children?.find(child => child.id === state.selectedTertiary);
+  $("#sectionTitle").textContent = domain?.id === "advanced" ? section.name
+    : category?.courseCount ? category.title
+    : category ? `${tab.title} · ${category.title}` : tab?.title || domain?.title;
+  loadFields().catch(error => {if(error.name!=="AbortError")toast(error.message,true);});
+}
+
+let fieldRequest = 0;
+// Older running editors return a combined list with a gang summary per group.
+function groupLegacyHideouts(domain, payload) {
+  if (!domain.subnav?.length && payload.menu?.length) {
+    domain.subnav = payload.menu.map(group => ({
+      id: group.label, title: group.label, section: state.selectedSection,
+      menuCount: group.values.find(v => v.label === "Operations")?.value,
+      legacy: true,
+    }));
+    state.selectedSubnav = domain.subnav[0].id;
+    renderSubnav(domain);
+  }
+  const tab = domain.subnav?.find(t => t.id === state.selectedSubnav);
+  if (!tab?.legacy) return;
+  const group = payload.menu.find(g => g.label === tab.title);
+  const cleared = group?.values.find(v => v.label === "Actual in save")?.value;
+  $("#sectionTitle").textContent = tab.title;
+  payload.fields = payload.fields.filter(row => row.description === tab.title);
+  payload.total = payload.fields.length;
+  payload.menu = [];
+  payload.menuCount = tab.menuCount;
+  payload.summary = cleared == null ? "" : `Hideouts cleared · ${cleared} of ${tab.menuCount}`;
+}
+
+async function loadFields() {
+  refreshApplyLabel();
+  if (!state.selectedSection) return;
+  const request = ++fieldRequest;
+  state.fieldRead={request};
+  $("#fieldTotal").textContent="Loading…";
+  $(".pagination").hidden=true;
+  const slow=setTimeout(()=>{
+    if(state.fieldRead?.request!==request || state.fieldRead.error)return;
+    state.fieldRead.slow=true;
+    renderReadNotice();
+  },8000);
+  try{
+    await readFields(request);
+  }catch(error){
+    if(request!==fieldRequest || error.name==="AbortError")return;
+    state.fieldRead={request,error};
+    renderReadNotice();
+  }finally{
+    clearTimeout(slow);
+  }
+}
+
+function renderReadNotice(){
+  const {request,error}=state.fieldRead;
+  const list=$("#fieldList");
+  const box=document.createElement("section");
+  box.className="field-read-notice";
+  box.setAttribute("role",error?"alert":"status");
+  const title=document.createElement("strong");
+  title.textContent=error?"Couldn’t load these records":"Still loading records…";
+  const detail=document.createElement("p");
+  detail.textContent=error?.code?error.message:error?
+    "Check that the local editor is still running.":"You can switch tabs or wait for the local editor.";
+  if(state.pending.size)detail.textContent+=" Pending edits are still in Review.";
+  box.append(title,detail);
+  if(error?.code!=="session_changed"){
+    const retry=document.createElement("button");
+    retry.className="secondary";
+    retry.type="button";
+    retry.textContent="Retry loading records";
+    retry.onclick=()=>{
+      if(request!==fieldRequest)return;
+      const target=state.reviewTarget;
+      loadFields();
+      if(target?.request===request)target.request=fieldRequest;
+    };
+    box.append(retry);
+  }
+  list.replaceChildren(box);
+  $("#fieldTotal").textContent=error?"Unavailable":"Loading…";
+  $(".pagination").hidden=true;
+  refreshStuntNotice();
+  refreshApplyLabel();
+}
+
+function hoopSearch(text,allowBare=false){
+  const m=/^(?:(?:basketball\s+)?hoops?\s*)?#?\s*0*(\d+)(?:\s+(found|scored))?$/i.exec(text.trim());
+  if(!m||(!allowBare&&!/hoop/i.test(text)))return null;
+  return {number:m[1],label:"Basketball hoop "+m[1],field:m[2]?.toLowerCase()==="found"?"Found":"Scored"};
+}
+
+async function readFields(request){
+  const query = ["character","garage","wardrobe"].includes(state.selectedDomain) ? "" : $("#fieldSearch").value.trim();
+  const sports=state.selectedDomain==="activities"&&state.selectedSubnav==="sports";
+  const specific=sports&&hoopSearch(query,sportGroup(state.editGroup)==="Basketball");
+  const allHoops=sports&&/^hoops?$/i.test(query);
+  const requestQuery=specific?specific.label:allHoops?"":query;
+  const gangDomain = state.selectedDomain === "gangs" && state.domains.find(d => d.id === "gangs");
+  const subnav = gangDomain && gangDomain.subnav?.[0]?.legacy ? "" : state.selectedSubnav;
+  const choice = subnav === "shops-venues" ? state.shopCategory : state.selectedTertiary;
+  $("#fieldList").replaceChildren();
+  const payload = await api(
+    `/api/fields?section=${encodeURIComponent(state.selectedSection)}&q=${encodeURIComponent(requestQuery)}&offset=${state.offset}&limit=${state.limit}&raw=${state.selectedDomain === "advanced"}&domain=${encodeURIComponent(state.selectedDomain || "")}&choice=${encodeURIComponent(choice || "")}&subnav=${encodeURIComponent(subnav || "")}`+
+    (subnav==="stunts" ? "&stuntFilter="+encodeURIComponent(state.stuntFilter||"all") : "")
+  );
+  if (request !== fieldRequest) return;
+  if(specific||allHoops){
+    state.editGroup="Basketball";
+    payload.fields=payload.fields.filter(row=>specific?row.label===specific.label:sportGroup(row.editGroup)==="Basketball");
+    payload.total=payload.fields.length;
+    payload.menu=[];
+  }
+  if (gangDomain) groupLegacyHideouts(gangDomain, payload);
+  if (state.selectedDomain === "vehicles" && payload.fields.some(row => !Array.isArray(row.values))) {
+    state.fieldRead=null;
+    state.fields = [];
+    state.total = 0;
+    renderFields();
+    $("#fieldList").textContent = "This server returned raw vehicle data. Restart the editor to load vehicle names.";
+    return;
+  }
+  state.fields = payload.fields;
+  state.vehicleGarage = null;
+  if (state.selectedDomain === "vehicles" && state.fields.some(f=>f.garageModel)) {
+    try {
+      const garage = await api("/api/fields?section=d3f59a5e&domain=garage");
+      if (request !== fieldRequest) return;
+      state.vehicleGarage = garage.fields[0];
+    } catch {
+      if (request !== fieldRequest) return;
+    }
+  }
+  state.total = payload.total;
+  state.menu = payload.menu || [];
+  state.stuntTotals = payload.stuntTotals;
+  state.medalTotals = payload.medalTotals;
+  state.raceTotals = payload.raceTotals;
+  state.stuntFilters = payload.stuntFilters;
+  state.artStatus = payload.artStatus;
+  if(payload.stuntFilters)state.offset=payload.offset;
+  state.droneTotals = payload.droneTotals;
+  state.playTotals = payload.playTotals;
+  state.gymExercises = payload.gymExercises;
+  state.gymExerciseTimes = payload.gymExerciseTimes;
+  state.gymActivity = payload.gymActivity;
+  state.resprays = payload.resprays;
+  state.shopCategories = payload.shopCategories;
+  state.cheatContext = payload.cheatContext;
+  state.cheatDifferences = payload.cheatDifferences;
+  // Keep the current working session and its Undo history on pre-confirmation servers.
+  if (state.selectedSubnav === "racing-challenges") {
+    for (const row of state.menu) {
+      const field = row.values.find(v => v.mode === "red_headlights" || v.mode === "coal_roll");
+      if (row.label === "Coal Roll") row.description = "Mud Club";
+      if (!field) continue;
+      field.label = "Reward";
+      if (field.mode === "red_headlights" && field.options?.[15] !== undefined) {
+        field.options[15] = "Unlocked";
+        const status = row.values.find(v => v.label === "Actual in save");
+        if (status && String(field.value) === "15") status.value = "Unlocked";
+      }
+    }
+  }
+  state.menuCount = payload.menuCount;
+  state.query = query;
+  state.summary = payload.summary || "";
+  state.fieldRead=null;
+  const review=state.reviewTarget;
+  if(review?.mode==="gun_setup" && review.request===request && review.session===state.session){
+    const row=state.fields.find(r=>r.gunSetups?.some(s=>setupFields(s).some(v=>v.path===review.path)));
+    if(row?.editGroup)state.editGroup=row.editGroup;
+  }
+  if(review?.hoop && review.request===request && review.session===state.session){
+    const row=state.fields.find(r=>r.editGroup==="Basketball" && r.label===review.hoop);
+    const field=row?.values.find(v=>v.label===(review.hoopField||"Scored")&&v.path);
+    if(field)Object.assign(review,{mode:field.mode,path:field.path});
+    else{
+      state.reviewTarget=null;
+      toast("This hoop control is unavailable in this save.",true);
+    }
+  }
+  if(review?.mode==="base_weapon" && review.request===request && review.session===state.session){
+    const row=state.fields.find(r=>r.values?.some(v=>v.weaponRecord===review.path));
+    if(row?.editGroup)state.editGroup=row.editGroup;
+  }
+  if((review?.mode==="weapon_stat" || (state.selectedDomain==="weapons" && (review?.mode==="kit_collected" ||
+      (review?.comparison && review.mode===""))))
+      && review.request===request && review.session===state.session){
+    const row=state.fields.find(r=>r.weaponHistory?.some(v=>v.path===review.path) ||
+      (r.gear || state.selectedDomain==="weapons") && r.values?.some(v=>v.path===review.path));
+    if(row?.editGroup)state.editGroup=row.editGroup;
+  }
+  renderFields();
+  refreshApplyLabel();
+  refreshStuntNotice();
+  if(state.reviewTarget){
+    const target=state.reviewTarget;
+    state.reviewTarget=null;
+    if(target.request===request && target.session===state.session){
+      if(target.comparison && target.mode==="garage"){
+        const guid=target.path.split("/")[0];
+        const matches=[...document.querySelectorAll("#fieldList .garage-car")].filter(row=>row.dataset.vehicleId===guid);
+        if(matches.length!==1){
+          toast("No unique vehicle in the working copy.",true);
+        }else{
+          const head=matches[0].querySelector("summary");
+          head.focus({preventScroll:true});
+          head.click();
+          if(target.path.includes("/")){
+            const fields=[...document.querySelectorAll("dialog.garage[open] [data-garage-path]")].filter(n=>n.dataset.garagePath===target.path);
+            if(fields.length===1 && !fields[0].disabled){
+              const control=fields[0];
+              control.closest(".studio-page")?.activateTab?.();
+              for(let parent=control.parentElement;parent;parent=parent.parentElement)
+                if(parent.tagName==="DETAILS")parent.open=true;
+              control.focus({preventScroll:true});
+              control.scrollIntoView({block:"center"});
+            }else toast("Opened the vehicle. This field is unavailable.",true);
+          }
+        }
+      }else if(target.comparison && target.mode==="base_weapon"){
+        const records=[...document.querySelectorAll("#fieldList output[data-weapon-record]")].filter(
+          el=>el.dataset.weaponRecord===target.path);
+        if(records.length===1){
+          records[0].focus({preventScroll:true});
+          records[0].scrollIntoView({block:"center"});
+        }else toast("No unique inventory record in this working copy.",true);
+      }else if(target.reward){
+        const panel=document.querySelector("#fieldList .reward-fix");
+        const name=target.reward==="Coal Roll"?"coal_roll":"red_headlights";
+        const choices=document.querySelectorAll('#fieldList [data-mode="'+name+'"]:enabled');
+        const control=choices.length===1?choices[0]:panel;
+        if(control){
+          if(control===panel)control.tabIndex=-1;
+          control.focus({preventScroll:true});
+          control.scrollIntoView({block:"center"});
+        }else toast(target.reward+" is unavailable in this save.",true);
+      }else{
+        const inputs=[...document.querySelectorAll("#fieldList [data-path], #fieldList [data-review-path][aria-pressed=true]")].filter(element=>
+          (target.mode==="character" && element.dataset.reviewPath===target.path) ||
+          element.dataset.path===target.path && element.dataset.mode===target.mode &&
+          (!target.role || element.dataset.role===target.role));
+        if(!inputs.length && target.comparison && target.mode==="card"){
+          const matches=[...document.querySelectorAll("#fieldList tr[data-card-key]")].filter(row=>
+            "/card/"+row.dataset.cardKey===target.path);
+          if(matches.length===1){
+            matches[0].tabIndex=-1;
+            inputs.push(matches[0]);
+            toast("This card is read only in the working copy.");
+          }
+        }
+        if(inputs.length===1 && !((target.comparison||target.healthOwner) && inputs[0].disabled)){
+          const input=inputs[0];
+          for(let parent=input.parentElement;parent;parent=parent.parentElement)
+            if(parent.tagName==="DETAILS")parent.open=true;
+          input.focus({preventScroll:true});
+          input.scrollIntoView({block:"center"});
+        }else toast(target.comparison?"No unique editable field in this working copy.":target.healthOwner?target.healthOwner+" ownership unavailable. Recheck Save health.":"Could not locate a unique control. The edit is still pending.",true);
+      }
+    }
+  }
+  if(state.reviewCounter){
+    const target=Array.from(document.querySelectorAll(".stunt-totals input")).find(i=>i.getAttribute("aria-label")===state.reviewCounter);
+    state.reviewCounter=null;
+    if(target){
+      target.closest("details").open=true;
+      target.focus();
+    }
+  }
+  if(state.selectedSubnav==="stunts" && /^".+"$/.test(query) && state.total===1 && !document.activeElement?.closest?.("tr[data-stunt-id]")){
+    const target=$("#fieldList tr[data-stunt-id]");
+    if(target){
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"center"});
+    }
+  }
+}
+
+function formattedStat(unit, value) {
+  const raw = String(value);
+  if (!/^[+-]?\d+$/.test(raw)) return raw;
+  if (unit === "money" || unit === "dollars") {
+    return String(BigInt(raw)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  if (unit !== "ms") return raw;
+  const ms = BigInt(raw.replace(/^[+-]/, ""));
+  const pad = (n, width = 2) => String(n).padStart(width, "0");
+  return (raw.startsWith("-") ? "-" : "") + pad(ms / 3600000n) + ":" +
+    pad(ms / 60000n % 60n) + ":" + pad(ms / 1000n % 60n) + "." + pad(ms % 1000n, 3);
+}
+
+// Keep the stored integers intact. A two-choice field is a switch only
+// when both meanings are known, never just because its value is 0 or 1.
+function switchCodes(field) {
+  if (!field.options || Object.keys(field.options).length !== 2) return null;
+  if (field.mode === "collection" && field.options[0] && field.options[5]) return ["0", "5"];
+  if (["coal_roll", "red_headlights"].includes(field.mode) && field.options[13]) {
+    const on = ["14", "15"].find(code => field.options[code]);
+    if (on) return ["13", on];
+  }
+  return null;
+}
+
+function inputFor(field) {
+  field.section ??= state.selectedSection;
+  const codes = switchCodes(field);
+  const input = document.createElement(field.options && !codes ? "select" : "input");
+  if (field.options && !codes) {
+    for (const [value, name] of Object.entries(field.options)) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = name;
+      input.append(option);
+    }
+  }
+  if (field.type === "boolean") {
+    input.type = "checkbox";
+    input.checked = Boolean(field.value);
+  } else {
+    input.value =
+      field.type === "string" || field.type === "integer" || field.mode === "run_seconds" || field.mode === "travel_stat"
+        ? String(field.value)
+        : JSON.stringify(field.value);
+  }
+  if (field.raceUnsigned) input.dataset.raceUnsigned = "1";
+  if (field.gameType) input.dataset.gameType=field.gameType;
+  if(field.mode==="arcade_script")input.dataset.arcadeMin=String(field.minimum);
+  if (field.trialTime) input.dataset.trialTime = "1";
+  if (field.unit) input.dataset.unit = field.unit;
+  if (field.scale) input.dataset.scale = String(field.scale);
+  input.dataset.type = field.type;
+  input.dataset.mode = field.mode || "";
+  if (field.maxBestMs != null) {
+    input.dataset.maxBestMs = String(field.maxBestMs);
+    input.title = "Optional target · " + (field.maxBestMs / 1000).toFixed(3) + " s, 1 ms below par";
+  }
+  input.dataset.path = field.path;
+  if(field.role)input.dataset.role=field.role;
+  input.dataset.expected = JSON.stringify(field.expected ?? field.value);
+  input.dataset.expectedDisplay = displayValue(field, field.value);
+  input.autocomplete = "off";
+  if (field.type === "boolean") {
+    input.className = "boolean-control";
+  } else if (field.type === "integer") {
+    input.inputMode = "numeric";
+  } else if (field.type === "number") {
+    input.inputMode = "decimal";
+  }
+
+  const pending = state.pending.get(pendingKey(field));
+  if (codes) {
+    input.type = "checkbox";
+    input.className = "boolean-control";
+    [input.dataset.off, input.dataset.on] = codes;
+    input.checked = String(pending?.value ?? field.value) === codes[1];
+    input.title = field.options[codes[1]];
+    return input;
+  }
+  if (pending) {
+    if (field.type === "boolean") input.checked = pending.value;
+    else input.value = String(pending.value);
+    input.setCustomValidity(pending.error || "");
+  }
+  if (field.type === "integer" && ["ms", "money", "dollars"].includes(field.unit)) {
+    if (!pending?.error) input.value = formattedStat(field.unit, input.value);
+    if (field.unit === "ms") {
+      input.inputMode = "text";
+      input.title = "Hours:minutes:seconds.milliseconds or whole milliseconds";
+    } else {
+      input.title = "Whole dollars, e.g. 12.345 or 12345";
+    }
+  }
+  return input;
+}
+
+function displayValue(field, value) {
+  if(field.type==="integer" && /^[+-]?\d+$/.test(String(value)))return String(BigInt(value));
+  if(field.mode==="travel_stat")return String(value);
+  return field.type === "integer" || field.mode === "run_seconds" ? String(value) : JSON.stringify(value);
+}
+
+function parseInput(input) {
+  if (input.dataset.on) return input.checked ? input.dataset.on : input.dataset.off;
+  const type = input.dataset.type;
+  if (type === "string") return input.value;
+  if (type === "boolean") {
+    return input.checked;
+  }
+  const raw = input.value.trim();
+  if (input.dataset.mode === "character") {
+    if (input.dataset.unit === "money") {
+      const dollars=raw.replace(/^\$\s*/,"");
+      if (!/^(?:\d+|[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})*)$/.test(dollars))
+        throw new Error("Use whole dollars like 12500, 12.500 or 12,500.");
+      const amount=BigInt(dollars.replace(/[.,]/g,""));
+      if(amount>BigInt(input.max))throw new Error("Wallet limit $"+formattedStat("money",input.max));
+      return String(amount);
+    }
+    if (!/^[+-]?\d+(?:\.\d+)?$/.test(raw) || +raw < +input.min || +raw > +input.max)
+      throw new Error("Choose a value from " + input.min + " to " + input.max);
+  }
+  if (type === "integer") {
+    if(input.dataset.arcadeMin!=null && input.dataset.unit!=="ms"){
+      const min=BigInt(input.dataset.arcadeMin);
+      if(!/^-?[0-9]{1,10}$/.test(raw)||BigInt(raw)<min||BigInt(raw)>2147483647n)
+        throw Error("Enter a whole number from "+min+" to 2147483647.");
+      return String(BigInt(raw));
+    }
+    if(input.dataset.gameType && input.dataset.unit!=="ms"){
+      const max={u8:255n,int32:2147483647n,u32:4294967295n,int64:9223372036854775807n}[input.dataset.gameType];
+      const money=["money","dollars"].includes(input.dataset.unit);
+      if(money&&!/^(?:\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:,\d{3})+)$/.test(raw))throw Error("Enter whole dollars, e.g. 12.345");
+      const digits=money?raw.replace(/[.,]/g,""):raw;
+      if(!max || !/^\d+$/.test(digits) || BigInt(digits)>max)throw Error("Enter a whole number from 0 to "+max);
+      return String(BigInt(digits));
+    }
+    const checkedTime=value=>{
+      if(input.dataset.arcadeMin!=null && (value<0n || value>2147483647n))
+        throw Error("Enter a time from zero to 2147483647 milliseconds.");
+      if(input.dataset.trialTime && (value<0n || value>9223372036854775807n))
+        throw new Error("Enter a nonnegative time within the 64-bit save range.");
+      return String(value);
+    };
+    if (input.dataset.raceUnsigned) {
+      const money = input.dataset.unit === "money";
+      const valid = money ? /^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)$/.test(raw) : /^[0-9]+$/.test(raw);
+      if (!valid || BigInt(raw.replaceAll(".", "")) > 4294967295n)
+        throw new Error("Enter a whole number from 0 to 4,294,967,295");
+    }
+    if (input.dataset.unit === "ms" && !/^[+-]?\d+$/.test(raw)) {
+      const time = /^([+-]?)(\d+):([0-5]\d):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(raw);
+      if (!time) throw new Error("Enter HH:MM:SS.mmm or whole milliseconds");
+      const [, sign, hours, minutes, seconds, fraction = ""] = time;
+      const ms = ((BigInt(hours) * 60n + BigInt(minutes)) * 60n + BigInt(seconds)) * 1000n
+        + BigInt(fraction.padEnd(3, "0"));
+      return checkedTime(sign === "-" ? -ms : ms);
+    }
+    if (["money", "dollars"].includes(input.dataset.unit)) {
+      if (!/^[+-]?(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(raw)) throw new Error("Enter whole dollars, e.g. 12.345");
+      return String(BigInt(raw.replaceAll(".", "")));
+    }
+    if (!/^[-+]?\d+$/.test(raw)) throw new Error("Expected an integer");
+    if(input.dataset.trialTime || input.dataset.arcadeMin!=null)return checkedTime(BigInt(raw));
+    return raw;
+  }
+  if (type === "number") {
+    if (input.dataset.mode === "travel_stat") {
+      if (!/^[0-9]{1,13}(?:\.[0-9]{1,6})?$/.test(raw)) throw Error("Enter metres with up to six decimal places.");
+      const [whole, fraction = ""] = raw.split(".");
+      const integer = BigInt(whole);
+      const decimals = fraction.replace(/0+$/, "");
+      if (integer > 1000000000000n || (integer === 1000000000000n && decimals))
+        throw Error("Distance exceeds the saved field range.");
+      return String(integer) + (decimals ? "." + decimals : "");
+    }
+    if(input.dataset.mode==="arcade_script" &&
+       (!/^-?\d+(?:\.\d{1,6})?$/.test(raw)||!Number.isFinite(Math.fround(Number(raw)))))
+      throw Error("Enter a number with up to six decimal places.");
+    if(input.dataset.gameType==="float" && /\.\d{7}/.test(raw))
+      throw Error("Use up to six decimal places.");
+    if(input.dataset.gameType==="float" && input.dataset.unit!=="percent" &&
+       (!/^\d+(?:\.\d+)?$/.test(raw) || !Number.isFinite(Math.fround(Number(raw)))))
+      throw Error("Enter a nonnegative distance within the saved float range.");
+    if(input.dataset.gameType==="float" && input.dataset.unit==="percent" && (!/^\d+(?:\.\d+)?$/.test(raw) || Number(raw)>100))
+      throw Error("Enter an accuracy from 0 to 100.");
+    if (input.dataset.mode === "run_seconds") {
+      if (!/^[0-9]+(?:\.[0-9]{1,3})?$/.test(raw)) throw new Error("Enter seconds with up to three decimals");
+      return raw;
+    }
+    const value = Number(raw);
+    if (!raw || !Number.isFinite(value)) throw new Error("Expected a finite number");
+    return value;
+  }
+  if (type === "null") return null;
+  throw new Error("Unsupported field type");
+}
+
+// Group records within the loaded tab. Pending changes stay keyed by save path.
+function isPoolGroup(name){
+  return ["Pool","Pool tables","Pool totals"].includes(name);
+}
+
+function sportGroup(name){
+  if(isPoolGroup(name))return "Pool";
+  return ["Basketball","Hoop totals","Shots"].includes(name)?"Basketball":name;
+}
+
+function renderBasketball(list,rows){
+  $(".pagination").hidden=true;
+  const shots=rows.filter(r=>r.editGroup==="Shots");
+  const totals=rows.filter(r=>r.editGroup==="Hoop totals");
+  const hoops=rows.filter(r=>r.editGroup==="Basketball");
+  $("#fieldTotal").textContent=state.query?rows.length+" matching records":hoops.length+" hoops";
+  const panel=document.createElement("div");
+  panel.className="pool-panel basketball-panel";
+  list.append(panel);
+  function section(title,cls,records){
+    if(!records.length)return;
+    const box=document.createElement("section");
+    box.className=cls;
+    const heading=document.createElement("h3");
+    heading.textContent=title;
+    box.append(heading);
+    panel.append(box);
+    for(const row of records)for(const v of row.values)if(v.path)v.hoopGroup=row.editGroup;
+    return box;
+  }
+  const shotBox=section("Shots","basketball-shots",shots);
+  if(shotBox){
+    const grid=document.createElement("div");
+    grid.className="pool-counters";
+    shotBox.append(grid);
+    for(const row of shots)for(const v of row.values){
+      const {control,input,item}=renderRecordControl(v,row.label);
+      grid.append(control);
+      if(!input)continue;
+      input.id="shot-"+grid.childElementCount;
+      control.querySelector("label").htmlFor=input.id;
+      input.setAttribute("aria-label",row.label+" · "+v.label);
+      bindPendingInput(input,item);
+    }
+  }
+  const areaBox=section("Hoop totals","basketball-totals",totals);
+  if(areaBox){
+    const mismatch=totals.filter(r=>r.hoopMismatch).map(r=>r.label);
+    const note=document.createElement("p");
+    note.className=mismatch.length?"caution":"muted";
+    note.textContent=(mismatch.length?"Counters differ from saved flags for "+mismatch.join(", ")+". ":"")+
+      "Counters are independent of individual hoops. County assignments come from guides.";
+    areaBox.append(note);
+    renderGroupedTable(areaBox,totals,"Area");
+  }
+  const hoopBox=section("Individual hoops","basketball-hoops",hoops);
+  if(hoopBox){
+    const note=document.createElement("p");
+    note.className="muted";
+    note.textContent="Actual in save shows Scored. Found and Scored can change independently. Map history stays unchanged.";
+    hoopBox.append(note);
+    renderGroupedTable(hoopBox,hoops,"Hoop");
+  }
+}
+
+function renderPool(list,rows){
+  $(".pagination").hidden=true;
+  const opponents=rows.filter(r=>r.editGroup==="Pool");
+  const tables=rows.filter(r=>r.editGroup==="Pool tables");
+  const totals=rows.filter(r=>r.editGroup==="Pool totals");
+  $("#fieldTotal").textContent=state.query?rows.length+" matching records":opponents.length+" opponents · "+tables.length+" tables";
+  function add(parent,tag,cls,text=""){
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  }
+  const panel=add(list,"div","pool-panel");
+  function section(name,cls){
+    const box=add(panel,"section",cls);
+    add(box,"h3","",name);
+    return box;
+  }
+  let serial=0;
+  function edit(parent,row,v,label){
+    const {control,input,item}=renderRecordControl({...v,poolGroup:row.editGroup},row.label);
+    parent.append(control);
+    const caption=control.querySelector("label");
+    caption.textContent=label||v.label;
+    if(!input)return;
+    input.id="pool-control-"+serial++;
+    caption.htmlFor=input.id;
+    input.setAttribute("aria-label",row.label+" · "+v.label);
+    bindPendingInput(input,item);
+  }
+  if(totals.length){
+    const box=section("Statistics","pool-stats");
+    const fields=add(box,"div","pool-counters");
+    for(const row of totals)for(const v of row.values)edit(fields,row,v);
+    add(box,"small","muted","Opponents defeated can exceed seven. Totals, wins and completion flags are saved separately.");
+  }
+  if(opponents.length){
+    const box=section("Opponents","pool-opponents");
+    const header=add(box,"div","pool-line pool-head");
+    for(const text of ["Venue","Opponent flag","Wins"])add(header,"span","",text);
+    for(const row of opponents){
+      const line=add(box,"div","pool-line");
+      add(line,"span","",row.label);
+      for(const v of row.values)if(v.label!=="Actual in save")edit(line,row,v);
+    }
+  }
+  if(tables.length){
+    const flags=tables.map(row=>row.values.find(v=>v.label==="Completed")?.value);
+    const box=section("Tables","pool-tables");
+    const status=add(box.firstChild,"small","",flags.every(x=>typeof x==="boolean")?
+      flags.filter(Boolean).length+"/"+flags.length+" completed in save":"Some results unknown");
+    if(state.query)status.append(" · filtered");
+    const grid=add(box,"div","pool-checks");
+    for(const row of tables)for(const v of row.values)if(v.label==="Completed")edit(grid,row,v,row.label);
+  }
+}
+
+function editGroups(list, rows, menu) {
+  const tab = state.selectedSubnav;
+  const groups = new Map();
+  function add(name, row) {
+    if(tab==="sports")name=sportGroup(name);
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(row);
+  }
+  const query = (state.query || "").trim().toLowerCase();
+  const matches = row => [row.label, row.description, row.editGroup].join(" ").toLowerCase().includes(query);
+  if (state.selectedDomain === "stats" && tab === "completion") {
+    for (const row of rows) {
+      if (!row.detailRows) add("Completion", row);
+      else for (const child of row.detailRows.filter(matches)) add("Cards", child);
+    }
+  } else if (state.selectedDomain === "collections") {
+    for (const row of rows) {
+      if (row.detailRows) {
+        for (const child of row.detailRows.filter(matches)) add(child.editGroup, child);
+      } else if (tab === "waink-locations") add(row.scanGroup || row.description, row);
+      else if (tab === "exploration") add(row.editGroup || "Map discoveries", row);
+      else if (row.editGroup) add(row.editGroup, row);
+    }
+    if (!query && (menu?.length || tab === "collectible-cards")) add("Overview", null);
+  } else if (state.selectedDomain === "story-recap") {
+    return rows;
+  } else if (state.selectedDomain === "activities" && tab === "shooting-ranges" && menu?.length) {
+    add("Courses", null);
+    for (const row of rows) add("Difficulty stats", row);
+    for (const course of menu) if(course.access)add("Range access",course.access);
+  } else if (state.selectedDomain === "activities" && tab === "top-fun-drones") {
+    for (const row of rows) add("Routes", row);
+    if (menu?.length) add("Venues", null);
+    if(state.droneTotals && (!query || droneMatches(state.droneTotals,query)))add("Overall",state.droneTotals);
+  } else if (rows.some(r => r.editGroup)) {
+    if (tab === "racing" && menu?.length) add("Race totals", null);
+    for (const row of rows) add(row.editGroup || "Other", row);
+    if (tab === "sports" && menu?.length) add("Sports totals", null);
+  }
+  if (!groups.size) return rows;
+  const requested=tab==="sports"?sportGroup(state.editGroup):state.editGroup;
+  const current = groups.has(requested) ? requested : groups.keys().next().value;
+  if (groups.size > 1) {
+    const nav = document.createElement("nav");
+    nav.className = "edit-groups";
+    nav.setAttribute("aria-label", "Edit table");
+    for (const [name, items] of groups) {
+      const button = document.createElement("button");
+      button.className = "subnav-button";
+      button.textContent = name;
+      button.setAttribute("aria-pressed", String(name === current));
+      if (items[0] && !(tab==="sports" && name==="Pool")) {
+        const isTrackGroup=state.selectedDomain==="stats"&&tab==="completion"&&name==="Completion";
+        const countRows=tab==="sports"&&name==="Basketball"?items.filter(r=>r.editGroup==="Basketball"):items;
+        if(countRows.length){
+          addMenuCount(button,isTrackGroup?items.filter(r=>r.track!=="overall").length:countRows.length);
+          button.children[0].title=isTrackGroup?"Tracks below the overall percentage":name==="Basketball"?"Individual hoops":"Records in this table";
+        }
+      }
+      button.addEventListener("click", () => {
+        state.editGroup = name;
+        list.scrollTop = list.scrollLeft = 0;
+        renderFields();
+        refreshApplyLabel();
+      });
+      nav.append(button);
+    }
+    list.append(nav);
+  }
+  const selected = groups.get(current);
+  if(tab==="top-fun-drones" && state.droneTotals){
+    const overall=state.droneTotals;
+    const panel=document.createElement("div");
+    panel.className="medal-summary drone-summary";
+    const d=overall.evidence||{};
+    const credit="credit" in d?d.credit:overall.credit;
+    const saved="counter" in d?d.counter:overall.values.find(v=>v.label==="Route counter")?.value;
+    for(const [label,value] of [["Map results",d.present===false?"No records":d.known?d.results+"/"+d.known:"Unknown"],
+      ["Venue fees paid",d.listed?d.paid+"/"+d.listed:"Unknown"],
+      ["Saved route counter",saved??"Unknown"],
+      ["Completion credit",credit==null?"Unknown":credit+"%"]]){
+      const cell=document.createElement("span");
+      cell.append(label+" ");
+      const amount=document.createElement("b");
+      amount.textContent=value;
+      cell.append(amount);
+      panel.append(cell);
+    }
+    const note=document.createElement("small");
+    note.className="muted";
+    note.textContent=(d.missing?d.missing+" fee records missing. ":"")+"Route edits leave map results, fees and counters unchanged.";
+    panel.append(note);
+    list.append(panel);
+    if(overall.differences.length){
+      const message=document.createElement("p");
+      message.className="caution";
+      message.textContent=overall.differences.join(" · ");
+      list.append(message);
+    }
+  }
+  if(tab==="shooting-ranges" && current!=="Range access"){
+    const messages=new Set([...rows,...(menu||[])].flatMap(r=>r.values.flatMap(v=>Object.values(v.blockedMedals||{}).flat())));
+    if(messages.size){
+      const notice=document.createElement("div");
+      notice.className="caution range-medal-warning";
+      notice.textContent="Medal totals disagree. Choices that would overwrite these counters are disabled.";
+      for(const text of messages){
+        const line=document.createElement("div");
+        line.textContent=text;
+        notice.append(line);
+      }
+      list.append(notice);
+    }
+  }
+  if(tab==="sports")playSummary(list,current);
+  if(current==="Gyms" && selected[0]?.membershipInfo){
+    const info=selected[0].membershipInfo;
+    const note=document.createElement("p");
+    note.className=info.reason?"caution":"muted";
+    note.textContent="Membership documents · "+(info.owned??"Unknown")+" / 8 · Purchase counter · "+(info.counter??"Unknown")+". "+
+      (info.reason?info.reason+". Membership additions are disabled. ":
+        info.owned<8?"Adding a membership raises the purchase counter by one and leaves challenges unchanged. ":"")+
+      "Used records a visit only. Muscle Sands is free.";
+    list.append(note);
+    for(const gym of selected)for(const v of gym.values)if(v.label==="Used")v.gymVisit=true;
+  }
+  if(current==="Range access"){
+    const note=document.createElement("p");
+    note.className="muted";
+    note.textContent="Actual in save counts unlocked difficulties. Each tick edits one access flag. Counters, scores, medals and rewards are separate. Verify access in-game.";
+    list.append(note);
+  }
+  if (current === "Courses") {
+    if(!query && menu[0]?.accessMismatch){
+      const note=document.createElement("p");
+      note.className="caution";
+      note.textContent="The range counter differs from the six saved flags. Review Range access before editing.";
+      list.append(note);
+    }
+    if (!query) renderGroupedTable(list, menu.slice(0, 1));
+    renderRangeCourses(list, query ? menu : menu.slice(1));
+    return [];
+  }
+  if (!selected[0]) return current === "Overview" && tab === "collectible-cards" ? rows : menu;
+  return selected;
+}
+
+function renderRacing(list) {
+  function add(parent, tag, cls, text) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (text != null) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  const query = (state.query || '').trim().toLowerCase();
+  const venues = state.menu.filter(r => (r.label+" "+r.description).toLowerCase().includes(query));
+  const rows = state.fields.filter(r => r.values);
+  const individual = rows.length > 0 && (state.raceView === "records" || !venues.length);
+  const nav = add(list,"nav","edit-groups race-nav");
+  nav.setAttribute("aria-label","Racing view");
+  for (const [view,title,count] of [["venues","Venue totals",venues.length],["records","Individual races",rows.length]]) {
+    const button = add(nav,"button","subnav-button",title);
+    button.type = "button";
+    button.disabled = !count;
+    button.setAttribute("aria-pressed",String(view === (individual ? "records" : "venues")));
+    addMenuCount(button,count);
+    button.addEventListener("click", () => {
+      state.raceView = view;
+      list.scrollTop = 0;
+      renderFields();
+      refreshApplyLabel();
+      list.querySelector?.('.race-nav [aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+  }
+  $(".pagination").hidden = true;
+  $("#fieldTotal").textContent = query ? "Filtered" : (state.menuCount || state.menu.length)+" venues";
+  if(state.raceTotals){
+    const r=state.raceTotals;
+    const panel=add(list,"div","medal-summary race-summary");
+    const count=(n,max)=>n==null?"Unknown":n+"/"+max;
+    for(const [label,value] of [["Venue wins",count(r.venues,r.capacity)],["Records with wins",count(r.records,r.total)],
+        ["Saved win counter",r.counter??"Unknown"],["Completion credit",r.credit==null?"Unknown":r.credit+"%"]]){
+      add(add(panel,"span","",label+" "),"b","",value);
+    }
+    if([r.venues,r.records,r.counter,r.credit].includes(null))
+      add(panel,"small","caution","Some records could not be verified.");
+    else if(r.records!==r.counter)
+      add(panel,"small","caution","Saved counter differs from the individual races. No automatic correction.");
+    else if(r.venues!==r.records)
+      add(panel,"small","muted","Venue totals use the 40 in-game slots. The save tracks 41 individual race records.");
+  }
+  if (!venues.length && !rows.length) {
+    add(list,"p","muted","No matching venues or races.");
+    return;
+  }
+  if (individual) {
+    const selected = editGroups(list,rows,[]);
+    add(list,"p","muted","Series numbers identify save records. Entered and Completed are separate counters. Editing a race leaves venue totals unchanged.");
+    renderGroupedTable(list,selected.map(r=>({...r,photo:null})), "Race");
+    return;
+  }
+  add(nav,"span","muted","Venue totals and individual races are edited separately.");
+  const layout = add(list,"div","race-layout");
+  const grid = add(layout,"div","race-grid");
+  const order = ["Unique races entered","Unique races won","Cash won","Total races entered","Races won","Races lost"];
+  const labels = ["Unique entries","Unique wins","Cash won","Total entries","Wins","Losses"];
+  const tiles = ["Hit 'n' Run VC","Animal Crackers","Gellhorn International Raceway",
+                 "Boone Speedway","Ambrosia Raceway Park","Thrillbilly Mud Club"];
+  for (const venue of venues) {
+    const index = tiles.indexOf(venue.label);
+    const card = add(grid,"section","race-card");
+    card.setAttribute("aria-label",venue.label);
+    const thumb = add(card,"div","race-photo");
+    thumb.setAttribute("aria-hidden","true");
+    if (index >= 0) {
+      // Clip the six 414 x 232 regions of the supplied 2631 x 1478 menu.
+      const x = [23,466,908][index%3], y = index<3 ? 235 : 493;
+      thumb.setAttribute("style",`background-position:${100*x/(2631-414)}% ${100*y/(1478-232)}%`);
+    }
+    const header = add(card,"div","race-title");
+    const [count,...routes] = (venue.description || "").split(" · ");
+    const capacity = /^(\d+) races$/.exec(count)?.[1];
+    if (capacity) add(header,"span","",count);
+    add(header,"h3","",venue.label);
+    add(header,"div","race-routes",routes.filter(t=>!t.startsWith("Saved ")).join(" · "));
+    const extra=add(card,"details","race-extra");
+    const summary=add(extra,"summary","","More counters");
+    const counters=add(extra,"div","race-counter-grid");
+    if(venue.completedCounter){
+      const field={...venue.completedCounter,raceVenue:venue.label,raceUnsigned:true};
+      const {control,input,item}=renderRecordControl(field,venue.label);
+      counters.append(control);
+      const comparison=add(extra,"small","race-comparison");
+      const linked=rows.filter(r=>r.raceVenue===venue.label).map(r=>r.values.find(v=>v.label==="Completed"));
+      const canCompare=capacity && String(linked.length)===capacity && linked.every(v=>v?.path);
+      input.setAttribute("aria-label",venue.label+" · Races completed");
+      bindPendingInput(input,item);
+      const sync=()=>{
+        const pending=state.pending.get(pendingKey(item));
+        comparison.textContent="Independent of individual races.";
+        if(canCompare){
+          const staged=linked.map(v=>state.pending.get(pendingKey(v)));
+          if(!pending?.error && !staged.some(x=>x?.error)){
+            const total=linked.reduce((sum,v,i)=>sum+BigInt(staged[i]?.value??v.value),0n);
+            const differs=total!==BigInt(pending?.value??field.value);
+            comparison.dataset.different=String(differs);
+            comparison.textContent=linked.length+" individual races total "+total+". "+(differs?"Counters differ and stay separate.":"Counters match.");
+          }else comparison.textContent="Fix the invalid values to compare totals.";
+        }
+        summary.textContent="More counters · Completed "+field.value+(pending?" → "+(pending.error?"Invalid":pending.value):"")+
+          (venue.results?" · Saved results":"");
+      };
+      input.addEventListener("input",sync);
+      input.addEventListener("change",sync);
+      sync();
+    }else add(counters,"small","caution","Races completed · Unknown");
+    for(const counter of venue.extraCounters||[]){
+      if(!counter.path){
+        add(counters,"small","caution",counter.label+" · Unknown");
+        continue;
+      }
+      const {control,input,item}=renderRecordControl({...counter,raceVenue:venue.label,raceUnsigned:true},venue.label);
+      input.setAttribute("aria-label",venue.label+" · "+counter.label);
+      counters.append(control);
+      bindPendingInput(input,item);
+    }
+    const stats = add(card,"div","race-stats");
+    const readings=[],limits=[];
+    const totalsNote=add(header,"small","race-warning");
+    totalsNote.setAttribute("role","status");
+    const reviewTotals=()=>{
+      const read=i=>readings[i]?.()??null;
+      const entries=read(0), victories=read(1), total=read(3), wins=read(4), losses=read(5);
+      const notes=limits.filter(Boolean);
+      if(entries!==null&&victories!==null&&victories>entries)notes.push("Unique wins exceed unique entries.");
+      if(total!==null&&wins!==null&&losses!==null&&total!==wins+losses)
+        notes.push("Wins + losses total "+(wins+losses)+" against "+total+" entries.");
+      totalsNote.hidden=!notes.length;
+      totalsNote.textContent=notes.join(" ");
+    };
+    for (const [i,name] of order.entries()) {
+      const field = venue.values.find(v=>v.label===name);
+      const cell = add(stats,"div","race-stat");
+      const label = add(cell,"label","",labels[i]);
+      if (!field) { add(cell,"output","","Unknown"); continue; }
+      const {control,input,item} = renderRecordControl({...field,raceVenue:venue.label,raceUnsigned:true},venue.label);
+      control.querySelector?.("label")?.remove();
+      cell.append(control);
+      if (input) {
+        input.id = "race-"+state.menu.indexOf(venue)+"-"+i;
+        label.htmlFor = input.id;
+        input.setAttribute("aria-label",venue.label+" · "+name);
+        bindPendingInput(input,item);
+        const preview=add(cell,"small","race-delta");
+        readings[i]=()=>{
+          const staged=state.pending.get(pendingKey(item));
+          const value=staged?.value??field.value;
+          return !staged?.error&&/^\d+$/.test(String(value))?BigInt(value):null;
+        };
+        const refresh=()=>{
+          const staged=state.pending.get(pendingKey(item));
+          if(capacity&&i<2){
+            const value=readings[i]();
+            const excess=value!==null&&value>BigInt(capacity);
+            limits[i]=excess?labels[i]+" · "+value+(staged?" pending":" saved")+" / "+capacity+" races.":"";
+            cell.className=excess?"race-stat race-excess":"race-stat";
+            label.title=limits[i];
+          }
+          reviewTotals();
+          preview.hidden=!staged;
+          preview.textContent=staged ? (staged.error ? "Invalid value" :
+            formattedStat(item.unit,item.value)+" → "+formattedStat(item.unit,staged.value)) : "";
+        };
+        input.addEventListener("input",refresh);
+        input.addEventListener("change",refresh);
+        refresh();
+      }
+      if (capacity && i<2 && input) add(control,"span","race-max","/ "+capacity);
+    }
+    card.append(extra);
+    if(venue.results){
+      const {state:poolState,records}=venue.results;
+      const block=add(extra,"section","race-milestones");
+      add(block,"strong","","Saved results");
+      if(poolState!=="present"){
+        add(block,"p","muted",poolState==="absent"?"No result list in this save.":"Results could not be verified.");
+      }else if(!records.length){
+        add(block,"p","muted","No results recorded.");
+      }else{
+        add(block,"p","muted","Read only · One race can have several records. A finish and a DNF can both be saved.");
+        const grid=add(block,"div","race-result-grid");
+        for(const row of records){
+          const item=add(grid,"div","race-result");
+          add(item,"span","","Record "+row.index);
+          if(row.state!=="verified")add(item,"small","caution","Unverified");
+          else for(const place of row.places)add(item,"b",place==="DNF"?"caution":"",place);
+        }
+      }
+      const best=venue.vcBest;
+      if(best?.state==="available"&&best.records.length){
+        const list=add(block,"div","race-best");
+        add(list,"strong","","Best finishes");
+        add(list,"small","muted","These positions have no verified link to specific races.");
+        for(const row of best.records)add(list,"span","","Result "+row.index+" · "+(row.state==="verified"?row.place:"Unknown"));
+      }else if(best&&best.state!=="available")add(block,"small","caution","Best finishes unavailable.");
+    }
+  }
+}
+
+function activityChanges(tab) {
+  const drones = tab==="top-fun-drones";
+  const mode = tab==="racing-challenges" ? "race_medal" : "range_medal";
+  let count=0, finishes=0, best=0;
+  for (const {item,value,error} of state.pending.values()) {
+    if (error || (drones ? !item.droneRoute : item.mode!==mode)) continue;
+    const from = String(item.value), to = String(value);
+    const goal = drones ? "3" : "4";
+    finishes += Number(to!=="0")-Number(from!=="0");
+    best += Number(to===goal)-Number(from===goal);
+    count++;
+  }
+  if (!count) return "";
+  const signed=n=>n>0?"+"+n:String(n);
+  const edits=count+(count===1?" edit":" edits");
+  return "Pending · "+edits+" · "+(drones
+    ? "Flown "+signed(finishes)+" · Par beaten "+signed(best)+" · Route edits leave counters, fees and map results unchanged."
+    : "Gold "+signed(best)+(mode==="race_medal" ? " · Counter and credit stay unchanged. Review linked rewards on Apply." : " · Includes both ranges. Credit and award flags stay unchanged."));
+}
+
+function medalSummary(list,tab,totals) {
+  const {gold,total,unknown,counter,credit}=totals;
+  const races=tab==="racing-challenges";
+  const panel=document.createElement("div");
+  panel.className="medal-summary";
+  const mismatch=!unknown && Number.isInteger(counter) && gold!==counter;
+  const figures=[["Saved gold counter",counter??"Unknown"],
+    ["Completion credit",Number.isFinite(credit)?String(credit)+"%":"Unknown"]];
+  if(!races)figures.unshift(["Both ranges",unknown?gold+" verified gold · "+unknown+" unknown":gold+"/"+total+" gold"]);
+  for(const [label,value] of figures){
+    const metric=document.createElement("span");
+    const number=document.createElement("b");
+    number.textContent=value;
+    metric.append(label+" ",number);
+    panel.append(metric);
+  }
+  if(mismatch || unknown || counter==null || credit==null){
+    const warning=document.createElement("small");
+    warning.className="caution";
+    warning.textContent=mismatch?"Saved counter differs from the medals. No automatic correction.":"Some records could not be verified.";
+    panel.append(warning);
+  }
+  list.append(panel);
+  if(!races){
+    globalThis.rangeCheatPanel?.(list,totals);
+    globalThis.showRangeHistory?.(list);
+  }
+}
+
+function refreshActivityChanges() {
+  const line=$("#activityChanges");
+  if (!line?.dataset?.tab) return;
+  line.textContent=activityChanges(line.dataset.tab);
+  line.hidden=!line.textContent;
+}
+
+function playSummary(list,group){
+  const key=({"Hoop totals":"Basketball","Shots":"Basketball","Pool tables":"Pool","Pool totals":"Pool"})[group]||group;
+  const r=state.playTotals?.[key];
+  if(!r)return;
+  const label={Games:"Games started","Mini golf":"Courses completed",Pool:"Opponent flags",Basketball:"Hoops scored"}[key];
+  const fraction=n=>n==null?"Unknown":n+"/"+r.size;
+  const values=[[label,fraction(r.count)]];
+  if(r.extra)values.push(["Completed",fraction(r.extra.completed)],["Unlocked",fraction(r.extra.access)]);
+  values.push(["Saved counter",r.counter??"Unknown"],["Checklist target",r.threshold],
+    ["Completion credit",r.credit==null?"Unknown":r.credit+"%"]);
+  const panel=document.createElement("div");
+  panel.className="medal-summary play-summary";
+  for(const [name,value] of values){
+    const cell=document.createElement("span");
+    const amount=document.createElement("b");
+    amount.textContent=value;
+    cell.append(name+" ",amount);
+    panel.append(cell);
+  }
+  const note=document.createElement("small");
+  const unavailable=values.some(([,value])=>value==="Unknown");
+  const early=r.credit===100&&r.count!=null&&r.count<r.threshold;
+  note.className=unavailable||early?"caution":"muted";
+  note.textContent=unavailable?"Some records could not be verified.":early?
+    "Full credit is saved with fewer individual results than the target. No automatic changes.":
+    "Whole activity in the working copy. Results, counters and credit are separate.";
+  panel.append(note);
+  list.append(panel);
+  if(key==="Mini golf" && r.control){
+    const {control,input,item}=renderRecordControl({...r.control},key);
+    if(input){
+      input.id="golf-course-counter";
+      input.setAttribute("aria-label","Mini golf · Course counter");
+      control.querySelector("label").htmlFor=input.id;
+      control.classList.add("golf-counter");
+      input.title="Changes the saved counter only. Course results and completion credit stay unchanged.";
+      bindPendingInput(input,item);
+      panel.insertBefore(control,note);
+    }
+  }
+  if(key!=="Games"||!r.controls)return;
+  const strip=document.createElement("section");
+  strip.className="cabinet-totals";
+  strip.setAttribute("aria-label","All cabinets");
+  const heading=document.createElement("strong");
+  heading.textContent="All cabinets";
+  const sum=document.createElement("small");
+  sum.textContent="Individual times combined · "+(r.combined==null?"Unknown":formattedStat("ms",r.combined));
+  const differs=[];
+  for(const [index,v] of r.controls.entries()){
+    const {control,input,item}=renderRecordControl({...v,trialTime:v.unit==="ms"},"All cabinets");
+    strip.append(control);
+    if(!input)continue;
+    input.id="cabinet-total-"+index;
+    input.setAttribute("aria-label","All cabinets · "+v.label);
+    control.querySelector("label").htmlFor=input.id;
+    bindPendingInput(input,item);
+    const expected=[r.count==null?null:r.count>0,r.extra.completed==null?null:r.extra.completed>0,r.count,r.extra.completed,r.combined][index];
+    if(expected!=null&&String(expected)!==String(v.value))differs.push(v.label);
+  }
+  const caption=document.createElement("div");
+  caption.append(heading,sum);
+  const guidance=document.createElement("small");
+  guidance.textContent="Shared totals are saved separately. Editing a game leaves these five fields unchanged.";
+  caption.append(guidance);
+  strip.prepend(caption);
+  if(differs.length){
+    const note=document.createElement("small");
+    note.className="caution";
+    note.textContent="Differs from individual games · "+differs.join(", ")+". These values are saved separately.";
+    strip.append(note);
+  }
+  list.append(strip);
+  const panels=document.createElement("div");
+  panels.className="arcade-scripts";
+  arcadeScriptPanel(panels,"Cabinet scores",r.scores,"Saved cabinet order. Leaderboard locations are unknown. A score can exist with the level unlock flag off.");
+  for(const [name,hint] of [
+    ["Puzzle world","Position and heading apply only to the puzzle game. Flag bits and unknown values are experimental."],
+    ["Puzzle slots","Existing array positions only. Slot names and the meaning of −1 are unverified."],
+    ["Twin-stick shooter","Arcade weapon slots are separate from personal inventory. IDs and flag bits are experimental."]
+  ])arcadeScriptPanel(panels,name,r.worlds?.filter(v=>v.scriptGroup===name),hint);
+  if(panels.childElementCount)list.append(panels);
+}
+
+function arcadeScriptPanel(list,name,entries,help){
+  if(!entries?.length)return;
+  const query=$("#fieldSearch").value.trim().toLowerCase();
+  if(query)entries=entries.filter(v=>(name+" "+v.label).toLowerCase().includes(query));
+  if(!entries.length)return;
+  const scores=document.createElement("details");
+  scores.open=!!query;
+  scores.className="cabinet-data "+(name==="Cabinet scores"?"cabinet-scores":"arcade-world");
+  const title=document.createElement("summary");
+  const hint=document.createElement("p");
+  hint.className="muted";
+  hint.textContent=help;
+  const grid=document.createElement("div");
+  grid.className="arcade-fields";
+  scores.append(title,hint,grid);
+  list.append(scores);
+  for(const [index,v] of entries.entries()){
+    const {control,input,item}=renderRecordControl({...v},name);
+    grid.append(control);
+    input.id="cabinet-"+name.replaceAll(" ","-")+"-"+index;
+    input.setAttribute("aria-label",name+" · "+v.label);
+    control.querySelector("label").htmlFor=input.id;
+    bindPendingInput(input,item);
+    if(state.pending.has(pendingKey(item)))scores.open=true;
+  }
+  const syncScores=()=>{
+    const n=entries.filter(v=>state.pending.has(pendingKey(v))).length;
+    const count=query?(entries.length===1?"1 match":entries.length+" matches"):
+      name==="Cabinet scores"?entries.filter(v=>v.type==="integer").length+" saved scores":entries.length+" fields · Experimental";
+    title.textContent=name+" · "+count+(n?" · "+n+" pending":"");
+  };
+  syncScores();
+  grid.addEventListener("input",syncScores);
+  grid.addEventListener("change",syncScores);
+}
+
+function renderGamePanels(list,games=state.fields,golf=false){
+  const add=(parent,tag,cls,text="")=>{
+    const el=document.createElement(tag);
+    el.className=cls;el.textContent=text;parent.append(el);return el;
+  };
+  $(".pagination").hidden=true;
+  $("#fieldTotal").textContent=games.length+" "+(golf?"course":"game")+(games.length===1?"":"s");
+  if(!games.length){
+    const hits=list.querySelectorAll(".arcade-scripts input").length;
+    if(hits)$("#fieldTotal").textContent=hits+(hits===1?" arcade field":" arcade fields");
+    else add(list,"p","muted","No matching arcade games.");
+    return;
+  }
+  const challenge=games[0]?.editGroup==="Golf challenges";
+  add(list,"p","muted",challenge?"Course and full challenge flags are independent. Holes follow saved slot order. Longest drive and raw best times use unverified units. Zero is shown as saved.":
+    golf?"Round totals and individual holes are independent. Zero is shown as saved. Hole numbering follows the 18 stored slots.":
+    "Unlocked changes only the access flag. Started and Completed are separate. Cabinet scores and checklist credit stay unchanged.");
+  const grid=add(list,"div",golf?"arcade-grid":"arcade-grid cabinets");
+  const marquees={
+    "Tenebrae Lux":["beyond","Door to Beyond entered","Door to Beyond"],
+    "Street Trash III Dezombifier (survivor)":["survivor","Highest level","Highest level"],
+    "Time Jackers Rewind":["rewind","Chronos collected","Chronos"],
+    "Bang for Your Buck":["buck","Average accuracy","Accuracy"]
+  };
+  for(const [index,game] of games.entries()){
+    const card=add(grid,"article","arcade-game");
+    const head=add(card,"header","");
+    const marquee=!golf&&marquees[game.label];
+    if(marquee){
+      const [art,field,caption]=marquee;
+      card.classList.add("cabinet",art);
+      const saved=game.values.find(v=>v.label===field)?.value;
+      const score=typeof saved==="boolean"?(saved?"Yes":"No"):
+        saved==null||saved==="Unknown"?"Unknown":String(saved)+(field==="Average accuracy"?"%":"");
+      add(head,"h3","",game.label.replace(" (survivor)",""));
+      add(head,"small","cabinet-score",caption+"  ·  "+score);
+    }else add(head,"h3","",game.label);
+    const done=game.values.find(v=>v.label==="Completed")?.value;
+    add(head,"span",done===true?"good":"muted",done===true?"Completed in save":done===false?"Incomplete in save":"Completion unknown");
+    const base=add(card,"div","arcade-fields");
+    const more=add(card,"details","");
+    const heading=golf?"Course stats":"Game stats";
+    const summary=add(more,"summary","",heading);
+    summary.setAttribute("aria-label",game.label+" · "+heading);
+    const extra=add(more,"div","arcade-fields");
+    const sections=new Map();
+    const search=$("#fieldSearch").value.trim().toLowerCase();
+    function cabinetSection(group){
+      if(sections.has(group))return sections.get(group);
+      const details=add(card,"details","cabinet-section");
+      if(group.startsWith("Unmapped"))details.classList.add("unmapped-flags");
+      const caption=add(details,"summary","");
+      const grid=add(details,"div","arcade-fields");
+      const names=game.values.filter(x=>x.cabinetGroup===group);
+      const facts=names.filter(x=>x.type==="boolean");
+      const allFlags=facts.length===names.length;
+      const hint=group.includes("Identifiers")?"Raw numeric references. Only use IDs verified for this game.":
+        group.startsWith("Run and card")?"Stored slot order. Card names, bit meanings and the meaning of −1 are unverified. Edit on a spare copy.":
+        group.includes("Unverified")?"One yes/no flag for this game. No per-run flags or link to a numeric score have been verified.":
+        names.some(x=>x.qualifierId)?"These flags have no verified in-game names or order. The ID identifies the saved flag.":
+        group.includes("Time held")?"The game’s unit for held duration is unverified.":"";
+      if(hint)grid.before(Object.assign(document.createElement("small"),{textContent:hint,className:"muted"}));
+      if(allFlags)grid.classList.add("cabinet-flags");
+      const refresh=()=>{
+        const pending=names.filter(x=>x.path&&state.pending.has(pendingKey(x))).length;
+        caption.textContent=group+" · "+(allFlags?facts.filter(x=>x.value).length+"/"+names.length+" saved":names.length)
+          +(pending?" · "+pending+" pending":"");
+      };
+      grid.addEventListener("input",refresh);
+      grid.addEventListener("change",refresh);
+      refresh();
+      if(search&&[group,...names.map(x=>x.label)].some(t=>t.toLowerCase().includes(search)))details.open=true;
+      sections.set(group,grid);
+      return grid;
+    }
+    const ordered=Array.from(game.values.entries());
+    if(!golf)ordered.sort(([,a],[,b])=>Number(b.label==="Unlocked")-Number(a.label==="Unlocked") ||
+      Number(!!a.qualifierId)-Number(!!b.qualifierId));
+    for(const [i,v] of ordered){
+      if(v.label==="Actual in save")continue;
+      const common=["Started","Completed","Unlocked","Play time","Full challenge","Best score"].includes(v.label);
+      const {control,input,item}=renderRecordControl({...v,trialTime:v.unit==="ms"},game.label);
+      const destination=v.cabinetGroup?cabinetSection(v.cabinetGroup):common?base:extra;
+      if(v.qualifierId)add(control.querySelector("label"),"code","",v.qualifierId);
+      destination.append(control);
+      if(!input)continue;
+      input.id="arcade-"+index+"-"+i;
+      control.querySelector("label").htmlFor=input.id;
+      input.setAttribute("aria-label",game.label+" · "+v.label);
+      if(v.unit==="ms")input.title="HH:MM:SS.mmm or whole milliseconds";
+      if(v.unit==="ms" && String(v.value)==="0")
+        add(control,"small","muted","Zero time recorded.");
+      bindPendingInput(input,item);
+      if(!common && (state.pending.has(pendingKey(item)) || (search&&v.label.toLowerCase().includes(search))))
+        destination.parentElement.open=true;
+    }
+    more.hidden=!extra.childElementCount;
+    if(game.holes){
+      const holes=add(card,"details","golf-holes");
+      if(challenge)holes.classList.add("challenge-holes");
+      const title=add(holes,"summary","");
+      title.setAttribute("aria-label",game.label+" · Individual holes");
+      const fields=add(holes,"div","golf-scorecard");
+      const sticky=add(fields,"div","score-sticky");
+      add(sticky,"strong","",game.label);
+      const header=add(sticky,"div","score-row score-head");
+      add(header,"b","","Hole");
+      for(const v of game.holes[0]||[])add(header,"span","",v.label.split(" · ").at(-1));
+      for(const [n,pair] of game.holes.entries()){
+        const row=add(fields,"div","score-row");
+        add(row,"b","",String(n+1).padStart(2,"0"));
+        for(const [j,v] of pair.entries()){
+          const {control,input,item}=renderRecordControl({...v},game.label);
+          row.append(control);
+          if(!input)continue;
+          input.id="golf-"+index+"-"+n+"-"+j;
+          control.querySelector("label").htmlFor=input.id;
+          input.setAttribute("aria-label",game.label+" · "+v.label);
+          bindPendingInput(input,item);
+          if(state.pending.has(pendingKey(item)))holes.open=true;
+        }
+      }
+      const refresh=()=>{
+        const n=game.holes.flat().filter(v=>v.path && state.pending.has(pendingKey(v))).length;
+        title.textContent="Individual holes · "+game.holes.length+(n?" · "+n+" pending":"");
+      };
+      fields.addEventListener("input",refresh);
+      refresh();
+    }
+    const badge=()=>{
+      const count=[...extra.querySelectorAll("input[data-path]")].filter(el=>
+        state.pending.has(pendingKey({path:el.dataset.path,section:state.selectedSection,mode:el.dataset.mode}))).length;
+      summary.textContent=heading+" · "+extra.childElementCount+(count?" · "+count+" pending":"");
+    };
+    extra.addEventListener("input",badge);
+    extra.addEventListener("change",badge);
+    badge();
+  }
+}
+
+function droneMatches(record,query){
+  return [record.label,record.description,...record.values.map(v=>v.label)].join(" ").toLowerCase().includes(query);
+}
+
+function renderConsumption(list){
+  const add=(parent,tag,cls,text="")=>{
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  };
+  $(".pagination").hidden=state.total<=state.limit;
+  $("#fieldTotal").textContent=state.total+" records";
+  const guide=add(list,"div","drive-guide");
+  add(guide,"span","muted","Shared counts follow Lucia + Jason when they already match. Edit Shared to override. Last consumed uses the raw saved number.");
+  if(state.query)add(guide,"button","secondary","Clear search").onclick=clearRecordFilter;
+  const filters=add(list,"div","drive-filters");
+  function select(name,choices){
+    const el=add(filters,"select","secondary");
+    el.setAttribute("aria-label",name);
+    choices.forEach(([text,value])=>el.add(new Option(text,value)));
+    return el;
+  }
+  const categories=[...new Set(state.fields.map(r=>r.description))];
+  const type=select("Consumption category",[["All categories",""],...categories.map(c=>[c,c])]);
+  const scope=select("Consumption filter",[["All records",""],["Non-zero in save","saved"],["Pending edits","pending"]]);
+  const count=add(filters,"span","muted");
+  count.setAttribute("role","status");
+  const table=add(list,"div","consumption-list");
+  const rows=state.fields.map((r,index)=>{
+    const row=add(table,"section","consumption-row");
+    const title=add(row,"div","consumption-title");
+    add(title,"strong","",r.label);
+    add(title,"small","muted",r.description);
+    for(const [i,v] of r.values.entries()){
+      const name=r.description+" · "+r.label;
+      const {control,input,item}=renderRecordControl({...v},name);
+      row.append(control);
+      if(!input)continue;
+      input.id="consumption-"+index+"-"+i;
+      input.setAttribute("aria-label",name+" · "+v.label);
+      control.querySelector("label").htmlFor=input.id;
+      bindPendingInput(input,item);
+    }
+    const [total,...owners]=["Shared","Lucia","Jason"].map(label=>r.values.find(v=>v.label===label));
+    if(total?.path && owners.every(v=>v?.path)){
+      const note=add(title,"small","consumption-total");
+      note.setAttribute("aria-live","polite");
+      function refresh(){
+        const dirty=[total,...owners].some(v=>state.pending.has(pendingKey(v)));
+        note.textContent=dirty?projectedShared(total,owners,"After Apply · "):"";
+        note.hidden=!note.textContent;
+      }
+      row.addEventListener("input",refresh);
+      row.addEventListener("change",refresh);
+      refresh();
+    }
+    const saved=r.values.some(v=>/^-?\d+$/.test(String(v.value))&&BigInt(v.value)!==0n);
+    return {row,r,saved};
+  });
+  function filter(){
+    let shown=0;
+    for(const {row,r,saved} of rows){
+      const pending=r.values.some(v=>v.path&&state.pending.has(pendingKey(v)));
+      row.hidden=!!((type.value&&type.value!==r.description)||(scope.value==="saved"&&!saved)||
+        (scope.value==="pending"&&!pending&&!row.contains(document.activeElement)));
+      if(!row.hidden)shown++;
+    }
+    count.textContent=shown+" of "+rows.length+" records";
+  }
+  type.onchange=scope.onchange=filter;
+  table.addEventListener("focusout",()=>{if(scope.value==="pending")setTimeout(filter,0);});
+  filter();
+}
+
+
+function renderShopFilters(list) {
+  if (!state.shopCategories?.length) return;
+  const filter = document.createElement("div");
+  filter.className = "shop-filter";
+  const label = document.createElement("label");
+  label.htmlFor = "shopCategory";
+  label.textContent = "Category";
+  const select = document.createElement("select");
+  select.id = "shopCategory";
+  select.append(new Option("All categories", ""));
+  for (const category of state.shopCategories) select.append(new Option(category, category));
+  select.value = state.shopCategory;
+  select.onchange = () => {
+    state.shopCategory = select.value;
+    state.offset = 0;
+    const loading = loadFields();
+    const request = fieldRequest;
+    loading.then(()=>{if (request===fieldRequest) $("#shopCategory")?.focus({preventScroll:true});});
+  };
+  const note = document.createElement("small");
+  note.className = "muted";
+  note.textContent = "Visits and robberies are saved separately. A dash means no verified counter.";
+  filter.append(label, select, note);
+  list.append(filter);
+}
+
+function renderGymExercises(list) {
+  if (state.gymActivity?.length) {
+    const section = document.createElement("section");
+    section.className = "gym-exercise-records gym-activity-records";
+    const heading = document.createElement("h3");
+    heading.textContent = "Gym activity";
+    heading.id = "gymActivityHeading";
+    section.setAttribute("aria-labelledby", heading.id);
+    section.append(heading);
+    renderGroupedTable(section, state.gymActivity, "Record");
+    list.append(section);
+  }
+  const views = [["bests", "Bests and uses", state.gymExercises], ["times", "Exercise time", state.gymExerciseTimes]]
+    .filter(([, , records])=>records?.length);
+  if (!views.length) return;
+  const section = document.createElement("section");
+  section.className = "gym-exercise-records";
+  const heading = document.createElement("h3");
+  heading.id = "gymExerciseHeading";
+  heading.textContent = "Exercise records";
+  section.setAttribute("aria-labelledby", heading.id);
+  section.append(heading);
+  const nav = document.createElement("div");
+  nav.className = "edit-groups";
+  nav.setAttribute("role", "group");
+  nav.setAttribute("aria-label", "Exercise records view");
+  const content = document.createElement("div");
+  const target = state.reviewTarget?.path;
+  let selected = views.find(([, , rows])=>target && rows.some(row=>row.values.some(field=>field.path===target)))?.[0]
+    || views.find(([id])=>id===state.gymExerciseView)?.[0] || views[0][0];
+  const buttons = new Map();
+  function draw() {
+    content.replaceChildren();
+    renderGroupedTable(content, views.find(([id])=>id===selected)[2], "Exercise");
+    for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id===selected));
+  }
+  if (views.length>1) {
+    for (const [id, label] of views) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "subnav-button";
+      button.textContent = label;
+      button.onclick = () => {
+        state.gymExerciseView = selected = id;
+        draw();
+      };
+      buttons.set(id, button);
+      nav.append(button);
+    }
+    section.append(nav);
+  }
+  section.append(content);
+  list.append(section);
+  draw();
+}
+
+function renderCounterSection(list, rows, title, openKey) {
+  if (!rows?.length) return;
+  const details = document.createElement("details");
+  details.className = "respray-records";
+  const summary = document.createElement("summary");
+  const name = document.createElement("strong");
+  name.textContent = title;
+  const count = document.createElement("small");
+  count.className = "muted";
+  const fields = rows.flatMap(row=>row.values);
+  const pendingCount = () => fields.filter(field=>state.pending.has(pendingKey(field))).length;
+  const refresh = () => {
+    const pending = pendingCount();
+    count.textContent = (rows.length === 1 ? "1 saved category" : `${rows.length} saved categories`) + (pending ? ` · ${pending} pending` : "");
+  };
+  summary.append(name, count);
+  details.append(summary);
+  let built = false;
+  function build() {
+    if (built) return;
+    built = true;
+    const panel = document.createElement("div");
+    panel.className = "respray-panel";
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Total, Jason and Lucia are separate saved counters. A dash means the counter could not be verified.";
+    panel.append(note);
+    renderGroupedTable(panel, rows, "Saved category");
+    panel.addEventListener("input", refresh);
+    panel.addEventListener("change", refresh);
+    details.append(panel);
+  }
+  refresh();
+  if (state.query || state[openKey] || pendingCount() || fields.some(field=>field.path===state.reviewTarget?.path)) {
+    details.open = true;
+    build();
+  }
+  details.addEventListener("toggle", () => {
+    if (!state.query && details.isConnected) state[openKey] = details.open;
+    if (details.open) build();
+  });
+  list.append(details);
+}
+
+function renderDrivingHistory(list) {
+  const add=(parent,tag,cls,text="")=>{
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  };
+  $(".pagination").hidden=true;
+  const terms=(state.query||"").toLowerCase().split(/\s+/).filter(Boolean);
+  const resprays=(state.resprays||[]).filter(row=>{
+    const text=["resprays",row.label,row.description,...row.values.map(v=>v.label)].join(" ").toLowerCase();
+    return terms.every(term=>text.includes(term));
+  });
+  $("#fieldTotal").textContent=state.total+" driving records"+(terms.length&&resprays.length?" · "+resprays.length+" respray "+(resprays.length===1?"category":"categories"):"");
+  renderCounterSection(list, resprays, "Resprays", "respraysOpen");
+  const bar=add(list,"div","drive-guide");
+  add(bar,"span","muted","Choose a model to edit its statistics. Owned now is a saved flag. Manage parked cars in Garage.");
+  if(state.query){
+    const reset=add(bar,"button","secondary","Clear filter");
+    reset.type="button";
+    reset.onclick=clearRecordFilter;
+  }
+  if(!state.fields.length && !resprays.length)add(list,"p","muted","No matching driving records or resprays.");
+  if(!state.fields.length)return;
+  const filters=add(list,"div","drive-filters");
+  const variant=add(filters,"select","secondary");
+  variant.setAttribute("aria-label","Vehicle variant");
+  variant.add(new Option("All variants",""));
+  for(const name of [...new Set(state.fields.map(r=>r.description))].sort())
+    variant.add(new Option(name,name));
+  const scope=add(filters,"select","secondary");
+  scope.setAttribute("aria-label","Driving record filter");
+  for(const [text,value] of [["All records",""],["Non-zero in save","nonzero"],["Pending edits","pending"]])
+    scope.add(new Option(text,value));
+  const result=add(filters,"span","muted");
+  result.setAttribute("role","status");
+  const cards=[];
+  function filter(){
+    let shown=0;
+    for(const entry of cards){
+      const visible=(!variant.value||variant.value===entry.variant) &&
+        (!scope.value||(scope.value==="nonzero"?entry.nonzero:entry.pending()>0));
+      entry.details.hidden=!visible;
+      if(visible)shown++;
+    }
+    result.textContent=shown+" of "+cards.length+" records";
+  }
+  variant.onchange=scope.onchange=filter;
+  for(const [index,record] of state.fields.entries()){
+    const name=record.label+" · "+record.description;
+    const details=add(list,"details","drive-card");
+    const summary=add(details,"summary","drive-heading");
+    if(record.photo)photoTile(summary,record);
+    const title=add(summary,"span","drive-model");
+    add(title,"strong","",record.label);
+    add(title,"span","drive-variant",record.description);
+    const status=add(title,"small","muted");
+    const time=record.values.find(v=>v.label==="Travel time");
+    if(time?.path)add(summary,"span","drive-time",formattedStat("ms",time.value));
+    const pending=()=>record.values.filter(v=>v.path&&state.pending.has(pendingKey(v))).length;
+    const nonzero=record.values.some(v=>v.path && (v.type==="boolean"?v.value===true:
+      v.type==="integer"?BigInt(v.value)!==0n:v.type==="number"&&v.value!==0));
+    cards.push({details,variant:record.description,nonzero,pending});
+    function refresh(){
+      const count=pending();
+      status.textContent=record.values.filter(v=>v.path).length+" fields"+(count?" · "+count+" pending":"");
+      status.classList.toggle("good",!!count);
+    }
+    let built=false;
+    function build(){
+      if(built)return;
+      built=true;
+      const panel=add(details,"div","drive-panel");
+      const sections=new Map();
+      for(const [i,v] of record.values.entries()){
+        if(!sections.has(v.drivingGroup)){
+          const section=add(panel,"section","drive-section");
+          add(section,"h4","",v.drivingGroup);
+          if(v.drivingGroup==="Performance")add(section,"small","muted","Raw values · units unverified");
+          sections.set(v.drivingGroup,section);
+        }
+        const {control,input,item}=renderRecordControl({...v},name);
+        sections.get(v.drivingGroup).append(control);
+        if(!input)continue;
+        input.id="driving-"+index+"-"+i;
+        input.setAttribute("aria-label",name+" · "+v.label);
+        control.querySelector("label").htmlFor=input.id;
+        if(v.unit==="ms")input.title="HH:MM:SS.mmm or whole milliseconds";
+        bindPendingInput(input,item);
+      }
+      panel.addEventListener("input",refresh);
+      panel.addEventListener("change",refresh);
+      panel.addEventListener("focusout",()=>setTimeout(()=>{
+        if(scope.value==="pending"&&!details.contains(document.activeElement))filter();
+      },0));
+    }
+    refresh();
+    details.ontoggle=()=>{if(details.open)build();};
+    if(pending() || state.fields.length===1 || record.label.toLowerCase()===state.query?.toLowerCase()
+       || record.values.some(v=>v.path===state.reviewTarget?.path && v.path)){
+      build();
+      details.open=true;
+    }
+  }
+  filter();
+}
+
+function renderFields() {
+  const list = $("#fieldList");
+  if(state.fieldRead){
+    if(state.fieldRead.error || state.fieldRead.slow)renderReadNotice();
+    return;
+  }
+  list.replaceChildren();
+  if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
+    renderDrivingHistory(list);
+    return;
+  }
+  if(state.selectedDomain==='stats' && state.selectedSubnav==='consumption'){
+    renderConsumption(list);
+    return;
+  }
+  const shops = state.selectedDomain === "stats" && state.selectedSubnav === "shops-venues";
+  if (shops) renderShopFilters(list);
+  const moneyHistory = state.selectedDomain === "stats" && state.selectedSubnav === "money-history";
+  if (moneyHistory) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Saved lifetime amounts. Wallet balances are under Character. A dash means no verified amount.";
+    list.append(note);
+  }
+  const travel = state.selectedDomain === "stats" && state.selectedSubnav === "travel";
+  if (travel) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Time uses hours:minutes:seconds.milliseconds. Distances use metres. Each column shows its own saved counter.";
+    list.append(note);
+  }
+  if (state.selectedDomain === "stats" && state.selectedSubnav === "combat") {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Combat history only. Editing a counter leaves other totals, accuracy and carried ammo unchanged. A dash means no verified counter.";
+    list.append(note);
+  }
+  if(state.selectedDomain==="activities" && state.selectedSubnav==="games"){
+    playSummary(list,"Games");
+    renderGamePanels(list);
+    return;
+  }
+  if (state.selectedDomain === "garage" && state.selectedSection) {
+    $("#fieldTotal").textContent="";
+    renderGarage(list);
+    $(".pagination").hidden = true;
+    return;
+  }
+  if (state.selectedDomain === "wardrobe" && state.selectedSection) {
+    renderWardrobe(list);
+    $(".pagination").hidden = true;
+    return;
+  }
+  if (state.selectedDomain === "character" && state.selectedSection) {
+    renderCharacter(list);
+    $(".pagination").hidden = true;
+    return;
+  }
+  if (state.selectedDomain === "activities" && state.selectedSubnav === "racing" && state.menu?.length) {
+    renderRacing(list);
+    return;
+  }
+  const rangeSearch = state.selectedSubnav === "shooting-ranges" && state.query;
+  const rewardSearch = state.selectedDomain === "activities" && state.selectedSubnav === "racing-challenges" && state.query;
+  const droneSearch = state.selectedSubnav==="top-fun-drones" && state.query?.toLowerCase();
+  const menu = droneSearch ? state.menu.filter(r=>droneMatches(r,droneSearch)) : rewardSearch ? (state.menu || []).filter(r =>
+    [r.label, r.description, "reward", r.label === "Red Headlights" ? "Red LEDs Front Tint" : ""].join(" ").toLowerCase().includes(state.query.toLowerCase()))
+    : rangeSearch ? state.menu.filter(r => state.fields.some(f => f.label === r.label)) : state.menu;
+  const bonus = state.selectedDomain === "gangs" && menu?.[0]?.bonus;
+  const showBonus = bonus && [bonus.label, bonus.description, bonus.valueLabel].join(" ")
+    .toLowerCase().includes((state.query || "").trim().toLowerCase());
+  if (state.selectedDomain === "gangs" && menu?.length) {
+    renderGroupedTable(list, menu);
+    if(menu[0].clearanceIssue){
+      const warning=document.createElement("p");
+      warning.className="caution";
+      warning.textContent=menu[0].clearanceIssue+". Changes to Cleared are paused to preserve checklist progress.";
+      list.append(warning);
+    }
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Cleared sets all listed loot. Unchecking it resets the linked pickups. Taken updates the count and matched tasks. Review verified rewards on Apply. Vehicles need an empty indoor garage space.";
+    list.append(note);
+  }
+  const robbery = state.selectedDomain === "robberies" && menu?.[0]?.values.some(v => v.mode === "robbery");
+  if (robbery) {
+    renderGroupedTable(list, menu, "Category");
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = state.selectedSubnav === "atm" ? "Only category counters are mapped for ATMs."
+      : "Edit counters and location ticks separately. Ticks leave totals and checklist progress unchanged. A dash means no editable record.";
+    if(state.selectedSubnav==="fastfood")note.textContent+=" Hank’s Waffles is a story event. Leave its counters unchanged to preserve story progress.";
+    list.append(note);
+    renderRobberyDetails(list,menu[0].robberyDetails||[]);
+  }
+  const hasMenu = !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
+  const matchCount = state.total + (rewardSearch || droneSearch ? menu.length : 0)+
+    (droneSearch && state.droneTotals && droneMatches(state.droneTotals,droneSearch)?1:0);
+  $("#fieldTotal").textContent = !state.selectedSection ? "" : state.query || (state.stuntFilters && state.stuntFilter!=="all")
+    ? `${matchCount.toLocaleString()} matching ${matchCount === 1 ? "record" : "records"}`
+    : state.selectedSubnav === "shooting-ranges" && hasMenu ? `${state.menu.length - 1} courses`
+    : state.menuCount ? `${state.menuCount} in game` : `${state.total.toLocaleString()} records`;
+  if (state.summary && state.selectedSection) {
+    const summary = document.createElement("strong");
+    summary.className = "readonly-value good";
+    const activity=state.selectedDomain==="activities" &&
+      ["top-fun-drones","racing-challenges","shooting-ranges"].includes(state.selectedSubnav);
+    summary.textContent = (activity?"Working copy · ":"")+state.summary;
+    list.append(summary);
+    if(activity){
+      if(state.medalTotals && state.selectedSubnav!=="top-fun-drones")
+        medalSummary(list,state.selectedSubnav,state.medalTotals);
+      const line=document.createElement("div");
+      line.className="caution";
+      line.id="activityChanges";
+      line.dataset.tab=state.selectedSubnav;
+      list.append(line);
+      refreshActivityChanges();
+    }
+  }
+  if (state.selectedDomain === "activities" && state.selectedSubnav === "stunts" && state.stuntTotals)
+    renderStuntTotals(list, state.stuntTotals);
+  if(state.selectedDomain==="activities" && state.selectedSubnav==="shooting-ranges"){
+    const venue=state.menu.find(row=>row.rangeCounters?.length);
+    if(venue)renderShootingCounters(list,venue.rangeCounters);
+  }
+  const records = list;
+  if(state.selectedDomain==="weapons" && state.selectedSubnav==="variants" && state.awardReturn)
+    globalThis.awardReturnButton?.(list);
+  const groupedRows = state.fields.filter(field => field.values);
+  let grouped = editGroups(list, groupedRows, hasMenu ? menu : []);
+  if(state.selectedDomain==="collections" && state.selectedSubnav==="waink-locations" && grouped[0]?.scanGroup)
+    grouped=filterScans(list,grouped);
+  if(state.artStatus && state.selectedSubnav==="ahol-street-art")
+    grouped=filterStreetArt(list,grouped,state.artStatus);
+  if(state.selectedSubnav==="sports" && sportGroup(grouped[0]?.editGroup)==="Basketball"){
+    renderBasketball(list,grouped);
+    return;
+  }
+  if(state.selectedSubnav==="sports" && isPoolGroup(grouped[0]?.editGroup)){
+    renderPool(list,grouped);
+    return;
+  }
+  if(state.selectedSubnav==="sports" && grouped[0]?.holes){
+    renderGamePanels(list,grouped,true);
+    return;
+  }
+  if(state.selectedDomain==="stats"&&state.selectedSubnav==="completion"&&grouped.length&&!grouped.some(r=>r.track)){
+    $("#fieldTotal").textContent=grouped.length+" cards";
+  }
+  if (hasMenu && grouped === groupedRows) {
+    const rewards = state.selectedDomain === "activities" && state.selectedSubnav === "racing-challenges";
+    const controls = [];
+    renderGroupedTable(list, menu, rewards ? "Race reward" : undefined, controls);
+    if (rewards) renderRewardFix(list, menu, controls);
+  }
+  if(grouped[0]?.styleInfo)globalThis.styleRewardPanel?.(list,grouped[0].styleInfo);
+  if(state.selectedDomain==="cheats" || (state.selectedDomain==="challenges" && grouped[0]?.challengeCredit?.rewards?.some(r=>r.control)))
+    globalThis.cheatContextBanner?.(list,state.cheatContext);
+  if(state.selectedDomain==="cheats")globalThis.cheatDifferencesPanel?.(list,state.cheatDifferences);
+  if(state.selectedDomain==="challenges" && grouped[0]?.challengeCredit){
+    globalThis.challengeCreditBanner?.(list,grouped[0].challengeCredit);
+  }
+  const notices = {
+    equipment: "Acquired edits the progress flag only. Inventory stays unchanged.",
+    weapons: state.selectedSubnav === "variants" ? "Tick a character to give both the variant and its required base weapon. Untick to remove that character’s copies and customizations. Some removals affect a linked award. Kit collected edits the saved kit flag only." :
+      "Discovered tracks the collection. Owned means a saved inventory entry for that character. Ammo and equip status are separate.",
+    vehicles: state.selectedSubnav === "standouts" && OTHER_VEHICLE_KITS.some(group=>group.id===state.selectedTertiary) ?
+      "These kits are outside the Standout count. Kit collected changes only the collection flag. It leaves garage ownership and discovery unchanged. In-game names are unverified." :
+      state.selectedSubnav === "standouts" && grouped.some(row=>row.values.some(v=>v.mode==="kit_collected")) ?
+        "Kit collected changes only the collection flag. Garage ownership, Discovered, Driven and totals stay unchanged." : "",
+    challenges: "Complete updates progress and counters. Completed records have no supported reset. The counter alone leaves challenge history unchanged.",
+    cheats: "Each switch changes one saved menu flag. Using a cheat in-game disables saving and trophies for that session.",
+    "story-recap": "Expand a mission to see its tasks and saved results. A shared title can have several records. Editing results leaves story progress unchanged.",
+    activities: state.selectedSubnav === "racing-challenges" ? "Finishing a gold set previews its reward before applying. Both unlocks were confirmed in-game. Look for Red Headlights under Front Tint → Red LEDs." :
+      state.selectedSubnav === "top-fun-drones" ? "Par beaten includes a finish. Route and venue times, counters and map results are separate. Fee paid changes only the payment flag and leaves cash untouched." :
+      state.selectedSubnav === "stunts" && grouped.some(row=>row.values.some(v=>v.mode==="stunt_run_value")) ?
+        "Run value is a whole number with unverified units. Editing it leaves the BASE timer and completion unchanged." :
+      ["stunts", "shooting-ranges"].includes(state.selectedSubnav) || (state.selectedSubnav==="sports" && grouped[0]?.editGroup) ? "" : "Individual stats and overall counters are separate.",
+    collections: grouped.some(r => r.values.some(v => v.mode === "collection")) ?
+      "Collection edits change the saved history only. Inventory, map and checklist totals stay unchanged. Clearing a record removes its timestamp." : ""
+  };
+  if(grouped[0]?.editGroup==="Cocaine Flamingos")notices.collections="Destroying the 50th collectible offers the Inflatable Flamingo spawn cheat on Apply. Garage and vehicle discovery stay unchanged.";
+  if(grouped[0]?.editGroup==="Luxury Watches")notices.collections="Found records the pickup using save time. Review linked wardrobe items and 10 or 20 watch rewards on Apply. Clearing a pickup leaves owned items intact.";
+  if (grouped.some(r => r.values.some(v => v.mode === "card"))) {
+    notices[state.selectedDomain] = "Inbox J and L move cards to Jason and Lucia. Sold keeps Found and removes the card without paying cash. Clearing Found removes the inventory item and collection history. World pickup records stay unchanged. Respawns are unverified.";
+    if(grouped.some(r=>r.values.some(v=>v.mode==="card"&&v.linkedLoot)))notices[state.selectedDomain]+=" Finding all 24 Flamingos cards offers the Bubblegum filter on Apply.";
+  }
+  if (grouped.some(r=>r.values.some(v=>v.mode==="place_discovery"))) {
+    notices.collections="Discover all marks every remaining location in the selected category. Undo restores the previous map. Linked activities have their own controls.";
+  }
+  if (notices[state.selectedDomain]) {
+    const hint = document.createElement("p");
+    hint.className = "muted";
+    hint.textContent = notices[state.selectedDomain];
+    list.append(hint);
+  }
+  if (state.selectedDomain === "vehicles" && state.fields.some(field => field.inferred)) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Inferred names and pictures are matched by model and event. The exact display name is unconfirmed. Driven edits the saved preset.";
+    list.append(note);
+  }
+  if (grouped.some(field => field.unverified && !field.scanGroup)) {
+    const warning = document.createElement("p");
+    warning.className = "muted";
+    warning.textContent = state.selectedSubnav === "racing"
+      ? "These race records have no verified venue. Numbers follow the save catalog. Check the stats before editing."
+      : "Unverified pairings are random. Edits affect the underlying save record, which may belong to a different name.";
+    records.append(warning);
+  }
+  if (state.selectedDomain === "collections" && state.selectedSubnav === "waink-locations" && groupedRows.length) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    const category=groupedRows.find(r=>r.scanGroup===state.editGroup)?.scanGroup || groupedRows[0].scanGroup;
+    const description=category==="Peewees Billboards"?"One billboard county is inferred. ":
+      ["Underwater","No Flusher Tags"].includes(category)?"Group and round identify these scans until exact locations are known. ":"";
+    note.textContent = grouped[0] && !grouped[0].scanGroup ?
+      "The five WAiNK groups cover 108 locations. Underwater scans are listed separately." :
+      description+"Checking uses the save time. Clearing removes the timestamp.";
+    if (grouped.some(row => row.values.some(v => v.mode === "scan" && v.linkedLoot)))
+      note.textContent += " Completing the three C0-B8 scans offers a separate manual edit for Powdered Sugar. The in-game trigger is unverified.";
+    records.append(note);
+  }
+  if (state.selectedDomain === "animals") {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = ({
+      hunting: "Sales and kills are separate from discovery. A dash means no matching counter.",
+      fishing: "Largest catch is measured in kilograms.",
+    })[state.selectedSubnav] || "";
+    if (note.textContent) list.append(note);
+  }
+  if (state.selectedDomain === "contacts" && state.fields.length && !hasMenu) {
+    renderContacts(list, state.fields);
+    $(".pagination").hidden = true;
+    return;
+  }
+  if (!state.fields.length && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
+    const empty=document.createElement("p");
+    empty.className="muted";
+    empty.textContent="No fields match this filter. ";
+    if(state.query){
+      const reset=document.createElement("button");
+      reset.type="button";
+      reset.textContent="Clear filter";
+      reset.onclick=clearRecordFilter;
+      empty.append(reset);
+    }
+    list.append(empty);
+  }
+
+  for (const field of state.fields) {
+    if (field.values) {
+      continue;
+    }
+    if (state.selectedDomain === "advanced") {
+      list.append(renderFieldRow(field));
+    }
+  }
+
+  if (state.selectedDomain === "stats" && state.selectedSubnav === "wanted") {
+    renderCounterSection(records, grouped.filter(row=>row.lifetimeCrime), "Lifetime crimes", "lifetimeCrimesOpen");
+    const levels = grouped.filter(row=>!row.lifetimeCrime);
+    if (levels.length) {
+      const note = document.createElement("p");
+      note.className = "muted";
+      note.textContent = "History edits leave your current wanted level unchanged. Any level tracks stars gained and lost. Enter times as HH:MM:SS.mmm.";
+      records.append(note);
+      renderGroupedTable(records, levels, "Wanted level");
+    }
+  } else if (state.selectedDomain === "gangs" && grouped.some(row => row.taskRows)) {
+    for (const row of grouped) renderHideout(records, row);
+  } else if (state.selectedDomain==="stats" && grouped.length && globalThis.statsScreen &&
+             (state.selectedSubnav==="all-stats" || grouped.some(r=>r.track))) {
+    globalThis.statsScreen(records,grouped);
+  } else if (state.selectedDomain==="story-recap" && grouped.length) {
+    renderStoryRecords(records,grouped);
+  } else if (grouped.length) renderGroupedTable(records, grouped, robbery ? "Location" : shops ? "Shop or venue"
+    : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : travel ? "Record" : undefined);
+  if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
+  if (showBonus) {
+    renderHideout(records, bonus);
+    if (state.query) $("#fieldTotal").textContent = state.total + " matching records + 1 bonus";
+  }
+  const standard = state.fields.filter((field) => !field.values);
+  if (state.selectedDomain !== "advanced" && standard.length) {
+    renderStandardTable(list, standard);
+  }
+
+  const end = Math.min(state.offset + state.limit, state.total);
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : "0 results";
+  $(".pagination").hidden = state.total <= state.limit;
+  $("#prevPage").disabled = state.offset === 0;
+  $("#nextPage").disabled = state.offset + state.limit >= state.total;
+}
+
+function renderRobberyDetails(list,groups){
+  const disclosure=(parent,title,cls)=>{
+    const details=document.createElement("details");
+    details.className=cls;
+    const summary=document.createElement("summary");
+    summary.textContent=title;
+    details.append(summary);
+    parent.append(details);
+    return details;
+  };
+  const active=group=>group.rows.some(row=>row.values.some(field=>state.pending.has(pendingKey(field)) ||
+    (state.reviewTarget?.mode==="robbery" && state.reviewTarget.path===field.path)));
+  const category=groups.find(group=>group.id==="category");
+  if(category){
+    const details=disclosure(list,"Robbery details","robbery-details");
+    details.open=active(category);
+    renderGroupedTable(details,category.rows,"Target");
+  }
+  const others=groups.filter(group=>group.id!=="category");
+  if(others.length){
+    const details=disclosure(list,"Other saved robbery categories","robbery-other-details");
+    details.open=state.openOtherRobberies || others.some(active);
+    if(state.openOtherRobberies){
+      state.openOtherRobberies=false;
+      details.firstElementChild.focus();
+    }
+    const note=document.createElement("p");
+    note.className="muted";
+    note.textContent="These counters leave location flags unchanged. All robberies → Vaults → Unique robbed is also the Vaults Hit counter in Stats → Completion.";
+    details.append(note);
+    for(const scope of new Set(others.map(group=>group.scope))){
+      const heading=document.createElement("h3");
+      heading.textContent=scope;
+      details.append(heading);
+      for(const group of others.filter(group=>group.scope===scope)){
+        const table=disclosure(details,group.label,"robbery-secondary-category");
+        table.open=active(group);
+        renderGroupedTable(table,group.rows,"Target");
+      }
+    }
+  }else if(state.selectedSubnav!=="convenience"){
+    const other=document.createElement("button");
+    other.type="button";
+    other.className="secondary robbery-other-link";
+    other.textContent="Other saved robbery categories";
+    other.onclick=()=>{
+      const home=state.domains.find(domain=>domain.id==="robberies")?.subnav.find(tab=>tab.id==="convenience");
+      if(!home)return;
+      state.openOtherRobberies=true;
+      selectSubnav(home);
+    };
+    list.append(other);
+  }
+}
+
+function renderShootingCounters(list,rows){
+  const details=document.createElement("details");
+  details.className="range-counter-details";
+  const summary=document.createElement("summary");
+  summary.textContent="Saved shooting range counters";
+  details.append(summary);
+  details.open=Boolean(state.openRangeCounters || rows.some(row=>row.values.some(field=>
+    state.pending.has(pendingKey(field)) ||
+    (state.reviewTarget?.mode==="range_counter" && state.reviewTarget.path===field.path))));
+  const note=document.createElement("p");
+  note.className="muted";
+  note.textContent="Editing a total leaves individual trophies and access flags unchanged. Trophy edits update linked totals. Overall Gold is also the linked counter in Stats → Completion.";
+  details.append(note);
+  for(const name of new Set(rows.map(row=>row.description))){
+    const heading=document.createElement("h3");
+    heading.textContent=name;
+    details.append(heading);
+    renderGroupedTable(details,rows.filter(row=>row.description===name),"Record");
+  }
+  if(state.selectedTertiary==="griffin"){
+    const overall=document.createElement("button");
+    overall.type="button";
+    overall.className="secondary";
+    overall.textContent="Overall counters at Rodgers";
+    overall.onclick=()=>{
+      const venues=state.domains.find(domain=>domain.id==="activities")?.subnav
+        .find(tab=>tab.id==="shooting-ranges")?.children;
+      const index=venues?.findIndex(venue=>venue.id==="rodgers");
+      if(!(index>=0))return;
+      state.openRangeCounters=true;
+      $("#carCategories").children[index]?.click();
+    };
+    details.append(overall);
+  }
+  list.append(details);
+  if(state.openRangeCounters){
+    state.openRangeCounters=false;
+    summary.focus();
+  }
+}
+
+function renderFieldRow(field) {
+  const row = document.createElement("div");
+  row.className = "field-row";
+  const name = document.createElement("div");
+  name.className = "field-name";
+  name.innerHTML = `<span class="field-section">${escapeHtml(field.sectionName)} · ${escapeHtml(field.kind || field.type)}</span><strong>${escapeHtml(field.label)}</strong><span>${escapeHtml(field.valueLabel || field.description || "")}</span><details><summary>Technical path</summary><span>${escapeHtml(field.path)}</span></details>`;
+  const input = inputFor(field);
+  const type = document.createElement("span");
+  type.className = "type";
+  type.textContent = field.type;
+  const controls = document.createElement("div");
+  controls.className = "field-actions";
+  controls.append(type);
+  row.append(name, input, controls);
+  bindPendingInput(input, field);
+  return row;
+}
+
+function renderStandardTable(list, fields) {
+  const table = document.createElement("table");
+  table.className = "editor-table standard-table";
+  const head = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  for (const label of ["Record", "Value", "Type"]) {
+    const th = document.createElement("th");
+    th.textContent = label;
+    headerRow.append(th);
+  }
+  head.append(headerRow);
+  table.append(head);
+
+  const body = document.createElement("tbody");
+  for (const field of fields) {
+    const row = document.createElement("tr");
+    const label = document.createElement("td");
+    label.className = "record-label";
+    label.innerHTML = `<strong>${escapeHtml(field.label)}</strong><span>${escapeHtml(field.valueLabel || field.description || field.sectionName)}</span>`;
+    const value = document.createElement("td");
+    const input = inputFor(field);
+    bindPendingInput(input, field);
+    value.append(input);
+    const type = document.createElement("td");
+    type.className = "table-type";
+    type.textContent = field.type;
+    row.append(label, value, type);
+    body.append(row);
+  }
+  table.append(body);
+  list.append(table);
+}
+
+// A phone keyboard can shrink only the visual viewport, leaving the layout at full height.
+function revealWalletAmount(){
+  const input=document.activeElement, viewport=window.visualViewport;
+  const box=input?.closest?.(".wallet-amount");
+  const panel=$("#editorPanel");
+  if(!box || !viewport || window.innerWidth>600 || viewport.height>=window.innerHeight-80){
+    panel?.style?.removeProperty("--wallet-inset");
+    return;
+  }
+  panel.style.setProperty("--wallet-inset",Math.ceil(window.innerHeight-viewport.height)+"px");
+  const top=viewport.offsetTop+8, bottom=viewport.offsetTop+viewport.height-12;
+  box.scrollIntoView({block:"nearest",inline:"nearest"});
+  const bounds=box.getBoundingClientRect();
+  if(bounds.bottom>bottom)window.scrollBy(0,Math.ceil(bounds.bottom-bottom));
+  else if(bounds.top<top)window.scrollBy(0,Math.floor(bounds.top-top));
+}
+globalThis.visualViewport?.addEventListener("resize",()=>requestAnimationFrame(revealWalletAmount));
+
+function bindPendingInput(input, field) {
+  if(state.selectedDomain==="cheats" && state.selectedSubnav)
+    field.cheatTab=state.selectedSubnav;
+  function showIssue(message){
+    if (!field.gameType && !field.raceUnsigned && !field.trialTime && field.mode!=="character" && field.mode!=="arcade_script") return;
+    let issue=input.parentElement?.querySelector(".race-input-error");
+    if (message) {
+      if(!issue){
+        issue=document.createElement("small");
+        issue.className="race-input-error";
+        issue.setAttribute("role","alert");
+        input.after(issue);
+        if(document.activeElement===input && window.innerWidth<=600){
+          requestAnimationFrame(()=>{
+            if(!issue?.isConnected || document.activeElement!==input)return;
+            const viewport=window.visualViewport;
+            if(input.closest(".wallet-amount") && viewport && viewport.height<window.innerHeight-80){
+              revealWalletAmount();
+              return;
+            }
+            const bottom=viewport?viewport.height+viewport.offsetTop:window.innerHeight;
+            if(issue.getBoundingClientRect().bottom>bottom-8)
+              input.scrollIntoView({block:"center",inline:"nearest"});
+            else issue.scrollIntoView({block:"nearest",inline:"nearest"});
+          });
+        }
+      }
+      issue.textContent=message;
+      input.setAttribute("aria-invalid","true");
+      if(input.closest?.(".wallet-box") && input.dataset.hint){
+        issue.id=input.dataset.hint+"-issue";
+        input.setAttribute("aria-describedby",issue.id+" "+input.dataset.hint);
+      }
+    } else {
+      issue?.remove();
+      input.removeAttribute("aria-invalid");
+      if(input.dataset.hint)input.setAttribute("aria-describedby",input.dataset.hint);
+    }
+  }
+  if(field.gameType || field.raceUnsigned || field.trialTime || field.mode==="character" || field.mode==="arcade_script"){
+    const error=state.pending.get(pendingKey(field))?.error;
+    if(input.parentElement)showIssue(error);
+    else if(error)queueMicrotask(()=>{if(input.isConnected)showIssue(state.pending.get(pendingKey(field))?.error);});
+  }
+  const updatePending = () => {
+    try {
+      const value = parseInput(input);
+      input.setCustomValidity("");
+      showIssue("");
+      const key = pendingKey(field);
+      if (displayValue(field, value) === input.dataset.expectedDisplay) {
+        state.pending.delete(key);
+      } else {
+        state.pending.set(key, { item: field, input, value });
+      }
+      refreshApplyButton();
+    } catch (error) {
+      input.setCustomValidity(error.message);
+      showIssue(error.message);
+      state.pending.set(pendingKey(field), { item: field, input, value: input.value, error: error.message });
+      refreshApplyButton();
+    }
+  };
+  input.addEventListener("input", updatePending);
+  input.addEventListener("change", updatePending);
+  if (field.type === "integer" && ["ms", "money", "dollars"].includes(field.unit)) {
+    input.addEventListener("blur", () => {
+      if (!state.pending.get(pendingKey(field))?.error) {
+        input.value = formattedStat(field.unit, parseInput(input));
+      }
+    });
+  }
+}
+
+function renderContacts(list, contacts) {
+  for (const contact of contacts) {
+    const card = document.createElement("details");
+    card.className = "contact-card";
+    const title = document.createElement("summary");
+    title.textContent = contact.label;
+    if (contact.photo) photoTile(title, contact);
+    card.append(title);
+    card.open = true;
+    const rows = contact.values.map(item => {
+      const current = {...item, label: "Actual in save", readOnly: true};
+      if (!item.readOnly || item.tone === "good") current.tone = "good";
+      const values = [current];
+      if (!item.readOnly) values.push({...item, label: "Counter"});
+      return {label: item.label, values};
+    });
+    renderGroupedTable(card, rows);
+    list.append(card);
+  }
+}
+
+function hideoutDisclosure(row) {
+  const stateLabel = row.values.find(v => v.label === "Actual in save")?.value;
+  const slots = row.values.find(v => Array.isArray(v.loot))?.loot;
+  if (!slots || !["discovered", "partly looted, valuables left"].includes(stateLabel)) return null;
+  // The map checks match populated untaken slots, including untaken safes.
+  // Never count unresolved tasks, missing labels or the editable loot counter.
+  const names = slots.filter(slot => slot.taken === false).map(slot => slot.name);
+  return {
+    label: "Disclosed (est.)", type: "string", readOnly: true, value: String(names.length),
+    hint: "Saved loot labels with Taken unchecked. Unknown map entries are excluded." +
+      (names.length ? " " + names.join(" · ") : "")
+  };
+}
+
+function renderHideout(list, row) {
+  const panel = document.createElement("section");
+  panel.className = "hideout";
+  panel.setAttribute("aria-label", row.label);
+  const loot = document.createElement("div");
+  loot.className = "hideout-loot";
+  const header = document.createElement("div");
+  header.className = "hideout-heading";
+  if (row.photo) photoTile(header, row);
+  const name = document.createElement("div");
+  name.className = "hideout-name";
+  const title = document.createElement("strong");
+  title.textContent = row.label;
+  name.append(title);
+  const status = row.values.find(v => v.label === "Actual in save");
+  if (status) {
+    const badge = document.createElement("span");
+    badge.textContent = "Saved · " + status.value;
+    badge.className = status.value === "cleared" ? "cleared" : "muted";
+    name.append(badge);
+  }
+  header.append(name);
+  const master = document.createElement("input");
+  master.type = "checkbox";
+  master.className = "boolean-control";
+  master.setAttribute("aria-label", row.label + " · Cleared");
+  master.checked = row.master?.value ?? (status?.value === "cleared");
+  master.disabled = !row.master || row.master.readOnly || Boolean(state.menu?.[0]?.clearanceIssue);
+  master.title = state.menu?.[0]?.clearanceIssue || (master.disabled ? "No supported discovered hideout record" :
+    "Set or reset this hideout and its linked loot. Review linked loot on Apply. Hit history stays unchanged.");
+  const toggle = document.createElement("label");
+  toggle.className = "hideout-toggle";
+  toggle.append(master, "Cleared");
+  header.append(toggle);
+  for (const item of [...row.values, hideoutDisclosure(row)]) {
+    if (!item || item === status) continue;
+    item.recordName=row.label;
+    if(item.mode==="gang_discovered"){
+      const details=document.createElement("details");
+      details.className="hideout-stat";
+      const summary=document.createElement("summary");
+      summary.textContent="Saved discovery flag";
+      const input=inputFor(item);
+      input.setAttribute("aria-label",row.label+" · "+item.label);
+      bindPendingInput(input,item);
+      const label=document.createElement("label");
+      label.className="hideout-toggle";
+      label.append(input,item.label);
+      const note=document.createElement("small");
+      note.className="muted";
+      note.textContent="Only the Stats checkbox changes. A mismatch can block linked hideout edits.";
+      const readout=document.createElement("small");
+      const saved=value=>value==null?"No record":value?"Yes":"No";
+      readout.textContent="Map · "+saved(item.mapDiscovered)+"  /  Operation · "+saved(item.operationDiscovered);
+      const warning=document.createElement("strong");
+      warning.setAttribute("role","status");
+      const compare=()=>{
+        const differs=[item.mapDiscovered,item.operationDiscovered].some(v=>typeof v==="boolean" && v!==input.checked);
+        warning.textContent=differs?(input.checked===item.value?" · Mismatch":" · Would differ"):"";
+      };
+      input.addEventListener("change",compare);
+      compare();
+      summary.append(warning);
+      details.append(summary,label,readout,note);
+      details.open=state.pending.has(pendingKey(item));
+      header.append(details);
+      continue;
+    }
+    if(item.loot && row.master)row.master.recordName=row.label;
+    const field = document.createElement("div");
+    const caption = document.createElement("span");
+    caption.textContent = item.label;
+    const bound = item.loot && !item.readOnly ? renderGangLoot(item, loot, row.master, master) : renderRecordControl(item);
+    if (bound.input) {
+      bound.input.setAttribute("aria-label", row.label + " · " + item.label);
+      bindPendingInput(bound.input, item);
+    }
+    field.className = "hideout-stat";
+    field.append(caption, bound.control);
+    header.append(field);
+  }
+  panel.append(header);
+  if (loot.children.length) panel.append(loot);
+  list.append(panel);
+}
+
+function photoTile(parent, field) {
+  const tile = document.createElement("span");
+  tile.className = "item-photo";
+  const image = document.createElement("img");
+  image.dataset.caption=field.label||field.name||field.title||"Item";
+  image.dataset.detail=field.description||"";
+  image.tabIndex=0;
+  image.title="Enlarge "+image.dataset.caption;
+  image.setAttribute("role","button");
+  image.setAttribute("aria-label",image.title);
+  image.alt = "";
+  image.loading = "lazy";
+  image.decoding = "async";
+  let retried=false;
+  image.addEventListener("error", function onPhotoError() {
+    const src=image.getAttribute("src");
+    if(!retried && src?.startsWith("/photos/")){
+      retried=true;
+      window.setTimeout(()=>{
+        if(image.isConnected && image.getAttribute("src")===src)image.src=src;
+      },150);
+      return;
+    }
+    image.removeEventListener("error",onPhotoError);
+    const focused=image===document.activeElement;
+    const fallback=document.createElement("span");
+    fallback.className="photo-fallback";
+    fallback.dataset.caption=image.dataset.caption;
+    fallback.dataset.detail=image.dataset.detail;
+    fallback.tabIndex=0;
+    fallback.setAttribute("role","button");
+    fallback.setAttribute("aria-label","Details for "+image.dataset.caption+" · photo unavailable");
+    fallback.textContent="No photo · Details";
+    image.replaceWith(fallback);
+    if(focused)fallback.focus({preventScroll:true});
+  });
+  image.src = field.photo;
+  tile.append(image);
+  parent.append(tile);
+  return tile;
+}
+
+function renderRewardFix(list, menu, controls) {
+  const targets = {coal_roll: ["6 / 6", "14"], red_headlights: ["7 / 7", "15"]};
+  const eligible = controls.filter(({item, field}) => {
+    const rule = targets[item.mode];
+    return rule && String(item.value) === "13" && item.options?.[rule[1]]
+      && field.values.some(v => v.label === "Gold medals" && v.value === rule[0]);
+  });
+  const unknown = menu.filter(row => !controls.some(c => c.field === row));
+  const panel = document.createElement("div");
+  panel.className = "reward-fix";
+  const message = document.createElement("span");
+  message.setAttribute("role","status");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = menu.length===1 ? "Stage "+menu[0].label : "Fix missing rewards";
+  button.title = "Stage rewards for saved gold sets on this working copy. Review them before using Apply changes.";
+  function hasDowngrade({item}) {
+    return [...state.pending.values()].some(c=>c.item.mode==="race_medal" &&
+      (!c.item.rewardGroup || c.item.rewardGroup===item.mode) && String(c.value)!=="4");
+  }
+  function refresh() {
+    const missing = eligible.filter(c => !c.input.checked && !hasDowngrade(c));
+    const paused = eligible.filter(hasDowngrade);
+    const names = missing.map(c => c.field.label).join(" and ");
+    button.disabled = missing.length === 0;
+    button.hidden = !eligible.length;
+    const savedOpen = controls.filter(c=>String(c.item.value)===switchCodes(c.item)?.[1]);
+    const locking = savedOpen.filter(c=>!c.input.checked).map(c=>c.field.label);
+    const unlocking = controls.filter(c=>String(c.item.value)==="13" && c.input.checked).map(c=>c.field.label);
+    const complete = savedOpen.length===menu.length && !unknown.length;
+    message.className = locking.length ? "caution" : complete ? "good" : "";
+    message.textContent = names ? "Gold recorded, reward locked · " + names :
+      paused.length || locking.length || unlocking.length || unknown.length ? "" :
+      complete ? (menu.length===1 ? menu[0].label+" is unlocked." : "Both race rewards are unlocked.") :
+      "Earn gold in each event in a set to qualify for its reward.";
+    if(locking.length)message.textContent+=" Pending lock · "+locking.join(" and ")+".";
+    if(unlocking.length)message.textContent+=" Pending unlock · "+unlocking.join(" and ")+".";
+    for(const c of paused)message.textContent += " "+c.field.label+" · Pending medals fall below gold. "+
+      (c.input.checked?"The manual unlock is still selected.":"Automatic repair paused.");
+    if(menu.some(row=>row.values.some(v=>v.label==="Gold medals" && v.value==="Unknown")))
+      message.textContent+=" Some medal results are unverified. Only verified sets qualify.";
+    if (unknown.length) message.textContent += " Missing or unrecognized record for " +
+      unknown.map(r => r.label).join(", ") + ". Left unchanged.";
+  }
+  button.addEventListener("click", () => {
+    for (const entry of eligible) {
+      const {input}=entry;
+      if (input.checked || hasDowngrade(entry)) continue;
+      input.checked = true;
+      input.dispatchEvent(new Event("change"));
+    }
+    refresh();
+  });
+  for (const {input} of controls) input.addEventListener("change", refresh);
+  panel.refreshEligibility=refresh;
+  refresh();
+  panel.append(message, button);
+  list.append(panel);
+}
+
+function bindCardTicks(controls,team,worldRecord) {
+  const {item, input} = controls[0];
+  const key = pendingKey(item);
+  const pending = state.pending.get(key);
+  const ticks = Object.fromEntries(controls.map(c => [c.item.role, c.input]));
+  const cardBefore=Object.fromEntries(controls.map(c=>[c.item.role,c.item.value]));
+  for (const c of controls) {
+    const role = c.item.role;
+    c.input.checked = pending ? pending.value[role] : c.item.value;
+    c.input.title = {found:"Found", sold:"Sold", jason:"Jason’s inventory", lucia:"Lucia’s inventory"}[role];
+    c.input.addEventListener("change", () => {
+      if (role === "found" && !ticks.found.checked) {
+        ticks.sold.checked = ticks.jason.checked = ticks.lucia.checked = false;
+      } else if (role !== "found" && ticks[role].checked) {
+        ticks.found.checked = true;
+        for (const other of ["sold", "jason", "lucia"]) ticks[other].checked = other === role;
+      }
+      const value = Object.fromEntries(controls.map(x => [x.item.role, x.input.checked]));
+      if (controls.every(x => x.input.checked === x.item.value)) state.pending.delete(key);
+      else state.pending.set(key, {item, input: pending?.input || input, value,cardBefore,team,worldRecord,focusRole:role});
+      refreshApplyButton();
+    });
+  }
+}
+
+// Exact title matches only. Pike/Piker spelling still needs a location check.
+const baseJumpMaps = new Map(Object.entries({
+  "Kalaga Outcrop": "basejump-kalaga-outcrop-base-jump.jpg",
+  "Mount Kalaga": "basejump-mount-kalaga-base-jump.jpg",
+  "Providence Canyon Antenna Mast": "basejump-providence-canyon-antenna-mast-base-jump.jpg",
+  "Crimson Palms": "basejump-crimson-palms-base-jump.jpg",
+  "La Villette": "basejump-la-villette-base-jump.jpg",
+  "Archipelago Apartments North": "basejump-archipelago-apartments-north-base-jump.jpg",
+  "One Stracathro Tower": "basejump-one-stracathro-tower-base-jump.jpg",
+  "The Sumerian": "basejump-the-sumerian-base-jump.jpg",
+  "Maven Residences": "basejump-maven-residences-base-jump.jpg",
+  "Arcadia Towers East": "basejump-arcadia-towers-east-base-jump.jpg",
+  "Arcadia Towers South": "basejump-arcadia-towers-south-base-jump.jpg",
+  "Vice Civic Center": "basejump-vice-civic-center-base-jump.jpg",
+  "Valdemar on the River": "basejump-valdemar-on-the-river-base-jump.jpg",
+  "High Life Hotel": "basejump-high-life-hotel-base-jump.jpg",
+  "Heath Bank": "basejump-heath-bank-base-jump.jpg",
+  "Rico Huxley Hotels": "basejump-rico-huxley-hotels-base-jump.jpg",
+  "Tequesta Tides Hotel & Spa North": "basejump-tequesta-tides-hotel-and-spa-north-base-jump.jpg",
+  "Tequesta Tides Hotel & Spa West": "basejump-tequesta-tides-hotel-and-spa-west-base-jump.jpg",
+  "Tequesta Tides Hotel & Spa South": "basejump-tequesta-tides-hotel-and-spa-south-base-jump.jpg",
+  "Fenestra Plaza": "basejump-fenestra-plaza-base-jump.jpg",
+  "Sahara Tower": "basejump-sahara-tower-base-jump.jpg",
+  "Eternity Apartments": "basejump-eternity-apartments-base-jump.jpg",
+  "The Borough Condominiums": "basejump-the-borough-condominiums-base-jump.jpg",
+  "Bluegrass Antenna Mast": "basejump-bluegrass-antenna-mast-base-jump.jpg"
+}));
+
+function progressRow(row) {
+  if(state.selectedDomain==="animals" && row.values.some(v=>v.mode==="animal_discovery"))
+    return {...row,values:row.values.filter(v=>v.label!=="Actual in save")};
+  if (row.description==="Flamingos" && row.values.some(v=>v.mode==="card"))
+    return {...row,description:"Flamingos · Collectible card"};
+  if (state.selectedDomain==="collections" && row.editGroup==="Cocaine Flamingos") {
+    const flag=row.values.find(v=>v.mode==="collection");
+    const status=flag?.value===5?"Destroyed":flag?.value===0?"Intact":"Unknown";
+    return {...row,values:[{...row.values[0],value:status},...(flag?[{...flag,label:"Destroyed"}]:[])]};
+  }
+  const values = row.values.map(item => {
+    if (item.label === "Actual in save" && item.readOnly) {
+      if (state.selectedDomain === "weapons" && ["Yes", "No"].includes(item.value)) {
+        return {...item, label:"Discovered", type:"boolean", value:item.value === "Yes"};
+      }
+      if (state.selectedDomain === "animals" && ["Seen", "Examined", "Undiscovered"].includes(item.value)) {
+        return {...item, label:"Discovered", type:"boolean", value:item.value !== "Undiscovered"};
+      }
+      if (state.selectedDomain === "animals" && item.value === "Seen via variant") {
+        return {...item, label:"Discovered"};
+      }
+    }
+    if (switchCodes(item)) return {...item, label:item.mode === "collection" ? "Found" : "Unlocked"};
+    return item;
+  });
+  return {...row, values};
+}
+
+function renderStoryRecords(parent,rows){
+  const add=(to,tag,cls,text)=>{
+    const el=document.createElement(tag);
+    el.className=cls;
+    if(text!=null)el.textContent=text;
+    to.append(el);
+    return el;
+  };
+  const host=add(parent,"div","story-ledger");
+  const active=item=>item&&(state.pending.has(pendingKey(item)) ||
+    (state.reviewTarget?.mode===item.mode && state.reviewTarget.path===item.path));
+  for(const field of rows){
+    const records=field.storyRecords||[];
+    const times=field.values.filter(v=>v.unit==="ms");
+    const saved=field.values.find(v=>v.label==="Actual in save")?.value;
+    const count=records.filter(r=>r.recorded).length;
+    const panel=add(host,records.length?"details":"div","story-item");
+    const heading=add(panel,records.length?"summary":"div","story-heading");
+    const title=add(heading,"span","story-title");
+    add(title,"strong","",field.label);
+    add(title,"small","muted",field.description);
+    add(heading,"span",saved==="Yes"?"good":"muted",saved==="Yes"?"Completed":saved==="No"?"Incomplete":saved);
+    add(heading,"span","story-count",count?count+(count===1?" record":" records"):records.length?(saved==="No completion record"?"Results only":"No completion record"):"No task details");
+    add(heading,"span","story-time",times.length===1?formattedStat("ms",times[0].value):
+      times.length?times.length+" saved times":"No saved time");
+    records.forEach((rec,index)=>{
+      const line=add(panel,"div","story-result");
+      const label=add(line,"div","story-title");
+      const recordName=field.label+" · Record "+(index+1);
+      add(label,"strong","",rec.recorded?"Record "+(index+1):"Task");
+      add(label,"small","muted",rec.kind?rec.kind[0].toUpperCase()+rec.kind.slice(1):"No completion record");
+      const time=rec.timeLabel && times.find(v=>v.label===rec.timeLabel);
+      if(time){
+        const {control,input}=renderRecordControl({...time,label:"Best time"});
+        if(input){
+          input.setAttribute("aria-label",recordName+" · Best time");
+          bindPendingInput(input,time);
+          if(state.pending.has(pendingKey(time)))panel.open=true;
+        }
+        line.append(control);
+      }else add(line,"span","muted","No saved time");
+      const medal=field.values.find(v=>v.storyResult==="medal" && v.path===rec.medalPath);
+      const bits=field.values.find(v=>v.storyResult==="bits" && v.path===rec.bitsPath);
+      if(!medal && !bits){
+        add(line,"span","muted",rec.medalCode!=null?"Saved medal code "+rec.medalCode:"No saved medal or challenge bits");
+        return;
+      }
+      const result=add(line,"details","story-code");
+      add(result,"summary","",medal && bits?"Medal and challenge bits":(medal || bits).label);
+      if(active(medal) || active(bits))panel.open=result.open=true;
+      if(medal){
+        const {control,input}=renderRecordControl(medal,recordName);
+        input.setAttribute("aria-label",recordName+" · Medal code");
+        bindPendingInput(input,medal);
+        result.append(control);
+        add(result,"small","muted","Medal grades are unverified.");
+      }
+      if(bits){
+        const group=add(result,"fieldset","story-bits");
+        add(group,"legend","","Challenge bits");
+        add(group,"small","muted","Objective names are unverified.");
+        const controls=add(group,"div","");
+        const key=pendingKey(bits);
+        const initial=Number(state.pending.get(key)?.value ?? bits.value);
+        const mask=add(group,"output","muted",initial.toString(2).padStart(8,"0"));
+        mask.setAttribute("aria-label","Challenge flags, bit 7 to bit 0");
+        const ticks=Array.from({length:8},(_,bit)=>{
+          const label=add(controls,"label","");
+          const tick=add(label,"input","boolean-control");
+          tick.type="checkbox";
+          tick.checked=Boolean(initial & (1<<bit));
+          tick.dataset.path=bits.path;
+          tick.dataset.mode=bits.mode;
+          tick.dataset.expected=JSON.stringify(bits.expected);
+          tick.dataset.role="bit-"+bit;
+          tick.setAttribute("aria-label",recordName+" · Bit "+bit);
+          label.append(" Bit "+bit);
+          controls.append(" ");
+          tick.addEventListener("change",()=>{
+            const value=ticks.reduce((mask,input,index)=>input.checked?mask | (1<<index):mask,0);
+            mask.textContent=value.toString(2).padStart(8,"0");
+            if(value===Number(bits.value))state.pending.delete(key);
+            else{
+              const description=ticks.flatMap((input,index)=>(value ^ bits.value) & (1<<index) ?
+                ["Bit "+index+(input.checked?" set":" cleared")]:[]).join(" · ");
+              state.pending.set(key,{item:bits,input:tick,value:String(value),focusRole:tick.dataset.role,description});
+            }
+            refreshApplyButton();
+          });
+          return tick;
+        });
+      }
+    });
+  }
+}
+
+function trialHeading(label){
+  return ({"Medal":"Highest medal","Best time":"Saved best time","Best score":"Saved best score"})[label]||label;
+}
+
+function weaponTotal(record,label){
+  const total=record.values.find(v=>v.label===label) || record.weaponHistory.find(v=>v.label===label);
+  const owners=["Lucia","Jason"].map(name=>record.weaponHistory.find(v=>v.label===name+" "+label.toLowerCase()));
+  return projectedShared(total,owners,"Shared "+label.toLowerCase()+" · ");
+}
+
+function projectedShared(total,owners,title){
+  const fields=[total,...owners];
+  if(fields.some(v=>!v?.path || v.readOnly || !/^[+-]?\d+$/.test(String(v.value))))return "";
+  const [direct,...personal]=fields.map(v=>state.pending.get(pendingKey(v)));
+  if(direct?.error || personal.some(c=>c?.error))return title+"Check input";
+  const format=n=>formattedStat(total.unit,String(n));
+  if(direct)return title+format(direct.value)+" · Manual total";
+  const sum=edits=>owners.reduce((n,v,i)=>n+BigInt(edits[i]?.value??v.value),0n);
+  if(sum([])!==BigInt(total.value))return title+format(total.value)+" · Saved separately";
+  const next=sum(personal);
+  if(next>(total.unit==="ms"?9223372036854775807n:2147483647n))return title+"Combined value exceeds limit";
+  return title+format(next)+" · Lucia + Jason";
+}
+
+function setupFields(setup){
+  return [setup.active,...(setup.shop||[]),...setup.kits.flatMap(k=>k.parts)];
+}
+
+function gunSetup(row,caption,record,width,index){
+  function add(parent,tag,cls,text=""){
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  }
+  const action=add(caption,"button","drive-link gun-setup-link");
+  action.type="button";
+  action.setAttribute("aria-expanded","false");
+  action.setAttribute("aria-label",record.label+" · Gun setup");
+  const all=record.gunSetups.flatMap(setupFields);
+  const target=state.reviewTarget?.mode==="gun_setup" && state.reviewTarget.path;
+  function refresh(){
+    const n=all.filter(v=>v.path&&state.pending.has(pendingKey(v))).length;
+    action.textContent="Gun setup"+(n?" · "+n+" edited":"");
+  }
+  refresh();
+  let detail;
+  action.onclick=()=>{
+    const open=action.getAttribute("aria-expanded")!=="true";
+    action.setAttribute("aria-expanded",String(open));
+    if(detail){detail.hidden=!open;return;}
+    detail=document.createElement("tr");
+    detail.className="gun-setup";
+    const cell=detail.insertCell();
+    cell.colSpan=width;
+    row.after(detail);
+    add(cell,"p","muted","Owned equipment · Experimental. Change attachments on the standard kit. Variants have fixed parts. Switching kits preserves each setup.");
+    const grid=add(cell,"div","gun-owners");
+    let serial=0;
+    for(const setup of record.gunSetups){
+      const owner=add(grid,"section","gun-owner");
+      add(owner,"h4","",setup.owner);
+      if(setup.location)add(owner,"small","muted",setup.location);
+      function field(parent,v,kit){
+        const name=[record.label,setup.owner,kit,v.label].filter(Boolean).join(" · ");
+        const wrap=add(parent,"div","gun-fitting");
+        const label=add(wrap,"label","",v.label);
+        if(v.readOnly){
+          const output=add(wrap,"output","",v.value);
+          output.title=v.hint;
+          if(v.appearance)add(wrap,"small","muted","Read only · "+v.hint);
+          else if(String(v.value).includes("Unidentified part"))
+            add(wrap,"small","caution","Fitting locked · This slot contains an unidentified part.");
+          if(v.path){
+            output.tabIndex=-1;
+            output.dataset.path=v.path;
+            output.dataset.mode=v.mode;
+            output.setAttribute("aria-label",name);
+          }
+          return;
+        }
+        const item={...v,recordName:[record.label,setup.owner,kit].filter(Boolean).join(" · ")};
+        const input=inputFor(item);
+        input.id="gun-fitting-"+index+"-"+serial++;
+        label.htmlFor=input.id;
+        input.setAttribute("aria-label",name);
+        wrap.append(input);
+        bindPendingInput(input,item);
+        return input;
+      }
+      const active=field(owner,setup.active);
+      let refreshShop;
+      const offers=[],syncFittings=[];
+      if(setup.shop?.length){
+        const shop=add(owner,"details","gun-kit weapon-shop");
+        const available=setup.shop.filter(v=>!v.readOnly&&!v.value);
+        const removable=setup.shop.filter(v=>v.removable&&!v.readOnly);
+        const header=add(shop,"summary","","Weapon Shop");
+        const summary=add(header,"small","muted");
+        shop.open=setup.shop.some(v=>v.path===target||state.pending.has(pendingKey(v)));
+        add(shop,"p","muted","Tick to own an attachment. Change what’s fitted under Fitted parts. Cash stays unchanged.");
+        if(removable.length)add(shop,"p","muted","Unticking a removable optic deletes it from the kit. To keep it, choose None fitted under Fitted parts.");
+        const removals=[];
+        const space=setup.shop[0].kitSpace;
+        const capacity=Number.isInteger(space)&&space<available.length?add(shop,"p","muted"):null;
+        if(available.some(v=>v.canOwnOnly))
+          add(shop,"p","muted","Choose Own only to add several options for a slot. Only one can be fitted."+
+            (record.label.includes("K17 MCD")?" Unfitted K17 MCD parts are experimental.":""));
+        for(const v of [...removable,...setup.shop.filter(v=>!removable.includes(v))]){
+          const item={...v,recordName:record.label+" · "+setup.owner+" · Weapon Shop"};
+          const line=add(shop,v.readOnly?"div":"label","shop-part");
+          const caption=add(line,"span","",v.label);
+          if(v.readOnly){
+            line.dataset.path=v.path;
+            line.dataset.mode=v.mode;
+            line.tabIndex=-1;
+            add(line,"small",v.value?"good":"muted",v.fitted?"Fitted":v.value?"Owned":v.kitSpace===0?"Kit full":"Slot full");
+          }else if(v.removable){
+            const input=inputFor(item);
+            input.setAttribute("aria-label",item.recordName+" · Keep "+v.label);
+            const hint=add(caption,"small","shop-fit");
+            removals.push({input,hint,v});
+            line.append(input);
+            bindPendingInput(input,item);
+          }else{
+            const hint=add(caption,"small","shop-fit");
+            const fitted=setup.shop.find(part=>part.slotKey===v.slotKey&&part.fitted);
+            const effect=v.firstFit?"Add and fit · Empty "+v.slotName.toLowerCase()+" slot":
+              fitted?"Add only · Keep "+fitted.label.split(" · ").slice(1).join(" · ")+" fitted":"Add only · Keep current fitting";
+            const input=inputFor(item);
+            input.setAttribute("aria-label",item.recordName+(v.firstFit?" · Add and fit ":" · Add ")+v.label);
+            const draft=state.pending.get(pendingKey(item))?.item;
+            item.buyFit=!!draft?.buyFit;
+            item.keepPurchase=!!draft?.keepPurchase;
+            input.addEventListener("change",()=>{
+              if(!input.checked){item.buyFit=false;item.keepPurchase=false;}
+            });
+            line.append(input);
+            bindPendingInput(input,item);
+            let fitChoice;
+            if(v.canOwnOnly){
+              const switcher=add(shop,"div","shop-choice");
+              fitChoice=add(switcher,"select","");
+              fitChoice.setAttribute("aria-label",item.recordName+" · Fitting for "+v.label);
+              fitChoice.add(new Option("Add and fit","fit"));
+              fitChoice.add(new Option("Own only","own"));
+              fitChoice.value=draft?.ownOnly?"own":"fit";
+              item.ownOnly=fitChoice.value==="own";
+              fitChoice.addEventListener("change",()=>{
+                item.buyFit=false;
+                item.keepPurchase=false;
+                item.ownOnly=fitChoice.value==="own";
+                input.dispatchEvent(new Event("change",{bubbles:true}));
+              });
+            }
+            offers.push({input,v,hint,effect,fitChoice,item});
+          }
+        }
+        function limitSelections(){
+          // A pending fitting of an already owned part takes precedence over
+          // the shop's automatic first fitting. Explicit swaps use Fitted parts.
+          for(const o of offers){
+            if(!o.fitChoice||!o.nativePart)continue;
+            o.ownedFit=state.pending.has(pendingKey(o.nativePart));
+            if(!o.input.checked){
+              o.item.ownOnly=o.ownedFit;
+              o.fitChoice.value=o.ownedFit?"own":"fit";
+            }
+          }
+          const used=new Map(), fittingBySlot=new Map();
+          let selected=0;
+          for(const {input,v,fitChoice,item} of offers)if(input.checked){
+            const key=v.slotKey||v.slotName;
+            used.set(key,(used.get(key)||0)+1);
+            if(item.buyFit||v.firstFit&&fitChoice?.value!=="own")fittingBySlot.set(key,input);
+            selected++;
+          }
+          const freed=removals.filter(r=>!r.input.checked).length;
+          const room=space+freed;
+          if(capacity)capacity.textContent="Kit space remaining · "+Math.max(0,room-selected)+" of "+room;
+          for(const {input,hint,v} of removals){
+            const fitting=owner.querySelector('.gun-fitting select[data-path$="/'+v.slotKey+'"]');
+            const changing=fitting&&fitting.value!==v.path.split("/").pop();
+            if(fitting){
+              fitting.disabled=!input.checked;
+              fitting.title=input.checked?"":"Keep the optic in Weapon Shop to change its fitting.";
+            }
+            input.disabled=input.checked?!!changing:selected>=room;
+            hint.textContent=changing?"Keep owned · Fitting change pending":input.checked?"Fitted · Untick to remove from kit":input.disabled?
+              "Remove on Apply · Untick an addition to keep the optic":"Remove on Apply · Leave optic slot empty";
+          }
+          for(const offer of offers){
+            const {input,v,hint,effect,fitChoice,item}=offer;
+            const count=used.get(v.slotKey||v.slotName)||0;
+            offer.full=selected>=room?"Kit full":count>=v.slotSpace?"Slot full":"";
+            const fitting=fittingBySlot.get(v.slotKey||v.slotName);
+            const competing=fitting&&fitting!==input;
+            const reason=selected>=room?"Kit full":v.firstFit&&competing&&fitChoice?.value!=="own"?"Choose one first fitting":count>=v.slotSpace?"Slot full":"";
+            input.disabled=!input.checked&&!!reason;
+            const help=v.conditionalSpace&&!freed?"Untick the optic to free a space.":competing&&fitChoice?
+              "Choose Own only on the other part first.":"Untick a selection to make room.";
+            if(fitChoice){
+              fitChoice.options[0].disabled=!!competing||!!offer.ownedFit;
+              fitChoice.parentElement.hidden=!input.checked;
+              input.setAttribute("aria-label",setup.owner+(fitChoice.value==="own"?" · Own only ":" · Add and fit ")+v.label);
+            }
+            hint.textContent=input.disabled?reason+" · "+help:item.buyFit?"Buy and fit · Selected in Fitted parts":offer.ownedFit?"Own only · Keeps your selection in Fitted parts":fitChoice?.value==="own"?"Own only · Not fitted":effect;
+            if(input.checked&&item.ownOnly&&v.ownNote)hint.textContent+=" · "+v.ownNote;
+            if(!input.disabled&&!v.canBuyFit&&!v.firstFit)
+              hint.textContent="Add only · The current fitting cannot be verified for replacement.";
+            input.closest(".shop-part").title=input.disabled?hint.textContent:"";
+          }
+          summary.textContent=offers.filter(o=>!o.input.disabled&&!o.input.checked).length+" available"+
+            (removable.length?" · "+removable.length+" removable":"");
+          for(const sync of syncFittings)sync();
+        }
+        owner.addEventListener("change",limitSelections);
+        refreshShop=limitSelections;
+      }
+      function fitField(parent,part,kit){
+        const candidates=offers.filter(o=>o.v.canBuyFit&&o.v.slotKey===part.slotKey);
+        if(!candidates.length)return field(parent,part,kit.name);
+        const native=!part.readOnly;
+        const current=native?part.value:"current";
+        let select;
+        if(native)select=field(parent,part,kit.name);
+        else{
+          const wrap=add(parent,"div","gun-fitting");
+          const label=add(wrap,"label","",part.label);
+          select=add(wrap,"select","");
+          select.id=label.htmlFor="gun-fitting-"+index+"-"+serial++;
+          select.setAttribute("aria-label",[record.label,setup.owner,kit.name,part.label].join(" · "));
+          select.add(new Option(part.value,current));
+        }
+        const note=add(select.parentElement,"small","shop-fit");
+        const options=new Map();
+        for(const o of candidates){
+          if(native)o.nativePart=part;
+          const option=new Option(o.v.label.slice(o.v.slotName.length+3)+" · Buy and fit","buy-"+options.size);
+          options.set(option.value,{o,option,label:option.text});
+          select.add(option);
+        }
+        function buying(o){return o.input.checked&&(o.item.buyFit||o.v.firstFit&&!o.item.ownOnly);}
+        function stage(o,on){
+          // A separate shop order survives reverting the fitting.
+          if(on&&!o.item.buyFit)o.item.keepPurchase=o.input.checked&&(!o.v.firstFit||o.item.ownOnly);
+          const keep=!on&&(o.item.keepPurchase||(!o.item.buyFit&&o.v.canOwnOnly));
+          o.input.checked=on||keep;
+          o.item.buyFit=on;
+          o.item.ownOnly=keep&&o.v.firstFit;
+          if(o.fitChoice)o.fitChoice.value=o.item.ownOnly?"own":"fit";
+          if(!on)o.item.keepPurchase=false;
+          o.input.dispatchEvent(new Event("change"));
+        }
+        select.addEventListener("input",e=>{
+          if(options.has(select.value))e.stopImmediatePropagation();
+        },true);
+        select.addEventListener("change",e=>{
+          const chosen=options.get(select.value)?.o;
+          for(const o of candidates)if(buying(o)&&o!==chosen)stage(o,false);
+          if(chosen){
+            e.stopImmediatePropagation();
+            if(native)state.pending.delete(pendingKey(part));
+            stage(chosen,true);
+            refreshShop();
+            refresh();
+          }
+        },true);
+        syncFittings.push(()=>{
+          const active=[...options.values()].find(x=>buying(x.o));
+          for(const {o,option,label} of options.values()){
+            option.disabled=o.input.disabled&&(!active||(active.o.item.keepPurchase&&o.full));
+            const text=option.disabled&&o.full?label+" · "+o.full:label;
+            if(option.text!==text)option.text=text;
+          }
+          select.value=active?.option.value??(native?state.pending.get(pendingKey(part))?.value??current:current);
+          note.hidden=!active;
+          note.textContent=active?"Unowned · Buy and fit on Apply":"";
+        });
+      }
+      const panels=[];
+      for(const kit of setup.kits){
+        const box=add(owner,"details","gun-kit");
+        const header=add(box,"summary","",kit.name);
+        const status=add(header,"small","muted");
+        panels.push({kit,box,status});
+        box.open=kit.active||kit.parts.some(v=>v.path&&v.path===target);
+        if(!kit.parts.length)add(box,"p","muted","No individual parts saved.");
+        for(const appearance of [false,true]){
+          const group=kit.parts.filter(v=>!!v.appearance===appearance);
+          if(kit.standard&&!appearance){
+            for(const {v} of offers)if(v.canBuyFit&&!group.some(x=>x.slotKey===v.slotKey))
+              group.push({slotKey:v.slotKey,label:v.slotName,value:"None fitted",readOnly:true});
+          }
+          if(!group.length&&!appearance)continue;
+          add(box,"h5","gun-section",appearance?"Appearance":"Fitted parts");
+          if(appearance){
+            if(!kit.fixed&&group.length)add(box,"small","muted","Finishes change the current look. They aren’t permanent attachment purchases.");
+            if(!group.length){
+              add(box,"small","muted",kit.fixed?"Fixed variant · No separate appearance controls.":"No appearance records or verified additions for this kit.");
+              continue;
+            }
+            if(kit.partCount>kit.partLimit)add(box,"p","muted",kit.partCount+" saved parts · usual limit "+kit.partLimit+". Only changes that keep or reduce the number of parts are available.");
+            if(group.some(v=>v.recipe))add(box,"small","muted","Experimental · Finishes can change both coating and colour. Removing a wrap keeps the colours underneath.");
+            else if(group.some(v=>!v.readOnly))add(box,"small","muted","Choose a verified option already in this kit.");
+          }
+          const parts=add(box,"div","gun-parts");
+          for(const v of group){
+            if(kit.standard&&!appearance)fitField(parts,v,kit);
+            else field(parts,v,kit.name);
+          }
+        }
+      }
+      function mark(expand){
+        for(const {kit,box,status} of panels){
+          const on=active?active.value===kit.id:kit.active;
+          status.textContent=on?(kit.active?"Fitted":"Selected"):kit.active?"Previously fitted":"";
+          status.classList.toggle("good",on);
+          if(on&&expand)box.open=true;
+        }
+      }
+      refreshShop?.();
+      mark(false);
+      if(active)active.addEventListener("change",()=>mark(true));
+    }
+    detail.addEventListener("input",refresh);
+    detail.addEventListener("change",refresh);
+  };
+  if(target&&all.some(v=>v.path===target))action.click();
+}
+
+function weaponHistory(row,caption,record,width,index){
+  const entries=record.weaponHistory;
+  const action=document.createElement("button");
+  action.type="button";
+  action.className="drive-link weapon-history-link";
+  const heading=record.gear?"Gear history":"Weapon history";
+  const label=record.label+" · "+heading;
+  action.setAttribute("aria-label",label);
+  action.setAttribute("aria-expanded","false");
+  caption.append(action);
+  let totals;
+  const refresh=()=>{
+    const staged=entries.filter(v=>v.path&&state.pending.has(pendingKey(v))).length;
+    action.textContent=heading+(staged?" · "+staged+" edited":"");
+    if(totals)totals.textContent=["Kills","Held time"].map(label=>weaponTotal(record,label)).filter(Boolean).join("\n");
+  };
+  refresh();
+  let detail;
+  action.onclick=()=>{
+    const open=action.getAttribute("aria-expanded")!=="true";
+    action.setAttribute("aria-expanded",String(open));
+    if(detail){detail.hidden=!open;return;}
+    detail=document.createElement("tr");
+    detail.className="weapon-history";
+    const cell=detail.insertCell();
+    cell.colSpan=width;
+    row.after(detail);
+    const note=document.createElement("p");
+    note.className="muted";
+    totals=document.createElement("p");
+    totals.className="weapon-totals";
+    totals.setAttribute("aria-live","polite");
+    cell.append(totals);
+    note.textContent=record.gear?"Stats only. The possession flag does not equip or add gear.":
+      "Edit a shared total above to override the sum. The Owned now flag does not change inventory.";
+    cell.append(note);
+    const panel=document.createElement("div");
+    panel.className="drive-panel";
+    cell.append(panel);
+    const sections=new Map();
+    for(const [i,v] of entries.entries()){
+      if(!sections.has(v.historyGroup)){
+        const section=document.createElement("section");
+        section.className="drive-section";
+        const heading=document.createElement("h4");
+        heading.textContent=v.historyGroup;
+        section.append(heading);
+        sections.set(v.historyGroup,section);
+        panel.append(section);
+      }
+      const {control,input,item}=renderRecordControl({...v},record.label);
+      sections.get(v.historyGroup).append(control);
+      if(!input)continue;
+      input.id="weapon-history-"+index+"-"+i;
+      input.setAttribute("aria-label",record.label+" · "+v.label);
+      control.querySelector("label").htmlFor=input.id;
+      bindPendingInput(input,item);
+    }
+    panel.addEventListener("input",refresh);
+    panel.addEventListener("change",refresh);
+    row.addEventListener("input",refresh);
+    row.addEventListener("change",refresh);
+    refresh();
+  };
+  if(state.reviewTarget?.mode==="weapon_stat" && entries.some(v=>v.path===state.reviewTarget.path))action.click();
+}
+
+function renderAnimalStats(label, recordName, fields, index) {
+  if (!fields.length) return;
+  const details = document.createElement("details");
+  details.className = "animal-extra-stats";
+  const summary = document.createElement("summary");
+  summary.setAttribute("aria-label", "More stats for " + recordName);
+  const grid = document.createElement("div");
+  grid.className = "animal-extra-grid";
+  for (const [i, field] of fields.entries()) {
+    field.recordName = recordName;
+    const {control, input, item} = renderRecordControl(field, recordName);
+    grid.append(control);
+    if (!input) continue;
+    input.id = `animal-extra-${index}-${i}`;
+    input.setAttribute("aria-label", recordName + " · " + item.label);
+    control.querySelector("label").htmlFor = input.id;
+    bindPendingInput(input, item);
+  }
+  const pendingCount = () => fields.filter(field=>state.pending.has(pendingKey(field))).length;
+  const refresh = () => {
+    const count = pendingCount();
+    summary.textContent = "More stats" + (count ? ` · ${count} pending` : "");
+  };
+  grid.addEventListener("input", refresh);
+  grid.addEventListener("change", refresh);
+  details.open = pendingCount() > 0;
+  refresh();
+  details.append(summary, grid);
+  label.append(details);
+}
+
+function renderGroupedTable(list, fields, firstColumn, rewardControls) {
+  const originals = fields;
+  const unlocks=[];
+  const visual = ["vehicles","animals","weapons"].includes(state.selectedDomain) && fields.some(f=>f.photo);
+  fields = fields.map(progressRow);
+  const animals = state.selectedDomain === "animals";
+  if (animals) fields = fields.map(field=>({...field,values:field.values.filter(value=>!value.animalExtra)}));
+  const stunts = state.selectedDomain==="activities" && state.selectedSubnav==="stunts";
+  if (stunts && state.selectedTertiary==="base") {
+    fields = fields.map(f => !f.photo && baseJumpMaps.has(f.label)
+      ? {...f,photo:"/photos/"+baseJumpMaps.get(f.label)} : f);
+  }
+  const table = document.createElement("table");
+  table.className = state.selectedDomain === "robberies" ? "editor-table robbery-table" : "editor-table";
+  if(fields[0]?.rangeCounter)table.classList.add("range-counter-table");
+  if (animals) table.classList.add("animal-stat-table");
+  if (state.selectedSubnav === "shops-venues") table.classList.add("shop-records-table");
+  const moneyHistory = state.selectedSubnav === "money-history";
+  if (moneyHistory) table.classList.add("money-history-table");
+  const travel = state.selectedSubnav === "travel";
+  if (travel) table.classList.add("travel-history-table");
+  const combat = state.selectedDomain === "stats" && state.selectedSubnav === "combat";
+  if (combat) table.classList.add("combat-history-table");
+  const wanted = state.selectedSubnav === "wanted";
+  if (wanted) table.classList.add("wanted-history-table");
+  const head = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  const columns = tableColumns(fields);
+  const heading=state.selectedSubnav==="racing-challenges"?trialHeading:label=>label;
+  const trials=state.selectedSubnav==="racing-challenges" && columns.includes("Medal");
+  if(trials)table.className+=" trial-results";
+  if (stunts || (state.selectedSubnav==="shooting-ranges" && fields.some(r=>r.difficulty)) ||
+      (state.selectedDomain==="weapons" && columns.length>=8)) table.className += " stacked-stats";
+  else if (["sports","top-fun-drones"].includes(state.selectedSubnav) ||
+           (columns.length >= 4 && (moneyHistory || travel || combat || wanted || ["activities","animals","weapons","collections","robberies","vehicles"].includes(state.selectedDomain))))
+    table.className += " adaptive-stats";
+  const primary = ["Discovered", "Found"].find(key =>
+    fields.some(row => row.photo && row.values.some(v => v.label === key)) &&
+    fields.every(row => row.values.every(v => v.label !== key || v.type === "boolean" || switchCodes(v))));
+  if (primary && columns.includes(primary)) columns.splice(columns.indexOf(primary), 1);
+  if (firstColumn) columns[0] = firstColumn;
+  if (primary) columns[0] += " · " + primary + " on photo";
+  for (const column of columns) {
+    const th = document.createElement("th");
+    th.textContent = heading(column);
+    headerRow.append(th);
+  }
+  head.append(headerRow);
+  table.append(head);
+  const body = document.createElement("tbody");
+  for (const [index, field] of fields.entries()) {
+    const row = document.createElement("tr");
+    if(wanted && field.wantedLevel!==fields[index-1]?.wantedLevel)row.classList.add("wanted-level-start");
+    if(field.cardKey)row.dataset.cardKey=field.cardKey;
+    const drone = state.selectedSubnav==="top-fun-drones" && field.description?.startsWith("Route ");
+    const detailed = drone || field.shopCategory || moneyHistory || (state.selectedSubnav==="shooting-ranges" && field.difficulty);
+    const recordName = field.robberyDetail ? field.description+" · "+field.label :
+      field.rangeCounter ? field.label+" · "+field.description :
+      detailed ? field.label+" · "+field.description : field.label;
+    if (stunts && field.atlasId) {
+      row.dataset.stuntId = field.atlasId;
+      for (const item of field.values)
+        item.stuntLocation = {id:field.atlasId, name:field.label, choice:field.activity};
+    }
+    const label = document.createElement("td");
+    label.className = "record-label";
+    let description = field.description === "Ms" ? "HH:MM:SS.mmm" : field.description;
+    if(trials){
+      const medal=field.values.find(v=>v.mode==="race_medal");
+      const reward={coal_roll:"Coal Roll",red_headlights:"Red Headlights"}[medal?.rewardGroup];
+      const best=field.values.find(v=>["Best time","Best score"].includes(v.label));
+      const kind=best?.unit==="ms"?"Timed":best?"Scored":"Race challenge";
+      if(reward)description=kind+" · "+reward;
+    }
+    const controls = [];
+    const caption = document.createElement("div");
+    caption.innerHTML = `<strong>${escapeHtml(field.label)}</strong><span>${escapeHtml(description || "")}</span>`;
+    if(state.selectedDomain==="vehicles" && field.garageModel){
+      const history=state.domains.find(d=>d.id==="vehicles")?.subnav.find(t=>t.id==="driving-history");
+      if(history){
+        const action=document.createElement("button");
+        action.type="button";
+        action.className="drive-link";
+        action.textContent="Driving history";
+        action.setAttribute("aria-label",field.label+" · Driving history");
+        action.onclick=()=>selectSubnav(history,field.label);
+        caption.append(action);
+      }
+    }
+    if(stunts && field.mappedStunt===false){
+      const badge=document.createElement("small");
+      badge.textContent="Not on map";
+      caption.append(badge);
+    }
+    const identity = document.createElement("div");
+    identity.className = "item-identity";
+    const tile = field.photo ? photoTile(identity, field) : null;
+    const main = primary && field.values.find(v => v.label === primary);
+    if (main) {
+      const bound = renderRecordControl(main, field.label);
+      if (bound.input) {
+        bound.input.setAttribute("aria-label", field.label + " · " + primary);
+        bound.input.title = primary + " · " + field.label;
+        controls.push(bound);
+      }
+      if(tile){
+        const vehicle=state.selectedDomain==="vehicles"&&primary==="Discovered";
+        const status=vehicle?(main.value===true?"Found":main.value===false?"Not found":"Unknown"):primary;
+        tile.setAttribute("data-flag",status);
+        if(vehicle){
+          tile.dataset.saved=main.value===true?"yes":main.value===false?"no":"unknown";
+          if(bound.input)bound.input.setAttribute("aria-label",field.label+" · "+status+" in save · Stage discovery");
+        }
+      }
+      if (!tile) {
+        const flag = document.createElement("span");
+        flag.className = "inline-flag";
+        flag.textContent = primary;
+        flag.append(bound.control);
+        identity.append(flag);
+      } else tile.append(bound.control);
+    }
+    if(field.combo?.length && state.selectedDomain==="cheats"){
+      const conflict=["$250,000","Unlimited Focus","Attack Force","Cycle Weather"].includes(field.label);
+      const condition=caption.querySelector("span");
+      if(condition)condition.textContent=(conflict?"Tracker requirement · ":"How to unlock · ")+(description||"Unverified");
+      if(conflict){
+        const note=document.createElement("small");
+        note.className="caution cheat-dispute";
+        note.textContent="PowerPyx lists story completion alone. The extra tracker requirement is unconfirmed.";
+        caption.append(note);
+      }
+      const details=document.createElement("details");
+      details.className="cheat-details";
+      const head=document.createElement("summary");
+      head.textContent="Effect & button sequence";
+      const info=document.createElement("p");
+      info.textContent=field.effect;
+      const keys=document.createElement("div");
+      keys.className="cheat-combo";
+      const arrows={UP:"↑",DOWN:"↓",LEFT:"←",RIGHT:"→"};
+      for(const token of field.combo){
+        const k=document.createElement("kbd");
+        k.title=token;k.textContent=arrows[token]||token;
+        k.setAttribute("aria-label",token);
+        keys.append(k);
+      }
+      details.append(head,info,keys);
+      caption.append(details);
+      if(field.venueWins||field.qualifyingMedals){
+        const panel=document.createElement("div");
+        panel.className="tracker-comparison";
+        const medals=field.qualifyingMedals;
+        const values=field.venueWins||[{name:"Verified "+medals.medal.toLowerCase()+(medals.medal==="Gold"?"":" or better"),value:medals.count}];
+        for(const row of values){
+          const stat=document.createElement("span");
+          const amount=document.createElement("b");
+          amount.textContent=row.value??"Unknown";
+          stat.append(row.name,amount);
+          panel.append(stat);
+        }
+        const note=document.createElement("small");
+        note.textContent=medals?"Both ranges combined · 25 needed.":"Saved race wins. How the game combines these venues is unverified.";
+        panel.append(note);
+        globalThis.openCheatActivity?.(panel,!!medals);
+        caption.append(panel);
+      }
+      if(field.savedTracker){
+        const {score,counter}=field.savedTracker;
+        const panel=document.createElement("div");
+        panel.className="tracker-comparison";
+        for(const [title,value] of [[field.venueWins?"Boone tracker":"Saved tracker",score],[field.venueWins?"Boone counter":"Saved counter",counter]]){
+          const stat=document.createElement("span");
+          const amount=document.createElement("b");
+          amount.textContent=value;
+          stat.append(title,amount);
+          panel.append(stat);
+        }
+        if(score!==counter){
+          const note=document.createElement("small");
+          note.textContent="The stored counts differ. Neither value determines the menu flag here.";
+          panel.append(note);
+        }
+        caption.append(panel);
+      }
+      if(field.spaceScans?.length){
+        const panel=document.createElement("details");
+        const title=document.createElement("summary");
+        const known=field.spaceScans.every(s=>typeof s.scanned==="boolean");
+        title.textContent="Saved C0-B8 scans · "+(known?field.spaceScans.filter(s=>s.scanned).length+" / 3":"incomplete data");
+        panel.append(title);
+        for(const scan of field.spaceScans){
+          const item=document.createElement("div");
+          item.textContent=scan.name+" · "+(scan.scanned===null?"Unknown":scan.scanned?"Scanned":"Not scanned");
+          panel.append(item);
+        }
+        const hint=document.createElement("p");
+        hint.textContent="Edit scans under Collections → WAiNK → Curiosities. The filter and tracker are separate. In-game trigger unverified.";
+        panel.append(hint);
+        caption.append(panel);
+      }
+      if(field.partnerCounter){
+        const edit=document.createElement("label");
+        edit.className="partner-stat";
+        edit.textContent=field.partnerCounter.label;
+        const bound=renderRecordControl(field.partnerCounter);
+        field.partnerCounter.recordName=recordName;
+        edit.append(bound.control);
+        if(bound.input)controls.push(bound);
+        caption.append(edit);
+        const hint=document.createElement("small");
+        hint.textContent="Editing this counter leaves the tracker and menu flag unchanged.";
+        caption.append(hint);
+      }
+    }
+    identity.append(caption);
+    if(state.selectedDomain==="vehicles" && !field.vehicleKit)globalThis.linkVehicleSpot?.(caption,field);
+    label.append(identity);
+    if (animals) {
+      for (const item of field.values) if (item.mode === "animal_stat") item.recordName = recordName;
+      renderAnimalStats(label, recordName, originals[index].values.filter(value=>value.animalExtra), index);
+    }
+    if (field.lootTasks?.length) {
+      const tasks = document.createElement("details");
+      const heading = document.createElement("summary");
+      heading.textContent = "Key loot at this hideout (" + field.lootTasks.length + ")";
+      tasks.append(heading);
+      for (const name of field.lootTasks) {
+        const line = document.createElement("span");
+        line.textContent = name;
+        tasks.append(line);
+      }
+      tasks.open = true;
+      tasks.title = "Task names are independent of checkbox order";
+      label.append(tasks);
+    }
+    if(field.editGroup==="Luxury Watches" && field.diff_status==="verified"){
+      const reward=document.createElement("small");
+      reward.className="watch-preview";
+      label.append(reward);
+      const sync=()=>{
+        const flag=field.values.find(v=>v.mode==="collection");
+        const on=flag&&String(state.pending.get(pendingKey(flag))?.value)==="5";
+        reward.hidden=!on;
+        reward.textContent=on?(field.description.includes("Already in wardrobe")?"Already owned · no duplicate":"Wardrobe reward · review on Apply"):"";
+      };
+      row.addEventListener("change",sync);
+      sync();
+    }
+    if (field.worldRecord) {
+      const evidence=document.createElement("small");
+      evidence.className="muted";
+      evidence.textContent="World · "+field.worldRecord;
+      evidence.title="The save tracks physical pickups separately from the collection and inventory.";
+      label.append(evidence);
+    }
+    if (field.lockedRace) {
+      const badge = document.createElement("span");
+      badge.className = "unverified race-locked";
+      badge.textContent = field.lockedRace + " · Read only";
+      label.append(badge);
+    } else if (field.unverified || field.inferred) {
+      const badge = document.createElement("span");
+      badge.className = "unverified";
+      badge.textContent = field.inferred ? "Inferred" : "Unverified pairing";
+      badge.title = field.inferred ? "Matched by model and event. No direct display label was found for this preset."
+        : "Random assignment for display. The saved record may belong to another name.";
+      if (state.selectedSubnav === "racing") {
+        badge.textContent = "Venue unknown";
+        badge.title = "No venue has been assigned to this race.";
+      }
+      if (field.scanGroup) {
+        badge.textContent = field.scanGroup === "Peewees Billboards" ? "County inferred" : "Category only";
+        badge.title = field.pairingSource;
+      }
+      label.append(badge);
+    }
+    row.append(label);
+    for (const column of columns.slice(1)) {
+      const cell = document.createElement("td");
+      const item = field.values.find((value) => value.label === column);
+      if(trials && ["Best time","Best score"].includes(column))
+        cell.className=item?"trial-best":"trial-empty";
+      if (column === "Garage parts") {
+        const page=state.vehicleGarage;
+        const cars=page?.cars?.filter(c=>c.model===field.garageModel) || [];
+        if (!page || page.problem || !field.garageModel) cell.textContent="Unavailable";
+        else if (!cars.length) cell.textContent="No saved vehicle";
+        else {
+          const button=document.createElement("button");
+          button.type="button";
+          button.textContent=(cars.some(c=>c.linked || !c.modWhy)?"Edit parts":"View parts")+(cars.length>1?" · "+cars.length:"");
+          button.setAttribute("aria-haspopup","dialog");
+          cell.append(button);
+          button.onclick=()=>renderGarage(null,page,cars);
+        }
+      } else if (item) {
+        if (field.shopCategory) Object.assign(item,{recordName,shopName:field.label});
+        if (moneyHistory) Object.assign(item,{recordName,moneyName:field.label,moneyGroup:field.editGroup});
+        if (drone && item.label==="Route result") item.droneRoute=true;
+        if(field.weaponHistory && item.type==="integer"){
+          if(item.label==="Held time")item.trialTime=true;
+          if(["Kills","Shots","Hits"].includes(item.label))item.gameType="int32";
+        }
+        if(state.selectedSubnav==="top-fun-drones" && item.path)item.droneGroup=drone?"Routes":field.differences?"Overall":"Venues";
+        if(state.selectedSubnav==="racing-challenges" && item.type==="integer"){
+          if(item.label==="Best time" && item.unit==="ms")item.trialTime=true;
+          if(item.label==="Best score")item.raceUnsigned=true;
+        }
+        if(item.mode==="race_medal" && item.label==="Medal"){
+          const best=field.values.find(v=>["Best time","Best score"].includes(v.label) && v.value!=null);
+          if(best)item.trialBest=best.label+" in save · "+formattedStat(best.unit,best.value);
+        }
+        if(state.selectedDomain==="activities" && state.selectedSubnav==="racing")
+          item.raceGroup=field.editGroup||"Other";
+        const control = renderRecordControl(item,recordName);
+        if (control.input) control.input.setAttribute("aria-label", recordName + " · " + heading(column));
+        if (control.input && item.mode==="kit_collected")control.input.title=item.hint;
+        if (control.input && rewardControls) rewardControls.push({...control, field:originals[index]});
+        if (control.input) controls.push(control);
+        cell.append(control.control);
+        if (moneyHistory && item.moneySource) {
+          const route = item.moneySource;
+          const action = document.createElement("button");
+          action.type = "button";
+          action.className = "money-history-link";
+          action.textContent = route.label;
+          action.setAttribute("aria-label", `${route.label} for ${recordName} · ${item.label}`);
+          action.onclick = () => {
+            const domain = state.domains.find(domain=>domain.id===route.area);
+            if (!domain) return;
+            selectDomain(domain,route.tab);
+            $("#fieldSearch").value = route.query;
+            $("#searchButton").click();
+          };
+          cell.append(action);
+        }
+      } else {
+        cell.textContent = "—";
+      }
+      row.append(cell);
+    }
+    const jump = controls.find(c => c.item.mode === "stunt_jump");
+    const card = controls.filter(c => c.item.mode === "card");
+    if (card.length === 4) bindCardTicks(card,field.editGroup||field.description,field.worldRecord);
+    const challenge = controls.find(c => c.item.mode === "stunt_challenge");
+    if (jump && challenge) bindStuntState(jump, challenge);
+    for (const control of controls) {
+      if (control.item.mode === "card") continue;
+      if (jump && challenge && (control === jump || control === challenge)) continue;
+      bindPendingInput(control.input, control.item);
+    }
+    if (stunts && jump) bindStuntReview(row, caption, controls, jump, challenge);
+    if (!field.unverified && !field.inferred) {
+      for (const {input,item} of controls) {
+        const medal=item.mode==="race_medal" && state.selectedSubnav==="racing-challenges"
+          && item.label==="Medal" && item.options?.[4]==="Gold" && String(item.value)!=="4";
+        const discovery=["vehicle_discovery","animal_discovery"].includes(item.mode) && item.expected===false && item.value===false;
+        const cheat=item.mode==="cheat" && item.label==="Unlocked" && input.type==="checkbox" && !input.checked;
+        if ((medal || discovery || cheat) && !input.disabled)
+          unlocks.push({input,item,medal,caption,name:field.label,row});
+      }
+    }
+    for(let i=1;i<row.children.length;i++)row.children[i].setAttribute("data-caption",heading(columns[i]||""));
+    body.append(row);
+    if(field.gunSetups?.length)gunSetup(row,caption,field,columns.length,index);
+    if(field.setupUnavailable)caption.append(" · Gun setup unavailable");
+    if(field.weaponHistory?.length)weaponHistory(row,caption,field,columns.length,index);
+  }
+  if(visual)table.className+=" visual-records";
+  globalThis.recordChecklist?.(list,table,body,fields,primary);
+  globalThis.unlockActions?.(list,unlocks);
+  table.append(body);
+  list.append(table);
+}
+
+function filterStreetArt(list,rows,info){
+  const panel=document.createElement("section");
+  panel.className="art-status";
+  const title=document.createElement("strong");
+  title.className="good";
+  title.textContent="Found "+info.found+" / "+info.total+(info.unknown?" · "+info.unknown+" unknown":"");
+  const map=document.createElement("strong");
+  map.className=info.mapped===info.found&&!info.unknown?"good":"caution";
+  map.textContent="Map discovery "+(info.mapped==null?"unknown":info.mapped+" / "+info.total);
+  const hint=document.createElement("small");
+  hint.textContent="Edits change pickup records only. Map markers stay unchanged. Object types are candidates and may overlap.";
+  const choices=document.createElement("select");
+  choices.setAttribute("aria-label","Possible object type");
+  const types=new Set(rows.flatMap(r=>r.artCandidates||[]));
+  if(state.artCandidate)types.add(state.artCandidate);
+  choices.append(new Option("All possible types",""));
+  for(const name of [...types].sort())choices.append(new Option(name,name));
+  choices.value=state.artCandidate||"";
+  choices.onchange=()=>{
+    state.artCandidate=choices.value;
+    renderFields();
+    refreshApplyLabel();
+    $(".art-status select").focus();
+  };
+  const subset=rows.filter(r=>!state.artCandidate||r.artCandidates?.includes(state.artCandidate));
+  const nav=document.createElement("nav");
+  nav.className="edit-groups";
+  nav.setAttribute("aria-label","Saved artwork status");
+  let visible=subset;
+  for(const [key,label,value] of [["all","All"],["open","Not found",false],["done","Found",true],["unknown","Unknown",null]]){
+    const filtered=key==="all"?subset:subset.filter(r=>r.artFound===value);
+    if(key==="unknown" && !filtered.length && key!==state.artFilter)continue;
+    if(key===state.artFilter)visible=filtered;
+    const b=document.createElement("button");
+    b.className="subnav-button";
+    b.textContent=label;
+    b.setAttribute("aria-pressed",String(key===(state.artFilter||"all")));
+    addMenuCount(b,filtered.length,"Matching saved artwork records");
+    b.onclick=()=>{
+      state.artFilter=key;
+      renderFields();
+      refreshApplyLabel();
+      $('.art-status [aria-pressed="true"]').focus();
+    };
+    nav.append(b);
+  }
+  panel.append(title,map,hint,choices,nav);
+  list.append(panel);
+  $("#fieldTotal").textContent=visible.length+" shown";
+  if(!visible.length && rows.length)list.insertAdjacentHTML("beforeend",'<p class="muted">No artwork matches these filters.</p>');
+  return visible;
+}
+
+function renderStuntTotals(list, totals) {
+  if(state.stuntFilters){
+    const nav=document.createElement("nav");
+    nav.className="edit-groups";
+    nav.setAttribute("aria-label","Saved stunt status");
+    const labels={all:"All",open:"Incomplete only",undiscovered:"Undiscovered",
+      retry:state.selectedTertiary==="base"?"Landed · Par open":"Jumped · Challenge open",unknown:"Unknown result"};
+    for(const [key,count] of Object.entries(state.stuntFilters)){
+      if(key==="unknown" && !count && state.stuntFilter!==key)continue;
+      const b=document.createElement("button");
+      b.className="subnav-button";
+      b.textContent=labels[key];
+      b.setAttribute("aria-pressed",String(key===state.stuntFilter));
+      addMenuCount(b,count,"Matching saved stunts across all pages");
+      b.onclick=()=>{
+        state.stuntFilter=key;
+        state.offset=0;
+        loadFields().catch(error=>toast(error.message,true));
+      };
+      nav.append(b);
+    }
+    list.append(nav);
+  }
+  const panel = document.createElement("details");
+  panel.className = "stunt-totals";
+  const title = document.createElement("summary");
+  const mismatches = totals.filter(t => t.counter && t.actual != null && String(t.counter.value) !== t.actual);
+  title.textContent = "Group counters" + (mismatches.length ? " · " + mismatches.length + (mismatches.length===1?" differs":" differ")+" from saved records" : " · edit separately");
+  const completed = totals.find(t=>t.label==="Completed");
+  if (completed?.actual != null) {
+    const preview = document.createElement("span");
+    preview.className = "caution";
+    preview.dataset.completed = completed.actual;
+    preview.dataset.choice = state.selectedTertiary;
+    title.append(preview);
+    updateStuntPreview(preview);
+  }
+  panel.open = mismatches.length > 0 || totals.some(t => t.counter && state.pending.has(pendingKey(t.counter)));
+  const hint = document.createElement("p");
+  hint.textContent = "All saved records in this group count, including filtered rows. Individual edits leave group, county and overall counters unchanged.";
+  const grid = document.createElement("div");
+  for (const t of totals) {
+    const box = document.createElement("label");
+    const actual = document.createElement("span");
+    actual.textContent = t.label + " · " + (t.actual == null ? "Unknown" : t.actual + " in save");
+    if (t.actual != null) actual.className = "readonly-value good";
+    box.append(actual);
+    if (t.counter) {
+      t.counter.sectionName = $("#carCategories [aria-pressed=true]")?.textContent || "Stunts";
+      const input = inputFor(t.counter);
+      input.setAttribute("aria-label",t.counter.label);
+      bindPendingInput(input,t.counter);
+      box.append("Counter ",input);
+      if (mismatches.includes(t)) box.className = "differs";
+    } else box.append("No counter in save");
+    grid.append(box);
+  }
+  panel.append(title, hint, grid);
+  list.append(panel);
+}
+
+// The individual editor keeps separate save fields independent, even when they disagree.
+function bindStuntReview(row, caption, controls, jump, challenge) {
+  const field = name => controls.find(c => c.item.label === name)?.input;
+  const found = field("Discovered"), count = field("Times completed");
+  const par = field("Par time beaten");
+  const best = controls.find(c => c.item.maxBestMs != null);
+  const note = document.createElement("small");
+  note.className = "stunt-review";
+  note.setAttribute("role", "status");
+  caption.append(note);
+  function review() {
+    const done = jump.input.checked;
+    const issues = [];
+    if (done && found && !found.checked) issues.push("Completed without discovery");
+    if (count && /^\d+$/.test(count.value.trim()) && (BigInt(count.value) > 0n) !== done)
+      issues.push(done ? "Completed with zero runs" : "Runs recorded without completion");
+    if (par && challenge && par.checked !== challenge.input.checked)
+      issues.push("Under-par result and par tick differ");
+    if (par && best && /^\d+(?:\.\d{1,3})?$/.test(best.input.value.trim())) {
+      const [s, f = ""] = best.input.value.trim().split(".");
+      const ms = BigInt(s + f.padEnd(3, "0"));
+      if (par.checked !== (ms > 0n && ms <= BigInt(best.item.maxBestMs)))
+        issues.push("Best time and par tick differ");
+    }
+    note.hidden = !issues.length;
+    note.textContent = issues.join(" · ");
+  }
+  row.addEventListener("input", review);
+  row.addEventListener("change", review);
+  review();
+}
+
+// Both checkboxes edit one save value. Submit only one stale-checked transition.
+function bindStuntState(jump, challenge) {
+  const key = pendingKey(jump.item);
+  const original = jump.item.expected;
+  const restore = state.pending.get(key)?.stuntState ?? original;
+  jump.input.checked = restore === 1 || restore === 3;
+  challenge.input.checked = restore === 3;
+  function stage(event) {
+    if (event.target === jump.input && !jump.input.checked) challenge.input.checked = false;
+    if (challenge.input.checked) jump.input.checked = true;
+    const target = challenge.input.checked ? 3 : jump.input.checked ? 1 : 0;
+    if (target === original) {
+      state.pending.delete(key);
+    } else {
+      const source = target === 3 || (target === 1 && original === 3) ? challenge : jump;
+      state.pending.set(key, { ...source, value: source.input.checked, stuntState: target });
+    }
+    refreshApplyButton();
+  }
+  jump.input.addEventListener("change", stage);
+  challenge.input.addEventListener("change", stage);
+}
+
+function tableColumns(fields) {
+  if (state.selectedDomain === "vehicles" && state.selectedSubnav === "vinyls")
+    return ["Vinyl", "Actual in save", "Unlock flag"];
+  const labels = [];
+  if (state.selectedDomain === "vehicles" && state.selectedSubnav !== "driving-history" &&
+      !fields.some(field=>field.vehicleKit)) labels.push("Discovered", "Driven");
+  const preferred = state.selectedDomain === "vehicles"
+    ? state.selectedSubnav === "driving-history" ? ["Total", "Jason", "Lucia"] : []
+    : state.selectedDomain === "activities"
+    ? ["Discovered", "Jumped", "Jumped with challenge", "Times completed"]
+    : state.selectedDomain === "stats"
+    ? state.selectedSubnav === "shops-venues" ? ["Visits", "Robberies"]
+      : state.selectedDomain === "stats" && ["money-history", "travel", "combat", "wanted"].includes(state.selectedSubnav) ? ["Total", "Jason", "Lucia"] : ["Total", "Lucia", "Jason"]
+    : state.selectedDomain === "weapons"
+    ? ["Lucia", "Jason"]
+    : ["Actual in save", "Counter", "Percentage", "Linked counter", "Cards", "Found", "Sold", "Lucia", "Jason"];
+  for (const label of preferred) {
+    if (fields.some((field) => field.values.some((item) => item.label === label))) labels.push(label);
+  }
+  const extra = fields.flatMap((field) => field.values)
+    .filter((item) => item.group !== "Run")
+    .map((item) => item.label)
+    .filter((label, index, all) => labels.indexOf(label) < 0 && all.indexOf(label) === index);
+  labels.push(...extra);
+  const runLabels = fields.flatMap((field) => field.values)
+    .filter((item) => item.group === "Run")
+    .map((item) => item.label)
+    .filter((label, index, all) => labels.indexOf(label) < 0 && all.indexOf(label) === index);
+  labels.push(...runLabels);
+  if (fields.some(f=>f.garageModel)) labels.push("Garage parts");
+  return [state.selectedDomain === "vehicles" ? "Vehicle name" : "Record", ...labels];
+}
+
+function filterScans(list,rows){
+  const nav=document.createElement("nav");
+  nav.className="edit-groups scan-filters";
+  nav.setAttribute("aria-label","Saved scan status");
+  let visible=rows;
+  for(const [key,label] of [["all","All"],["open","Not scanned"],["done","Scanned"],["unknown","Unknown"]]){
+    const subset=key==="all"?rows:rows.filter(r=>{
+      const field=r.values.find(v=>v.mode==="scan");
+      return key===(field?(field.value?"done":"open"):"unknown");
+    });
+    if(key==="unknown" && !subset.length && state.scanFilter!==key)continue;
+    if(state.scanFilter===key)visible=subset;
+    const b=document.createElement("button");
+    b.className="subnav-button";
+    b.textContent=label;
+    b.setAttribute("aria-pressed",String(key===(state.scanFilter||"all")));
+    addMenuCount(b,subset.length,"Matching saved scans");
+    b.onclick=()=>{
+      state.scanFilter=key;
+      renderFields();
+      refreshApplyLabel();
+      $('.scan-filters [aria-pressed="true"]').focus();
+    };
+    nav.append(b);
+  }
+  list.append(nav);
+  $("#fieldTotal").textContent=visible.length+" shown";
+  if(!visible.length)list.insertAdjacentHTML("beforeend",'<p class="muted">No matching scans in this group.</p>');
+  return visible;
+}
+
+function renderScanControl(item) {
+  const control = document.createElement("div");
+  control.className = "scan-control";
+  const tick = document.createElement("input");
+  tick.type = "checkbox";
+  tick.className = "boolean-control";
+  tick.setAttribute("aria-label", "Scanned");
+  const date = document.createElement("input");
+  date.type = "datetime-local";
+  date.step = "1";
+  date.min = "1970-01-01T00:00:01";
+  date.max = "9999-12-31T23:59:59";
+  for(const [el,role] of [[tick,"scanTick"],[date,"scanTime"]]){
+    el.dataset.path=item.path;
+    el.dataset.mode=item.mode;
+    el.dataset.role=role;
+  }
+  date.setAttribute("aria-label", "Scan date and time in UTC");
+  date.dataset.expected = JSON.stringify(item.expected);
+  const key = pendingKey(item);
+  const pending = state.pending.get(key);
+  const initial = pending?.value ?? item.value;
+  tick.checked = Boolean(initial || pending?.error);
+  date.disabled = !tick.checked;
+  date.value = initial || "";
+  date.setCustomValidity(pending?.error || "");
+  function stage(event) {
+    date.disabled = !tick.checked;
+    let value = tick.checked ? date.value : "";
+    if (value.length === 16) value += ":00";
+    const error = tick.checked && !value ? "Enter the scan time in UTC" :
+      tick.checked && (date.validity.rangeUnderflow || date.validity.rangeOverflow ||
+        date.validity.stepMismatch || value.length!==19) ? "Use a whole UTC second after 1970-01-01 00:00:00." : "";
+    date.setCustomValidity(error);
+    if (!error && value === item.value) state.pending.delete(key);
+    else state.pending.set(key, {item,input:date,value,error,focusRole:event.target===tick&&!error?"scanTick":"scanTime"});
+    refreshApplyButton();
+  }
+  tick.addEventListener("change", event => {
+    if (tick.checked && !date.value) date.value = item.value || item.saveTime;
+    stage(event);
+  });
+  date.addEventListener("input", stage);
+  control.append(tick, date);
+  return { control, input: null, item };
+}
+
+function awardNames(people) {
+  return people.map(who=>who[0].toUpperCase()+who.slice(1)).join(" & ");
+}
+
+function rangeProgressText(row) {
+  const count=n=>Number.isInteger(n)?n+"/"+row.tiers:"unknown";
+  return "Saved tiers · "+count(row.finished)+" finished · "+count(row.gold)+" gold";
+}
+
+function renderRangeCourses(list, courses) {
+  const note=document.createElement("p");
+  note.className="muted";
+  note.textContent="Medals update linked totals only. Scores and times stay separate. Wrap flags don’t identify an owner or confirm shop availability.";
+  if(courses.some(c=>c.values.some(v=>v.readOnly&&v.level)))
+    note.textContent+=" Medal editing paused. A missing or unknown medal prevents checking the shared totals.";
+  list.append(note);
+  const table = document.createElement("table");
+  table.className = "editor-table range-courses stacked-stats";
+  const head = document.createElement("thead");
+  const titles = document.createElement("tr");
+  for (const name of ["Course", "Medals", "Stats for", "Best", "Bullseyes", "Accuracy"]) {
+    const th = document.createElement("th");
+    th.textContent = name;
+    titles.append(th);
+  }
+  head.append(titles);
+  const body = document.createElement("tbody");
+  for (const course of courses) {
+    const rows = state.fields.filter(r => r.label === course.label);
+    if (!rows.length) continue;
+    const tr = document.createElement("tr");
+    const [name, medals, level, ...stats] = Array.from({length: 6}, () => document.createElement("td"));
+    name.textContent = course.label;
+    if (course.photo) photoTile(name, course);
+    if(course.wrap){
+      if(course.wrap.progress){
+        const progress=document.createElement("small");
+        progress.className="range-saved-tiers";
+        progress.textContent=rangeProgressText(course.wrap.progress);
+        name.append(progress);
+      }
+      const wrap=document.createElement("small");
+      wrap.className="range-wrap-note";
+      wrap.textContent=course.wrap.name+" · "+course.wrap.status;
+      if(course.wrap.recordedFor)wrap.textContent+=" · Award history · "+(awardNames(course.wrap.recordedFor)||"No entry");
+      wrap.title="Guide association. Store availability is unknown. Award history and inventory are separate.";
+      name.append(wrap);
+    }
+    const choices = document.createElement("select");
+    choices.setAttribute("aria-label", course.label + " stats difficulty");
+    const key = rows[0].venue + "/" + course.label;
+    const buttons = [];
+    for (const row of rows) {
+      const option = document.createElement("option");
+      option.value = row.difficulty;
+      option.textContent = row.difficulty[0].toUpperCase() + row.difficulty.slice(1);
+      choices.append(option);
+      const medal = course.values.find(v => v.level === option.textContent)
+        || row.values.find(v => v.label === "Master trophy");
+      if (!medal) continue;
+      medal.rangeTarget={key,difficulty:row.difficulty};
+      const {control} = medal.readOnly ? renderRecordControl(medal) : renderTrophy(medal, () => {
+        choices.value = option.value;
+        showStats();
+      });
+      if(medal.readOnly){
+        control.classList.add(medal.hint?"paused-medal":"unknown-medal");
+        control.textContent=option.textContent+" · "+medal.value;
+      }
+      buttons.push([control, option.value]);
+      medals.append(control);
+    }
+    function showStats() {
+      const row = rows.find(r => r.difficulty === choices.value) || rows[0];
+      choices.value = row.difficulty;
+      state.rangeLevels.set(key, row.difficulty);
+      for (const [button, difficulty] of buttons) button.dataset.active = String(row.difficulty === difficulty);
+      const best = row.values.find(v => v.label === "Best time" || v.label === "Best score");
+      [best, ...["Bullseyes", "Accuracy"].map(label => row.values.find(v => v.label === label))]
+        .forEach((item, index) => {
+          const cell = stats[index];
+          cell.replaceChildren();
+          if (!item) { cell.textContent = "—"; return; }
+          item.rangeTarget={key,difficulty:row.difficulty};
+          const {control, input} = renderRecordControl(item,course.label+" · "+row.difficulty);
+          if (input) {
+            input.setAttribute("aria-label", [course.label, row.difficulty, item.label].join(" "));
+            bindPendingInput(input, item);
+          }
+          cell.append(control);
+        });
+    }
+    choices.value = state.rangeLevels.get(key) || rows[0].difficulty;
+    choices.addEventListener("change", ()=>{showStats();refreshApplyLabel();});
+    showStats();
+    level.append(choices);
+    name.className="record-label";
+    [medals,level,...stats].forEach((cell,i)=>cell.setAttribute("data-caption",titles.children[i+1].textContent));
+    tr.append(name, medals, level, ...stats);
+    body.append(tr);
+  }
+  table.append(head, body);
+  list.append(table);
+}
+
+function renderTrophy(item, onChange) {
+  const control = document.createElement("button");
+  control.type = "button";
+  control.dataset.path=item.path;
+  control.dataset.mode=item.mode;
+  const key = pendingKey(item);
+  const pending = state.pending.get(key);
+  control.dataset.expected = pending?.input.dataset.expected ?? JSON.stringify(item.value);
+  const original = JSON.parse(control.dataset.expected);
+  let value = pending?.value ?? item.value;
+  const names = ["None", "Passed", "Bronze", "Silver", "Gold"];
+  function draw() {
+    control.className = "trophy trophy-" + value;
+    control.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1h8v1h4v2q0 5-5 5l-2 2v2h3v2H4v-2h3v-2L5 9Q0 9 0 4V2h4zm0 3H2q0 2 2 3zm8 0v3q2-1 2-3z" fill-rule="evenodd"/></svg>' + item.level[0];
+    control.dataset.medal = names[value];
+    const target=next();
+    control.disabled=target===value;
+    control.title = item.courseName + " · " + item.level + " · " + names[value] +
+      (control.disabled?" · Linked medal totals disagree":" → " + names[target]);
+    if(item.blockedMedals)control.title+=" · Unavailable "+Object.keys(item.blockedMedals).map(n=>names[n]).join(", ");
+    control.setAttribute("aria-label", control.title);
+    control.dataset.changed = String(value !== original);
+  }
+  function next() {
+    const cycle=[...(original<2?[original]:[]),2,3,4].filter(n=>!item.blockedMedals?.[n]);
+    return cycle[(cycle.indexOf(value)+1)%cycle.length];
+  }
+  control.addEventListener("click", () => {
+    value = next();
+    if (value === original) state.pending.delete(key);
+    else state.pending.set(key, {item, input: control, value});
+    draw();
+    onChange?.();
+    refreshApplyButton();
+  });
+  draw();
+  return {control};
+}
+
+// Each of these hideouts can have two safe tasks but only one saved Taken flag.
+// Match by owner and label, preserving the original slot order for writes.
+const safeLootKeys = new Map([
+  ["/gang/4058221e/loot", String(0xc0e4c7ban)],
+  ["/gang/2c2805fa/loot", String(0xa0cc8099n)],
+]);
+
+function renderGangLoot(item, panel, action, master) {
+  const control = document.createElement("div");
+  control.className = "gang-loot";
+  const target = action || item;
+  target.linkedLoot=item.loot.some(x=>["Watch","Weapon","Vehicle"].includes(x.kind));
+  target.hideoutLoot=true;
+  const markControl=(el,role)=>{
+    el.dataset.path=target.path;
+    el.dataset.mode=target.mode||"";
+    el.dataset.role=role;
+  };
+  if(master)markControl(master,"master");
+  const count = inputFor(item);
+  count.readOnly = true;
+  count.dataset.expected = JSON.stringify(target.expected);
+  count.setAttribute("aria-label", "Key loot found");
+  const key = pendingKey(target);
+  const pending = state.pending.get(key);
+  if (pending && JSON.stringify(pending.item.expected) !== JSON.stringify(target.expected)) {
+    const warning = document.createElement("span");
+    if (master) master.disabled = true;
+    warning.textContent = "Loot changed. Discard this pending edit and reload.";
+    const discard = document.createElement("button");
+    discard.textContent = "Discard loot edit";
+    discard.addEventListener("click", () => {
+      state.pending.delete(key);
+      refreshApplyButton();
+      renderFields();
+    });
+    control.append(warning, discard);
+    return {control};
+  }
+  count.value = String(pending?.value.count ?? item.value);
+  control.append(count);
+  const title = document.createElement("small");
+  title.textContent = item.loot.length ? "Taken" : "No linked loot in this save";
+  const safeKey = safeLootKeys.get(item.path);
+  const separateSafe = safeKey && item.loot.some(slot => slot.key === safeKey);
+  let body;
+  if (panel && item.loot.length) {
+    const table = document.createElement("table");
+    table.className = "editor-table loot-table";
+    const head = document.createElement("thead");
+    head.innerHTML = "<tr><th>Hideout loot</th><th>Type</th><th>Taken</th></tr>";
+    body = document.createElement("tbody");
+    table.append(head, body);
+    panel.append(table);
+    if (separateSafe) {
+      const help = document.createElement("p");
+      help.className = "muted";
+      help.textContent = "Both safes share one Taken checkbox. Changing it adjusts the counter by one.";
+      panel.append(help);
+    }
+  } else control.append(title);
+  const ticks = item.loot.map((slot, i) => {
+    const label = document.createElement("label");
+    const tick = document.createElement("input");
+    tick.type = "checkbox";
+    tick.checked = pending?.value.taken[i] ?? slot.taken;
+    markControl(tick,"loot-"+i);
+    tick.setAttribute("aria-label", slot.name + " taken");
+    const name = slot.inferred ? slot.name + " (inferred)" : slot.name;
+    if (body) {
+      const row = document.createElement("tr");
+      const text = document.createElement("td");
+      const identity = document.createElement("div");
+      identity.className = "item-identity";
+      if (slot.photo) photoTile(identity, slot);
+      const caption = document.createElement("strong");
+      caption.textContent = name;
+      if (["Weapon", "Vehicle", "Watch"].includes(slot.kind)) caption.className = "exotic-loot";
+      identity.append(caption);
+      text.append(identity);
+      const kind = document.createElement("td");
+      const tag = document.createElement("span");
+      tag.className = "loot-kind";
+      tag.textContent = slot.kind || "Other";
+      tag.dataset.kind = slot.kind || "";
+      kind.append(tag);
+      const cell = document.createElement("td");
+      tick.className = "boolean-control";
+      cell.append(tick);
+      row.append(text, kind, cell);
+      body.append(row);
+    } else {
+      label.append(tick, name);
+      control.append(label);
+    }
+    return tick;
+  });
+  const note = document.createElement("small");
+  control.append(note);
+  let bulk = pending?.value.master ?? null;
+  const original = item.loot.filter(slot => slot.taken).length;
+  function stage(focusRole=pending?.focusRole) {
+    const taken = ticks.map(t => t.checked);
+    const changed = taken.some((v, i) => v !== item.loot[i].taken);
+    const total = taken.filter(Boolean).length;
+    count.value = String(BigInt(item.value) + BigInt(total - original));
+    const error = BigInt(count.value) < 0n || BigInt(count.value) > 2147483647n
+      ? "Loot count outside the saved range" : "";
+    if (action) {
+      master.checked = bulk ?? (action.value && (!changed || taken.every(Boolean)));
+      if (bulk === action.value && !changed) bulk = null;
+    }
+    const blocked=action && state.menu?.[0]?.clearanceIssue && master.checked!==action.value;
+    const problem=blocked?"This pickup would change disputed Cleared totals. Restore the tick to continue.":error;
+    note.textContent = problem || (String(total) !== count.value ? total + " linked pickup"+(total===1?"":"s")+" taken · difference preserved" : "");
+    note.className=problem?"error":"muted";
+    if (!changed && bulk === null) state.pending.delete(key);
+    else {
+      const value = action ? {master:bulk, taken} : {count:count.value, taken};
+      const details=[];
+      if(bulk!==null)details.push(bulk?"Mark cleared":"Reset cleared status");
+      details.push("Key loot found "+item.value+" → "+count.value);
+      for(const [i,slot] of item.loot.entries()){
+        if(taken[i]===slot.taken)continue;
+        details.push(slot.name+(slot.inferred?" (inferred)":"")+" · "+(taken[i]?"Taken":"Untaken"));
+      }
+      state.pending.set(key, {item:target, input:count, value, error:problem,focusRole,description:details.join(" · ")});
+    }
+    refreshApplyButton();
+  }
+  for (const tick of ticks) {
+    tick.disabled = Boolean(action?.readOnly);
+    tick.addEventListener("change", () => { bulk = null; stage(tick.dataset.role); });
+  }
+  if (action && !action.readOnly) master.addEventListener("change", () => {
+    bulk = master.checked;
+    for (const tick of ticks) tick.checked = bulk;
+    stage("master");
+  });
+  stage();
+  return {control};
+}
+
+function renderRecordControl(item, recordName) {
+  if (recordName) item.recordName = recordName;
+  if (item.loot && !item.readOnly) return renderGangLoot(item);
+  if (item.mode === "range_medal") return renderTrophy(item);
+  item.section ??= state.selectedSection;
+  if (item.mode === "scan") return renderScanControl(item);
+  const control = document.createElement("div");
+  control.className = "record-control";
+  const label = document.createElement("label");
+  label.textContent = item.label;
+  if (item.readOnly && item.type === "boolean") {
+    const tick = document.createElement("input");
+    tick.type = "checkbox";
+    tick.className = "boolean-control";
+    tick.checked = item.value;
+    tick.setAttribute("aria-label", recordName ? recordName + " · " + item.label : item.label);
+    tick.disabled = true;
+    tick.title = item.label + " · " + (item.hint || "Read-only save value");
+    control.append(label, tick);
+    if ((item.mode === "variant_owner" || item.stack) && item.hint) {
+      const note = document.createElement("small");
+      note.className = "variant-note";
+      note.textContent = item.hint;
+      control.append(note);
+    }
+    return { control, input: null, item };
+  }
+  if (item.readOnly) {
+    const value = document.createElement("output");
+    value.className = `readonly-value${item.tone ? ` ${item.tone}` : ""}`;
+    if(item.weaponRecord){
+      value.dataset.weaponRecord=item.weaponRecord;
+      value.tabIndex=-1;
+      value.setAttribute("aria-label",item.label+" · Inventory · "+(item.inventoryCount?item.inventoryCount+" entries":item.value));
+    }
+    if (item.hint) value.title = item.hint;
+    const text = formattedStat(item.unit, item.value);
+    value.textContent = ["money", "dollars"].includes(item.unit) && /^[-+]?\d+$/.test(String(item.value))
+      ? `$${text}` : item.unit && item.unit !== "ms" ? `${text} ${item.unit}` : text;
+    control.append(label, value);
+    if(item.inventoryCount>1){
+      const note=document.createElement("small");
+      note.className="variant-note";
+      note.textContent=item.inventoryCount+" entries";
+      control.append(note);
+    }
+    if(item.value==="Unknown" && item.hint && state.selectedDomain==="weapons"){
+      const note=document.createElement("small");
+      note.className="variant-note";
+      note.textContent=item.hint;
+      control.append(note);
+    }
+    return { control, input: null, item };
+  }
+  const input = inputFor(item);
+  if (item.mode === "variant_owner" && (item.hint || Object.hasOwn(item,"rangeAwardRecorded"))) {
+    const note = document.createElement("small");
+    note.className = "variant-note";
+    const messages=[];
+    if(Object.hasOwn(item,"rangeAwardRecorded")){
+      messages.push(item.rangeAwardRecorded===true?"Range award recorded":item.rangeAwardRecorded===false?"No range award entry":"Range history unavailable");
+      if(item.rangeAwardRecorded===true && !item.value)messages.push("Not owned in applied save");
+    }
+    if(item.hint)messages.push(item.hint);
+    note.textContent=input.title=messages.join(" · ");
+    control.append(label, input, note);
+    return {control, input, item};
+  }
+  if (item.unit && item.unit !== "ms") {
+    const unit = document.createElement("span");
+    unit.className = "input-unit";
+    unit.textContent = ["money","dollars"].includes(item.unit) ? "$" : item.unit==="percent"?"%":item.unit;
+    if(unit.textContent==="$")unit.className+=" currency";
+    control.append(label, input, unit);
+    if(item.mode==="run_seconds" && item.maxBestMs!=null){
+      const limit=BigInt(item.maxBestMs);
+      const target=String(limit/1000n)+"."+String(limit%1000n).padStart(3,"0");
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="par-action";
+      button.textContent="Beat par · "+target+" s";
+      button.title="Set only this time to 1 ms below par. Completion flags stay separate.";
+      const refresh=()=>{
+        const [seconds,fraction=""]=String(input.value).split(".");
+        const valid=/^[0-9]+(?:[.][0-9]{1,3})?$/.test(input.value);
+        const ms=valid?BigInt(seconds+fraction.padEnd(3,"0")):0n;
+        const saved=BigInt(item.expected);
+        button.disabled=!valid || (ms>0n && ms<=limit) || (saved>0n && saved<=limit);
+        button.hidden=button.disabled;
+      };
+      button.onclick=()=>{
+        refresh();
+        if(button.disabled)return;
+        input.value=target;
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+        input.focus();
+      };
+      input.addEventListener("input",refresh);
+      input.addEventListener("change",refresh);
+      control.append(button);
+      refresh();
+    }
+    return { control, input, item };
+  }
+  control.append(label, input);
+  return { control, input, item };
+}
+
+function hoopWarning(change){
+  const item=change.item, pair=item.hoopPair;
+  if(!pair)return "";
+  const current=(path,saved)=>state.pending.get(pendingKey({section:item.section,mode:item.mode,path}))?.value??saved;
+  if(!current(pair.foundPath,pair.found) && current(pair.scoredPath,pair.scored))
+    return "Hoop "+pair.number+" will be scored with Found off. Both flags are saved independently.";
+  return "";
+}
+
+function pendingKey(item) {
+  if(item.mode==="range_counter")return "0635cbd9|"+item.path+"|";
+  if(item.mode==="robbery" && item.robberyDetail && item.sourcePath)
+    return "0635cbd9|"+item.sourcePath+"|";
+  const mode = item.mode === "stunt_challenge" ? "stunt_jump" : item.mode;
+  return `${item.section || state.selectedSection}|${item.path}|${mode || ""}`;
+}
+
+globalThis.addEventListener?.("beforeunload",event=>{
+  if(!state.pending.size && !state.applying && !state.historyBusy)return;
+  event.preventDefault();
+  event.returnValue=true;
+});
+
+function outsideStuntEdits() {
+  const entries = [...state.pending.values()].filter(c => c.item.stuntLocation);
+  if (!entries.length) return [];
+  const visible = visibleStuntIds();
+  return entries.filter(c=>!visible.has(c.item.stuntLocation.id));
+}
+
+function visibleStuntIds(){
+  return new Set(Array.from(document.querySelectorAll("#fieldList tr[data-stunt-id]:not([hidden])"),r=>r.dataset.stuntId));
+}
+
+function stagedStunts(choice) {
+  let delta = 0, edits = 0;
+  for (const {item,stuntState,value,error} of state.pending.values()) {
+    if (error || !item.stuntLocation || (choice && choice!==item.stuntLocation.choice)) continue;
+    if (item.mode!=="stunt_jump" && item.mode!=="stunt_challenge") continue;
+    if (![0,1,3].includes(item.expected)) continue;
+    const after = stuntState == null ? value : stuntState!==0;
+    if (typeof after!=="boolean") continue;
+    delta += Number(after) - Number(item.expected!==0);
+    edits++;
+  }
+  return {edits,delta};
+}
+
+function updateStuntPreview(el) {
+  const {edits,delta} = stagedStunts(el.dataset.choice);
+  const saved = el.dataset.completed;
+  el.textContent = edits ? " · Completed in working copy "+saved+" → Pending "+(BigInt(saved)+BigInt(delta)) : "";
+}
+
+function refreshStuntNotice() {
+  const preview=$(".stunt-totals [data-completed]");
+  if(preview?.dataset?.completed!=null)updateStuntPreview(preview);
+  const notice=$("#stuntOutside");
+  if (!notice) return;
+  const hidden=outsideStuntEdits().length;
+  notice.hidden=!hidden;
+  notice.disabled=!!(state.applying||state.historyBusy);
+  notice.textContent=hidden?hidden+" stunt edit"+(hidden===1?"":"s")+" off page · Review":"";
+}
+
+function markPendingTabs(){
+  const counts=new Map();
+  for(const {origin,error} of state.pending.values()){
+    if(!origin)continue;
+    const keys=[origin.area,origin.area+"/"+origin.tab];
+    if(origin.choice)keys.push(keys[1]+"/"+origin.choice);
+    if(origin.page)keys.push(origin.area+"/panel/"+origin.page);
+    for(const key of keys){
+      const current=counts.get(key)||{total:0,invalid:0};
+      current.total++;
+      if(error)current.invalid++;
+      counts.set(key,current);
+    }
+  }
+  const subnav=$("#subnavList");
+  const panels=state.selectedDomain==="character"?document.querySelectorAll?.(".crew-tabs button")||[]:[];
+  for(const b of [...$("#domainList").children,...subnav.children,...$("#carCategories").children,...panels]){
+    const stats=counts.get(b.dataset.draftKey||b.dataset.area||subnav.dataset.domain+"/"+b.dataset.tabId);
+    if(!stats){
+      if(b.dataset.pendingStatus){
+        delete b.dataset.pendingStatus;
+        delete b.dataset.draftCount;
+        b.removeAttribute("aria-description");
+        if(b.dataset.previousTitle)b.title=b.dataset.previousTitle;
+        else b.removeAttribute("title");
+        delete b.dataset.previousTitle;
+      }
+      continue;
+    }
+    if(!b.dataset.pendingStatus && b.title)b.dataset.previousTitle=b.title;
+    b.dataset.pendingStatus=stats.invalid?"error":"pending";
+    b.dataset.draftCount=stats.invalid?"!"+stats.invalid:"✎"+stats.total;
+    b.title=stats.total+" pending edit"+(stats.total===1?"":"s")+(stats.invalid?" · "+stats.invalid+" invalid":"");
+    b.setAttribute("aria-description",b.title);
+  }
+}
+
+function draftArea(c){
+  if(!c.origin)return "";
+  const area=state.domains?.find(d=>d.id===c.origin.area);
+  const tab=area?.subnav?.find(t=>t.id===c.origin.tab);
+  const choice=tab?.children?.find(t=>t.id===c.origin.choice);
+  const garage=["Owned vehicles","Unlocked locations","Locked locations","Wyman’s cars"][c.origin.garage];
+  return [area?.title,tab?.title,c.origin.page||choice?.title||c.origin.wardrobe||garage].filter(Boolean).join(" / ");
+}
+
+function replacesUnsupportedProfile(item){
+  return item.mode==="character" && item.path?.endsWith("/profile") &&
+    (item.value<item.minimum || item.value>item.maximum);
+}
+function capacitySummary(item,value){
+  const labels=["Bar","Mirror","Points","Rank"];
+  const info=item.capacityCopies.map((n,i)=>labels[i]+" "+n+(String(n)===String(value)?" unchanged":" → "+value));
+  if(item.path.endsWith("/healthmax") && item.activeHealth!=null){
+    info.push("Saved health of active character "+item.activeHealth+" (separate)");
+  }
+  return info.join(" · ");
+}
+function draftReviewTitle(pending){
+  if(pending.some(c=>replacesUnsupportedProfile(c.item)))
+    return "Review all edits before replacing a saved profile outside the editable range";
+  if(pending.some(c=>c.item.capacityCopies?.some(n=>n!==c.item.value)))
+    return "Review all edits before aligning different capacity values";
+  if(pending.length>1 && new Set(pending.map(c=>JSON.stringify(c.origin||c.item.mode))).size>1)
+    return "Review "+pending.length+" edits across tabs";
+  const away=pending.some(({origin:o,item})=>o && !item.stuntLocation &&
+    (o.area!==state.selectedDomain || o.tab!==state.selectedSubnav ||
+     (o.choice||"")!==(state.selectedTertiary||"") || (o.page && o.page!==state.characterPage) ||
+     (o.wardrobe && o.wardrobe!==state.wardrobeView?.group) ||
+     (o.garage!==undefined && o.garage!==(state.garageTab||0))));
+  const prompt="Review "+pending.length+" edit"+(pending.length===1?"":"s");
+  if(away)return prompt+" from another tab";
+  let visible;
+  for(const entry of pending){
+    if(!entry.origin || entry.item.stuntLocation)continue;
+    if(entry.origin.section && entry.origin.section!==state.selectedSection)return prompt+" from another section";
+    const control=entry.input;
+    if(control?.dataset?.path){
+      if(control.isConnected!==false && !control.closest?.("[hidden]"))continue;
+      if(entry.item.mode==="character" && Array.from(document.querySelectorAll("#fieldList [data-review-path]"))
+        .some(el=>el.dataset.reviewPath===control.dataset.path && !el.closest("[hidden]")))continue;
+      // Re-rendering replaces input nodes. Match the current control by its exact field key.
+      visible??=new Set([...document.querySelectorAll("#fieldList [data-path]")]
+        .filter(el=>!el.closest("[hidden]")).map(el=>el.dataset.mode+"|"+el.dataset.path));
+      if(!visible.has(control.dataset.mode+"|"+control.dataset.path))return prompt+" including changes outside this list";
+    }else if(entry.listOffset!==state.offset || entry.listFilter!==($("#fieldSearch")?.value?.trim()||"")){
+      return prompt+" after changing the list";
+    }
+  }
+  return "";
+}
+
+function refreshApplyLabel(){
+  const title=draftReviewTitle([...state.pending.values()]);
+  const button=$("#applyChanges");
+  if($("#applyLabel"))$("#applyLabel").textContent=title?"Review & apply":"Apply changes";
+  if(title)button.setAttribute("aria-label",title+" before applying");
+  else button.removeAttribute?.("aria-label");
+}
+
+function refreshApplyButton() {
+  markPendingTabs();
+  const button = $("#applyChanges");
+  const count = state.pending.size;
+  globalThis.updateStudio?.();
+  const mixedPreset=count>1 && [...state.pending.values()].some(c=>c.item.path==="preset"&&c.item.mode==="studio");
+  const conflict=$("#presetConflict");
+  if(conflict)conflict.hidden=!mixedPreset;
+  const invalid = mixedPreset || [...state.pending.values()].some(entry => entry.error);
+  button.disabled = state.applying || count === 0 || invalid;
+  button.title = mixedPreset ? "Review changes and discard other edits before applying 999% Me" : invalid ? "Correct invalid values before applying" : "";
+  $("#pendingCount").textContent = count ? `(${count})` : "";
+  refreshApplyLabel();
+  refreshStuntNotice();
+  $(".reward-fix")?.refreshEligibility?.();
+  refreshActivityChanges();
+  const download=$("#downloadLink");
+  const busy=!!(state.applying || state.historyBusy);
+  const blocked=busy||count>0||!state.snapshot;
+  if(blocked) download.removeAttribute?.("href");
+  else download.setAttribute("href","/api/download?snapshot="+encodeURIComponent(state.snapshot));
+  download.setAttribute("aria-disabled",String(blocked));
+  const reviewBlocked=$("#reviewBlocked");
+  if(reviewBlocked){
+    reviewBlocked.hidden=!count || busy;
+    reviewBlocked.textContent="Review "+count+" pending edit"+(count===1?"":"s");
+  }
+  download.title=blocked?"Apply or discard pending edits before downloading.":"Download the current working save";
+  $("#undoButton").disabled=busy||(!count&&!state.canUndo);
+  $("#undoButton").textContent=count?"Discard pending":"Undo";
+  $("#undoButton").title=count?"Discard unapplied edits":"Undo the last applied change in this session";
+  $("#revertButton").title="Restore the file opened for this session. Earlier exports stay unchanged.";
+  $("#revertButton").disabled=busy||!state.hasHistory;
+  if(busy) button.disabled=true;
+}
+
+$("#downloadLink").addEventListener("click",async event=>{
+  event.preventDefault();
+  if(state.pending.size || state.applying || state.historyBusy){
+    toast("Finish applying or discard pending edits before downloading.",true);
+    if(state.pending.size)$("#reviewBlocked")?.focus();
+    return;
+  }
+  const link=$("#downloadLink"),href=link.getAttribute("href");
+  if(!href||state.downloading)return;
+  state.downloading=true;
+  try{
+    const {editor}=await api("/api/status");
+    if(editor?.snapshot!==state.snapshot||href!==link.getAttribute("href"))
+      throw new Error("The save changed. Check the active revision before downloading.");
+    const anchor=document.createElement("a");
+    anchor.href=href;
+    anchor.download=editor.downloadName || editor.sourceName;
+    anchor.click();
+    toast("Download requested for a separate copy. Your original stays unchanged.");
+  }catch(error){if(error.name!=="AbortError")toast(error.message,true);}
+  finally{state.downloading=false;}
+});
+
+function pendingDetails(c) {
+  const {item, value} = c;
+  if(item.hideoutLoot && c.description)
+    return {title:(item.recordName||"Hideout")+" · Key loot",change:c.description};
+  const name = item.stuntLocation?.name || item.raceVenue || item.recordName ||
+    c.input?.closest?.("tr")?.querySelector("strong")?.textContent || item.sectionName || item.mode || "Record";
+  if(item.shop && item.mode==="gun_setup" && item.removable && value===false)
+    return {title:name,change:"Remove "+item.label+" · Leave optic slot empty"};
+  if(item.shop && item.buyFit && value===true)
+    return {title:name,change:"Buy and fit "+item.label+" · Keep existing parts owned"};
+  if(item.shop && item.mode==="gun_setup" && item.ownOnly && value===true)
+    return {title:name,change:"Own only · "+item.label+" · Not fitted"};
+  if(item.shop && item.mode==="gun_setup")
+    return {title:name,change:item.firstFit?"Add and fit "+item.label+" · Empty slot":"Add "+item.label+" · Keep current fitting"};
+  if(item.mode==="scan"){
+    const stamp=v=>v?v.replace("T"," ")+" UTC":"Not scanned";
+    return {title:name+" · Scan",change:stamp(item.value)+" → "+(c.error?"Invalid time":stamp(value))};
+  }
+  if(item.mode==="gym_membership")
+    return {title:name+" · Membership",change:(item.gymGrade==="likely"?"Likely match · ":"")+"Add document and increase purchase counter by 1. Visits and challenges unchanged."};
+  if(item.mode==="card"&&c.cardBefore){
+    const describe=card=>{
+      const progress=card.sold?"Sold":card.found?"Found":"Not found";
+      const owner=card.jason?"Jason’s inventory":card.lucia?"Lucia’s inventory":null;
+      return owner?progress+" · "+owner:progress;
+    };
+    const title=c.team&&!name.includes(c.team)?name+" · "+c.team:name;
+    return {title,change:describe(c.cardBefore)+" → "+describe(value)};
+  }
+  if (item.mode==="range_medal" && item.courseName && item.level) {
+    const medals=["None","Passed","Bronze","Silver","Gold"];
+    return {title:item.courseName+" · "+item.level+" medal",change:medals[item.value]+" → "+medals[value]+
+      " · Medal and linked totals only. This edit leaves personal bests, wraps and both inventories unchanged."};
+  }
+  const title = name + " · " + (c.origin?.tab==="racing-challenges"?trialHeading(item.label):item.label || item.path);
+  if(item.capacityCopies && !c.error)return {title,change:capacitySummary(item,value)};
+  if(replacesUnsupportedProfile(item) && !c.error)
+    return {title,change:item.value+" → "+value+" · You can’t re-enter this saved score here. Use Undo or a backup to restore it."};
+  if(item.droneGroup && item.unit==="ms" && !c.error){
+    const change=formattedStat("ms",item.value)+" → "+formattedStat("ms",value);
+    return {title,change:change+(String(value)==="0"?" · Clears this best time.":"")+" Route results and counters stay unchanged."};
+  }
+  if(item.mode==="race_medal" && !c.error && item.options){
+    const change=item.options[item.value]+" → "+item.options[value];
+    return {title,change:[change,item.trialBest,"Medal edits leave best results and race totals alone."].filter(Boolean).join(" · ")};
+  }
+  if(item.mode==="character" && item.actionLabels?.[value])
+    return {title,change:item.actionLabels[value]+(item.vest?" · Changes saved outfit or inventory":"")};
+  if(item.mode==="variant_owner"){
+    const operation=value?"Not owned → Owned":"Owned → Removed";
+    const notes=[operation];
+    if(item.hint)notes.push(item.hint);
+    if(!value)notes.push((item.copyParents?.length===2?"Remove both copies":"Remove all copies")+" and attached customizations for "+item.label+".");
+    if(!value && item.linkedAward)notes.push("Removes "+item.label+"’s linked award entry.");
+    if(value && item.hasAwardRecipe && !item.linkedAward)notes.push("Preview checks the linked award.");
+    if(Object.hasOwn(item,"rangeAwardRecorded") && !item.hasAwardRecipe)notes.push("Range award history stays separate.");
+    notes.push("Equip status unverified.");
+    return {title,change:notes.join(" · ")};
+  }
+  if (c.description) return {title, change:c.description};
+  if (c.stuntState != null) {
+    const states = item.stuntLocation?.choice==="base"
+      ? {0:"Not landed", 1:"Landed", 3:"Landed under par"}
+      : {0:"Not jumped", 1:"Jumped without challenge", 3:"Jumped with challenge"};
+    return {title, change:states[item.expected] + " → " + states[c.stuntState]};
+  }
+  function show(v) {
+    if (v == null) return "—";
+    if (item.options && Object.hasOwn(item.options, v)) return item.options[v];
+    if (typeof v === "boolean") return v ? "Yes" : "No";
+    if (typeof v === "object") return JSON.stringify(v);
+    const text = formattedStat(item.unit, v);
+    if (item.mode === "travel_stat" && item.unit === "m") return text + " m";
+    return ["money","dollars"].includes(item.unit) ? "$" + text : text;
+  }
+  const wallet=item.mode==="character" && item.unit==="money" && !c.error;
+  return {title, change:show(item.value) + " → " + (c.error ? String(value) : show(value)) +
+    (wallet?" · "+BigInt(value)+" whole dollars in "+item.label+"’s wallet. Linked cash totals update. Bank and savings stay unchanged.":"")};
+}
+
+function buildChanges(pending){
+    const changes = [];
+    for (const mode of ["garage","wardrobe","variant_owner","character"]) {
+      const group=pending.filter(c=>c.item.mode===mode);
+      if (!group.length) continue;
+      const snapshot=mode==="garage"||mode==="wardrobe";
+      if(snapshot && group.some(c=>c.item.expected!==group[0].item.expected))
+        throw new Error("Discard outdated "+mode+" changes before applying.");
+      changes.push({section:mode==="character"?"22a87829":"d3f59a5e",path:"/"+mode+"/batch",mode,
+        value:Object.fromEntries(group.map(c=>[c.item.path,c.value])),
+        expected:snapshot?group[0].item.expected:Object.fromEntries(group.map(c=>[c.item.path,c.item.expected]))});
+    }
+    for (const {item,input,value} of pending) {
+      if (["character","variant_owner","garage","wardrobe"].includes(item.mode)) continue;
+      changes.push({section:item.section||state.selectedSection,path:item.path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
+        expected:item.mode==="studio"?item.expected:JSON.parse(input.dataset.expected),mode:item.mode||null});
+    }
+    return changes;
+}
+
+function rewardDefault(offer){
+  return !offer.mode.startsWith("challenge_");
+}
+
+function rewardDecisions(offers,choices){
+  return offers.map(o=>(choices[o.mode]?o.action:o.action==="Remove"?"Keep":"Skip")+" "+o.name);
+}
+
+function matchesRewardPreview(result,offers,choices){
+  const revised=result?.rewardOffers, echoed=result?.rewardChoices;
+  return typeof result?.download?.sha256==="string" && /^[a-f0-9]{64}$/.test(result.download.sha256) &&
+    Number.isSafeInteger(result.download.size) && result.download.size>0 &&
+    Array.isArray(revised) && revised.length===offers.length &&
+    new Set(offers.map(o=>o.mode)).size===offers.length &&
+    echoed!=null && !Array.isArray(echoed) && Object.keys(echoed).length===offers.length &&
+    offers.every(o=>revised.some(r=>r?.mode===o.mode && r.name===o.name && r.action===o.action) &&
+      typeof choices[o.mode]==="boolean" && echoed[o.mode]===choices[o.mode]);
+}
+
+function confirmLinkedRewards(offers, summary, preferences={}, previewChoices){
+  return new Promise(resolve=>{
+    const dlg=document.createElement("dialog");
+    dlg.className="linked-rewards";
+    dlg.setAttribute("aria-label","Review linked rewards");
+    const make=(parent,tag,text)=>{
+      const el=document.createElement(tag);
+      if(text!=null)el.textContent=text;
+      parent.append(el);
+      return el;
+    };
+    make(dlg,"h2","Review linked rewards");
+    const notes=summary.length>3?make(dlg,"details"):dlg;
+    if(notes!==dlg)make(notes,"summary",summary.length+" changes and checks");
+    for(const line of summary)make(notes,"p",line);
+    make(dlg,"p","Only checked rewards change. Cancel keeps your edits pending. Undo restores the whole batch.");
+    const controls=make(dlg,"div");
+    controls.className="reward-tools";
+    const count=make(controls,"small");
+    count.setAttribute("aria-live","polite");
+    const choices={}, milestones=[], switches=[];
+    if(offers.length>1){
+      const skip=make(controls,"button","Skip all rewards");
+      skip.type="button";skip.className="secondary";
+      skip.onclick=()=>{
+        for(const box of switches){
+          box.checked=false;
+          box.onchange();
+        }
+        recount();
+      };
+    }
+    const list=make(dlg,"div");
+    list.className="reward-options";
+    const confirmButton=document.createElement("button");
+    confirmButton.className="confirm-rewards";
+    const changed=make(dlg,"small");
+    changed.setAttribute("role","status");
+    const report=make(dlg,"div");
+    report.className="reward-report";
+    report.setAttribute("role","status");
+    report.hidden=true;
+    let reviewedHash=null, generation=0, previewButton;
+    const recount=()=>{
+      ++generation;
+      const invalidate=!!reviewedHash || previewButton?.disabled;
+      reviewedHash=null;
+      report.hidden=!invalidate;
+      report.replaceChildren();
+      if(invalidate)report.textContent="Choices changed. Preview cleared.";
+      if(previewButton)previewButton.disabled=false;
+      confirmButton.disabled=false;
+      const added=offers.filter(o=>o.discover && choices[o.mode]).length;
+      for(const update of milestones)update(added);
+      const n=Object.values(choices).filter(Boolean).length;
+      count.textContent=n+" of "+offers.length+" selected";
+      confirmButton.textContent=n===0?"Apply edits without rewards":
+        "Apply edits + "+n+(n===1?" reward change":" reward changes");
+      changed.hidden=!offers.some(o=>typeof preferences[o.mode]==="boolean"&&preferences[o.mode]!==choices[o.mode]);
+      if(!changed.hidden){
+        changed.textContent="Rewards differ from the staged preview. Activity edits remain selected.";
+        confirmButton.textContent="Review updated rewards";
+      }
+    
+    };
+    for(const offer of offers){
+      const label=make(list,"label");
+      const box=make(label,"input");
+      switches.push(box);
+      box.type="checkbox";
+      box.checked=preferences[offer.mode]??rewardDefault(offer);
+      const text=make(label,"span");
+      const heading=make(text,"span");
+      heading.className="reward-heading";
+      const name=make(heading,"strong",offer.action+" "+offer.name);
+      name.id="reward-name-"+switches.length;
+      box.setAttribute("aria-labelledby",name.id);
+      const outcome=make(heading,"span");
+      outcome.className="reward-outcome";
+      if(offer.detail)make(text,"small",offer.detail);
+      else if(offer.mode==="nitrous")make(text,"small","Stunt jumps · "+offer.before+" → "+offer.after+" · requires 50 · menu flag only");
+      else make(text,"small",offer.group+" · "+offer.before+" → "+offer.after+" / "+offer.needed+" gold");
+      const detail=text.querySelector("small");
+      detail.id="reward-detail-"+switches.length;
+      box.setAttribute("aria-describedby",detail.id);
+      const refresh=()=>{
+        choices[offer.mode]=box.checked;
+        outcome.textContent=box.disabled?"Below threshold":!box.checked?"Unchanged":offer.action==="Remove"?"Will remove":"Selected";
+        label.classList.toggle("reward-removal",box.checked&&offer.action==="Remove");
+      };
+      if(offer.limit && offer.cheat){
+        let selected=box.checked;
+        milestones.push(added=>{
+          const total=offer.fixed+added;
+          box.disabled=total<offer.limit;
+          box.checked=selected && !box.disabled;
+          text.querySelector("small").textContent=offer.before+" → "+total+" watches · requires "+offer.limit+" · menu flag only";
+          refresh();
+        });
+        box.onchange=()=>{selected=box.checked;refresh();recount();};
+      }else box.onchange=()=>{refresh();recount();};
+      refresh();
+    }
+    recount();
+    const footer=make(dlg,"footer");
+    const cancel=make(footer,"button","Cancel");
+    cancel.className="secondary";
+    cancel.onclick=()=>dlg.close("cancel");
+    if(previewChoices){
+      previewButton=make(footer,"button","Preview choices");
+      previewButton.className="secondary";
+      previewButton.onclick=async()=>{
+        const request=++generation;
+        const selected={...choices};
+        reviewedHash=null;
+        previewButton.disabled=confirmButton.disabled=true;
+        report.hidden=false;
+        report.textContent="Checking the selected rewards…";
+        try{
+          const result=await previewChoices(selected);
+          if(!dlg.open || request!==generation)return;
+          if(!matchesRewardPreview(result,offers,selected))
+            throw Error("Could not verify the selected rewards. Preview your choices again.");
+          reviewedHash=result.download.sha256;
+          report.replaceChildren();
+          make(report,"strong","Preview only · "+result.download.size.toLocaleString()+" bytes");
+          for(const decision of rewardDecisions(offers,selected))make(report,"small",decision);
+          const details=make(report,"details");
+          make(details,"summary","Download SHA-256");
+          make(details,"code",reviewedHash);
+          confirmButton.disabled=false;
+          if(dlg.scrollHeight>dlg.clientHeight)footer.scrollIntoView({block:"nearest"});
+        }catch(error){
+          if(dlg.open && request===generation)report.textContent=error.message+" Cancel to return to your edits.";
+        }finally{
+          if(dlg.open && request===generation)previewButton.disabled=false;
+        }
+      };
+    }
+    footer.append(confirmButton);
+    confirmButton.onclick=()=>dlg.close("apply");
+    dlg.onclose=()=>{dlg.remove();resolve(dlg.returnValue==="apply"?{choices,reviewedHash}:null);};
+    document.body.append(dlg);
+    dlg.showModal();
+  });
+}
+
+// A label is valid only for the exact transition seen in this browser session.
+const historyNames=new Map();
+function historyNotice(action,event,before,after){
+  const label=historyNames.get(before+"/"+after)||event?.label;
+  toast(action+(label?" · "+label:""));
+}
+function restoreHistoryFocus(preferred){
+  const target=[preferred,"#undoButton","#redo","#switchSave"].map($)
+    .find(el=>el && !el.disabled && el.getClientRects?.().length);
+  target?.focus();
+}
+
+$("#applyChanges").addEventListener("click", async () => {
+  if ($("#applyChanges").disabled) return;
+  let canceled=false,committed=false,attemptedRewards=[];
+  const pending = [...state.pending.values()];
+  const before=state.revision;
+  const reviewTitle=draftReviewTitle(pending);
+  const hoopIssues=[...new Set(pending.map(hoopWarning).filter(Boolean))];
+  if(hoopIssues.length&&!confirm([...hoopIssues,"Keep this combination? Cancel to review."].join("\n")))return;
+  if(reviewTitle){
+    const lines=pending.map(c=>{
+      const {title,change}=pendingDetails(c);
+      return [draftArea(c),title,change].filter(Boolean).join(" · ");
+    });
+    if(!confirm([reviewTitle,...lines,
+      pending.length===1?"Apply this edit? Cancel keeps the draft for review.":
+      "Apply all together in one Undo step? Cancel keeps every draft for review."].join("\n")))return;
+  }
+  const outside=outsideStuntEdits();
+  if(outside.length && !confirm(["Include stunt edits outside this page?",
+      ...outside.map(c=>{const {title,change}=pendingDetails(c); return title+" · "+change;}),
+      "Cancel to keep the changes pending."].join("\n"))) return;
+  const places=pending.filter(c=>c.item.mode==="place_discovery");
+  if (places.length && !confirm(["Discover every remaining location in these categories?",
+      ...places.map(c=>c.item.place+" · "+c.item.remaining+" remaining"),
+      "Undo reverses the entire batch. There is no individual reset."].join("\n"))) return;
+  const venueChanges=pending.filter(c=>c.item.raceVenue);
+  const access=pending.filter(c=>c.item.rangeAccess);
+  if(access.length && !confirm(["Review shooting range access",
+    ...access.map(c=>{const {title,change}=pendingDetails(c);return title+" · "+change;}),
+    "Only selected fields change. Related counters and flags are independent.",
+    "Apply all "+pending.length+" pending changes to the working copy?"].join("\n")))return;
+  if (venueChanges.length) {
+    const lines=venueChanges.map(({item,value})=>item.raceVenue+" · "+item.label+"  "+
+      formattedStat(item.unit,item.value)+" → "+formattedStat(item.unit,value));
+    if (!confirm(["Review venue totals",...lines,
+      "These counters leave individual race records unchanged.",
+      "Apply all "+pending.length+" pending changes to the working copy?"].join("\n"))) return;
+  }
+  const workshop=pending.filter(c=>c.workshop);
+  const setups=pending.filter(c=>c.item.mode==="gun_setup");
+  if(setups.length&&!confirm(["Review gun setup",...setups.map(c=>{
+    const {title,change}=pendingDetails(c);
+    return title+" · "+change;
+  }),"Apply all pending changes to the working copy?"].join("\n")))return;
+  if(workshop.length && !confirm(["Review workshop changes",
+    ...workshop.map(c=>c.item.sectionName+" · "+c.item.label+"\n"+c.description),
+    "Apply all "+pending.length+" pending changes to the working copy?"].join("\n\n"))) return;
+  const warnings=[...new Set(pending.map(c=>c.item.independent).filter(Boolean))];
+  if(warnings.length&&!confirm(warnings.join("\n")+"\n\nShop items and vehicle components are saved independently. A shop item may override a custom component in-game. Apply your selections?")) return;
+  state.applying = true;
+  $("#editorPanel").inert = true;
+  refreshApplyButton();
+  try {
+    const changes=buildChanges(pending);
+    const payload={working:state.working,revision:state.revision,changes,protectOutfits:!!state.protectOutfits};
+    const preset=pending.find(c=>c.item.mode==="studio"&&c.item.path==="preset");
+    if(preset){
+      if(!/^[a-f0-9]{64}$/.test(preset.previewSha256||""))throw Error("Preview and stage the preset again before applying.");
+      payload.previewSha256=preset.previewSha256;
+    }
+    const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
+    const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair)$/.test(c.item.path));
+    const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
+    if (trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>["time_record","vehicle_discovery","animal_discovery","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+        (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
+      const check=await api("/api/studio/preview",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+      });
+      const summary=[...(check.effects||[])];
+      const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
+      if((trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+        if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
+        payload.previewSha256=check.download.sha256;
+      }
+      if(removals.length){
+        for(const entry of removals){
+          const {title,change}=pendingDetails(entry);
+          summary.push(title+" · "+change);
+        }
+        for(const row of check.awards||[])summary.push(row.name+" · Award IDs and counts "+row.state);
+      }
+      for(const {item,value} of pending){
+        if(item.mode==="time_record"||item.mode==="studio"&&item.path==="clock")
+          summary.push(item.label+" · "+item.value+" → "+value);
+      }
+      for(const change of changes){
+        const name={coal_roll:"Coal Roll",red_headlights:"Red Headlights"}[change.mode];
+        if(name)summary.push(name+" · manual choice · "+(String(change.value)==="13"?"Lock":"Unlock"));
+      }
+      const counts={race_medal:"Race medals",cheat:"Cheat flags",challenge:"Challenges"};
+      for (const [mode,label] of Object.entries(counts)) {
+        const n=changes.filter(c=>c.mode===mode).length;
+        if (n) summary.push(label+" changed · "+n);
+      }
+      if(check.rewardOffers?.length){
+        const decision=await confirmLinkedRewards(check.rewardOffers,summary,pending[0]?.rewardPreferences,
+          preset?null:rewardChoices=>api("/api/studio/preview",{
+            method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,rewardChoices})
+          }));
+        if(!decision){canceled=true;return;}
+        payload.rewardChoices=decision.choices;
+        if(decision.reviewedHash)payload.previewSha256=decision.reviewedHash;
+        attemptedRewards=rewardDecisions(check.rewardOffers,payload.rewardChoices);
+        if(preset&&check.rewardOffers.some(o=>payload.rewardChoices[o.mode]!==preset.rewardPreferences?.[o.mode])){
+          const updated=await api("/api/studio/preview",{
+            method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+          });
+          if(!matchesRewardPreview(updated,check.rewardOffers,payload.rewardChoices)){
+            throw Error("Could not verify the revised reward preview. Your original selection is still pending.");
+          }
+          const decisions=rewardDecisions(updated.rewardOffers,payload.rewardChoices);
+          if(!confirm(["Updated reward preview",...decisions,"Keep the staged activity edits and apply these reward choices?","Cancel keeps your original selection pending."].join("\n"))){
+            canceled=true;return;
+          }
+          payload.previewSha256=updated.download.sha256;
+        }
+      }else if ((check.rangeWarnings?.length || !changes.every(c=>["stunt_jump","stunt_challenge","range_medal","range_completed"].includes(c.mode))) && !confirm([pending.length===1?"Apply this change to the working copy?":"Apply all "+pending.length+" pending changes to the working copy?",...summary,
+        "One Undo restores the whole batch."].join("\n"))) return;
+    }
+    await api("/api/studio/apply",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    committed=true;
+    state.pending.clear();
+    toast(pending.length + (pending.length === 1 ? " change applied" : " changes applied"));
+  } catch (error) {
+    if(attemptedRewards.length && ["stale_field","session_changed"].includes(error.code))
+      $("#sessionWarning").textContent+=" Reward confirmation expired. Choose again after reload. Last choices · "+attemptedRewards.join(" · ");
+    if(["stale_field","session_changed"].includes(error.code)){
+      const warning=$("#sessionWarning");
+      if(!warning.hidden){
+        warning.tabIndex=-1;
+        warning.focus({preventScroll:true});
+        warning.scrollIntoView({block:"center"});
+      }
+    }
+    toast(error.message, true);
+  } finally {
+    try {
+      if(committed){
+        await refreshStatus();
+        if(before && state.revision!==before){
+          const names=pending.slice(0,2).map(c=>c.item.path==="preset"?"999% Me":pendingDetails(c).title);
+          historyNames.set(before+"/"+state.revision,names.join(", ")+(pending.length>2?" + "+(pending.length-2)+" more":""));
+        }
+        await loadFields();
+      }
+    } catch (error) {
+      toast(error.message, true);
+    }
+    state.applying = false;
+    $("#editorPanel").inert = false;
+    refreshApplyButton();
+    if(canceled)$("#applyChanges").focus({preventScroll:true});
+    if(committed && pending.length===1 && pending[0].item.mode==="variant_owner"){
+      const controls=[...document.querySelectorAll('#fieldList input[data-mode="variant_owner"]')]
+        .filter(input=>input.dataset.path===pending[0].item.path && !input.disabled);
+      if(controls.length===1)controls[0].focus();
+    }
+  }
+});
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+$("#desktopPick").addEventListener("click", async () => {
+  const button = $("#desktopPick");
+  button.disabled = true;
+  $("#saveFile").disabled = true;
+  $("#openError").textContent = "";
+  $("#selectedFile").textContent = "Waiting for a file…";
+  try {
+    const result = await api("/api/pick", {method:"POST"});
+    if (result.cancelled) {
+      $("#selectedFile").textContent = "No file selected";
+      return;
+    }
+    $("#selectedFile").textContent = result.editor.sourceName;
+    await openEditor();
+  } catch (error) {
+    $("#openPanel").hidden = false;
+    $("#editorPanel").hidden = true;
+    $("#selectedFile").textContent = "";
+    $("#openError").textContent = error.message;
+  } finally {
+    button.disabled = false;
+    $("#saveFile").disabled = false;
+  }
+});
+
+$("#saveFile").addEventListener("change", async () => {
+  const file = $("#saveFile").files[0];
+  if (!file) return;
+  $("#saveFile").value="";
+  if($("#openPanel").hidden)return;
+  if(state.pending.size || state.applying || state.historyBusy || $("#openPanel").inert){
+    toast("Finish active edits before opening another save.",true);
+    return;
+  }
+  $("#selectedFile").textContent = file.name;
+  $("#openError").textContent = "";
+  $("#openPanel").inert=true;
+  try {
+    const data = await fileToBase64(file);
+    await api("/api/open-upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: file.name, data, snapshot:state.snapshot }),
+    });
+    await openEditor();
+  } catch (error) {
+    $("#openError").textContent = file.name+" · "+error.message;
+  } finally { $("#openPanel").inert=false; }
+});
+
+$("#sectionSelect").addEventListener("change", () => {
+  const section = state.sections.find((item) => item.hash === $("#sectionSelect").value);
+  if (section) selectSection(section);
+});
+$("#searchButton").addEventListener("click", () => {
+  state.offset = 0;
+  loadFields().catch((error) => toast(error.message, true));
+});
+function clearRecordFilter(){
+  $("#fieldSearch").value="";
+  $("#searchButton").click();
+  $("#fieldSearch").focus();
+}
+$("#fieldSearch").addEventListener("search",event=>{
+  const wardrobeSearch=state.selectedDomain==="wardrobe" && state.wardrobeView?.pages?.[state.selectedSubnav]?.search;
+  if(!event.target.value&&(state.query||wardrobeSearch)&&!state.fieldRead)clearRecordFilter();
+});
+$("#fieldSearch").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && (state.query||event.target.value)){
+    event.preventDefault();
+    clearRecordFilter();
+  }
+  if (event.key === "Enter") $("#searchButton").click();
+});
+$("#prevPage").addEventListener("click", () => {
+  state.offset = Math.max(0, state.offset - state.limit);
+  loadFields();
+});
+$("#nextPage").addEventListener("click", () => {
+  state.offset += state.limit;
+  loadFields();
+});
+
+$("#undoButton").addEventListener("click", async () => {
+  if(state.applying||state.historyBusy) return;
+  if(state.pending.size){
+    if(!confirm("Discard all pending edits? Previously applied changes will stay.")) return;
+    state.pending.clear();
+    refreshApplyButton();
+    renderFields();
+    return;
+  }
+  state.historyBusy=true;
+  $("#editorPanel").inert=true;
+  refreshApplyButton();
+  try {
+    const after=state.revision;
+    const result=await api("/api/undo", { method: "POST",headers:{"X-Editor-Snapshot":state.snapshot} });
+    await refreshStatus();
+    await loadFields();
+    historyNotice("Undone",result?.undone,state.revision,after);
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    state.historyBusy=false;
+    $("#editorPanel").inert=false;
+    refreshApplyButton();
+    restoreHistoryFocus("#undoButton");
+  }
+});
+
+$("#revertButton").addEventListener("click", async () => {
+  if(state.applying||state.historyBusy) return;
+  if (!confirm("Revert every change and restore the original working copy?")) return;
+  state.historyBusy=true;
+  $("#editorPanel").inert=true;
+  refreshApplyButton();
+  try {
+    await api("/api/revert", { method: "POST",headers:{"X-Editor-Snapshot":state.snapshot} });
+    state.pending.clear();
+    refreshApplyButton();
+    await refreshStatus();
+    await loadFields();
+    toast("All changes reverted");
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    state.historyBusy=false;
+    $("#editorPanel").inert=false;
+    refreshApplyButton();
+  }
+});
+
+async function initializeEditor() {
+  try {
+    const { editor } = await api("/api/status");
+    if (editor) {
+      await openEditor(true);
+    }
+  } catch (error) {
+    $("#openError").textContent = error.message;
+  }
+}
+
+function discardScope(mode,title){
+  const entries=[...state.pending].filter(([,c])=>c.item.mode===mode);
+  if(!entries.length)return;
+  const names=entries.slice(0,5).map(([,entry])=>pendingDetails(entry).title);
+  if(entries.length>names.length)names.push("And "+(entries.length-names.length)+" more");
+  if(!confirm(["Discard "+entries.length+" pending "+title+" edit"+(entries.length===1?"":"s")+"?",
+    ...names,"This includes edits outside the current view. Applied changes stay in your working copy."].join("\n")))return;
+  for(const [key] of entries)state.pending.delete(key);
+  refreshApplyButton();
+  renderFields();
+}
+
+function renderWardrobe(list) {
+  const page=state.fields[0];
+  $("#fieldTotal").textContent="";
+  if (!page || page.problem) {
+    list.textContent=page?.problem || "Wardrobe unavailable";
+    return;
+  }
+  function add(parent,tag,cls="",text="") {
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  }
+  function button(parent,text,action,selected=false) {
+    const b=add(parent,"button",selected?"active":"",text);
+    b.type="button";
+    b.onclick=action;
+    return b;
+  }
+  const who=page.who;
+  const root=add(list,"div","wardrobe "+who);
+  const view=state.wardrobeView ||= {
+    group:({body:"Body",catalogue:"XENO catalogue"})[new URLSearchParams(location.search).get("view")] || "Wearing now",
+    filter:"All",extra:true
+  };
+  const count=page.values[0].value;
+  const headline=add(root,"div","wd-bar");
+  add(headline,"strong","wd-count",count.toLocaleString()+" / "+page.values[1].value.toLocaleString()+" standard");
+  const extras=page.clothes.filter(r=>r.extra);
+  add(headline,"span","wd-count",extras.filter(r=>r.owned).length+" / "+extras.length+" experimental");
+  if (!page.warning) add(headline,"span","muted",page.inUse+" / "+page.limit+" saved outfits");
+  const discard=button(headline,"Discard wardrobe edits",()=>discardScope("wardrobe","wardrobe"));
+  discard.className="wd-reset";
+  if (page.warning) add(root,"p","muted",page.warning);
+  if (!page.layers) {add(root,"p","muted","Restart the editor server to load the outfit tools.");return;}
+  const tabs=add(root,"div","wd-bar wd-main");
+  const categories=add(root,"div","wd-bar wd-categories");
+  const filters=add(root,"div","wd-bar");
+  const results=add(root,"div");
+  const pages = view.pages ||= {};
+  let {group,filter}=view;
+  const target=state.reviewTarget;
+  let clothingTarget;
+  const itemPrefix=who+"/item/";
+  if(target?.mode==="wardrobe" && target.session===state.session && target.request===fieldRequest && target.path.startsWith(itemPrefix)){
+    const matches=page.clothes.filter(item=>itemPrefix+item.id===target.path);
+    if(matches.length===1){
+      [clothingTarget]=matches;
+      group=target.wardrobeGroup==="All"?"All":clothingTarget.group;
+      filter="All";
+      if(clothingTarget.extra)view.extra=true;
+      $("#fieldSearch").value="";
+    }
+  }
+  const search=$("#fieldSearch").value.trim();
+  const query=search.toLowerCase();
+  const match=(...words)=>words.join(" ").toLowerCase().includes(query);
+  function stage(input,kind,r,original) {
+    const item={mode:"wardrobe",section:"d3f59a5e",path:who+"/"+kind+"/"+r.id,expected:page.expected,
+      sectionName:who,label:kind==="slot"?"Outfit "+r.number+" · "+r.name:r.name,value:original};
+    const key=pendingKey(item);
+    const tick=kind==="item";
+    const current=state.pending.get(key)?.value ?? original;
+    if (tick) input.checked=current;
+    else input.value=current;
+    input.closest("tr").classList.toggle("changed",current!==original);
+    input.onchange=()=>{
+      const value=tick?input.checked:input.value;
+      if (value===original) state.pending.delete(key);
+      else {
+        const description=tick?(value?"Give item":"Remove item"):
+          (kind==="wear"?(garments.get(original)?.name||"Nothing worn")+" → ":"")+
+          (input.selectedOptions?.[0]?.textContent || garments.get(value)?.name || (value?"Selected outfit":"Take off"));
+        state.pending.set(key,{item,input,value,description});
+      }
+      input.closest("tr").classList.toggle("changed",value!==original);
+      refreshApplyButton();
+    };
+  }
+  function table(labels) {
+    const t=add(results,"table","wd-table");
+    const tr=add(add(t,"thead"),"tr");
+    for (const label of labels) add(tr,"th","",label);
+    return add(t,"tbody");
+  }
+  const garments=new Map(page.clothes.map(r=>[r.id,r]));
+  const field=(kind,id)=>({mode:"wardrobe",section:"d3f59a5e",path:who+"/"+kind+"/"+id,expected:page.expected});
+  function slotTarget(control,kind,id){
+    control.dataset.mode="wardrobe";
+    control.dataset.path=field(kind,id).path;
+    return control;
+  }
+  const pending=(kind,id)=>state.pending.get(pendingKey(field(kind,id)))?.value;
+  function change(kind,id,value,original) {
+    const item=field(kind,id), key=pendingKey(item);
+    if (JSON.stringify(value)===JSON.stringify(original)) state.pending.delete(key);
+    else {
+      const slot=page.slots?.find(s=>s.id===id);
+      item.sectionName=who;
+      item.label=slot?"Outfit "+slot.number+" · "+slot.name:"Body";
+      let description;
+      if(kind==="pieces")description=(original?.length||0)+" → "+value.length+" pieces · Replace outfit contents";
+      else if(kind==="body")description=value.restore?"Restore original look":
+        (page.body?.options.find(x=>x.id===value.preset)?.name||"Body preset")+" · "+value.parts.join(", ");
+      else description="Replace with "+((kind==="catalogue"?page.catalogue?.rows:page.presets)?.find(x=>x.id===value)?.name||"selected outfit");
+      state.pending.set(key,{item,value,description});
+    }
+    refreshApplyButton();
+    draw();
+  }
+  function bodyEditor() {
+    const data=page.body;
+    if (!data || data.problem) {
+      add(results,"p","muted",data?.problem||"Body tools require the updated editor server.");
+      return;
+    }
+    const staged=pending("body","look");
+    const selectLook=value=>change("body","look",value,null);
+    const focus=view[who+"Focus"] ||= {id:data.options[0]?.id,category:"All",term:"",limit:60};
+    const summary=add(results,"div","wd-now");
+    const bar=add(summary,"div","wd-bar");
+    add(bar,"strong","wd-count","Actual in save · "+data.name);
+    add(bar,"span","muted",data.records+" appearance records");
+    if(data.restore) button(bar,"Restore original look",()=>selectLook({restore:true}),!!staged?.restore);
+    if(staged){
+      add(summary,"p","","Pending · "+(staged.restore?"Restore starting appearance and worn outfit":
+        data.options.find(x=>x.id===staged.preset)?.name+" · "+staged.parts.join(", ")));
+      button(bar,"Discard body change",()=>selectLook(null));
+    }
+    add(summary,"p","muted","Changes appearance while keeping "+(who==="jason"?"Jason":"Lucia")+" as the story character. Apply separately from clothing edits. Restore uses this session’s original appearance and outfit.");
+    const layout=add(results,"div","body-layout");
+    const browse=add(layout,"div","body-card");
+    const panel=add(layout,"div","body-card");
+    const search=add(browse,"input");
+    search.type="search";
+    search.placeholder="Search Lucia and Jason · Alien, Mandy, Vicki…";
+    search.setAttribute("aria-label","Find a body preset");
+    search.value=focus.term;
+    const types=add(browse,"div","wd-bar");
+    const choices=add(browse,"div","body-choices");
+    const other=who==="lucia"?"jason":"lucia";
+    const otherName=other==="jason"?"Jason":"Lucia";
+    const otherTab=state.domains.find(d=>d.id==="wardrobe")?.subnav?.find(x=>x.id===other);
+    const normalize=s=>s.trim().toLowerCase().replace(/\bsc_alien\b/g,"alien");
+    function details(look){
+      panel.replaceChildren();
+      if(!look){add(panel,"p","muted","No matching looks.");return;}
+      const alien=look.category==="Alien";
+      add(panel,"strong","",look.name);
+      add(panel,"p","muted",look.category==="Community"?"Based on community saves. Check in-game before replacing your backup.":"Experimental · Verify on a spare slot.");
+      if(look.blocked) {
+        add(panel,"p","danger-text",look.reason||"Restore the original appearance before switching between human and alien builds.");
+        return;
+      }
+      const reference=look.id==="alien_reference";
+      if(reference) add(panel,"p","","Matches the untested Colonies SARC0003 file. Changes Jason’s head, eyes, upper and lower body, worn outfit and streamed wardrobe entries. Clears dirt and sweat, updates the armour cache flag and removes the matching Flow hairstyle if present.");
+      else if(look.pool) add(panel,"p","","Full NPC piece set. Replaces the active outfit. Render data is incomplete for some pieces. Use a spare save and check after loading.");
+      else if(alien) add(panel,"p","","Full alien head, upper and lower body. Replaces the active outfit. The separate eye mesh is experimental and its glow is unverified.");
+      else add(panel,"p","","Choose which parts to replace. Unchecked parts stay as saved.");
+      const parts=staged?.preset===look.id?[...staged.parts]:[...look.parts];
+      const labels={face:"Face",hair:"Hair",body:"Body",outfit:"Worn outfit",full:"Full appearance"};
+      for(const part of look.parts){
+        const label=add(panel,"label","body-part");
+        const check=add(label,"input");
+        check.type="checkbox";
+        check.checked=parts.includes(part);
+        check.disabled=alien||look.pool;
+        add(label,"span","",labels[part]);
+        check.onchange=()=>{
+          if(check.checked) parts.push(part);
+          else parts.splice(parts.indexOf(part),1);
+          queue.disabled=!parts.length;
+          if(staged?.preset===look.id) selectLook(parts.length?{preset:look.id,parts}:null);
+        };
+      }
+      const queue=button(panel,"Use "+look.name,()=>selectLook({preset:look.id,parts}));
+      if(look.parts.includes("outfit")) add(panel,"p","muted","Worn outfit replaces current clothing. Your saved outfit slots stay intact.");
+      if(alien&&!reference) add(panel,"p","muted","No matching streamed wardrobe data for this variant. The game may show incomplete parts or revert the look.");
+    }
+    function show(){
+      types.replaceChildren();
+      choices.replaceChildren();
+      const term=normalize(search.value || query);
+      if(term && otherTab && !page.otherLooks && !page.otherRequest){
+        page.otherRequest=api("/api/fields?section=d3f59a5e&domain=wardrobe&subnav="+other)
+          .then(payload=>{
+            const body=payload.fields[0].body;
+            if(!body?.options) throw new Error("Missing appearance records");
+            page.otherLooks=body.options.map(({id,name,category})=>({id,name,category,other:true}));
+          })
+          .catch(()=>{page.otherFailed=true;})
+          .finally(()=>{if(choices.isConnected) show();});
+      }
+      const pool=term ? data.options.concat(page.otherLooks||[]) : data.options;
+      const rows=pool.filter(x=>normalize(x.name).includes(term));
+      for(const t of ["All",...new Set(pool.map(x=>x.category))]){
+        const count=rows.filter(x=>t==="All"||x.category===t).length;
+        if(term && !count && t!=="All") continue;
+        button(types,t+" · "+count,()=>{focus.category=t;focus.limit=60;show();},focus.category===t);
+      }
+      if(term && otherTab && !page.otherLooks)
+        add(types,"span","muted",page.otherFailed?"Could not load "+otherName+"’s presets.":"Checking "+otherName+"…");
+      const filtered=rows.filter(x=>focus.category==="All" || focus.category===x.category);
+      const pick=filtered.slice(0,focus.limit).find(x=>!x.other && x.id===focus.id)||filtered[0];
+      function switchTo(x){
+        view[other+"Focus"]={id:x.id,term:search.value||query,category:"All",limit:Math.max(60,rows.indexOf(x)+1)};
+        selectSubnav(otherTab);
+      }
+      for(const x of filtered.slice(0,focus.limit)){
+        const btn=button(choices,x.name,()=>{
+          if(x.other) return switchTo(x);
+          focus.id=x.id;
+          for(const node of choices.children) node.classList.toggle("active",node===btn);
+          details(x);
+        },x===pick);
+        add(btn,"small","muted",x.other?"Switch to "+otherName:(who==="lucia"?"Lucia":"Jason")+" · "+(x.blocked?"View only":x.category));
+      }
+      if(filtered.length>focus.limit) button(choices,"Show more",()=>{focus.limit+=60;show();});
+      if(pick?.other){
+        panel.replaceChildren();
+        add(panel,"strong","",pick.name);
+        add(panel,"p","muted","This look belongs to "+otherName+"’s body catalogue. Switching characters leaves your save unchanged.");
+        button(panel,"View on "+otherName,()=>switchTo(pick));
+      } else details(pick);
+    }
+    search.oninput=()=>{focus.term=search.value;focus.category="All";focus.limit=60;show();};
+    show();
+  }
+  function wearing() {
+    add(results,"p","muted","Change a layer to swap pieces. Take off keeps the item in your wardrobe. Missing items are added when worn. Experimental · Some accessories may disappear on reload.");
+    if (page.wornSlot) add(results,"p","danger-text","Also changes saved outfit "+page.wornSlot+".");
+    const areas={"All":null,"Head":["Hats","Helmets","Eyewear","Headphones","Masks & wraps","Piercings"],
+      "Top":["Tops","Gloves"],"Legs":["Bottoms","Underwear"],"Feet":["Shoes","Socks"],
+      "Accessories":["Watches","Jewellery","Other"]};
+    for (const name of Object.keys(areas)) button(filters,name,()=>{view.area=name;draw();},name===(view.area||"All"));
+    button(filters,"Owned only",()=>{view.onlyOwned=!view.onlyOwned;draw();},!!view.onlyOwned);
+    const body=table(["Layer","Actual in save","Change to"]);
+    for (const layer of [...page.layers].sort((a,b)=>b.worn.length-a.worn.length)) {
+      const current=layer.worn[0]||"";
+      const area=areas[view.area];
+      if(area && !page.clothes.some(r=>r.layer===layer.id && area.includes(r.group))) continue;
+      const choices=page.clothes.filter(r=>r.layer===layer.id && r.canWear && r.id!==current);
+      const label=layer.worn.map(k=>garments.get(k)?.name).join(" + ")||"—";
+      const chosen=pending("wear",layer.id);
+      const all=match(layer.name,label);
+      const options=choices.filter(r=>r.id===chosen || ((!view.onlyOwned || r.owned) && (all || match(r.name,r.group,...r.aliases))));
+      if ((!all && !options.length) || (!current && !choices.length)) continue;
+      const tr=add(body,"tr");
+      add(tr,"td","",layer.name);
+      add(tr,"td",current?"wd-count":"muted",label);
+      const cell=add(tr,"td");
+      if(layer.worn.length>1){cell.textContent="Multiple layers · protected";continue;}
+      const bar=add(cell,"div","wd-bar");
+      const cycle=step=>{
+        const values=[current,...options.map(r=>r.id)];
+        sel.value=values[(Math.max(0,values.indexOf(sel.value))+step+values.length)%values.length];
+        sel.onchange();
+      };
+      const prev=button(bar,"‹",()=>cycle(-1));
+      prev.setAttribute("aria-label","Previous "+layer.name);
+      const sel=add(bar,"select");
+      sel.setAttribute("aria-label","Change "+layer.name);
+      add(sel,"option","","Keep as saved").value=current;
+      if(current) add(sel,"option","","Take off").value="";
+      for (const r of options)
+        add(sel,"option","",(r.owned?"":"Give + wear · ")+(r.story?"Story · ":"")+r.name).value=r.id;
+      stage(sel,"wear",layer,current);
+      const next=button(bar,"›",()=>cycle(1));
+      next.setAttribute("aria-label","Next "+layer.name);
+      prev.disabled=next.disabled=!options.length;
+    }
+    const known=new Set(page.layers.flatMap(l=>l.worn.map(k=>garments.get(k)?.name)));
+    for(const name of page.current) if(!known.has(name) && match(name)) add(results,"p","muted",name+" · saved piece");
+  }
+  function npcPieces() {
+    add(results,"p","muted","Experimental · Choose a saved outfit to add an NPC piece. These pieces may be hidden or removed by the game. Review changes under Saved outfits before applying.");
+    const rows=page.costumes.filter(x=>x.source.startsWith("NPC") && match(x.name,x.source));
+    const body=table(["NPC piece · "+rows.length,"Type","Add to saved outfit"]);
+    for (const x of rows) {
+      const tr=add(body,"tr");
+      add(tr,"td","",x.name);
+      add(tr,"td","muted",x.source.slice(6));
+      const cell=add(tr,"td");
+      if(x.blocked){cell.textContent="Unsupported";continue;}
+      const sel=add(cell,"select");
+      sel.setAttribute("aria-label","Add "+x.name+" to outfit");
+      add(sel,"option","","Choose slot…").value="";
+      for(const s of page.slots){
+        if(s.protected || pending("slot",s.id) || pending("catalogue",s.id) || (s.empty && !page.free)) continue;
+        const kits=pending("pieces",s.id)??s.kits;
+        const present=kits.some(k=>k[0]===x.id);
+        const option=add(sel,"option","",s.number+" · "+s.name+(present?" · Included":""));
+        option.value=s.id;
+        option.disabled=present;
+        if(present) add(cell,"small","wd-count","Included in "+s.number+" · "+s.name);
+      }
+      sel.onchange=()=>{
+        const s=page.slots.find(s=>s.id===sel.value);
+        if(!s) return;
+        view.edit=s.id;
+        change("pieces",s.id,[...(pending("pieces",s.id)??s.kits),[x.id,x.state]],s.kits);
+      };
+    }
+  }
+  // Catalogue paging uses 40 results and stays independent of clothing's 60.
+  let offset=0;
+  function catalogue() {
+    add(results,"p","muted","Pre-made outfits by XenonKing.");
+    if(!page.catalogue) {
+      const note=add(results,"p","muted","Reading the local catalogue…");
+      page.fetchCatalogue ||= api("/api/outfit-catalogue?who="+who);
+      page.fetchCatalogue.then(data=>{
+        page.catalogue=data;
+        if(note.isConnected && group==="XENO catalogue") draw();
+      }).catch(e=>{page.fetchCatalogue=null;note.textContent=e.message;});
+      return;
+    }
+    const {rows,faces,labels}=page.catalogue;
+    const selected=view.source||"All";
+    const modes=["All","Saved definitions","Experimental","Faces"];
+    for (const mode of modes)
+      button(filters,mode,()=>{view.source=mode;view.poolGroup="";offset=0;draw();},selected===mode);
+    const faceMode=selected==="Faces";
+    let matches;
+    if(faceMode) {
+      matches=faces.filter(f=>match(f.name));
+      add(results,"p","muted","A matching head enables the engine’s face preset. Hair, body and outfit stay unchanged. Apply separately from clothing.");
+    } else {
+      const groupSelect=add(filters,"select");
+      groupSelect.setAttribute("aria-label","Outfit category");
+      add(groupSelect,"option","","All categories").value="";
+      for(const name of [...new Set(rows.map(x=>x.group))].sort())
+        add(groupSelect,"option","",name).value=name;
+      groupSelect.value=view.poolGroup||"";
+      if(groupSelect.selectedIndex<0) view.poolGroup=groupSelect.value="";
+      groupSelect.onchange=()=>{view.poolGroup=groupSelect.value;offset=0;draw();};
+      button(filters,"Selectable only",()=>{view.availableOnly=!view.availableOnly;offset=0;draw();},view.availableOnly);
+      matches=rows.filter(x=>(!view.poolGroup||view.poolGroup===x.group)
+        && (!view.availableOnly||!x.reason) && (selected==="All"||x.exact===(selected==="Saved definitions"))
+        && (!query||match(x.name,x.group)||x.pieces.some(p=>match(labels[p]))));
+      add(results,"p","muted","Saved definitions use the original pieces. Experimental combinations use clothing from the preview and may disappear in-game. Choosing a slot replaces that outfit and may add missing garments.");
+    }
+    const size=40;
+    if(offset>=matches.length) offset=0;
+    const pager=add(results,"div","wd-bar");
+    button(pager,"‹ Previous",()=>{offset-=size;draw();}).disabled=!offset;
+    add(pager,"strong","wd-count",matches.length?(offset+1)+"–"+Math.min(offset+size,matches.length)+" of "+matches.length.toLocaleString():"No matches");
+    button(pager,"Next ›",()=>{offset+=size;draw();}).disabled=offset+size>=matches.length;
+    if(faceMode) {
+      const body=table(["NPC face","Change appearance"]);
+      for(const f of matches.slice(offset,offset+size)){
+        const row=add(body,"tr");
+        add(row,"td","",f.name);
+        const cell=add(row,"td","wd-bar");
+        const option=page.body?.options?.find(x=>x.id===f.preset);
+        if(!option || option.blocked || !option.parts.includes("face")){cell.textContent="No compatible face preset";continue;}
+        const active=pending("body","look")?.preset===f.preset;
+        button(cell,active?"Discard face change":"Use face",()=>change("body","look",active?null:{preset:f.preset,parts:["face"]},null),active);
+      }
+      return;
+    }
+    for(const s of page.slots){
+      const id=pending("catalogue",s.id);
+      if(!id) continue;
+      const label=rows.find(x=>x.id===id)?.name;
+      button(pager,"Discard · "+s.number+" → "+label,()=>change("catalogue",s.id,"",""),true);
+    }
+    const body=table(["Outfit","Category","Pieces","Replace slot"]);
+    for(const x of matches.slice(offset,offset+size)){
+      const row=add(body,"tr");
+      const name=add(row,"td","",x.name);
+      add(name,"small","muted",x.exact?"Saved definition":"Experimental");
+      add(row,"td","muted",x.group);
+      const detail=add(add(row,"td"),"details");
+      add(detail,"summary","",String(x.pieces.length));
+      for(const p of x.pieces) add(detail,"small","",labels[p]);
+      const cell=add(row,"td");
+      if(x.reason){cell.textContent=x.reason;continue;}
+      const sel=add(cell,"select");
+      sel.setAttribute("aria-label","Save "+x.name+" to slot");
+      add(sel,"option","","Choose slot…").value="";
+      const current=page.slots.find(s=>pending("catalogue",s.id)===x.id);
+      for(const s of page.slots){
+        if(s.protected||pending("slot",s.id)||pending("pieces",s.id)||(s.empty&&!page.free)) continue;
+        const opt=add(sel,"option","",s.number+" · "+s.name);
+        opt.value=s.id;
+        opt.disabled=!!pending("catalogue",s.id)&&current!==s;
+      }
+      if(current){sel.value=current.id;row.className="changed";}
+      sel.onchange=()=>{
+        if(current) state.pending.delete(pendingKey(field("catalogue",current.id)));
+        if(sel.value) change("catalogue",sel.value,x.id,"");
+        else {refreshApplyButton();draw();}
+      };
+    }
+  }
+  function library() {
+    const rows=page.presets.filter(x=>match(x.name,x.category,...x.pieces));
+    const cat=view.cat||"All";
+    for(const c of ["All","Available","Saved","Story","Modded","NPC"]){
+      button(filters,c,()=>{view.cat=c;draw();},cat===c);
+    }
+    add(results,"p","muted","Choose a destination to stage a whole look. Replacing a slot overwrites its pieces and can add missing clothing. Story gear may affect missions.");
+    const body=table(["Look","Pieces","Save to"]);
+    for(const x of rows) {
+      if(cat!=="All" && !(cat==="Saved"?x.reason==="Saved":cat==="Available"?!x.reason:x.category===cat)) continue;
+      const tr=add(body,"tr");
+      const title=add(tr,"td","",x.name);
+      add(title,"small","muted",x.category);
+      const details=add(add(tr,"td"),"details");
+      add(details,"summary","",x.pieces.length+" pieces");
+      for(const p of x.pieces) add(details,"small","",p);
+      const cell=add(tr,"td");
+      if(x.reason){cell.textContent=x.reason;continue;}
+      const sel=add(cell,"select");
+      sel.setAttribute("aria-label","Destination for "+x.name);
+      add(sel,"option","","Choose slot…").value="";
+      const active=page.slots.find(s=>pending("slot",s.id)===x.id);
+      for(const s of page.slots) if(!s.protected && (!s.empty || page.free>0) && !pending("pieces",s.id) && !pending("catalogue",s.id))
+        add(sel,"option","",s.number+" · "+s.name).value=s.id;
+      if(active){sel.value=active.id;tr.className="changed";}
+      sel.onchange=()=>{
+        if(active) state.pending.delete(pendingKey(field("slot",active.id)));
+        change("slot",sel.value||active.id,sel.value?x.id:"","");
+      };
+    }
+  }
+  function pieces(s) {
+    const kits=pending("pieces",s.id)??s.kits;
+    const box=add(results,"div","wd-now");
+    const bar=add(box,"div","wd-bar");
+    add(bar,"strong","",s.number+" · "+s.name);
+    button(bar,"Reset pieces",()=>change("pieces",s.id,s.kits,s.kits));
+    add(box,"p","muted","Experimental · NPC pieces belong to outfits and may disappear in-game. Missing wardrobe items can be added. Check for overlapping layers.");
+    const labels=new Map(page.costumes.map(x=>[x.id,x.name]));
+    const controls=add(box,"div","wd-bar");
+    const replace=add(controls,"select");
+    replace.setAttribute("aria-label","Choose piece to replace");
+    add(replace,"option","","Add a piece").value="";
+    kits.forEach(([id,st],i)=>{
+      const label=garments.get(id)?.name||labels.get(id)||s.pieces[s.kits.findIndex(p=>p[0]===id)]||"Unidentified piece";
+      add(replace,"option","","Replace · "+label).value=i;
+    });
+    const category=add(controls,"select");
+    category.setAttribute("aria-label","Piece type");
+    for(const c of ["NPC","Costume","Wardrobe"]) add(category,"option","",c);
+    const search=add(controls,"input");
+    search.placeholder="Find a piece";
+    const picker=add(controls,"select");
+    picker.setAttribute("aria-label","New piece");
+    function fill(){
+      picker.replaceChildren();
+      add(picker,"option","","Choose a piece…").value="";
+      const q=search.value.toLowerCase();
+      const options=category.value==="Wardrobe"?page.clothes.filter(x=>x.kitState):
+        page.costumes.filter(x=>x.source.startsWith("NPC") === (category.value==="NPC"));
+      for(const x of options){
+        const label=(x.source||x.group)+" · "+x.name;
+        if(!label.toLowerCase().includes(q) || kits.some(k=>k[0]===x.id)) continue;
+        const opt=add(picker,"option","",label+(x.blocked?" · unsupported":""));
+        opt.disabled=!!x.blocked;
+        opt.value=JSON.stringify([x.id,x.state||x.kitState]);
+      }
+    }
+    category.onchange=search.oninput=fill;
+    fill();
+    picker.onchange=()=>{
+      if(!picker.value) return;
+      const next=kits.slice();
+      next[replace.value===""?next.length:Number(replace.value)]=JSON.parse(picker.value);
+      change("pieces",s.id,next,s.kits);
+    };
+    kits.forEach((p,i)=>{
+      const line=add(box,"div","wd-bar");
+      add(line,"span","",replace.options[i+1].textContent.slice(10));
+      button(line,"Remove",()=>change("pieces",s.id,kits.filter((_,j)=>i!==j),s.kits)).disabled=kits.length===1;
+    });
+  }
+  function outfits() {
+    add(results,"p","muted","Experimental · Replacing an outfit can also add its missing clothing. Only listed slots are shown. Worn and unidentified slots are protected.");
+    const edit=page.slots.find(s=>s.id===view.edit && !s.protected && !pending("slot",s.id) && !pending("catalogue",s.id));
+    if(edit) pieces(edit);
+    const body=table(["Slot","Saved outfit","Pieces","Action"]);
+    const changedSlot=s=>["pieces","slot","catalogue"].some(kind=>pending(kind,s.id));
+    const empty=page.free>page.slots.filter(s=>s.empty&&changedSlot(s)).length &&
+      page.slots.find(s=>s.empty&&!s.protected&&!changedSlot(s)&&match(s.name,...s.pieces));
+    let emptyImport;
+    for (const s of page.slots) {
+      if (!match(s.name,...s.pieces)) continue;
+      const row=add(body,"tr");
+      add(row,"td","",s.number);
+      add(row,"td","",s.name+(s.worn?" · Wearing":""));
+      const details=add(add(row,"td"),"details");
+      add(details,"summary","",String(s.pieces.length));
+      for (const p of s.pieces) add(details,"p","muted",p);
+      const cell=add(row,"td");
+      const edited=changedSlot(s);
+      if (s.kits?.length) button(cell,edited?"Export saved pieces":"Export pieces",()=>{
+        if(!edited||confirm("Export the last applied pieces for outfit "+s.number+"? Pending changes will be excluded."))
+          globalThis.outfitIO?.(who,s);
+      });
+      if (s.protected) {
+        add(cell,"span","muted",who+" · Slot "+s.number+" protected · "+(s.worn?"Currently worn":"Unidentified pieces"));
+        if(empty)button(cell,"Go to empty slot "+empty.number,()=>emptyImport?.focus());
+        continue;
+      }
+      if (!edited && (!s.empty || page.free)){
+        const action=button(cell,"Import pieces",event=>globalThis.outfitIO?.(who,s,kits=>change("pieces",s.id,kits,s.kits),event.currentTarget));
+        if(s===empty)emptyImport=action;
+      }
+      if (pending("catalogue",s.id)) {
+        slotTarget(row,"catalogue",s.id).tabIndex=-1;
+        button(cell,"Discard catalogue change",()=>change("catalogue",s.id,"",""));
+        continue;
+      }
+      const tools=add(cell,"div","wd-bar");
+      slotTarget(button(tools,pending("pieces",s.id)?"Pieces changed":"Edit pieces",()=>{view.edit=s.id;draw();},edit===s),"pieces",s.id)
+        .disabled=!!pending("slot",s.id);
+      const select=add(cell,"select");
+      select.disabled=!!pending("pieces",s.id);
+      select.setAttribute("aria-label","Outfit slot "+s.number);
+      slotTarget(select,"slot",s.id);
+      add(select,"option","","Keep as saved").value="";
+      if (!s.empty) add(select,"option","","Clear slot").value="clear";
+      if (!s.empty || page.free>0) {
+        for (const [id,label] of Object.entries(page.looks))
+          add(select,"option","",(s.empty?"Add · ":"Replace · ")+label).value=id;
+      }
+      stage(select,"slot",s,"");
+      const update=select.onchange;
+      select.onchange=()=>{update();draw();};
+    }
+    if (!body.children.length) add(results,"p","muted","No matching outfits.");
+  }
+  function draw() {
+    tabs.replaceChildren();
+    categories.replaceChildren();
+    filters.replaceChildren();
+    results.replaceChildren();
+    const clothes=page.clothes.filter(r=>!r.extra || view.extra);
+    const groups=[...new Set(clothes.map(r=>r.group))].sort();
+    const main=["Wearing now","Body","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
+    if (!main.includes(group) && !groups.includes(group)) group="All";
+    Object.assign(view,{group,filter});
+    for (const name of [...main,...groups]) {
+      button(main.includes(name)?tabs:categories,name,()=>{group=name;draw();refreshApplyLabel();},group===name);
+    }
+    if (group==="Saved outfits") return outfits();
+    if (group==="XENO catalogue") return catalogue();
+    if (group==="Body") return bodyEditor();
+    if (group==="Wearing now") return wearing();
+    if (group==="Outfit library") return library();
+    if (group==="NPC pieces") return npcPieces();
+    const db=add(categories,"label","wd-extra","Show experimental catalogue");
+    const toggle=add(db,"input");
+    toggle.type="checkbox";
+    toggle.checked=view.extra;
+    toggle.onchange=()=>{view.extra=toggle.checked;draw();};
+    const set=clothes.filter(r=>(group==="All" || r.group===group) && match(r.name,r.group,...r.aliases));
+    const data={"All":set,"Owned":set.filter(r=>r.owned),"Missing":set.filter(r=>!r.owned),
+      "Wearing":set.filter(r=>r.reason==="Wearing")};
+    for (const [name,rows] of Object.entries(data))
+      button(filters,name+" · "+rows.length,()=>{filter=name;draw();},filter===name);
+    const rows=data[filter];
+    const size=60;
+    const context=JSON.stringify([group,filter,view.extra,query]);
+    const last=Math.max(0,Math.ceil(rows.length/size)-1);
+    const previous=pages[who];
+    let number=previous?.context===context?Math.min(previous.number,last):0;
+    if(clothingTarget){
+      const position=rows.findIndex(item=>item.id===clothingTarget.id);
+      if(position>=0)number=Math.floor(position/size);
+      clothingTarget=null;
+    }
+    const offset=number*size;
+    pages[who]={context,number,search};
+    if (!rows.length) {add(results,"p","muted","No matching clothing in this view.");return;}
+    if (rows.length>size) {
+      const pager=add(filters,"div","wd-bar wd-pager");
+      function turn(next,focus){
+        pages[who].number=next;
+        draw();
+        const preferred=filters.querySelector(focus);
+        (preferred?.disabled ? filters.querySelector(".wd-page-select") : preferred)?.focus({preventScroll:true});
+        refreshApplyLabel();
+      }
+      const back=button(pager,"‹ Previous",()=>turn(number-1,".wd-page-prev"));
+      back.className="wd-page-prev";
+      back.disabled=number===0;
+      add(pager,"span","muted",`${offset+1}–${Math.min(offset+size,rows.length)} of ${rows.length}`);
+      const chooser=add(pager,"select","wd-page-select");
+      chooser.setAttribute("aria-label","Clothing page");
+      for (let i=0;i<=last;i++){
+        const start=i*size;
+        chooser.append(new Option(`Page ${i+1} of ${last+1} · ${start+1}–${Math.min(start+size,rows.length)}`,String(i+1)));
+      }
+      chooser.value=String(number+1);
+      chooser.onchange=()=>turn(Number(chooser.value)-1,".wd-page-select");
+      const next=button(pager,"Next ›",()=>turn(number+1,".wd-page-next"));
+      next.className="wd-page-next";
+      next.disabled=number>=last;
+    }
+    add(results,"p","muted","Tick to give, untick to remove. Worn items come off first. Changes to story items can block missions. Saved outfits may still reference removed pieces. Adding clothing can repair existing clothing and weapon unlock flags.");
+    if (view.extra) add(results,"p","muted","The list includes experimental catalogue items. The game may drop them after loading.");
+    const body=table(["Clothing","Category","Actual in save","Own"]);
+    for (const r of rows.slice(offset,offset+size)) {
+      const row=add(body,"tr");
+      const name=add(row,"td",r.luxury?"wd-gold":"",r.name);
+      if (r.story) add(name,"small","danger-text","Mission-sensitive · Changing ownership may block progress.");
+      else if (r.luxury && !r.owned) add(name,"small","","Adding early may prevent hideout credit.");
+      else if (r.extra) add(name,"small","","Experimental catalogue");
+      else if (r.experimental && !r.owned) add(name,"small","","Experimental");
+      add(row,"td","muted",r.group);
+      const status=add(row,"td",r.owned?"wd-count":"",r.owned?"Owned":"Missing");
+      if (r.reason) add(status,"small","muted",r.reason);
+      const tick=add(add(row,"td"),"input");
+      tick.type="checkbox";
+      tick.disabled=r.reason==="Unverified";
+      tick.setAttribute("aria-label","Own "+r.name);
+      slotTarget(tick,"item",r.id);
+      stage(tick,"item",r,r.owned);
+    }
+  }
+  draw();
+}
+
+function plateIssue(text) {
+  if(text==="        ")return "";
+  if(!text)return "Enter a plate or discard this edit.";
+  if(/[^A-Z0-9 ]/.test(text))return "Use uppercase A–Z, digits and spaces.";
+  if(text.length>8 || text.endsWith(" "))return "Use up to eight positions. Leave the last character filled.";
+  if(text.trim().replace(/ +/g," ")==="BOB RU")return "This plate is reserved by the game.";
+  if(text.length===8 || /^[A-Z0-9]{4,7}$/.test(text) || /^[A-Z0-9]{1,3} +[A-Z0-9]{1,3}$/.test(text))return "";
+  return "Use 4–8 characters or two groups of 1–3, like QA1 23A.";
+}
+
+function platePositions(text){
+  if(text.length===8)return text;
+  if(text.length===7 && !text.includes(" "))return text.padStart(8);
+  const [left,right]=text.includes(" ")?text.split(/ +/):[text.slice(0,-3),text.slice(-3)];
+  return left.padEnd(3)+"  "+right.padStart(3);
+}
+
+function plateCaption(text){
+  if(!text)return "No custom plate";
+  if(text==="        ")return "Blank plate (experimental)";
+  return text.replaceAll(" ","·");
+}
+
+function renderGarage(list, page=state.fields[0], selectedCars=null) {
+  if (!page || page.problem) {
+    list.textContent = page?.problem || "Garage data unavailable. Reopen the editor.";
+    return;
+  }
+  function add(parent, tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  const title = s => s ? s[0].toUpperCase()+s.slice(1) : "Unknown";
+  const root = list && add(list,"div","garage");
+  const places = page.locations;
+  const links=new Map();
+  for(const car of page.cars)if(car.spot)links.set(car.spot,1+(links.get(car.spot)||0));
+  const freeSlots=new Set(places.flatMap(p=>p.spaces.filter(s=>s.free).map(s=>s.id)));
+  const conflict=car=>Boolean(car.slotConflict||car.spot&&(links.get(car.spot)>1||freeSlots.has(car.spot)));
+  const owned = places.filter(p => p.owned);
+  const pendingGarage=path=>state.pending.get(pendingKey({mode:"garage",section:"d3f59a5e",path}));
+  if (selectedCars) {
+    studio(selectedCars);
+    return;
+  }
+  const spaces = owned.flatMap(p => p.spaces).filter(s => !s.outdoor);
+  const query = $("#fieldSearch").value.trim().toLowerCase();
+  const matches = (...words) => words.join(" ").toLowerCase().includes(query);
+  const bar = add(root,"div","garage-bar");
+  const body = add(root,"div","garage-body");
+  const panels = [
+    ["Owned vehicles",page.cars.length],
+    ["Unlocked locations",owned.length],
+    ["Locked locations",places.length-owned.length],
+    ["Wyman’s cars",page.wyman.filter(r=>r.owned).length+" / "+page.wyman.length]
+  ];
+  panels.forEach(([label,n],i) => {
+    const b = add(bar,"button",i === (state.garageTab || 0) ? "active" : "",label+" · "+n);
+    b.type="button";
+    b.onclick=()=>{state.garageTab=i; renderFields();refreshApplyLabel();};
+  });
+  const reset = add(bar,"button","","Discard garage edits");
+  reset.type="button";
+  reset.onclick=()=>discardScope("garage","garage");
+  const free = spaces.filter(s=>s.free).length;
+  add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor spaces in use · ${free} free. Outdoor parking is listed separately. Garage edits are experimental.`);
+  function field(parent,path,standard=false) {
+    const spec = page.controls[path];
+    const item = {mode:"garage",section:"d3f59a5e",path,expected:page.expected,label:spec.label,value:spec.value};
+    const [vehicleId,kind,part]=path.split("/");
+    const vehicle=page.cars.find(c=>c.guid===vehicleId);
+    if(vehicle) item.sectionName=[vehicle.variant,vehicle.name,vehicle.plate].filter(Boolean).join(" · ");
+    if(kind==="shop" || kind==="direct" || kind==="tireSet"){
+      const car=page.cars.find(c=>c.guid===vehicleId);
+      const family=part?.startsWith("glass")?"glass":"tyre";
+      const shop=car?.shopFields?.[family];
+      if(shop) item.independent=(car.variant||car.name)+" · "+page.controls[shop].label+" · "+page.controls[shop].options[page.controls[shop].value];
+    }
+    const key = pendingKey(item);
+    const label = add(parent,"label","garage-field",spec.label);
+    const options = spec.options === "models" ? page.models : spec.options;
+    const input = add(label,options ? "select" : "input");
+    input.dataset.garagePath=path;
+    const tick = typeof spec.value === "boolean";
+    const current = state.pending.get(key)?.value ?? spec.value;
+    if (options) {
+      if (!Object.hasOwn(options,spec.value)) {
+        const [guid,kind,slot]=path.split("/");
+        const actual=kind==="mod" && page.cars.find(c=>c.guid===guid)?.installed?.[slot];
+        add(input,"option","",actual || (spec.value ? "Installed · name unknown" : "Keep as saved")).value=spec.value;
+      }
+      if (spec.options==="models" && standard) {
+        const group=add(input,"optgroup");
+        group.label="Wyman’s restoration rewards";
+        for (const r of page.wyman.filter(r=>r.available)) add(group,"option","",r.name).value=r.value;
+      }
+      if (path.endsWith("/mod/livery")) {
+        const model=page.cars.find(c=>c.guid===path.split("/")[0]).modelVinyls;
+        const own=add(input,"optgroup");
+        own.label="Model and standout designs";
+        const shared=add(input,"optgroup");
+        shared.label="Shared vinyls · experimental";
+        for (const id of model) add(own,"option","",options[id]).value=id;
+        for (const [id,name] of Object.entries(options)) if(!model.includes(id)) add(shared,"option","",name).value=id;
+      } else {
+        for (const [id,name] of Object.entries(options)) add(input,"option","",name).value=id;
+      }
+      input.value=current;
+    } else if (tick) {
+      input.type="checkbox";
+      input.checked=current;
+    } else {
+      input.type="text";
+      input.maxLength=path.includes("/bytes/") ? spec.value.length : path.endsWith("/append") ? 1152 : path.includes("/column/") ? 21 : 8;
+      input.value=current;
+    }
+    const note=kind==="plate"?add(label,"small","muted"):null;
+    function validatePlate(){
+      if(!note)return "";
+      const problem=input.value===spec.value?"":plateIssue(input.value);
+      input.setCustomValidity(problem);
+      const saved=input.value===spec.value;
+      const preview=problem?"":plateCaption(saved?spec.value:platePositions(input.value));
+      note.textContent=problem||(input.value?(saved?"Saved · ":"Preview · ")+preview+" (· = space)":"A–Z and 0–9. Eight positions keep exact spacing.");
+      note.className=problem?"danger-text":"muted";
+      return problem;
+    }
+    if(note){
+      input.setAttribute("aria-label","Plate");
+      input.removeAttribute("maxlength");
+      input.placeholder="No custom plate";
+      input.spellcheck=false;
+      note.setAttribute("aria-live","polite");
+      validatePlate();
+    }
+    label.classList.toggle("changed",state.pending.has(key));
+    input.oninput=()=>{
+      const value=tick ? input.checked : input.value;
+      const error=validatePlate();
+      if (value === spec.value || (note && !error && platePositions(value)===spec.value)) state.pending.delete(key);
+      else {
+        const change={item,input,value,error};
+        if(note && !error)change.description=plateCaption(spec.value)+" → "+plateCaption(platePositions(value));
+        if(options){
+          const saved=Array.from(input.options).find(o=>o.value===String(spec.value));
+          const from=saved?.textContent||"Saved setting";
+          const to=input.selectedOptions[0]?.textContent||"Unknown option";
+          change.description=from+" → "+to;
+          if(kind==="mod"){
+            const linked=spec.catalogItems?.[value];
+            const effect=linked===false||!value ? "Removes any attached shop item in this slot." :
+              linked===true ? "Updates the attached shop item." : "The matching shop slot may also change.";
+            change.description+=" · "+effect;
+            if(linked!==undefined) change.description+=" Fit on this variant is unconfirmed.";
+            change.workshop=true;
+          }
+        }
+        state.pending.set(key,change);
+      }
+      label.classList.toggle("changed",state.pending.has(key));
+      refreshApplyButton();
+    };
+    return input;
+  }
+  function addPanel() {
+    const box=add(body,"details","garage-add");
+    const empty=owned.flatMap(p=>p.spaces.filter(s=>s.add).map(s=>({...s,label:p.label,standard:p.kind==="garage"})));
+    const options=[...empty,...page.planned.map(s=>({...s,standard:true}))];
+    const count=options.filter(s=>pendingGarage(s.add)).length;
+    add(box,"summary","",count ? "Add vehicle · "+count+" pending" : "+ Add vehicle");
+    add(box,"p","muted","Only empty spaces are offered. Unlocking a property changes the property count. Reference layouts may not appear in-game.");
+    if (!options.length) {add(box,"p","","No eligible indoor spaces.");return;}
+    const slots=add(box,"select");
+    slots.setAttribute("aria-label","Destination space");
+    add(slots,"option","","Choose an empty space…").value="";
+    for (const s of options) {
+      const label=(s.unlock?"Unlock · ":"")+s.label+" · Space "+s.number+(s.reference?" · Reference layout":"");
+      add(slots,"option","",label).value=s.add;
+    }
+    const controls=add(box,"div","garage-controls");
+    slots.onchange=()=>{
+      controls.replaceChildren();
+      const s=options.find(x=>x.add===slots.value);
+      if (!s) return;
+      if (s.unlock) field(controls,s.unlock);
+      field(controls,s.add,s.standard);
+    };
+    if (count) {
+      slots.value=options.find(s=>pendingGarage(s.add)).add;
+      slots.onchange();
+    }
+    add(box,"p","muted","Wyman builds use the stored restoration preset. The Revival Kit Car uses a different inventory item from the historical save. Verify it in-game.");
+  }
+  function isPart(k) {
+    return /\/(mod\/|upgrade\/|color\/|finish$|police$|protection$|tireSet$|direct\/|component\/|shop\/|resist\/|word\/|column\/|bytes\/|append$)/.test(k);
+  }
+  function studio(cars) {
+    const dlg=add(document.body,"dialog","garage studio");
+    dlg.setAttribute("aria-label","Vehicle editor");
+    const header=add(dlg,"header","studio-top");
+    const identity=add(header,"div");
+    add(identity,"small","studio-kicker","WHITESHARK  /  VEHICLE EDITOR");
+    const name=add(identity,"h2");
+    const where=add(identity,"span","muted");
+    const picker=cars.length>1 ? add(header,"select") : null;
+    const location=c=>{
+      const place=places.find(p=>p.spaces.some(s=>s.id===c.spot));
+      const space=place?.spaces.find(s=>s.id===c.spot);
+      return [place?.label || (c.where==="exclusive"?"Edition vehicle":title(c.storage||c.where)),
+        space && "Space "+space.number,c.plate,title(c.owner),conflict(c)&&"Slot conflict"].filter(Boolean).join(" · ");
+    };
+    const close=add(header,"button","secondary","✕  Close");
+    const nav=add(dlg,"nav","studio-nav");
+    const body=add(dlg,"div","studio-body");
+    const foot=add(dlg,"footer","studio-foot");
+    add(foot,"span","muted","Close keeps your selections. Apply writes all pending changes to the working copy.");
+    const apply=$("#applyChanges");
+    const anchor=document.createComment("global apply");
+    apply.before(anchor);
+    foot.append(apply);
+    function exit() {
+      anchor.replaceWith(apply);
+      apply.removeEventListener("click",exit,true);
+      dlg.close();
+      dlg.remove();
+    }
+    close.onclick=exit;
+    dlg.oncancel=e=>{e.preventDefault();exit();};
+    apply.addEventListener("click",exit,true);
+    function draw(c) {
+      name.textContent=c.variant || c.name;
+      where.textContent=location(c);
+      nav.replaceChildren();
+      body.replaceChildren();
+      const keys=c.edits.filter(isPart);
+      const left=new Set(keys);
+      function tab(symbol,text,pattern,info) {
+        const panel=add(body,"section","studio-page");
+        const button=add(nav,"button");
+        panel.activateTab=()=>{
+          button.click();
+          button.scrollIntoView({block:"nearest",inline:"nearest"});
+        };
+        button.type="button";
+        add(button,"span","studio-icon",symbol).setAttribute("aria-hidden","true");
+        add(button,"span","",text);
+        button.onclick=()=>{
+          for (const el of body.children) el.hidden=el!==panel;
+          for (const el of nav.children) el.setAttribute("aria-pressed",String(el===button));
+          body.scrollTop=0;
+        };
+        add(panel,"h3","",text);
+        if(c.modWhy && pattern) add(panel,"p","studio-note",c.modWhy==="not_parked" ?
+          "Outside regular parking. Workshop slots are unavailable. Direct edits may reset when the vehicle respawns." :
+          "The workshop could not verify the part slots. Check direct controls and developer fields.");
+        if(info) info(panel);
+        if (!pattern) return panel;
+        const grid=add(panel,"div","garage-controls");
+        for (const k of [...left]) {
+          if (!pattern.test(k)) continue;
+          partField(grid,k);
+        }
+        if (!grid.children.length && !panel.querySelector(".studio-facts,.studio-note")) add(panel,"p","muted","No verified choices for this build.");
+        return panel;
+      }
+      function partField(grid,k) {
+          const el=field(grid,k);
+          left.delete(k);
+          el.setAttribute("aria-label",page.controls[k].label);
+          const linked = page.controls[k].catalogItems;
+          if (linked) {
+            const note=add(el.parentElement,"small","studio-note");
+            note.setAttribute("role","status");
+            const explain=()=>{
+              note.hidden=!Object.hasOwn(linked,el.value);
+              if (note.hidden) { note.textContent=""; return; }
+              const effect=k.includes("/component/") ? "Direct edit changes only the vehicle record." :
+                linked[el.value] ? "Workshop edit also updates the attached shop item." :
+                "No matching shop item. Applying this part removes the previous item from this slot.";
+              note.textContent=effect+" Catalog name only. Fit on this variant is unconfirmed.";
+            };
+            el.addEventListener("input",explain);
+            explain();
+          }
+          if (el.options && el.options.length>40) {
+            const filter=add(el.parentElement,"input","part-search");
+            filter.type="search";
+            filter.placeholder="Filter "+page.controls[k].label.toLowerCase();
+            filter.setAttribute("aria-label",filter.placeholder);
+            filter.oninput=()=>{
+              const q=filter.value.toLowerCase().trim();
+              for (const opt of el.options) opt.hidden=!opt.selected && !opt.text.toLowerCase().includes(q);
+            };
+          }
+      }
+      function facts(panel,values) {
+        const grid=add(panel,"div","studio-facts");
+        for (const [label,value] of Object.entries(values)) {
+          if (value==null || value==="") continue;
+          const item=add(grid,"div");
+          add(item,"small","muted",label);
+          add(item,"strong","garage-saved",value);
+        }
+        if(!grid.children.length)grid.remove();
+      }
+      const parts={...c.installed};
+      for(const path of keys.filter(k=>k.includes("/component/"))){
+        const spec=page.controls[path];
+        if(spec.value) parts[path.split("/")[2]] ??= spec.options[spec.value];
+      }
+      function directFields(panel,pattern) {
+        const selected=[...left].filter(k=>pattern.test(k));
+        if(!selected.length) return;
+        add(panel,"h4","","Direct components · experimental");
+        if(selected.some(k=>k.includes("/shop/"))) add(panel,"p","studio-note","The installed shop item is stored separately. Changing it leaves the individual components below intact. Review both before applying.");
+        add(panel,"p","studio-note","These edit the vehicle record directly. Choices span models and may conflict with installed shop parts. Apply separately from workshop edits on this car.");
+        const grid=add(panel,"div","garage-controls");
+        for(const k of selected) partField(grid,k);
+        if(!c.modWhy) add(panel,"h4","","Workshop");
+      }
+      tab("✦","Presets",null,panel=>{
+        facts(panel,{"Saved preset":c.presetName,"Registration item":c.registrationItem?"Present":"Absent",...c.armor,
+          "Tracker":c.tracker==="integrated"?"Standard":c.tracker?title(c.tracker):"None","Saved vinyl":parts.livery,
+          "Sidewall":c.tires?.Sidewall,"Trunk contents":c.cargo.join(", ")||"Empty"});
+        const path=c.guid+"/preset";
+        if (!page.controls[path]) {
+          add(panel,"p","studio-note","No verified full preset replacement for this model and parking space.");
+          return;
+        }
+        add(panel,"p","studio-note","Select a complete build for this model, even if its preset is missing. To change only the design, use Vinyls & paint.");
+        const select=field(add(panel,"div","garage-controls"),path);
+        const armorPath=c.guid+"/extraArmor";
+        const armor=page.controls[armorPath] ? field(panel,armorPath) : null;
+        const warning=add(panel,"p","danger-text");
+        const details=add(panel,"div");
+        const preview=()=>{
+          const build=c.builds[select.value];
+          if (armor) {
+            const available=build?.Plate==="FCMC";
+            armor.parentElement.style.display=available?"":"none";
+            if (!available && armor.checked) {armor.checked=false;armor.oninput();}
+          }
+          details.replaceChildren();
+          if (build) {
+            add(details,"h4","garage-part-title","Selected build");
+            facts(details,armor?.checked ? {...build,"Body armor":"Added","Run-flat tires":"Added"} : build);
+          }
+          warning.textContent=select.value ? "Apply will replace this vehicle with "+select.selectedOptions[0].text+
+            " in the same space. The owner stays. Custom parts, plate and trunk contents are replaced. Apply this separately from other edits on this car." : "";
+        };
+        if (armor) armor.addEventListener("change",preview);
+        select.addEventListener("input",preview);
+        preview();
+      });
+      tab("◈","Vinyls & paint",/\/(livery|finish|light_tint_front|light_tint_rear|lights_front|exhaust_vfx|respray_ext_.+)$/,panel=>{
+        directFields(panel,/\/component\/(livery|respray_ext_.*|light_tint_.*)\//);
+        facts(panel,{"Saved vinyl":parts.livery || "No vinyl identified","Additional layers":c.layers?.join(" · "),
+          "Paint finish":c.finish,"Factory paint":parts.manufacturer_paint,"Window tint":parts.manufacturer_window_tints,
+          "Custom paint":parts.paynspray_paint,"Headlight tint":parts.light_tint_front});
+        if(keys.some(k=>k.endsWith("/livery"))) add(panel,"p","studio-note","Vinyl changes the design only. Shared designs are experimental. Additional layers and the vehicle preset stay separate.");
+      });
+      tab("◐","Windows & glass",/\/manufacturer_window_tints$/,panel=>{
+        directFields(panel,/\/(shop\/glass\/|direct\/glass|resist\/glass$)/);
+        facts(panel,{"Factory tint":parts.manufacturer_window_tints,"Saved layers":c.windows?.join(" · ")});
+      });
+      if (c.colors) tab("◐","Paint colors",/\/color\//,panel=>{
+        facts(panel,{...c.colors,"Window tint layers":c.windows.join(" · ")});
+        add(panel,"p","studio-note",keys.some(k=>k.includes("/color/")) ?
+          "Each color changes the matching color and reflection pair together. The finish stays unchanged. Apply colors separately from other edits on this vehicle. Experimental." :
+          "Read only · No matching editable paint pair for this vehicle. Custom finishes and mismatched reflections are preserved.");
+      });
+      tab("◉","Wheels & tyres",/\/(tireSet|tyre_presets|rims|wheel_rim_size|tyres_sidewall_sticker|respray_wheel_brake_caliper|brakediscs)$/,panel=>{
+        directFields(panel,/\/(shop\/tyre\/|direct\/|resist\/tyres$|component\/(rims|wheel_rim_size|tyre_presets|tyres_sidewall_sticker|brakediscs)\/)/);
+        facts(panel,{"Saved tire preset":parts.tyre_presets,...c.tires,"Rims":parts.rims,"Wheel size":parts.wheel_rim_size,
+          "Tire lettering":parts.tyres_sidewall_sticker,"Brake discs":parts.brakediscs});
+        add(panel,"p","studio-note",keys.some(k=>k.endsWith("/tireSet")) ?
+          "Tire sets use four matching components from another build of this model. Apply a tire swap separately. Console testing is pending." :
+          "No alternate matching four-part donor set. Tyre lettering only changes the sidewall text.");
+      });
+      tab("⚙","Performance",/\/(upgrade\/|engine$|transmission$|induction$|boost$|police$|protection$)/,panel=>{
+        directFields(panel,/\/resist\/body$|\/component\/(engine|transmission|induction|boost)\//);
+        facts(panel,{...Object.fromEntries(Object.entries(c.perf||{}).map(([k,v])=>[title(k),v])),
+          "Upgrades":c.upgrades?.map(title).join(" · "),...c.armor});
+        if(keys.some(k=>k.endsWith("/protection"))) add(panel,"p","studio-note","Protection changes glass, run-flat tires and body armor together. Stacked uses both grades. Experimental.");
+      });
+      tab("▱","Body & trim",/\/mod\//,panel=>{
+        directFields(panel,/\/component\//);
+        facts(panel,{"Body kit":parts.body_kit,"Seats":parts.seats});
+      });
+      const panel=tab("⌂","Garage & service");
+      garageActions(panel,c);
+      if (c.audit) tab("≡","Saved components",null,wrap=>{
+        const {components,children,inventory,slots}=c.audit;
+        const unknown=components.filter(x=>!x.name).length;
+        facts(wrap,{"Inventory fields":Object.keys(inventory).length,"Attached items":children.length,
+          "Record components":components.length,"Unresolved":unknown,"Part slots":Object.keys(slots).length,
+          "Locked slots":c.lockedParts.join(", ")});
+        if(!c.audit.linked) add(wrap,"p","studio-note","No verified link to a vehicle record. Only inventory data is available.");
+        const toolbar=add(wrap,"div","studio-lookup");
+        const search=add(toolbar,"input");
+        search.type="search";
+        search.placeholder="Find a component or group";
+        search.setAttribute("aria-label",search.placeholder);
+        const exportButton=add(toolbar,"button","secondary","Export vehicle JSON");
+        exportButton.type="button";
+        exportButton.onclick=()=>{
+          const blob=new Blob([JSON.stringify({name:c.name,variant:c.variant,location:location(c),...c.audit},null,2)],{type:"application/json"});
+          const link=document.createElement("a");
+          link.href=URL.createObjectURL(blob);
+          link.download=(c.variant||c.name).replace(/[^a-z0-9]+/gi,"-")+"-"+c.guid.slice(-6)+".json";
+          link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        };
+        add(wrap,"p","muted","Saved values before pending edits. JSON contains internal IDs. Component labels come from the hash catalog.");
+        const table=add(wrap,"div","studio-components");
+        const rows=components.map(x=>[x.group,x.name,x.candidate]);
+        for(const child of children) rows.push(["Attached item",child.item||child.slot,false]);
+        function render(){
+          const q=search.value.toLowerCase().trim();
+          table.replaceChildren();
+          for(const [group,part,candidate] of rows){
+            const text=part ? part.replace(/^(cmn_|vehiclemod_)/,"").replaceAll("_"," ") : "Unresolved";
+            if(![group,text,part].join(" ").toLowerCase().includes(q)) continue;
+            const row=add(table,"div");
+            add(row,"span","muted",group);
+            add(row,"span","",text+(candidate?" · candidate":""));
+          }
+          if(!table.children.length) add(table,"p","muted","No matching components.");
+        }
+        search.oninput=render;
+        render();
+      });
+      if(c.developer) tab("⌘","Developer fields",null,panel=>{
+        add(panel,"p","studio-note","Experimental. Component words use eight hex digits. Clear one to remove it. Byte fields use saved byte order. Use unsigned decimal for item IDs and signed decimal for other editable integers. Structural links are locked. Use a spare slot.");
+        const search=add(panel,"input","part-search");
+        search.type="search";
+        search.placeholder="Filter by field, part, index or saved value";
+        search.setAttribute("aria-label",search.placeholder);
+        const groups=[];
+        function section(title,entries){
+          if(!entries.length)return;
+          const box=add(panel,"details","garage-dev");
+          add(box,"summary","",title+" · "+entries.length);
+          const grid=add(box,"div","garage-controls");
+          for(const {key,label,value} of entries){
+            if(key) field(grid,key);
+            else add(grid,"div","garage-field",label+" · "+value+" (linked)");
+          }
+          groups.push({box,grid,entries});
+        }
+        const fields=pattern=>keys.filter(k=>pattern.test(k)).map(key=>({key,...page.controls[key]}));
+        section("Record bytes",fields(/\/bytes\//));
+        section("Ordered components",fields(/\/(word\/|append$)/));
+        section("Vehicle inventory",c.developer.filter(x=>x.label.startsWith("Vehicle")));
+        section("Attached items",c.developer.filter(x=>x.label.startsWith("Attachment")));
+        groups[0].box.open=true;
+        search.oninput=()=>{
+          const q=search.value.toLowerCase().trim();
+          for(const {box,grid,entries} of groups){
+            let count=0;
+            entries.forEach(({label,value},i)=>{
+              const show=(label+" "+value).toLowerCase().includes(q);
+              grid.children[i].style.display=show?"":"none";
+              if(show) count++;
+            });
+            box.hidden=!count;
+            if(q && count) box.open=true;
+          }
+        };
+      });
+      // Start with ordinary garage operations. Keep specialist pages last.
+      const pages=Array.from(nav.children);
+      const service=pages.find(b=>b.textContent.includes("Garage & service"));
+      if(service){
+        nav.prepend(service);
+        service.click();
+      }else pages[0]?.click();
+      const advanced=pages.find(b=>b.textContent.includes("Saved components")||b.textContent.includes("Developer fields"));
+      if(advanced)advanced.classList.add("advanced-start");
+      globalThis.vehicleStyle?.(nav,c,page,()=>draw(c));
+    }
+    if (picker) {
+      picker.setAttribute("aria-label","Saved vehicle");
+      cars.forEach((c,i)=>add(picker,"option","",(c.variant||c.name)+" · "+location(c)).value=i);
+      picker.onchange=()=>draw(cars[picker.selectedIndex]);
+    }
+    draw(cars[0]);
+    dlg.showModal();
+  }
+  function vehicle(parent,c,where,slot) {
+    const row=add(parent,"details","garage-car");
+    row.dataset.vehicleId=c.guid;
+    const head=add(row,"summary","garage-grid");
+    const identity=add(head,"span","garage-id");
+    if (c.photo) photoTile(identity,c);
+    const names=add(identity,"span");
+    add(names,"strong",c.variant ? "exotic" : "",c.variant || c.name);
+    if (c.variant) add(names,"small","muted",c.name);
+    if (c.installed?.livery) add(names,"small","garage-saved","Vinyl · "+c.installed.livery);
+    const spec=[["Tyres","tyre_presets"],["Rims","rims"],["Glass","manufacturer_window_tints"]]
+      .filter(([,key])=>c.installed?.[key]).map(([label,key])=>label+" · "+c.installed[key]);
+    if(spec.length)add(names,"small","fleet-spec",spec.join("  /  "));
+    const condition=c.condition;
+    const notes=[condition?.damaged===true&&"Damaged",condition?.fuel!=null&&"Fuel "+Math.round(condition.fuel*100)+"%",c.cargo?.length&&"Trunk · "+c.cargo.length].filter(Boolean);
+    const location=add(head,"span","",where);
+    if(conflict(c))add(location,"small","danger-text","Check slot links · "+links.get(c.spot)+" linked");
+    if(c.propertyLabel)add(location,"small","muted","Vehicle record · "+c.propertyLabel);
+    if(notes.length)add(location,"small",condition?.damaged?"danger-text":"muted",notes.join(" / "));
+    if (slot) add(location,"small","muted",slot);
+    add(head,"span","",title(c.owner));
+    add(head,"span","",c.plate || "—");
+    const tracker=add(head,"label","garage-tracker");
+    const box=add(tracker,"input");
+    box.type="checkbox";
+    box.setAttribute("aria-label","Tracker installed on "+(c.variant || c.name));
+    const path=c.guid+"/untrack";
+    box.disabled=!c.tracker || !c.edits.includes(path);
+    if (!box.disabled) box.dataset.garagePath=path;
+    box.checked=Boolean(c.tracker) && !pendingGarage(path);
+    const kind=c.tracker==="integrated" ? "Standard" : title(c.tracker);
+    const status=add(tracker,"span");
+    function showTracker() {
+      const removing=c.tracker && !box.checked;
+      tracker.classList.toggle("changed",Boolean(removing));
+      status.textContent=removing ? "Removing" : c.tracker ? kind : "None";
+      tracker.title=box.disabled ? (c.tracker ? "Removal unavailable for this vehicle" : "No tracker installed")
+        : removing ? "Check to cancel removal" : "Uncheck to remove the "+kind.toLowerCase()+" tracker";
+    }
+    showTracker();
+    box.onchange=()=>{
+      const item={mode:"garage",section:"d3f59a5e",path,expected:page.expected,
+        sectionName:c.variant||c.name,label:"Tracker",value:false};
+      const key=pendingKey(item);
+      if (box.checked) state.pending.delete(key);
+      else state.pending.set(key,{item,input:box,value:true,description:kind+" → Removed"});
+      showTracker();
+      refreshApplyButton();
+    };
+    add(head,"span","garage-arrow","Edit");
+    head.setAttribute("aria-haspopup","dialog");
+    head.onclick=e=>{
+      if(e.target.closest(".garage-tracker")) return;
+      e.preventDefault();
+      studio([c]);
+    };
+  }
+  function garageActions(panel,c) {
+    if(c.audit) {
+      const info=add(panel,"div","studio-facts");
+      for (const [label,value] of Object.entries({"Last radio station":c.radio,"Last used flag":c.lastUsed?"Yes":"No",
+        "Equipped flag":c.equipped?"Yes":"No","Repair cost":"$"+c.repairCost.toLocaleString("en-US"),
+        "Red tag":c.tagged?"Present":"Absent","Record link":c.linked?"Verified":"Unverified"})){
+        const item=add(info,"div");
+        add(item,"small","muted",label);
+        add(item,"strong","garage-saved",value);
+      }
+    }
+    if (c.parts.length) add(panel,"p","muted","Installed · "+c.parts.join(", "));
+      const standard=places.some(p=>p.kind==="garage" && p.spaces.some(s=>s.id===c.spot));
+      const links=c.linked ? "Vehicle record linked" : "Record link unverified";
+      add(panel,"p","muted",[links,c.parked && !conflict(c) && "Parking verified",c.clash ? "Shared record number" :
+        c.unique && "Unique serial and record number","Shop registration unverified"].filter(Boolean).join(" · "));
+      if (c.clash) add(panel,"p","","Another car has the same record number. This alone does not mean either car is broken. Changing it is optional and experimental.");
+      const tools=add(panel,"div","garage-controls garage-actions");
+      for (const k of c.edits.filter(k=>/\/(move|replace|remove|renumber)$/.test(k))) {
+        field(tools,k,standard);
+      }
+      if (c.edits.some(k=>k.endsWith("/replace"))) {
+        add(panel,"p","danger-text","Replace and Remove discard this car’s custom parts and trunk contents. Replacements get a new record and retain the owner. Apply one action per car.");
+      }
+      if (c.edits.some(k=>k.endsWith("/move"))) {
+        add(panel,"p","muted","Selecting another occupied space swaps both vehicles within this garage. Select the destination on one car only.");
+      } else if (c.active || c.where==="exclusive") {
+        add(panel,"p","muted","Active and edition vehicles cannot be replaced or removed here.");
+      }
+      const facts=[c.active && "Active vehicle",c.where==="exclusive" && "Edition vehicle",
+        c.finish && c.finish+" finish",c.capacity != null && "Trunk capacity "+c.capacity];
+      for (const [k,v] of Object.entries(c.perf || {})) if (v != null) facts.push(title(k)+" "+v);
+      if (c.condition) {
+        const {fuel,dirt,damaged}=c.condition;
+        if (fuel != null) facts.push("Fuel "+Math.round(fuel*100)+"%");
+        if (dirt != null) facts.push("Dirt "+Math.round(dirt*100)+"%");
+        if (damaged != null) facts.push(damaged ? "Damaged" : "No damage recorded");
+      }
+      add(panel,"p","",facts.filter(Boolean).join(" · "));
+      if (c.capacity != null) add(panel,"p","","Trunk · "+(c.cargo.join(", ") || "Empty"));
+      const controls=add(panel,"div","garage-controls");
+      for (const k of c.edits) {
+        if (isPart(k) || /\/(move|remove|replace|renumber|untrack|preset|extraArmor)$/.test(k)) continue;
+        field(controls,k);
+      }
+  }
+  const slotText=s=>(s.outdoor?"Outdoor ":"Space ")+s.number;
+  const carMatches=(c,label)=>matches(c.name,c.variant,c.owner,c.plate,label,c.tracker,c.storage,c.where,...c.cargo,...Object.values(c.installed||{}));
+  if (!state.garageTab || state.garageTab===3) {
+    if (state.garageTab===3) {
+      add(body,"p","muted","Garage inventory only. These edits leave restoration missions, collectible progress and discovery unchanged.");
+      for (const r of page.wyman.filter(r=>!r.owned)) {
+        add(body,"p","exotic",r.name+(r.available?" · Not stored":" · Not stored · Edition not detected"));
+      }
+    }
+    addPanel();
+    const installed=page.cars.filter(c=>c.tracker && (state.garageTab!==3 || c.wyman)).length;
+    if (installed) add(body,"p","muted",`Trackers installed · ${installed}. Uncheck a tracker to remove it, then use Apply changes.`);
+    const tools=add(body,"div","s-row fleet-tools");
+    const filters=[
+      ["All vehicles",()=>true],["Jason",c=>c.owner==="jason"],["Lucia",c=>c.owner==="lucia"],
+      ["Shared",c=>c.owner==="shared"],["Tracker installed",c=>!!c.tracker],
+      ["Damaged",c=>c.condition?.damaged===true],["Fuel under 25%",c=>c.condition?.fuel!=null&&c.condition.fuel<.25],
+      ["Trunk in use",c=>c.cargo?.length],["Active",c=>c.active],["Edition",c=>c.where==="exclusive"],
+      ["Slot conflicts",conflict]
+    ];
+    const select=add(tools,"select");
+    select.setAttribute("aria-label","Filter saved vehicles");
+    const fleet=page.cars.filter(c=>state.garageTab!==3||c.wyman);
+    for(const [label,test] of filters)add(select,"option","",label+" · "+fleet.filter(test).length).value=label;
+    select.value=state.fleetFilter||filters[0][0];
+    select.onchange=()=>{state.fleetFilter=select.value;renderFields();};
+    const show=filters.find(([label])=>label===select.value)?.[1]||filters[0][1];
+    const visible=[];
+    const browse=add(tools,"button","secondary","Browse parts");
+    browse.type="button";browse.onclick=()=>studio(visible);
+    const summary=add(tools,"span","muted");
+    const header=add(body,"div","garage-grid garage-heading");
+    for (const name of ["Vehicle","Location","Owner","Plate","Tracker"]) add(header,"span","",name);
+    for (const c of page.cars) {
+      if ((state.garageTab===3 && !c.wyman)||!show(c)) continue;
+      const p=places.find(p=>p.spaces.some(s=>s.id===c.spot));
+      const where=p?.label || (c.where==="storage" ? title(c.storage)+" storage" :
+        c.where==="impound" ? "Impound" : c.where==="exclusive" ? "Edition · No verified space" : "Location unknown");
+      if (!carMatches(c,where))continue;
+      visible.push(c);
+      vehicle(body,c,where,p ? slotText(p.spaces.find(s=>s.id===c.spot)) : "");
+    }
+    browse.disabled=!visible.length;
+    summary.textContent=visible.length+" shown · Search by vehicle, plate, location or installed part";
+    if(!visible.length){
+      const reset=add(tools,"button","secondary","Clear filters");
+      reset.type="button";reset.onclick=()=>{state.fleetFilter="";$("#fieldSearch").value="";renderFields();};
+    }
+  } else {
+    for (const p of places) {
+      if (p.owned !== (state.garageTab===1)) continue;
+      const here=page.cars.filter(c=>p.spaces.some(s=>s.id===c.spot));
+      if (!matches(p.label,p.kind) && !here.some(c=>carMatches(c,p.label))) continue;
+      const box=add(body,"section","garage-location");
+      const head=add(box,"div","garage-place");
+      add(head,"strong","",p.label);
+      const indoor=p.spaces.filter(s=>!s.outdoor);
+      const kind=({garage:"Garage",safehouse:"Safehouse",edition:"Edition",unavailable:"Special"})[p.kind];
+      add(head,"span","muted",[p.area && "Area label",kind].filter(Boolean).join(" · "));
+      add(head,"span",p.owned?"garage-actual":"",p.owned ? "Unlocked" : p.reference ? "Reference layout · Unverified" : "Locked");
+      if (indoor.length) add(head,"span","",indoor.filter(s=>!s.free).length+" / "+indoor.length+" indoor");
+      if (p.unlock) field(head,p.unlock);
+      if (p.owned && !p.spaces.length) add(box,"p","muted","No verified spaces");
+      for (const s of p.spaces) {
+        const cars=here.filter(c=>c.spot===s.id);
+        if(cars.some(conflict)){
+          add(box,"p","caution",slotText(s)+" · Conflicting records. "+cars.length+" vehicles link to this space. Move, replace, rebuild and remove are unavailable.");
+        }
+        for (const c of cars) vehicle(box,c,slotText(s),null);
+        if (!cars.length) {
+          const line=add(box,"div","garage-place muted",slotText(s)+(s.free?" · Empty":" · Reserved"));
+          if (s.add) field(line,s.add,p.kind==="garage");
+        }
+      }
+    }
+  }
+  if (!body.querySelector(".garage-location,.garage-car")) add(body,"p","muted",query?"No matches in this view.":"No records in this view.");
+}
+
+function renderCharacter(list) {
+  function add(parent, tag, cls = "", text = "") {
+    const node = document.createElement(tag);
+    node.className = cls;
+    if (text) node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function button(parent, label, fn, title = label) {
+    const b = add(parent, "button", "", label);
+    b.type = "button";
+    b.title = title;
+    b.setAttribute("aria-label", title);
+    b.addEventListener("click", fn);
+    return b;
+  }
+  const query = ($("#fieldSearch").value || "").trim().toLowerCase();
+  const root = add(list, "div", "crew");
+  const people = ["Lucia", "Jason"];
+  const training = ["muscle", "cardio", "focus"];
+  const bars = ["healthmax", "staminamax", "meleestaminamax", "specialabilitymax"];
+  const skills = Array.from({length:7}, (_, i) => "skill" + (i + 1));
+  const controls = new Map();
+  for (const row of state.fields) for (const item of row.values) {
+    if (!item.path || item.readOnly) continue;
+    item.recordName=row.label;
+    const input = inputFor(item);
+    input.min = String(item.minimum);
+    input.max = String(item.maximum);
+    input.setAttribute("aria-label", item.label + " · " + row.label);
+    input.title = "Saved " + item.value + "  /  Range " + input.min + " to " + input.max;
+    bindPendingInput(input, item);
+    controls.set(item.path, {item, input, row});
+  }
+  const get = (person, key) => controls.get("/character/" + person.toLowerCase() + "/" + key);
+  function set(person, key, value) {
+    const field = get(person, key);
+    if (!field) return;
+    field.input.value = String(value);
+    field.input.dispatchEvent(new Event("input"));
+  }
+  function max(person, keys) {
+    for (const k of keys) if (get(person,k)) set(person,k,get(person,k).item.maximum);
+  }
+  function professional(person) {
+    set(person, "profileLevel", 0);
+    set(person, "profile", 4);
+  }
+  function watch(field, fn) {
+    field.input.addEventListener("input", fn);
+    fn();
+  }
+  function mark(cell, field) {
+    const note = add(cell,"small","crew-change");
+    watch(field, () => {
+      const changed = state.pending.has(pendingKey(field.item));
+      note.hidden = !changed;
+      note.textContent = changed ? "Saved " + field.item.value : "";
+      cell.dataset.changed = String(changed);
+    });
+    if(field.item.capacityCopies){
+      const detail=add(cell,"small","crew-warning");
+      watch(field,()=>{
+        const draft=state.pending.get(pendingKey(field.item));
+        detail.textContent=draft && !draft.error ? capacitySummary(field.item,draft.value) : field.item.hint;
+        detail.hidden=!detail.textContent;
+      });
+    }else if (field.item.hint) add(cell,"small","crew-warning",field.item.hint);
+  }
+  function action(cell, person, key, code, label, enabled) {
+    const f = get(person,key);
+    (f.item.actionLabels??={})[code]=label;
+    const b = button(cell,label,()=>set(person,key,+f.input.value === code ? 0 : code),person+" · "+label);
+    b.dataset.reviewPath=f.item.path;
+    b.disabled = !enabled;
+    watch(f, () => {
+      const active = +f.input.value === code;
+      b.setAttribute("aria-pressed", String(active));
+      b.textContent = active ? "Undo · " + label : label;
+    });
+  }
+  function value(cell, person, key, steps = false) {
+    const f = get(person,key);
+    if (!f) return add(cell,"small","","Unavailable");
+    const {input,item,row} = f;
+    const line = add(cell,"div","crew-line");
+    if (steps) {
+      const buttons = add(line,"div","crew-levels");
+      for (let n = 1; n <= item.maximum; n++) {
+        const b = button(buttons,String(n),()=>set(person,key,n),person+" · "+row.label+" level "+n);
+        if(key==="weight")b.dataset.reviewPath=item.path;
+        watch(f, () => {
+          b.dataset.filled = String(n <= +input.value);
+          b.setAttribute("aria-pressed",String(n === +input.value));
+        });
+        if (key === "weight" && n > 1 && get(person,"muscle")) {
+          const strength = get(person,"muscle");
+          watch(strength,()=>{ b.disabled = +strength.input.value === strength.item.maximum; });
+        }
+      }
+      if (key === "muscle") input.addEventListener("input",()=>{
+        if (+input.value === item.maximum) set(person,"weight",1);
+      });
+      if (key !== "weight") line.append(input);
+    } else {
+      const bar = add(line,"input");
+      bar.type = "range";
+      bar.min = input.min;
+      bar.max = input.max;
+      bar.step = item.type === "number" ? "any" : "1";
+      bar.setAttribute("aria-label",person+" · "+row.label+" slider");
+      bar.addEventListener("input",()=>set(person,key,bar.value));
+      watch(f,()=>{
+        bar.value = input.value;
+        const pct = Math.max(0, Math.min(100, 100*(+input.value-item.minimum)/(item.maximum-item.minimum)));
+        bar.setAttribute("style","--pct:"+(pct||0)+"%");
+      });
+      line.append(input);
+    }
+    if (key !== "weight") add(line,"small","crew-limit","/ "+item.maximum);
+    mark(cell,f);
+    return line;
+  }
+  const tabs = add(root,"div","crew-tabs");
+  const sections = [];
+  function panel(name) {
+    const body = add(root,"section","crew-panel");
+    body.dataset.page=name;
+    const tab = button(tabs,name,()=>show(name));
+    tab.dataset.draftKey="character/panel/"+name;
+    sections.push({name,body,tab});
+    return body;
+  }
+  function show(name) {
+    state.characterPage = name;
+    for (const s of sections) {
+      s.body.hidden = s.name !== name;
+      s.tab.setAttribute("aria-pressed",String(s.name === name));
+    }
+    refreshApplyLabel();
+    list.scrollTop = 0;
+  }
+  const core = panel("Vitals & training");
+  const talent = panel("Skills");
+  const gear = panel("Profile & gear");
+  const wallet = panel("Wallet");
+  const wallets=add(wallet,"div","wallet-grid");
+  for(const person of people){
+    const box=add(wallets,"div","crew-stat wallet-box "+person.toLowerCase());
+    add(box,"strong","",person+" · Cash on hand");
+    const f=get(person,"cash");
+    if(!f){
+      const saved=state.fields.find(r=>r.label==="Cash on hand")?.values.find(v=>v.label===person);
+      if(saved && /^\d+$/.test(saved.value))add(box,"strong","","$"+formattedStat("money",saved.value));
+      add(box,"small","",saved?.hint||"Wallet unavailable");
+      continue;
+    }
+    const line=add(box,"div","wallet-amount");
+    add(line,"span","","$");
+    line.append(f.input);
+    for(const event of ["focus","blur","input"])
+      f.input.addEventListener(event,()=>requestAnimationFrame(revealWalletAmount));
+    f.input.title="Whole dollars · 12500, 12.500 or 12,500";
+    const hint=add(box,"small","","Limit $"+formattedStat("money",f.item.maximum)+" · Whole dollars only. 12.500 and 12,500 both mean 12500.");
+    hint.id="wallet-"+person;
+    f.input.dataset.hint=hint.id;
+    f.input.setAttribute("aria-describedby",hint.id);
+    const summary=add(box,"div","wallet-summary");
+    const amount=add(summary,"span","wallet-saved","In save · $"+formattedStat("money",f.item.value));
+    const delta=add(amount,"small","wallet-delta");
+    const updateCash=value=>{
+      set(person,"cash",formattedStat("money",value));
+      f.input.focus({preventScroll:true});
+    };
+    const limit=button(summary,"Max",()=>updateCash(f.item.maximum),person+" · Set cash to the wallet limit");
+    const reset=button(summary,"Reset",()=>updateCash(f.item.value),person+" · Reset cash to the saved amount");
+    const syncCash=()=>{
+      const draft=state.pending.get(pendingKey(f.item));
+      reset.disabled=!draft;
+      limit.disabled=!draft?.error && String(draft?.value??f.item.value)===String(f.item.maximum);
+      box.dataset.changed=String(!!draft);
+      delta.hidden=!draft || !!draft.error;
+      if(!delta.hidden){
+        const change=BigInt(draft.value)-BigInt(f.item.value);
+        delta.textContent=(change<0n?"−":"+")+"$"+formattedStat("money",change<0n?-change:change)+" pending";
+      }
+    };
+    watch(f,syncCash);
+    f.input.addEventListener("change",syncCash);
+  }
+  add(wallet,"p","muted","Personal cash updates the linked cash totals. Bank and savings stay unchanged.");
+  const summary = add(core,"div","crew-summary");
+  for (const [key,label,description] of [
+    ["health","Current health","Active character · Above 100 is boosted"],
+    ["armour","Armour","Both vests · Visible when worn"],
+    ["love","Love",state.fields.find(r=>r.label==="Love")?.description || "Relationship score"]
+  ]) {
+    const f = get("Shared",key);
+    const cell = add(summary,"div","crew-stat "+key);
+    const top = add(cell,"div","crew-top");
+    add(top,"strong","",label);
+    if (!f) {
+      const saved = state.fields.find(r=>r.label===label)?.values[0]?.value;
+      add(cell,"strong","",String(saved ?? "Unavailable"));
+    } else if (key === "armour") {
+      const {amount,limit} = f.item;
+      action(top,"Shared",key,1,amount>=limit?"Full":"Fill armour",amount<limit);
+      add(cell,"strong","crew-amount",amount+" / "+limit);
+    } else {
+      button(top,key==="love"?"Max Love":"Max",()=>max("Shared",[key]),"Max "+label);
+      value(cell,"Shared",key);
+    }
+    add(cell,"small","",description);
+  }
+  function table(panel,title,actionLabel,run,hint) {
+    const t = add(panel,"table","crew-table");
+    const header = add(add(t,"thead"),"tr");
+    add(header,"th","",title);
+    for (const person of people) {
+      const cell = add(header,"th",person.toLowerCase());
+      const head = add(cell,"div","crew-head");
+      const portrait = add(head,"img");
+      portrait.src = "/photos/"+(person==="Lucia"?"lucia-caminos":"jason-duval")+".avif";
+      portrait.alt = "";
+      add(head,"strong","",person);
+      button(head,actionLabel,()=>run(person),person+" · "+hint);
+    }
+    return add(t,"tbody");
+  }
+  function row(body,label,description,render) {
+    const tr = add(body,"tr");
+    const name = add(tr,"th","",label);
+    if (description) add(name,"small","",description);
+    for (const person of people) render(add(tr,"td",person.toLowerCase()),person);
+  }
+  function group(body,title,keys,label) {
+    row(body,title,"",(cell,p)=>button(cell,label,()=>max(p,keys),p+" · "+label));
+    body.children[body.children.length-1].className="crew-group";
+  }
+  function canMaxProfile(p) {
+    return ["profile","profileLevel"].every(key=>{
+      const item=get(p,key)?.item;
+      return item && item.value>=item.minimum && item.value<=item.maximum;
+    });
+  }
+  for(const p of people){
+    if(canMaxProfile(p))continue;
+    const score=get(p,"profile")?.item;
+    const reason=score && (score.value<score.minimum || score.value>score.maximum)
+      ? "Saved score "+score.value+" is outside "+score.minimum+" to "+score.maximum+"."
+      : "Profile data is incomplete or outside the editable range.";
+    const message=p+" · "+reason+" Max everything skips the profile. Use Profile & gear for explicit changes.";
+    add(core,"p","crew-warning",message);
+    add(gear,"p","crew-warning",message);
+  }
+  const main = table(core,"Attribute","Max everything",p=>{
+    max(p,[...training,...bars,"meter",...skills]);
+    if(canMaxProfile(p))professional(p);
+  },"Max training, bars, charge and skills. Set Professional for supported profiles and weight 1. Excludes vest and shared values.");
+  group(main,"Training · Experimental",training,"Max training");
+  for (const [i,k] of training.entries()) row(main,["Strength","Cardio","Focus"][i],
+    i===0?"Max strength sets weight to 1.":"",(cell,p)=>value(cell,p,k,true));
+  row(main,"Weight","Level 1 is lightest.",(cell,p)=>{
+    value(cell,p,"weight",true);
+    const f=get(p,"repair");
+    if (f?.item.available) action(cell,p,"repair",1,"Repair body",true);
+    else add(cell,"small","",f?.item.known?"Body values agree":"Body check unavailable");
+  });
+  group(main,"Capacity",bars,"Max bars");
+  for (const [i,k] of bars.entries()) row(main,["Health bar","Stamina bar","Melee bar","Focus bar"][i],
+    i===0?"Changing bar length leaves current health unchanged.":"",(cell,p)=>value(cell,p,k));
+  row(main,"Special meter","Current charge",(cell,p)=>{
+    const line=value(cell,p,"meter");
+    if (get(p,"meter")) button(line,"Fill",()=>max(p,["meter"]),p+" · Fill special meter");
+  });
+  add(core,"p","crew-foot","Max everything also raises skills and sets Professional for supported profiles. Shared values and vest actions stay separate.");
+  const skillRows = table(talent,"Skill","Max skills",p=>max(p,skills),"Max all seven skills");
+  row(skillRows,"Raise together","Only raises lower values.",(cell,p)=>{
+    const line=add(cell,"div","crew-line");
+    const target=add(line,"input"); target.value="99";
+    target.setAttribute("aria-label",p+" · Raise skills to");
+    function raise(n) {
+      if (!Number.isInteger(n)||n<1||n>99) return toast("Choose a skill level from 1 to 99",true);
+      target.value=String(n);
+      for (const k of skills) if (get(p,k) && +get(p,k).input.value<n) set(p,k,n);
+    }
+    button(line,"Raise",()=>raise(+target.value));
+    for (const n of [60,99]) button(line,String(n),()=>raise(n));
+  });
+  for (const [i,k] of skills.entries()) row(skillRows,"Skill "+(i+1),"",(cell,p)=>value(cell,p,k));
+  add(talent,"p","crew-foot","The seven skill names are still unverified. Numbers follow save order.");
+  const profiles=table(gear,"Criminal profile","Professional",professional,"Professional");
+  row(profiles,"Preset","Professional sets +4 and clears breaking points.",(cell,p)=>{
+    const score=get(p,"profile"), level=get(p,"profileLevel");
+    if (!score || !level) return add(cell,"small","","Unavailable");
+    const select=add(cell,"select");
+    select.setAttribute("aria-label",p+" · Profile preset");
+    add(select,"option","","Custom score").value="";
+    for (const preset of score.item.presets) add(select,"option","",preset.name).value=preset.key;
+    select.addEventListener("change",()=>{
+      const preset=score.item.presets.find(x=>x.key===select.value);
+      if (preset) {set(p,"profile",preset.value);set(p,"profileLevel",preset.level);}
+    });
+    const sync=()=>{select.value=score.item.presets.find(x=>x.value===+score.input.value&&x.level===+level.input.value)?.key||"";};
+    watch(score,sync); watch(level,sync);
+  });
+  row(profiles,"Custom score","",(cell,p)=>value(cell,p,"profile"));
+  row(profiles,"Breaking points","Experimental",(cell,p)=>value(cell,p,"profileLevel"));
+  row(profiles,"Vest","Wearing a vest changes the saved outfit. Removing it takes it out of inventory.",(cell,p)=>{
+    const vest=get(p,"vest")?.item.vest;
+    if (!vest) return add(cell,"small","","Unavailable");
+    add(cell,"strong","",vest.state.replaceAll("_"," ")+" · "+(vest.armour??"–")+" / "+(vest.max??"–"));
+    const actions=add(cell,"div","crew-line");
+    if (vest.state==="can_add") action(actions,p,"vest",3,"Fill vest",true);
+    action(actions,p,"vest",1,"Wear vest",vest.canWear);
+    action(actions,p,"vest",2,"Remove vest",vest.canRemove);
+    add(cell,"small","crew-warning","Wearing a vest is experimental.");
+  });
+  if (!query) {
+    const target=state.reviewTarget;
+    markPendingTabs();
+    const match=target?.mode==="character" && target.request===fieldRequest && target.session===state.session
+      ? sections.find(s=>Array.from(s.body.querySelectorAll("[data-path],[data-review-path]"))
+        .some(el=>el.dataset.path===target.path || el.dataset.reviewPath===target.path))
+      : null;
+    show(match?.name || state.characterPage || sections[0].name);
+  }
+  else {
+    tabs.hidden=true;
+    let visible=0;
+    for (const s of sections) {
+      const all=(s.name+" Lucia Jason").toLowerCase().includes(query);
+      for (const el of s.body.querySelectorAll(".crew-stat,tbody tr")) {
+        el.hidden=!all && !el.textContent.toLowerCase().includes(query);
+        if (!el.hidden) visible++;
+      }
+      s.body.hidden=!s.body.querySelector(".crew-stat:not([hidden]),tbody tr:not([hidden])");
+      const t=s.body.querySelector("table");
+      if(t)t.hidden=!t.querySelector("tbody tr:not([hidden])");
+    }
+    if (!visible) add(list,"p","muted","No matching character controls.");
+  }
+  $("#fieldTotal").textContent="";
+}
+
+initializeEditor();
+
+$("#credits").onclick = () => $("#creditsDialog").showModal();

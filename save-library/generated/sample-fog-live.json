@@ -1,0 +1,383 @@
+{
+  "feature": "fog",
+  "regions": 889,
+  "named": 52,
+  "cells": 837,
+  "unknown": 0,
+  "known": 889,
+  "knownNamed": 52,
+  "knownCells": 837,
+  "mapTotal": 889,
+  "missing": 0,
+  "visited": 52,
+  "visitedMissing": 0,
+  "namedRegions": [
+    {
+      "key": "abismokey",
+      "name": "Abismo Key",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "ambrosia",
+      "name": "Ambrosia",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "belpoint",
+      "name": "Bel Point",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "belville",
+      "name": "Belville",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "bobcatkey",
+      "name": "Bobcat Key",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "bonanza",
+      "name": "Bonanza",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "buckskinswamp",
+      "name": "Buckskin Swamp",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "capri",
+      "name": "Capri",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "corsairkey",
+      "name": "Corsair Key",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "crudeislands",
+      "name": "Crude Islands",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "draperisland",
+      "name": "Draper Island",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "eastlummoxcounty",
+      "name": "East Lummox County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "emeraldsprings",
+      "name": "Emerald Springs",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "featherstoneislands",
+      "name": "Featherstone Islands",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "framptonislands",
+      "name": "Frampton Islands",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "frogswater",
+      "name": "Frogswater",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "gellhorn",
+      "name": "Gellhorn",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "grassrivers",
+      "name": "Grassrivers",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "grayson",
+      "name": "Grayson",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "hamlet",
+      "name": "Hamlet",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "hydeisland",
+      "name": "Hyde Island",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "kalaga",
+      "name": "Kalaga",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "keylento",
+      "name": "Key Lento",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "littlehardinisland",
+      "name": "Little Hardin Island",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "manifestcanyon",
+      "name": "Manifest Canyon",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "maroonkey",
+      "name": "Maroon Key",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "milezeroairstation",
+      "name": "Mile Zero Air Station",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "millport",
+      "name": "Millport",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "moreau",
+      "name": "Moreau",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "northkellycounty",
+      "name": "North Kelly County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "northleonardcounty",
+      "name": "North Leonard County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "northmarianacounty",
+      "name": "North Mariana County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "permitkeys",
+      "name": "Permit Keys",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "portgellhorn",
+      "name": "Port Gellhorn",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "richardbarebonenationalpark",
+      "name": "Richard Barebone National Park",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "riquezaskeys",
+      "name": "Riquezas Keys",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "saintattawayislands",
+      "name": "Saint Attaway Islands",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "sandbars",
+      "name": "Sandbars",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "shoelesskeys",
+      "name": "Shoeless Keys",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "southkellycounty",
+      "name": "South Kelly County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "southleonardcounty",
+      "name": "South Leonard County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "southvicedalecounty",
+      "name": "South Vice-Dale County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "southwestlummoxcounty",
+      "name": "Southwest Lummox County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "southwind",
+      "name": "Southwind",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "vcia",
+      "name": "VCIA",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "vice_beach",
+      "name": "Vice Beach",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "vicecity",
+      "name": "Vice City",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "waningsands",
+      "name": "Waning Sands",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "watsonbay",
+      "name": "Watson Bay",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "westvicedalecounty",
+      "name": "West Vice-Dale County",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "wildhogpoint",
+      "name": "Wild Hog Point",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    },
+    {
+      "key": "zephyrislands",
+      "name": "Zephyr Islands",
+      "revealed": true,
+      "visited": true,
+      "keptCovered": 0
+    }
+  ],
+  "leaveDefault": null,
+  "problem": null,
+  "risk": "tested"
+}

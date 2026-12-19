@@ -1,0 +1,118 @@
+{
+  "module": "guns",
+  "feature": "guns",
+  "consts": {
+    "ADDED_TO": "trunk",
+    "ADD_WORKING": true,
+    "ALL_RECIPES": {
+      "count": 71
+    },
+    "AMMO_SLOT": "b0117842",
+    "ATTACH": "$0xc0251e62",
+    "CHARACTERS": {
+      "count": 2
+    },
+    "CONTAINER": "7a2bba25",
+    "CONTAINER_SLOT": "5ff915fb",
+    "DAMAGE": "$0x4b22373a",
+    "EXPERIMENTAL": {
+      "count": 2
+    },
+    "EXTRA_KEYS": {
+      "count": 7
+    },
+    "F": "$0x63b44f39",
+    "FAVOURITE": "$0xc84eb3e9",
+    "FEATURE": "guns",
+    "G": "$0xb4bfeab1",
+    "I": "$0xbe8e255c",
+    "INVENTORY_ID": {
+      "count": 2
+    },
+    "ITEM_HEADROOM": "0000012c",
+    "ITEM_LIMIT": "00000fff",
+    "ITEM_MAX": "00001574",
+    "ITEM_RESERVE": "0000012c",
+    "K_AWARDS": "$0x767f4a33",
+    "K_AWARD_COUNTS": "$0x1085b437",
+    "K_AWARD_IDS": "$0x1234eb01",
+    "K_HISTORY": "$0x62edb0ef",
+    "K_INVS": "$0x789bdd41",
+    "K_INV_ID": "$0x3e226822",
+    "K_WEAPONS": "$0xc500ddf4",
+    "LEGENDARY": {
+      "count": 64
+    },
+    "LEGENDARY_WORKING": true,
+    "LISTS": {
+      "count": 5
+    },
+    "LOCATIONS": "$0xce559722",
+    "M32": "ffffffff",
+    "MAIN_COLUMNS": {
+      "count": 6
+    },
+    "NAME": {
+      "count": 2
+    },
+    "NTH": {
+      "count": 2
+    },
+    "OFFERED": {
+      "count": 2
+    },
+    "OTHER": {
+      "count": 2
+    },
+    "OWNED_SLOT": "7a78c04d",
+    "P": "$0xc5730137",
+    "PS5_TESTED": {
+      "count": 2
+    },
+    "Q": "$0xe3fead7a",
+    "ROOT_ITEM": "4f31c2d3",
+    "ROOT_SLOT": {
+      "count": 2
+    },
+    "S": "$0x12ae4287",
+    "SEC": "d3f59a5e",
+    "SOURCES": "$0x37cd3fc1",
+    "STANDOUT": {
+      "count": 66
+    },
+    "STANDOUT_WAYS": {
+      "count": 4
+    },
+    "THROWN_BY_HASH": {
+      "count": 4
+    },
+    "THROWN_COLUMNS": {
+      "count": 2
+    },
+    "UNARMED": "5595784f",
+    "UNOWNED_SLOT": "1d2757a5",
+    "WEAPON_COLUMNS": {
+      "count": 14
+    },
+    "X08": "$0x0882cd47",
+    "X59": "$0x590ad213",
+    "X73": "$0x73d707b5"
+  },
+  "sample_live_keys": [
+    "feature",
+    "characters",
+    "discover",
+    "itemLimit",
+    "itemReserve",
+    "itemMax",
+    "itemSeen",
+    "itemHeadroom",
+    "notOffered",
+    "legendaryWorking",
+    "addWorking",
+    "addedTo",
+    "risk",
+    "standout",
+    "standoutList"
+  ]
+}

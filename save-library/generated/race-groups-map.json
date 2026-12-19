@@ -1,0 +1,622 @@
+{
+  "races_of": 41,
+  "checklist_of": 30,
+  "groups_sum": 40,
+  "note": "41 race rows; groups sum to 40; one row outside guide groups. Only VC fully mapped + 1 mud.",
+  "groups": [
+    {
+      "id": "vcgroup",
+      "label": "Hit 'n' Run VC",
+      "size": 9,
+      "source": "stats screen",
+      "uniqueWon": 10,
+      "uniquePlayed": 9,
+      "mapped_races": [
+        "1cd960c4",
+        "35dfe3cc",
+        "3cb1207f",
+        "45ed32eb",
+        "62fc6d09",
+        "ba1e9b50",
+        "c84cb7ac",
+        "c85c8052",
+        "d88ca927"
+      ]
+    },
+    {
+      "id": "thrillbillymudclubgroup",
+      "label": "Thrillbilly Mud Club",
+      "size": 8,
+      "source": "guides",
+      "uniqueWon": 8,
+      "uniquePlayed": 8,
+      "mapped_races": [
+        "ff7f818a"
+      ]
+    },
+    {
+      "id": "gellhornracewaygroup",
+      "label": "Gellhorn Raceway",
+      "size": 11,
+      "source": "guides",
+      "uniqueWon": 11,
+      "uniquePlayed": 11,
+      "mapped_races": []
+    },
+    {
+      "id": "hamletboonespeedwaygroup",
+      "label": "Boone Speedway",
+      "size": 2,
+      "source": "guides",
+      "uniqueWon": 2,
+      "uniquePlayed": 2,
+      "mapped_races": []
+    },
+    {
+      "id": "ambrosiagroup",
+      "label": "Ambrosia Raceway",
+      "size": 2,
+      "source": "guides",
+      "uniqueWon": 2,
+      "uniquePlayed": 2,
+      "mapped_races": []
+    },
+    {
+      "id": "lcgroup",
+      "label": "Animal Crackers (by elimination)",
+      "size": 8,
+      "source": "guides",
+      "uniqueWon": 8,
+      "uniquePlayed": 8,
+      "mapped_races": []
+    }
+  ],
+  "races": [
+    {
+      "hash": "063f3aef",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 6,
+      "played": 7
+    },
+    {
+      "hash": "138ed13e",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 15,
+      "played": 17
+    },
+    {
+      "hash": "1545ad16",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 14,
+      "played": 16
+    },
+    {
+      "hash": "1759b54c",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 6,
+      "played": 8
+    },
+    {
+      "hash": "1cd960c4",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 10,
+      "played": 12
+    },
+    {
+      "hash": "2c40df1a",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 5,
+      "played": 6
+    },
+    {
+      "hash": "2df90ee6",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 6,
+      "played": 7
+    },
+    {
+      "hash": "35dfe3cc",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 7,
+      "played": 9
+    },
+    {
+      "hash": "3998e6ec",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 5,
+      "played": 6
+    },
+    {
+      "hash": "39ef7a77",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 4,
+      "played": 5
+    },
+    {
+      "hash": "3a97b294",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 15,
+      "played": 16
+    },
+    {
+      "hash": "3bc1fa0e",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 9,
+      "played": 10
+    },
+    {
+      "hash": "3cb1207f",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 4,
+      "played": 5
+    },
+    {
+      "hash": "40500734",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 13,
+      "played": 16
+    },
+    {
+      "hash": "45ed32eb",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 17,
+      "played": 18
+    },
+    {
+      "hash": "4849131c",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 10,
+      "played": 11
+    },
+    {
+      "hash": "520f3da1",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 7,
+      "played": 8
+    },
+    {
+      "hash": "62fc6d09",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 15,
+      "played": 17
+    },
+    {
+      "hash": "7a88f79b",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 7,
+      "played": 8
+    },
+    {
+      "hash": "8a528867",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 12,
+      "played": 13
+    },
+    {
+      "hash": "933828f9",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 13,
+      "played": 14
+    },
+    {
+      "hash": "959544ac",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 10,
+      "played": 11
+    },
+    {
+      "hash": "968b33a9",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 10,
+      "played": 13
+    },
+    {
+      "hash": "a9710164",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 10,
+      "played": 13
+    },
+    {
+      "hash": "aad55c3d",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 11,
+      "played": 12
+    },
+    {
+      "hash": "b9dffa52",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 9,
+      "played": 11
+    },
+    {
+      "hash": "ba1e9b50",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 8,
+      "played": 11
+    },
+    {
+      "hash": "bc6ebba5",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 11,
+      "played": 12
+    },
+    {
+      "hash": "bf54853b",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 14,
+      "played": 17
+    },
+    {
+      "hash": "c84cb7ac",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 13,
+      "played": 15
+    },
+    {
+      "hash": "c85c8052",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 12,
+      "played": 13
+    },
+    {
+      "hash": "cd8a21a6",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 13,
+      "played": 15
+    },
+    {
+      "hash": "d88ca927",
+      "group": "vcgroup",
+      "in_VC_RACES": true,
+      "won": 8,
+      "played": 9
+    },
+    {
+      "hash": "dc4de70d",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 7,
+      "played": 8
+    },
+    {
+      "hash": "e2b74c00",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 3,
+      "played": 4
+    },
+    {
+      "hash": "e9bf7da0",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 10,
+      "played": 12
+    },
+    {
+      "hash": "ecd5c9f9",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 14,
+      "played": 17
+    },
+    {
+      "hash": "f2f6f630",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 4,
+      "played": 7
+    },
+    {
+      "hash": "f600aec8",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 4,
+      "played": 6
+    },
+    {
+      "hash": "fc237a04",
+      "group": null,
+      "in_VC_RACES": false,
+      "won": 12,
+      "played": 14
+    },
+    {
+      "hash": "ff7f818a",
+      "group": "thrillbillymudclubgroup",
+      "in_VC_RACES": false,
+      "won": 13,
+      "played": 15
+    }
+  ],
+  "unmapped_count": 31,
+  "challenges": [
+    {
+      "id": "5f1c728d",
+      "label": "Thrillbilly Mud Club - Oval Trial",
+      "medal_int_key": "e833ba3a",
+      "highestmedal": 4
+    },
+    {
+      "id": "751cc590",
+      "label": "Boone Speedway - Speedway Trial",
+      "medal_int_key": null,
+      "highestmedal": 4
+    },
+    {
+      "id": "83bc934e",
+      "label": "Ambrosia Raceway - Raceway Trial",
+      "medal_int_key": null,
+      "highestmedal": 4
+    },
+    {
+      "id": "9caae678",
+      "label": "Thrillbilly Mud Club - Dirt Track Trial",
+      "medal_int_key": "e12a0d32",
+      "highestmedal": 4
+    },
+    {
+      "id": "gellhornracewayambienttimetrial",
+      "label": "Gellhorn Raceway - Raceway Trial",
+      "medal_int_key": "7cb93563",
+      "highestmedal": 4
+    },
+    {
+      "id": "gellhornracewaydragstrip",
+      "label": "Gellhorn Raceway - Dragway Trial",
+      "medal_int_key": "c346c9d9",
+      "highestmedal": 4
+    },
+    {
+      "id": "mountkalagadownhillmtb",
+      "label": "Mount Kalaga - Cycling Trial",
+      "medal_int_key": null,
+      "highestmedal": 4
+    },
+    {
+      "id": "hamletbackyardbmx",
+      "label": "Hamlet - BMX Stunt Run",
+      "medal_int_key": null,
+      "highestmedal": 4
+    },
+    {
+      "id": "5d16f293",
+      "label": "Waning Sands - Motocross Stunt Run",
+      "medal_int_key": null,
+      "highestmedal": 4
+    },
+    {
+      "id": "mudclubairtime",
+      "label": "Thrillbilly Mud Club - Air Time Stunt Run",
+      "medal_int_key": "c36ba446",
+      "highestmedal": 4
+    },
+    {
+      "id": "mudclubhillclimb",
+      "label": "Thrillbilly Mud Club - Hill Climb Trial",
+      "medal_int_key": "b0084465",
+      "highestmedal": 4
+    },
+    {
+      "id": "mudclubswamprun",
+      "label": "Thrillbilly Mud Club - Swamp Run Trial",
+      "medal_int_key": "1374efb3",
+      "highestmedal": 4
+    },
+    {
+      "id": "mudclubdragstrip",
+      "label": "Thrillbilly Mud Club - Drag Trial",
+      "medal_int_key": "6b2c8da5",
+      "highestmedal": 4
+    }
+  ],
+  "race_content_pools": [
+    {
+      "pool": "84f50707",
+      "name": "streetracingvicecity",
+      "label": "Hit 'n' Run VC",
+      "n_contents": 10
+    },
+    {
+      "pool": "9ec1083f",
+      "name": "offroadracing",
+      "label": "Thrillbilly Mud Club",
+      "n_contents": 3
+    },
+    {
+      "pool": "baa70621",
+      "name": "0xbaa70621",
+      "label": "Animal Crackers",
+      "n_contents": 8
+    },
+    {
+      "pool": "bfaffcf7",
+      "name": "0xbfaffcf7",
+      "label": "Gellhorn Raceway",
+      "n_contents": 4
+    }
+  ],
+  "drone_venues": [
+    "ambrosia",
+    "balsero",
+    "buckskinswamp",
+    "capri",
+    "daltonisland",
+    "downtown",
+    "draperisland",
+    "hamlet",
+    "millport",
+    "moreausawmill",
+    "portgellhorn",
+    "vicebeach",
+    "waningsands",
+    "watsonbay"
+  ],
+  "drone_routes": [
+    "routea",
+    "routeb",
+    "routec"
+  ],
+  "unlocks": [
+    {
+      "name": "unlock_arcade_bang_for_your_buck_unlocked",
+      "line": "videogames"
+    },
+    {
+      "name": "unlock_arcade_survivor_unlocked",
+      "line": "videogames"
+    },
+    {
+      "name": "unlock_arcade_tenebrae_unlocked",
+      "line": "videogames"
+    },
+    {
+      "name": "unlock_arcade_time_jackers_rewind_unlocked",
+      "line": "videogames"
+    },
+    {
+      "name": "unlock_racing_boone_speedway",
+      "line": "races"
+    },
+    {
+      "name": "unlock_racing_gellhorn_raceyway",
+      "line": "races"
+    },
+    {
+      "name": "unlock_racing_illegal_offroad_racing",
+      "line": "races"
+    },
+    {
+      "name": "unlock_racing_illegal_street_racing",
+      "line": "races"
+    },
+    {
+      "name": "unlock_racing_thrillbilly",
+      "line": "races"
+    },
+    {
+      "name": "unlock_race_challenge_gir_drag_strip",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_gir_time_trial",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_kalaga_cycling_trial",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_tmc_air_time",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_tmc_drag_strip",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_tmc_hillclimb_trial",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_tmc_mx_time_trials",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_tmc_oval_trials",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_race_challenge_tmc_swamp_run",
+      "line": "racechallenges"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_ambrosia_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_balsero_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_buckskin_swamp_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_capri_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_dalton_island_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_downtown_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_draper_island_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_hamlet_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_millport_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_moreau_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_port_gellhorn_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_vice_beach_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_waning_sands_paid",
+      "line": "drones"
+    },
+    {
+      "name": "unlock_story000_drone_racing_payment_watson_bay_paid",
+      "line": "drones"
+    }
+  ],
+  "story_uniqueraceswon": 41
+}

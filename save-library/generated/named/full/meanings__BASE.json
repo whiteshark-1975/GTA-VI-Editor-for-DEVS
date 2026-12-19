@@ -1,0 +1,26 @@
+{
+  "source": "engine/meanings.py BASE",
+  "count": 20,
+  "data": {
+    "0e3a164e": "Gang operation item taken",
+    "0f4a0603": "Region visited",
+    "2395b4b5": "Owned at some point",
+    "29dd3497": "Greatest height above the ground",
+    "2f267fd9": "Most spent in one shop visit",
+    "39bd984e": "Kills by a fall",
+    "40af8eca": "Video games played",
+    "57e18f3a": "Video games completed",
+    "6112a557": "Gang operation item (name id)",
+    "7d03fcf4": "Shadow creature sighting witnessed",
+    "85209c63": "Robbery locations fully hit",
+    "87217f52": "Crimes reported",
+    "8c2fc9fc": "Fish caught with lure",
+    "a49f352b": "Target decks completed",
+    "a53d61fe": "Drive-by shooting time",
+    "a74bee3d": "Meditation spot completed",
+    "baf4b822": "Items bought at shops",
+    "cc1794f6": "Wanted level evaded",
+    "d5a6fb7a": "Money spent at shops",
+    "ecd8759c": "Wanted level failures"
+  }
+}

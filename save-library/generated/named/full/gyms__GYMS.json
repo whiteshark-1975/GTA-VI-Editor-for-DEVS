@@ -1,0 +1,62 @@
+{
+  "source": "engine/gyms.py GYMS",
+  "count": 8,
+  "data": [
+    [
+      "ajax",
+      "ajax",
+      "Ajax Gym",
+      "Catalan Bay",
+      "confirmed"
+    ],
+    [
+      "bayside",
+      "dynamix",
+      "Dynamix Fitness",
+      "Bayside",
+      "confirmed"
+    ],
+    [
+      "aichi",
+      "aichi",
+      "Aichi",
+      "Washington Beach",
+      "likely"
+    ],
+    [
+      "majestic_hotel",
+      "grandmajestic",
+      "Grand Majestic Gym (Majestic Hotel)",
+      "Tequesta",
+      "likely"
+    ],
+    [
+      "ocean_beach",
+      "venus",
+      "Venus Fitness",
+      "Ocean Beach",
+      "likely"
+    ],
+    [
+      "vice7",
+      "viceseven",
+      "Vice Seven Gym",
+      "Tequesta",
+      "likely"
+    ],
+    [
+      "zenith",
+      "zenith",
+      "Zenith",
+      "Downtown",
+      "likely"
+    ],
+    [
+      "zenith_y_hotel",
+      "yhotel",
+      "Zenith at the Y Hotel",
+      "Washington Beach",
+      "likely"
+    ]
+  ]
+}

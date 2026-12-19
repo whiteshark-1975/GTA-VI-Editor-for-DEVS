@@ -1,0 +1,224 @@
+{
+  "module": "levels",
+  "consts": {
+    "ATTRS": [
+      "muscle",
+      "cardio",
+      "focus"
+    ],
+    "CHAR_MAX": {
+      "lucia": {
+        "muscle": 4,
+        "cardio": 3,
+        "focus": 3
+      },
+      "jason": {
+        "muscle": 3,
+        "cardio": 3,
+        "focus": 3
+      }
+    },
+    "FEATURE": "levels",
+    "KEEP_COUNTS": [
+      "cardio",
+      "focus",
+      "weight"
+    ],
+    "LABEL": {
+      "muscle": "Strength",
+      "cardio": "Cardio",
+      "focus": "Focus"
+    },
+    "LEVEL": {
+      "muscle": "$0x2c4379f2",
+      "cardio": "$0x381bd0ae",
+      "focus": "$0xd3de8c6b"
+    },
+    "LEVEL_MAX": {
+      "muscle": 4,
+      "cardio": 3,
+      "focus": 3
+    },
+    "METER": {
+      "muscle": "$0x9e5680ec",
+      "cardio": "$0x62d12a89"
+    },
+    "MUSCLE_LOOK": {
+      "lucia": [
+        40,
+        60,
+        80,
+        90,
+        100
+      ],
+      "jason": [
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    "NAME": {
+      "lucia": "Lucia",
+      "jason": "Jason"
+    },
+    "OWNER": {
+      "lucia": "charlucia",
+      "jason": "charjason"
+    },
+    "PATH": [
+      "$0x24d043f2",
+      "$0x46f14889",
+      "$0x45a134ec"
+    ],
+    "POINTS": {
+      "muscle": "$0x6d5fdcac",
+      "cardio": "$0xbbacaf36",
+      "focus": "$0x168792d9"
+    },
+    "PROGRESS": "$0x98a91935",
+    "RECORD": {
+      "lucia": "$0x149f1b42",
+      "jason": "$0x6e3c5198"
+    },
+    "SEC": 1190217865,
+    "SLOT_MUSCLE": 29,
+    "SLOT_WEIGHT": 14,
+    "WEIGHT_AT_TOP": 0,
+    "WEIGHT_LEVEL": "$0x1f03ac22",
+    "WEIGHT_LOOK": [
+      40,
+      60,
+      80,
+      100
+    ],
+    "WEIGHT_MAX": 3,
+    "WEIGHT_OFFERED": true,
+    "WEIGHT_POINTS": "$0x08afad69"
+  },
+  "sample_live": {
+    "feature": "levels",
+    "characters": [
+      {
+        "key": "lucia",
+        "name": "Lucia",
+        "levels": {
+          "muscle": {
+            "value": 4,
+            "stat": 4,
+            "max": 4,
+            "progress": 16,
+            "progressConsistent": true,
+            "stuck": false
+          },
+          "cardio": {
+            "value": 3,
+            "stat": 3,
+            "max": 3,
+            "stuck": false
+          },
+          "focus": {
+            "value": 3,
+            "stat": 3,
+            "max": 3,
+            "stuck": false
+          }
+        },
+        "weight": {
+          "value": 0,
+          "raw": 0,
+          "stat": 0,
+          "max": 3,
+          "outOfRange": false,
+          "inShape": 0,
+          "consistent": true,
+          "bodyShape": 16
+        },
+        "body": {
+          "value": 16,
+          "level": 4,
+          "weight": 0,
+          "pick": 4,
+          "expected": 16,
+          "look": {
+            "muscle": 100,
+            "weight": 40
+          },
+          "problems": [],
+          "needsRepair": false
+        }
+      },
+      {
+        "key": "jason",
+        "name": "Jason",
+        "levels": {
+          "muscle": {
+            "value": 3,
+            "stat": 3,
+            "max": 3,
+            "progress": 12,
+            "progressConsistent": true,
+            "stuck": false
+          },
+          "cardio": {
+            "value": 3,
+            "stat": 3,
+            "max": 3,
+            "stuck": false
+          },
+          "focus": {
+            "value": 3,
+            "stat": 3,
+            "max": 3,
+            "stuck": false
+          }
+        },
+        "weight": {
+          "value": 0,
+          "raw": 0,
+          "stat": 0,
+          "max": 3,
+          "outOfRange": false,
+          "inShape": 0,
+          "consistent": true,
+          "bodyShape": 12
+        },
+        "body": {
+          "value": 12,
+          "level": 3,
+          "weight": 0,
+          "pick": 3,
+          "expected": 12,
+          "look": {
+            "muscle": 100,
+            "weight": 40
+          },
+          "problems": [],
+          "needsRepair": false
+        }
+      }
+    ],
+    "max": {
+      "muscle": 4,
+      "cardio": 3,
+      "focus": 3
+    },
+    "charMax": {
+      "lucia": {
+        "muscle": 4,
+        "cardio": 3,
+        "focus": 3
+      },
+      "jason": {
+        "muscle": 3,
+        "cardio": 3,
+        "focus": 3
+      }
+    },
+    "weightMax": 3,
+    "weightOffered": true,
+    "problem": null,
+    "repair": null,
+    "risk": "experimental"
+  }
+}

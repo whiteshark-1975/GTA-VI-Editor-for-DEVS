@@ -1,0 +1,38 @@
+{
+  "source": "engine/mmchar.py MODELS",
+  "count": 8,
+  "data": [
+    [
+      "player_lucia",
+      "Lucia"
+    ],
+    [
+      "player_jason",
+      "Jason"
+    ],
+    [
+      "player_story000_00",
+      "player_story000_00 (guess)"
+    ],
+    [
+      "player_story000_01",
+      "player_story000_01 (guess)"
+    ],
+    [
+      "cs_andy",
+      "Andy"
+    ],
+    [
+      "cs_valentina",
+      "Valentina"
+    ],
+    [
+      "cs_vicki",
+      "Vicki"
+    ],
+    [
+      "cs_bret_vogel",
+      "Bret Vogel"
+    ]
+  ]
+}

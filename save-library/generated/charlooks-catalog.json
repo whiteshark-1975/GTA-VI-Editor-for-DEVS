@@ -1,0 +1,56 @@
+{
+  "module": "charlooks",
+  "feature": "charlooks",
+  "consts": {
+    "BASE": "44e21c90",
+    "CACHE_SKIP": {
+      "count": 4
+    },
+    "CW_CACHE": {
+      "count": 75
+    },
+    "CW_NOTE": "Matches a save confirmed working on PS5 and Xbox.",
+    "FEATURE": "charlooks",
+    "GROOMING": {
+      "count": 2
+    },
+    "GROUP": {
+      "count": 16
+    },
+    "GROUPS": {
+      "count": 3
+    },
+    "HEAD_ROLES": {
+      "count": 2
+    },
+    "K_ACTIVE": "$0x6a7e136d",
+    "K_CACHE": "$0xcabbe057",
+    "K_KIT": "$0x65121749",
+    "K_KITS": "$0xfb5bb20d",
+    "K_LAST": "$0x8272bc03",
+    "K_OUTFITS": "$0x32fe6867",
+    "K_SAVED": "$0x05d6ce7c",
+    "K_STATE": "$0x3eaddcd7",
+    "LOOKS": "9653b39d",
+    "OWN_LOOK": {
+      "count": 2
+    },
+    "PARTS": {
+      "count": 4
+    },
+    "WHO": {
+      "count": 2
+    },
+    "WORN": "9d26590d",
+    "WORN_ROLES": {
+      "count": 11
+    },
+    "ZONE_ROLES": {
+      "count": 8
+    }
+  },
+  "sample_live_keys": [
+    "presets",
+    "characters"
+  ]
+}

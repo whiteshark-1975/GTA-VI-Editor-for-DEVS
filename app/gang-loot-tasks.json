@@ -1,0 +1,120 @@
+{
+  "2c2805fa": {
+    "81a945f4": {
+      "internal": "m7weedgrowfindweapon",
+      "label": "Marabunta Grande Type 9 SMG"
+    },
+    "5b7d3198": {
+      "internal": "m7weedgrowfindvehicle",
+      "label": "Albany Verdant Buccaneer"
+    },
+    "98716d44": {
+      "internal": "m7weedgrowopensafe",
+      "label": "Safe"
+    },
+    "d4144a19": {
+      "internal": "m7weedgrowwarehousesafe",
+      "label": "Warehouse safe"
+    }
+  },
+  "4b3cabc3": {
+    "912d0830": {
+      "internal": "industrialweedgrowuniqueweapon",
+      "label": "Chronic Vatra"
+    },
+    "8c8b252d": {
+      "internal": "industrialweedgrowuniquevehicle",
+      "label": "Vapid Cultivator Sandking"
+    },
+    "bc990401": {
+      "internal": "industrialweedgrowsafe",
+      "label": "Office safe"
+    }
+  },
+  "9571600d": {
+    "e1d1ffbe": {
+      "internal": "carwashuniqueweapon",
+      "label": "Final Chapter Shortstraw Shotgun"
+    },
+    "375f5d10": {
+      "internal": "carwashuniquevehicle",
+      "label": "Bravado Devil's Rope Gauntlet"
+    },
+    "e7a57fa9": {
+      "internal": "carwashsafe",
+      "label": "Garage office safe"
+    }
+  },
+  "ae66d898": {
+    "1e41eb1b": {
+      "internal": "recordingstudiouniqueweapon",
+      "label": "San4San K17 Pistol"
+    },
+    "57a15e80": {
+      "internal": "recordingstudiovehicle",
+      "label": "Buckingham Bourbon Windsor"
+    },
+    "a803df63": {
+      "internal": "recordingstudiosafe",
+      "label": "Recording room safe"
+    }
+  },
+  "c6168629": {
+    "6f7b4ead": {
+      "internal": "graffitilabshotgun",
+      "label": "Hostile Super400 Shotgun"
+    },
+    "4a78efa9": {
+      "internal": "graffitilabsafe",
+      "label": "Office safe"
+    }
+  },
+  "5fe3c3ea": {
+    "c71099d7": {
+      "internal": "weaponsexportuniqueweapon",
+      "label": "GRX 556 Assault Rifle"
+    },
+    "0dfe598f": {
+      "internal": "weaponsexportuniquevehicle",
+      "label": "Canis Gunrunner Kamacho"
+    },
+    "e882001f": {
+      "internal": "weaponsexportuniquewatchcollectible",
+      "label": "Crowex Octane Midas"
+    },
+    "e2f46dde": {
+      "internal": "weaponsexportuniquesafe",
+      "label": "Office safe"
+    }
+  },
+  "4058221e": {
+    "40b5d76a": {
+      "internal": "cmp_drgkp_uniqueweapon",
+      "label": "Kingpin Heathen Assault Rifle"
+    },
+    "37d50f8d": {
+      "internal": "cmp_drgkp_uniquevehicle",
+      "label": "Progen Royal Ruby Emerus"
+    },
+    "c6e7fcb8": {
+      "internal": "cmp_drgkp_armorysafe1",
+      "label": "Armoury safe 1"
+    },
+    "b48f5807": {
+      "internal": "cmp_drgkp_armorysafe2",
+      "label": "Armoury safe 2"
+    }
+  },
+  "3953cce8": {
+    "62f59685": {
+      "internal": "koltworksafe",
+      "label": "Safe"
+    }
+  },
+  "2e7a0f25": {
+    "2c63ad9b": {
+      "internal": "fishingshacksuniqueweapon",
+      "label": "Kingfishers W-22"
+    }
+  }
+}

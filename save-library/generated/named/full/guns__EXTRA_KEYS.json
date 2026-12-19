@@ -1,0 +1,13 @@
+{
+  "source": "engine/guns.py EXTRA_KEYS",
+  "count": 7,
+  "data": [
+    "variants",
+    "mods",
+    "named",
+    "discover",
+    "complete",
+    "legendary",
+    "standout"
+  ]
+}

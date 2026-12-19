@@ -1,0 +1,61 @@
+{
+  "source": "engine/tryonpieces.py SEC_KINDS",
+  "count": 4,
+  "data": {
+    "polo": [
+      "Security guard polo shirt",
+      "tshirtpolo_%s_003",
+      "regular_oc_tu_short_full",
+      "tops",
+      null,
+      "The private security guards’ uniform polo shirt, short sleeves, tucked in",
+      [
+        "polo",
+        "polo shirt",
+        "shirt"
+      ]
+    ],
+    "cargo": [
+      "Security guard cargo trousers",
+      "pantscargo_%s_000",
+      "regular_mw_long_full",
+      "bottoms",
+      null,
+      "The private security guards’ uniform cargo trousers",
+      [
+        "cargo",
+        "cargos",
+        "cargo pants",
+        "trousers",
+        "pants"
+      ]
+    ],
+    "cap": [
+      "Security guard cap",
+      "hatcapcasual_%s_001",
+      "regular_ws00_full",
+      "hats",
+      "hats",
+      "The private security guards’ plain baseball cap",
+      [
+        "cap",
+        "baseball cap",
+        "hat"
+      ]
+    ],
+    "belt": [
+      "Duty belt",
+      "beltattachmentpolice_%s_000",
+      "regular_ws00_full",
+      "other",
+      null,
+      "The duty belt security guards wear, Lucia’s model of Jason’s Police duty belt (03b49e0f)",
+      [
+        "duty belt",
+        "police belt",
+        "belt",
+        "police"
+      ]
+    ]
+  }
+}

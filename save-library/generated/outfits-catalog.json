@@ -1,0 +1,64 @@
+{
+  "module": "outfits",
+  "feature": "outfits",
+  "consts": {
+    "ENTRIES": {
+      "count": 2
+    },
+    "ENTRY_KEYS": {
+      "count": 11
+    },
+    "FEATURE": "outfits",
+    "GEAR": {
+      "count": 5
+    },
+    "HIDDEN": "a1205245",
+    "ITEM_HEADROOM": "0000012c",
+    "ITEM_LIMIT": "00000fff",
+    "ITEM_MAX": "00001574",
+    "K_OUTFITS": "$0x05d6ce7c",
+    "K_PLAYERS": "$0x32fe6867",
+    "LABEL_NAMES": {
+      "count": 69
+    },
+    "LISTED": {
+      "count": 10
+    },
+    "NAME": {
+      "count": 2
+    },
+    "NTH": {
+      "count": 2
+    },
+    "ORDER": {
+      "count": 2
+    },
+    "OUTFIT_LABEL": "cbe62f7c",
+    "OUTFIT_ORDER": {
+      "count": 11
+    },
+    "OWNED_ONLY": {
+      "count": 9
+    },
+    "RETIRED": {
+      "count": 1
+    },
+    "SEC": "9653b39d",
+    "SLOTS": {
+      "count": 31
+    },
+    "TRUNK_SLOT": "31ef8d0c"
+  },
+  "sample_live_keys": [
+    "feature",
+    "characters",
+    "types",
+    "slots",
+    "limit",
+    "itemLimit",
+    "itemMax",
+    "itemSeen",
+    "itemHeadroom",
+    "risk"
+  ]
+}

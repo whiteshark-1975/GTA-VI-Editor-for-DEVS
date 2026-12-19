@@ -1,0 +1,1694 @@
+{
+  "source": "notes/reference/unique-vehicles.md",
+  "count": 281,
+  "named": 281,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "35b11e27",
+      "internal": "vehiclepreset_cheetah2_excon_artpuzzle_preset1",
+      "label": "`cheetah2_excon_artpuzzle_preset1`",
+      "grade": "`cheetah2`"
+    },
+    {
+      "hash": "255b1ccd",
+      "internal": "vehiclepreset_phantom3_unique_ambrosia_election_preset1",
+      "label": "`phantom3_unique_ambrosia_election_preset1`",
+      "grade": "`phantom3`"
+    },
+    {
+      "hash": "dce8433f",
+      "internal": "vehiclepreset_yougaxl_amb_fortflaccid_preset1",
+      "label": "`yougaxl_amb_fortflaccid_preset1`",
+      "grade": "`yougaxl`"
+    },
+    {
+      "hash": "a703f269",
+      "internal": "vehiclepreset_blista2_excon_streetart_preset1",
+      "label": "`blista2_excon_streetart_preset1`",
+      "grade": "`blista2`"
+    },
+    {
+      "hash": "037446ba",
+      "internal": "vehiclepreset_dorado_unique_ambrosia_election_preset1",
+      "label": "`dorado_unique_ambrosia_election_preset1`",
+      "grade": "`dorado`"
+    },
+    {
+      "hash": "d0a2e0e5",
+      "internal": "vehiclepreset_bison1800_police_excon_rarevehicles_preset1",
+      "label": "`bison1800_police_excon_rarevehicles_preset1`",
+      "grade": "`bison1800`"
+    },
+    {
+      "hash": "568917c0",
+      "internal": "vehiclepreset_torlan_unique_waningsands_gold_preset1",
+      "label": "`torlan_unique_waningsands_gold_preset1`",
+      "grade": "`torlan`"
+    },
+    {
+      "hash": "b28a4ecb",
+      "internal": "vehiclepreset_dominatorclassic_unique_bayside_parkinglot_preset1",
+      "label": "`dominatorclassic_unique_bayside_parkinglot_preset1`",
+      "grade": "`dominatorclassic`"
+    },
+    {
+      "hash": "2ae05daa",
+      "internal": "vehiclepreset_thrax_char_andrewnode_preset1",
+      "label": "`thrax_char_andrewnode_preset1`",
+      "grade": "`thrax`"
+    },
+    {
+      "hash": "2a62bcd3",
+      "internal": "vehiclepreset_stallion_ambrosiaraces_preset3",
+      "label": "`stallion_ambrosiaraces_preset3`",
+      "grade": "`stallion`"
+    },
+    {
+      "hash": "ec0dafbb",
+      "internal": "vehiclepreset_declasse500_excon_applefarm_preset1",
+      "label": "`declasse500_excon_applefarm_preset1`",
+      "grade": "`declasse500`"
+    },
+    {
+      "hash": "770c2153",
+      "internal": "vehiclepreset_volatus_unique_airport_bluecamo_preset1",
+      "label": "`volatus_unique_airport_bluecamo_preset1`",
+      "grade": "`volatus`"
+    },
+    {
+      "hash": "4c7a1b5c",
+      "internal": "vehiclepreset_sanchez_csc_stuntpromoter_preset1",
+      "label": "`sanchez_csc_stuntpromoter_preset1`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "711b5b31",
+      "internal": "vehiclepreset_sandking_4dr_csc_papaaudacity_stadiumjump_preset1",
+      "label": "`sandking_4dr_csc_papaaudacity_stadiumjump_preset1`",
+      "grade": "`sandking_4dr`"
+    },
+    {
+      "hash": "045e00fa",
+      "internal": "vehiclepreset_supervolito_unique_tequesta_whiteandred_preset1",
+      "label": "`supervolito_unique_tequesta_whiteandred_preset1`",
+      "grade": "`supervolito`"
+    },
+    {
+      "hash": "0e5cef56",
+      "internal": "vehiclepreset_transgressor_excon_projectcars_preset1",
+      "label": "`transgressor_excon_projectcars_preset1`",
+      "grade": "`transgressor`"
+    },
+    {
+      "hash": "8c15816f",
+      "internal": "vehiclepreset_blazer4_unique_pink_preset1",
+      "label": "`blazer4_unique_pink_preset1`",
+      "grade": "`blazer4`"
+    },
+    {
+      "hash": "3f707695",
+      "internal": "vehiclepreset_cypher_unique_resto_preset1",
+      "label": "`cypher_unique_resto_preset1`",
+      "grade": "`cypher`"
+    },
+    {
+      "hash": "d4e77e1f",
+      "internal": "vehiclepreset_picador_unique_ambrosia_racecar_preset1",
+      "label": "`picador_unique_ambrosia_racecar_preset1`",
+      "grade": "`picador`"
+    },
+    {
+      "hash": "9f0fc47c",
+      "internal": "vehiclepreset_bobcatxl_discoverable_sos_preset1",
+      "label": "`bobcatxl_discoverable_sos_preset1`",
+      "grade": "`bobcatxl`"
+    },
+    {
+      "hash": "eeb29300",
+      "internal": "vehiclepreset_chino_excon_rarevehicles_preset1",
+      "label": "`chino_excon_rarevehicles_preset1`",
+      "grade": "`chino`"
+    },
+    {
+      "hash": "10c74479",
+      "internal": "vehiclepreset_bandito_unique_gellhorn_patriot_preset1",
+      "label": "`bandito_unique_gellhorn_patriot_preset1`",
+      "grade": "`bandito`"
+    },
+    {
+      "hash": "421c7c91",
+      "internal": "vehiclepreset_marshall_excon_beercar_preset1",
+      "label": "`marshall_excon_beercar_preset1`",
+      "grade": "`marshall`"
+    },
+    {
+      "hash": "36e73a73",
+      "internal": "vehiclepreset_yosemite1500_unique_portgellhorn_lifted_preset1",
+      "label": "`yosemite1500_unique_portgellhorn_lifted_preset1`",
+      "grade": "`yosemite1500`"
+    },
+    {
+      "hash": "1e6617ad",
+      "internal": "vehiclepreset_sanchez_activity_stuntjump_berserker_preset1",
+      "label": "`sanchez_activity_stuntjump_berserker_preset1`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "537ee853",
+      "internal": "vehiclepreset_furia_unique_rialtoislands_leopard_preset1",
+      "label": "`furia_unique_rialtoislands_leopard_preset1`",
+      "grade": "`furia`"
+    },
+    {
+      "hash": "21de78c4",
+      "internal": "vehiclepreset_airgator_unique_patriotichunter_preset1",
+      "label": "`airgator_unique_patriotichunter_preset1`",
+      "grade": "`airgator`"
+    },
+    {
+      "hash": "0e48c701",
+      "internal": "vehiclepreset_baller8_unique_washingtonbeach_black_preset1",
+      "label": "`baller8_unique_washingtonbeach_black_preset1`",
+      "grade": "`baller8`"
+    },
+    {
+      "hash": "10ae2625",
+      "internal": "vehiclepreset_mallard_knifefight_blackdragon_preset2",
+      "label": "`mallard_knifefight_blackdragon_preset2`",
+      "grade": "`mallard`"
+    },
+    {
+      "hash": "5ba71c65",
+      "internal": "vehiclepreset_maverick_stunts_underthebridge_preset2",
+      "label": "`maverick_stunts_underthebridge_preset2`",
+      "grade": "`maverick`"
+    },
+    {
+      "hash": "13bbf564",
+      "internal": "vehiclepreset_kamacho_cmp_polilla_safehouse_preset1",
+      "label": "`kamacho_cmp_polilla_safehouse_preset1`",
+      "grade": "`kamacho`"
+    },
+    {
+      "hash": "632f5612",
+      "internal": "vehiclepreset_emerus_excon_cargo_preset1",
+      "label": "`emerus_excon_cargo_preset1`",
+      "grade": "`emerus`"
+    },
+    {
+      "hash": "2ef0fa20",
+      "internal": "vehiclepreset_phoenix_mis_carcollateral_preset2",
+      "label": "`phoenix_mis_carcollateral_preset2`",
+      "grade": "`phoenix`"
+    },
+    {
+      "hash": "7b889598",
+      "internal": "vehiclepreset_mallard_unique_grassrivers_coolsmallplane_preset1",
+      "label": "`mallard_unique_grassrivers_coolsmallplane_preset1`",
+      "grade": "`mallard`"
+    },
+    {
+      "hash": "b8530947",
+      "internal": "vehiclepreset_sovereign107_amb_fireman_preset1",
+      "label": "`sovereign107_amb_fireman_preset1`",
+      "grade": "`sovereign107`"
+    },
+    {
+      "hash": "e1ff54ec",
+      "internal": "vehiclepreset_bandito_excon_rarevehicles_preset1",
+      "label": "`bandito_excon_rarevehicles_preset1`",
+      "grade": "`bandito`"
+    },
+    {
+      "hash": "4c1ed648",
+      "internal": "vehiclepreset_phoenix_mis_cmp_chopshop_preset1",
+      "label": "`phoenix_mis_cmp_chopshop_preset1`",
+      "grade": "`phoenix`"
+    },
+    {
+      "hash": "8300a562",
+      "internal": "vehiclepreset_jugular_excon_rarevehicles_preset1",
+      "label": "`jugular_excon_rarevehicles_preset1`",
+      "grade": "`jugular`"
+    },
+    {
+      "hash": "a1613b42",
+      "internal": "vehiclepreset_penumbraff_unique_ambrosia_racecar_preset1",
+      "label": "`penumbraff_unique_ambrosia_racecar_preset1`",
+      "grade": "`penumbraff`"
+    },
+    {
+      "hash": "c5c83d4d",
+      "internal": "vehiclepreset_walton_unique_donk_preset1",
+      "label": "`walton_unique_donk_preset1`",
+      "grade": "`walton`"
+    },
+    {
+      "hash": "45cac0f8",
+      "internal": "vehiclepreset_seasparrow_unique_swamp_preset1",
+      "label": "`seasparrow_unique_swamp_preset1`",
+      "grade": "`seasparrow`"
+    },
+    {
+      "hash": "cb3a9fd8",
+      "internal": "vehiclepreset_cavalcade3_unique_peacockbay_bootybang_preset1",
+      "label": "`cavalcade3_unique_peacockbay_bootybang_preset1`",
+      "grade": "`cavalcade3`"
+    },
+    {
+      "hash": "e4a8586c",
+      "internal": "vehiclepreset_nimbus_amb_bootybang_preset1",
+      "label": "`nimbus_amb_bootybang_preset1`",
+      "grade": "`nimbus`"
+    },
+    {
+      "hash": "018cb956",
+      "internal": "vehiclepreset_fcr_unique_airport_goldenwheels_preset1",
+      "label": "`fcr_unique_airport_goldenwheels_preset1`",
+      "grade": "`fcr`"
+    },
+    {
+      "hash": "1655a778",
+      "internal": "vehiclepreset_deviant_excon_projectcars_preset1",
+      "label": "`deviant_excon_projectcars_preset1`",
+      "grade": "`deviant`"
+    },
+    {
+      "hash": "a3c0b63c",
+      "internal": "vehiclepreset_windsor2_cmp_san4san_rec_studio_preset1",
+      "label": "`windsor2_cmp_san4san_rec_studio_preset1`",
+      "grade": "`windsor2`"
+    },
+    {
+      "hash": "0f51f064",
+      "internal": "vehiclepreset_rebel_excon_hunting_preset1",
+      "label": "`rebel_excon_hunting_preset1`",
+      "grade": "`rebel`"
+    },
+    {
+      "hash": "534c361a",
+      "internal": "vehiclepreset_golfcarthotrod_unique_waningsands_flames_preset1",
+      "label": "`golfcarthotrod_unique_waningsands_flames_preset1`",
+      "grade": "`golfcarthotrod`"
+    },
+    {
+      "hash": "4ebcb975",
+      "internal": "vehiclepreset_declasse500_unique_leonardcounty_twotone_preset1",
+      "label": "`declasse500_unique_leonardcounty_twotone_preset1`",
+      "grade": "`declasse500`"
+    },
+    {
+      "hash": "2f6c8b92",
+      "internal": "vehiclepreset_growler_amb_pinkypink_preset1",
+      "label": "`growler_amb_pinkypink_preset1`",
+      "grade": "`growler`"
+    },
+    {
+      "hash": "7eeb6ce1",
+      "internal": "vehiclepreset_burrito_excon_bugstars_preset1",
+      "label": "`burrito_excon_bugstars_preset1`",
+      "grade": "`burrito`"
+    },
+    {
+      "hash": "e95c6021",
+      "internal": "vehiclepreset_gauntlet5_excon_shippingcontainer_preset1",
+      "label": "`gauntlet5_excon_shippingcontainer_preset1`",
+      "grade": "`gauntlet5`"
+    },
+    {
+      "hash": "9129d639",
+      "internal": "vehiclepreset_cypher_unique_crosstown_statusauto_preset1",
+      "label": "`cypher_unique_crosstown_statusauto_preset1`",
+      "grade": "`cypher`"
+    },
+    {
+      "hash": "4c11961c",
+      "internal": "vehiclepreset_alvinov1_unique_rialtoislands_polishedmetal_preset1",
+      "label": "`alvinov1_unique_rialtoislands_polishedmetal_preset1`",
+      "grade": "`alvinov1`"
+    },
+    {
+      "hash": "3a637067",
+      "internal": "vehiclepreset_rebel_excon_bustedcheater_preset1",
+      "label": "`rebel_excon_bustedcheater_preset1`",
+      "grade": "`rebel`"
+    },
+    {
+      "hash": "56cefbb3",
+      "internal": "vehiclepreset_cometretro_unique_capri_musician_preset1",
+      "label": "`cometretro_unique_capri_musician_preset1`",
+      "grade": "`cometretro`"
+    },
+    {
+      "hash": "9daf7626",
+      "internal": "vehiclepreset_picador_excon_abandoned_trainyard_preset1",
+      "label": "`picador_excon_abandoned_trainyard_preset1`",
+      "grade": "`picador`"
+    },
+    {
+      "hash": "6d2f22dc",
+      "internal": "vehiclepreset_caddy_unique_swamp_preset1",
+      "label": "`caddy_unique_swamp_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "ca7bc3d0",
+      "internal": "vehiclepreset_scorcher_unique_portgellhorn_candypaint_preset1",
+      "label": "`scorcher_unique_portgellhorn_candypaint_preset1`",
+      "grade": "`scorcher`"
+    },
+    {
+      "hash": "3f82b740",
+      "internal": "vehiclepreset_caddy2_unique_portgellhorn_candypaint_preset1",
+      "label": "`caddy2_unique_portgellhorn_candypaint_preset1`",
+      "grade": "`caddy2`"
+    },
+    {
+      "hash": "d7c5bf8c",
+      "internal": "vehiclepreset_caddy_csc_mlm_initiation_preset1",
+      "label": "`caddy_csc_mlm_initiation_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "46f03f68",
+      "internal": "vehiclepreset_shamal_unique_reward_preset1",
+      "label": "`shamal_unique_reward_preset1`",
+      "grade": "`shamal`"
+    },
+    {
+      "hash": "79d10781",
+      "internal": "vehiclepreset_manana_excon_sidewalkshooting_preset1",
+      "label": "`manana_excon_sidewalkshooting_preset1`",
+      "grade": "`manana`"
+    },
+    {
+      "hash": "bf432176",
+      "internal": "vehiclepreset_elegy_unique_sb45_intcon3_preset1",
+      "label": "`elegy_unique_sb45_intcon3_preset1`",
+      "grade": "`elegy`"
+    },
+    {
+      "hash": "6229af54",
+      "internal": "vehiclepreset_toros_cmp_san4san_drug_house_preset1",
+      "label": "`toros_cmp_san4san_drug_house_preset1`",
+      "grade": "`toros`"
+    },
+    {
+      "hash": "a2af9359",
+      "internal": "vehiclepreset_chino_cmp_guardia_boatyard_preset1",
+      "label": "`chino_cmp_guardia_boatyard_preset1`",
+      "grade": "`chino`"
+    },
+    {
+      "hash": "a6678999",
+      "internal": "vehiclepreset_boxville_unique_grassrivers_cherrypopper_preset1",
+      "label": "`boxville_unique_grassrivers_cherrypopper_preset1`",
+      "grade": "`boxville`"
+    },
+    {
+      "hash": "8a5430cf",
+      "internal": "vehiclepreset_rebel_ambrosiaraces_preset1",
+      "label": "`rebel_ambrosiaraces_preset1`",
+      "grade": "`rebel`"
+    },
+    {
+      "hash": "7b053f0a",
+      "internal": "vehiclepreset_blazer4_unique_watsonbay_shinyatv_preset1",
+      "label": "`blazer4_unique_watsonbay_shinyatv_preset1`",
+      "grade": "`blazer4`"
+    },
+    {
+      "hash": "a83da106",
+      "internal": "vehiclepreset_yougaxl_excon_circlesofhell_preset1",
+      "label": "`yougaxl_excon_circlesofhell_preset1`",
+      "grade": "`yougaxl`"
+    },
+    {
+      "hash": "f13a3748",
+      "internal": "vehiclepreset_ganado_amb_vintagegarage_preset1",
+      "label": "`ganado_amb_vintagegarage_preset1`",
+      "grade": "`ganado`"
+    },
+    {
+      "hash": "5cc52481",
+      "internal": "vehiclepreset_cometretro_excon_rarevehicles_preset1",
+      "label": "`cometretro_excon_rarevehicles_preset1`",
+      "grade": "`cometretro`"
+    },
+    {
+      "hash": "5146cde3",
+      "internal": "vehiclepreset_lurepredator_unique_policespecial_preset1",
+      "label": "`lurepredator_unique_policespecial_preset1`",
+      "grade": "`lurepredator`"
+    },
+    {
+      "hash": "1b5129ee",
+      "internal": "vehiclepreset_gauntlet4_excon_mascotmystery_preset1",
+      "label": "`gauntlet4_excon_mascotmystery_preset1`",
+      "grade": "`gauntlet4`"
+    },
+    {
+      "hash": "9fbb8d0f",
+      "internal": "vehiclepreset_devanity_unique_flamingo_house_preset1",
+      "label": "`devanity_unique_flamingo_house_preset1`",
+      "grade": "`devanity`"
+    },
+    {
+      "hash": "c67f51f8",
+      "internal": "vehiclepreset_akane_unique_keylento_cousincarlo_preset1",
+      "label": "`akane_unique_keylento_cousincarlo_preset1`",
+      "grade": "`akane`"
+    },
+    {
+      "hash": "61b99994",
+      "internal": "vehiclepreset_double_unique_laperle_sound4sound_preset1",
+      "label": "`double_unique_laperle_sound4sound_preset1`",
+      "grade": "`double`"
+    },
+    {
+      "hash": "006160b4",
+      "internal": "vehiclepreset_hermes_excon_shippingcontainer_preset1",
+      "label": "`hermes_excon_shippingcontainer_preset1`",
+      "grade": "`hermes`"
+    },
+    {
+      "hash": "46d98aa4",
+      "internal": "vehiclepreset_nightblade2_amb_greencustom_preset1",
+      "label": "`nightblade2_amb_greencustom_preset1`",
+      "grade": "`nightblade2`"
+    },
+    {
+      "hash": "2c01994c",
+      "internal": "vehiclepreset_sandkingxt_cmp_ind_weed_grow_preset1",
+      "label": "`sandkingxt_cmp_ind_weed_grow_preset1`",
+      "grade": "`sandkingxt`"
+    },
+    {
+      "hash": "9d2d2556",
+      "internal": "vehiclepreset_vitello_unique_rialtoislands_celebrity_preset1",
+      "label": "`vitello_unique_rialtoislands_celebrity_preset1`",
+      "grade": "`vitello`"
+    },
+    {
+      "hash": "f55db7a2",
+      "internal": "vehiclepreset_dominator7_unique_kellycounty_racecar_preset1",
+      "label": "`dominator7_unique_kellycounty_racecar_preset1`",
+      "grade": "`dominator7`"
+    },
+    {
+      "hash": "9ba7d70c",
+      "internal": "vehiclepreset_gauntlet4_cmp_finalchapter_carwash_preset1",
+      "label": "`gauntlet4_cmp_finalchapter_carwash_preset1`",
+      "grade": "`gauntlet4`"
+    },
+    {
+      "hash": "837e43b6",
+      "internal": "vehiclepreset_jubilee_unique_leaflinks_bronze_preset1",
+      "label": "`jubilee_unique_leaflinks_bronze_preset1`",
+      "grade": "`jubilee`"
+    },
+    {
+      "hash": "8f842006",
+      "internal": "vehiclepreset_zombieb_unique_lummoxcounty_thicktires_preset1",
+      "label": "`zombieb_unique_lummoxcounty_thicktires_preset1`",
+      "grade": "`zombieb`"
+    },
+    {
+      "hash": "eb5090fa",
+      "internal": "vehiclepreset_chavosxs_unique_diydesigner_preset1",
+      "label": "`chavosxs_unique_diydesigner_preset1`",
+      "grade": "`chavosxs`"
+    },
+    {
+      "hash": "7ec36336",
+      "internal": "vehiclepreset_fcr_mis_club_scuffle_preset1",
+      "label": "`fcr_mis_club_scuffle_preset1`",
+      "grade": "`fcr`"
+    },
+    {
+      "hash": "094d3020",
+      "internal": "vehiclepreset_italirsx_unique_vi_05b_garage_preset1",
+      "label": "`italirsx_unique_vi_05b_garage_preset1`",
+      "grade": "`italirsx`"
+    },
+    {
+      "hash": "9bf8f077",
+      "internal": "vehiclepreset_mobilityscooter_unique_donk_preset1",
+      "label": "`mobilityscooter_unique_donk_preset1`",
+      "grade": "`mobilityscooter`"
+    },
+    {
+      "hash": "16238411",
+      "internal": "vehiclepreset_caddy_unique_donk_preset1",
+      "label": "`caddy_unique_donk_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "c83e9fc3",
+      "internal": "vehiclepreset_verus_unique_donk_preset1",
+      "label": "`verus_unique_donk_preset1`",
+      "grade": "`verus`"
+    },
+    {
+      "hash": "d8fb92df",
+      "internal": "vehiclepreset_dibnah_unique_arty_preset1",
+      "label": "`dibnah_unique_arty_preset1`",
+      "grade": "`dibnah`"
+    },
+    {
+      "hash": "3f2a0cf3",
+      "internal": "vehiclepreset_airgator_excon_researchoutpost_preset1",
+      "label": "`airgator_excon_researchoutpost_preset1`",
+      "grade": "`airgator`"
+    },
+    {
+      "hash": "7f7dc726",
+      "internal": "vehiclepreset_furia_ie_mistakenvalet_preset1",
+      "label": "`furia_ie_mistakenvalet_preset1`",
+      "grade": "`furia`"
+    },
+    {
+      "hash": "eb73d48f",
+      "internal": "vehiclepreset_volatus_unique_downtown_leonidapoint_preset1",
+      "label": "`volatus_unique_downtown_leonidapoint_preset1`",
+      "grade": "`volatus`"
+    },
+    {
+      "hash": "c1642d0e",
+      "internal": "vehiclepreset_elegy_unique_kellycounty_driftcar_preset1",
+      "label": "`elegy_unique_kellycounty_driftcar_preset1`",
+      "grade": "`elegy`"
+    },
+    {
+      "hash": "fef736ed",
+      "internal": "vehiclepreset_banshee_unique_hamlet_liftedracecar_preset1",
+      "label": "`banshee_unique_hamlet_liftedracecar_preset1`",
+      "grade": "`banshee`"
+    },
+    {
+      "hash": "70df9e28",
+      "internal": "vehiclepreset_devanity_excon_farmhousegarage_preset1",
+      "label": "`devanity_excon_farmhousegarage_preset1`",
+      "grade": "`devanity`"
+    },
+    {
+      "hash": "faba755b",
+      "internal": "vehiclepreset_gauntlet5_unique_grayson_rustedout_preset1",
+      "label": "`gauntlet5_unique_grayson_rustedout_preset1`",
+      "grade": "`gauntlet5`"
+    },
+    {
+      "hash": "298d53dc",
+      "internal": "vehiclepreset_hustler_unique_keylento_custom_preset1",
+      "label": "`hustler_unique_keylento_custom_preset1`",
+      "grade": "`hustler`"
+    },
+    {
+      "hash": "312775e1",
+      "internal": "vehiclepreset_journey_unique_watsonbay_rustyrv_preset1",
+      "label": "`journey_unique_watsonbay_rustyrv_preset1`",
+      "grade": "`journey`"
+    },
+    {
+      "hash": "6f1efbd7",
+      "internal": "vehiclepreset_marshall_unique_portgellhorn_olsonpaperco_preset1",
+      "label": "`marshall_unique_portgellhorn_olsonpaperco_preset1`",
+      "grade": "`marshall`"
+    },
+    {
+      "hash": "2f046a07",
+      "internal": "vehiclepreset_sovereign107_unique_kellycounty_whiteandturquoise_preset1",
+      "label": "`sovereign107_unique_kellycounty_whiteandturquoise_preset1`",
+      "grade": "`sovereign107`"
+    },
+    {
+      "hash": "8749544a",
+      "internal": "vehiclepreset_yougaxl_unique_millport_strippedcar_preset1",
+      "label": "`yougaxl_unique_millport_strippedcar_preset1`",
+      "grade": "`yougaxl`"
+    },
+    {
+      "hash": "0dcae5d1",
+      "internal": "vehiclepreset_schutzen_mis_club_viral_video_preset2",
+      "label": "`schutzen_mis_club_viral_video_preset2`",
+      "grade": "`schutzen`"
+    },
+    {
+      "hash": "b5fbda3e",
+      "internal": "vehiclepreset_yougaxl_excon_sexylady_preset1",
+      "label": "`yougaxl_excon_sexylady_preset1`",
+      "grade": "`yougaxl`"
+    },
+    {
+      "hash": "3bc3e9f7",
+      "internal": "vehiclepreset_stallion_excon_prisontunnel_preset1",
+      "label": "`stallion_excon_prisontunnel_preset1`",
+      "grade": "`stallion`"
+    },
+    {
+      "hash": "fd08fdf5",
+      "internal": "vehiclepreset_zombieb_unique_ambrosia_allgreen_preset1",
+      "label": "`zombieb_unique_ambrosia_allgreen_preset1`",
+      "grade": "`zombieb`"
+    },
+    {
+      "hash": "6e42f79b",
+      "internal": "vehiclepreset_lectro_amb_gasgarage_preset1",
+      "label": "`lectro_amb_gasgarage_preset1`",
+      "grade": "`lectro`"
+    },
+    {
+      "hash": "a6dcc57b",
+      "internal": "vehiclepreset_mambagt_excon_projectcars_preset1",
+      "label": "`mambagt_excon_projectcars_preset1`",
+      "grade": "`mambagt`"
+    },
+    {
+      "hash": "230ecc8d",
+      "internal": "vehiclepreset_coquette4_excon_police_capri_preset1",
+      "label": "`coquette4_excon_police_capri_preset1`",
+      "grade": "`coquette4`"
+    },
+    {
+      "hash": "38db3490",
+      "internal": "vehiclepreset_journey_unique_watsonbay_swingerrv_preset1",
+      "label": "`journey_unique_watsonbay_swingerrv_preset1`",
+      "grade": "`journey`"
+    },
+    {
+      "hash": "9789190a",
+      "internal": "vehiclepreset_dubsta_unique_rialtoislands_red_preset1",
+      "label": "`dubsta_unique_rialtoislands_red_preset1`",
+      "grade": "`dubsta`"
+    },
+    {
+      "hash": "483cd1d0",
+      "internal": "vehiclepreset_avarus_ie_final_chapter_biker_procession",
+      "label": "`avarus_ie_final_chapter_biker_procession`",
+      "grade": "`avarus`"
+    },
+    {
+      "hash": "ae2f6d34",
+      "internal": "vehiclepreset_reclaimerclassic_excon_giantfish_preset1",
+      "label": "`reclaimerclassic_excon_giantfish_preset1`",
+      "grade": "`reclaimerclassic`"
+    },
+    {
+      "hash": "c36803f9",
+      "internal": "vehiclepreset_dominator_cmp_kolt_abandoned_hotel_preset1",
+      "label": "`dominator_cmp_kolt_abandoned_hotel_preset1`",
+      "grade": "`dominator`"
+    },
+    {
+      "hash": "c4513279",
+      "internal": "vehiclepreset_bobcatxl_unique_capri_flamingo_preset1",
+      "label": "`bobcatxl_unique_capri_flamingo_preset1`",
+      "grade": "`bobcatxl`"
+    },
+    {
+      "hash": "0bd5f6b7",
+      "internal": "vehiclepreset_enduro_unique_grassrivers_offroadmotorcycle_preset1",
+      "label": "`enduro_unique_grassrivers_offroadmotorcycle_preset1`",
+      "grade": "`enduro`"
+    },
+    {
+      "hash": "f8b13f4b",
+      "internal": "vehiclepreset_woodland_unique_keylento_hippy_preset1",
+      "label": "`woodland_unique_keylento_hippy_preset1`",
+      "grade": "`woodland`"
+    },
+    {
+      "hash": "a80211b2",
+      "internal": "vehiclepreset_rancher_excon_psychedelic_preset1",
+      "label": "`rancher_excon_psychedelic_preset1`",
+      "grade": "`rancher`"
+    },
+    {
+      "hash": "0ddac988",
+      "internal": "vehiclepreset_dubsta_css_survivalcompound_preset1",
+      "label": "`dubsta_css_survivalcompound_preset1`",
+      "grade": "`dubsta`"
+    },
+    {
+      "hash": "a01e3b91",
+      "internal": "vehiclepreset_walton_excon_giantpeachcar_preset1",
+      "label": "`walton_excon_giantpeachcar_preset1`",
+      "grade": "`walton`"
+    },
+    {
+      "hash": "d693412e",
+      "internal": "vehiclepreset_bison900_unique_grassrivers_gatorshacktruck_preset1",
+      "label": "`bison900_unique_grassrivers_gatorshacktruck_preset1`",
+      "grade": "`bison900`"
+    },
+    {
+      "hash": "1fb5686c",
+      "internal": "vehiclepreset_comet7_excon_motel_salton_preset1",
+      "label": "`comet7_excon_motel_salton_preset1`",
+      "grade": "`comet7`"
+    },
+    {
+      "hash": "f3939953",
+      "internal": "vehiclepreset_grouse_ambrosiaraces_preset1",
+      "label": "`grouse_ambrosiaraces_preset1`",
+      "grade": "`grouse`"
+    },
+    {
+      "hash": "e1a4f886",
+      "internal": "vehiclepreset_cruiser_excon_ghostbike_preset1",
+      "label": "`cruiser_excon_ghostbike_preset1`",
+      "grade": "`cruiser`"
+    },
+    {
+      "hash": "b275fd85",
+      "internal": "vehiclepreset_parkland_excon_halloweenhouse_preset1",
+      "label": "`parkland_excon_halloweenhouse_preset1`",
+      "grade": "`parkland`"
+    },
+    {
+      "hash": "80255e69",
+      "internal": "vehiclepreset_dubsta_unique_rialtoislands_goldenwheels_preset1",
+      "label": "`dubsta_unique_rialtoislands_goldenwheels_preset1`",
+      "grade": "`dubsta`"
+    },
+    {
+      "hash": "b7c942f8",
+      "internal": "vehiclepreset_windsor2_amb_fabulouslypink_preset1",
+      "label": "`windsor2_amb_fabulouslypink_preset1`",
+      "grade": "`windsor2`"
+    },
+    {
+      "hash": "cd3a5d4b",
+      "internal": "vehiclepreset_erode_unique_portgellhorn_bluewheels_preset1",
+      "label": "`erode_unique_portgellhorn_bluewheels_preset1`",
+      "grade": "`erode`"
+    },
+    {
+      "hash": "735ec08d",
+      "internal": "vehiclepreset_caddy_unique_bling_preset1",
+      "label": "`caddy_unique_bling_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "fd0d78a2",
+      "internal": "vehiclepreset_zion2_unique_belville_pink_preset1",
+      "label": "`zion2_unique_belville_pink_preset1`",
+      "grade": "`zion2`"
+    },
+    {
+      "hash": "969dfe31",
+      "internal": "vehiclepreset_infernus2_excon_rarevehicles_preset1",
+      "label": "`infernus2_excon_rarevehicles_preset1`",
+      "grade": "`infernus2`"
+    },
+    {
+      "hash": "55d2367e",
+      "internal": "vehiclepreset_tempesta_amb_stolenbling_preset1",
+      "label": "`tempesta_amb_stolenbling_preset1`",
+      "grade": "`tempesta`"
+    },
+    {
+      "hash": "a8afbecf",
+      "internal": "vehiclepreset_windsor2_unique_blackandgold_preset1",
+      "label": "`windsor2_unique_blackandgold_preset1`",
+      "grade": "`windsor2`"
+    },
+    {
+      "hash": "130f3f5a",
+      "internal": "vehiclepreset_slamvan_excon_rarevehicles_preset1",
+      "label": "`slamvan_excon_rarevehicles_preset1`",
+      "grade": "`slamvan`"
+    },
+    {
+      "hash": "619d1f5c",
+      "internal": "vehiclepreset_walton_ambrosiaraces_preset3",
+      "label": "`walton_ambrosiaraces_preset3`",
+      "grade": "`walton`"
+    },
+    {
+      "hash": "8367f319",
+      "internal": "vehiclepreset_kamacho_cmp_criminal_weaponsexport_preset1",
+      "label": "`kamacho_cmp_criminal_weaponsexport_preset1`",
+      "grade": "`kamacho`"
+    },
+    {
+      "hash": "46dfa44f",
+      "internal": "vehiclepreset_avarus_unique_millport_strippedcar_preset1",
+      "label": "`avarus_unique_millport_strippedcar_preset1`",
+      "grade": "`avarus`"
+    },
+    {
+      "hash": "7e7c4236",
+      "internal": "vehiclepreset_rhode_ambrosiaelection_preset1",
+      "label": "`rhode_ambrosiaelection_preset1`",
+      "grade": "`rhode`"
+    },
+    {
+      "hash": "836ba642",
+      "internal": "vehiclepreset_sanchez_csc_drt_cnvy_preset1",
+      "label": "`sanchez_csc_drt_cnvy_preset1`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "ac584927",
+      "internal": "vehiclepreset_sungrazer_excon_bigsugarmystery_preset1",
+      "label": "`sungrazer_excon_bigsugarmystery_preset1`",
+      "grade": "`sungrazer`"
+    },
+    {
+      "hash": "92772724",
+      "internal": "vehiclepreset_emerus_amb_exotic_cars_preset1",
+      "label": "`emerus_amb_exotic_cars_preset1`",
+      "grade": "`emerus`"
+    },
+    {
+      "hash": "37b4d614",
+      "internal": "vehiclepreset_growler_unique_southbeach_midlyf_preset1",
+      "label": "`growler_unique_southbeach_midlyf_preset1`",
+      "grade": "`growler`"
+    },
+    {
+      "hash": "c60d5f39",
+      "internal": "vehiclepreset_carbonrs_excon_hangingtree_preset1",
+      "label": "`carbonrs_excon_hangingtree_preset1`",
+      "grade": "`carbonrs`"
+    },
+    {
+      "hash": "af71f266",
+      "internal": "vehiclepreset_bmx_excon_abandoned_swimmingpool_preset1",
+      "label": "`bmx_excon_abandoned_swimmingpool_preset1`",
+      "grade": "`bmx`"
+    },
+    {
+      "hash": "044a4c13",
+      "internal": "vehiclepreset_mobilityscooter_unique_patriotic_reset1",
+      "label": "`mobilityscooter_unique_patriotic_reset1`",
+      "grade": "`mobilityscooter`"
+    },
+    {
+      "hash": "74d4c27a",
+      "internal": "vehiclepreset_youga2_excon_hippynftguy_preset1",
+      "label": "`youga2_excon_hippynftguy_preset1`",
+      "grade": "`youga2`"
+    },
+    {
+      "hash": "0816baf4",
+      "internal": "vehiclepreset_caracara4x4_unique_capri_jackals_preset1",
+      "label": "`caracara4x4_unique_capri_jackals_preset1`",
+      "grade": "`caracara4x4`"
+    },
+    {
+      "hash": "0b360851",
+      "internal": "vehiclepreset_sanchez_unique_leonardcounty_animalprint_preset1",
+      "label": "`sanchez_unique_leonardcounty_animalprint_preset1`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "de08b098",
+      "internal": "vehiclepreset_sfb1000_mis_club_heli_preset1",
+      "label": "`sfb1000_mis_club_heli_preset1`",
+      "grade": "`sfb1000`"
+    },
+    {
+      "hash": "36d6adbb",
+      "internal": "vehiclepreset_dominator7_unique_rockridge_blackwindows_preset1",
+      "label": "`dominator7_unique_rockridge_blackwindows_preset1`",
+      "grade": "`dominator7`"
+    },
+    {
+      "hash": "65ef5216",
+      "internal": "vehiclepreset_youga2_unique_watsonbay_campownervan_preset1",
+      "label": "`youga2_unique_watsonbay_campownervan_preset1`",
+      "grade": "`youga2`"
+    },
+    {
+      "hash": "7f3252b7",
+      "internal": "vehiclepreset_airgator_unique_kowaachobeespecial_preset1",
+      "label": "`airgator_unique_kowaachobeespecial_preset1`",
+      "grade": "`airgator`"
+    },
+    {
+      "hash": "3cb4ba66",
+      "internal": "vehiclepreset_mallard_mis_farmmonsterman_cropdusting_preset1",
+      "label": "`mallard_mis_farmmonsterman_cropdusting_preset1`",
+      "grade": "`mallard`"
+    },
+    {
+      "hash": "63a09d9a",
+      "internal": "vehiclepreset_polmav_unique_policespecial_preset1",
+      "label": "`polmav_unique_policespecial_preset1`",
+      "grade": "`polmav`"
+    },
+    {
+      "hash": "74fc6096",
+      "internal": "vehiclepreset_schafters_unique_tequesta_iridescentgreen_preset1",
+      "label": "`schafters_unique_tequesta_iridescentgreen_preset1`",
+      "grade": "`schafters`"
+    },
+    {
+      "hash": "2202e671",
+      "internal": "vehiclepreset_vitello_amb_exotic_cars_preset1",
+      "label": "`vitello_amb_exotic_cars_preset1`",
+      "grade": "`vitello`"
+    },
+    {
+      "hash": "03fe242c",
+      "internal": "vehiclepreset_outlaw_mudclubraces_preset3",
+      "label": "`outlaw_mudclubraces_preset3`",
+      "grade": "`outlaw`"
+    },
+    {
+      "hash": "712b218c",
+      "internal": "vehiclepreset_shamal_amb_lovefist_preset1",
+      "label": "`shamal_amb_lovefist_preset1`",
+      "grade": "`shamal`"
+    },
+    {
+      "hash": "1cbc0434",
+      "internal": "vehiclepreset_youga2_amb_lovefist_preset1",
+      "label": "`youga2_amb_lovefist_preset1`",
+      "grade": "`youga2`"
+    },
+    {
+      "hash": "0ecd7e0d",
+      "internal": "vehiclepreset_mobilityscooter_unique_lowrider_preset1",
+      "label": "`mobilityscooter_unique_lowrider_preset1`",
+      "grade": "`mobilityscooter`"
+    },
+    {
+      "hash": "c46acf92",
+      "internal": "vehiclepreset_caddy_unique_lowrider_preset1",
+      "label": "`caddy_unique_lowrider_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "1e5f29dd",
+      "internal": "vehiclepreset_toros_unique_leaflinks_golden_preset1",
+      "label": "`toros_unique_leaflinks_golden_preset1`",
+      "grade": "`toros`"
+    },
+    {
+      "hash": "87501c2a",
+      "internal": "vehiclepreset_cliffhanger_excon_rarevehicles_preset1",
+      "label": "`cliffhanger_excon_rarevehicles_preset1`",
+      "grade": "`cliffhanger`"
+    },
+    {
+      "hash": "7721af4b",
+      "internal": "vehiclepreset_zombieb_excon_substations_preset1",
+      "label": "`zombieb_excon_substations_preset1`",
+      "grade": "`zombieb`"
+    },
+    {
+      "hash": "79e2877b",
+      "internal": "vehiclepreset_vamos_excon_robbersmystery_preset1",
+      "label": "`vamos_excon_robbersmystery_preset1`",
+      "grade": "`vamos`"
+    },
+    {
+      "hash": "5c2da8fa",
+      "internal": "vehiclepreset_sanchez_excon_killerkaren_preset1",
+      "label": "`sanchez_excon_killerkaren_preset1`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "a1fa81f9",
+      "internal": "vehiclepreset_duster_unique_frogswater_colourful_preset1",
+      "label": "`duster_unique_frogswater_colourful_preset1`",
+      "grade": "`duster`"
+    },
+    {
+      "hash": "811407e3",
+      "internal": "vehiclepreset_avarus_excon_collectible_preset1",
+      "label": "`avarus_excon_collectible_preset1`",
+      "grade": "`avarus`"
+    },
+    {
+      "hash": "396e7a82",
+      "internal": "vehiclepreset_erode_excon_forestfigure_preset1",
+      "label": "`erode_excon_forestfigure_preset1`",
+      "grade": "`erode`"
+    },
+    {
+      "hash": "ec6dd54a",
+      "internal": "vehiclepreset_bmx_amb_paydaystoreroom_preset1",
+      "label": "`bmx_amb_paydaystoreroom_preset1`",
+      "grade": "`bmx`"
+    },
+    {
+      "hash": "e3229ce3",
+      "internal": "vehiclepreset_tempesta_unique_tequesta_iridescentgreen_preset1",
+      "label": "`tempesta_unique_tequesta_iridescentgreen_preset1`",
+      "grade": "`tempesta`"
+    },
+    {
+      "hash": "f631d500",
+      "internal": "vehiclepreset_avarus_front_bikerbar_preset1",
+      "label": "`avarus_front_bikerbar_preset1`",
+      "grade": "`avarus`"
+    },
+    {
+      "hash": "c7833a34",
+      "internal": "vehiclepreset_futo_unique_monster_preset1",
+      "label": "`futo_unique_monster_preset1`",
+      "grade": "`futo`"
+    },
+    {
+      "hash": "50883601",
+      "internal": "vehiclepreset_dibnah_unique_luxury_preset1",
+      "label": "`dibnah_unique_luxury_preset1`",
+      "grade": "`dibnah`"
+    },
+    {
+      "hash": "94c11633",
+      "internal": "vehiclepreset_sultan_workshop_rbshaw_preset3",
+      "label": "`sultan_workshop_rbshaw_preset3`",
+      "grade": "`sultan`"
+    },
+    {
+      "hash": "446e4517",
+      "internal": "vehiclepreset_yosemite_excon_rarevehicles_preset1",
+      "label": "`yosemite_excon_rarevehicles_preset1`",
+      "grade": "`yosemite`"
+    },
+    {
+      "hash": "abdc7b7b",
+      "internal": "vehiclepreset_bandito_unique_hamlet_patrioticbuggy_preset1",
+      "label": "`bandito_unique_hamlet_patrioticbuggy_preset1`",
+      "grade": "`bandito`"
+    },
+    {
+      "hash": "fff5c79a",
+      "internal": "vehiclepreset_rancher_mudclubraces_preset3",
+      "label": "`rancher_mudclubraces_preset3`",
+      "grade": "`rancher`"
+    },
+    {
+      "hash": "7bad172a",
+      "internal": "vehiclepreset_dominator7_unique_ambrosia_americanaracecar_preset1",
+      "label": "`dominator7_unique_ambrosia_americanaracecar_preset1`",
+      "grade": "`dominator7`"
+    },
+    {
+      "hash": "e083e71f",
+      "internal": "vehiclepreset_manchez_excon_bridgejump_fail_preset1",
+      "label": "`manchez_excon_bridgejump_fail_preset1`",
+      "grade": "`manchez`"
+    },
+    {
+      "hash": "35dfc5af",
+      "internal": "vehiclepreset_crawler_excon_celltower_preset1",
+      "label": "`crawler_excon_celltower_preset1`",
+      "grade": "`crawler`"
+    },
+    {
+      "hash": "062f893b",
+      "internal": "vehiclepreset_cavalcade3_unique_downtown_narcoscar_preset1",
+      "label": "`cavalcade3_unique_downtown_narcoscar_preset1`",
+      "grade": "`cavalcade3`"
+    },
+    {
+      "hash": "b852dc90",
+      "internal": "vehiclepreset_airgator_excon_gatortrainer_preset1",
+      "label": "`airgator_excon_gatortrainer_preset1`",
+      "grade": "`airgator`"
+    },
+    {
+      "hash": "05cec17e",
+      "internal": "vehiclepreset_schafters_cmp_guardia_stagingpoints_preset1",
+      "label": "`schafters_cmp_guardia_stagingpoints_preset1`",
+      "grade": "`schafters`"
+    },
+    {
+      "hash": "c2f60698",
+      "internal": "vehiclepreset_mobilityscooter_unique_bling_preset1",
+      "label": "`mobilityscooter_unique_bling_preset1`",
+      "grade": "`mobilityscooter`"
+    },
+    {
+      "hash": "a15322a7",
+      "internal": "vehiclepreset_sovereign107_excon_shippingcontainer_preset1",
+      "label": "`sovereign107_excon_shippingcontainer_preset1`",
+      "grade": "`sovereign107`"
+    },
+    {
+      "hash": "9cfd1970",
+      "internal": "vehiclepreset_calder_unique_tequesta_pink_preset1",
+      "label": "`calder_unique_tequesta_pink_preset1`",
+      "grade": "`calder`"
+    },
+    {
+      "hash": "1e4e69fa",
+      "internal": "vehiclepreset_caracara4x4_unique_ambrosia_elections_preset1",
+      "label": "`caracara4x4_unique_ambrosia_elections_preset1`",
+      "grade": "`caracara4x4`"
+    },
+    {
+      "hash": "a5fc669a",
+      "internal": "vehiclepreset_coquette2_unique_crosstown_rustyclassic_preset1",
+      "label": "`coquette2_unique_crosstown_rustyclassic_preset1`",
+      "grade": "`coquette2`"
+    },
+    {
+      "hash": "069139f3",
+      "internal": "vehiclepreset_zombieb_unique_washingtonbeach_skyblue_preset1",
+      "label": "`zombieb_unique_washingtonbeach_skyblue_preset1`",
+      "grade": "`zombieb`"
+    },
+    {
+      "hash": "7ff6b297",
+      "internal": "vehiclepreset_manchez_unique_kellycounty_street_preset1",
+      "label": "`manchez_unique_kellycounty_street_preset1`",
+      "grade": "`manchez`"
+    },
+    {
+      "hash": "f47383d1",
+      "internal": "vehiclepreset_penumbra_unique_capri_pink_preset1",
+      "label": "`penumbra_unique_capri_pink_preset1`",
+      "grade": "`penumbra`"
+    },
+    {
+      "hash": "e5f6cd18",
+      "internal": "vehiclepreset_caddy_golfclub_birthdayballoons_preset1",
+      "label": "`caddy_golfclub_birthdayballoons_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "ba8c8e0e",
+      "internal": "vehiclepreset_sovereign107_unique_grassrivers_preset1",
+      "label": "`sovereign107_unique_grassrivers_preset1`",
+      "grade": "`sovereign107`"
+    },
+    {
+      "hash": "2ed87c6a",
+      "internal": "vehiclepreset_stanierg2_unique_donk_preset1",
+      "label": "`stanierg2_unique_donk_preset1`",
+      "grade": "`stanierg2`"
+    },
+    {
+      "hash": "ee05b1a1",
+      "internal": "vehiclepreset_sanchez_unique_grassrivers_supermoto_preset1",
+      "label": "`sanchez_unique_grassrivers_supermoto_preset1`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "18032f0f",
+      "internal": "vehiclepreset_caddy_unique_pink_preset1",
+      "label": "`caddy_unique_pink_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "b7f4eb23",
+      "internal": "vehiclepreset_tulip2_cmp_s4s_importgarage_preset01",
+      "label": "`tulip2_cmp_s4s_importgarage_preset01`",
+      "grade": "`tulip2`"
+    },
+    {
+      "hash": "c6b07af5",
+      "internal": "vehiclepreset_astron_amb_pinkypink_preset1",
+      "label": "`astron_amb_pinkypink_preset1`",
+      "grade": "`astron`"
+    },
+    {
+      "hash": "314067ea",
+      "internal": "vehiclepreset_baller2_unique_belville_goldenwheels_preset1",
+      "label": "`baller2_unique_belville_goldenwheels_preset1`",
+      "grade": "`baller2`"
+    },
+    {
+      "hash": "c91a1358",
+      "internal": "vehiclepreset_elegy_excon_constructionsite_puzzle_preset1",
+      "label": "`elegy_excon_constructionsite_puzzle_preset1`",
+      "grade": "`elegy`"
+    },
+    {
+      "hash": "d915651a",
+      "internal": "vehiclepreset_cypher_unique_bayside_artistcar_preset1",
+      "label": "`cypher_unique_bayside_artistcar_preset1`",
+      "grade": "`cypher`"
+    },
+    {
+      "hash": "0a5e975a",
+      "internal": "vehiclepreset_moocher_ci_conspiracypreacher_rants_preset1",
+      "label": "`moocher_ci_conspiracypreacher_rants_preset1`",
+      "grade": "`moocher`"
+    },
+    {
+      "hash": "5c07a028",
+      "internal": "vehiclepreset_cheetah2_int_billionaireskygarage_preset2",
+      "label": "`cheetah2_int_billionaireskygarage_preset2`",
+      "grade": "`cheetah2`"
+    },
+    {
+      "hash": "1f2c2272",
+      "internal": "vehiclepreset_jubilee_amb_pink_preset1",
+      "label": "`jubilee_amb_pink_preset1`",
+      "grade": "`jubilee`"
+    },
+    {
+      "hash": "b18f7182",
+      "internal": "vehiclepreset_caddy_amb_highend_preset1",
+      "label": "`caddy_amb_highend_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "6ee4bce0",
+      "internal": "",
+      "label": "``",
+      "grade": "``"
+    },
+    {
+      "hash": "b1315f87",
+      "internal": "vehiclepreset_mammatus_unique_pink_preset1",
+      "label": "`mammatus_unique_pink_preset1`",
+      "grade": "`mammatus`"
+    },
+    {
+      "hash": "403b6182",
+      "internal": "vehiclepreset_paragon_unique_waningsands_blackandgold_preset1",
+      "label": "`paragon_unique_waningsands_blackandgold_preset1`",
+      "grade": "`paragon`"
+    },
+    {
+      "hash": "19d2340d",
+      "internal": "vehiclepreset_skivvy_excon_merman_preset1",
+      "label": "`skivvy_excon_merman_preset1`",
+      "grade": "`skivvy`"
+    },
+    {
+      "hash": "72c66294",
+      "internal": "vehiclepreset_stallion_unique_waningsands_restomod_preset1",
+      "label": "`stallion_unique_waningsands_restomod_preset1`",
+      "grade": "`stallion`"
+    },
+    {
+      "hash": "5f1b3379",
+      "internal": "vehiclepreset_coquette2_char_raul_1",
+      "label": "`coquette2_char_raul_1`",
+      "grade": "`coquette2`"
+    },
+    {
+      "hash": "19fdb62c",
+      "internal": "vehiclepreset_tempesta_mis_robber_gtvhcl_aftermath_preset1",
+      "label": "`tempesta_mis_robber_gtvhcl_aftermath_preset1`",
+      "grade": "`tempesta`"
+    },
+    {
+      "hash": "51f511dc",
+      "internal": "vehiclepreset_rancher_excon_apple_farm_preset1",
+      "label": "`rancher_excon_apple_farm_preset1`",
+      "grade": "`rancher`"
+    },
+    {
+      "hash": "f1508669",
+      "internal": "vehiclepreset_hustler_excon_fumigationtent_02_hotel_preset1",
+      "label": "`hustler_excon_fumigationtent_02_hotel_preset1`",
+      "grade": "`hustler`"
+    },
+    {
+      "hash": "82271314",
+      "internal": "vehiclepreset_dubsta_amb_garagesteal_preset1",
+      "label": "`dubsta_amb_garagesteal_preset1`",
+      "grade": "`dubsta`"
+    },
+    {
+      "hash": "05695c09",
+      "internal": "vehiclepreset_gauntlet5_unique_ambrosia_bigblock_preset1",
+      "label": "`gauntlet5_unique_ambrosia_bigblock_preset1`",
+      "grade": "`gauntlet5`"
+    },
+    {
+      "hash": "ba742ef3",
+      "internal": "vehiclepreset_wymankitcar_excon_projectcars_preset1",
+      "label": "`wymankitcar_excon_projectcars_preset1`",
+      "grade": "`wymankitcar`"
+    },
+    {
+      "hash": "b637068f",
+      "internal": "vehiclepreset_azure_unique_keylento_customwrap_preset1",
+      "label": "`azure_unique_keylento_customwrap_preset1`",
+      "grade": "`azure`"
+    },
+    {
+      "hash": "e911179b",
+      "internal": "vehiclepreset_slamvan_unique_tw7_22_whs1_preset1",
+      "label": "`slamvan_unique_tw7_22_whs1_preset1`",
+      "grade": "`slamvan`"
+    },
+    {
+      "hash": "4e34a0d5",
+      "internal": "vehiclepreset_emerus_cmp_drug_king_pin_preset1",
+      "label": "`emerus_cmp_drug_king_pin_preset1`",
+      "grade": "`emerus`"
+    },
+    {
+      "hash": "e45b9e4d",
+      "internal": "vehiclepreset_sanchez_unique_grassrivers_supermoto_preset2",
+      "label": "`sanchez_unique_grassrivers_supermoto_preset2`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "aa87c1c9",
+      "internal": "vehiclepreset_tao_excon_holidayboat_preset1",
+      "label": "`tao_excon_holidayboat_preset1`",
+      "grade": "`tao`"
+    },
+    {
+      "hash": "9a6fa054",
+      "internal": "vehiclepreset_chino_ie_seniorvigilante_preset1",
+      "label": "`chino_ie_seniorvigilante_preset1`",
+      "grade": "`chino`"
+    },
+    {
+      "hash": "c55a915d",
+      "internal": "vehiclepreset_cliffhanger_unique_gellhorn_metal_preset1",
+      "label": "`cliffhanger_unique_gellhorn_metal_preset1`",
+      "grade": "`cliffhanger`"
+    },
+    {
+      "hash": "c80b936b",
+      "internal": "vehiclepreset_picador_unique_lowrider_preset1",
+      "label": "`picador_unique_lowrider_preset1`",
+      "grade": "`picador`"
+    },
+    {
+      "hash": "82641850",
+      "internal": "vehiclepreset_zombieb_cmp_finalchapter_methfacility_preset1",
+      "label": "`zombieb_cmp_finalchapter_methfacility_preset1`",
+      "grade": "`zombieb`"
+    },
+    {
+      "hash": "6d686ade",
+      "internal": "vehiclepreset_mobilityscooter_unique_pinkpattern_preset1",
+      "label": "`mobilityscooter_unique_pinkpattern_preset1`",
+      "grade": "`mobilityscooter`"
+    },
+    {
+      "hash": "418215c2",
+      "internal": "vehiclepreset_emerus_unique_kellycounty_racecar_preset1",
+      "label": "`emerus_unique_kellycounty_racecar_preset1`",
+      "grade": "`emerus`"
+    },
+    {
+      "hash": "8e6abbbe",
+      "internal": "vehiclepreset_blista2_unique_portgellhorn_allthat_preset1",
+      "label": "`blista2_unique_portgellhorn_allthat_preset1`",
+      "grade": "`blista2`"
+    },
+    {
+      "hash": "6a8f503d",
+      "internal": "vehiclepreset_squalo_unique_portgellhorn_90s_preset1",
+      "label": "`squalo_unique_portgellhorn_90s_preset1`",
+      "grade": "`squalo`"
+    },
+    {
+      "hash": "aa2412b9",
+      "internal": "vehiclepreset_shifter_unique_keylento_shrimpandsave_preset1",
+      "label": "`shifter_unique_keylento_shrimpandsave_preset1`",
+      "grade": "`shifter`"
+    },
+    {
+      "hash": "c7f161b9",
+      "internal": "vehiclepreset_mallard_unique_gellhorn_chrome_preset1",
+      "label": "`mallard_unique_gellhorn_chrome_preset1`",
+      "grade": "`mallard`"
+    },
+    {
+      "hash": "dcc88d7b",
+      "internal": "vehiclepreset_bfinjection4_excon_rarevehicles_preset1",
+      "label": "`bfinjection4_excon_rarevehicles_preset1`",
+      "grade": "`bfinjection4`"
+    },
+    {
+      "hash": "2cedefad",
+      "internal": "vehiclepreset_carbonrs_excon_constructpuzzle_preset1",
+      "label": "`carbonrs_excon_constructpuzzle_preset1`",
+      "grade": "`carbonrs`"
+    },
+    {
+      "hash": "9ddd0a6e",
+      "internal": "vehiclepreset_caracara4x4_cmp_kolt_docks_preset1",
+      "label": "`caracara4x4_cmp_kolt_docks_preset1`",
+      "grade": "`caracara4x4`"
+    },
+    {
+      "hash": "8765a4a1",
+      "internal": "vehiclepreset_ganado_excon_orangecar_preset1",
+      "label": "`ganado_excon_orangecar_preset1`",
+      "grade": "`ganado`"
+    },
+    {
+      "hash": "d50f585e",
+      "internal": "vehiclepreset_phoenix_unique_watsonbay_superchargedcar_preset1",
+      "label": "`phoenix_unique_watsonbay_superchargedcar_preset1`",
+      "grade": "`phoenix`"
+    },
+    {
+      "hash": "79cbf7c9",
+      "internal": "vehiclepreset_mobilityscooter_unique_camodrunk_preset1",
+      "label": "`mobilityscooter_unique_camodrunk_preset1`",
+      "grade": "`mobilityscooter`"
+    },
+    {
+      "hash": "b5185308",
+      "internal": "vehiclepreset_mobilityscooter_ie_mobilityscooter_race_preset1",
+      "label": "`mobilityscooter_ie_mobilityscooter_race_preset1`",
+      "grade": "`mobilityscooter`"
+    },
+    {
+      "hash": "a2181f36",
+      "internal": "vehiclepreset_coquette2_keylento_houseparty_preset1",
+      "label": "`coquette2_keylento_houseparty_preset1`",
+      "grade": "`coquette2`"
+    },
+    {
+      "hash": "6f2b0961",
+      "internal": "vehiclepreset_vitello_excon_tackyhouse_preset1",
+      "label": "`vitello_excon_tackyhouse_preset1`",
+      "grade": "`vitello`"
+    },
+    {
+      "hash": "669d46bc",
+      "internal": "vehiclepreset_sungrazer_unique_capri_green_preset1",
+      "label": "`sungrazer_unique_capri_green_preset1`",
+      "grade": "`sungrazer`"
+    },
+    {
+      "hash": "38dbf713",
+      "internal": "vehiclepreset_italirsx_unique_crosstown_statusauto_preset1",
+      "label": "`italirsx_unique_crosstown_statusauto_preset1`",
+      "grade": "`italirsx`"
+    },
+    {
+      "hash": "ff57b260",
+      "internal": "vehiclepreset_duster2_excon_researchoutpost_preset1",
+      "label": "`duster2_excon_researchoutpost_preset1`",
+      "grade": "`duster2`"
+    },
+    {
+      "hash": "c9ff270b",
+      "internal": "vehiclepreset_squalo_unique_keylento_customwrap_preset1",
+      "label": "`squalo_unique_keylento_customwrap_preset1`",
+      "grade": "`squalo`"
+    },
+    {
+      "hash": "b5e2a933",
+      "internal": "vehiclepreset_emperor_unique_lowrider_preset1",
+      "label": "`emperor_unique_lowrider_preset1`",
+      "grade": "`emperor`"
+    },
+    {
+      "hash": "7a73e6ea",
+      "internal": "vehiclepreset_sanchez_mudclubraces_preset3",
+      "label": "`sanchez_mudclubraces_preset3`",
+      "grade": "`sanchez`"
+    },
+    {
+      "hash": "4a48c34c",
+      "internal": "vehiclepreset_riataclassic_excon_projectcars_preset1",
+      "label": "`riataclassic_excon_projectcars_preset1`",
+      "grade": "`riataclassic`"
+    },
+    {
+      "hash": "53f706eb",
+      "internal": "vehiclepreset_caddy_unique_swampysalspecial_preset1",
+      "label": "`caddy_unique_swampysalspecial_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "37a43daf",
+      "internal": "vehiclepreset_caddy_unique_patriotic_preset1",
+      "label": "`caddy_unique_patriotic_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "867e1133",
+      "internal": "vehiclepreset_caddy_unique_offroad_preset1",
+      "label": "`caddy_unique_offroad_preset1`",
+      "grade": "`caddy`"
+    },
+    {
+      "hash": "fb625129",
+      "internal": "vehiclepreset_walton_haitian_taptap_preset1",
+      "label": "`walton_haitian_taptap_preset1`",
+      "grade": "`walton`"
+    },
+    {
+      "hash": "5e8ef6cd",
+      "internal": "vehiclepreset_manana_cmp_m7_junkyard_preset1",
+      "label": "`manana_cmp_m7_junkyard_preset1`",
+      "grade": "`manana`"
+    },
+    {
+      "hash": "65ac24f1",
+      "internal": "vehiclepreset_esskey_unique_southside_thicktires_preset1",
+      "label": "`esskey_unique_southside_thicktires_preset1`",
+      "grade": "`esskey`"
+    },
+    {
+      "hash": "c1c1e7e8",
+      "internal": "vehiclepreset_youga2_discoverable_pyschic_preset1",
+      "label": "`youga2_discoverable_pyschic_preset1`",
+      "grade": "`youga2`"
+    },
+    {
+      "hash": "25047c34",
+      "internal": "vehiclepreset_grouse_ambrosiaraces_preset2",
+      "label": "`grouse_ambrosiaraces_preset2`",
+      "grade": "`grouse`"
+    },
+    {
+      "hash": "f6a84189",
+      "internal": "vehiclepreset_blazer4_mudclubraces_preset3",
+      "label": "`blazer4_mudclubraces_preset3`",
+      "grade": "`blazer4`"
+    },
+    {
+      "hash": "5c1e5464",
+      "internal": "vehiclepreset_rebel_ambrosiaraces_preset2",
+      "label": "`rebel_ambrosiaraces_preset2`",
+      "grade": "`rebel`"
+    },
+    {
+      "hash": "490c0408",
+      "internal": "vehiclepreset_picador_unique_frogswater_psychedelic_preset1",
+      "label": "`picador_unique_frogswater_psychedelic_preset1`",
+      "grade": "`picador`"
+    },
+    {
+      "hash": "2def85d3",
+      "internal": "vehiclepreset_yougaxl_unique_keylento_customwrap_preset1",
+      "label": "`yougaxl_unique_keylento_customwrap_preset1`",
+      "grade": "`yougaxl`"
+    },
+    {
+      "hash": "de18c1db",
+      "internal": "vehiclepreset_manchez_ptt_youngen_illegalgoodsstore_preset1",
+      "label": "`manchez_ptt_youngen_illegalgoodsstore_preset1`",
+      "grade": "`manchez`"
+    },
+    {
+      "hash": "60193dde",
+      "internal": "vehiclepreset_caracara4x4_unique_portgellhorn_kolt_preset1",
+      "label": "`caracara4x4_unique_portgellhorn_kolt_preset1`",
+      "grade": "`caracara4x4`"
+    },
+    {
+      "hash": "f2bf23cd",
+      "internal": "vehiclepreset_burrito_excon_sera_conspiracy_preset1",
+      "label": "`burrito_excon_sera_conspiracy_preset1`",
+      "grade": "`burrito`"
+    },
+    {
+      "hash": "4b2d2d9d",
+      "internal": "vehiclepreset_zorrusso_excon_rarevehicles_preset1",
+      "label": "`zorrusso_excon_rarevehicles_preset1`",
+      "grade": "`zorrusso`"
+    },
+    {
+      "hash": "526c57b9",
+      "internal": "vehiclepreset_ruiner_unique_keylento_custom_preset1",
+      "label": "`ruiner_unique_keylento_custom_preset1`",
+      "grade": "`ruiner`"
+    },
+    {
+      "hash": "77b518f2",
+      "internal": "vehiclepreset_vigero3_unique_keylento_custom_preset1",
+      "label": "`vigero3_unique_keylento_custom_preset1`",
+      "grade": "`vigero3`"
+    },
+    {
+      "hash": "1139bfbd",
+      "internal": "vehiclepreset_squalo_char_jason_scuba_se_boat_preset1",
+      "label": "`squalo_char_jason_scuba_se_boat_preset1`",
+      "grade": "`squalo`"
+    },
+    {
+      "hash": "1a685b97",
+      "internal": "vehiclepreset_tempesta_excon_police_oceanbeach_preset1",
+      "label": "`tempesta_excon_police_oceanbeach_preset1`",
+      "grade": "`tempesta`"
+    },
+    {
+      "hash": "fd35e4aa",
+      "internal": "vehiclepreset_growler_excon_dancermystery_preset1",
+      "label": "`growler_excon_dancermystery_preset1`",
+      "grade": "`growler`"
+    },
+    {
+      "hash": "c1c2b33a",
+      "internal": "vehiclepreset_marshall_mudclubraces_preset2",
+      "label": "`marshall_mudclubraces_preset2`",
+      "grade": "`marshall`"
+    },
+    {
+      "hash": "fdc63d86",
+      "internal": "vehiclepreset_elegy_pv_preset1",
+      "label": "`elegy_pv_preset1`",
+      "grade": "`elegy`"
+    },
+    {
+      "hash": "32237d9f",
+      "internal": "vehiclepreset_buccaneer_m7_weed_grow_reward_preset1",
+      "label": "`buccaneer_m7_weed_grow_reward_preset1`",
+      "grade": "`buccaneer`"
+    },
+    {
+      "hash": "0fd3ce15",
+      "internal": "vehiclepreset_coquette4_unique_stockyard_vicevinyl_preset1",
+      "label": "`coquette4_unique_stockyard_vicevinyl_preset1`",
+      "grade": "`coquette4`"
+    },
+    {
+      "hash": "b7ef1a57",
+      "internal": "vehiclepreset_azure_excon_deadseasharker_preset1",
+      "label": "`azure_excon_deadseasharker_preset1`",
+      "grade": "`azure`"
+    },
+    {
+      "hash": "099b081e",
+      "internal": "vehiclepreset_airgator_unique_swampsafari_flames_preset1",
+      "label": "`airgator_unique_swampsafari_flames_preset1`",
+      "grade": "`airgator`"
+    },
+    {
+      "hash": "fbc312fd",
+      "internal": "vehiclepreset_dominatorbuggy_pv_preset1",
+      "label": "`dominatorbuggy_pv_preset1`",
+      "grade": "`dominatorbuggy`"
+    },
+    {
+      "hash": "c5541dcf",
+      "internal": "vehiclepreset_elegy_csc_streetracer_postmod_preset1",
+      "label": "`elegy_csc_streetracer_postmod_preset1`",
+      "grade": "`elegy`"
+    },
+    {
+      "hash": "3fdae70e",
+      "internal": "vehiclepreset_mobilityscooter_unique_retro_preset1",
+      "label": "`mobilityscooter_unique_retro_preset1`",
+      "grade": "`mobilityscooter`"
+    }
+  ]
+}

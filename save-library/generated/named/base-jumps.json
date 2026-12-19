@@ -1,0 +1,477 @@
+{
+  "source": "engine/completiondata.py BASE_JUMPS + generated/base-jump-cards-20261216.tsv",
+  "fields": [
+    "found",
+    "completionstate",
+    "numtimescompleted",
+    "partimecompleted",
+    "fastesttime",
+    "fastestspeed",
+    "farthestdist",
+    "maxairtime",
+    "mostheightgained"
+  ],
+  "fieldNotes": {
+    "completionstate": "1 landed. 3 landed under par.",
+    "partimecompleted": "Base jumps only. The par tick.",
+    "fastesttime": "Best time in milliseconds."
+  },
+  "note": "Only verified pin and hash pairs are linked.",
+  "count": 25,
+  "named": 25,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "00d37f7e",
+      "pin": 21,
+      "label": "Fenestra Plaza",
+      "parMs": 41000,
+      "parDisplay": "0:41",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "2e659782",
+      "pin": 4,
+      "label": "Crimson Palms",
+      "parMs": 46000,
+      "parDisplay": "0:46",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "33660bdf",
+      "pin": 11,
+      "label": "Arcadia Towers South",
+      "parMs": 34000,
+      "parDisplay": "0:34",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "4b1f92f9",
+      "pin": 8,
+      "label": "The Sumerian",
+      "parMs": 36000,
+      "parDisplay": "0:36",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "5fbc2528",
+      "pin": 9,
+      "label": "Maven Residences",
+      "parMs": 41000,
+      "parDisplay": "0:41",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "6529959d",
+      "pin": 3,
+      "label": "Providence Canyon Antenna Mast",
+      "parMs": 59000,
+      "parDisplay": "0:59",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "678823fa",
+      "pin": 23,
+      "label": "Eternity Apartments",
+      "parMs": 40000,
+      "parDisplay": "0:40",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "74ca74bc",
+      "pin": 12,
+      "label": "Vice Civic Center",
+      "parMs": 42000,
+      "parDisplay": "0:42",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "787ad1e0",
+      "pin": 22,
+      "label": "Sahara Tower",
+      "parMs": 34000,
+      "parDisplay": "0:34",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "80bedf2f",
+      "pin": 2,
+      "label": "Mount Kalaga",
+      "parMs": 67000,
+      "parDisplay": "1:07",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "82a9d80c",
+      "pin": 19,
+      "label": "Tequesta Tides Hotel & Spa West",
+      "parMs": 47000,
+      "parDisplay": "0:47",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "83b4e4c6",
+      "pin": 24,
+      "label": "The Borough Condominiums",
+      "parMs": 30000,
+      "parDisplay": "0:30",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "9dd99902",
+      "pin": 1,
+      "label": "Kalaga Outcrop",
+      "parMs": 33000,
+      "parDisplay": "0:33",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "9edfcc01",
+      "pin": 7,
+      "label": "One Stracathro Tower",
+      "parMs": 36000,
+      "parDisplay": "0:36",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "9fcfcdb7",
+      "pin": 18,
+      "label": "Tequesta Tides Hotel & Spa North",
+      "parMs": 44000,
+      "parDisplay": "0:44",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "a5b8dcbf",
+      "pin": 13,
+      "label": "Valdemar on the River",
+      "parMs": 32000,
+      "parDisplay": "0:32",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "c3e3f933",
+      "pin": 20,
+      "label": "Tequesta Tides Hotel & Spa South",
+      "parMs": 45000,
+      "parDisplay": "0:45",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "c68b69bd",
+      "pin": 17,
+      "label": "Rico Huxley Hotels",
+      "parMs": 37000,
+      "parDisplay": "0:37",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "cd240fa5",
+      "pin": 15,
+      "label": "Heath Bank",
+      "parMs": 42000,
+      "parDisplay": "0:42",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "d2cade3c",
+      "pin": 25,
+      "label": "Bluegrass Antenna Mast",
+      "parMs": 70000,
+      "parDisplay": "1:10",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "ed5a8256",
+      "pin": 16,
+      "label": "Piker Financial Center",
+      "parMs": 56000,
+      "parDisplay": "0:56",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "f07b85e8",
+      "pin": 5,
+      "label": "La Villette",
+      "parMs": 35000,
+      "parDisplay": "0:35",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "f5f2dfe7",
+      "pin": 14,
+      "label": "High Life Hotel",
+      "parMs": 41000,
+      "parDisplay": "0:41",
+      "gameLabel": "Timed stunt",
+      "grade": "named"
+    },
+    {
+      "hash": "f8008cf3",
+      "pin": 10,
+      "label": "Arcadia Towers East",
+      "parMs": 37000,
+      "parDisplay": "0:37",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    },
+    {
+      "hash": "fec8e89f",
+      "pin": 6,
+      "label": "Archipelago Apartments North",
+      "parMs": 42000,
+      "parDisplay": "0:42",
+      "gameLabel": "Stunt: Par Time Beaten",
+      "grade": "named"
+    }
+  ],
+  "pins": [
+    {
+      "pin": 1,
+      "pinId": "base-jump-001",
+      "label": "Kalaga Outcrop",
+      "parMs": 33000,
+      "parDisplay": "0:33",
+      "hash": "9dd99902",
+      "grade": "named"
+    },
+    {
+      "pin": 2,
+      "pinId": "base-jump-002",
+      "label": "Mount Kalaga",
+      "parMs": 67000,
+      "parDisplay": "1:07",
+      "hash": "80bedf2f",
+      "grade": "named"
+    },
+    {
+      "pin": 3,
+      "pinId": "base-jump-003",
+      "label": "Providence Canyon Antenna Mast",
+      "parMs": 59000,
+      "parDisplay": "0:59",
+      "hash": "6529959d",
+      "grade": "named"
+    },
+    {
+      "pin": 4,
+      "pinId": "base-jump-004",
+      "label": "Crimson Palms",
+      "parMs": 46000,
+      "parDisplay": "0:46",
+      "hash": "2e659782",
+      "grade": "named"
+    },
+    {
+      "pin": 5,
+      "pinId": "base-jump-005",
+      "label": "La Villette",
+      "parMs": 35000,
+      "parDisplay": "0:35",
+      "hash": "f07b85e8",
+      "grade": "named"
+    },
+    {
+      "pin": 6,
+      "pinId": "base-jump-006",
+      "label": "Archipelago Apartments North",
+      "parMs": 42000,
+      "parDisplay": "0:42",
+      "hash": "fec8e89f",
+      "grade": "named"
+    },
+    {
+      "pin": 7,
+      "pinId": "base-jump-007",
+      "label": "One Stracathro Tower",
+      "parMs": 36000,
+      "parDisplay": "0:36",
+      "hash": "9edfcc01",
+      "grade": "named"
+    },
+    {
+      "pin": 8,
+      "pinId": "base-jump-008",
+      "label": "The Sumerian",
+      "parMs": 36000,
+      "parDisplay": "0:36",
+      "hash": "4b1f92f9",
+      "grade": "named"
+    },
+    {
+      "pin": 9,
+      "pinId": "base-jump-009",
+      "label": "Maven Residences",
+      "parMs": 41000,
+      "parDisplay": "0:41",
+      "hash": "5fbc2528",
+      "grade": "named"
+    },
+    {
+      "pin": 10,
+      "pinId": "base-jump-010",
+      "label": "Arcadia Towers East",
+      "parMs": 37000,
+      "parDisplay": "0:37",
+      "hash": "f8008cf3",
+      "grade": "named"
+    },
+    {
+      "pin": 11,
+      "pinId": "base-jump-011",
+      "label": "Arcadia Towers South",
+      "parMs": 34000,
+      "parDisplay": "0:34",
+      "hash": "33660bdf",
+      "grade": "named"
+    },
+    {
+      "pin": 12,
+      "pinId": "base-jump-012",
+      "label": "Vice Civic Center",
+      "parMs": 42000,
+      "parDisplay": "0:42",
+      "hash": "74ca74bc",
+      "grade": "named"
+    },
+    {
+      "pin": 13,
+      "pinId": "base-jump-013",
+      "label": "Valdemar on the River",
+      "parMs": 32000,
+      "parDisplay": "0:32",
+      "hash": "a5b8dcbf",
+      "grade": "named"
+    },
+    {
+      "pin": 14,
+      "pinId": "base-jump-014",
+      "label": "High Life Hotel",
+      "parMs": 41000,
+      "parDisplay": "0:41",
+      "hash": "f5f2dfe7",
+      "grade": "named"
+    },
+    {
+      "pin": 15,
+      "pinId": "base-jump-015",
+      "label": "Heath Bank",
+      "parMs": 42000,
+      "parDisplay": "0:42",
+      "hash": "cd240fa5",
+      "grade": "named"
+    },
+    {
+      "pin": 16,
+      "pinId": "base-jump-016",
+      "label": "Piker Financial Center",
+      "parMs": 56000,
+      "parDisplay": "0:56",
+      "hash": "ed5a8256",
+      "grade": "named"
+    },
+    {
+      "pin": 17,
+      "pinId": "base-jump-017",
+      "label": "Rico Huxley Hotels",
+      "parMs": 37000,
+      "parDisplay": "0:37",
+      "hash": "c68b69bd",
+      "grade": "named"
+    },
+    {
+      "pin": 18,
+      "pinId": "base-jump-018",
+      "label": "Tequesta Tides Hotel & Spa North",
+      "parMs": 44000,
+      "parDisplay": "0:44",
+      "hash": "9fcfcdb7",
+      "grade": "named"
+    },
+    {
+      "pin": 19,
+      "pinId": "base-jump-019",
+      "label": "Tequesta Tides Hotel & Spa West",
+      "parMs": 47000,
+      "parDisplay": "0:47",
+      "hash": "82a9d80c",
+      "grade": "named"
+    },
+    {
+      "pin": 20,
+      "pinId": "base-jump-020",
+      "label": "Tequesta Tides Hotel & Spa South",
+      "parMs": 45000,
+      "parDisplay": "0:45",
+      "hash": "c3e3f933",
+      "grade": "named"
+    },
+    {
+      "pin": 21,
+      "pinId": "base-jump-021",
+      "label": "Fenestra Plaza",
+      "parMs": 41000,
+      "parDisplay": "0:41",
+      "hash": "00d37f7e",
+      "grade": "named"
+    },
+    {
+      "pin": 22,
+      "pinId": "base-jump-022",
+      "label": "Sahara Tower",
+      "parMs": 34000,
+      "parDisplay": "0:34",
+      "hash": "787ad1e0",
+      "grade": "named"
+    },
+    {
+      "pin": 23,
+      "pinId": "base-jump-023",
+      "label": "Eternity Apartments",
+      "parMs": 40000,
+      "parDisplay": "0:40",
+      "hash": "678823fa",
+      "grade": "named"
+    },
+    {
+      "pin": 24,
+      "pinId": "base-jump-024",
+      "label": "The Borough Condominiums",
+      "parMs": 30000,
+      "parDisplay": "0:30",
+      "hash": "83b4e4c6",
+      "grade": "named"
+    },
+    {
+      "pin": 25,
+      "pinId": "base-jump-025",
+      "label": "Bluegrass Antenna Mast",
+      "parMs": 70000,
+      "parDisplay": "1:10",
+      "hash": "d2cade3c",
+      "grade": "named"
+    }
+  ]
+}

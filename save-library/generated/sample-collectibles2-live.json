@@ -1,0 +1,3311 @@
+{
+  "summary": {
+    "feature": "collectibles",
+    "keys": [
+      "feature",
+      "saveTime",
+      "categories",
+      "other",
+      "repairs",
+      "lines",
+      "tables",
+      "possible",
+      "risk",
+      "notes"
+    ],
+    "categories_n": 13,
+    "other_n": 7,
+    "repairs_n": 5,
+    "lines_n": 2,
+    "tables_n": 8,
+    "possible_n": 0,
+    "risk": "medium",
+    "notes_n": 6
+  },
+  "live": {
+    "feature": "collectibles",
+    "saveTime": 1797337213,
+    "categories": [
+      {
+        "key": "magazines",
+        "label": "MAGAZINES, BOOKS & COMICS FOUND",
+        "entries": 12,
+        "found": 12,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "MAGAZINES, BOOKS & COMICS FOUND",
+          "percent": 100.0,
+          "value": 30,
+          "of": 30,
+          "percentRow": "totalprogressmade.booksandmagazines"
+        },
+        "state": "proven",
+        "reason": null,
+        "named": {
+          "cars": "1740a366",
+          "conspiracy": "05063356",
+          "fishing": "4b05caad",
+          "fitness": "9bc2e95d",
+          "guns": "b99ae042",
+          "prepper": "082aef7e",
+          "superrich": "34c31cda",
+          "wealth": "dbbb16b1",
+          "maleporno": "f0fad292",
+          "femaleporno": "8bfd8fef",
+          "spanishgossip": "84c90081"
+        },
+        "unnamed": [
+          "bddb04f2"
+        ],
+        "probable": [],
+        "probableFound": 0,
+        "gameTotal": 34,
+        "needed": 30,
+        "identified": 19
+      },
+      {
+        "key": "bookswaps",
+        "label": "MAGAZINES, BOOKS & COMICS FOUND (book swaps)",
+        "entries": 7,
+        "found": 7,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "MAGAZINES, BOOKS & COMICS FOUND",
+          "percent": 100.0,
+          "value": 30,
+          "of": 30,
+          "percentRow": "totalprogressmade.booksandmagazines"
+        },
+        "state": "experimental",
+        "reason": "The 7 keys are cracked (collectiblelibrarybook001-007), but no book swap was ever read in these saves: the (1, 5) shape is taken from the magazines. Experimental opt-in only.",
+        "names": "collectiblelibrarybook001..007",
+        "gameTotal": 7
+      },
+      {
+        "key": "cards",
+        "label": "COLLECTIBLE CARD SETS FOUND",
+        "entries": 480,
+        "found": 480,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "COLLECTIBLE CARD SETS FOUND",
+          "percent": 100.0,
+          "value": 15,
+          "of": 15,
+          "percentRow": "totalprogressmade.soldsportscards"
+        },
+        "state": "proven",
+        "reason": null,
+        "foundCountSum": 480,
+        "counter": 480,
+        "counterMatches": true,
+        "sets": 18,
+        "needed": 15,
+        "turnedIn": 2,
+        "turnedInSum": 2,
+        "setsTurnedIn": 0,
+        "soldDollars": 1465,
+        "needs": "choice['card_items'] = 'skip' or 'give' (with card_character: one pocket row per card found)",
+        "items": {
+          "held": 478,
+          "missing": 0,
+          "sold": 2
+        },
+        "activeCharacter": "jason",
+        "setsButOne": {
+          "teams": [
+            {
+              "team": "panic",
+              "name": "Panic",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "clubfutbol",
+              "name": "Club Futbol",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "joh",
+              "name": "JOH",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "wrath",
+              "name": "Wrath",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "pounders",
+              "name": "Pounders",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "bywrestling",
+              "name": "BY Wrestling",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "eduni",
+              "name": "Eduni",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "ratface",
+              "name": "Ratface",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "narcos",
+              "name": "Narcos",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "n1n",
+              "name": "N1N",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "swingers",
+              "name": "Swingers",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "flamingos",
+              "name": "Flamingos",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "corkers",
+              "name": "Corkers",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "amhero",
+              "name": "Am Hero",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "penetrators",
+              "name": "Penetrators",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "manatees",
+              "name": "Manatees",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "hooker",
+              "name": "Hooker",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            },
+            {
+              "team": "delights",
+              "name": "Delights",
+              "player": null,
+              "leftOut": [],
+              "toMark": 0
+            }
+          ],
+          "open": 0,
+          "toMark": 0
+        },
+        "setsCompleted": 0,
+        "allSets": 8,
+        "setsBack": {
+          "teams": [
+            {
+              "team": "panic",
+              "name": "Panic",
+              "status": "ready",
+              "player": "belton",
+              "cards": [
+                "Jackson Belton"
+              ],
+              "keys": [
+                "41d0bdf5"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "clubfutbol",
+              "name": "Club Futbol",
+              "status": "ready",
+              "player": "juarez",
+              "cards": [
+                "Lupin Juarez"
+              ],
+              "keys": [
+                "340f43ae"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "joh",
+              "name": "JOH",
+              "status": "ready",
+              "player": "kelly",
+              "cards": [
+                "Kelly (Purple)",
+                "Kelly (Pink)",
+                "Kelly (Red)"
+              ],
+              "keys": [
+                "0343c784",
+                "331a3317",
+                "4ee46f64"
+              ],
+              "pockets": {
+                "jason": 3
+              }
+            },
+            {
+              "team": "wrath",
+              "name": "Wrath",
+              "status": "ready",
+              "player": "pearson",
+              "cards": [
+                "Dartanyon Pearson"
+              ],
+              "keys": [
+                "2a1f8754"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "pounders",
+              "name": "Pounders",
+              "status": "ready",
+              "player": "paton",
+              "cards": [
+                "Zander Paton"
+              ],
+              "keys": [
+                "39e106d7"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "bywrestling",
+              "name": "BY Wrestling",
+              "status": "ready",
+              "player": "lukex",
+              "cards": [
+                "Luke X"
+              ],
+              "keys": [
+                "050c218c"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "eduni",
+              "name": "Eduni",
+              "status": "ready",
+              "player": "effects",
+              "cards": [
+                "Side Effect (Blue)",
+                "Side Effect (Pink)",
+                "Side Effect (Orange)"
+              ],
+              "keys": [
+                "06c445b2",
+                "2e5df19d",
+                "ce5e68e1"
+              ],
+              "pockets": {
+                "jason": 3
+              }
+            },
+            {
+              "team": "ratface",
+              "name": "Ratface",
+              "status": "ready",
+              "player": "betrayal",
+              "cards": [
+                "Silver Age Betrayal (Blue)",
+                "Silver Age Betrayal (Maroon)",
+                "Silver Age Betrayal (Purple)"
+              ],
+              "keys": [
+                "0ae56874",
+                "8e68a5d2",
+                "f6895f6b"
+              ],
+              "pockets": {
+                "jason": 3
+              }
+            },
+            {
+              "team": "narcos",
+              "name": "Narcos",
+              "status": "ready",
+              "player": "kasey",
+              "cards": [
+                "Carl Kasey"
+              ],
+              "keys": [
+                "08fb3d65"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "n1n",
+              "name": "N1N",
+              "status": "ready",
+              "player": "amie",
+              "cards": [
+                "Aimie (Pink)",
+                "Aimie (Purple)",
+                "Aimie (Red)"
+              ],
+              "keys": [
+                "137b77d0",
+                "6f1cd701",
+                "814bde98"
+              ],
+              "pockets": {
+                "jason": 3
+              }
+            },
+            {
+              "team": "swingers",
+              "name": "Swingers",
+              "status": "ready",
+              "player": "garcia",
+              "cards": [
+                "Juan Carlos Garcia"
+              ],
+              "keys": [
+                "20736295"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "flamingos",
+              "name": "Flamingos",
+              "status": "ready",
+              "player": "lee",
+              "cards": [
+                "Thunder Lee"
+              ],
+              "keys": [
+                "1d4206b7"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "corkers",
+              "name": "Corkers",
+              "status": "ready",
+              "player": "fuente",
+              "cards": [
+                "Jesus De Fuente"
+              ],
+              "keys": [
+                "2feda9f6"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "amhero",
+              "name": "Am Hero",
+              "status": "ready",
+              "player": "flamer",
+              "cards": [
+                "Flamer (Blue)",
+                "Flamer (Red)",
+                "Flamer (White)"
+              ],
+              "keys": [
+                "0de8779b",
+                "89826a64",
+                "dd120c4f"
+              ],
+              "pockets": {
+                "jason": 3
+              }
+            },
+            {
+              "team": "penetrators",
+              "name": "Penetrators",
+              "status": "ready",
+              "player": "berry",
+              "cards": [
+                "Lamont Berry"
+              ],
+              "keys": [
+                "263f5855"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "manatees",
+              "name": "Manatees",
+              "status": "ready",
+              "player": "schneeman",
+              "cards": [
+                "Jacob Schneeman"
+              ],
+              "keys": [
+                "10f2c7c7"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "hooker",
+              "name": "Hooker",
+              "status": "ready",
+              "player": "diego",
+              "cards": [
+                "Diego"
+              ],
+              "keys": [
+                "2bf4af29"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            },
+            {
+              "team": "delights",
+              "name": "Delights",
+              "status": "ready",
+              "player": "mjason",
+              "cards": [
+                "Jason"
+              ],
+              "keys": [
+                "1ef84be7"
+              ],
+              "pockets": {
+                "jason": 1
+              }
+            }
+          ],
+          "ready": [
+            "panic",
+            "clubfutbol",
+            "joh",
+            "wrath",
+            "pounders",
+            "bywrestling",
+            "eduni",
+            "ratface",
+            "narcos",
+            "n1n",
+            "swingers",
+            "flamingos",
+            "corkers",
+            "amhero",
+            "penetrators",
+            "manatees",
+            "hooker",
+            "delights"
+          ],
+          "open": [],
+          "counted": []
+        }
+      },
+      {
+        "key": "watches",
+        "label": "DISCOVERED STYLES (luxury watches)",
+        "entries": 34,
+        "found": 34,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "DISCOVERED STYLES",
+          "percent": 100.0,
+          "value": 70,
+          "of": 70,
+          "percentRow": "totalprogressmade.styles"
+        },
+        "state": "proven",
+        "reason": null,
+        "brands": {
+          "blancgiroux": 12,
+          "crowex": 13,
+          "novak": 9
+        },
+        "gameTotal": 34,
+        "needs": "choice['watch_items'] = 'skip' (watch garments are not added to the wardrobe)",
+        "hideouts": [
+          {
+            "owner": "compoundkoltbowlingalley",
+            "name": "Kingpin Bowling",
+            "watch": "crowex013",
+            "key": "e3ac8044",
+            "taken": true,
+            "found": true,
+            "swept": false
+          },
+          {
+            "owner": "compoundlapolillanegrafishwarehouse",
+            "name": "Palmer Fishing Warehouse",
+            "watch": "crowex009",
+            "key": "b24d97bb",
+            "taken": true,
+            "found": true,
+            "swept": false
+          },
+          {
+            "owner": "compoundcriminalweaponsexport",
+            "name": "Leonida Carrier Warehouse",
+            "watch": "crowex011",
+            "key": "13495f7d",
+            "taken": true,
+            "found": true,
+            "swept": false
+          },
+          {
+            "owner": "compoundguardiabrothersdistributioncenter",
+            "name": "Saber Shipping Facility",
+            "watch": "blancgiroux011",
+            "key": "5866552d",
+            "taken": true,
+            "found": true,
+            "swept": false
+          },
+          {
+            "owner": "compoundguardiabrothersstagingpoint",
+            "name": "Casa Guardia",
+            "watch": "crowex005",
+            "key": "d5795e0e",
+            "taken": true,
+            "found": true,
+            "swept": false
+          },
+          {
+            "owner": "compoundpttyabandonedcommunitycenter",
+            "name": "Kamar Devon Community Center",
+            "watch": "novak006",
+            "key": "1d3b4c56",
+            "taken": true,
+            "found": true,
+            "swept": false
+          },
+          {
+            "owner": "compoundpttyhouselockup",
+            "name": "Southside Trap House",
+            "watch": "blancgiroux010",
+            "key": "02a4a9ab",
+            "taken": true,
+            "found": true,
+            "swept": false
+          },
+          {
+            "owner": "compoundlapolillanegrasafehouse",
+            "name": "Watson Bay Safehouse",
+            "watch": "blancgiroux012",
+            "key": "751a8e9d",
+            "taken": true,
+            "found": true,
+            "swept": false
+          }
+        ],
+        "hideoutHeld": 0
+      },
+      {
+        "key": "magazinestyles",
+        "label": "DISCOVERED STYLES (magazine styles)",
+        "entries": 39,
+        "found": 39,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "DISCOVERED STYLES",
+          "percent": 100.0,
+          "value": 70,
+          "of": 70,
+          "percentRow": "totalprogressmade.styles"
+        },
+        "state": "experimental",
+        "reason": "The 39 keys are cracked (uniquelook<tattoo|makeup|hairstylefemale|hairstylemale>001-0NN), but no magazine style was ever scanned in these saves: the (time, 5) shape is taken from the watches, and whether the store unlock the game promises is kept anywhere else is unknown. Experimental opt-in only.",
+        "groups": {
+          "tattoo": 17,
+          "makeup": 8,
+          "hairstylefemale": 7,
+          "hairstylemale": 7
+        },
+        "gameTotal": 45,
+        "unidentified": 6,
+        "stylesLineNeeded": 70,
+        "stylesIdentified": 73,
+        "storeUnlocks": {
+          "groups": {
+            "hairstylemale": {
+              "character": "jason",
+              "items": 7,
+              "unlocked": 7,
+              "locked": [],
+              "complete": true
+            },
+            "hairstylefemale": {
+              "character": "lucia",
+              "items": 7,
+              "unlocked": 7,
+              "locked": [],
+              "complete": true
+            },
+            "makeup": {
+              "character": "lucia",
+              "items": 8,
+              "unlocked": 8,
+              "locked": [],
+              "complete": true
+            }
+          },
+          "problem": null,
+          "notWritten": [
+            "tattoo"
+          ],
+          "unlockable": [],
+          "toUnlock": 0,
+          "swept": {
+            "tattoo": [
+              "tattoo001",
+              "tattoo003",
+              "tattoo004",
+              "tattoo005",
+              "tattoo006",
+              "tattoo007",
+              "tattoo008",
+              "tattoo009",
+              "tattoo010",
+              "tattoo011",
+              "tattoo012",
+              "tattoo013",
+              "tattoo014",
+              "tattoo015",
+              "tattoo016",
+              "tattoo017"
+            ],
+            "makeup": [
+              "makeup001",
+              "makeup002",
+              "makeup003",
+              "makeup004",
+              "makeup005",
+              "makeup006",
+              "makeup007",
+              "makeup008"
+            ],
+            "hairstylefemale": [
+              "hairstylefemale001",
+              "hairstylefemale002",
+              "hairstylefemale003",
+              "hairstylefemale004",
+              "hairstylefemale005",
+              "hairstylefemale006",
+              "hairstylefemale007"
+            ],
+            "hairstylemale": [
+              "hairstylemale001",
+              "hairstylemale002",
+              "hairstylemale003",
+              "hairstylemale004",
+              "hairstylemale005",
+              "hairstylemale006",
+              "hairstylemale007"
+            ]
+          },
+          "sweptCount": 38,
+          "experimental": true
+        }
+      },
+      {
+        "key": "flamingos",
+        "label": "COCAINE FLAMINGOS DESTROYED",
+        "entries": 125,
+        "found": 125,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "COCAINE FLAMINGOS DESTROYED",
+          "of": 100,
+          "percentRowCandidates": {
+            "66d7b9dd": 100.0,
+            "69ed6abb": 100.0
+          }
+        },
+        "state": "experimental",
+        "reason": "The 125 keys are cracked, but no flamingo was ever destroyed in these saves: the timestamp convention (1 or real time) and the percentage row (66d7b9dd or 69ed6abb) are unknown. Experimental opt-in only.",
+        "names": "pinkflamingoslocation<NNN><a-d>",
+        "needed": 100,
+        "items": [
+          {
+            "suffix": "001a",
+            "name": "pinkflamingoslocation001a",
+            "hash": "d45befc0",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 99,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "001b",
+            "name": "pinkflamingoslocation001b",
+            "hash": "7e29435c",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 249,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "001c",
+            "name": "pinkflamingoslocation001c",
+            "hash": "6fc2a68f",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 46,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "001d",
+            "name": "pinkflamingoslocation001d",
+            "hash": "56eef4fc",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 140,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "002a",
+            "name": "pinkflamingoslocation002a",
+            "hash": "d714d371",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 210,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "003a",
+            "name": "pinkflamingoslocation003a",
+            "hash": "36feb758",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 508,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "004a",
+            "name": "pinkflamingoslocation004a",
+            "hash": "affe2629",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 359,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "004b",
+            "name": "pinkflamingoslocation004b",
+            "hash": "bf56c4da",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 113,
+                "timestamp": 1796073048,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "004c",
+            "name": "pinkflamingoslocation004c",
+            "hash": "cd956157",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 390,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "005a",
+            "name": "pinkflamingoslocation005a",
+            "hash": "864b4f90",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 451,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "006a",
+            "name": "pinkflamingoslocation006a",
+            "hash": "8a64dd37",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 391,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "006b",
+            "name": "pinkflamingoslocation006b",
+            "hash": "d0a6e9ba",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 247,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "007a",
+            "name": "pinkflamingoslocation007a",
+            "hash": "6dd6a0e7",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 506,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "008a",
+            "name": "pinkflamingoslocation008a",
+            "hash": "f5c1978a",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 569,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "009a",
+            "name": "pinkflamingoslocation009a",
+            "hash": "9e80e83e",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 493,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "010a",
+            "name": "pinkflamingoslocation010a",
+            "hash": "b21b017b",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 543,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "011a",
+            "name": "pinkflamingoslocation011a",
+            "hash": "6b80f790",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 79,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "012a",
+            "name": "pinkflamingoslocation012a",
+            "hash": "078f29e6",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 300,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "013a",
+            "name": "pinkflamingoslocation013a",
+            "hash": "8c4cd115",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 703,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "014a",
+            "name": "pinkflamingoslocation014a",
+            "hash": "e6152744",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 336,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "015a",
+            "name": "pinkflamingoslocation015a",
+            "hash": "8a714f9e",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 613,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "016a",
+            "name": "pinkflamingoslocation016a",
+            "hash": "02f23f4e",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 101,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "017a",
+            "name": "pinkflamingoslocation017a",
+            "hash": "93157de2",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 161,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "018a",
+            "name": "pinkflamingoslocation018a",
+            "hash": "b3e6be40",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 394,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "019a",
+            "name": "pinkflamingoslocation019a",
+            "hash": "97100817",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 87,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "020a",
+            "name": "pinkflamingoslocation020a",
+            "hash": "8d074bf7",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 575,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "020b",
+            "name": "pinkflamingoslocation020b",
+            "hash": "7eacaf42",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 435,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "021a",
+            "name": "pinkflamingoslocation021a",
+            "hash": "f0fd928e",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 184,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "021b",
+            "name": "pinkflamingoslocation021b",
+            "hash": "02dd364d",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 475,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "022a",
+            "name": "pinkflamingoslocation022a",
+            "hash": "a3a176fb",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 168,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "022b",
+            "name": "pinkflamingoslocation022b",
+            "hash": "8ece4d55",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 383,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "022c",
+            "name": "pinkflamingoslocation022c",
+            "hash": "a5c5fb48",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 12,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "022d",
+            "name": "pinkflamingoslocation022d",
+            "hash": "97f45fa5",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 196,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "023a",
+            "name": "pinkflamingoslocation023a",
+            "hash": "4197cd65",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 5,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "024a",
+            "name": "pinkflamingoslocation024a",
+            "hash": "98c07a4d",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 504,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "025a",
+            "name": "pinkflamingoslocation025a",
+            "hash": "5cbc813e",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 683,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "026a",
+            "name": "pinkflamingoslocation026a",
+            "hash": "ef3c2507",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 434,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "026b",
+            "name": "pinkflamingoslocation026b",
+            "hash": "0009c6a2",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 55,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "027a",
+            "name": "pinkflamingoslocation027a",
+            "hash": "1a2902f8",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 318,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "027b",
+            "name": "pinkflamingoslocation027b",
+            "hash": "0bee667f",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 558,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "028a",
+            "name": "pinkflamingoslocation028a",
+            "hash": "2bdd2500",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 356,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "028b",
+            "name": "pinkflamingoslocation028b",
+            "hash": "fa294195",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 122,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "029a",
+            "name": "pinkflamingoslocation029a",
+            "hash": "60b10dc7",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 449,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "030a",
+            "name": "pinkflamingoslocation030a",
+            "hash": "638eb5ae",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 290,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "031a",
+            "name": "pinkflamingoslocation031a",
+            "hash": "b628e09d",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 548,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "032a",
+            "name": "pinkflamingoslocation032a",
+            "hash": "e601bcf6",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 502,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "033a",
+            "name": "pinkflamingoslocation033a",
+            "hash": "b4b2dff1",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 595,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "034a",
+            "name": "pinkflamingoslocation034a",
+            "hash": "ccef0d09",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 676,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "035a",
+            "name": "pinkflamingoslocation035a",
+            "hash": "92731dae",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 620,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "036a",
+            "name": "pinkflamingoslocation036a",
+            "hash": "ab2b4bb6",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 298,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "037a",
+            "name": "pinkflamingoslocation037a",
+            "hash": "d25531a5",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 573,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "038a",
+            "name": "pinkflamingoslocation038a",
+            "hash": "f94a7c2f",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 617,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "039a",
+            "name": "pinkflamingoslocation039a",
+            "hash": "8c642808",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 14,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "039b",
+            "name": "pinkflamingoslocation039b",
+            "hash": "7f828e45",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 574,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "040a",
+            "name": "pinkflamingoslocation040a",
+            "hash": "ae2aa807",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 116,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "041a",
+            "name": "pinkflamingoslocation041a",
+            "hash": "1171ed74",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 463,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "041b",
+            "name": "pinkflamingoslocation041b",
+            "hash": "02344ef9",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 647,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "042a",
+            "name": "pinkflamingoslocation042a",
+            "hash": "87726183",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 622,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "043a",
+            "name": "pinkflamingoslocation043a",
+            "hash": "47cee11d",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 350,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "044a",
+            "name": "pinkflamingoslocation044a",
+            "hash": "702fb0be",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 605,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "045a",
+            "name": "pinkflamingoslocation045a",
+            "hash": "9ea614d6",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 258,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "046a",
+            "name": "pinkflamingoslocation046a",
+            "hash": "9e2a12be",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 552,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "047a",
+            "name": "pinkflamingoslocation047a",
+            "hash": "22d364ab",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 554,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "048a",
+            "name": "pinkflamingoslocation048a",
+            "hash": "04e627c9",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 171,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "049a",
+            "name": "pinkflamingoslocation049a",
+            "hash": "74e00f3f",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 69,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "050a",
+            "name": "pinkflamingoslocation050a",
+            "hash": "04baaa49",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 674,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "050b",
+            "name": "pinkflamingoslocation050b",
+            "hash": "f6f00eb4",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 83,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "051a",
+            "name": "pinkflamingoslocation051a",
+            "hash": "59a050e7",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 692,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "052a",
+            "name": "pinkflamingoslocation052a",
+            "hash": "d1f84285",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 112,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "052b",
+            "name": "pinkflamingoslocation052b",
+            "hash": "e5b269f9",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 372,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "053a",
+            "name": "pinkflamingoslocation053a",
+            "hash": "8ee11dcc",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 71,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "054a",
+            "name": "pinkflamingoslocation054a",
+            "hash": "c851a3c4",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 619,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "055a",
+            "name": "pinkflamingoslocation055a",
+            "hash": "dbd5cbac",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 337,
+                "timestamp": 1796005262,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "056a",
+            "name": "pinkflamingoslocation056a",
+            "hash": "05c51c66",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 309,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "057a",
+            "name": "pinkflamingoslocation057a",
+            "hash": "b80c01d9",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 191,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "058a",
+            "name": "pinkflamingoslocation058a",
+            "hash": "a3b0dee7",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 15,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "059a",
+            "name": "pinkflamingoslocation059a",
+            "hash": "8645a50d",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 529,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "060a",
+            "name": "pinkflamingoslocation060a",
+            "hash": "72da1c61",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 76,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "061a",
+            "name": "pinkflamingoslocation061a",
+            "hash": "33081daa",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 414,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "062a",
+            "name": "pinkflamingoslocation062a",
+            "hash": "c8cd460a",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 375,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "063a",
+            "name": "pinkflamingoslocation063a",
+            "hash": "3edcb32f",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 157,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "064a",
+            "name": "pinkflamingoslocation064a",
+            "hash": "f3499012",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 84,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "065a",
+            "name": "pinkflamingoslocation065a",
+            "hash": "594d5cf4",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 668,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "066a",
+            "name": "pinkflamingoslocation066a",
+            "hash": "4f40c58f",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 369,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "067a",
+            "name": "pinkflamingoslocation067a",
+            "hash": "80e42a35",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 528,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "068a",
+            "name": "pinkflamingoslocation068a",
+            "hash": "6309744c",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 461,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "069a",
+            "name": "pinkflamingoslocation069a",
+            "hash": "ad420988",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 346,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "070a",
+            "name": "pinkflamingoslocation070a",
+            "hash": "eeee5f12",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 651,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "071a",
+            "name": "pinkflamingoslocation071a",
+            "hash": "9dafc466",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 374,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "072a",
+            "name": "pinkflamingoslocation072a",
+            "hash": "4df7a3d7",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 671,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "073a",
+            "name": "pinkflamingoslocation073a",
+            "hash": "f7e57684",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 701,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "074a",
+            "name": "pinkflamingoslocation074a",
+            "hash": "d91b37b4",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 292,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "075a",
+            "name": "pinkflamingoslocation075a",
+            "hash": "8fcead08",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 360,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "076a",
+            "name": "pinkflamingoslocation076a",
+            "hash": "5dc2c7d1",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 239,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "077a",
+            "name": "pinkflamingoslocation077a",
+            "hash": "32acf092",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 23,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "078a",
+            "name": "pinkflamingoslocation078a",
+            "hash": "5f3e5a20",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 25,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "079a",
+            "name": "pinkflamingoslocation079a",
+            "hash": "ddca3b6a",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 306,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "080a",
+            "name": "pinkflamingoslocation080a",
+            "hash": "7ee23e8a",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 238,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "081a",
+            "name": "pinkflamingoslocation081a",
+            "hash": "dce0fa4a",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 342,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "082a",
+            "name": "pinkflamingoslocation082a",
+            "hash": "cd9accb2",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 388,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "083a",
+            "name": "pinkflamingoslocation083a",
+            "hash": "8d5b53e4",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 176,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "084a",
+            "name": "pinkflamingoslocation084a",
+            "hash": "d7e3ec14",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 159,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "085a",
+            "name": "pinkflamingoslocation085a",
+            "hash": "5b067187",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 90,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "086a",
+            "name": "pinkflamingoslocation086a",
+            "hash": "f2d3a443",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 598,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "087a",
+            "name": "pinkflamingoslocation087a",
+            "hash": "a26a7a2a",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 628,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "088a",
+            "name": "pinkflamingoslocation088a",
+            "hash": "41b6bc5c",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 344,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "089a",
+            "name": "pinkflamingoslocation089a",
+            "hash": "8547c289",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 148,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "090a",
+            "name": "pinkflamingoslocation090a",
+            "hash": "0f3032b3",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 230,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "091a",
+            "name": "pinkflamingoslocation091a",
+            "hash": "96df6c0b",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 283,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "092a",
+            "name": "pinkflamingoslocation092a",
+            "hash": "bd8c382c",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 225,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "093a",
+            "name": "pinkflamingoslocation093a",
+            "hash": "848b4533",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 165,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "094a",
+            "name": "pinkflamingoslocation094a",
+            "hash": "42523f76",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 534,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "095a",
+            "name": "pinkflamingoslocation095a",
+            "hash": "17b2726f",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 395,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "096a",
+            "name": "pinkflamingoslocation096a",
+            "hash": "b7c531ae",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 547,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "097a",
+            "name": "pinkflamingoslocation097a",
+            "hash": "285b113c",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 2,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "098a",
+            "name": "pinkflamingoslocation098a",
+            "hash": "0de4db74",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 169,
+                "timestamp": 1796072467,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "099a",
+            "name": "pinkflamingoslocation099a",
+            "hash": "6ade9d02",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 316,
+                "timestamp": 1796072502,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "100a",
+            "name": "pinkflamingoslocation100a",
+            "hash": "fad3e275",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 707,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "101a",
+            "name": "pinkflamingoslocation101a",
+            "hash": "3276d786",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 85,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "102a",
+            "name": "pinkflamingoslocation102a",
+            "hash": "bec6ec7c",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 231,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "103a",
+            "name": "pinkflamingoslocation103a",
+            "hash": "6f3dca03",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 612,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "104a",
+            "name": "pinkflamingoslocation104a",
+            "hash": "847849e7",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 220,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "105a",
+            "name": "pinkflamingoslocation105a",
+            "hash": "b745dc86",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 27,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "106a",
+            "name": "pinkflamingoslocation106a",
+            "hash": "ee94206d",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 77,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          },
+          {
+            "suffix": "107a",
+            "name": "pinkflamingoslocation107a",
+            "hash": "76cc2fcf",
+            "state": "recorded_found",
+            "records": [
+              {
+                "index": 587,
+                "timestamp": 1796573682,
+                "flags": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "scantargets",
+        "label": "UNDERWATER DISCOVERIES + WAiNK LOCATIONS (the 146-key family)",
+        "entries": 146,
+        "found": 146,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "WAiNK LOCATIONS SCANNED",
+          "percent": 100.0,
+          "value": 100,
+          "of": 100,
+          "percentRow": "totalprogressmade.wainklocations"
+        },
+        "state": "experimental",
+        "reason": "The 146 keys of the numbered family (prefix state 73eb3813) hold the 33 underwater discoveries and the WAiNK locations; nothing in a save says which numbers are which, so every one of them is marked found (the 100% saves have all 146) and both lines are set to 100. In two 100% saves all 146 were written by a bulk edit and the game kept them; no 146-key scan was ever played in the saves here. The game records each scan on the map as it is played, and that per-location state is probably 0xa452f0bf (discovery.py, unconfirmed), which is left alone (not guessed): so a swept save keeps the completion count but individual targets (e.g. Peewees billboards, Vice Beach utility markings) can still show unscanned on the in-game map and cannot be rescanned once that activity is over (GitHub #242). This family waits only for the story to be complete (GitHub #240; the five Wyman cars gate the unnamed keys, not this family, since the shells it watches are among the unnamed keys). Experimental.",
+        "scanGate": {
+          "open": true,
+          "waitingFor": [],
+          "storyPercent": 100.0,
+          "wymanCars": {
+            "kitcar": true,
+            "mamba": true,
+            "riata": true,
+            "transgressor": true,
+            "deviant": true
+          },
+          "category": "scantargets"
+        },
+        "blocked": null,
+        "underwaterLine": {
+          "label": "UNDERWATER DISCOVERIES FOUND",
+          "percent": 100.0,
+          "value": 33,
+          "of": 33,
+          "percentRow": "totalprogressmade.3c1ff692"
+        },
+        "needs": "both lines are set to 100 when all 146 are found"
+      },
+      {
+        "key": "unidentified",
+        "label": "UNIDENTIFIED COLLECTIBLES (86 unnamed unique keys, the playlist posters among them)",
+        "entries": 86,
+        "found": 86,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "UNIQUE PLAYLISTS COMPLETED",
+          "of": 2,
+          "percentRowCandidates": {
+            "66d7b9dd": 100.0,
+            "69ed6abb": 100.0
+          }
+        },
+        "state": "experimental",
+        "reason": "The remaining unique keys without group names (the 5 playlist posters, 6 of Jason's styles and some magazines, books and comics are among them). Every one is found in both 100% saves. The 15 shells of Wyman's Classic Car Collection are never marked (WYMAN'S SHELLS). Experimental.",
+        "scanGate": {
+          "open": true,
+          "waitingFor": [],
+          "storyPercent": 100.0,
+          "wymanCars": {
+            "kitcar": true,
+            "mamba": true,
+            "riata": true,
+            "transgressor": true,
+            "deviant": true
+          },
+          "category": "unidentified"
+        },
+        "blocked": null,
+        "wymanShells": {
+          "transgressor": 3,
+          "mamba": 2
+        },
+        "wymanShellsLeftOut": 15
+      },
+      {
+        "key": "extras",
+        "label": "EXTRA COLLECTIBLES (Ahol street art, gold doubloons, meteorites)",
+        "entries": 514,
+        "found": 513,
+        "otherState": 0,
+        "missing": 0,
+        "line": null,
+        "state": "experimental",
+        "reason": "Collectibles with no checklist line: the 112 Ahol street-art spots, the 99 gold doubloon pickups and the 303 meteorites (the second listing of bb37d528 stays empty, as in the 100% saves), written as the game writes a pickup, with numcollected.collectibles and the Ahol map category (see PICKUPS); they are not put in the pockets. The five Ultimate Edition Wyman cars and the hoops (hoops.py) are left alone. Experimental.",
+        "ahol": 112,
+        "goldDoubloons": 99,
+        "meteorites": 302,
+        "aholMap": "complete"
+      },
+      {
+        "key": "underwater",
+        "label": "UNDERWATER DISCOVERIES FOUND",
+        "entries": 33,
+        "found": 1,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "UNDERWATER DISCOVERIES FOUND",
+          "percent": 100.0,
+          "value": 33,
+          "of": 33,
+          "percentRow": "totalprogressmade.3c1ff692"
+        },
+        "state": "alias",
+        "reason": null,
+        "scanGate": {
+          "open": true,
+          "waitingFor": [],
+          "storyPercent": 100.0,
+          "wymanCars": {
+            "kitcar": true,
+            "mamba": true,
+            "riata": true,
+            "transgressor": true,
+            "deviant": true
+          },
+          "category": "scantargets"
+        },
+        "blocked": null,
+        "identified": 1,
+        "family146Found": 146
+      },
+      {
+        "key": "waink",
+        "label": "WAiNK LOCATIONS SCANNED",
+        "entries": 108,
+        "found": 0,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "WAiNK LOCATIONS SCANNED",
+          "percent": 100.0,
+          "value": 100,
+          "of": 100,
+          "percentRow": "totalprogressmade.wainklocations"
+        },
+        "state": "alias",
+        "reason": null,
+        "scanGate": {
+          "open": true,
+          "waitingFor": [],
+          "storyPercent": 100.0,
+          "wymanCars": {
+            "kitcar": true,
+            "mamba": true,
+            "riata": true,
+            "transgressor": true,
+            "deviant": true
+          },
+          "category": "scantargets"
+        },
+        "blocked": null,
+        "identified": 0,
+        "needed": 100
+      },
+      {
+        "key": "playlists",
+        "label": "UNIQUE PLAYLISTS COMPLETED",
+        "entries": 5,
+        "found": 0,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "UNIQUE PLAYLISTS COMPLETED",
+          "of": 2,
+          "percentRowCandidates": {
+            "66d7b9dd": 100.0,
+            "69ed6abb": 100.0
+          }
+        },
+        "state": "alias",
+        "reason": null,
+        "scanGate": {
+          "open": true,
+          "waitingFor": [],
+          "storyPercent": 100.0,
+          "wymanCars": {
+            "kitcar": true,
+            "mamba": true,
+            "riata": true,
+            "transgressor": true,
+            "deviant": true
+          },
+          "category": "unidentified"
+        },
+        "blocked": null,
+        "identified": 0,
+        "posters": {
+          "The Sniper of La Perle": 4,
+          "The Vault Radio": 1
+        }
+      },
+      {
+        "key": "kenton",
+        "label": "KENTON SETS COMPLETED",
+        "entries": 45,
+        "found": 45,
+        "otherState": 0,
+        "missing": 0,
+        "line": {
+          "label": "KENTON SETS COMPLETED",
+          "percent": 100.0,
+          "value": 5,
+          "of": 5,
+          "percentRow": "totalprogressmade.soldkentontreasures"
+        },
+        "state": "experimental",
+        "reason": "Experimental write scope only. The original 30 of 41 treasures and the four N.S. del Ocio doubloon pickups (3 + 3 + 3 + 1 = 10), numcollected.collectiblesetscompleted = 6 and the line at 100. Kenton's payment (lifetimemoneyearned.soldkentontreasures) is not written: no money is made up. The sets show as completed; whether the game also wants them handed over is not known. Experimental.",
+        "counter": 8,
+        "counterRow": "numcollected.collectiblesetscompleted",
+        "counterMatches": true,
+        "treasures": {
+          "entries": 41,
+          "found": 41,
+          "returned": 41
+        },
+        "doubloonPickupsOcio": {
+          "entries": 4,
+          "found": 4,
+          "doubloons": 10,
+          "of": 10
+        },
+        "soldDollars": 11000,
+        "sets": 7,
+        "needed": 5
+      }
+    ],
+    "other": {
+      "hoops": {
+        "entries": 100,
+        "found": 100,
+        "module": "hoops"
+      },
+      "aholStreetArt": {
+        "entries": 112,
+        "found": 112,
+        "checklistLine": null
+      },
+      "wymanCars": {
+        "entries": 5,
+        "found": 5,
+        "checklistLine": null
+      },
+      "scanFamily146": {
+        "entries": 146,
+        "found": 146,
+        "foundNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ]
+      },
+      "goldDoubloons": {
+        "entries": 99,
+        "found": 99,
+        "doubloons": 99,
+        "foundNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      "infinite303": {
+        "entries": 303,
+        "found": 302,
+        "listedTwice": "bb37d528",
+        "what": "meteorites"
+      },
+      "wymanShells": {
+        "entries": 15,
+        "shells": [
+          {
+            "key": "19bdda73",
+            "car": null,
+            "entry": [
+              1795891647,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "572e80f9",
+            "car": null,
+            "entry": [
+              1795883894,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "0860b7b9",
+            "car": null,
+            "entry": [
+              1795890911,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "6c6cab75",
+            "car": null,
+            "entry": [
+              1795884297,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "e821aa64",
+            "car": null,
+            "entry": [
+              1795877591,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "459290fb",
+            "car": "transgressor",
+            "entry": [
+              1795581875,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "f6181328",
+            "car": null,
+            "entry": [
+              1795889465,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "d2637ee8",
+            "car": "mamba",
+            "entry": [
+              1795878602,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "a0159a4d",
+            "car": null,
+            "entry": [
+              1795880108,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "50c8c888",
+            "car": "mamba",
+            "entry": [
+              1795892231,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "33c441b0",
+            "car": null,
+            "entry": [
+              1795871937,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "cefaf090",
+            "car": null,
+            "entry": [
+              1795881995,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "53c7ad65",
+            "car": "transgressor",
+            "entry": [
+              1795582074,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "b02ce62e",
+            "car": "transgressor",
+            "entry": [
+              1795581645,
+              5
+            ],
+            "found": true,
+            "swept": false
+          },
+          {
+            "key": "abd9fea9",
+            "car": null,
+            "entry": [
+              1795890249,
+              5
+            ],
+            "found": true,
+            "swept": false
+          }
+        ],
+        "found": 15,
+        "swept": 0
+      }
+    },
+    "repairs": {
+      "cardItems": {
+        "missing": 0,
+        "held": 478
+      },
+      "cardsBack": {
+        "ready": [
+          "panic",
+          "clubfutbol",
+          "joh",
+          "wrath",
+          "pounders",
+          "bywrestling",
+          "eduni",
+          "ratface",
+          "narcos",
+          "n1n",
+          "swingers",
+          "flamingos",
+          "corkers",
+          "amhero",
+          "penetrators",
+          "manatees",
+          "hooker",
+          "delights"
+        ],
+        "experimental": true
+      },
+      "wymanShells": {
+        "swept": [],
+        "experimental": true
+      },
+      "hideoutWatches": {
+        "stuck": [],
+        "experimental": true
+      },
+      "magazineStyles": {
+        "unlockable": [],
+        "toUnlock": 0,
+        "swept": {
+          "tattoo": [
+            "tattoo001",
+            "tattoo003",
+            "tattoo004",
+            "tattoo005",
+            "tattoo006",
+            "tattoo007",
+            "tattoo008",
+            "tattoo009",
+            "tattoo010",
+            "tattoo011",
+            "tattoo012",
+            "tattoo013",
+            "tattoo014",
+            "tattoo015",
+            "tattoo016",
+            "tattoo017"
+          ],
+          "makeup": [
+            "makeup001",
+            "makeup002",
+            "makeup003",
+            "makeup004",
+            "makeup005",
+            "makeup006",
+            "makeup007",
+            "makeup008"
+          ],
+          "hairstylefemale": [
+            "hairstylefemale001",
+            "hairstylefemale002",
+            "hairstylefemale003",
+            "hairstylefemale004",
+            "hairstylefemale005",
+            "hairstylefemale006",
+            "hairstylefemale007"
+          ],
+          "hairstylemale": [
+            "hairstylemale001",
+            "hairstylemale002",
+            "hairstylemale003",
+            "hairstylemale004",
+            "hairstylemale005",
+            "hairstylemale006",
+            "hairstylemale007"
+          ]
+        },
+        "problem": null,
+        "experimental": true
+      }
+    },
+    "lines": {
+      "magazines": {
+        "identifiedFound": 19,
+        "line": {
+          "label": "MAGAZINES, BOOKS & COMICS FOUND",
+          "percent": 100.0,
+          "value": 30,
+          "of": 30,
+          "percentRow": "totalprogressmade.booksandmagazines"
+        }
+      },
+      "styles": {
+        "identifiedFound": 73,
+        "line": {
+          "label": "DISCOVERED STYLES",
+          "percent": 100.0,
+          "value": 70,
+          "of": 70,
+          "percentRow": "totalprogressmade.styles"
+        }
+      }
+    },
+    "tables": {
+      "unique": 722,
+      "infinite": 887,
+      "infiniteKeys": 886,
+      "unidentifiedUnique": 86,
+      "unidentifiedInfinite": 0,
+      "unidentifiedFound": 86,
+      "unidentifiedFoundKeys": [
+        "03b2ce68",
+        "0eab5dc3",
+        "18d179a9",
+        "aa05517f",
+        "0897d401",
+        "4713c128",
+        "9b1cce13",
+        "e188c624",
+        "3d123c64",
+        "e889845c",
+        "3d3c36d9",
+        "e1662969",
+        "5150dc58",
+        "43f3c766",
+        "52ca67d4",
+        "17f9e48a",
+        "f563683a",
+        "1cad7306",
+        "ca99d304",
+        "90b13046",
+        "9a8b6ce0",
+        "6b7782d1",
+        "63dcf56e",
+        "366ba856",
+        "5de029f9",
+        "9d1f8143",
+        "1a3167ab",
+        "01832c64",
+        "f117fc1a",
+        "4e590c48",
+        "8a694f28",
+        "d017a90b",
+        "b755f1bf",
+        "e04d6c7b",
+        "5ff750e5",
+        "51abdf52",
+        "19b975a3",
+        "7b3febdb",
+        "e219f40f",
+        "b472752c",
+        "0b005831",
+        "d0e50a3a",
+        "449c4b78",
+        "5e1fabd5",
+        "0fc46161",
+        "ddc7ab2b",
+        "327c5ee3",
+        "84fc8ee3",
+        "71722012",
+        "6b0a8203",
+        "071074bd",
+        "dac0b894",
+        "dcda07aa",
+        "9ba76995",
+        "f288d4ad",
+        "224543af",
+        "7d35264c",
+        "970debe3",
+        "fef58c2f",
+        "a87f5412",
+        "26be5e24",
+        "132900c2",
+        "0e91e426",
+        "96e5ab65",
+        "73cf7b3a",
+        "6e69f5f0",
+        "b2296b50",
+        "f15f6c85",
+        "b62aeacf",
+        "9ff046de",
+        "6cf6367d",
+        "f23c4e7e",
+        "f551b2ae",
+        "55d8953c",
+        "adbf8b5b",
+        "07fd127d",
+        "77bd371d",
+        "b251a511",
+        "19f6efc3",
+        "d90c7ac5",
+        "71ca0186",
+        "163f266d",
+        "eb6492c5",
+        "19a8ef4d",
+        "4354f2a1",
+        "7ab7fafd"
+      ],
+      "turnedIn": 2
+    },
+    "possible": [],
+    "risk": "medium",
+    "notes": [
+      "Proven: magazines (9 of 34), cards (480), luxury watches (34; garments not added). Experimental: book swaps (7), magazine styles (39), flamingos (125). Refused: underwater, WAiNK, playlists, Kenton.",
+      "Kenton tracks 41 treasures across seven sites, with Ocio doubloons and the raw set counter reported separately.",
+      "Cards a player turned in (turnedIn) are reported; the card-set percentage may follow sets turned in rather than cards found, which no save settles.",
+      "DISCOVERED STYLES reaches 70 / 70 only with the watches and the experimental magazine styles (73 keys).",
+      "Extras (experimental) write gold doubloons and meteorites the way the game writes a pickup (with numcollected.collectibles, not in the pockets) and complete the Ahol map category.",
+      "Marking pickups found may stop them spawning in the world; keep the backup."
+    ]
+  }
+}

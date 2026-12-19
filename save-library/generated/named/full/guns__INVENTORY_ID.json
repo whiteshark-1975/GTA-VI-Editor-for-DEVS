@@ -1,0 +1,8 @@
+{
+  "source": "engine/guns.py INVENTORY_ID",
+  "count": 2,
+  "data": {
+    "lucia": 3221225474,
+    "jason": 3221225475
+  }
+}

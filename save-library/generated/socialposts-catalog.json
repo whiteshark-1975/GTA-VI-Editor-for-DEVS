@@ -1,0 +1,75 @@
+{
+  "module": "socialposts",
+  "feature": "missedEvents",
+  "consts": {
+    "BY_KEY": {
+      "count": 1
+    },
+    "CHAPTER_DONE_TAGS": {
+      "count": 4
+    },
+    "CHAPTER_TAGS": {
+      "count": 5
+    },
+    "CODE": "$0x7a47cb05",
+    "DEFAULT_MODE": "read",
+    "EVENTS": {
+      "count": 1
+    },
+    "FEATURE": "missedEvents",
+    "INNER": "$0x45a134ec",
+    "K_ACTIVE_TAGS": "$0x87fcfc4b",
+    "K_ARTICLES": "$0xfd98f03c",
+    "K_ARTICLE_ID": "$0x4e58752b",
+    "K_FLOW": "$0xb1c573d9",
+    "K_FLOW_ACTIVE": "$0xaabfe8db",
+    "K_FLOW_DONE": "$0xe528edb8",
+    "K_FLOW_ID": "$0xe30a73b2",
+    "K_GP_BOOLS": "$0x7e28a2a9",
+    "K_GP_ID": "$0x6098a50e",
+    "K_GP_INTS": "$0x0924889d",
+    "K_GP_VAL": "$0xf4e53011",
+    "K_PFLAGS": "$0x56350faf",
+    "K_POSTID": "$0x08a36043",
+    "K_POSTS": "$0x480afae2",
+    "K_RECORDS": "$0x7ed0c5af",
+    "K_RECORD_ID": "$0xea0ddfb4",
+    "K_TAG_ID": "$0x964561c1",
+    "MISSABLES": {
+      "count": 2
+    },
+    "MODES": {
+      "count": 2
+    },
+    "NOPAWS_REOFFER": true,
+    "NP_BOOLS": {
+      "count": 4
+    },
+    "NP_EMPTY": {
+      "count": 5
+    },
+    "NP_FLOW_DONE": {
+      "count": 2
+    },
+    "NP_FLOW_WAIT": "a3cc9723",
+    "NP_MET": "222ce3c0",
+    "NP_RESCUED_TAG": "0308b043",
+    "NP_TAG": "289f15b1",
+    "SCRIPT": "$0x24d043f2",
+    "SEC": "557e6aef",
+    "SEC_COMPLETION": "5299e475",
+    "SEC_FLOW": "d9851844",
+    "SEC_NEWS": "94038a79",
+    "SEC_SCP": "c5c89169",
+    "SEC_TAGS": "8496351d",
+    "SEEN": "00010001"
+  },
+  "sample_live_keys": [
+    "feature",
+    "events",
+    "values",
+    "default",
+    "risk",
+    "chapter"
+  ]
+}

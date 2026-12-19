@@ -1,0 +1,9 @@
+{
+  "title": "Fishing",
+  "entry": "sections/fishing/README.md",
+  "files": [
+    "28-fishing-and-never-touch.md",
+    "generated/sample-fishing-log.json",
+    "generated/sample-fishing-scan.json"
+  ]
+}

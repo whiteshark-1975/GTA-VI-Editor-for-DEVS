@@ -1,0 +1,8 @@
+{
+  "source": "engine/collectibles2.py CARD_CHARACTERS",
+  "count": 2,
+  "data": [
+    "lucia",
+    "jason"
+  ]
+}

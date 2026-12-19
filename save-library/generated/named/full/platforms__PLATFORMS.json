@@ -1,0 +1,10 @@
+{
+  "source": "engine/platforms.py PLATFORMS",
+  "count": 4,
+  "data": [
+    "ps5",
+    "xbox",
+    "victory",
+    "whiplash"
+  ]
+}

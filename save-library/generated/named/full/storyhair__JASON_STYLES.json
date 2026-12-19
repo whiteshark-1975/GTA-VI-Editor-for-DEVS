@@ -1,0 +1,36 @@
+{
+  "source": "engine/storyhair.py JASON_STYLES",
+  "count": 5,
+  "data": [
+    [
+      "8e45b3e6",
+      "Prison buzz cut",
+      "player_story000_01_hairbuzzcut_mr1_000_straight_l01",
+      false
+    ],
+    [
+      "f9b3548c",
+      "Faux hawk",
+      "player_story000_01_hairfohawk_mr1_001_wavy_l03",
+      false
+    ],
+    [
+      "d03f4354",
+      "Story mullet",
+      "player_story000_01_hairmullet_mr1_000_wavy_l05",
+      false
+    ],
+    [
+      "84bd05a4",
+      "Wavy mullet",
+      "hairmullet_mr1_013_wavy_l05",
+      false
+    ],
+    [
+      "ee6f675b",
+      "Short straight bob",
+      "hairbob_mr1_022_straight_l03",
+      false
+    ]
+  ]
+}

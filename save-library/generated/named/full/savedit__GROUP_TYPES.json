@@ -1,0 +1,15 @@
+{
+  "source": "engine/savedit.py GROUP_TYPES",
+  "count": 9,
+  "data": {
+    "$0x085ee24c": "int32",
+    "$0x0d49085d": "float",
+    "$0x77096582": "bool",
+    "$0x21b27639": "bool",
+    "$0x456ae73c": "u8",
+    "$0xa17a2c2b": "int16",
+    "$0x40ee3695": "u32",
+    "$0x97232209": "int64",
+    "$0x35e4daa8": "int64"
+  }
+}

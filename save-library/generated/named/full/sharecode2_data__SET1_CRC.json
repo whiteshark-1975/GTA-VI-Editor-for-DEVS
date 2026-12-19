@@ -1,0 +1,17 @@
+{
+  "source": "engine/sharecode2_data.py SET1_CRC",
+  "count": 11,
+  "data": {
+    "garments": 1892486470,
+    "states": 4293461901,
+    "labels": 1423854497,
+    "models": 309808650,
+    "presets": 2508045648,
+    "words": 229628961,
+    "items": 1173102715,
+    "suffixes": 1270773087,
+    "rowitems": 1541933067,
+    "pslots": 506151985,
+    "parts": 2051728087
+  }
+}

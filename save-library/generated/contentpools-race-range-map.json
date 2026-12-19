@@ -1,0 +1,380 @@
+{
+  "range_venues_courses": [
+    {
+      "i": 0,
+      "venue": "griffin",
+      "course": "3point",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "label": "3-Point Range"
+    },
+    {
+      "i": 1,
+      "venue": "griffin",
+      "course": "hook",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "label": "Hook Range"
+    },
+    {
+      "i": 2,
+      "venue": "griffin",
+      "course": "loop",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "label": "Loop Range"
+    },
+    {
+      "i": 3,
+      "venue": "griffin",
+      "course": "compound",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Compound Range"
+    },
+    {
+      "i": 4,
+      "venue": "griffin",
+      "course": "maze",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Maze Range"
+    },
+    {
+      "i": 5,
+      "venue": "griffin",
+      "course": "villa",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Villa Range"
+    },
+    {
+      "i": 6,
+      "venue": "rodgers",
+      "course": "alien",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Alien Range"
+    },
+    {
+      "i": 7,
+      "venue": "rodgers",
+      "course": "copsandrobbers",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Cops & Robbers Range"
+    },
+    {
+      "i": 8,
+      "venue": "rodgers",
+      "course": "hunting",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Hunting Range"
+    },
+    {
+      "i": 9,
+      "venue": "rodgers",
+      "course": "market",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Market Range"
+    },
+    {
+      "i": 10,
+      "venue": "rodgers",
+      "course": "saloon",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Saloon Range"
+    },
+    {
+      "i": 11,
+      "venue": "rodgers",
+      "course": "undead",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "label": "Zombie Range"
+    }
+  ],
+  "range_pool_map": [
+    {
+      "pool": "04568609",
+      "engine_name": "0x04568609",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "3point",
+      "course_label": "3-Point Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4
+    },
+    {
+      "pool": "221f58b9",
+      "engine_name": "0x221f58b9",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "hook",
+      "course_label": "Hook Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3
+    },
+    {
+      "pool": "29599ac6",
+      "engine_name": "0x29599ac6",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "loop",
+      "course_label": "Loop Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4
+    },
+    {
+      "pool": "497a0275",
+      "engine_name": "0x497a0275",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "compound",
+      "course_label": "Compound Range",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4
+    },
+    {
+      "pool": "63acff42",
+      "engine_name": "0x63acff42",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "maze",
+      "course_label": "Maze Range",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4
+    },
+    {
+      "pool": "757835cd",
+      "engine_name": "0x757835cd",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "villa",
+      "course_label": "Villa Range",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3
+    },
+    {
+      "pool": "7dd2739b",
+      "engine_name": "0x7dd2739b",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "alien",
+      "course_label": "Alien Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3
+    },
+    {
+      "pool": "b3583c6e",
+      "engine_name": "0xb3583c6e",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "copsandrobbers",
+      "course_label": "Cops & Robbers Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4
+    },
+    {
+      "pool": "b4f50292",
+      "engine_name": "0xb4f50292",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "hunting",
+      "course_label": "Hunting Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3
+    },
+    {
+      "pool": "d18158f7",
+      "engine_name": "0xd18158f7",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "market",
+      "course_label": "Market Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3
+    },
+    {
+      "pool": "e4621753",
+      "engine_name": "0xe4621753",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "saloon",
+      "course_label": "Saloon Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3
+    },
+    {
+      "pool": "eafc3832",
+      "engine_name": "0xeafc3832",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "undead",
+      "course_label": "Zombie Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4
+    }
+  ],
+  "race_pools": [
+    {
+      "pool": "84f50707",
+      "name": "streetracingvicecity",
+      "label": "Hit 'n' Run VC",
+      "n": 10,
+      "present": true
+    },
+    {
+      "pool": "9ec1083f",
+      "name": "offroadracing",
+      "label": "Thrillbilly Mud Club",
+      "n": 3,
+      "present": true
+    },
+    {
+      "pool": "baa70621",
+      "name": "0xbaa70621",
+      "label": "Animal Crackers",
+      "n": 8,
+      "present": true
+    },
+    {
+      "pool": "bfaffcf7",
+      "name": "0xbfaffcf7",
+      "label": "Gellhorn Raceway",
+      "n": 4,
+      "present": true
+    }
+  ],
+  "drone_pool": "49400941",
+  "drone_courses": 42,
+  "range_place_unlocks": [
+    "5bf7f75e",
+    "9d6d8fb4",
+    "c9640383",
+    "8e75a817"
+  ]
+}

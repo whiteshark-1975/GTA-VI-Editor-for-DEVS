@@ -1,0 +1,12 @@
+{
+  "source": "engine/teleportdata.py AREA_ORDER",
+  "count": 6,
+  "data": [
+    "Vice City",
+    "Leonida Keys",
+    "Port Gellhorn",
+    "North Leonida",
+    "West Leonida",
+    "Central Leonida"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "source": "engine/challenges.py CHEATS",
+  "count": 25,
+  "data": {
+    "a976680f": [
+      null,
+      "Spawns a Hauners P-996 LAZER.",
+      "Complete all challenges."
+    ],
+    "0c7d4ae2": [
+      "Super Jump",
+      "Increases the height of your jump by 10x with no fall damage.",
+      "Jump a vehicle 15 meters or more over a drawbridge 50 times."
+    ],
+    "91a70a6b": [
+      "No Fall Damage",
+      "You are immune to fall damage.",
+      "Survive a freefall from 12 meters 20 times."
+    ],
+    "1c461386": [
+      "Unlimited Focus",
+      "Focus never runs out.",
+      "Get 100 headshot kills on enemies."
+    ],
+    "33ac72c7": [
+      "Body Armor",
+      "Adds body armor to your loadout.",
+      "Complete 100 workouts."
+    ],
+    "731194da": [
+      "Drunk",
+      "Instantly makes you and your partner drunk.",
+      "Spend $2,500 on alcohol."
+    ],
+    "93c167e8": [
+      "$250,000",
+      "Instantly gives you $250,000.",
+      "Make $250,000 from fenced goods."
+    ],
+    "b47e7a74": [
+      "Incendiary Ammo",
+      "All ammo is incendiary.",
+      "Burn 100 enemies with fire damage."
+    ],
+    "4d256389": [
+      "Explosive Shotgun",
+      "Adds a Mason & Keen Shortstraw to your loadout that fires explosive shells.",
+      "Hit 100 enemies with explosive damage."
+    ],
+    "2185857e": [
+      "Hauners H-AT",
+      "Adds a Hauners H-AT to your loadout.",
+      "Blow up 100 vehicles."
+    ],
+    "7251a43b": [
+      "Attack Force",
+      "Bullets and melee attacks launch targets on impact.",
+      "Kill or knock out 100 enemies with melee attacks."
+    ],
+    "9b29a915": [
+      "Vehicle Force",
+      "Vehicle collisions launch targets.",
+      "Kill 25 enemies with a vehicle."
+    ],
+    "357874b7": [
+      "Exploding Balls",
+      "Sports balls explode on impact.",
+      "Hit 20 enemies with explosive damage."
+    ],
+    "25f5ca4f": [
+      "Unlimited Nitrous",
+      "Nitrous and fuel never runs out on vehicles.",
+      "Complete 50 stunt jumps."
+    ],
+    "eb403ceb": [
+      "Raise Heat Level",
+      "Raises your level of heat across the map.",
+      "Lose a 3-star wanted level 25 times."
+    ],
+    "6ea8045f": [
+      "Raise Wanted Level",
+      "Raises your wanted level across the map.",
+      "Lose a 3-star wanted level 50 times."
+    ],
+    "95f34935": [
+      "Golden Hour",
+      "Applies a golden filter with a widescreen aspect ratio.",
+      "Spend 4 hours holding hands."
+    ],
+    "38d30eda": [
+      "Dollhouse",
+      "Applies a vivid filter with a narrow aspect ratio.",
+      "Spend 8 hours with your partner."
+    ],
+    "b0f97f25": [
+      "Pinhole",
+      "Applies a pinhole camera filter.",
+      "Clear 25 gang operations with your partner."
+    ],
+    "6683ea3b": [
+      "Videotape",
+      "Applies a videotape-style filter.",
+      "Complete 50 activities with your partner."
+    ],
+    "4664be1b": [
+      "Faded Glory",
+      "Applies a color CRT TV filter.",
+      "Rob 50 stores with your partner."
+    ],
+    "303291b7": [
+      "Fisheye",
+      "Applies a fisheye filter.",
+      "Catch 100 fish."
+    ],
+    "5ae6671e": [
+      "Fast Forward",
+      "Applies a motion blur and accelerates cloud movements.",
+      "Complete 50 meditations."
+    ],
+    "0bfc4957": [
+      "Hellscape",
+      "Turns the world red and orange with a heat haze.",
+      "Steal 100 cop vehicles."
+    ],
+    "5428c585": [
+      "Dark Mirror",
+      "Flips the world upside down and turns it black.",
+      "Make $500,000 selling vehicles."
+    ]
+  }
+}

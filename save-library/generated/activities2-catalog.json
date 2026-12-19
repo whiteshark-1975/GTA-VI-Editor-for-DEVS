@@ -1,0 +1,188 @@
+{
+  "module": "activities2",
+  "feature": "activities2",
+  "consts": {
+    "ARCADE": {
+      "count": 4
+    },
+    "ARCADE_ANY": "arcadegameany",
+    "ARCADE_UNLOCKS": {
+      "count": 4
+    },
+    "BRET": "cs_bret_vogel",
+    "B_DECKS": "a49f352b",
+    "B_GAMES_PLAYED": "40af8eca",
+    "B_POOL_FLAG": "68ea5b9f",
+    "DRONE_CONTENT": {
+      "count": 42
+    },
+    "DRONE_FEES": {
+      "count": 14
+    },
+    "DRONE_PLACES": {
+      "count": 2
+    },
+    "DRONE_POOL_ID": "49400941",
+    "DRONE_RECORDS": {
+      "count": 4
+    },
+    "DRONE_ROUTES": {
+      "count": 3
+    },
+    "DRONE_VENUES": {
+      "count": 14
+    },
+    "EXTRA": {
+      "count": 1
+    },
+    "EXTRAS": {
+      "count": 1
+    },
+    "FEATURE": "activities2",
+    "FINISHED": "5bf7f75e",
+    "FIRST": "6d65fff1",
+    "FULL_NEEDS_OK": {
+      "count": 2
+    },
+    "GELLHORN_CONTENT": {
+      "count": 4
+    },
+    "GELLHORN_POOL_ID": "bfaffcf7",
+    "HOLES18": "holes18",
+    "KNOWN_RACE_GROUP": {
+      "count": 3
+    },
+    "K_CONTENT_ID": "7ba4461c",
+    "K_CONTENT_UNLOCKS": "ee18971a",
+    "K_POOL_STATES": "86ed7191",
+    "K_UNLOCK": "98bab591",
+    "LC_CONTENT": {
+      "count": 8
+    },
+    "LC_POOL_ID": "baa70621",
+    "LEVELS": {
+      "count": 2
+    },
+    "LINE": {
+      "count": 8
+    },
+    "LINES": {
+      "count": 8
+    },
+    "MEDALS": {
+      "count": 5
+    },
+    "MEDAL_BASES": {
+      "count": 3
+    },
+    "MINIGOLF": {
+      "count": 2
+    },
+    "MUD_CONTENT": {
+      "count": 3
+    },
+    "OFFROAD_POOL_ID": "9ec1083f",
+    "PASSED_BRONZE": "9d6d8fb4",
+    "PASSED_GOLD": "8e75a817",
+    "PASSED_SILVER": "c9640383",
+    "PLACES": {
+      "count": 4
+    },
+    "POOLS": "ba7a26ca",
+    "POOL_NAME": {
+      "count": 19
+    },
+    "POOL_PLACES": {
+      "count": 13
+    },
+    "POOL_VENUES": {
+      "count": 7
+    },
+    "RACES": {
+      "count": 41
+    },
+    "RACE_CHALLENGES": {
+      "count": 13
+    },
+    "RACE_CHALLENGE_UNLOCKS": {
+      "count": 9
+    },
+    "RACE_CONTENT": {
+      "count": 4
+    },
+    "RACE_GROUPS": {
+      "count": 6
+    },
+    "RACE_MEDAL_INT": {
+      "count": 8
+    },
+    "RACE_POOL": {
+      "count": 4
+    },
+    "RACE_SERIES": {
+      "count": 5
+    },
+    "RANGES": {
+      "count": 12
+    },
+    "RANGE_CONTENT": {
+      "count": 12
+    },
+    "RANGE_LABELS": {
+      "count": 12
+    },
+    "RANGE_PLACES": {
+      "count": 4
+    },
+    "RANGE_RECORDS": {
+      "count": 12
+    },
+    "RANGE_TIERS": {
+      "count": 4
+    },
+    "READERS": {
+      "count": 8
+    },
+    "SCRIPT_PERSISTENT": "c5c89169",
+    "SECOND": "7437b693",
+    "ST": "story000",
+    "THIRD": "afe8c284",
+    "TOTAL_MEDALS": "shootingrangetotalmedals",
+    "TP": "totalprogressmade",
+    "UNLOCKS": {
+      "count": 32
+    },
+    "UNLOCK_NAME": {
+      "count": 32
+    },
+    "VC_BEST": {
+      "count": 7
+    },
+    "VC_CONTENT": {
+      "count": 7
+    },
+    "VC_POOL_ID": "84f50707",
+    "VC_RACES": {
+      "count": 9
+    },
+    "VC_SEEN": {
+      "count": 3
+    },
+    "VENUES": {
+      "count": 2
+    },
+    "WRITERS": {
+      "count": 8
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "lines",
+    "vc",
+    "overall",
+    "possible",
+    "risk",
+    "notes",
+    "extras"
+  ]
+}

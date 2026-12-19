@@ -1,0 +1,192 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+activities/games		All cabinets	Any completed	0xe92206e3	arcadegameany	0x362e5b2f	completed	0x00000000		bool		game_stat	Control
+activities/games		All cabinets	Any started	0xe92206e3	arcadegameany	0xd7a1767d	started	0x00000000		bool		game_stat	Control
+activities/games		All cabinets	Completed counter	0xe92206e3	arcadegameany	0x57e18f3a	numarcadegametypescompleted	0x00000000		u8		game_stat	Control
+activities/games		All cabinets	Total play time	0xe92206e3	arcadegameany	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	game_stat	Control
+activities/games		Bang for Your Buck	Average accuracy	0x898af4d3	arcadegamebangforyourbuck	0x889ddb3d	averageaccuracy	0x00000000		float	percent	game_stat	Control
+activities/games		Bang for Your Buck	Completed	0x898af4d3	arcadegamebangforyourbuck	0x362e5b2f	completed	0x00000000		bool		game_stat	Control
+activities/games		Bang for Your Buck	Crates found	0x898af4d3	arcadegamebangforyourbuck	0x8278f5c3	cratesdiscovered	0x00000000		int32		game_stat	Control
+activities/games		Bang for Your Buck	Headshots	0x898af4d3	arcadegamebangforyourbuck	0x52bc41fa	headshots	0x00000000		int32		game_stat	Control
+activities/games		Bang for Your Buck	Hits	0x898af4d3	arcadegamebangforyourbuck	0xbcb81c29	hits	0x00000000		int32		game_stat	Control
+activities/games		Bang for Your Buck	Play time	0x898af4d3	arcadegamebangforyourbuck	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	game_stat	Control
+activities/games		Bang for Your Buck	Shots	0x898af4d3	arcadegamebangforyourbuck	0xbac2b791	shots	0x00000000		int32		game_stat	Control
+activities/games		Bang for Your Buck	Stage cleared after killing all does	0x898af4d3	arcadegamebangforyourbuck	0x35818f7b	completestagedespitekillingalldoes	0x00000000		bool		game_stat	Control
+activities/games		Bang for Your Buck	Stages completed	0x898af4d3	arcadegamebangforyourbuck	0x0ecb9857	stagescompleted	0x00000000		int32		game_stat	Control
+activities/games		Bang for Your Buck	Started	0x898af4d3	arcadegamebangforyourbuck	0xd7a1767d	started	0x00000000		bool		game_stat	Control
+activities/games		Bang for Your Buck	Top-scoring cabinets	0x898af4d3	arcadegamebangforyourbuck	0x52e54a72	cabinetswithtopscore	0x00000000		int32		game_stat	Control
+activities/games		Bang for Your Buck	Total earnings	0x898af4d3	arcadegamebangforyourbuck	0x623eb74a	totalearnings	0x00000000		int64		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Completed	0xc8a2cac4	arcadegamesurvivor	0x362e5b2f	completed	0x00000000		bool		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Core cards	0xc8a2cac4	arcadegamesurvivor	0x0b2d2f78	corecardsunlocked	0x00000000		u32		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Deaths	0xc8a2cac4	arcadegamesurvivor	0xc17af4b3	deaths	0x00000000		u32		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Extractions	0xc8a2cac4	arcadegamesurvivor	0xbc0e1529	extractions	0x00000000		u32		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Highest level	0xc8a2cac4	arcadegamesurvivor	0xa98728ea	highestcharacterlevel	0x00000000		u32		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x00000000		int32		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Obsidian cards	0xc8a2cac4	arcadegamesurvivor	0x952dd64d	obsidiancardsunlocked	0x00000000		u32		game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Play time	0xc8a2cac4	arcadegamesurvivor	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	game_stat	Control
+activities/games		Street Trash III Dezombifier (survivor)	Started	0xc8a2cac4	arcadegamesurvivor	0xd7a1767d	started	0x00000000		bool		game_stat	Control
+activities/games		Tenebrae Lux	Completed	0x8186e29e	arcadegametenebrae	0x362e5b2f	completed	0x00000000		bool		game_stat	Control
+activities/games		Tenebrae Lux	Door to Beyond entered	0x8186e29e	arcadegametenebrae	0xb47f2eae	entereddoortobeyond	0x00000000		bool		game_stat	Control
+activities/games		Tenebrae Lux	End seen	0x8186e29e	arcadegametenebrae	0x9bf9d562	endseen	0x00000000		bool		game_stat	Control
+activities/games		Tenebrae Lux	Fourth wall broken	0x8186e29e	arcadegametenebrae	0x09198816	brokefourthwall	0x00000000		bool		game_stat	Control
+activities/games		Tenebrae Lux	No puzzle failures	0x8186e29e	arcadegametenebrae	0x6a3259ea	completewithoutfailingpuzzle	0x00000000		bool		game_stat	Control
+activities/games		Tenebrae Lux	Play time	0x8186e29e	arcadegametenebrae	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	game_stat	Control
+activities/games		Tenebrae Lux	Started	0x8186e29e	arcadegametenebrae	0xd7a1767d	started	0x00000000		bool		game_stat	Control
+activities/games		Time Jackers Rewind	Chronos collected	0x7143df04	arcadegametimejackersrewind	0x7b383fb1	chronoscollected	0x00000000		int32		game_stat	Control
+activities/games		Time Jackers Rewind	Completed	0x7143df04	arcadegametimejackersrewind	0x362e5b2f	completed	0x00000000		bool		game_stat	Control
+activities/games		Time Jackers Rewind	Data vault and back to slums	0x7143df04	arcadegametimejackersrewind	0x8b6a3776	reachdatavaultandreturntoslums	0x00000000		bool		game_stat	Control
+activities/games		Time Jackers Rewind	Kills	0x7143df04	arcadegametimejackersrewind	0x9752184e	kills	0x00000000		int32		game_stat	Control
+activities/games		Time Jackers Rewind	Pistol only in the past	0x7143df04	arcadegametimejackersrewind	0xabaacd47	completepastusingonlypistol	0x00000000		bool		game_stat	Control
+activities/games		Time Jackers Rewind	Play time	0x7143df04	arcadegametimejackersrewind	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	game_stat	Control
+activities/games		Time Jackers Rewind	Started	0x7143df04	arcadegametimejackersrewind	0xd7a1767d	started	0x00000000		bool		game_stat	Control
+activities/games		Time Jackers Rewind	Under 20 minutes	0x7143df04	arcadegametimejackersrewind	0xf4950d43	completewithin20minutes	0x00000000		bool		game_stat	Control
+activities/games	Advanced · Identifiers	Street Trash III Dezombifier (survivor)	Card label ID	0xc8a2cac4	arcadegamesurvivor	0x70e5cd16	favoritelabel	0xb344e359	card	u32		game_stat	Control
+activities/games	Advanced · Identifiers	Street Trash III Dezombifier (survivor)	Weapon ID	0xc8a2cac4	arcadegamesurvivor	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32		game_stat	Control
+activities/games	Advanced · Identifiers	Street Trash III Dezombifier (survivor)	Weapon label ID	0xc8a2cac4	arcadegamesurvivor	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32		game_stat	Control
+activities/games	Advanced · Identifiers	Time Jackers Rewind	Weapon ID	0x7143df04	arcadegametimejackersrewind	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32		game_stat	Control
+activities/games	Advanced · Identifiers	Time Jackers Rewind	Weapon label ID	0x7143df04	arcadegametimejackersrewind	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32		game_stat	Control
+activities/games	Advanced · Unverified flag	Street Trash III Dezombifier (survivor)	Best score flag	0xc8a2cac4	arcadegamesurvivor	0x28c2ae44	bestscore	0x00000000		bool		game_stat	Control
+activities/games	Combat	Street Trash III Dezombifier (survivor)	Kill streak	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x8e6ea1b9	streak	int32		game_stat	Control
+activities/games	Exploration	Tenebrae Lux	Distance on foot · raw	0x8186e29e	arcadegametenebrae	0xd27ac355	dist	0xc357dc5a	travelledfoot	float		game_stat	Control
+activities/games	Extraction challenges	Street Trash III Dezombifier (survivor)	Kill streak 666	0xc8a2cac4	arcadegamesurvivor	0x5f1c67fb	challengecompleted	0x5f9717e2	killstreak666extraction	bool		game_stat	Control
+activities/games	Extraction challenges	Street Trash III Dezombifier (survivor)	Mode 666	0xc8a2cac4	arcadegamesurvivor	0x5f1c67fb	challengecompleted	0xe35c2fcd	mode666extraction	bool		game_stat	Control
+activities/games	Extraction challenges	Street Trash III Dezombifier (survivor)	Mode 666 · Trusting the Process	0xc8a2cac4	arcadegamesurvivor	0x5f1c67fb	challengecompleted	0x9f9b6344	mode666trustingtheprocessextraction	bool		game_stat	Control
+activities/games	Extraction challenges	Street Trash III Dezombifier (survivor)	No redraws	0xc8a2cac4	arcadegamesurvivor	0x5f1c67fb	challengecompleted	0xf90bea73	noredrawsextraction	bool		game_stat	Control
+activities/games	Extraction challenges	Street Trash III Dezombifier (survivor)	Successful extraction	0xc8a2cac4	arcadegamesurvivor	0x5f1c67fb	challengecompleted	0x4af4263b	successfulextraction	bool		game_stat	Control
+activities/games	Extraction challenges	Street Trash III Dezombifier (survivor)	Trusting the Process	0xc8a2cac4	arcadegamesurvivor	0x5f1c67fb	challengecompleted	0x0cb9724c	trustingtheprocessextraction	bool		game_stat	Control
+activities/games	Favourite weapon	Street Trash III Dezombifier (survivor)	Favourite held duration · raw	0xc8a2cac4	arcadegamesurvivor	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64		game_stat	Control
+activities/games	Favourite weapon	Street Trash III Dezombifier (survivor)	Favourite weapon kills	0xc8a2cac4	arcadegamesurvivor	0x5762a638	favoritekills	0xe68a4a98	weapon	int32		game_stat	Control
+activities/games	Favourite weapon	Time Jackers Rewind	Favourite held duration · raw	0x7143df04	arcadegametimejackersrewind	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64		game_stat	Control
+activities/games	Favourite weapon	Time Jackers Rewind	Favourite weapon kills	0x7143df04	arcadegametimejackersrewind	0x5762a638	favoritekills	0xe68a4a98	weapon	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Biggest chain	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0x332c551b	biggestchain	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Buck · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0x949ced0e	buck	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Crate · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0x80644999	crate	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Critter · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0xbdd95ed0	critter	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Doe · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0x6e9dba64	doe	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Minigun · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0x6a2a4a2a	minigun	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Rifle · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0x840a9c18	rifle	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Shotgun · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0xb4868845	shotgun	int32		game_stat	Control
+activities/games	Kills and chains	Bang for Your Buck	Trophy · Kills	0x898af4d3	arcadegamebangforyourbuck	0x9752184e	kills	0xd412c697	trophy	int32		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 1	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0xe0110567	page1	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 10	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0x557ca216	page10	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 11	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0x0fb59689	page11	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 2	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0x4a33d997	page2	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 3	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0x5b6d7c0a	page3	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 4	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0xe64f91c0	page4	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 5	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0xf816354d	page5	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 6	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0xb4b1ae85	page6	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 7	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0x167b7217	page7	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 8	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0xcfac647a	page8	bool		game_stat	Control
+activities/games	Notebook pages found	Tenebrae Lux	Page 9	0x8186e29e	arcadegametenebrae	0x0d80c549	notebookpagediscovered	0xa36e0bfe	page9	bool		game_stat	Control
+activities/games	Puzzles solved	Tenebrae Lux	Arches puzzle	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0xee1be687	archespuzzle	bool		game_stat	Control
+activities/games	Puzzles solved	Tenebrae Lux	Beach sliding puzzle 0	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0x136d3d71	beachslidingpuzzle0	bool		game_stat	Control
+activities/games	Puzzles solved	Tenebrae Lux	Beach sliding puzzle 1	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0xfd2b10ed	beachslidingpuzzle1	bool		game_stat	Control
+activities/games	Puzzles solved	Tenebrae Lux	Beach sliding puzzle 2	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0x7d0a90aa	beachslidingpuzzle2	bool		game_stat	Control
+activities/games	Puzzles solved	Tenebrae Lux	Bunker puzzle	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0xf8bc36b0	bunkerpuzzle	bool		game_stat	Control
+activities/games	Puzzles solved	Tenebrae Lux	Void puzzle	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0x1c109bee	voidpuzzle	bool		game_stat	Control
+activities/games	Run stats	Time Jackers Rewind	Enemy kills	0x7143df04	arcadegametimejackersrewind	0x9752184e	kills	0x6ffa9dd3	enemy	int32		game_stat	Control
+activities/games	Run stats	Time Jackers Rewind	One life without optional TUC	0x7143df04	arcadegametimejackersrewind	0x27b68360	completeinonelifenooptionaltuc	0x00000000		bool		game_stat	Control
+activities/games	Run stats	Time Jackers Rewind	Time in slow motion · raw	0x7143df04	arcadegametimejackersrewind	0x9859ee21	timespentinslow	0x00000000		int64		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 1	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x1014854c	shadowcreature1	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 10	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0xa6e10746	shadowcreature10	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 11	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x134f6021	shadowcreature11	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 12	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x69660c65	shadowcreature12	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 13	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0xd7df6946	shadowcreature13	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 14	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x85c0c51a	shadowcreature14	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 15	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x740a21ad	shadowcreature15	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 16	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x3c7e3296	shadowcreature16	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 17	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x31ed1d74	shadowcreature17	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 18	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x5904eba3	shadowcreature18	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 19	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x4e5ad64f	shadowcreature19	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 2	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x20d726d1	shadowcreature2	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 20	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x069945d5	shadowcreature20	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 3	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x3ba95c75	shadowcreature3	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 4	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x3e5461cb	shadowcreature4	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 5	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x43dd6ce5	shadowcreature5	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 6	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x26263177	shadowcreature6	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 7	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0xe0f1270e	shadowcreature7	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 8	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x319fc86a	shadowcreature8	bool		game_stat	Control
+activities/games	Shadow creatures seen	Tenebrae Lux	Shadow creature 9	0x8186e29e	arcadegametenebrae	0x7d03fcf4	shadowcreaturesighting	0x0c6ffe0b	shadowcreature9	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Highest grade total	0x898af4d3	arcadegamebangforyourbuck	0x561cf308	stagescompletedwithhighestgrade	0xdbe8d256	total	int32		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 1 · 100% accuracy	0x898af4d3	arcadegamebangforyourbuck	0x1f82b353	completestagewith100percentaccuracy	0x6d3e40da	bangforyourbuckstage001	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 1 · Completed	0x898af4d3	arcadegamebangforyourbuck	0x5f3b331d	stagecompleted	0x6d3e40da	bangforyourbuckstage001	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 1 · Grade B with rifle only	0x898af4d3	arcadegamebangforyourbuck	0xccede0ac	earngradebusingonlyrifle	0x6d3e40da	bangforyourbuckstage001	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 1 · Highest grade	0x898af4d3	arcadegamebangforyourbuck	0x42c73302	stagecompletewithhighestgrade	0x6d3e40da	bangforyourbuckstage001	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 2 · 100% accuracy	0x898af4d3	arcadegamebangforyourbuck	0x1f82b353	completestagewith100percentaccuracy	0x7ee3e425	bangforyourbuckstage002	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 2 · Completed	0x898af4d3	arcadegamebangforyourbuck	0x5f3b331d	stagecompleted	0x7ee3e425	bangforyourbuckstage002	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 2 · Grade B with rifle only	0x898af4d3	arcadegamebangforyourbuck	0xccede0ac	earngradebusingonlyrifle	0x7ee3e425	bangforyourbuckstage002	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 2 · Highest grade	0x898af4d3	arcadegamebangforyourbuck	0x42c73302	stagecompletewithhighestgrade	0x7ee3e425	bangforyourbuckstage002	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 3 · 100% accuracy	0x898af4d3	arcadegamebangforyourbuck	0x1f82b353	completestagewith100percentaccuracy	0x51a189a1	bangforyourbuckstage003	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 3 · Completed	0x898af4d3	arcadegamebangforyourbuck	0x5f3b331d	stagecompleted	0x51a189a1	bangforyourbuckstage003	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 3 · Grade B with rifle only	0x898af4d3	arcadegamebangforyourbuck	0xccede0ac	earngradebusingonlyrifle	0x51a189a1	bangforyourbuckstage003	bool		game_stat	Control
+activities/games	Stage results	Bang for Your Buck	Stage 3 · Highest grade	0x898af4d3	arcadegamebangforyourbuck	0x42c73302	stagecompletewithhighestgrade	0x51a189a1	bangforyourbuckstage003	bool		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Assault rifle · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0x5dd5e66d	weaponspec_autorifle_assault_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Auto shotgun · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0x62315124	weaponspec_shotgun_auto_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Combat MG · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0xd1882243	weaponspec_heavy_combatmg_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Double shotgun · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0x6ee185ac	weaponspec_shotgun_double_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Heavy revolver · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0xa96d4140	weaponspec_revolver_heavy_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Hunting rifle · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0x77080f3e	weaponspec_tacrifle_hunting_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Micro SMG · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0x241c85a2	weaponspec_smg_micro_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	Polymer pistol · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0x5875b5dc	weaponspec_pistol_polymer_default	int64		game_stat	Control
+activities/games	Time held · raw	Street Trash III Dezombifier (survivor)	RPG · Held duration	0xc8a2cac4	arcadegamesurvivor	0x2bacc26b	heldduration	0x1fef3cbd	weaponspec_launched_rpg_default	int64		game_stat	Control
+activities/games	Time held · raw	Time Jackers Rewind	.50 pistol · Held duration	0x7143df04	arcadegametimejackersrewind	0x2bacc26b	heldduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64		game_stat	Control
+activities/games	Time held · raw	Time Jackers Rewind	Assault shotgun · Held duration	0x7143df04	arcadegametimejackersrewind	0x2bacc26b	heldduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64		game_stat	Control
+activities/games	Time held · raw	Time Jackers Rewind	Special rifle · Held duration	0x7143df04	arcadegametimejackersrewind	0x2bacc26b	heldduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 01	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x1012b3dc		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 02	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x26d9e775		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 03	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x367d059f		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 04	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x3a218aac		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 05	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x3cd215a1		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 06	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x4bb52dd3		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 07	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x4e90391d		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 08	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x50b63a11		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 09	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x6360df66		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 10	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x722c001c		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 11	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x7b7190a7		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 12	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x88452936		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 13	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x89baad39		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 14	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x8ff13393		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 15	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x96f0c196		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 16	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x9a82cdb1		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 17	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x9c5a4c65		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 18	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0x9e8cd385		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 19	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xa1e55f8e		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 20	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xaa806dac		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 21	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xaa8ce8ca		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 22	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xab43ea3c		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 23	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xafd9761e		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 24	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xb4fe83c0		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 25	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xb98006b8		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 26	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xc38c9fc4		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 27	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xc80fa3d7		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 28	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xcccfb24a		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 29	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xdcda525f		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 30	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xdf26d810		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 31	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xe5f75fa6		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 32	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xed6cf49c		bool		game_stat	Control
+activities/games	Unmapped · Credits seen	Tenebrae Lux	Unidentified credit 33	0x8186e29e	arcadegametenebrae	0x1e0053aa	creditseen	0xef14f6d4		bool		game_stat	Control
+activities/games	Unmapped · Puzzles solved	Tenebrae Lux	Unidentified puzzle 01	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0x15598837		bool		game_stat	Control
+activities/games	Unmapped · Puzzles solved	Tenebrae Lux	Unidentified puzzle 02	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0x430dfe47		bool		game_stat	Control
+activities/games	Unmapped · Puzzles solved	Tenebrae Lux	Unidentified puzzle 03	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0x49fcfa83		bool		game_stat	Control
+activities/games	Unmapped · Puzzles solved	Tenebrae Lux	Unidentified puzzle 04	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0xaa1a624b		bool		game_stat	Control
+activities/games	Unmapped · Puzzles solved	Tenebrae Lux	Unidentified puzzle 05	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0xd1e5c2cd		bool		game_stat	Control
+activities/games	Unmapped · Puzzles solved	Tenebrae Lux	Unidentified puzzle 06	0x8186e29e	arcadegametenebrae	0x14f8e067	puzzlesolved	0xdc865345		bool		game_stat	Control
+activities/games	Unmapped · Zones completed	Time Jackers Rewind	Unidentified zone 01	0x7143df04	arcadegametimejackersrewind	0x95e6fabe	zonecompleted	0x2b2ee533		bool		game_stat	Control
+activities/games	Unmapped · Zones completed	Time Jackers Rewind	Unidentified zone 02	0x7143df04	arcadegametimejackersrewind	0x95e6fabe	zonecompleted	0x2f59d238		bool		game_stat	Control
+activities/games	Unmapped · Zones completed	Time Jackers Rewind	Unidentified zone 03	0x7143df04	arcadegametimejackersrewind	0x95e6fabe	zonecompleted	0x39b1807e		bool		game_stat	Control
+activities/games	Unmapped · Zones completed	Time Jackers Rewind	Unidentified zone 04	0x7143df04	arcadegametimejackersrewind	0x95e6fabe	zonecompleted	0x3b30477e		bool		game_stat	Control
+activities/games	Unmapped · Zones completed	Time Jackers Rewind	Unidentified zone 05	0x7143df04	arcadegametimejackersrewind	0x95e6fabe	zonecompleted	0x4ce2f7e6		bool		game_stat	Control
+activities/games	Unmapped · Zones completed	Time Jackers Rewind	Unidentified zone 06	0x7143df04	arcadegametimejackersrewind	0x95e6fabe	zonecompleted	0x98a297ba		bool		game_stat	Control
+activities/games	Unmapped · Zones completed	Time Jackers Rewind	Unidentified zone 07	0x7143df04	arcadegametimejackersrewind	0x95e6fabe	zonecompleted	0xabfc87e8		bool		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Assault rifle · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x5dd5e66d	weaponspec_autorifle_assault_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Auto shotgun · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x62315124	weaponspec_shotgun_auto_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Combat MG · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0xd1882243	weaponspec_heavy_combatmg_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Double shotgun · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x6ee185ac	weaponspec_shotgun_double_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Heavy revolver · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0xa96d4140	weaponspec_revolver_heavy_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Hunting rifle · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x77080f3e	weaponspec_tacrifle_hunting_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Micro SMG · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x241c85a2	weaponspec_smg_micro_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	Polymer pistol · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x5875b5dc	weaponspec_pistol_polymer_default	int32		game_stat	Control
+activities/games	Weapon kills	Street Trash III Dezombifier (survivor)	RPG · Kills	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x1fef3cbd	weaponspec_launched_rpg_default	int32		game_stat	Control
+activities/games	Weapon kills	Time Jackers Rewind	.50 pistol · Kills	0x7143df04	arcadegametimejackersrewind	0x9752184e	kills	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		game_stat	Control
+activities/games	Weapon kills	Time Jackers Rewind	Assault shotgun · Kills	0x7143df04	arcadegametimejackersrewind	0x9752184e	kills	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		game_stat	Control
+activities/games	Weapon kills	Time Jackers Rewind	Special rifle · Kills	0x7143df04	arcadegametimejackersrewind	0x9752184e	kills	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		game_stat	Control
+activities/games | stats/completion		All cabinets | Video Games Played	Started counter | Linked counter	0xe92206e3	arcadegameany	0x40af8eca	numarcadegametypesstarted	0x00000000		u8	count	game_stat | direct	Control

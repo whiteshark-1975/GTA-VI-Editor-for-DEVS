@@ -1,0 +1,38 @@
+{
+  "source": "engine/challenges.py KNOWN",
+  "count": 8,
+  "data": {
+    "624b005d": [
+      "Speed Kills",
+      "Kill 3 enemies in under 30 seconds."
+    ],
+    "9cc2329b": [
+      "Mugging",
+      "Rob 5 pedestrians."
+    ],
+    "8244cf1e": [
+      "WAiNK Locations",
+      "Scan any 4 landmarks, curiosities, or sculptures with WAiNK."
+    ],
+    "d5dae49d": [
+      "Gym Member",
+      "Become a member at any gym."
+    ],
+    "c58c59c7": [
+      "Vehicle Modder",
+      "Make 5 modifications to your vehicle using a mod shop."
+    ],
+    "a3649639": [
+      "Basketball Rookie",
+      "Score a basketball shot at 3 different hoops in a day."
+    ],
+    "2621d002": [
+      "Alligator Kills",
+      "Kill 3 wild alligators."
+    ],
+    "450d7231": [
+      "Vehicle Discovery",
+      "Examine or discover 6 different vehicles."
+    ]
+  }
+}

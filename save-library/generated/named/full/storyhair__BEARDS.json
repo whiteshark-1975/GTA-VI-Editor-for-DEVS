@@ -1,0 +1,54 @@
+{
+  "source": "engine/storyhair.py BEARDS",
+  "count": 8,
+  "data": [
+    [
+      "8580b9d6",
+      "Prologue stubble",
+      "player_story000_01_beardstubble_mr1_000_straight_l02",
+      false
+    ],
+    [
+      "1f9f4954",
+      "Short stubble",
+      "beardstubble_mr1_003_straight_l01",
+      false
+    ],
+    [
+      "6bfbdc1a",
+      "Story stubble",
+      "cs_jason_beardstubble_mr1_000_straight_l02",
+      false
+    ],
+    [
+      "aa650a4e",
+      "Grown-out story stubble",
+      "cs_jason_beardstubble_mr1_000_straight_l04",
+      false
+    ],
+    [
+      "f96ef537",
+      "Medium stubble",
+      "beardstubble_mr1_005_straight_l03",
+      false
+    ],
+    [
+      "61eede34",
+      "Heavy stubble",
+      "beardstubble_mr1_006_straight_l04",
+      false
+    ],
+    [
+      "a5d7a767",
+      "Goatee",
+      "beardgoatee_mr1_003_straight_l05",
+      false
+    ],
+    [
+      "dd236196",
+      "Full beard",
+      "beardfull_mr1_008_straight_l05",
+      false
+    ]
+  ]
+}

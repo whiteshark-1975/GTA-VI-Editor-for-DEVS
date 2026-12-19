@@ -1,0 +1,9 @@
+{
+  "source": "engine/fog.py AVOID",
+  "count": 3,
+  "data": [
+    "watsonbay",
+    "vice_beach",
+    "permitkeys"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "engine/levels.py LEVEL_MAX",
+  "count": 3,
+  "data": {
+    "muscle": 4,
+    "cardio": 3,
+    "focus": 3
+  }
+}

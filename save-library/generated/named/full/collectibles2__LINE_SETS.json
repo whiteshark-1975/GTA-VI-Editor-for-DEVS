@@ -1,0 +1,14 @@
+{
+  "source": "engine/collectibles2.py LINE_SETS",
+  "count": 2,
+  "data": {
+    "magazines": [
+      "magazines",
+      "bookswaps"
+    ],
+    "styles": [
+      "watches",
+      "magazinestyles"
+    ]
+  }
+}

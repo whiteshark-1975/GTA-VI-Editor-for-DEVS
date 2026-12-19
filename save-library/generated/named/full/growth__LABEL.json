@@ -1,0 +1,10 @@
+{
+  "source": "engine/growth.py LABEL",
+  "count": 4,
+  "data": {
+    "healthmax": "Health capacity",
+    "staminamax": "Stamina capacity",
+    "meleestaminamax": "Melee stamina capacity",
+    "specialabilitymax": "Focus capacity"
+  }
+}

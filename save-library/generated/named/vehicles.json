@@ -1,0 +1,13 @@
+{
+  "source": "engine/gamenames.py VEHICLES",
+  "count": 1,
+  "named": 1,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "ac0ebe9c",
+      "label": "Bus",
+      "grade": "named"
+    }
+  ]
+}

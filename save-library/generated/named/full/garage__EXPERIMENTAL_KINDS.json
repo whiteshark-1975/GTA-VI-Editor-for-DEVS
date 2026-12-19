@@ -1,0 +1,10 @@
+{
+  "source": "engine/garage.py EXPERIMENTAL_KINDS",
+  "count": 4,
+  "data": [
+    "safehouse",
+    "story",
+    "impound",
+    "unavailable"
+  ]
+}

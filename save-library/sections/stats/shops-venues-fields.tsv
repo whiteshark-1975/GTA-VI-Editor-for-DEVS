@@ -1,0 +1,988 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+stats/shops-venues	Bars & nightlife	Acai Dreams Balcony VIP Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe002aa09	bar_sb_40_sg97199	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Acai Dreams Indoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa686a8f1	bar_sb_40_sg99674	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Acai Dreams Rooftop Bar / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3005965e	bar_sb_40_sg96558	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Acai Dreams Rooftop Bar / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x94c3856b	bar_sb_40_sg99673	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Acai Dreams Rooftop Pool Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2ecd479d	bar_sb_40_sg97198	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Acai Dreams VIP Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x82753b40	bar_sb_40_sg96557	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Acai Dreams VIP Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x82753b40	bar_sb_40_sg96557	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Akio Hotel Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf5041770	bar_bk_02_sg96383	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Akio Hotel Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf5041770	bar_bk_02_sg96383	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Albany Hotel Outdoor Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x44f0833e	bar_nb_13b_sg99472	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Albany Hotel Outdoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x44f0833e	bar_nb_13b_sg99472	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Albany Hotel Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0e739645	bar_nb_13b_sg99473	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Albany Hotel Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0e739645	bar_nb_13b_sg99473	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ambrosia Raceway Park Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9f7b5075		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ambrosia Raceway Park Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9f7b5075		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Anakala Sam's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbb32540e		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Anakala Sam's	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbb32540e		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Annabelle Hotel Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfaf10e3f		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Arcadian Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1a59fbd7		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Arcadian Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1a59fbd7		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Aurum Condos Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcd5729cb	bar_ds_02_sg101299	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Barra Rosa Drinks Stand	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc4c3656a	bar_sb_40_sg99676	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Barra Rosa Drinks Stand	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc4c3656a	bar_sb_40_sg99676	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Barra Rosa Pool Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xaec0c782	bar_sb_40_sg97197	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Barra Rosa Pool Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xaec0c782	bar_sb_40_sg97197	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Beach Club Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb2a427ab		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Beach Club Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb2a427ab		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Beach Rose Apartments Poolside Bar / Record 1 of 3	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x44ebfcf3	bar_sb_44_sg99682	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Beach Rose Apartments Poolside Bar / Record 1 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x44ebfcf3	bar_sb_44_sg99682	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Beach Rose Apartments Poolside Bar / Record 2 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6e3afea0	bar_sb_44_sg101311	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Beach Rose Apartments Poolside Bar / Record 3 of 3	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9249b6f6		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Beach Rose Apartments Poolside Bar / Record 3 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9249b6f6		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Bodega De Mora	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5c947bdc		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Bodega De Mora	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5c947bdc		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Bonds Bistro	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9cb4b8e4	bar_ds_22_sg12930	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Bonds Bistro	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9cb4b8e4	bar_ds_22_sg12930	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Brandy Carmine Hotel Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0ab28635	bar_nb_09_sg99459	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Brandy Carmine Hotel Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0ab28635	bar_nb_09_sg99459	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Básica Living Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa54820ea	bar_sb_33_sg99668	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Básica Living Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa54820ea	bar_sb_33_sg99668	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Calique Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x88bdbfd9	bar_sb_05_sg96547	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Calique Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x88bdbfd9	bar_sb_05_sg96547	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Calique Rooftop Pool Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x90f7d04d	bar_sb_05_sg96546	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Calique Rooftop Pool Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x90f7d04d	bar_sb_05_sg96546	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Capri Country Club Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa12369cf	bar_tw4_03_sg101314	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Chicky's Tiki Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcc840dfc		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Chicky's Tiki Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcc840dfc		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Cirque de Cuisine	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x74f419b9	bar_sb_05_sg99621	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Cirque de Cuisine	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x74f419b9	bar_sb_05_sg99621	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Conch King Outdoor Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x263e2aae		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Conch King Outdoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x263e2aae		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Courtyard Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4cbe5b97		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Courtyard Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4cbe5b97		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Crastenburg Hotel Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa9382b16		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Crastenburg Hotel Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa9382b16		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Crimson Palms Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa9e96b59	bar_nb_09_sg101305	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Crystal Beach Club Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb1a6a67c	bar_sb_37_sg102985	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Crystal Beach Club Outdoor Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf84f55df		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Crystal Beach Club Outdoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf84f55df		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Dalton Island Club Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcc9376f7	bar_fi_03_sg102991	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Delights Cabaret	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x263e0d6a		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Delights Cabaret Bar / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x39fe52a3		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Delights Cabaret Bar / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x509c7fdf		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Delights Cabaret Bar / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x509c7fdf		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Doigt d'Or Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1a0bdefe	bar_sb_01_sg102992	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Doigt d'Or Lobby Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x366df1e5	bar_sb_01_sg101393	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Doigt d'Or Lobby Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x366df1e5	bar_sb_01_sg101393	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Dunk's Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb2c82bf7		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Dunk's Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb2c82bf7		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Eden Grove	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x16829d42	bar_sb_01_sg12582	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Eden Grove	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x16829d42	bar_sb_01_sg12582	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Effluvia	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9e7aec30		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Effluvia	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9e7aec30		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	El Jardin	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6fde0a4b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	El Jardin	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6fde0a4b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	El Rincon Notorio Restaurant	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc4cf404b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	El Rincon Notorio Restaurant	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc4cf404b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Fin & Farm Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3cad7cb8	bar_sb_41_sg99677	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Fin & Farm Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3cad7cb8	bar_sb_41_sg99677	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Flavors Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5f55d97f	bar_dn_21_sg99402	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Flavors Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5f55d97f	bar_dn_21_sg99402	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Full Plate Brasserie Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9899469b	bar_ds_13_sg99330	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Full Plate Brasserie Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9899469b	bar_ds_13_sg99330	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Future Leonida Art Museum Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x64fccfb8		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Future Leonida Art Museum Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x64fccfb8		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Gemini Tower Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcaa6fe2b	bar_nm_33_sg101307	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Glamis Hotel Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4d1e5d04		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Glamis Hotel Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4d1e5d04		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Golden Sands Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0c2a85b8	bar_sb_01b_sg99609	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Golden Sands Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0c2a85b8	bar_sb_01b_sg99609	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Grand Majestic Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc9f639bb		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Grand Majestic Lobby Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4d879d99	bar_ds_13_sg101303	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Grand Majestic Lobby Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4d879d99	bar_ds_13_sg101303	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hamilton Hotel Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc7590549	bar_sb_04_sg12589	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hamilton Hotel Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc7590549	bar_sb_04_sg12589	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Harrison Harbor Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x59e5aaa1	bar_sb_25_sg11188	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Harrison Harbor Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x59e5aaa1	bar_sb_25_sg11188	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Haymarket Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe1182c5a	bar_sb_07_sg101297	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	High Tide Hotel Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5b07af6c	bar_nb_13b_sg99471	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	High Tide Hotel Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5b07af6c	bar_nb_13b_sg99471	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	High Tide Hotel Restaurant	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0ca78278	bar_nb_13b_sg96389	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	High Tide Hotel Restaurant	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0ca78278	bar_nb_13b_sg96389	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	High Tide Hotel Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9d20bdfc	bar_nb_13b_sg97189	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	High Tide Hotel Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9d20bdfc	bar_nb_13b_sg97189	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Home Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xaf8a7ea8		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Home Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xaf8a7ea8		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hotel Bello Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x287d8848	bar_tw4_21_sg101317	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hotel Sapphire Lounge Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1e9ae0c9	bar_nb_23_sg101386	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hotel Sapphire Lounge Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1e9ae0c9	bar_nb_23_sg101386	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hotel Sapphire Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3444e5da	bar_nb_23_sg97190	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hotel Sapphire Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3444e5da	bar_nb_23_sg97190	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hotel Valetta Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa50cdd12		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Hotel Valetta Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa50cdd12		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Igigi Food & Wine	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6ded9d8f		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Igigi Food & Wine	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6ded9d8f		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	JACK OF HEARTS BAR	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1e936593	bar_nm_19_sg101343	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Jack of Hearts	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf3cca870	nightclub_nm_19_sg12693	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Jack of Hearts Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xac4d0108	bar_nm_19_sg101344	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Jacob's Tavern	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x328963a6	bar_nb_nrb_01_sg79996	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Jacob's Tavern	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x328963a6	bar_nb_nrb_01_sg79996	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Jagua Club Lounge	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4d960c99		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Jagua Club Lounge	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4d960c99		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Janus Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0d9cf71c	bar_sb_40_sg99672	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Janus Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0d9cf71c	bar_sb_40_sg99672	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Cabine	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9d21f05d		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Cabine	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9d21f05d		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Costa Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x03dd8613		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Costa Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x03dd8613		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Medusa	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa3a6e7c7		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Medusa	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa3a6e7c7		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Terraza Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9df93157	bar_dn_34_sg99413	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Terraza Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9df93157	bar_dn_34_sg99413	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Vaca Sabrosa	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1612f291		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Vaca Sabrosa	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1612f291		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Villette Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x94f901cc	bar_nb_13_sg99470	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Villette Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x94f901cc	bar_nb_13_sg99470	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Villette Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0fd29481		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	La Villette Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0fd29481		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Leaf Links Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x95e3c5a7	bar_nb_48_sg101306	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Leonida Point Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfbbcc305		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Lot6	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x83e87480		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Lot6	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x83e87480		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Lucciano's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x97470e64		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Lucciano's	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x97470e64		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Maison Estaque Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x94cf4125	bar_nb_09_sg101304	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Manatee's Rest	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa57a8e77		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Manatee's Rest	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa57a8e77		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Mariposa Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd08fc69e	bar_id_23c_sg79838	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Mariposa Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd08fc69e	bar_id_23c_sg79838	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Maximo Grill	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x802d95a2		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Maximo Grill	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x802d95a2		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Mojito Mae's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4833fb7d		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Mojito Mae's	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4833fb7d		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Monezza Heights Deck Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcff7cd50	bar_bk_02_sg96382	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Monezza Heights Deck Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcff7cd50	bar_bk_02_sg96382	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	NINE1NINE	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa8a68d7b	nightclub_dn_03b_sg89067	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	NINE1NINE Bar / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1285ec9d	bar_dn_03b_sg96370	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	NINE1NINE Bar / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa03b880a	bar_dn_03b_sg96371	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Nate's Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xae8b9add		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Nate's Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xae8b9add		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Neo Paloma Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9d4012ff	bar_ds_01b_sg99320	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Neo Paloma Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9d4012ff	bar_ds_01b_sg99320	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean Bay Apartments Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x31278e91	bar_sb_01c_sg12585	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean Bay Apartments Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x31278e91	bar_sb_01c_sg12585	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean View Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa6113b2a	bar_sb_12_sg99639	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean View Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa6113b2a	bar_sb_12_sg99639	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean View Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x548b3c8b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean View Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x548b3c8b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean West Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x065f74b8	bar_sb_07_sg99626	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Ocean West Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x065f74b8	bar_sb_07_sg99626	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Paradise RV Park Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x277938c4		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Paradise RV Park Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x277938c4		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Paradise Wines Vineyard Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2f79ceb6	bar_lo_dhl_03_sg96550	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Paradise Wines Vineyard Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2f79ceb6	bar_lo_dhl_03_sg96550	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Peacock Bay North Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd613e97e	bar_ds_33_sg99354	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Peacock Bay North Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd613e97e	bar_ds_33_sg99354	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Peacock Bay South Tower Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x575f6c07	bar_ds_33_sg99355	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Peacock Bay South Tower Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x575f6c07	bar_ds_33_sg99355	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Pink Deck Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x82dbcd4b	bar_dn_03b_sg96372	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Poppin' Caps	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa30773f3	bar_dn_11_sg11979	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Poppin' Caps	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa30773f3	bar_dn_11_sg11979	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Positano Towers Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x49d570ee	bar_sb_39_sg101310	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Rico Huxley Hotels Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa85c4039		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Rico Huxley Hotels Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa85c4039		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Rico Huxley Hotels Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9a94a4aa		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Rico Huxley Hotels Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9a94a4aa		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Riverbank Waterside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa2d09ceb		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Riverbank Waterside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa2d09ceb		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Romeo Cole Beachside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa0865a0b	bar_sb_37_sg97193	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Romeo Cole Beachside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa0865a0b	bar_sb_37_sg97193	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Romeo Cole Cocktail Hut	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xff37176b	bar_sb_37_sg97194	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Romeo Cole Restaurant Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xae957629	bar_sb_37_sg97192	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Skeeter's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x697fac4f		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Skeeter's	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x697fac4f		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Spicy Mermaid Outdoor Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1b98eee1	bar_dn_28_sg101315	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Spicy Mermaid Outdoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1b98eee1	bar_dn_28_sg101315	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tamarro Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfede7f1d		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tamarro Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfede7f1d		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tequesta East Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xecf905f1		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tequesta East Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xecf905f1		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tequesta Tides Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2cd1559d	bar_ds_07_sg102984	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Atoll	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xeed59399	bar_sb_01_sg11856	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Atoll	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xeed59399	bar_sb_01_sg11856	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Banana Hole	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbfcc5995		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Banana Hole	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbfcc5995		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Banana Hole Main Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6ec7a41e	bar_sb_18_sg102993	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Cheeky Mutineer	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6f6105f6		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Cheeky Mutineer	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6f6105f6		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Emerald Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb1aed06b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Emerald Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb1aed06b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Fitz-Gerald	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4096e371	bar_sb_37_sg11699	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Fitz-Gerald Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2593e8db	bar_ds_32_sg96548	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Fitz-Gerald Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2593e8db	bar_ds_32_sg96548	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Hog House Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9f3a1d68		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Hog House Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9f3a1d68		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Pier Hotel Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9e283742		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Pier Hotel Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9e283742		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Rusty Anchor	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4d228969		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Rusty Anchor Outdoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe6cf5278	bar_ky_27b_sg101333	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Savannah Restaurant & Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x88c0d82a		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Savannah Restaurant & Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x88c0d82a		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Shores Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1256548b	bar_sb_05_sg99622	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Shores Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1256548b	bar_sb_05_sg99622	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Steel Drop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xed0f8a63		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Steel Drop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xed0f8a63		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Sumerian Lobby Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2552bb0d	bar_nm_33_sg101391	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Sumerian Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe04df1ac	bar_sb_37_sg99667	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Sumerian Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe04df1ac	bar_sb_37_sg99667	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Thirsty Wolf	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x57db8c4c		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Thirsty Wolf	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x57db8c4c		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Vault	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x142b7313	nightclub_dn_02b_sg23756	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Vault Bar / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6843bced	bar_dn_02b_sg101342	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Vault Bar / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7085e2a1	bar_dn_02b_sg101334	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Wonder Whale Picnic Area	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x70db70f1		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	The Wonder Whale Picnic Area	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x70db70f1		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Thrillbilly Mud Club Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9c38a86b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Thrillbilly Mud Club Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9c38a86b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Thrillbilly Mud Club Drinks Tent	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xeec4fc57		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Thrillbilly Mud Club Drinks Tent	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xeec4fc57		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tides Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdeac2d5e	bar_ds_07_sg10898	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tides Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdeac2d5e	bar_ds_07_sg10898	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tiki Touchdown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x182b7e58		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tiki Touchdown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x182b7e58		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tipsy Palms Beach Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xafecf08b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Tipsy Palms Beach Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xafecf08b		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Trouble & Strife	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x49850e10		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Trouble & Strife	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x49850e10		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	VYB	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9864a5fc	nightclub_sb_01_sg14958	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	VYB Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x13a1aa39	bar_sb_01_sg101335	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Vesper Rooftop Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6ab105d5	bar_ds_10_sg102959	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Vesper Rooftop Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6ab105d5	bar_ds_10_sg102959	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Vice Rowing Club Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7e1207ea	bar_vk_02_sg96549	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Vice Rowing Club Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7e1207ea	bar_vk_02_sg96549	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Vice Seven Condominiums Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x36f096c2	bar_ds_09_sg101384	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Vice Seven Condominiums Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x36f096c2	bar_ds_09_sg101384	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Voodoo Tiki	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x532eadd1	bar_ds_22_sg12312	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Voodoo Tiki	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x532eadd1	bar_ds_22_sg12312	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Wildland Zoo Beach Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x480d6074		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Wildland Zoo Beach Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x480d6074		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	X Hotel Champagne Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xeef7289e	bar_ss_29_sg101313	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Y Hotel Indoor Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x06004f98		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Y Hotel Indoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x06004f98		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Y Hotel Outdoor Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4a355801		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Zaffre Poolside Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x16be747b	bar_nb_12_sg99468	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Zaffre Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x16be747b	bar_nb_12_sg99468	u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Zotico's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd4fbabc6		u32		shop_stat	Control
+stats/shops-venues	Bars & nightlife	Zotico's	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd4fbabc6		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Aline's Thrift Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x69aa2ff2		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Aline's Thrift Store	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x69aa2ff2		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x44f2dbf4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x44f2dbf4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 1 of 4	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3ad2838c		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 1 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3ad2838c		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 2 of 4	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x47056b70		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 2 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x47056b70		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 3 of 4	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8deee3cd		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 3 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8deee3cd		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 4 of 4	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf588cce5		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Ocean Beach / Record 4 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf588cce5		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd675a6d4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Alpha Sports - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd675a6d4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	BARGAIN WORLD	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x77dc764b		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	BARGAIN WORLD	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x77dc764b		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdc29a165	shoe_tw4_19_sg11449	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Capri	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdc29a165	shoe_tw4_19_sg11449	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Decor District	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5a44b773	shoe_nm_01b_sg11098	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Decor District	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5a44b773	shoe_nm_01b_sg11098	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5d59d165	shoe_sb_17_sg11177	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5d59d165	shoe_sb_17_sg11177	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb6ef722f	shoe_sb_13_sg11760	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb6ef722f	shoe_sb_13_sg11760	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x654e08fc	shoe_nb_lel_02_sg11043	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Callus - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x654e08fc	shoe_nb_lel_02_sg11043	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	De'Luge Swimwear	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1c5d5755		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	De'Luge Swimwear	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1c5d5755		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Discount Sunglasses	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xac8494b7		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Dr Froogal	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc7e86a75		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Dr Froogal	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc7e86a75		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Drip Drops	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5dbf59ab		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Drip Drops	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5dbf59ab		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd6e5c34f		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd6e5c34f		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x02d33cb6		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x02d33cb6		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x03506874		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x03506874		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Washington Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf3608310		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Endzone - Washington Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf3608310		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Eris	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdbdefd6c		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Eris	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdbdefd6c		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb9696e72		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Capri	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb9696e72		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Decor District	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9717e189		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Decor District	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9717e189		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa157be14		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa157be14		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe9e04003		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe9e04003		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x59907ece		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Ferruccio Tucci - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x59907ece		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Flip Flop House	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe9197b4f	shoe_ky_40_sg11007	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Flip Flop House	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe9197b4f	shoe_ky_40_sg11007	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Frontier Mini Golf	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5f8935b4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Hamlet Thrift	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3c48a423		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Hamlet Thrift	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3c48a423		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Key Lento Yard Sale	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x903454c4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	MID - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa54f2e44	clothing_sb_47_sg11214	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	MID - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa54f2e44	clothing_sb_47_sg11214	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	MID - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf8124daf	clothing_sb_27_sg5532	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	MID - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf8124daf	clothing_sb_27_sg5532	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	MID - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd494779f	clothing_nb_lel_02_sg11055	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	MID - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd494779f	clothing_nb_lel_02_sg11055	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nifty Threads Island Wear	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x14d9cac7		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nifty Threads Island Wear	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x14d9cac7		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x044c3c63		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Capri	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x044c3c63		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Decor District	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x13c92460		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Decor District	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x13c92460		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x15a46dc3		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x15a46dc3		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf1133594		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf1133594		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x403e50e9		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Nola - Peacock Bay	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x403e50e9		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe4fbbc5b	shoe_dn_05b_sg10825	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe4fbbc5b	shoe_dn_05b_sg10825	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3da37f9d	shoe_sb_13_sg11769	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3da37f9d	shoe_sb_13_sg11769	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xda93b199	shoe_sb_27_sg5519	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xda93b199	shoe_sb_27_sg5519	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Southside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5da8564d		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Southside	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5da8564d		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2806b5e2	shoe_ds_09_sg10906	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Tequesta	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2806b5e2	shoe_ds_09_sg10906	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x494c50e9	shoe_nb_lel_02_sg11045	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Podium Sports - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x494c50e9	shoe_nb_lel_02_sg11045	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Port Gellhorn Yard Sale	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd7118077		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Rogue Rag	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4c89ea30		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Shiners Leonida - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9d8ef090		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Shiners Leonida - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd6e83e46		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Shiners Leonida - Waxman Island	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1fb0d2b1		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Decor District	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc0c6b2e1	clothing_nm_01_sg11090	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Decor District	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc0c6b2e1	clothing_nm_01_sg11090	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcf606978		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcf606978		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0985d8b4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0985d8b4		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4c1cee71	clothing_ds_22_sg10924	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Peacock Bay	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4c1cee71	clothing_ds_22_sg10924	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Southside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2fa8a029	clothing_ss_72_sg11350	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Southside	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2fa8a029	clothing_ss_72_sg11350	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbb5262b2		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Slinger - Tequesta	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbb5262b2		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Stock 305	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1e1b9ed1		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Stock 305	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1e1b9ed1		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Suburban	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x019f11dc	clothing_dn_15b_sg10848	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Suburban	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x019f11dc	clothing_dn_15b_sg10848	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	The Lock Box	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x441f396e		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Decor District	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4cbb1968	clothing_nm_02_sg11101	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Decor District	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4cbb1968	clothing_nm_02_sg11101	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x256fb94f	clothing_sb_17_sg11180	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x256fb94f	clothing_sb_17_sg11180	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa848126f	clothing_sb_39_sg11203	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa848126f	clothing_sb_39_sg11203	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe8712bc0	clothing_nb_lel_02_sg11060	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	This / That - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe8712bc0	clothing_nb_lel_02_sg11060	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Thongs of Praise	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x885bc2a2		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Urban Legendz	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x547657f9		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Urban Legendz	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x547657f9		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	Vice Decor District Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4b893432		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Downtown / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x01b23334	shoe_dn_21_sg10861	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Downtown / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x01b23334	shoe_dn_21_sg10861	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Downtown / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd3b919d6	shoe_dn_05b_sg10824	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Downtown / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd3b919d6	shoe_dn_05b_sg10824	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Little Cuba	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1c4d0dc9	shoe_ss_22_sg11300	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Little Cuba	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1c4d0dc9	shoe_ss_22_sg11300	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9b4670be	shoe_sb_14_sg11173	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9b4670be	shoe_sb_14_sg11173	u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Port Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8805a4d0		u32		shop_stat	Control
+stats/shops-venues	Clothing & footwear	WHS - Port Gellhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8805a4d0		u32		shop_stat	Control
+stats/shops-venues	Electronics	ACPC	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd74cabf5	electronics_sb_04_sg11164	u32		shop_stat	Control
+stats/shops-venues	Electronics	Aural Expert	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x26c63c26	electronics_sb_53_sg11226	u32		shop_stat	Control
+stats/shops-venues	Electronics	Best Priced Electrical Supplies	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x25aac4d7	electronics_sn_06_sg11239	u32		shop_stat	Control
+stats/shops-venues	Electronics	Beta Audio and Electronics	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9c5da48d	electronics_sb_47_sg12336	u32		shop_stat	Control
+stats/shops-venues	Electronics	Cell Phone Zone	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x818c93eb	electronics_nm_25_sg11140	u32		shop_stat	Control
+stats/shops-venues	Electronics	Easy Electronics	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa57376f8	electronics_sb_47_sg11216	u32		shop_stat	Control
+stats/shops-venues	Electronics	Electric Boulevard	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6d81d31d	electronics_nm_08_sg11119	u32		shop_stat	Control
+stats/shops-venues	Electronics	Electronick	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa56c7b52	electronics_dn_25_sg10871	u32		shop_stat	Control
+stats/shops-venues	Electronics	Empowered Electronics	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2ac28a8b	electronics_tw5_06_sg11461	u32		shop_stat	Control
+stats/shops-venues	Electronics	Gadget Jim's Wholesale Electronics	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb3a16e35	electronics_id_23c_sg79848	u32		shop_stat	Control
+stats/shops-venues	Electronics	Game Horde	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x68866258		u32		shop_stat	Control
+stats/shops-venues	Electronics	Hard Cell	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x961cb7bc	electronics_id_23c_sg79883	u32		shop_stat	Control
+stats/shops-venues	Electronics	Simply Sound	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x41e60db3	electronics_dn_11_sg10843	u32		shop_stat	Control
+stats/shops-venues	Electronics	Super Friki Inc.	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xad7aaa33	electronics_ss_11b_sg11290	u32		shop_stat	Control
+stats/shops-venues	Electronics	Tech Point - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x26c8485e		u32		shop_stat	Control
+stats/shops-venues	Electronics	Tech Point - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe316cb9b	electronics_ds_02_sg10890	u32		shop_stat	Control
+stats/shops-venues	Electronics	Vice City Wireless	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x49e334ce	electronics_id_23c_sg79837	u32		shop_stat	Control
+stats/shops-venues	Electronics	Zekes Gadgets	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x02a97e0b		u32		shop_stat	Control
+stats/shops-venues	Food & drink	A-Roamer Wild Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd19c4c2f	foodtruck_nb_tpk_07_sg96277	u32		shop_stat	Control
+stats/shops-venues	Food & drink	AJAX GYM DELI/CAFE	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xaf3bc026		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Adventure Golf Desk Deli	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcc06388d		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Adventure Golf Desk Deli	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcc06388d		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Aficiona Dough	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdb047b4e	foodtruck_dn_05d_sg96250	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Ajax Gym Poolside Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8f0fd7f0		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Alderney Joe's - Bayside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6f58710e	deli_nm_28_sg10670	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Alderney Joe's - Bayside	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6f58710e	deli_nm_28_sg10670	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Alderney Joe's - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0560ec1b	deli_dn_05b_sg10671	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Alderney Joe's - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0560ec1b	deli_dn_05b_sg10671	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Alderney Joe's - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xabddf5dc	deli_nb_lel_02_sg10692	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Alderney Joe's - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xabddf5dc	deli_nb_lel_02_sg10692	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Aleja's Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x937a8f65	deli_ss_11_sg10640	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Aleja's Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x937a8f65	deli_ss_11_sg10640	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Aletha's Panaderia Y Cafeteria	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6a4cc90a	deli_id_23c_sg79849	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Aletha's Panaderia Y Cafeteria	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6a4cc90a	deli_id_23c_sg79849	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Asian Fusion	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9da91dea	deli_tw10_03_sg10597	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Asian Fusion	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9da91dea	deli_tw10_03_sg10597	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Aunt Zola's Soul Food	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1d83e7b5	deli_sn_16_sg10631	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Aunt Zola's Soul Food	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1d83e7b5	deli_sn_16_sg10631	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Bembe's Kitchen	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0b0832e4		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Better Bread	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc205902e	foodtruck_tw4_23_sg96263	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Bimyou	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x594426ca		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Bimyou	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x594426ca		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Black Bear Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6a65c8fa		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Black Bear Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6a65c8fa		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Blazed Burgers	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5222e881	foodtruck_dn_05d_sg96284	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Blend Coffee House	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdcce557d	deli_ds_22_sg12311	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Blend Coffee House	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdcce557d	deli_ds_22_sg12311	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Brewtiful Coffee Co. - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x535d1894		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Brewtiful Coffee Co. - Capri	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x535d1894		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Brewtiful Coffee Co. - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3a10d57a	deli_dn_05b_sg10673	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Brewtiful Coffee Co. - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3a10d57a	deli_dn_05b_sg10673	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Buck's Burgers	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x075c0d27	foodtruck_lo_lr4_01_sg96272	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Bump & Grind Coffee	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4bf307af		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Bump & Grind Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4bf307af		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Burger Shot - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xeaa6da44		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Burger Shot - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xeaa6da44		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Cafe Orquídea	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd91405ea	deli_sb_46_sg10646	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Cafe Orquídea	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd91405ea	deli_sb_46_sg10646	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Calypso's Crab House	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x00cab041	deli_sn_03_sg10669	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Calypso's Crab House	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x00cab041	deli_sn_03_sg10669	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Carla's Pantry	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3a5131fc	deli_tw7_19_sg11964	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Carla's Pantry	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3a5131fc	deli_tw7_19_sg11964	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Cash's Crawfish	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3eaa3fd5	foodtruck_tw7_08_sg96261	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chang Thai & Sushi	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1d31f93e	deli_tw4_30_sg81431	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chang Thai & Sushi	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1d31f93e	deli_tw4_30_sg81431	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chez Lovelie Restaurant	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0993b464	deli_sn_18_sg10632	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chez Lovelie Restaurant	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0993b464	deli_sn_18_sg10632	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chicha's Cuban Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x37ad04e1	foodtruck_id_23c_sg96280	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chido! - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd821eaf5	deli_sb_15_sg12325	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chido! - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd821eaf5	deli_sb_15_sg12325	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chido! - Stockyard	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa6d60f50		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chido! - Stockyard	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa6d60f50		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Downtown / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x91c89f28	foodtruck_dn_17_sg96759	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Downtown / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd26578fc	foodtruck_dn_31_sg96757	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Emerald Springs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0b21663a		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Grassrivers	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb0db3705		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Key Lento	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x143a7aa8		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Salton	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf472b57b		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Southside	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x35c24d2f	foodtruck_ss_55_sg96752	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chihuahua Hotdogs - Waxman Island	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x91837c54		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Chumbox Seafood	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9f9d5ccd		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Claws N' All	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb787221e	foodtruck_dn_05c_sg96253	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Cody's Famous Fresh Road Grill - Gellhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfe3961f6	foodtruck_lo_rtrk_02_sg96267	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Craw Mama!	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4957a06d	deli_sb_15_sg11878	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Craw Mama!	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4957a06d	deli_sb_15_sg11878	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Crop Circles Donuts & Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7da64059	foodtruck_ma_cfm_05_sg96264	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Crust Fund - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xba460858	foodtruck_dn_05_sg96251	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Crust Fund - Stockyard	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2d6a1fb6		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Cuban Food Counter	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb2f0c63c	deli_id_23c_sg79914	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Cuban Food Counter	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb2f0c63c	deli_id_23c_sg79914	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Dicken Buns	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xec40635c	foodtruck_lo_shc_01_sg96286	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Down Time Café	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x78744379	deli_dn_24_sg10634	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Down Time Café	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x78744379	deli_dn_24_sg10634	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 1 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0132eb03	drivethru_nb_lel01_sg101853	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 10 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9fb885dc	drivethru_ss_01_sg101858	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 11 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xaa9256b4	drivethru_sn_47_sg101857	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 12 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcbe26957	drivethru_tw5_05_sg101867	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 13 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcdf6f0bf	drivethru_tw3_06_sg101866	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 14 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe60972c1	drivethru_tw2_08_sg101864	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 15 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xebc89332	drivethru_nb_tpk_05_sg101855	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 2 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x094d83bf	drivethru_lo_int1_02_sg101850	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 3 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x35a7dcba	drivethru_fh_shl_05_sg101849	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 4 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x35ae654d	drivethru_ss_30_sg101859	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 5 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4c732090	drivethru_ma_cnw_02_sg101852	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 6 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x518f8d7e	drivethru_ss_72_sg101862	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 7 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x56bee069	drivethru_ss_43_sg101860	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 8 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7ce8f9d7	drivethru_nb_lel_01_sg101848	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Drive-Thru Speaker / Record 9 of 15	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7fc669eb	drivethru_ss_72_sg101863	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Déjà Brew Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9f922489	foodtruck_tr_sby_01_sg96257	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Fate's Brew	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfd706141		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Fate's Brew	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfd706141		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Fresco	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcc31dda4	deli_nm_05b_sg12307	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Fresco	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcc31dda4	deli_nm_05b_sg12307	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Galina Ballet Opera House Deli	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc4c68aba	deli_nm_34_sg101392	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Galina Ballet Opera House Deli	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc4c68aba	deli_nm_34_sg101392	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Gator Shack	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x00be4c69	deli_ma_mar_05_sg10684	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Gator Shack	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x00be4c69	deli_ma_mar_05_sg10684	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Gino's Nitrogen Ice Cream	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x90877e69	deli_ds_09_sg11646	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Gino's Nitrogen Ice Cream	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x90877e69	deli_ds_09_sg11646	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Grassrivers Cafe & Deli	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe88da75d		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Grassrivers Cafe & Deli	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe88da75d		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Grill Seekers Bar & Grill	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8ab42149	foodtruck_tw10_10b_sg96279	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Grubbies	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x11d46a89	deli_sb_39_sg11861	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Grubbies	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x11d46a89	deli_sb_39_sg11861	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Health, Self & Happiness	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2187c7d1		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Health, Self & Happiness	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2187c7d1		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Homeslice - Ocean Beach / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x047c65a0	deli_sb_49_sg11914	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Homeslice - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x047c65a0	deli_sb_49_sg11914	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Homeslice - Ocean Beach / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbb849f23	deli_sb_13_sg11711	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Homeslice - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbb849f23	deli_sb_13_sg11711	u32		shop_stat	Control
+stats/shops-venues	Food & drink	J'American Roots	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa4a8ded3	foodtruck_id_23c_sg96281	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Jeb's Snack Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbd4d04b3		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Jeb's Snack Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbd4d04b3		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Kowaachobee Cafe & Bar	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1d44aaa5		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Kowaachobee Cafe & Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1d44aaa5		u32		shop_stat	Control
+stats/shops-venues	Food & drink	La Madre Cafeteria	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x155acc78		u32		shop_stat	Control
+stats/shops-venues	Food & drink	La Madre Cafeteria	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x155acc78		u32		shop_stat	Control
+stats/shops-venues	Food & drink	La Parrilla Cubana	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x91e23d92		u32		shop_stat	Control
+stats/shops-venues	Food & drink	LaDonna's Soul Food	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8679d84b	foodtruck_tw2_04_sg96258	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lickety Split	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1df1c1ea	deli_sb_14_sg11871	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lickety Split	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1df1c1ea	deli_sb_14_sg11871	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lizzy's Glizzies	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9e218075	foodtruck_dn_05d_sg96285	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lola's Cantina	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xde4fb19f	deli_tw3_06_sg10667	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lola's Cantina	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xde4fb19f	deli_tw3_06_sg10667	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Los Bollos - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x89319fd0	deli_ds_28_sg10652	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Los Bollos - Peacock Bay	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x89319fd0	deli_ds_28_sg10652	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Los Bollos - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0ec3d8a4	deli_ds_11_sg10681	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Los Bollos - Tequesta	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0ec3d8a4	deli_ds_11_sg10681	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lovemunch	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x38971a44	deli_dn_05c_sg10675	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lovemunch	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x38971a44	deli_dn_05c_sg10675	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Lucky Longhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfc6ee4fe		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Downtown / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2fad8ca2	deli_dn_25_sg12415	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Downtown / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2fad8ca2	deli_dn_25_sg12415	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Downtown / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x600e0c10	deli_dn_30_sg10650	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Downtown / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x600e0c10	deli_dn_30_sg10650	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa33152b7	deli_sb_15_sg11864	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa33152b7	deli_sb_15_sg11864	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xac0eb327	deli_ds_09_sg11667	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mamma Cita's Cafe - Tequesta	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xac0eb327	deli_ds_09_sg11667	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mariana's Caféteria	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9206c039	deli_tw2_05_sg10642	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mariana's Caféteria	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9206c039	deli_tw2_05_sg10642	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Marshland Burger Shack	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0752dc8a	foodtruck_ma_mar_04_sg96259	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Marzoli Italian Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa6e0bfb7	deli_sb_15_sg11921	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Marzoli Italian Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa6e0bfb7	deli_sb_15_sg11921	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x039255cf	deli_tw4_20_sg81411	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Capri	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x039255cf	deli_tw4_20_sg81411	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Decor District	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x420d80ee	deli_nm_01_sg10636	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Decor District	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x420d80ee	deli_nm_01_sg10636	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x20c6c798	deli_sb_14_sg11873	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x20c6c798	deli_sb_14_sg11873	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3bc24496	deli_ds_09_sg10680	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Tequesta	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3bc24496	deli_ds_09_sg10680	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x35998955	deli_nb_lel_02_sg10694	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Mezzasega Espresso - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x35998955	deli_nb_lel_02_sg10694	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa644f59e	deli_dn_05c_sg10676	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa644f59e	deli_dn_05c_sg10676	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Ocean Beach / Record 1 of 3	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7dc408c9	deli_sb_47_sg12359	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Ocean Beach / Record 1 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7dc408c9	deli_sb_47_sg12359	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Ocean Beach / Record 2 of 3	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x818a8fb6	deli_sb_27_sg5510	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Ocean Beach / Record 2 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x818a8fb6	deli_sb_27_sg5510	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Ocean Beach / Record 3 of 3	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xac47fdc5		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Ocean Beach / Record 3 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xac47fdc5		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdf99360c	deli_ds_22_sg12924	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Peacock Bay	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdf99360c	deli_ds_22_sg12924	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4464a6eb	deli_nb_lel_02_sg10695	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Milk King - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4464a6eb	deli_nb_lel_02_sg10695	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Perkins Deli	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbd00b6d8	deli_nm_08_sg10666	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Perkins Deli	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbd00b6d8	deli_nm_08_sg10666	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Pith Heads	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe429fd09		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Pith Heads	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe429fd09		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Pizza Pete	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8cc0951b		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Pizza Pete	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8cc0951b		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Plantfaced Vegan Burgers	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x863d1e71	foodtruck_sb_48_sg96249	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Po' Co Po'Boys	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf836f261	foodtruck_tw10_04_sg96767	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Promenade Bistro	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x44a76170	deli_sb_17_sg10663	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Promenade Bistro	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x44a76170	deli_sb_17_sg10663	u32		shop_stat	Control
+stats/shops-venues	Food & drink	RON Stop'N'Snack - Bayside	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xda987e69		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Reggie's Family Soul Food	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbc58c561	deli_ss_61_sg10677	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Reggie's Family Soul Food	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbc58c561	deli_ss_61_sg10677	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Rib It Up	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3f3f511e		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Robinsons Bakery	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7eb6a348	deli_nm_02_sg10637	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Robinsons Bakery	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7eb6a348	deli_nm_02_sg10637	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Robusta Coffee House	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe803b343		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Robusta Coffee House	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe803b343		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Rosita's Cuban Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xff628f3d	deli_ss_10_sg10682	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Rosita's Cuban Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xff628f3d	deli_ss_10_sg10682	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Safia Restaurant	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x599e0938		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Safia Restaurant	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x599e0938		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Scoop Daddy	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfe69e330	foodtruck_vk_01_sg96278	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Scoop Daddy	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfe69e330	foodtruck_vk_01_sg96278	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Señorita Co.	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x379019dc	foodtruck_dn_27_sg96254	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Shrimp & Save	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x54b90294	deli_ky_46_sg11962	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Shrimp & Save	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x54b90294	deli_ky_46_sg11962	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Sipster	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc90cb7f3	deli_nm_02_sg10638	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Sipster	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc90cb7f3	deli_nm_02_sg10638	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Skully's Pizza	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd81e9a0a	foodtruck_lo_lr4_01_sg96019	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Snappy's Meat Shack	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x084ed23e	foodtruck_ma_mar_04_sg96260	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Soy Boy Gelato	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8bd907e9		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Soy Boy Gelato	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8bd907e9		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Spin-Itch! - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x14d08afa	deli_dn_05b_sg10674	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Spin-Itch! - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x14d08afa	deli_dn_05b_sg10674	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Spin-Itch! - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x69f52d9e	deli_ds_13_sg10686	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Spin-Itch! - Tequesta	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x69f52d9e	deli_ds_13_sg10686	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Sugar Hook'd	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xac079cff		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Taco Bomb - Belville	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6039c5ec	drivethru_tw5_11_sg101868	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Taco Jonudo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x192f1295	deli_sb_49_sg11943	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Taco Jonudo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x192f1295	deli_sb_49_sg11943	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tasty Temaki - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0a1d014e		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tasty Temaki - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0a1d014e		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tasty Temaki - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x71129bd7	deli_ds_09_sg11580	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tasty Temaki - Tequesta	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x71129bd7	deli_ds_09_sg11580	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tasty Temaki - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb98b913f	deli_nb_lel_02_sg10693	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tasty Temaki - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb98b913f	deli_nb_lel_02_sg10693	u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Baker's Rack	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa829a502		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Baker's Rack	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa829a502		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Best Burgers	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x29d41200	foodtruck_ma_cnw_06_sg96265	u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Chomp Stop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc5c1cfcf		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Chomp Stop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc5c1cfcf		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Ripe Guys	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x709bef6d		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Ripe Guys	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x709bef6d		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Sweetie Pie Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6c8a9ad5		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Sweetie Pie Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6c8a9ad5		u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Toss Spot - Capri	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8601666b	foodtruck_tw4_23_sg94209	u32		shop_stat	Control
+stats/shops-venues	Food & drink	The Toss Spot - Decor District	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdd118bda		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tisha-Wocka Soul Food	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x84b39ee9	foodtruck_id_23c_sg96283	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Torreri Bread - Downtown / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x077428a0	deli_dn_11_sg10668	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Torreri Bread - Downtown / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x077428a0	deli_dn_11_sg10668	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Torreri Bread - Downtown / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf01bc191	deli_dn_05b_sg10672	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Torreri Bread - Downtown / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf01bc191	deli_dn_05b_sg10672	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Torreri Bread - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9db8dbd4	deli_sb_13_sg11708	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Torreri Bread - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9db8dbd4	deli_sb_13_sg11708	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tucker's Citrus Farms Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x767a584e	deli_lo_orc_01_sg13770	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Tucker's Citrus Farms Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x767a584e	deli_lo_orc_01_sg13770	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Urban Edge Food Counter	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4cff1eea		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Urban Edge Food Counter	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4cff1eea		u32		shop_stat	Control
+stats/shops-venues	Food & drink	VIVI'S Vegan Deli & Bakery	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfeaa72b4	deli_tw4_26_sg10653	u32		shop_stat	Control
+stats/shops-venues	Food & drink	VIVI'S Vegan Deli & Bakery	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfeaa72b4	deli_tw4_26_sg10653	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Valentín's Cuban Cuisine	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2377aa5f		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Valentín's Cuban Cuisine	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2377aa5f		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Volcano Coffee Co. - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1a4ec97e	deli_tw4_13_sg10683	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Volcano Coffee Co. - Capri	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1a4ec97e	deli_tw4_13_sg10683	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Volcano Coffee Co. - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xeb43741f		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Volcano Coffee Co. - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xeb43741f		u32		shop_stat	Control
+stats/shops-venues	Food & drink	Watering Hole Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2a51293d	foodtruck_ma_cnw_02_sg96266	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Yuma Taco	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcce9677d	deli_sb_11_sg11917	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Yuma Taco	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcce9677d	deli_sb_11_sg11917	u32		shop_stat	Control
+stats/shops-venues	Food & drink	Zenith at the Y Hotel	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8b9c1610		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Barrage Gun Supply	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x66aa5b2a	ammunation_tr_abi_02_sg94028	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Barrage Gun Supply	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x66aa5b2a	ammunation_tr_abi_02_sg94028	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Biff's Gun Supply	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0a963c4a	ammunation_tw3_05_sg11428	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Biff's Gun Supply	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0a963c4a	ammunation_tw3_05_sg11428	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Big Shots	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x89308092	ammunation_tw2_15_sg11410	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Big Shots	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x89308092	ammunation_tw2_15_sg11410	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Black Eagle	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0e43d9b9	ammunation_id_23d_sg10968	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Black Eagle	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0e43d9b9	ammunation_id_23d_sg10968	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Chuck's Tackle & Shot	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbdcb784e	ammunation_ky_34_sg11004	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Chuck's Tackle & Shot	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbdcb784e	ammunation_ky_34_sg11004	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	GELLHORN OUTFITTERS	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x55a97d21		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	GELLHORN OUTFITTERS	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x55a97d21		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Griffin Shooting Range	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0ae92ecd	shootingrange_id_24_sg79967	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Guns Aplenty!	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa728ec1d	ammunation_tw7_19_sg11490	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Guns Aplenty!	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa728ec1d	ammunation_tw7_19_sg11490	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Hamlet Traders	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfa34b644	ammunation_tw2_05_sg11396	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Hamlet Traders	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfa34b644	ammunation_tw2_05_sg11396	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Iron & Oak	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1a7dca3d	ammunation_nm_05_sg11111	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Iron & Oak	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1a7dca3d	ammunation_nm_05_sg11111	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Jackson Firearms	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x249ccb7f	ammunation_id_17_sg10954	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Jackson Firearms	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x249ccb7f	ammunation_id_17_sg10954	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Martez Empeños	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x78fa3875	ammunation_ss_21_sg11297	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Martez Empeños	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x78fa3875	ammunation_ss_21_sg11297	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Pawn & Gun - Crosstown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x96111c13	ammunation_nm_36_sg11148	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Pawn & Gun - Crosstown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x96111c13	ammunation_nm_36_sg11148	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Pawn & Gun - Port Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x685c3489		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Pawn & Gun - Port Gellhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x685c3489		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Phil's Ammu-Nation	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x048935d2	ammunation_ss_72_sg11352	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Phil's Ammu-Nation	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x048935d2	ammunation_ss_72_sg11352	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Prestige Firearms	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe3bd1ff0	ammunation_sb_15_sg11176	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Prestige Firearms	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe3bd1ff0	ammunation_sb_15_sg11176	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Quickscope	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x94603b73	ammunation_dn_09_sg10839	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Quickscope	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x94603b73	ammunation_dn_09_sg10839	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Richardson Hunting Supplies	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x71600328		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Richardson Hunting Supplies	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x71600328		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Rodgers Ranch & Shooting Range	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb6145e61	shootingrange_lo_shc_01_sg8789	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Rusty Willis Jr. Hunting Supplies	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x55342be3		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Rusty Willis Jr. Hunting Supplies	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x55342be3		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Tactical Outlet Guns	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7d65545f		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Tactical Outlet Guns	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7d65545f		u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Tequesta Guns & Ammo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x261e547a	ammunation_ds_11_sg10908	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Tequesta Guns & Ammo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x261e547a	ammunation_ds_11_sg10908	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Vice City Firearms	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1ae9b45b	ammunation_ss_41_sg10648	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Vice City Firearms	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1ae9b45b	ammunation_ss_41_sg10648	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Vice City Gun & Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb489bb73	ammunation_sn_45_sg11284	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Vice City Gun & Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb489bb73	ammunation_sn_45_sg11284	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Woodhatch	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0f75fd72	ammunation_tw4_30_sg11459	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Woodhatch	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0f75fd72	ammunation_tw4_30_sg11459	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Zenon's Pawn Shop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf95106e5	ammunation_sn_15_sg11245	u32		shop_stat	Control
+stats/shops-venues	Gun shops & ranges	Zenon's Pawn Shop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf95106e5	ammunation_sn_15_sg11245	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	A Better You	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf2d4f14e	barber_tw5_06_sg11462	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	A Better You	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf2d4f14e	barber_tw5_06_sg11462	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Au Courant	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x48627a12	barber_ds_23_sg10925	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Au Courant	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x48627a12	barber_ds_23_sg10925	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	BARNACLE BEAUTIES	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfd2d6d37	barber_ky_24_sg10995	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	BARNACLE BEAUTIES	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfd2d6d37	barber_ky_24_sg10995	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Bellissima Hair Salon	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0543cd8f	barber_id_23c_sg79871	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Bellissima Hair Salon	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0543cd8f	barber_id_23c_sg79871	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Black Spot Tattoo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8c787910	tattoo_sb_03_sg10552	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Black Spot Tattoo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8c787910	tattoo_sb_03_sg10552	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Blood Sugar Tattoo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa24eed7f	tattoo_tw3_13_sg10543	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Blood Sugar Tattoo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa24eed7f	tattoo_tw3_13_sg10543	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Captain Starlings Barber Shop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8804b508	barber_tw3_13_sg11433	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Captain Starlings Barber Shop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8804b508	barber_tw3_13_sg11433	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Clip & Fade	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x54794605	barber_nm_05_sg11112	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Clip & Fade	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x54794605	barber_nm_05_sg11112	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Cross My Heart Tattoos	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd593dc9e		u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Cross My Heart Tattoos	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd593dc9e		u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Crosstown Cutz	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbd239316	barber_nm_19_sg11132	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Crosstown Cutz	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbd239316	barber_nm_19_sg11132	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Dominion Ink	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x30788ff5	tattoo_dn_25_sg10541	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Dominion Ink	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x30788ff5	tattoo_dn_25_sg10541	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Electric Fang Tattoo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2ef99cd1	tattoo_nm_04_sg10546	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Electric Fang Tattoo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2ef99cd1	tattoo_nm_04_sg10546	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Fabiola's Unisex Salon	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb5bebda2	barber_sn_27_sg11264	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Fabiola's Unisex Salon	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb5bebda2	barber_sn_27_sg11264	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Freedom Tattoo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x392038c4	tattoo_tw10_05_sg10542	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Freedom Tattoo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x392038c4	tattoo_tw10_05_sg10542	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Gabriel Wexler	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdb91749f	barber_sb_17_sg11178	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Gabriel Wexler	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdb91749f	barber_sb_17_sg11178	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Hair By Clair	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4661319f	barber_tw4_25_sg11455	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Hair By Clair	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4661319f	barber_tw4_25_sg11455	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Hyper Ink	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0d0374ef		u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Hyper Ink	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0d0374ef		u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Inkomplete Tattoo Co.	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe6ea2da1	tattoo_sn_27_sg10536	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Inkomplete Tattoo Co.	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe6ea2da1	tattoo_sn_27_sg10536	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Kurt's Barber Shop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x32df8a88	barber_tw2_23_sg11417	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Kurt's Barber Shop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x32df8a88	barber_tw2_23_sg11417	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Layin' Ink	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4327299f	tattoo_tw2_14_sg10550	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Layin' Ink	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4327299f	tattoo_tw2_14_sg10550	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Lori Scott Hair & Beauty	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x27476e39	barber_tw7_16_sg11486	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Lori Scott Hair & Beauty	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x27476e39	barber_tw7_16_sg11486	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Onyx Salon	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x16e4ab92	barber_nm_01b_sg11096	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Onyx Salon	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x16e4ab92	barber_nm_01b_sg11096	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Oomph!	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfbbf83d9	barber_nb_15b_sg11073	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Oomph!	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfbbf83d9	barber_nb_15b_sg11073	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Pearl House Hair Salon	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb9a62751	barber_tw10_03_sg10563	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Pearl House Hair Salon	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb9a62751	barber_tw10_03_sg10563	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Salon Belle	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa7ecd6d7	barber_sn_37_sg11275	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Salon Belle	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa7ecd6d7	barber_sn_37_sg11275	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Salon Pérez	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbe139356	barber_ss_24_sg11301	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Salon Pérez	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbe139356	barber_ss_24_sg11301	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Sara's Unisex Salon	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x423683f1	barber_tw2_14_sg11407	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Sara's Unisex Salon	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x423683f1	barber_tw2_14_sg11407	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	THE INKED MERMAID	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x07d34097	tattoo_ky_34_sg10545	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	THE INKED MERMAID	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x07d34097	tattoo_ky_34_sg10545	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Twa Ponya Tattoo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x524fdb02	tattoo_sn_15_sg10537	u32		shop_stat	Control
+stats/shops-venues	Hair & tattoos	Twa Ponya Tattoo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x524fdb02	tattoo_sn_15_sg10537	u32		shop_stat	Control
+stats/shops-venues	Service counters	Alderney Joe's - Salton	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe265a47d		u32		shop_stat	Control
+stats/shops-venues	Service counters	Alleyway Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcc0ac697	counter_tw4_26_sg81444	u32		shop_stat	Control
+stats/shops-venues	Service counters	Bareback Bronc BBQ / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2370a5c7		u32		shop_stat	Control
+stats/shops-venues	Service counters	Bareback Bronc BBQ / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb2f2922d		u32		shop_stat	Control
+stats/shops-venues	Service counters	Blazed Burgers	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xff679a4b		u32		shop_stat	Control
+stats/shops-venues	Service counters	Burger Shot - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x482cf592	counter_dn_05b_sg12412	u32		shop_stat	Control
+stats/shops-venues	Service counters	Chacey's - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5cd74f39	counter_dn_05b_sg10827	u32		shop_stat	Control
+stats/shops-venues	Service counters	Coffee Bandstand	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x217f8b1a	counter_tw4_19_sg81403	u32		shop_stat	Control
+stats/shops-venues	Service counters	Coffee Break Cafe & Deli	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x373eea2d		u32		shop_stat	Control
+stats/shops-venues	Service counters	Cone Castle	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc00e35e4		u32		shop_stat	Control
+stats/shops-venues	Service counters	Cone Castle	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc00e35e4		u32		shop_stat	Control
+stats/shops-venues	Service counters	Dave's Pit Stop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb6a807f3	counter_ss_31_sg12282	u32		shop_stat	Control
+stats/shops-venues	Service counters	Fresh Mexican Food	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfb988362	counter_id_23c_sg79821	u32		shop_stat	Control
+stats/shops-venues	Service counters	Homeslice - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb06b6dd0		u32		shop_stat	Control
+stats/shops-venues	Service counters	Ice Cream Cafe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x480b6ceb	counter_nb_lel_02_sg97687	u32		shop_stat	Control
+stats/shops-venues	Service counters	Ice Cream Cafe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x480b6ceb	counter_nb_lel_02_sg97687	u32		shop_stat	Control
+stats/shops-venues	Service counters	Janet's Bakery	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf3ff6219	counter_tw4_21_sg81435	u32		shop_stat	Control
+stats/shops-venues	Service counters	Jeudy's Restaurant	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbc93f723		u32		shop_stat	Control
+stats/shops-venues	Service counters	Key Lento Candy	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8bf1e0de		u32		shop_stat	Control
+stats/shops-venues	Service counters	Key Lento Candy	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8bf1e0de		u32		shop_stat	Control
+stats/shops-venues	Service counters	Las Palomas Restaurant	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x23637061	counter_ss_24_sg12279	u32		shop_stat	Control
+stats/shops-venues	Service counters	Lennie's Diner	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc042f50f		u32		shop_stat	Control
+stats/shops-venues	Service counters	Marbles - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x08891d21		u32		shop_stat	Control
+stats/shops-venues	Service counters	Merry Berry	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1c76f73b		u32		shop_stat	Control
+stats/shops-venues	Service counters	Merry Berry	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1c76f73b		u32		shop_stat	Control
+stats/shops-venues	Service counters	Peewees - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4b799833	counter_dn_05c_sg10837	u32		shop_stat	Control
+stats/shops-venues	Service counters	Pollo Diablo - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3a127545	counter_dn_05c_sg10836	u32		shop_stat	Control
+stats/shops-venues	Service counters	Queen's Cream	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2f3fc0d5	counter_tw7_11_sg11971	u32		shop_stat	Control
+stats/shops-venues	Service counters	Queen's Cream	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2f3fc0d5	counter_tw7_11_sg11971	u32		shop_stat	Control
+stats/shops-venues	Service counters	Restaurant Santiago	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9ed36d90	counter_id_23c_sg79912	u32		shop_stat	Control
+stats/shops-venues	Service counters	Rise and Roast	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1f7b4c0c	counter_tw4_20_sg81448	u32		shop_stat	Control
+stats/shops-venues	Service counters	Romeo Cole Ice Cream	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd30d554d	counter_sb_37_sg97205	u32		shop_stat	Control
+stats/shops-venues	Service counters	Rustler's Grill	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x549fc059		u32		shop_stat	Control
+stats/shops-venues	Service counters	Slam Coffee Co.	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1c657c50		u32		shop_stat	Control
+stats/shops-venues	Service counters	Sugar Shack	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd9cb6218	counter_tw4_26_sg81443	u32		shop_stat	Control
+stats/shops-venues	Service counters	Sweet Releaf	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x92853ecf		u32		shop_stat	Control
+stats/shops-venues	Service counters	The Cherry Popper	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x414c3872		u32		shop_stat	Control
+stats/shops-venues	Service counters	The Cherry Popper	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x414c3872		u32		shop_stat	Control
+stats/shops-venues	Service counters	The Good Dough Bagel Co. - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6b2283c9		u32		shop_stat	Control
+stats/shops-venues	Service counters	The Good Dough Bagel Co. - Peacock Bay	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x34377454	counter_ds_22_sg12317	u32		shop_stat	Control
+stats/shops-venues	Service counters	The Metro Snack Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc5540659		u32		shop_stat	Control
+stats/shops-venues	Service counters	Thrillbilly Mud Club BBQ Tent / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3b777688	counter_lo_lr4_01_sg97202	u32		shop_stat	Control
+stats/shops-venues	Service counters	Thrillbilly Mud Club BBQ Tent / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x536a517b	counter_lo_lr4_01_sg96354	u32		shop_stat	Control
+stats/shops-venues	Service counters	Under The Bun	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2535bb59		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	A&L Surf Mart	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xeb2dff92		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	A&L Surf Mart	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xeb2dff92		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Beach Please	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x220f3734	souvenir_sb_14_sg11793	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Beach Please	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x220f3734	souvenir_sb_14_sg11793	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Billie's Key Lento Gift Shop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x198039bd	souvenir_ky_40_sg11008	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Billie's Key Lento Gift Shop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x198039bd	souvenir_ky_40_sg11008	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Coastal Souvenirs	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0213e27a	souvenir_sb_17_sg11179	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Coastal Souvenirs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0213e27a	souvenir_sb_17_sg11179	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Coquina Box	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x73d70265	souvenir_dn_05c_sg11983	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Coquina Box	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x73d70265	souvenir_dn_05c_sg11983	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Dock Ring Souvenirs	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x03d58b59	souvenir_dn_05c_sg11625	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Dock Ring Souvenirs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x03d58b59	souvenir_dn_05c_sg11625	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Dollar Domain	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2cf35049	souvenir_id_23c_sg79902	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Dollar Domain	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2cf35049	souvenir_id_23c_sg79902	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Gifts A GoGo	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x557589b8	souvenir_sb_15_sg11175	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Gifts A GoGo	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x557589b8	souvenir_sb_15_sg11175	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Island Dreams Boat Charters	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb6854c5f		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Island Gifts	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x41638674	souvenir_dn_05c_sg11629	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Island Gifts	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x41638674	souvenir_dn_05c_sg11629	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Key Lento Kahuna	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbe78ee15	souvenir_ky_33_sg11001	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Key Lento Kahuna	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbe78ee15	souvenir_ky_33_sg11001	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Knick Knack Paddle Shack	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8a812fb9	souvenir_dn_05c_sg11982	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Knick Knack Paddle Shack	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8a812fb9	souvenir_dn_05c_sg11982	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Larry's Lagoon	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfc09488a	souvenir_sb_47_sg12338	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Larry's Lagoon	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfc09488a	souvenir_sb_47_sg12338	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Leroy's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe5780132		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Leroy's	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe5780132		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Little Cuba Souvenir Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5fe498ba	souvenir_ss_21_sg11296	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Little Cuba Souvenir Store	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5fe498ba	souvenir_ss_21_sg11296	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Lost Mines Souvenirs	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x32799967		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Lost Mines Souvenirs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x32799967		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Sarena's Bargain Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2ed3e69d		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Sarena's Bargain Store	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2ed3e69d		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Sea Swell Gifts	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2cd14432	souvenir_dn_05c_sg12012	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Sea Swell Gifts	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2cd14432	souvenir_dn_05c_sg12012	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Souvenir Shop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa12e9333	souvenir_id_23c_sg79879	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Souvenir Shop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa12e9333	souvenir_id_23c_sg79879	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Starboard Souvenirs	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x47bd0bef		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Starboard Souvenirs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x47bd0bef		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Sunshine Sally's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xec515c51	souvenir_dn_05c_sg11627	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Sunshine Sally's	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xec515c51	souvenir_dn_05c_sg11627	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Telegraphe	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb1015c40	souvenir_dn_05b_sg10816	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Telegraphe	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb1015c40	souvenir_dn_05b_sg10816	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	The Wonder Whale	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x380b7111		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	The Wonder Whale	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x380b7111		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Vice Style	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2535651f	souvenir_dn_05c_sg11985	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Vice Style	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2535651f	souvenir_dn_05c_sg11985	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Washed Ashore Souvenirs	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3cc94b50		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Washed Ashore Souvenirs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3cc94b50		u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Waves	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9263f619	souvenir_sb_47_sg12343	u32		shop_stat	Control
+stats/shops-venues	Souvenirs & retail	Waves	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9263f619	souvenir_sb_47_sg12343	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	A-Roamer Wild Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x15e14f9b	kiosk_tw4_23_sg94212	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Antonio Produce	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x57d2fd51	kiosk_id_23c_sg79890	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Bakery Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2306d958		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Basic Beach - Ocean Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6da27e54	kiosk_sb_24_sg97699	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Basic Beach - Ocean Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7d24108e	kiosk_sb_02_sg97692	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Basic Beach - Washington Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8b51551c	kiosk_nb_06_sg97673	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Basic Beach - Washington Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xad999aff	kiosk_nb_16_sg97683	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Big City Coconuts	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1c62c94b		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Big City Coconuts - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xca9202c8	kiosk_nb_lel_02_sg97713	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Big City Coconuts - Waxman Island	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x563da9c4		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 1 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x03b9c146		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 2 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x04dddf2c	kiosk_id_23c_sg79888	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 3 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x48a95112	kiosk_fh_shl_06_sg102419	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 4 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x589a2fa5	kiosk_nb_lel_01_sg102423	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 5 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x70fbd625	kiosk_lo_lr4_01_sg102418	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 6 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbfb00a6c	kiosk_fh_shl_01_sg102420	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 7 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd573904f	kiosk_lo_int1_03_sg102421	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Boiled Peanuts Stand / Record 8 of 8	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe12d0f68	kiosk_tw2_04_sg102424	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Brodies Snack Bar - Catalan Key	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf4560e6f	kiosk_vk_04_sg97039	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Brodies Snack Bar - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xaf4b186d	kiosk_dn_05_sg97754	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Brodies Snack Bar - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4694facc	kiosk_nb_lel_02_sg97716	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Burger Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x83939bd0		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Chihuahua Hotdogs - Balsero	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2635caf3		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Cody's Famous Fresh Road Grill - Ambrosia	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd3e7f1e2	kiosk_tw3_20_sg102571	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Coffee Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xad78ec06		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Cup & Squeeze / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x21bd4773		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Cup & Squeeze / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa116bc86	kiosk_nb_lel_02_sg97722	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Déjà Brew Coffee	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcd9a26da	kiosk_nm_06c_sg102380	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Elena's Fruit Market	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa33a92a7	kiosk_id_23c_sg79803	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Flea Market BBQ Stand	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x268e18f5	kiosk_id_23c_sg79949	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Flea Market Fruit Stalls	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x83f6559b	kiosk_id_23c_sg79895	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Hernandez Produce	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xed04a63a	kiosk_id_23c_sg79800	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Hollow Earth Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa8a66062		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Home Grown Produce	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcc7c6b7c		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Ice City Creamery / Record 1 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3de16ff3	kiosk_sb_42_sg97705	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Ice City Creamery / Record 2 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9b8576d7	kiosk_nb_16_sg97680	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Ice City Creamery / Record 3 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbc4980e2	kiosk_sb_24_sg97700	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Juice Hut - Ocean Beach / Record 1 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbdb2b6be	kiosk_sb_37_sg97282	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Juice Hut - Ocean Beach / Record 2 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc8b2a7aa	kiosk_sb_02_sg97694	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Juice Hut - Ocean Beach / Record 3 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe081cdd2	kiosk_sb_24_sg97741	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Juice Hut - Washington Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x01cdc392	kiosk_nb_16_sg97685	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Juice Stall / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x961640d5		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Juice Stall / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xea2ad4a5	kiosk_lo_shc_01_sg102428	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Kiosk	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x613dc328		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	La Sombrilla - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4fed42ea	kiosk_sb_24_sg97698	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	La Sombrilla - Washington Beach / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x13896709	kiosk_nb_16_sg97684	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	La Sombrilla - Washington Beach / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6008fe8c	kiosk_nb_06_sg97670	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Mamma B's Homemade Wine	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc121cf0b	kiosk_tw3_20_sg102377	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Miller Designs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x41e30a47	kiosk_tw4_26_sg81442	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Ocean Beach Refreshments / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7f25d954	kiosk_sb_37_sg97745	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Ocean Beach Refreshments / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb63a02b9	kiosk_sb_02_sg97697	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Orange Juice Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x959456db		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Pip Slip	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc2c68c10	kiosk_tw4_26_sg81445	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Primo Electronics	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x029cce7a	kiosk_id_23c_sg79857	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Primo Electronics	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x029cce7a	kiosk_id_23c_sg79857	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Produce Stall / Record 1 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x10a6a3d4	kiosk_lo_fts_03_sg102391	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Produce Stall / Record 2 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x40c33655	kiosk_tw2_04_sg102375	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Produce Stall / Record 3 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x45e579a8	kiosk_lo_shc_01_sg102392	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Produce Stall / Record 4 of 4	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe5255b62		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Re:Pear / Record 1 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc3c60a66		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Re:Pear / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc3c60a66		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Re:Pear / Record 2 of 2	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd3bca1d1	kiosk_nb_lel_02_sg97726	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Re:Pear / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd3bca1d1	kiosk_nb_lel_02_sg97726	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Refreshments Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x029b9ba7		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Refreshments Stand / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x18daba07	kiosk_sb_24_sg97702	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Refreshments Stand / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6ef09c5b	kiosk_nb_06_sg97671	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Slushsquatch / Record 1 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3ec08179		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Slushsquatch / Record 2 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4706a56b	kiosk_vk_04_sg97763	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Slushsquatch / Record 3 of 3	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x52e21142	kiosk_nb_lel_02_sg97732	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Tamarro - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf661d672	kiosk_sb_37_sg97703	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Tamarro - Washington Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x35e32a31	kiosk_nb_06_sg97675	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	The Lock Box	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7fa651cc		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	The Salty Nut Shack / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x16f5eca7	kiosk_ma_mar_05_sg102422	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	The Salty Nut Shack / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa20f8e32	kiosk_tw3_20_sg102570	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Thrillbilly Mud Club Merch Stall	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6a4c2d08		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Thrillbilly Mud Club Merch Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6a4c2d08		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Towels & Refreshments	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x400e17fa		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Tropical Juice Stand / Record 1 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x39c0b8ec	kiosk_tw2_04_sg102390	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Tropical Juice Stand / Record 2 of 2	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9213f350	kiosk_nb_nrb_01_sg102376	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Volcano Coffee Co. - Salton	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6e1b622c	kiosk_ss_17_sg97284	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Wine Stall	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x41bd9821		u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Wine Stand	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc05e5604	kiosk_lo_shc_01_sg102378	u32		shop_stat	Control
+stats/shops-venues	Stalls & kiosks	Y Hotel Beach Bar	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbf9a3f00	kiosk_nb_16_sg97682	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	COASTAL AUTO CARE	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfab575e7		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Capri Classic	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa12c7e4e		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Dirt Merchants	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x80ab3a7b		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Euroform Automotive	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7ccf6b5b	modshop_ss_25_sg12394	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Ledford Motorcycle Workshop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9f69e448	bikemodshop_fh_shl_01_sg16424	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Lowballers Customs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x43a5885a		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Mud Club Auto Repair	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xdede6f51		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	One-Eyed Willie's Auto Shop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x22818a74		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Ambrosia	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbed5a563	payandspray_tw3_24_sg96296	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Balsero	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1a8a7c2e	payandspray_id_20_sg10958	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Downtown	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa8638f41	payandspray_dn_27_sg96290	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Grassrivers	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x56ea0338		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Grayson	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x53fb0816	payandspray_fh_shl_01_sg96288	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Hamlet	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4f540df1		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Key Lento	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x21537da3		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - La Perle	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2d9346e8	payandspray_sn_20_sg11258	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Millport	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x0ee4eadd	payandspray_nb_nrb_01_sg96298	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcc3d67f4		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Port Gellhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x7355b3ad	payandspray_tw10_05d_sg10556	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Salton	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x79d515fe	payandspray_ss_53_sg11334	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Southwind	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbea2814c	payandspray_tr_abi_02_sg96299	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Stockyard	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x92d27ca9	payandspray_nm_04_sg96291	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xcf647986		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Washington Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa1d43616	payandspray_nb_19_sg96292	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Watson Bay	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x461c3e5c	payandspray_tw7_18_sg96297	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - Waxman Island	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc9ef827f		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Pay 'n' Spray - West Vice-Dale County	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x25516f8a	payandspray_ma_cnw_06_sg96295	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Rideout Customs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa18dfe8c		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Stockyard Speedshop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xf780caa4		u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Two Wheel Fury Motorsports	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xa50a3046	bikemodshop_ss_68_sg16430	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Vice Auto Customs	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4af2946e	modshop_id_21_sg16439	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Vice Vinyl	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9acba35c	modshop_nm_05b_sg16427	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Wasteland Off-Road	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x668b6175	modshop_tw10_07d_sg10573	u32		shop_stat	Control
+stats/shops-venues	Vehicle services	Whisler Motorsport	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb141812b		u32		shop_stat	Control

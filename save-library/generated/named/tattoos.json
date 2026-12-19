@@ -1,0 +1,6960 @@
+{
+  "source": "engine/tattoodata.py TATTOOS",
+  "pools": {
+    "lucia": "3c360116",
+    "jason": "5552f91c"
+  },
+  "count": 772,
+  "named": 687,
+  "unnamed": 85,
+  "items": [
+    {
+      "hash": "00694392",
+      "who": "lucia",
+      "label": "Goldfish & Koi",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "00875c50",
+      "who": "lucia",
+      "label": "Unlock My Heart",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "009af4d0",
+      "who": "lucia",
+      "label": "Flower",
+      "style": "Colored",
+      "group": "489b25b7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "012eb1e9",
+      "who": "lucia",
+      "label": "Sakura Branch",
+      "style": "Shaded",
+      "group": "ed538a4a",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "014e455e",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "01b8431e",
+      "who": "jason",
+      "label": "Chained Three-Eyed Dog",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "023cb8c1",
+      "who": "jason",
+      "label": "Lips",
+      "style": "Colored",
+      "group": "3c4b94d2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "0274b368",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "02a95f3b",
+      "who": "lucia",
+      "label": "Rose",
+      "style": "Shaded",
+      "group": "e86d1601",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "02c0568e",
+      "who": "jason",
+      "label": "Unnatural Death Patchwork",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "03025214",
+      "who": "jason",
+      "label": "Sailor Knot",
+      "style": "Colored",
+      "group": "bdaccaac",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "0366c929",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "0378e43c",
+      "who": "lucia",
+      "label": "Cyber Glyph Gunner",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "037e300b",
+      "who": "lucia",
+      "label": "Feather",
+      "style": "Outline",
+      "group": "5a2248c5",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "04465ce7",
+      "who": "lucia",
+      "label": "Mia",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "0499cce3",
+      "who": "jason",
+      "label": "Medusa",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "04db3efd",
+      "who": "lucia",
+      "label": "Flames",
+      "style": "Outline",
+      "group": "de702a43",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "04ed641e",
+      "who": "lucia",
+      "label": "Buena Suerte, Mala Suerte",
+      "style": null,
+      "group": "dbc181ad",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "051361f0",
+      "who": "jason",
+      "label": "Honor Among Thieves",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "0539d7b1",
+      "who": "jason",
+      "label": "Matador",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "05d775b1",
+      "who": "lucia",
+      "label": "Sad Jester",
+      "style": "Colored",
+      "group": "f669b663",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "06c55c6c",
+      "who": "jason",
+      "label": "Embellished Dollar Sign",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "06efa773",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "0703e410",
+      "who": "lucia",
+      "label": "Leaves",
+      "style": "Shaded",
+      "group": "56e29ca6",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "072d35cc",
+      "who": "jason",
+      "label": "Twin Scorpions",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "074691bc",
+      "who": "lucia",
+      "label": "Butterfly Floral",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "075eb3a2",
+      "who": "lucia",
+      "label": "Martini",
+      "style": "Colored",
+      "group": "30c1a774",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "07c20c0b",
+      "who": "lucia",
+      "label": "Make It Rain",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "07d29494",
+      "who": "jason",
+      "label": "Anchor",
+      "style": "Colored",
+      "group": "a4ecfa93",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "081dde99",
+      "who": "lucia",
+      "label": "Love is Thicker Than Blood",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "08683747",
+      "who": "lucia",
+      "label": "Cherries",
+      "style": "Outline",
+      "group": "f58ed474",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "087f0169",
+      "who": "lucia",
+      "label": "Por Mi Familia Me Sacrificaré",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "092396e0",
+      "who": "jason",
+      "label": "Snake",
+      "style": "Shaded",
+      "group": "c6903d04",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "0925823d",
+      "who": "jason",
+      "label": "Rose",
+      "style": "Outline",
+      "group": "d4e1ca09",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "09384329",
+      "who": "lucia",
+      "label": "Reaper with Peacock",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "094e8ca1",
+      "who": "lucia",
+      "label": "Soy Como Soy",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "095f2de5",
+      "who": "jason",
+      "label": "Against All Odds",
+      "style": null,
+      "group": "c6482165",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "09b5d153",
+      "who": "lucia",
+      "label": "Live Every Day",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "09e8ad42",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "0b405a7c",
+      "who": "jason",
+      "label": "Griffin Range Adept",
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "0d478648",
+      "who": "jason",
+      "label": "In Case of Doubt, Attack",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "0d7d648c",
+      "who": "lucia",
+      "label": "Lotus",
+      "style": "Shaded",
+      "group": "c3fb9ed2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "0de8325e",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "75fa1763",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "0e5568f5",
+      "who": "lucia",
+      "label": "Cherub",
+      "style": "Colored",
+      "group": "49015b91",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "0e9bf06c",
+      "who": "jason",
+      "label": "Bubblegum Sidekicks",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "0ea92d24",
+      "who": "lucia",
+      "label": "Skull & Crossbones",
+      "style": "Colored",
+      "group": "7e88c311",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "0ed5fde4",
+      "who": "lucia",
+      "label": "Flower Line",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "0fe089e9",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "a56efbfa",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "102e3dbe",
+      "who": "jason",
+      "label": "Flyin' Brian",
+      "style": null,
+      "group": "c6482165",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1086a4e8",
+      "who": "jason",
+      "label": "Life & Death Patchwork",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "10dd7bdb",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "38eb6191",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "10f874c7",
+      "who": "jason",
+      "label": "Pierced Torso",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1102753a",
+      "who": "jason",
+      "label": "Winged Skull",
+      "style": "Shaded",
+      "group": "787a3347",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "11071ba2",
+      "who": "lucia",
+      "label": "Sin Miedo",
+      "style": "Shaded",
+      "group": "8c06568f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "125e4a37",
+      "who": "jason",
+      "label": "Significant Other",
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "13636eb5",
+      "who": "jason",
+      "label": "Skull & Dagger",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "137f69c0",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "13852c62",
+      "who": "lucia",
+      "label": "Lovely Butterfly",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "14013af3",
+      "who": "jason",
+      "label": "Exploder",
+      "style": null,
+      "group": "38eb6191",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "14491965",
+      "who": "jason",
+      "label": "Seahorse",
+      "style": "Colored",
+      "group": "480705c2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "151818ed",
+      "who": "lucia",
+      "label": "Touching Hands",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1537f67f",
+      "who": "jason",
+      "label": "Sailor Knot",
+      "style": "Shaded",
+      "group": "bdaccaac",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "156e44d1",
+      "who": "jason",
+      "label": "Duality Patchwork",
+      "style": null,
+      "group": "dbc181ad",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1626f86a",
+      "who": "jason",
+      "label": "City Lady",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1650852d",
+      "who": "jason",
+      "label": "Giddy Up",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1681dc8f",
+      "who": "lucia",
+      "label": "Sakura Branch",
+      "style": "Outline",
+      "group": "ed538a4a",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "16977595",
+      "who": "jason",
+      "label": "Gentleman Skull",
+      "style": "Colored",
+      "group": "ff3c4b59",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "16aa589b",
+      "who": "jason",
+      "label": "Reaper Head",
+      "style": "Colored",
+      "group": "b4d29989",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "16e7626d",
+      "who": "lucia",
+      "label": "Skulls & Roses",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "16ee21d2",
+      "who": "lucia",
+      "label": "Maiden Mandala",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1828048e",
+      "who": "jason",
+      "label": "Skull & Crossbones",
+      "style": "Outline",
+      "group": "b5cc5807",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "18a6b84d",
+      "who": "jason",
+      "label": "Butterfly Lady",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "19393658",
+      "who": "lucia",
+      "label": "Dagger Through Hearts",
+      "style": "Colored",
+      "group": "ce966a04",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1a63fce2",
+      "who": "jason",
+      "label": "Fire Clover",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1ae720c5",
+      "who": "jason",
+      "label": "Spider Web",
+      "style": "Outline",
+      "group": "3159a2f0",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1af9a087",
+      "who": "jason",
+      "label": "Scorpion",
+      "style": "Outline",
+      "group": "93b2d746",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1b4b89d4",
+      "who": "jason",
+      "label": "Patriot Beer",
+      "style": "Colored",
+      "group": "057ca153",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1d0ac77c",
+      "who": "jason",
+      "label": "Eagle",
+      "style": "Outline",
+      "group": "dd80b183",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1d164075",
+      "who": "lucia",
+      "label": "Crazy Young Minds Break",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1d2561b9",
+      "who": "jason",
+      "label": "Medusa's Gaze",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1d4dfe97",
+      "who": "lucia",
+      "label": "Griffin Range Adept",
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1da20708",
+      "who": "jason",
+      "label": "Skewered Skulls",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1db2e362",
+      "who": "lucia",
+      "label": "Gator Girl",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "1e1dc398",
+      "who": "lucia",
+      "label": "Dotted Fan",
+      "style": "Shaded",
+      "group": "a599faba",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1e61ab1c",
+      "who": "lucia",
+      "label": "Angel Wings",
+      "style": "Outline",
+      "group": "e09db945",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "1f3c29c6",
+      "who": "lucia",
+      "label": "Sitting Mermaid",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2001a770",
+      "who": "lucia",
+      "label": "Wild Child Patchwork",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "20989039",
+      "who": "jason",
+      "label": "Swallow",
+      "style": "Outline",
+      "group": "9d9c9403",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "20eeff4c",
+      "who": "lucia",
+      "label": "Fire-Breathing Dragon",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "21219c0d",
+      "who": "jason",
+      "label": "Geometric Line",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "213e2d8d",
+      "who": "lucia",
+      "label": "Demise of Venus",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "213ff7c6",
+      "who": "lucia",
+      "label": "Flames",
+      "style": "Colored",
+      "group": "de702a43",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2155045d",
+      "who": "lucia",
+      "label": "Impaled Snake",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "216ded8c",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "217152b4",
+      "who": "lucia",
+      "label": "Skull & Crossbones",
+      "style": "Shaded",
+      "group": "7e88c311",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2179cf81",
+      "who": "lucia",
+      "label": "Romantic Lady",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "226e8a8f",
+      "who": "lucia",
+      "label": "Palm Tree",
+      "style": "Outline",
+      "group": "f0e5789f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "229a0ef7",
+      "who": "jason",
+      "label": "Target This",
+      "style": null,
+      "group": "309656d7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "22f3ec5e",
+      "who": "lucia",
+      "label": "Cherries",
+      "style": "Colored",
+      "group": "f58ed474",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "230011e1",
+      "who": "jason",
+      "label": "Gorilla",
+      "style": "Shaded",
+      "group": "090cf361",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2348b0df",
+      "who": "jason",
+      "label": "Princess Robot Bubblegum",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "245b35bb",
+      "who": "jason",
+      "label": "Winged Heart",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "24988d7d",
+      "who": "lucia",
+      "label": "The Final Reveal",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "24d1f165",
+      "who": "jason",
+      "label": "Manhunt",
+      "style": null,
+      "group": "f409cb44",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "24f54586",
+      "who": "jason",
+      "label": "Reaper & Raven",
+      "style": "Shaded",
+      "group": "8beb8662",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "26738173",
+      "who": "jason",
+      "label": "Parrot",
+      "style": "Colored",
+      "group": "3bf3592d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "26fbdecd",
+      "who": "jason",
+      "label": "Wings of Freedom",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2780d3fa",
+      "who": "jason",
+      "label": "Cobra",
+      "style": "Outline",
+      "group": "66c38bd8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "27aeeb44",
+      "who": "lucia",
+      "label": "Queen of Thorns",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "27cfca85",
+      "who": "lucia",
+      "label": "Stars",
+      "style": "Outline",
+      "group": "07ad4aeb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "28191972",
+      "who": "jason",
+      "label": "Bulldog",
+      "style": "Outline",
+      "group": "fd5a3923",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "28318d32",
+      "who": "lucia",
+      "label": "Hello, Old Friend",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "285ef9cc",
+      "who": "lucia",
+      "label": "Feather",
+      "style": "Colored",
+      "group": "5a2248c5",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "28636d7e",
+      "who": "jason",
+      "label": "Crime of Passion",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2883b2c5",
+      "who": "jason",
+      "label": "Flame Dagger Patchwork",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "29220527",
+      "who": "lucia",
+      "label": "Mandala Blackout",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2937fa56",
+      "who": "jason",
+      "label": "In This Life",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "29ea2812",
+      "who": "jason",
+      "label": "Skull & Crossbones",
+      "style": "Shaded",
+      "group": "b5cc5807",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2a2657a0",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "2a323994",
+      "who": "lucia",
+      "label": "Tribal Butterfly",
+      "style": "Shaded",
+      "group": "bb803e3b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2b05e43e",
+      "who": "lucia",
+      "label": "Celestial",
+      "style": "Shaded",
+      "group": "fcd54961",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2b0c88a7",
+      "who": "lucia",
+      "label": "Death's Head",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2b721dd4",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "f4da0d43",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "2b753a33",
+      "who": "jason",
+      "label": "Flowering Skulls",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2b8c91bb",
+      "who": "lucia",
+      "label": "Dual Hearts",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2b8f7245",
+      "who": "lucia",
+      "label": "Against All Odds",
+      "style": null,
+      "group": "c6482165",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2bf2cd45",
+      "who": "jason",
+      "label": "Liberty Or Death",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2c5831d5",
+      "who": "lucia",
+      "label": "Fighting Panthers",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2cb625ba",
+      "who": "lucia",
+      "label": "Cherub",
+      "style": "Outline",
+      "group": "49015b91",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2d1479a3",
+      "who": "lucia",
+      "label": "Significant Other",
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2d1e7d52",
+      "who": "lucia",
+      "label": "Butterfly",
+      "style": "Outline",
+      "group": "9d2df35b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2d36f97e",
+      "who": "jason",
+      "label": "Enamored Wolf",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2d6d4fcc",
+      "who": "lucia",
+      "label": "Twin Tigers",
+      "style": "Shaded",
+      "group": "720d2b42",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2dca0e79",
+      "who": "jason",
+      "label": "Tiger",
+      "style": "Colored",
+      "group": "11c6a55d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2de69034",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "2de7915b",
+      "who": "lucia",
+      "label": "Scorpion",
+      "style": "Colored",
+      "group": "6ee31f67",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2e594b0b",
+      "who": "lucia",
+      "label": "Angel Wings",
+      "style": "Shaded",
+      "group": "e09db945",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2e85dbf0",
+      "who": "lucia",
+      "label": "Heart Switchblade",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2ec820b7",
+      "who": "lucia",
+      "label": "Tomorrow",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2eec8a83",
+      "who": "jason",
+      "label": "Four Suits",
+      "style": "Outline",
+      "group": "3f5b2e4f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2f55fe3e",
+      "who": "jason",
+      "label": "Deathly Weapons",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2fa07e25",
+      "who": "lucia",
+      "label": "Pop Trio",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2fd7bd5d",
+      "who": "lucia",
+      "label": "Cyber Glyph Butterfly",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "2fdc6715",
+      "who": "lucia",
+      "label": "Dotted Fan",
+      "style": "Colored",
+      "group": "a599faba",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "2fdfe664",
+      "who": "jason",
+      "label": "Vice City Graphic",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "312ffbf3",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "318c5a7d",
+      "who": "jason",
+      "label": "Irezumi Waves",
+      "style": "Colored",
+      "group": "f4a21431",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "322d7907",
+      "who": "lucia",
+      "label": "Aim and Fire",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3245c896",
+      "who": "jason",
+      "label": "Love Me Nots",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3253f479",
+      "who": "lucia",
+      "label": "Skull & Crossbones",
+      "style": "Outline",
+      "group": "7e88c311",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "32bc030e",
+      "who": "jason",
+      "label": "Husky Girl",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "32efe17b",
+      "who": "jason",
+      "label": "Reaper & Raven",
+      "style": "Outline",
+      "group": "8beb8662",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "331e200d",
+      "who": "jason",
+      "label": "Wreath",
+      "style": "Outline",
+      "group": "9d154d21",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "332c06ce",
+      "who": "jason",
+      "label": "Smoking Revolver & Dice",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "33a89ae9",
+      "who": "jason",
+      "label": "Kaleidoscope Mandala",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "33b35372",
+      "who": "lucia",
+      "label": "Maneki-neko",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "34058d07",
+      "who": "lucia",
+      "label": "Martini",
+      "style": "Outline",
+      "group": "30c1a774",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "34f32b70",
+      "who": "jason",
+      "label": "Tiered Mandala",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "34f8bfde",
+      "who": "lucia",
+      "label": "Do It Anyway",
+      "style": "Outline",
+      "group": "3415b36e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "355feea5",
+      "who": "lucia",
+      "label": "Dagger Through Hearts",
+      "style": "Outline",
+      "group": "ce966a04",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "35be83ca",
+      "who": "lucia",
+      "label": "Samurai Sword",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "35e91cde",
+      "who": "lucia",
+      "label": "Blossoming Snake",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "35fd3442",
+      "who": "lucia",
+      "label": "Crane",
+      "style": "Shaded",
+      "group": "5c387a12",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3690f1f2",
+      "who": "jason",
+      "label": "Blood, Sweat, and Fears",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "36a492f0",
+      "who": "lucia",
+      "label": "Snake",
+      "style": "Colored",
+      "group": "5945d807",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "36b1c3b5",
+      "who": "lucia",
+      "label": "Ornate Symbol",
+      "style": "Outline",
+      "group": "cfe66a32",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "36d983ed",
+      "who": "jason",
+      "label": "Scythe",
+      "style": "Colored",
+      "group": "44d49ae9",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "371a0c42",
+      "who": "jason",
+      "label": "Switchblade",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "38379935",
+      "who": "jason",
+      "label": "One Last Kiss",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "384ff72e",
+      "who": "jason",
+      "label": "Panther Head",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "39612bbd",
+      "who": "jason",
+      "label": "Momentos de Suerte",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3967f6ca",
+      "who": "jason",
+      "label": "Demoness",
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3a811293",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "3a818339",
+      "who": "lucia",
+      "label": "Celestial",
+      "style": "Outline",
+      "group": "fcd54961",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3aef1ea1",
+      "who": "jason",
+      "label": "Blowing Smoke",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3b162313",
+      "who": "jason",
+      "label": "Cowgirl",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3b22eb37",
+      "who": "lucia",
+      "label": "Twin Tigers",
+      "style": "Colored",
+      "group": "720d2b42",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3b72c2f0",
+      "who": "jason",
+      "label": "Sailor Knot",
+      "style": "Outline",
+      "group": "bdaccaac",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3b903c98",
+      "who": "lucia",
+      "label": "Winged Demon",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3b95c06b",
+      "who": "jason",
+      "label": "Bulldog",
+      "style": "Colored",
+      "group": "fd5a3923",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3b980bda",
+      "who": "jason",
+      "label": "Decorative Pistols",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3c18cb66",
+      "who": "jason",
+      "label": "Winged Skull",
+      "style": "Outline",
+      "group": "787a3347",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3c8df840",
+      "who": "jason",
+      "label": "Little Devil",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3cb1306e",
+      "who": "jason",
+      "label": "Gunner Girls Patchwork",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3d0f4686",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "3e49cb9b",
+      "who": "jason",
+      "label": "Swallow",
+      "style": "Shaded",
+      "group": "9d9c9403",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3e7d1109",
+      "who": "lucia",
+      "label": "Not Everything That Glitters",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "3ec75579",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "3f335b1b",
+      "who": "jason",
+      "label": "Flaming 8-Ball",
+      "style": "Outline",
+      "group": "1f968eaa",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "3f365c26",
+      "who": "lucia",
+      "label": "Spider",
+      "style": "Shaded",
+      "group": "3b19e290",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4024532f",
+      "who": "lucia",
+      "label": "Barbed Wire",
+      "style": "Shaded",
+      "group": "f991a3d2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "40883edd",
+      "who": "jason",
+      "label": "Death Not Today",
+      "style": null,
+      "group": "ac4c97cb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4096ef86",
+      "who": "lucia",
+      "label": "Angel Wings",
+      "style": "Colored",
+      "group": "e09db945",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "40cb2e40",
+      "who": "jason",
+      "label": "Four Suits",
+      "style": "Shaded",
+      "group": "3f5b2e4f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "41236719",
+      "who": "lucia",
+      "label": "Flowering Blackout",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4185261f",
+      "who": "lucia",
+      "label": "Butterfly",
+      "style": "Colored",
+      "group": "9d2df35b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "418a3d5d",
+      "who": "jason",
+      "label": "Skull Mandala",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "41cdf75c",
+      "who": "jason",
+      "label": "Grassrivers Gator",
+      "style": null,
+      "group": "ac4c97cb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "421fea33",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "309656d7",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "42a59ae2",
+      "who": "jason",
+      "label": "Five-Flower Chain",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "42d1e071",
+      "who": "lucia",
+      "label": "I'll Bleed After You",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "438b13dd",
+      "who": "lucia",
+      "label": "Bunching Floral",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "438efe82",
+      "who": "jason",
+      "label": "Irezumi Waves",
+      "style": "Shaded",
+      "group": "f4a21431",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "440392ae",
+      "who": "lucia",
+      "label": "Flaming Dice",
+      "style": "Outline",
+      "group": "41e14405",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4403b1d5",
+      "who": "lucia",
+      "label": "Demoness",
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "443cd0c1",
+      "who": "lucia",
+      "label": "Crane",
+      "style": "Colored",
+      "group": "5c387a12",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "444bc268",
+      "who": "jason",
+      "label": "Wreath",
+      "style": "Shaded",
+      "group": "9d154d21",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "44ad5a70",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "38eb6191",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "44fc2032",
+      "who": "jason",
+      "label": "Scythe",
+      "style": "Shaded",
+      "group": "44d49ae9",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "45557246",
+      "who": "lucia",
+      "label": "Mythic Patchwork",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4567fe18",
+      "who": "jason",
+      "label": "Leonida Gator",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "45d359af",
+      "who": "lucia",
+      "label": "Metamorphosis",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "468d2a45",
+      "who": "jason",
+      "label": "Deathlock Patchwork",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "468ece47",
+      "who": "jason",
+      "label": "Winged Tiger",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "46b9ddb4",
+      "who": "jason",
+      "label": "Ratface Salute",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "46d9a389",
+      "who": "lucia",
+      "label": "Crying Jester",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "471b5c4c",
+      "who": "lucia",
+      "label": "Bendecida",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "47216470",
+      "who": "lucia",
+      "label": "Butterfly Dagger",
+      "style": "Shaded",
+      "group": "c91c57e8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "47b76859",
+      "who": "lucia",
+      "label": "Chained Beauty",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "47f299d2",
+      "who": "jason",
+      "label": "Eagle & Snake",
+      "style": "Outline",
+      "group": "d476977b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "47f36638",
+      "who": "lucia",
+      "label": "Ornate Symbol",
+      "style": "Shaded",
+      "group": "cfe66a32",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "48631fe8",
+      "who": "lucia",
+      "label": "Daddy",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "487e402d",
+      "who": "lucia",
+      "label": "Bow",
+      "style": "Outline",
+      "group": "5025e08e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "48d1df6b",
+      "who": "lucia",
+      "label": "Japanese Blooms",
+      "style": null,
+      "group": "e01bce9d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4971d02c",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "499917f1",
+      "who": "jason",
+      "label": "Siren",
+      "style": "Shaded",
+      "group": "21885c10",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "49a42592",
+      "who": "jason",
+      "label": "Cogwheel Mandala",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4a020d97",
+      "who": "lucia",
+      "label": "Sin Miedo",
+      "style": "Outline",
+      "group": "8c06568f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4a2ec742",
+      "who": "jason",
+      "label": "Tiger",
+      "style": "Outline",
+      "group": "11c6a55d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4ae56c89",
+      "who": "jason",
+      "label": "Pole Dance Macabre",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4b104aac",
+      "who": "jason",
+      "label": "Parrot",
+      "style": "Outline",
+      "group": "3bf3592d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4bdca910",
+      "who": "lucia",
+      "label": "Papacito Patchwork",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4bfee705",
+      "who": "jason",
+      "label": "Swallow",
+      "style": "Colored",
+      "group": "9d9c9403",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4c031fe1",
+      "who": "lucia",
+      "label": "Skull Crescent Moon",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4c22f5f4",
+      "who": "lucia",
+      "label": "Lotus Pillar",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4c5656c4",
+      "who": "jason",
+      "label": "Vice Skull",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4ce3bfe6",
+      "who": "jason",
+      "label": "Nautical Journey",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4d17a931",
+      "who": "lucia",
+      "label": "Play It Koi",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4d3a1317",
+      "who": "jason",
+      "label": "Reaper's Best Friend",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4da591ec",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "f4da0d43",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "4e39964c",
+      "who": "lucia",
+      "label": "Chrysanthemum",
+      "style": "Shaded",
+      "group": "d805b2e4",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "4ea24b17",
+      "who": "lucia",
+      "label": "Blooming Floral",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "4f94b655",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "50d1a0cb",
+      "who": "lucia",
+      "label": "Butterfly Portrait",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "50f1a066",
+      "who": "jason",
+      "label": "Winged Eyeball",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "51043721",
+      "who": "lucia",
+      "label": "Leafy Rose",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "515b6e97",
+      "who": "jason",
+      "label": "Gorilla",
+      "style": "Colored",
+      "group": "090cf361",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "516a5860",
+      "who": "lucia",
+      "label": "Scorpion",
+      "style": "Outline",
+      "group": "6ee31f67",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "517fffb4",
+      "who": "jason",
+      "label": "Flaming 8-Ball",
+      "style": "Shaded",
+      "group": "1f968eaa",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "51825b06",
+      "who": "jason",
+      "label": "Sunburst Mandala",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5255f792",
+      "who": "lucia",
+      "label": "Barbed Wire",
+      "style": "Colored",
+      "group": "f991a3d2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "52e0c3a4",
+      "who": "lucia",
+      "label": "Dragonfly",
+      "style": "Outline",
+      "group": "924b70ef",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "53055ef5",
+      "who": "jason",
+      "label": "Battle Royale",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "535f0bed",
+      "who": "lucia",
+      "label": "Tribal Butterfly",
+      "style": "Colored",
+      "group": "bb803e3b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "539303b2",
+      "who": "jason",
+      "label": "Flaming 8-Ball",
+      "style": "Colored",
+      "group": "1f968eaa",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "555b89ff",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "75fa1763",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "55f6c1fa",
+      "who": "lucia",
+      "label": "Skeletal Cowboy",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5632912e",
+      "who": "jason",
+      "label": "Nautical Star",
+      "style": "Shaded",
+      "group": "a8049acc",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5645d187",
+      "who": "lucia",
+      "label": "Martini",
+      "style": "Shaded",
+      "group": "30c1a774",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "56583771",
+      "who": "jason",
+      "label": "Play It Koi",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "566d7928",
+      "who": "lucia",
+      "label": "Cherub",
+      "style": "Shaded",
+      "group": "49015b91",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "573121bc",
+      "who": "lucia",
+      "label": "Barbed Rose",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "575131f5",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "57581772",
+      "who": "lucia",
+      "label": "Amphiptere",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5a59f5d0",
+      "who": "jason",
+      "label": "Strength and Courage",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5a9f2a16",
+      "who": "jason",
+      "label": "Wishing Web",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5b2ab04d",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "5b2cbd63",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "5b396320",
+      "who": "jason",
+      "label": "Four Suits",
+      "style": "Colored",
+      "group": "3f5b2e4f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5c0ceafe",
+      "who": "jason",
+      "label": "Tiger",
+      "style": "Shaded",
+      "group": "11c6a55d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5c15b969",
+      "who": "lucia",
+      "label": "Sprunk Head",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5c7532c3",
+      "who": "lucia",
+      "label": "Chrysanthemum",
+      "style": "Colored",
+      "group": "d805b2e4",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5c7ebe78",
+      "who": "jason",
+      "label": "Cardinal Snake",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5d2eadac",
+      "who": "jason",
+      "label": "Petal Mandala",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5d725405",
+      "who": "jason",
+      "label": "Ship & Anchor",
+      "style": "Shaded",
+      "group": "873b4a15",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5d789e06",
+      "who": "jason",
+      "label": "Man's Ruin",
+      "style": "Shaded",
+      "group": "12ece577",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5e207e49",
+      "who": "lucia",
+      "label": "Vida Loca",
+      "style": null,
+      "group": "dbc181ad",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5e9126df",
+      "who": "lucia",
+      "label": "Winter Butterfly",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "5f0f2930",
+      "who": "jason",
+      "label": "Fire",
+      "style": "Colored",
+      "group": "1bc7678d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5f17bca2",
+      "who": "jason",
+      "label": "Barbed Wire",
+      "style": "Shaded",
+      "group": "a3f5973e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5f9a46c5",
+      "who": "lucia",
+      "label": "Tomás",
+      "style": null,
+      "group": "e9936108",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "5fbf244f",
+      "who": "lucia",
+      "label": "Spiked Heart",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "601d0426",
+      "who": "lucia",
+      "label": "Dangerous Love Patchwork",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6147da6f",
+      "who": "lucia",
+      "label": "Lucky Bird",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "62712d77",
+      "who": "lucia",
+      "label": "Sunburst Pattern",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6273de8a",
+      "who": "lucia",
+      "label": "Masked Portrait",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "629ecf2a",
+      "who": "jason",
+      "label": "Eagle & Snake",
+      "style": "Colored",
+      "group": "d476977b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "630f688d",
+      "who": "jason",
+      "label": "Webbed Skull",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "635a4b4c",
+      "who": "jason",
+      "label": "Snake",
+      "style": "Colored",
+      "group": "c6903d04",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "638c9a59",
+      "who": "jason",
+      "label": "Patriot Beer",
+      "style": "Shaded",
+      "group": "057ca153",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "63b8fcfd",
+      "who": "lucia",
+      "label": "Scorpion",
+      "style": "Shaded",
+      "group": "6ee31f67",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "63c5f467",
+      "who": "lucia",
+      "label": "Ancient Statue",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "63d05de5",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "63d9c43e",
+      "who": "lucia",
+      "label": "Family Web",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "643d2700",
+      "who": "lucia",
+      "label": "Lollipop",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "64db3894",
+      "who": "lucia",
+      "label": "Wounded Snake",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "64e9ce3f",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "651074d4",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "66ba7ca5",
+      "who": "lucia",
+      "label": "Bow",
+      "style": "Shaded",
+      "group": "5025e08e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "66c6c720",
+      "who": "lucia",
+      "label": "Sin Miedo",
+      "style": "Colored",
+      "group": "8c06568f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "66cce573",
+      "who": "jason",
+      "label": "Lucia",
+      "style": null,
+      "group": "309656d7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "67071aa5",
+      "who": "jason",
+      "label": "Ratface & Wokester",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "67215a51",
+      "who": "jason",
+      "label": "Dollar Sign",
+      "style": "Outline",
+      "group": "e7bc3be2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "677c9aaf",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "67a18b64",
+      "who": "lucia",
+      "label": "A Call To Adventure",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "68c6d000",
+      "who": "jason",
+      "label": "Barbed Wire",
+      "style": "Colored",
+      "group": "a3f5973e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "68e9182d",
+      "who": "lucia",
+      "label": "Boxer",
+      "style": "Colored",
+      "group": "6e0e1a75",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "68fbd901",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "6928e685",
+      "who": "jason",
+      "label": "Death Before Dishonor",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "69a2f0d6",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "6a260e5d",
+      "who": "lucia",
+      "label": "Embellished Line",
+      "style": "Colored",
+      "group": "fd2d5b06",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "6a2b793f",
+      "who": "lucia",
+      "label": "Fight Like a Girl",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "6ad448ae",
+      "who": "jason",
+      "label": "Orca",
+      "style": null,
+      "group": "760415ef",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "6ae0cfb9",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "6b442b6a",
+      "who": "jason",
+      "label": "Voyager Patchwork",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6c4b3bab",
+      "who": "jason",
+      "label": "Man's Ruin",
+      "style": "Outline",
+      "group": "12ece577",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "6d38d6eb",
+      "who": "lucia",
+      "label": "Two Flowers",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6d7538a3",
+      "who": "lucia",
+      "label": "Spider",
+      "style": "Outline",
+      "group": "3b19e290",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "6def4e28",
+      "who": "jason",
+      "label": "Cowboy",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6e086a46",
+      "who": "lucia",
+      "label": "Celestial",
+      "style": "Colored",
+      "group": "fcd54961",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "6e12f920",
+      "who": "lucia",
+      "label": "Pride & Protection",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6e2c5813",
+      "who": "lucia",
+      "label": "Wanted",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6e3313db",
+      "who": "lucia",
+      "label": "Love Cuts Patchwork",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6f408173",
+      "who": "jason",
+      "label": "Ceremonial Mandala",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "6fe778ef",
+      "who": "jason",
+      "label": "Ship & Anchor",
+      "style": "Outline",
+      "group": "873b4a15",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "70120709",
+      "who": "lucia",
+      "label": "Dolphin",
+      "style": "Colored",
+      "group": "80cfbff8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7090a260",
+      "who": "lucia",
+      "label": "Come Back",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "71cab6d5",
+      "who": "jason",
+      "label": "Patriot Beer",
+      "style": "Outline",
+      "group": "057ca153",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "71e06a98",
+      "who": "lucia",
+      "label": "Female Soldier",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "71fdcf1b",
+      "who": "lucia",
+      "label": "Hibiscus",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "72fa96f0",
+      "who": "lucia",
+      "label": "Demon Biker",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "739e29a9",
+      "who": "lucia",
+      "label": "Ni Permiso, Ni Perdón",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "73b05467",
+      "who": "lucia",
+      "label": "Merman",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "73bf50cd",
+      "who": "jason",
+      "label": "Panther",
+      "style": "Colored",
+      "group": "f3aa37d5",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "74470ec5",
+      "who": "lucia",
+      "label": "Sword",
+      "style": "Shaded",
+      "group": "245392b2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "745aa15b",
+      "who": "lucia",
+      "label": "Ornate Line",
+      "style": "Outline",
+      "group": "2b070f03",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "748b7f50",
+      "who": "jason",
+      "label": "Scythe",
+      "style": "Outline",
+      "group": "44d49ae9",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "74ecfd11",
+      "who": "lucia",
+      "label": "Two-Faced Heart",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7535b8e4",
+      "who": "lucia",
+      "label": "Fast Life",
+      "style": "Outline",
+      "group": "a095012a",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "756a3f01",
+      "who": "lucia",
+      "label": "Celestial Flowers",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "75a2b66e",
+      "who": "jason",
+      "label": "Five-Flower Bunch",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "75ad0958",
+      "who": "lucia",
+      "label": "Don't Be Picky 'Thorns'",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "763e5d73",
+      "who": "jason",
+      "label": "Reckless Crane",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "76561be0",
+      "who": "lucia",
+      "label": "Bow",
+      "style": "Colored",
+      "group": "5025e08e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "76568a8f",
+      "who": "lucia",
+      "label": "Dragonfly",
+      "style": "Colored",
+      "group": "924b70ef",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "768488cf",
+      "who": "jason",
+      "label": "Si Dubitas, Impetum Fac",
+      "style": null,
+      "group": "2178d97d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "76c3156a",
+      "who": "jason",
+      "label": "Flaming Torch",
+      "style": "Colored",
+      "group": "faf18c3d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "76e451a0",
+      "who": "jason",
+      "label": "Bunny Girl",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "77043472",
+      "who": "jason",
+      "label": "Spider",
+      "style": "Colored",
+      "group": "5c7e774e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7743f346",
+      "who": "jason",
+      "label": "Siren",
+      "style": "Outline",
+      "group": "21885c10",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "774d4c53",
+      "who": "lucia",
+      "label": "Spider",
+      "style": "Colored",
+      "group": "3b19e290",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "77841355",
+      "who": "jason",
+      "label": "Occult Patchwork",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "77971a2f",
+      "who": "jason",
+      "label": "Menpō & Katanas",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "77d07d9a",
+      "who": "jason",
+      "label": "Hungry Eye",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "77ec6679",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "f4da0d43",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "7800e9da",
+      "who": "lucia",
+      "label": "Chrysanthemum",
+      "style": "Outline",
+      "group": "d805b2e4",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7828990f",
+      "who": "lucia",
+      "label": "Winged Leopard",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "78593818",
+      "who": "jason",
+      "label": "Rose & Dagger",
+      "style": "Outline",
+      "group": "75f6e1a1",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "78d27e7b",
+      "who": "lucia",
+      "label": "Three-Eyed Dog Pinup",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "78d8abc2",
+      "who": "lucia",
+      "label": "Embellished Line",
+      "style": "Shaded",
+      "group": "fd2d5b06",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "791fe57e",
+      "who": "lucia",
+      "label": "Kissing Bench",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "792e6562",
+      "who": "lucia",
+      "label": "Orca",
+      "style": null,
+      "group": "760415ef",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7959dbfe",
+      "who": "jason",
+      "label": "Panther",
+      "style": "Outline",
+      "group": "f3aa37d5",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7973293d",
+      "who": "lucia",
+      "label": "Machete Flower",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7a742763",
+      "who": "jason",
+      "label": "Brothers",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7aa5cee6",
+      "who": "jason",
+      "label": "Gorilla King",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7b2abcb0",
+      "who": "lucia",
+      "label": "Boxer",
+      "style": "Shaded",
+      "group": "6e0e1a75",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7b31831f",
+      "who": "jason",
+      "label": "Tomorrow's Troubles",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7b5df603",
+      "who": "lucia",
+      "label": "Don't Be Picky 'Pretty'",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7bb27b5b",
+      "who": "jason",
+      "label": "Anime Girl",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7bb74b14",
+      "who": "lucia",
+      "label": "Cherub & Masks",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7c015d31",
+      "who": "lucia",
+      "label": "Tribal Butterfly",
+      "style": "Outline",
+      "group": "bb803e3b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7c124c61",
+      "who": "jason",
+      "label": "Skull & Crossbones",
+      "style": "Colored",
+      "group": "b5cc5807",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7c24b4f3",
+      "who": "lucia",
+      "label": "Liberty City",
+      "style": "Outline",
+      "group": "7da8d407",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7c3754ae",
+      "who": "lucia",
+      "label": "Death To Innocence Patchwork",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7c3bcebb",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "7c6853b2",
+      "who": "jason",
+      "label": "Film Noir Beauty",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7cb638d3",
+      "who": "lucia",
+      "label": "Rebellious Biker",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7cc9849d",
+      "who": "lucia",
+      "label": "Embellished Design",
+      "style": "Outline",
+      "group": "ff21cfad",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7cce4201",
+      "who": "jason",
+      "label": "Gentleman Skull",
+      "style": "Outline",
+      "group": "ff3c4b59",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7d20ee66",
+      "who": "jason",
+      "label": "Ship's Warning",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7d551142",
+      "who": "lucia",
+      "label": "Eastern Dragon",
+      "style": "Outline",
+      "group": "b2d95435",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7d5eaa53",
+      "who": "lucia",
+      "label": "Sakura Branch",
+      "style": "Colored",
+      "group": "ed538a4a",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7d85fb29",
+      "who": "lucia",
+      "label": "Skeleton Hand",
+      "style": "Outline",
+      "group": "8a88d36a",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7e3a4969",
+      "who": "jason",
+      "label": "Bubblegum Power",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7e4e6756",
+      "who": "jason",
+      "label": "Spider Web",
+      "style": "Shaded",
+      "group": "3159a2f0",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7e562568",
+      "who": "jason",
+      "label": "Hold Fast",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7e57313a",
+      "who": "jason",
+      "label": "Circles of Hell Demon Boss",
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7e6631cb",
+      "who": "lucia",
+      "label": "Family",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7ecf579f",
+      "who": "lucia",
+      "label": "Trailing Reaper",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7ef9c3a4",
+      "who": "lucia",
+      "label": "Palm Tree",
+      "style": "Colored",
+      "group": "f0e5789f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "7f72b2a2",
+      "who": "lucia",
+      "label": "Dicing with Death Patchwork",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "7f7d4848",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "7fbee292",
+      "who": "jason",
+      "label": "Man's Ruin",
+      "style": "Colored",
+      "group": "12ece577",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "803dea88",
+      "who": "jason",
+      "label": "Wasted",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "80c18d95",
+      "who": "jason",
+      "label": "Dollar Sign",
+      "style": "Colored",
+      "group": "e7bc3be2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "80d2dc0e",
+      "who": "lucia",
+      "label": "Dragon's Sacrifice",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8191ad9e",
+      "who": "lucia",
+      "label": "Seraph",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8208f109",
+      "who": "lucia",
+      "label": "Eye of the Beholder",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "82b54bd4",
+      "who": "jason",
+      "label": "Spider",
+      "style": "Shaded",
+      "group": "5c7e774e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "83faae71",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "845c2242",
+      "who": "lucia",
+      "label": "Dancing with Death",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8468e81d",
+      "who": "jason",
+      "label": "Cuts Like a Knife",
+      "style": null,
+      "group": "e9936108",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "84e32938",
+      "who": "lucia",
+      "label": "Koi",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "84fbd745",
+      "who": "jason",
+      "label": "Corruption Patchwork",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8501b4cc",
+      "who": "jason",
+      "label": "Military Knife Pinup",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8531f3b2",
+      "who": "jason",
+      "label": "Panther",
+      "style": "Shaded",
+      "group": "f3aa37d5",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "858c48d5",
+      "who": "jason",
+      "label": "Pool Reaper",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "85e73362",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "860afceb",
+      "who": "jason",
+      "label": "Seahorse",
+      "style": "Outline",
+      "group": "480705c2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8626443f",
+      "who": "jason",
+      "label": "Pastoral Skull",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "862d8acd",
+      "who": "jason",
+      "label": "Barbed Wire",
+      "style": "Outline",
+      "group": "a3f5973e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "86488775",
+      "who": "lucia",
+      "label": "Stars",
+      "style": "Shaded",
+      "group": "07ad4aeb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "864f729f",
+      "who": "jason",
+      "label": "The Commander",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "869c45de",
+      "who": "lucia",
+      "label": "Ornate Line",
+      "style": "Shaded",
+      "group": "2b070f03",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "86c2b547",
+      "who": "jason",
+      "label": "Mermaid",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "871d1c92",
+      "who": "lucia",
+      "label": "Poison Patchwork",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8726645b",
+      "who": "lucia",
+      "label": "Leaves",
+      "style": "Outline",
+      "group": "56e29ca6",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "876b0142",
+      "who": "lucia",
+      "label": "J Script",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "886638b0",
+      "who": "jason",
+      "label": "Flaming Torch",
+      "style": "Shaded",
+      "group": "faf18c3d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "887b2913",
+      "who": "jason",
+      "label": "Unlucky in Love Patchwork",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "88824bb6",
+      "who": "lucia",
+      "label": "Flying Tiger",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "888e462e",
+      "who": "jason",
+      "label": "Tribal Scythe",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8919512d",
+      "who": "jason",
+      "label": "Flail",
+      "style": "Outline",
+      "group": "0ce488dd",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "894ec6f9",
+      "who": "lucia",
+      "label": "Left Fire Swallow",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "89963f0c",
+      "who": "lucia",
+      "label": "Drama Masks & Dice",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "89afc761",
+      "who": "jason",
+      "label": "Eastern Dragon",
+      "style": "Shaded",
+      "group": "9bba25ff",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8a9290c3",
+      "who": "jason",
+      "label": "Reaper & Raven",
+      "style": "Colored",
+      "group": "8beb8662",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8ac4dcef",
+      "who": "jason",
+      "label": "Rose & Dagger",
+      "style": "Shaded",
+      "group": "75f6e1a1",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8b1e5c97",
+      "who": "lucia",
+      "label": "Boxer",
+      "style": "Outline",
+      "group": "6e0e1a75",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8b696d16",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "8b7fc647",
+      "who": "jason",
+      "label": "Till Death Do Us Part",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8baa1011",
+      "who": "jason",
+      "label": "Paradise",
+      "style": "Shaded",
+      "group": "e1fe947e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8bef110e",
+      "who": "jason",
+      "label": "Dagger",
+      "style": "Outline",
+      "group": "8bf0b236",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8c19cf91",
+      "who": "lucia",
+      "label": "Afortunada",
+      "style": null,
+      "group": "ac4c97cb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8c5c952b",
+      "who": "lucia",
+      "label": "Drama Masks",
+      "style": "Outline",
+      "group": "e4b712fe",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8c74f558",
+      "who": "lucia",
+      "label": "Bejeweled Mace",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8cd09e38",
+      "who": "jason",
+      "label": "Snake",
+      "style": "Outline",
+      "group": "c6903d04",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8cfed095",
+      "who": "jason",
+      "label": "Endless Anarchy",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8d2634f2",
+      "who": "lucia",
+      "label": "Boxer & Rose",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8da6a7f3",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "8ed2ddd0",
+      "who": "jason",
+      "label": "Within Us",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8ee7147f",
+      "who": "lucia",
+      "label": "Live Fast Patchwork",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "8f06dab7",
+      "who": "lucia",
+      "label": "Liberty City",
+      "style": "Shaded",
+      "group": "7da8d407",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "8fd09fbe",
+      "who": "lucia",
+      "label": "Skeleton Hand",
+      "style": "Shaded",
+      "group": "8a88d36a",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "90075cfa",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "905dcb44",
+      "who": "lucia",
+      "label": "Death's Embrace",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "90ab2c00",
+      "who": "lucia",
+      "label": "Flaming Dice",
+      "style": "Shaded",
+      "group": "41e14405",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "90b10c00",
+      "who": "jason",
+      "label": "Cloudy Eye",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "90b4a3bf",
+      "who": "lucia",
+      "label": "Female Warriors",
+      "style": null,
+      "group": "dbc181ad",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "90bf6de5",
+      "who": "jason",
+      "label": "Skull Spider",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "90d5675b",
+      "who": "lucia",
+      "label": "Palm Tree",
+      "style": "Shaded",
+      "group": "f0e5789f",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "90fb728b",
+      "who": "jason",
+      "label": "The Razor's Edge",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "914a067e",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "91600f0f",
+      "who": "lucia",
+      "label": "Blooming Rifle",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "916cc9be",
+      "who": "lucia",
+      "label": "Dolphin",
+      "style": "Outline",
+      "group": "80cfbff8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "92534a3c",
+      "who": "lucia",
+      "label": "Snake",
+      "style": "Shaded",
+      "group": "5945d807",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "932a3cec",
+      "who": "lucia",
+      "label": "Eastern Dragon",
+      "style": "Shaded",
+      "group": "b2d95435",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "933eb7b1",
+      "who": "jason",
+      "label": "Wolf",
+      "style": "Colored",
+      "group": "3357ffaf",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9379c715",
+      "who": "jason",
+      "label": "Rearing Cobra",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "93c4985e",
+      "who": "jason",
+      "label": "Seahorse",
+      "style": "Shaded",
+      "group": "480705c2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "940c1071",
+      "who": "jason",
+      "label": "Island Vices",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "941db31f",
+      "who": "lucia",
+      "label": "Hand of Fate",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "944852e3",
+      "who": "jason",
+      "label": "Birds of a Feather Patchwork",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "94586107",
+      "who": "jason",
+      "label": "Skulls & Web",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "94b1d0f7",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "9511b635",
+      "who": "jason",
+      "label": "Dollar Sign",
+      "style": "Shaded",
+      "group": "e7bc3be2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "957580f5",
+      "who": "lucia",
+      "label": "Leaves",
+      "style": "Colored",
+      "group": "56e29ca6",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "95ba96a9",
+      "who": "lucia",
+      "label": "Bed of Roses",
+      "style": null,
+      "group": "d7a19468",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "95caf4d4",
+      "who": "jason",
+      "label": "Bulldog",
+      "style": "Shaded",
+      "group": "fd5a3923",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "95d3204a",
+      "who": "lucia",
+      "label": "Musical Mori",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "95e2f56a",
+      "who": "lucia",
+      "label": "Gilded Mandala",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "95fdd20a",
+      "who": "lucia",
+      "label": "Trust Me",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "964e87c0",
+      "who": "jason",
+      "label": "Alligator",
+      "style": "Colored",
+      "group": "3d2a6968",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9744fa41",
+      "who": "lucia",
+      "label": "Love Me Nots",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "97aff64e",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "f4da0d43",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "97baf5df",
+      "who": "jason",
+      "label": "Spider",
+      "style": "Outline",
+      "group": "5c7e774e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "97fb82bd",
+      "who": "jason",
+      "label": "Let It Ride",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "980baafb",
+      "who": "lucia",
+      "label": "Stars",
+      "style": "Colored",
+      "group": "07ad4aeb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "984d8fe6",
+      "who": "lucia",
+      "label": "Imperfect Match",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "986ac71d",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "98ac8891",
+      "who": "jason",
+      "label": "Vice",
+      "style": "Colored",
+      "group": "f628399b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "98ca1281",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "9910906e",
+      "who": "jason",
+      "label": "Go To Hell Patchwork",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "9a27e503",
+      "who": "jason",
+      "label": "Loaded Dice",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "9a709b8d",
+      "who": "jason",
+      "label": "Quartet Mandala",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "9b18de15",
+      "who": "jason",
+      "label": "Flaming Torch",
+      "style": "Outline",
+      "group": "faf18c3d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9b415f3e",
+      "who": "lucia",
+      "label": "Hold Steady",
+      "style": null,
+      "group": "e9936108",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9b42fc5f",
+      "who": "lucia",
+      "label": "Budding Mandala",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "9bb799ea",
+      "who": "jason",
+      "label": "Hannya Mask",
+      "style": "Outline",
+      "group": "779b2d87",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9be5ebcd",
+      "who": "jason",
+      "label": "Eastern Dragon",
+      "style": "Colored",
+      "group": "9bba25ff",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9c22c26c",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "9c22f740",
+      "who": "jason",
+      "label": "Flail",
+      "style": "Shaded",
+      "group": "0ce488dd",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9c3008dc",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "9c36603a",
+      "who": "jason",
+      "label": "Flaming Tiger",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "9de7b48c",
+      "who": "jason",
+      "label": "Paradise",
+      "style": "Outline",
+      "group": "e1fe947e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9e99b663",
+      "who": "jason",
+      "label": "Dagger",
+      "style": "Shaded",
+      "group": "8bf0b236",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9eb4ba41",
+      "who": "jason",
+      "label": "Macabre Portrait",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "9ee734db",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "a56efbfa",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "9f099a9c",
+      "who": "jason",
+      "label": "Diamond",
+      "style": "Outline",
+      "group": "85650899",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "9f14879f",
+      "who": "lucia",
+      "label": "Charm Chain",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "9f890bf4",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "9ffa34c3",
+      "who": "jason",
+      "label": "Cherry Skulls",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a0af7e08",
+      "who": "lucia",
+      "label": "Liberty City",
+      "style": "Colored",
+      "group": "7da8d407",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a0f0d879",
+      "who": "lucia",
+      "label": "Eastern Dragon",
+      "style": "Colored",
+      "group": "b2d95435",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a26fb44d",
+      "who": "jason",
+      "label": "Combat Knife",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a28fbbb7",
+      "who": "lucia",
+      "label": "Sparkles",
+      "style": "Colored",
+      "group": "888f2503",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a2a76c33",
+      "who": "lucia",
+      "label": "Dolphin",
+      "style": "Shaded",
+      "group": "80cfbff8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a31bdf47",
+      "who": "jason",
+      "label": "Circling Mandala",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a38ee84f",
+      "who": "jason",
+      "label": "Light 'Em Up",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a3bf1460",
+      "who": "lucia",
+      "label": "Ornamental",
+      "style": "Shaded",
+      "group": "7908c0dc",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a3f2cca3",
+      "who": "jason",
+      "label": "Siren",
+      "style": "Colored",
+      "group": "21885c10",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a4541110",
+      "who": "jason",
+      "label": "Gentleman Skull",
+      "style": "Shaded",
+      "group": "ff3c4b59",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a490da55",
+      "who": "jason",
+      "label": "Wolf",
+      "style": "Shaded",
+      "group": "3357ffaf",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a49ecd22",
+      "who": "lucia",
+      "label": "Mother's Nature",
+      "style": null,
+      "group": "2178d97d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a4ab9d36",
+      "who": "jason",
+      "label": "Hammerhead Shark",
+      "style": "Colored",
+      "group": "6a0fea78",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a4fdef91",
+      "who": "lucia",
+      "label": "Snake",
+      "style": "Outline",
+      "group": "5945d807",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a516645a",
+      "who": "lucia",
+      "label": "Together Forever",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a542e5e3",
+      "who": "jason",
+      "label": "Si Vis Pacem, Para Bellum",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a57bcf66",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "a5acb241",
+      "who": "lucia",
+      "label": "Martha & Lyle",
+      "style": null,
+      "group": "760415ef",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a66a80e2",
+      "who": "jason",
+      "label": "Eastern Dragon",
+      "style": "Outline",
+      "group": "9bba25ff",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a6a32fa2",
+      "who": "jason",
+      "label": "Deathly Duo",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a6b8af97",
+      "who": "jason",
+      "label": "Gambler Patchwork",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a7470e81",
+      "who": "jason",
+      "label": "Tiger Eating Snake",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a7a72c36",
+      "who": "lucia",
+      "label": "Baby Tomás",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a7bdc613",
+      "who": "lucia",
+      "label": "Sparkles",
+      "style": "Shaded",
+      "group": "888f2503",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a82b6e38",
+      "who": "lucia",
+      "label": "Dragonfly",
+      "style": "Shaded",
+      "group": "924b70ef",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "a8397fad",
+      "who": "lucia",
+      "label": "Chrome Devil Heart",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a868059d",
+      "who": "lucia",
+      "label": "Snow Leopard",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a88efffb",
+      "who": "lucia",
+      "label": "Floral Mandala",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "a8ab46f2",
+      "who": "lucia",
+      "label": "Dual Morality",
+      "style": null,
+      "group": "dbc181ad",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "aa25dc02",
+      "who": "jason",
+      "label": "Flaming Panther",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ab3501b2",
+      "who": "jason",
+      "label": "Reaper Head",
+      "style": "Outline",
+      "group": "b4d29989",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ab43d35a",
+      "who": "jason",
+      "label": "Skull Stars",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ab53b5d7",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "ab9ef338",
+      "who": "lucia",
+      "label": "Two Cranes",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "abaab0c7",
+      "who": "lucia",
+      "label": "Fairy Pinup",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "abbb2458",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "abf688fb",
+      "who": "lucia",
+      "label": "J",
+      "style": null,
+      "group": "e9936108",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ac0e3a97",
+      "who": "jason",
+      "label": "Hannya Mask",
+      "style": "Shaded",
+      "group": "779b2d87",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ac42753e",
+      "who": "lucia",
+      "label": "Shackled Rose",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "aca8d05e",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "a56efbfa",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "acb2c476",
+      "who": "jason",
+      "label": "Fire",
+      "style": "Shaded",
+      "group": "1bc7678d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ad25f996",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "ada8e5b6",
+      "who": "jason",
+      "label": "Danse Macabre",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "addbd1ab",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "ae661bc6",
+      "who": "jason",
+      "label": "Flail",
+      "style": "Colored",
+      "group": "0ce488dd",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "af0fc2f3",
+      "who": "jason",
+      "label": "Nails",
+      "style": "Outline",
+      "group": "728f2ddb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "af20c631",
+      "who": "lucia",
+      "label": "Horned Dragon",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b03cd2dd",
+      "who": "lucia",
+      "label": "Hidden Sorrow",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b096b24c",
+      "who": "lucia",
+      "label": "Crying Eyes",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b0cebcc0",
+      "who": "jason",
+      "label": "Alligator",
+      "style": "Shaded",
+      "group": "3d2a6968",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b0d11d55",
+      "who": "jason",
+      "label": "Female Reaper",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b107985e",
+      "who": "lucia",
+      "label": "Cheek to Cheek",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b15da55d",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "961de2ba",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "b18cfc9a",
+      "who": "jason",
+      "label": "Abstract Line",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b1d1228d",
+      "who": "jason",
+      "label": "Reaper's Finger",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b201a774",
+      "who": "lucia",
+      "label": "Leafy Flower",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b208ef1b",
+      "who": "lucia",
+      "label": "Embellished Design",
+      "style": "Shaded",
+      "group": "ff21cfad",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b247ea02",
+      "who": "lucia",
+      "label": "Virtue & Vice",
+      "style": null,
+      "group": "dbc181ad",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b28e41a5",
+      "who": "jason",
+      "label": "Diamond",
+      "style": "Colored",
+      "group": "85650899",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b316b30f",
+      "who": "lucia",
+      "label": "Ornamental",
+      "style": "Colored",
+      "group": "7908c0dc",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b371015e",
+      "who": "lucia",
+      "label": "Blossoming Portrait",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b43b1d65",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "b459d2f3",
+      "who": "lucia",
+      "label": "Sad Jester",
+      "style": "Outline",
+      "group": "f669b663",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b52f4773",
+      "who": "lucia",
+      "label": "Garden of Eden",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b56ae761",
+      "who": "lucia",
+      "label": "Say Sorry, Be Nice",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b56b616e",
+      "who": "lucia",
+      "label": "Sparkles",
+      "style": "Outline",
+      "group": "888f2503",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b5b742a6",
+      "who": "jason",
+      "label": "Vice",
+      "style": "Outline",
+      "group": "f628399b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b618dbd1",
+      "who": "jason",
+      "label": "Wild Ride Patchwork",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b6cd7ece",
+      "who": "jason",
+      "label": "Wolf",
+      "style": "Outline",
+      "group": "3357ffaf",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b7001402",
+      "who": "lucia",
+      "label": "Vice Butterfly",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b7134f13",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "b73c7141",
+      "who": "jason",
+      "label": "Death's Maiden",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b7795155",
+      "who": "jason",
+      "label": "Hannya Mask",
+      "style": "Colored",
+      "group": "779b2d87",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b796b8cc",
+      "who": "lucia",
+      "label": "Lotus",
+      "style": "Colored",
+      "group": "c3fb9ed2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b906f9f2",
+      "who": "lucia",
+      "label": "Seafarer Patchwork",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b9105150",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "b9b7b35b",
+      "who": "jason",
+      "label": "Geisha",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "b9c3fd77",
+      "who": "jason",
+      "label": "Eagle & Snake",
+      "style": "Shaded",
+      "group": "d476977b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "b9d49cb9",
+      "who": "lucia",
+      "label": "Feather",
+      "style": "Shaded",
+      "group": "5a2248c5",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ba4562e9",
+      "who": "lucia",
+      "label": "Butterfly Lady",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ba599bd4",
+      "who": "jason",
+      "label": "Death's Gamble",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ba972a76",
+      "who": "lucia",
+      "label": "Flames",
+      "style": "Shaded",
+      "group": "de702a43",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "babe3dba",
+      "who": "lucia",
+      "label": "Crane",
+      "style": "Outline",
+      "group": "5c387a12",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "bb83f027",
+      "who": "lucia",
+      "label": "Flower Dragon",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "bbf59fd3",
+      "who": "lucia",
+      "label": "And The Next",
+      "style": null,
+      "group": "e9936108",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "bc077d0c",
+      "who": "jason",
+      "label": "Vampiric Skull",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "bc7563fb",
+      "who": "jason",
+      "label": "Fire",
+      "style": "Outline",
+      "group": "1bc7678d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "bd7b1352",
+      "who": "lucia",
+      "label": "Geometric Mandala",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "bda7cd33",
+      "who": "lucia",
+      "label": "Love At First Bite",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "bedcd90f",
+      "who": "jason",
+      "label": "The Hand of Luck",
+      "style": null,
+      "group": "c6482165",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "bee973c6",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "bf2b17c7",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "bf476e82",
+      "who": "jason",
+      "label": "Rose",
+      "style": "Colored",
+      "group": "d4e1ca09",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "bfa01cb4",
+      "who": "lucia",
+      "label": "Rose Garden",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c00b0b62",
+      "who": "jason",
+      "label": "Hey, Man",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c08754ed",
+      "who": "jason",
+      "label": "Hammerhead Shark",
+      "style": "Outline",
+      "group": "6a0fea78",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c0e7ad57",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "c117b038",
+      "who": "jason",
+      "label": "Bitch Goddess",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c1393f5d",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "c167de84",
+      "who": "jason",
+      "label": "Candled Skull",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c1b71f78",
+      "who": "lucia",
+      "label": "Cosmic Floral",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c2580147",
+      "who": "lucia",
+      "label": "La Elegancia",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c2c3ba76",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "c30edd03",
+      "who": "lucia",
+      "label": "Circles of Hell Demon Boss",
+      "style": null,
+      "group": "89aecc73",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c3226a49",
+      "who": "jason",
+      "label": "Cherub Soldier",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c324feba",
+      "who": "jason",
+      "label": "Happy Daze",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c34a93fd",
+      "who": "jason",
+      "label": "Eagle",
+      "style": "Shaded",
+      "group": "dd80b183",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c4400756",
+      "who": "jason",
+      "label": "Rustic Patchwork",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c4fc08bf",
+      "who": "jason",
+      "label": "Tommy",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c59e596a",
+      "who": "jason",
+      "label": "Cherry Blossoms & Clouds",
+      "style": "Colored",
+      "group": "315c2f9c",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c62659dd",
+      "who": "jason",
+      "label": "Winged Skeletons",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c6c596f5",
+      "who": "jason",
+      "label": "No Risk, No Reward",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c6cb47b6",
+      "who": "lucia",
+      "label": "Embellished Line",
+      "style": "Outline",
+      "group": "fd2d5b06",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c84d8134",
+      "who": "lucia",
+      "label": "Skull with Boned Wings",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c8639692",
+      "who": "lucia",
+      "label": "Peacock",
+      "style": "Colored",
+      "group": "d7aedf2d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c8d1e2aa",
+      "who": "lucia",
+      "label": "Right Fire Swallow",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c8d4e969",
+      "who": "jason",
+      "label": "Hooked Fish",
+      "style": "Outline",
+      "group": "33132071",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c8dc5a8b",
+      "who": "jason",
+      "label": "Draconic Three-Eyed Dog",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "c8f2381a",
+      "who": "lucia",
+      "label": "Sword",
+      "style": "Outline",
+      "group": "245392b2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c96e3df0",
+      "who": "jason",
+      "label": "Demon Knight",
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "c993d742",
+      "who": "jason",
+      "label": "Feline Warriors",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ca82b5a5",
+      "who": "jason",
+      "label": "Dollar Rose",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "cbb7f24f",
+      "who": "jason",
+      "label": "Double Dollars",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "cc1648a1",
+      "who": "lucia",
+      "label": "Winged Devil",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "cc7416b3",
+      "who": "jason",
+      "label": "Beast",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "cc7dbd8c",
+      "who": "jason",
+      "label": "Tough To Love",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "cdf66351",
+      "who": "jason",
+      "label": "Rose & Dagger",
+      "style": "Colored",
+      "group": "75f6e1a1",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ce36d9c4",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "cf1cbbcf",
+      "who": "lucia",
+      "label": "Vice City Narcos Couple",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "cf36961f",
+      "who": "jason",
+      "label": "Layered Mandala",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "cf4cfa33",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "75fa1763",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "cf57939e",
+      "who": "lucia",
+      "label": "Twin Tigers",
+      "style": "Outline",
+      "group": "720d2b42",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "cfaac22b",
+      "who": "jason",
+      "label": "Star Mandala",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "d1e8e599",
+      "who": "jason",
+      "label": "Global Reaper",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "d1fc1793",
+      "who": "lucia",
+      "label": "Flower",
+      "style": "Shaded",
+      "group": "489b25b7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d34fa314",
+      "who": "lucia",
+      "label": "Drama Masks",
+      "style": "Shaded",
+      "group": "e4b712fe",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d3800bd3",
+      "who": "jason",
+      "label": "Nails",
+      "style": "Shaded",
+      "group": "728f2ddb",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d3bbad42",
+      "who": "lucia",
+      "label": "Peacock",
+      "style": "Shaded",
+      "group": "d7aedf2d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d3e475f6",
+      "who": "jason",
+      "label": "Cherry Blossoms & Clouds",
+      "style": "Shaded",
+      "group": "315c2f9c",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d443bae2",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "75fa1763",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "d4444e29",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "d4507fd8",
+      "who": "jason",
+      "label": "Vice",
+      "style": "Shaded",
+      "group": "f628399b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d4d80399",
+      "who": "lucia",
+      "label": "Rose",
+      "style": "Outline",
+      "group": "e86d1601",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d52e8e5e",
+      "who": "lucia",
+      "label": "Mirrored Divine",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "d53ea8f9",
+      "who": "lucia",
+      "label": "Born To This",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "d558e750",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "d5bda4aa",
+      "who": "jason",
+      "label": "Dagger",
+      "style": "Colored",
+      "group": "8bf0b236",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d5d5ef33",
+      "who": "lucia",
+      "label": "Relentless",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "d5e901f5",
+      "who": "lucia",
+      "label": "Butterfly Dagger",
+      "style": "Outline",
+      "group": "c91c57e8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d60e4b04",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "38eb6191",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "d6291c7b",
+      "who": "jason",
+      "label": "Good Girls & Bad Girls",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "d6997a14",
+      "who": "lucia",
+      "label": "Ornamental",
+      "style": "Outline",
+      "group": "7908c0dc",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d74b5511",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "d7d5e850",
+      "who": "lucia",
+      "label": "Ornate Line",
+      "style": "Colored",
+      "group": "2b070f03",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d874be51",
+      "who": "jason",
+      "label": "Eagle",
+      "style": "Colored",
+      "group": "dd80b183",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d9093af3",
+      "who": "jason",
+      "label": "Small Spider",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "d9d2389e",
+      "who": "jason",
+      "label": "Cobra",
+      "style": "Shaded",
+      "group": "66c38bd8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "d9eb8871",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "38eb6191",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "d9fa7d43",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "da111edc",
+      "who": "lucia",
+      "label": "Tiger Butterfly",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "da40d3d4",
+      "who": "jason",
+      "label": "Ad Astra Per Aspera",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "da90546a",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "daf5130d",
+      "who": "jason",
+      "label": "Vice Wreath",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "db0bffb6",
+      "who": "lucia",
+      "label": "Lotus",
+      "style": "Outline",
+      "group": "c3fb9ed2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "db3f3ddc",
+      "who": "lucia",
+      "label": "Dotted Fan",
+      "style": "Outline",
+      "group": "a599faba",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "dbbbc476",
+      "who": "lucia",
+      "label": "Female Assassin",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "dc474397",
+      "who": "lucia",
+      "label": "Embellished Design",
+      "style": "Colored",
+      "group": "ff21cfad",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "dc6cd1fc",
+      "who": "jason",
+      "label": "Ship & Anchor",
+      "style": "Colored",
+      "group": "873b4a15",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "dc982951",
+      "who": "jason",
+      "label": "This Too Shall Pass",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "dcc5a958",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "75fa1763",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "dcd36259",
+      "who": "jason",
+      "label": "Scorpion & Skull",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "dcddcfee",
+      "who": "jason",
+      "label": "Duval",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "dd56dbfa",
+      "who": "jason",
+      "label": "Tribal",
+      "style": "Shaded",
+      "group": "fcacb8f7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "dddd591d",
+      "who": "lucia",
+      "label": "Flyin' Brian",
+      "style": null,
+      "group": "c6482165",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "de8a62b5",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "debc90af",
+      "who": "jason",
+      "label": "Winged Skull",
+      "style": "Colored",
+      "group": "787a3347",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "df069d18",
+      "who": "jason",
+      "label": "Bat Woman",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "dfab263d",
+      "who": "jason",
+      "label": "Martha & Lyle",
+      "style": null,
+      "group": "f409cb44",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "dfb9b30e",
+      "who": "lucia",
+      "label": "Flower",
+      "style": "Outline",
+      "group": "489b25b7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e05f6c06",
+      "who": "jason",
+      "label": "Reaper Head",
+      "style": "Shaded",
+      "group": "b4d29989",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e0674b77",
+      "who": "lucia",
+      "label": "Flaming Dice",
+      "style": "Colored",
+      "group": "41e14405",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e11a1061",
+      "who": "jason",
+      "label": "Cherry Blossoms & Clouds",
+      "style": "Outline",
+      "group": "315c2f9c",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e11afee6",
+      "who": "jason",
+      "label": "Gothic Joyride",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e18cd810",
+      "who": "jason",
+      "label": "Chrome Reaper",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e1f7c868",
+      "who": "jason",
+      "label": "Cobra & Skull",
+      "style": null,
+      "group": "02506b97",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e25d1c79",
+      "who": "jason",
+      "label": "Hooked Fish",
+      "style": "Colored",
+      "group": "33132071",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e293e674",
+      "who": "jason",
+      "label": "Tribal",
+      "style": "Outline",
+      "group": "fcacb8f7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e428623e",
+      "who": "lucia",
+      "label": "Chrome Charm Chain",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e4aaae20",
+      "who": "jason",
+      "label": "Nautical Star",
+      "style": "Outline",
+      "group": "a8049acc",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e50e0de3",
+      "who": "jason",
+      "label": "True Until Death",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e56ea1ae",
+      "who": "jason",
+      "label": "Mors Ab Alto",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e5713183",
+      "who": "lucia",
+      "label": "Adventurer Patchwork",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e58902fb",
+      "who": "jason",
+      "label": "New Beginnings Patchwork",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e610a955",
+      "who": "lucia",
+      "label": "Three-Eyed Dog Witch",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e6789d36",
+      "who": "jason",
+      "label": "Gilded Dagger",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e6cd04cd",
+      "who": "lucia",
+      "label": "Trailing Ram Skull",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e759d275",
+      "who": "jason",
+      "label": "Beach Pinup",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e77a393f",
+      "who": "jason",
+      "label": "Open Heart",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e7e644ec",
+      "who": "jason",
+      "label": "Vice City Outline",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e7efba04",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "a56efbfa",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "e80d5518",
+      "who": "jason",
+      "label": "Cobra",
+      "style": "Colored",
+      "group": "66c38bd8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e8519fec",
+      "who": "lucia",
+      "label": "Exploder",
+      "style": null,
+      "group": "a56efbfa",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e86dccee",
+      "who": "jason",
+      "label": "Barbed Wire Skull",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e8e8ae61",
+      "who": "jason",
+      "label": "Diamond",
+      "style": "Shaded",
+      "group": "85650899",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "e9091b32",
+      "who": "lucia",
+      "label": "Dancing with Death Patchwork",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "e9a61f04",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "ea218cf3",
+      "who": "lucia",
+      "label": "Liquor is Quicker",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ea34756c",
+      "who": "jason",
+      "label": "Life is My Enemy Patchwork",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ea4dd1a5",
+      "who": "jason",
+      "label": "Tribal Metal",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "eaa1d92a",
+      "who": "lucia",
+      "label": "Dagger Through Hearts",
+      "style": "Shaded",
+      "group": "ce966a04",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "eb4066b3",
+      "who": "lucia",
+      "label": "Star Dance",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "eb8021cf",
+      "who": "jason",
+      "label": "Fatalitas",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "eba8fa2b",
+      "who": "jason",
+      "label": "Four-Flower Chain",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ec322cfe",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "38eb6191",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "ec4b2478",
+      "who": "jason",
+      "label": "Gorilla",
+      "style": "Outline",
+      "group": "090cf361",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ec72ce08",
+      "who": "jason",
+      "label": "Grim Monkey",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ec8c860d",
+      "who": "lucia",
+      "label": "Night Mandala",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ecad5f25",
+      "who": "lucia",
+      "label": "Peacock",
+      "style": "Outline",
+      "group": "d7aedf2d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ece9acbb",
+      "who": "lucia",
+      "label": "Barbed Wire",
+      "style": "Outline",
+      "group": "f991a3d2",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ee273028",
+      "who": "jason",
+      "label": "Hammerhead Shark",
+      "style": "Shaded",
+      "group": "6a0fea78",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f045b84a",
+      "who": "jason",
+      "label": "Hooked Fish",
+      "style": "Shaded",
+      "group": "33132071",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f05b36e5",
+      "who": "lucia",
+      "label": "Butterfly Dagger",
+      "style": "Colored",
+      "group": "c91c57e8",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f07a91be",
+      "who": "lucia",
+      "label": "Swan Song",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f15a973e",
+      "who": "jason",
+      "label": "Parrot",
+      "style": "Shaded",
+      "group": "3bf3592d",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f19bcdc8",
+      "who": "jason",
+      "label": "Scorpion",
+      "style": "Colored",
+      "group": "93b2d746",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f1ab0542",
+      "who": "jason",
+      "label": "Cannonball",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f1e7bb75",
+      "who": "jason",
+      "label": "Wings",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f2cb395b",
+      "who": "jason",
+      "label": "Deathly Delights",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f2fb1fc8",
+      "who": "jason",
+      "label": "Wreath",
+      "style": "Colored",
+      "group": "9d154d21",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f3187c1c",
+      "who": "lucia",
+      "label": "Mami",
+      "style": null,
+      "group": "2c6f1547",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f36c145d",
+      "who": "jason",
+      "label": "L Script",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f420be98",
+      "who": "lucia",
+      "label": "Ornate Symbol",
+      "style": "Colored",
+      "group": "cfe66a32",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f4fb41e2",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "f53b04b7",
+      "who": "lucia",
+      "label": "Pirate's Voyage",
+      "style": null,
+      "group": "7195ba91",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f559ff05",
+      "who": "lucia",
+      "label": "Winged Skeletons",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f64192fa",
+      "who": "lucia",
+      "label": "Cherries",
+      "style": "Shaded",
+      "group": "f58ed474",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f6d91d40",
+      "who": "lucia",
+      "label": "Collared Dog",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f71e3ea2",
+      "who": "lucia",
+      "label": "Trapped by Grief",
+      "style": null,
+      "group": "3300da0b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f76b5ecd",
+      "who": "jason",
+      "label": "Rose",
+      "style": "Shaded",
+      "group": "d4e1ca09",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f776a66c",
+      "who": "jason",
+      "label": "Together Forever",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f783db3c",
+      "who": "jason",
+      "label": "Pharaoh's Horses",
+      "style": null,
+      "group": "b1e75f9c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f79c593b",
+      "who": "lucia",
+      "label": "Sad Jester",
+      "style": "Shaded",
+      "group": "f669b663",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f80a9e94",
+      "who": "lucia",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "f819595b",
+      "who": "jason",
+      "label": "Folklore Frog Patchwork",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f82b5bf7",
+      "who": "lucia",
+      "label": "Demon Knight",
+      "style": null,
+      "group": "806f6b7e",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f837bf7b",
+      "who": "lucia",
+      "label": "Life's a Gamble",
+      "style": "Outline",
+      "group": "c1399b7a",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "f854f529",
+      "who": "lucia",
+      "label": "Sky Battle",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f9297892",
+      "who": "lucia",
+      "label": "Vanity",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f9551eb8",
+      "who": "lucia",
+      "label": "Every Sinner, Every Saint",
+      "style": null,
+      "group": "dbc181ad",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "f95b8c2f",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "b44b0c94",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "faf7ed59",
+      "who": "jason",
+      "label": "Irezumi Waves",
+      "style": "Outline",
+      "group": "f4a21431",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "fb5899c7",
+      "who": "lucia",
+      "label": "Butterfly",
+      "style": "Shaded",
+      "group": "9d2df35b",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "fb7850e1",
+      "who": "lucia",
+      "label": "Rose",
+      "style": "Colored",
+      "group": "e86d1601",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "fc49f8a5",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "fc4a2a23",
+      "who": "jason",
+      "label": "Stacked Skulls",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "fc4fc011",
+      "who": "lucia",
+      "label": "Crystal Pendant",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "fcefeebf",
+      "who": "lucia",
+      "label": "Budding Rose",
+      "style": null,
+      "group": "75bfc66b",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "fd092e82",
+      "who": "jason",
+      "label": "Love Will Be There",
+      "style": null,
+      "group": "4fae02bc",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "fd639d5a",
+      "who": "lucia",
+      "label": "Relentless Script",
+      "style": "Outline",
+      "group": "f5e6b551",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "fdb554f1",
+      "who": "lucia",
+      "label": "Beauty",
+      "style": null,
+      "group": "23fafe2d",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "fded40bf",
+      "who": "jason",
+      "label": "Flaming Patchwork",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "fdfa2c18",
+      "who": "lucia",
+      "label": "Smoking Floral",
+      "style": null,
+      "group": "a32be470",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "fe17f8a4",
+      "who": "lucia",
+      "label": "Drama Masks",
+      "style": "Colored",
+      "group": "e4b712fe",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "fe87a162",
+      "who": "jason",
+      "label": null,
+      "style": null,
+      "group": "5e7a9478",
+      "parlourList": false,
+      "grade": "unknown"
+    },
+    {
+      "hash": "fe99d855",
+      "who": "jason",
+      "label": "Alligator",
+      "style": "Outline",
+      "group": "3d2a6968",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "fedc4781",
+      "who": "jason",
+      "label": "Life Sentence",
+      "style": null,
+      "group": "6472658c",
+      "parlourList": true,
+      "grade": "named"
+    },
+    {
+      "hash": "ff5b6947",
+      "who": "jason",
+      "label": "Scorpion",
+      "style": "Shaded",
+      "group": "93b2d746",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ff9b207a",
+      "who": "jason",
+      "label": "Tribal",
+      "style": "Colored",
+      "group": "fcacb8f7",
+      "parlourList": false,
+      "grade": "named"
+    },
+    {
+      "hash": "ffc3f843",
+      "who": "jason",
+      "label": "Paradise",
+      "style": "Colored",
+      "group": "e1fe947e",
+      "parlourList": false,
+      "grade": "named"
+    }
+  ]
+}

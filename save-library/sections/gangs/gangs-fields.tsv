@@ -1,0 +1,258 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+gangs/criminal		Backroom Weed Front	Cleared	0x7fc09fac	frontcriminalbarbershopdrugs	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Backroom Weed Front	Discovered (saved flag)	0x7fc09fac	frontcriminalbarbershopdrugs	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Backroom Weed Front	Hits	0x7fc09fac	frontcriminalbarbershopdrugs	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Backroom Weed Front	Key loot found	0x7fc09fac	frontcriminalbarbershopdrugs	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Carter Mining Boathouse	Cleared	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Carter Mining Boathouse	Discovered (saved flag)	0xd8e66f3b	compoundcriminalnarcoboatrunner	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Carter Mining Boathouse	Hits	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Carter Mining Boathouse	Key loot found	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Chatfield Storage & Logistics	Cleared	0xc41c3def	compoundcriminalcartheftring	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Chatfield Storage & Logistics	Discovered (saved flag)	0xc41c3def	compoundcriminalcartheftring	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Chatfield Storage & Logistics	Hits	0xc41c3def	compoundcriminalcartheftring	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Chatfield Storage & Logistics	Key loot found	0xc41c3def	compoundcriminalcartheftring	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Cigar Import Front	Cleared	0xfb08eb6e	frontcriminalcigarimport	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Cigar Import Front	Discovered (saved flag)	0xfb08eb6e	frontcriminalcigarimport	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Cigar Import Front	Hits	0xfb08eb6e	frontcriminalcigarimport	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Cigar Import Front	Key loot found	0xfb08eb6e	frontcriminalcigarimport	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Exotic Animals Front	Cleared	0xca5c31e9	frontcriminalexoticanimals	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Exotic Animals Front	Discovered (saved flag)	0xca5c31e9	frontcriminalexoticanimals	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Exotic Animals Front	Hits	0xca5c31e9	frontcriminalexoticanimals	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Exotic Animals Front	Key loot found	0xca5c31e9	frontcriminalexoticanimals	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Gas Station Meth Front	Cleared	0xaac2bafb	frontcriminalgasstationmeth	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Gas Station Meth Front	Discovered (saved flag)	0xaac2bafb	frontcriminalgasstationmeth	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Gas Station Meth Front	Hits	0xaac2bafb	frontcriminalgasstationmeth	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Gas Station Meth Front	Key loot found	0xaac2bafb	frontcriminalgasstationmeth	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Industrial Weed Grow	Cleared	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Industrial Weed Grow	Discovered (saved flag)	0x4b3cabc3	compoundcriminalindustrialweedgrow	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Industrial Weed Grow	Hits	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Industrial Weed Grow	Key loot found	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Leonida Carrier Warehouse	Cleared	0x5fe3c3ea	compoundcriminalweaponsexport	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Leonida Carrier Warehouse	Discovered (saved flag)	0x5fe3c3ea	compoundcriminalweaponsexport	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Leonida Carrier Warehouse	Hits	0x5fe3c3ea	compoundcriminalweaponsexport	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Leonida Carrier Warehouse	Key loot found	0x5fe3c3ea	compoundcriminalweaponsexport	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Mill Station Radar Base	Cleared	0xc6168629	compoundcriminalgraffitilab	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Mill Station Radar Base	Discovered (saved flag)	0xc6168629	compoundcriminalgraffitilab	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Mill Station Radar Base	Hits	0xc6168629	compoundcriminalgraffitilab	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Mill Station Radar Base	Key loot found	0xc6168629	compoundcriminalgraffitilab	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Ocean Beach Lab	Cleared	0x865ff13b	compoundcriminalecstasygarage	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Ocean Beach Lab	Discovered (saved flag)	0x865ff13b	compoundcriminalecstasygarage	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Ocean Beach Lab	Hits	0x865ff13b	compoundcriminalecstasygarage	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Ocean Beach Lab	Key loot found	0x865ff13b	compoundcriminalecstasygarage	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Slator Towing Inc	Cleared	0x28173bc2	compoundcriminalvehiclechopshop	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Slator Towing Inc	Discovered (saved flag)	0x28173bc2	compoundcriminalvehiclechopshop	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Slator Towing Inc	Hits	0x28173bc2	compoundcriminalvehiclechopshop	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Slator Towing Inc	Key loot found	0x28173bc2	compoundcriminalvehiclechopshop	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Vespucci Mansion	Cleared	0x4058221e	compoundcriminaldrugkingpin	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Vespucci Mansion	Discovered (saved flag)	0x4058221e	compoundcriminaldrugkingpin	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Vespucci Mansion	Hits	0x4058221e	compoundcriminaldrugkingpin	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Vespucci Mansion	Key loot found	0x4058221e	compoundcriminaldrugkingpin	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal		Walker Farm	Cleared	0xe1be0096	compoundcriminalmushroomgrow	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/criminal		Walker Farm	Discovered (saved flag)	0xe1be0096	compoundcriminalmushroomgrow	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/criminal		Walker Farm	Hits	0xe1be0096	compoundcriminalmushroomgrow	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/criminal		Walker Farm	Key loot found	0xe1be0096	compoundcriminalmushroomgrow	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/criminal	Backroom Weed Front	Locked Safe	Taken	0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Carter Mining Boathouse	Locked Safe	Taken	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Chatfield Storage & Logistics	Office Safe	Taken	0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/criminal	Chatfield Storage & Logistics	Progen Purple Drank Emerus	Taken	0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Chatfield Storage & Logistics	Quarter Mile ES9 Pistol	Taken	0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Cigar Import Front	Locked Safe	Taken	0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Exotic Animals Front	Locked Safe	Taken	0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Gas Station Meth Front	Safe	Taken	0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Industrial Weed Grow	Chronic Vatra SMG	Taken	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Industrial Weed Grow	Safe	Taken	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Industrial Weed Grow	Vapid Cultivator Sandking	Taken	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/criminal	Leonida Carrier Warehouse	Canis Gunrunner Kamacho	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
+gangs/criminal	Leonida Carrier Warehouse	Crowex Octane Midas	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Leonida Carrier Warehouse	GRX 556 Assault Rifle	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/criminal	Leonida Carrier Warehouse	Office safe	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Mill Station Radar Base	Hostile Super400 Shotgun	Taken	0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Mill Station Radar Base	Locked Safe	Taken	0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Ocean Beach Lab	Locked safe	Taken	0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Ocean Beach Lab	Zodiac Nipper .38 Pistol	Taken	0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Slator Towing Inc	Imponte Bloodbath Phoenix	Taken	0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Slator Towing Inc	Office Safe	Taken	0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Vespucci Mansion	Armory Safe	Taken	0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Vespucci Mansion	Kingpin Heathen Assault Rifle	Taken	0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/criminal	Vespucci Mansion	Progen Royal Ruby Emerus	Taken	0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Walker Farm	Locked Safe	Taken	0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/finalchapter		Biker Hideout	Cleared	0x06f093e8	frontfinalchapterbikerbar	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/finalchapter		Biker Hideout	Discovered (saved flag)	0x06f093e8	frontfinalchapterbikerbar	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/finalchapter		Biker Hideout	Hits	0x06f093e8	frontfinalchapterbikerbar	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/finalchapter		Biker Hideout	Key loot found	0x06f093e8	frontfinalchapterbikerbar	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/finalchapter		Farm Fix Meth Lab	Cleared	0x43cbea22	compoundfinalchaptermethfacility	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/finalchapter		Farm Fix Meth Lab	Discovered (saved flag)	0x43cbea22	compoundfinalchaptermethfacility	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/finalchapter		Farm Fix Meth Lab	Hits	0x43cbea22	compoundfinalchaptermethfacility	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/finalchapter		Farm Fix Meth Lab	Key loot found	0x43cbea22	compoundfinalchaptermethfacility	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/finalchapter		Hog Stars Garage	Cleared	0x9571600d	compoundfinalchaptercarwash	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/finalchapter		Hog Stars Garage	Discovered (saved flag)	0x9571600d	compoundfinalchaptercarwash	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/finalchapter		Hog Stars Garage	Hits	0x9571600d	compoundfinalchaptercarwash	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/finalchapter		Hog Stars Garage	Key loot found	0x9571600d	compoundfinalchaptercarwash	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/finalchapter		Irons Building Supply	Cleared	0x7bdf2ca6	compoundfinalchapterclubhouse	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/finalchapter		Irons Building Supply	Discovered (saved flag)	0x7bdf2ca6	compoundfinalchapterclubhouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/finalchapter		Irons Building Supply	Hits	0x7bdf2ca6	compoundfinalchapterclubhouse	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/finalchapter		Irons Building Supply	Key loot found	0x7bdf2ca6	compoundfinalchapterclubhouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/finalchapter	Biker Hideout	LCC Monarch Avarus	Taken	0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/finalchapter	Biker Hideout	Ride Free H&L .38 Revolver	Taken	0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/finalchapter	Biker Hideout	Rob the safe	Taken	0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/finalchapter	Farm Fix Meth Lab	Office Safe	Taken	0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/finalchapter	Farm Fix Meth Lab	Throttler Verro Shotgun	Taken	0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/finalchapter	Farm Fix Meth Lab	Western Searing Zombie Bobber	Taken	0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/finalchapter	Hog Stars Garage	Bravado Devil's Rope Gauntlet	Taken	0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/finalchapter	Hog Stars Garage	Final Chapter Shortstraw Shotgun	Taken	0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/finalchapter	Hog Stars Garage	Office Safe	Taken	0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/finalchapter	Irons Building Supply	Final Chapter KVGA-12 Shotgun	Taken	0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/finalchapter	Irons Building Supply	Safe	Taken	0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/guardiabrothers		Casa Guardia	Cleared	0x2163727e	compoundguardiabrothersstagingpoint	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/guardiabrothers		Casa Guardia	Discovered (saved flag)	0x2163727e	compoundguardiabrothersstagingpoint	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/guardiabrothers		Casa Guardia	Hits	0x2163727e	compoundguardiabrothersstagingpoint	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/guardiabrothers		Casa Guardia	Key loot found	0x2163727e	compoundguardiabrothersstagingpoint	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/guardiabrothers		Saber Shipping Facility	Cleared	0xae6567c4	compoundguardiabrothersdistributioncenter	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/guardiabrothers		Saber Shipping Facility	Discovered (saved flag)	0xae6567c4	compoundguardiabrothersdistributioncenter	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/guardiabrothers		Saber Shipping Facility	Hits	0xae6567c4	compoundguardiabrothersdistributioncenter	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/guardiabrothers		Saber Shipping Facility	Key loot found	0xae6567c4	compoundguardiabrothersdistributioncenter	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/guardiabrothers		Saber Shipping Yard	Cleared	0xf7cab3c1	compoundguardiabrothersboatyard	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/guardiabrothers		Saber Shipping Yard	Discovered (saved flag)	0xf7cab3c1	compoundguardiabrothersboatyard	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/guardiabrothers		Saber Shipping Yard	Hits	0xf7cab3c1	compoundguardiabrothersboatyard	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/guardiabrothers		Saber Shipping Yard	Key loot found	0xf7cab3c1	compoundguardiabrothersboatyard	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/guardiabrothers	Casa Guardia	Benefactor Nightlight Schafter	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/guardiabrothers	Casa Guardia	Crowex Ambassador	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/guardiabrothers	Casa Guardia	Guardia Brothers FRA Assault Rifle	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
+gangs/guardiabrothers	Casa Guardia	Upstairs Safe	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Facility	B&G Ark Royal Ashore	Taken	0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Facility	Guardia Brothers VF5 SMG	Taken	0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Facility	Office Safe	Taken	0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Yard	Dundreary Cherry Bomb Chino	Taken	0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Yard	Office Safe	Taken	0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Yard	The Guardian ES18 Pistol	Taken	0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/kingfishers		Fishing Shacks	Cleared	0x2e7a0f25	compoundkingfishersfishingshacks	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/kingfishers		Fishing Shacks	Discovered (saved flag)	0x2e7a0f25	compoundkingfishersfishingshacks	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/kingfishers		Fishing Shacks	Hits	0x2e7a0f25	compoundkingfishersfishingshacks	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/kingfishers		Fishing Shacks	Key loot found	0x2e7a0f25	compoundkingfishersfishingshacks	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/kingfishers		Manatee Motel	Cleared	0x0043448f	compoundkingfishersseedymotel	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/kingfishers		Manatee Motel	Discovered (saved flag)	0x0043448f	compoundkingfishersseedymotel	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/kingfishers		Manatee Motel	Hits	0x0043448f	compoundkingfishersseedymotel	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/kingfishers		Manatee Motel	Key loot found	0x0043448f	compoundkingfishersseedymotel	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/kingfishers		Sunrise RV Park	Cleared	0x96c8a5c5	compoundkingfishersbreedingcamp	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/kingfishers		Sunrise RV Park	Discovered (saved flag)	0x96c8a5c5	compoundkingfishersbreedingcamp	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/kingfishers		Sunrise RV Park	Hits	0x96c8a5c5	compoundkingfishersbreedingcamp	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/kingfishers		Sunrise RV Park	Key loot found	0x96c8a5c5	compoundkingfishersbreedingcamp	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/kingfishers	Fishing Shacks	Kingfishers W-22 Small Game Rifle	Taken	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/kingfishers	Manatee Motel	Kingfishers Laird 350 Sniper Rifle	Taken	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/kingfishers	Manatee Motel	Motel Room Safe	Taken	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/kingfishers	Sunrise RV Park	Dock Warehouse Safe	Taken	0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/kingfishers	Sunrise RV Park	Kingfishers Akulus Revolver	Taken	0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/kingfishers	Sunrise RV Park	Office Safe	Taken	0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/koltandassociates		Brooks Boatworks	Cleared	0x56e1500e	compoundkoltandassociatesdocks	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/koltandassociates		Brooks Boatworks	Discovered (saved flag)	0x56e1500e	compoundkoltandassociatesdocks	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/koltandassociates		Brooks Boatworks	Hits	0x56e1500e	compoundkoltandassociatesdocks	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/koltandassociates		Brooks Boatworks	Key loot found	0x56e1500e	compoundkoltandassociatesdocks	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/koltandassociates		June Warehouse	Cleared	0x3953cce8	compoundkoltworkvangarage	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/koltandassociates		June Warehouse	Discovered (saved flag)	0x3953cce8	compoundkoltworkvangarage	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/koltandassociates		June Warehouse	Hits	0x3953cce8	compoundkoltworkvangarage	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/koltandassociates		June Warehouse	Key loot found	0x3953cce8	compoundkoltworkvangarage	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/koltandassociates		Kingpin Bowling	Cleared	0xab25ee93	compoundkoltbowlingalley	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/koltandassociates		Kingpin Bowling	Discovered (saved flag)	0xab25ee93	compoundkoltbowlingalley	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/koltandassociates		Kingpin Bowling	Hits	0xab25ee93	compoundkoltbowlingalley	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/koltandassociates		Kingpin Bowling	Key loot found	0xab25ee93	compoundkoltbowlingalley	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/koltandassociates		La Cascara Motel	Cleared	0xd07a0139	compoundkoltabandonedhotel	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/koltandassociates		La Cascara Motel	Discovered (saved flag)	0xd07a0139	compoundkoltabandonedhotel	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/koltandassociates		La Cascara Motel	Hits	0xd07a0139	compoundkoltabandonedhotel	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/koltandassociates		La Cascara Motel	Key loot found	0xd07a0139	compoundkoltabandonedhotel	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/koltandassociates		Stash House	Cleared	0x4a01380e	compoundkoltstashhouse	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/koltandassociates		Stash House	Discovered (saved flag)	0x4a01380e	compoundkoltstashhouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/koltandassociates		Stash House	Hits	0x4a01380e	compoundkoltstashhouse	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/koltandassociates		Stash House	Key loot found	0x4a01380e	compoundkoltstashhouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/koltandassociates	Brooks Boatworks	Clunker 556 Assault Rifle	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/koltandassociates	Brooks Boatworks	Office Safe	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
+gangs/koltandassociates	Brooks Boatworks	Vapid Smuggler Caracara	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	Brooks Boatworks	Warehouse Safe	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/koltandassociates	June Warehouse	Kolt & Associates Vatra SMG	Taken	0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/koltandassociates	June Warehouse	Safe	Taken	0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	June Warehouse	Vapid Truth & Justice Caracara	Taken	0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/koltandassociates	Kingpin Bowling	Crowex Octane 'Orca'	Taken	0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/koltandassociates	Kingpin Bowling	Gutterball Moreland 850 Shotgun	Taken	0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/koltandassociates	Kingpin Bowling	Office Safe	Taken	0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	La Cascara Motel	Lieutenant Room Safe	Taken	0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/koltandassociates	La Cascara Motel	Scrapper VF5C SMG	Taken	0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/koltandassociates	La Cascara Motel	Vapid Firebug Dominator	Taken	0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	Stash House	Closet Safe	Taken	0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/koltandassociates	Stash House	Kolt & Associates 556 Assault Rifle	Taken	0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/lapolillanegra		Palmer Fishing Warehouse	Cleared	0xdfbba237	compoundlapolillanegrafishwarehouse	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/lapolillanegra		Palmer Fishing Warehouse	Discovered (saved flag)	0xdfbba237	compoundlapolillanegrafishwarehouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/lapolillanegra		Palmer Fishing Warehouse	Hits	0xdfbba237	compoundlapolillanegrafishwarehouse	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/lapolillanegra		Palmer Fishing Warehouse	Key loot found	0xdfbba237	compoundlapolillanegrafishwarehouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/lapolillanegra		Watson Bay Safehouse	Cleared	0x70e97b95	compoundlapolillanegrasafehouse	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/lapolillanegra		Watson Bay Safehouse	Discovered (saved flag)	0x70e97b95	compoundlapolillanegrasafehouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/lapolillanegra		Watson Bay Safehouse	Hits	0x70e97b95	compoundlapolillanegrasafehouse	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/lapolillanegra		Watson Bay Safehouse	Key loot found	0x70e97b95	compoundlapolillanegrasafehouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/lapolillanegra	Palmer Fishing Warehouse	Crowex Octane 'Elite'	Taken	0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/lapolillanegra	Palmer Fishing Warehouse	La Polilla Negra KZ-59 Assault Rifle	Taken	0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/lapolillanegra	Palmer Fishing Warehouse	Safe	Taken	0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/lapolillanegra	Watson Bay Safehouse	B&G Ark Royal Quantum	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/lapolillanegra	Watson Bay Safehouse	Canis Black Moth Kamacho	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/lapolillanegra	Watson Bay Safehouse	La Polilla Negra VF-G1 Assault Rifle	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
+gangs/lapolillanegra	Watson Bay Safehouse	Safe	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/m7		M7 Compound	Cleared	0x8e304ce4	compoundm7junkyard	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/m7		M7 Compound	Discovered (saved flag)	0x8e304ce4	compoundm7junkyard	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/m7		M7 Compound	Hits	0x8e304ce4	compoundm7junkyard	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/m7		M7 Compound	Key loot found	0x8e304ce4	compoundm7junkyard	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/m7		Weed Grow	Cleared	0x2c2805fa	compoundm7weedgrow	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/m7		Weed Grow	Discovered (saved flag)	0x2c2805fa	compoundm7weedgrow	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/m7		Weed Grow	Hits	0x2c2805fa	compoundm7weedgrow	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/m7		Weed Grow	Key loot found	0x2c2805fa	compoundm7weedgrow	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/m7	M7 Compound	Albany Teniente Manana	Taken	0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/m7	M7 Compound	Garage Safe	Taken	0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/m7	M7 Compound	Marabunta Grande KZ-59 Assault Rifle	Taken	0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/m7	Weed Grow	Albany Verdant Buccaneer	Taken	0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/m7	Weed Grow	Marabunta Grande Type 9 SMG	Taken	0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/m7	Weed Grow	Rob the safe	Taken	0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/ptty		Kamar Devon Community Center	Cleared	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/ptty		Kamar Devon Community Center	Discovered (saved flag)	0xcbc14f15	compoundpttyabandonedcommunitycenter	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/ptty		Kamar Devon Community Center	Hits	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/ptty		Kamar Devon Community Center	Key loot found	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/ptty		PTT Youngin$	Cleared	0x4f0275f5	compoundpttyillegalgoodsstore	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/ptty		PTT Youngin$	Discovered (saved flag)	0x4f0275f5	compoundpttyillegalgoodsstore	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/ptty		PTT Youngin$	Hits	0x4f0275f5	compoundpttyillegalgoodsstore	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/ptty		PTT Youngin$	Key loot found	0x4f0275f5	compoundpttyillegalgoodsstore	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/ptty		Southside Trap House	Cleared	0x889f3695	compoundpttyhouselockup	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/ptty		Southside Trap House	Discovered (saved flag)	0x889f3695	compoundpttyhouselockup	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/ptty		Southside Trap House	Hits	0x889f3695	compoundpttyhouselockup	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/ptty		Southside Trap House	Key loot found	0x889f3695	compoundpttyhouselockup	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/ptty	Kamar Devon Community Center	Novak Laurent Argonaut	Taken	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/ptty	Kamar Devon Community Center	PTT Youngin$ K17 Pistol	Taken	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/ptty	PTT Youngin$	Eris Fresh DSG SMG	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/ptty	PTT Youngin$	Large safe	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/ptty	PTT Youngin$	Maibatsu Tropical Manchez	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/ptty	Southside Trap House	B&G Ark Royal Ashore	Taken	0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san		Illegal Sneaker Trade	Cleared	0x8d415898	frontsan4sanrareshoes	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/san4san		Illegal Sneaker Trade	Discovered (saved flag)	0x8d415898	frontsan4sanrareshoes	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/san4san		Illegal Sneaker Trade	Hits	0x8d415898	frontsan4sanrareshoes	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/san4san		Illegal Sneaker Trade	Key loot found	0x8d415898	frontsan4sanrareshoes	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/san4san		JanJak's Garage	Cleared	0x0199cf00	compoundsan4sanimportgarage	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/san4san		JanJak's Garage	Discovered (saved flag)	0x0199cf00	compoundsan4sanimportgarage	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/san4san		JanJak's Garage	Hits	0x0199cf00	compoundsan4sanimportgarage	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/san4san		JanJak's Garage	Key loot found	0x0199cf00	compoundsan4sanimportgarage	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/san4san		La Perle Trap House	Cleared	0x67370147	compoundsan4sandrughouse	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/san4san		La Perle Trap House	Discovered (saved flag)	0x67370147	compoundsan4sandrughouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/san4san		La Perle Trap House	Hits	0x67370147	compoundsan4sandrughouse	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/san4san		La Perle Trap House	Key loot found	0x67370147	compoundsan4sandrughouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/san4san		Parlor Apartments	Cleared	0x0c5eab74	compoundsan4santowerblock	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/san4san		Parlor Apartments	Discovered (saved flag)	0x0c5eab74	compoundsan4santowerblock	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/san4san		Parlor Apartments	Hits	0x0c5eab74	compoundsan4santowerblock	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/san4san		Parlor Apartments	Key loot found	0x0c5eab74	compoundsan4santowerblock	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/san4san		Sound4Sound Studio	Cleared	0xae66d898	compoundsan4sanrecordingstudio	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/san4san		Sound4Sound Studio	Discovered (saved flag)	0xae66d898	compoundsan4sanrecordingstudio	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/san4san		Sound4Sound Studio	Hits	0xae66d898	compoundsan4sanrecordingstudio	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/san4san		Sound4Sound Studio	Key loot found	0xae66d898	compoundsan4sanrecordingstudio	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/san4san	Illegal Sneaker Trade	Locked Safe	Taken	0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	JanJak's Garage	Declasse Pink Gin Tulip	Taken	0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	JanJak's Garage	Garage Safe	Taken	0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/san4san	JanJak's Garage	San4San KZ-59 Assault Rifle	Taken	0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/san4san	La Perle Trap House	Chromium W-10 SMG	Taken	0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/san4san	La Perle Trap House	Pegassi Charred Toros	Taken	0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	Parlor Apartments	Closet Safe	Taken	0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/san4san	Parlor Apartments	San4San Gorse 425 Shotgun	Taken	0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	Sound4Sound Studio	Buckingham Bourbon Windsor	Taken	0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	Sound4Sound Studio	Safe	Taken	0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/san4san	Sound4Sound Studio	San4San K17 Pistol	Taken	0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control

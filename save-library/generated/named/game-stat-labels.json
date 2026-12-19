@@ -1,0 +1,2760 @@
+{
+  "source": "engine/gamelabels.py GAME_LABELS",
+  "note": "One row per on-screen stat. The name sits on the triple, not on a single hash.",
+  "count": 393,
+  "named": 393,
+  "unnamed": 0,
+  "items": [
+    {
+      "base": "ecd8759c",
+      "qualifier": "d52465d7",
+      "owner": "5b5eeffe",
+      "label": "1-STAR WANTED LEVEL FAILURES",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "d52465d7",
+      "owner": "5b5eeffe",
+      "label": "1-STAR WANTED LEVELS EVADED",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "d52465d7",
+      "owner": "25350e5c",
+      "label": "1-STAR WANTED LEVELS EVADED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "d52465d7",
+      "owner": "b3634b85",
+      "label": "1-STAR WANTED LEVELS EVADED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "100% COMPLETION",
+      "grade": "named"
+    },
+    {
+      "base": "ecd8759c",
+      "qualifier": "0655c839",
+      "owner": "5b5eeffe",
+      "label": "2-STAR WANTED LEVEL FAILURES",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "0655c839",
+      "owner": "5b5eeffe",
+      "label": "2-STAR WANTED LEVELS EVADED",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "0655c839",
+      "owner": "25350e5c",
+      "label": "2-STAR WANTED LEVELS EVADED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "0655c839",
+      "owner": "b3634b85",
+      "label": "2-STAR WANTED LEVELS EVADED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "ecd8759c",
+      "qualifier": "b87eac8c",
+      "owner": "5b5eeffe",
+      "label": "3-STAR WANTED LEVEL FAILURES",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "b87eac8c",
+      "owner": "5b5eeffe",
+      "label": "3-STAR WANTED LEVELS EVADED",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "b87eac8c",
+      "owner": "25350e5c",
+      "label": "3-STAR WANTED LEVELS EVADED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "b87eac8c",
+      "owner": "b3634b85",
+      "label": "3-STAR WANTED LEVELS EVADED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "ecd8759c",
+      "qualifier": "7e12b7b1",
+      "owner": "5b5eeffe",
+      "label": "4-STAR WANTED LEVEL FAILURES",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "7e12b7b1",
+      "owner": "5b5eeffe",
+      "label": "4-STAR WANTED LEVELS EVADED",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "7e12b7b1",
+      "owner": "25350e5c",
+      "label": "4-STAR WANTED LEVELS EVADED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "7e12b7b1",
+      "owner": "b3634b85",
+      "label": "4-STAR WANTED LEVELS EVADED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "ecd8759c",
+      "qualifier": "66a188cf",
+      "owner": "5b5eeffe",
+      "label": "5-STAR WANTED LEVEL FAILURES",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "66a188cf",
+      "owner": "5b5eeffe",
+      "label": "5-STAR WANTED LEVELS EVADED",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "66a188cf",
+      "owner": "25350e5c",
+      "label": "5-STAR WANTED LEVELS EVADED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "66a188cf",
+      "owner": "b3634b85",
+      "label": "5-STAR WANTED LEVELS EVADED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "ecd8759c",
+      "qualifier": "e067fc5a",
+      "owner": "5b5eeffe",
+      "label": "6-STAR WANTED LEVEL FAILURES",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "dc517de9",
+      "owner": "5b5eeffe",
+      "label": "ADRENALINE TAKEN",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "4538c3b2",
+      "owner": "5b5eeffe",
+      "label": "AIRCRAFT",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "4538c3b2",
+      "owner": "25350e5c",
+      "label": "AIRCRAFT (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "4538c3b2",
+      "owner": "b3634b85",
+      "label": "AIRCRAFT (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "5534050d",
+      "qualifier": "4538c3b2",
+      "owner": "5b5eeffe",
+      "label": "AIRCRAFT DESTROYED",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "bea7203b",
+      "owner": "5b5eeffe",
+      "label": "AIRGATOR AIRBOAT 09: DISTANCE TRAVELED",
+      "grade": "named"
+    },
+    {
+      "base": "89ed7597",
+      "qualifier": "bea7203b",
+      "owner": "5b5eeffe",
+      "label": "AIRGATOR AIRBOAT 09: TIME DRIVEN",
+      "grade": "named"
+    },
+    {
+      "base": "ea5d9ff6",
+      "qualifier": "bea7203b",
+      "owner": "5b5eeffe",
+      "label": "AIRGATOR AIRBOAT 09: TOP SPEED REACHED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "003bdf3c",
+      "owner": "5b5eeffe",
+      "label": "ALCOHOLIC DRINK",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "003bdf3c",
+      "owner": "25350e5c",
+      "label": "ALCOHOLIC DRINK (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "003bdf3c",
+      "owner": "b3634b85",
+      "label": "ALCOHOLIC DRINK (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "358351b9",
+      "qualifier": "003bdf3c",
+      "owner": "5b5eeffe",
+      "label": "ALCOHOLIC DRINKS CONSUMED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "2edf4afc",
+      "owner": "5b5eeffe",
+      "label": "AMMU-NATION",
+      "grade": "named"
+    },
+    {
+      "base": "7afe7032",
+      "qualifier": "75fa4d0c",
+      "owner": "5b5eeffe",
+      "label": "ANIMALS",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "e759c3f0",
+      "owner": "5b5eeffe",
+      "label": "ANIMALS",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "3a0eb4fd",
+      "owner": "5b5eeffe",
+      "label": "ANIMALS KILLED",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "3a0eb4fd",
+      "owner": "25350e5c",
+      "label": "ANIMALS KILLED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "3a0eb4fd",
+      "owner": "b3634b85",
+      "label": "ANIMALS KILLED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "f11e63c6",
+      "qualifier": "3a0eb4fd",
+      "owner": "5b5eeffe",
+      "label": "ANIMALS SOLD TO BRET | BRET VOGEL: CASH EARNED",
+      "grade": "named"
+    },
+    {
+      "base": "8939ab04",
+      "qualifier": "d96bffe7",
+      "owner": "5b5eeffe",
+      "label": "APPEARANCE RECOGNITION CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "17ae107f",
+      "qualifier": "72e6ef74",
+      "owner": "5b5eeffe",
+      "label": "ARMOR EQUIPPED",
+      "grade": "named"
+    },
+    {
+      "base": "e5cfc0c8",
+      "qualifier": "61747f94",
+      "owner": "5b5eeffe",
+      "label": "ATLANTIC SPANISH MACKEREL: LARGEST CAUGHT",
+      "grade": "named"
+    },
+    {
+      "base": "85715126",
+      "qualifier": "61747f94",
+      "owner": "5b5eeffe",
+      "label": "ATLANTIC SPANISH MACKEREL: TOTAL CAUGHT",
+      "grade": "named"
+    },
+    {
+      "base": "2ca26a52",
+      "qualifier": "41f5c8c8",
+      "owner": "5b5eeffe",
+      "label": "ATVS STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "85209c63",
+      "qualifier": "ff8e60ab",
+      "owner": "5b5eeffe",
+      "label": "BANK JOBS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "ff8e60ab",
+      "owner": "5b5eeffe",
+      "label": "BANK JOBS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "80409109",
+      "owner": "5b5eeffe",
+      "label": "BAR",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "8d127bce",
+      "owner": "5b5eeffe",
+      "label": "BAR & WAITSTAFF TIPS",
+      "grade": "named"
+    },
+    {
+      "base": "7afe7032",
+      "qualifier": "2b12592f",
+      "owner": "5b5eeffe",
+      "label": "BASE MODEL VEHICLES",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "7fdaf325",
+      "owner": "5b5eeffe",
+      "label": "BASE MODEL VEHICLES",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "29e48687",
+      "owner": "5b5eeffe",
+      "label": "BASEBALL BAT: INCAPACITATIONS",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "29e48687",
+      "owner": "5b5eeffe",
+      "label": "BASEBALL BAT: KILLS",
+      "grade": "named"
+    },
+    {
+      "base": "2bacc26b",
+      "qualifier": "29e48687",
+      "owner": "5b5eeffe",
+      "label": "BASEBALL BAT: TIME EQUIPPED",
+      "grade": "named"
+    },
+    {
+      "base": "41f14d28",
+      "qualifier": "57682bab",
+      "owner": "5b5eeffe",
+      "label": "BASKETBALL HOOPS",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "57682bab",
+      "owner": "5b5eeffe",
+      "label": "BASKETBALL HOOPS",
+      "grade": "named"
+    },
+    {
+      "base": "2ca26a52",
+      "qualifier": "9b943939",
+      "owner": "5b5eeffe",
+      "label": "BICYCLES STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "2b5d6907",
+      "qualifier": "ed8353cd",
+      "owner": "5b5eeffe",
+      "label": "BINOCULARS: TIME USED",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "17273549",
+      "owner": "5b5eeffe",
+      "label": "BOTTCHER 015A: DISTANCE TRAVELED",
+      "grade": "named"
+    },
+    {
+      "base": "89ed7597",
+      "qualifier": "17273549",
+      "owner": "5b5eeffe",
+      "label": "BOTTCHER 015A: TIME FLOWN",
+      "grade": "named"
+    },
+    {
+      "base": "ea5d9ff6",
+      "qualifier": "17273549",
+      "owner": "5b5eeffe",
+      "label": "BOTTCHER 015A: TOP SPEED REACHED",
+      "grade": "named"
+    },
+    {
+      "base": "2e2b4701",
+      "qualifier": "3a0eb4fd",
+      "owner": "5b5eeffe",
+      "label": "BRET VOGEL: ANIMALS SOLD",
+      "grade": "named"
+    },
+    {
+      "base": "b842cfe7",
+      "qualifier": "3a0eb4fd",
+      "owner": "5b5eeffe",
+      "label": "BRET VOGEL: SPECIES SOLD",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "a49f352b",
+      "owner": "5b5eeffe",
+      "label": "BRET'S TARGET DECKS | BRET VOGEL: TARGET DECKS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "3eb4e114",
+      "owner": "25350e5c",
+      "label": "BUCKME EARNED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "3eb4e114",
+      "owner": "b3634b85",
+      "label": "BUCKME EARNED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "d0bc4475",
+      "owner": "5b5eeffe",
+      "label": "BUCKME FAMILY SAVINGS ACCOUNT DEPOSITS",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "b0acd115",
+      "owner": "5b5eeffe",
+      "label": "BUCKME FAMILY SAVINGS ACCOUNT INTEREST",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "4538c3b2",
+      "owner": "5b5eeffe",
+      "label": "BY AIRCRAFT",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "8b00064c",
+      "owner": "5b5eeffe",
+      "label": "BY LAND VEHICLE",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "5b5d91fd",
+      "owner": "5b5eeffe",
+      "label": "BY PARACHUTE",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "68ab84b5",
+      "owner": "5b5eeffe",
+      "label": "BY RUNNING",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "5da2a411",
+      "owner": "5b5eeffe",
+      "label": "BY SWIMMING",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "36efdb93",
+      "owner": "5b5eeffe",
+      "label": "BY WALKING",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "001db47a",
+      "owner": "5b5eeffe",
+      "label": "BY WATERCRAFT",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "151fa137",
+      "owner": "25350e5c",
+      "label": "CARDIO LEVELED UP (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "151fa137",
+      "owner": "b3634b85",
+      "label": "CARDIO LEVELED UP (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "eff35cf2",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "CARS JACKED",
+      "grade": "named"
+    },
+    {
+      "base": "2ca26a52",
+      "qualifier": "69697274",
+      "owner": "5b5eeffe",
+      "label": "CARS STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "294bde17",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "CASH REGISTERS ROBBED",
+      "grade": "named"
+    },
+    {
+      "base": "5534050d",
+      "qualifier": "1d793667",
+      "owner": "5b5eeffe",
+      "label": "CCTV FOOTAGE DESTROYED",
+      "grade": "named"
+    },
+    {
+      "base": "a1a4b648",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "CHALLENGES COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "a1a4b648",
+      "owner": "5b5eeffe",
+      "label": "CHALLENGES COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "35884494",
+      "owner": "5b5eeffe",
+      "label": "CIGARETTES SMOKED",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "cf7bbf34",
+      "owner": "5b5eeffe",
+      "label": "CIGARS SMOKED",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "8059c6ef",
+      "owner": "5b5eeffe",
+      "label": "CIVILIANS INCAPACITATED",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "8059c6ef",
+      "owner": "25350e5c",
+      "label": "CIVILIANS INCAPACITATED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "8059c6ef",
+      "owner": "b3634b85",
+      "label": "CIVILIANS INCAPACITATED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "8059c6ef",
+      "owner": "5b5eeffe",
+      "label": "CIVILIANS KILLED",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "8059c6ef",
+      "owner": "25350e5c",
+      "label": "CIVILIANS KILLED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "8059c6ef",
+      "owner": "b3634b85",
+      "label": "CIVILIANS KILLED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "3cc7fbb1",
+      "qualifier": "61cf93d6",
+      "owner": "25350e5c",
+      "label": "CLEAN ROBBERIES (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "3cc7fbb1",
+      "qualifier": "61cf93d6",
+      "owner": "b3634b85",
+      "label": "CLEAN ROBBERIES (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "3cc7fbb1",
+      "qualifier": "61cf93d6",
+      "owner": "5b5eeffe",
+      "label": "CLEAN ROBBERIES COMMITTED",
+      "grade": "named"
+    },
+    {
+      "base": "8939ab04",
+      "qualifier": "c2286f01",
+      "owner": "5b5eeffe",
+      "label": "CLOTHING RECOGNITION CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "3ce8b04e",
+      "owner": "5b5eeffe",
+      "label": "CLOTHING STORE",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "09055145",
+      "owner": "5b5eeffe",
+      "label": "COLLECTIBLE CARD SETS FOUND",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "a8f1106e",
+      "owner": "5b5eeffe",
+      "label": "COLLECTIBLES SOLD",
+      "grade": "named"
+    },
+    {
+      "base": "802e8e07",
+      "qualifier": "19c84ad5",
+      "owner": "5b5eeffe",
+      "label": "CONVENIENCE STORES: CASH STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "85209c63",
+      "qualifier": "19c84ad5",
+      "owner": "5b5eeffe",
+      "label": "CONVENIENCE STORES: LOCATIONS FULLY HIT",
+      "grade": "named"
+    },
+    {
+      "base": "3cc7fbb1",
+      "qualifier": "19c84ad5",
+      "owner": "5b5eeffe",
+      "label": "CONVENIENCE STORES: TOTAL ROBBERIES",
+      "grade": "named"
+    },
+    {
+      "base": "18a68431",
+      "qualifier": "80b814c4",
+      "owner": "5b5eeffe",
+      "label": "COP VEHICLES STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "a49e591c",
+      "owner": "5b5eeffe",
+      "label": "COPS INCAPACITATED",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "a49e591c",
+      "owner": "5b5eeffe",
+      "label": "COPS KILLED",
+      "grade": "named"
+    },
+    {
+      "base": "87217f52",
+      "qualifier": "c06bbbd7",
+      "owner": "5b5eeffe",
+      "label": "CRIMES REPORTED",
+      "grade": "named"
+    },
+    {
+      "base": "87217f52",
+      "qualifier": "c06bbbd7",
+      "owner": "25350e5c",
+      "label": "CRIMES REPORTED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "87217f52",
+      "qualifier": "c06bbbd7",
+      "owner": "b3634b85",
+      "label": "CRIMES REPORTED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "57779727",
+      "owner": "5b5eeffe",
+      "label": "DEATHS BY COMBAT",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "798a1e3b",
+      "owner": "5b5eeffe",
+      "label": "DEATHS BY DROWNING",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "dd91088f",
+      "owner": "5b5eeffe",
+      "label": "DEATHS BY EXPLOSION",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "aa4896aa",
+      "owner": "5b5eeffe",
+      "label": "DEATHS BY FALLING",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "d30a036b",
+      "owner": "5b5eeffe",
+      "label": "DEATHS BY FIRE",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "21fe96e9",
+      "owner": "5b5eeffe",
+      "label": "DEATHS BY TRAFFIC",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "9d96a45a",
+      "owner": "5b5eeffe",
+      "label": "DEATHS WHILE WANTED",
+      "grade": "named"
+    },
+    {
+      "base": "b10e5aad",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "DESTROYED VEHICLES REPAIRED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "8b41af94",
+      "owner": "5b5eeffe",
+      "label": "DISCOVERED STYLES",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "543652ce",
+      "owner": "5b5eeffe",
+      "label": "DRINK",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "543652ce",
+      "owner": "25350e5c",
+      "label": "DRINK (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "543652ce",
+      "owner": "b3634b85",
+      "label": "DRINK (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "358351b9",
+      "qualifier": "543652ce",
+      "owner": "5b5eeffe",
+      "label": "DRINKS CONSUMED",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "0c4f83fa",
+      "owner": "5b5eeffe",
+      "label": "DRIVE-BY KILLS",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "ed95c41d",
+      "owner": "5b5eeffe",
+      "label": "DRONE TIME TRIALS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "6ffa9dd3",
+      "owner": "5b5eeffe",
+      "label": "ENEMIES INCAPACITATED",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "6ffa9dd3",
+      "owner": "5b5eeffe",
+      "label": "ENEMIES KILLED",
+      "grade": "named"
+    },
+    {
+      "base": "cc1794f6",
+      "qualifier": "11ca4541",
+      "owner": "5b5eeffe",
+      "label": "ESCAPED FROM COPS",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "45ee0036",
+      "owner": "5b5eeffe",
+      "label": "EXERCISE",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "45ee0036",
+      "owner": "25350e5c",
+      "label": "EXERCISE (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "45ee0036",
+      "owner": "b3634b85",
+      "label": "EXERCISE (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "16544603",
+      "owner": "5b5eeffe",
+      "label": "FAST FOOD, CAFES & TAKEOUT",
+      "grade": "named"
+    },
+    {
+      "base": "85715126",
+      "qualifier": "612920b7",
+      "owner": "5b5eeffe",
+      "label": "FISHING: FISH CAUGHT",
+      "grade": "named"
+    },
+    {
+      "base": "692ff164",
+      "qualifier": "612920b7",
+      "owner": "5b5eeffe",
+      "label": "FISHING: FISH LOST",
+      "grade": "named"
+    },
+    {
+      "base": "051410db",
+      "qualifier": "612920b7",
+      "owner": "5b5eeffe",
+      "label": "FISHING: LARGEST FISH CAUGHT",
+      "grade": "named"
+    },
+    {
+      "base": "e5cfc0c8",
+      "qualifier": "612920b7",
+      "owner": "5b5eeffe",
+      "label": "FISHING: LARGEST FISH WEIGHT",
+      "grade": "named"
+    },
+    {
+      "base": "6b8c17a2",
+      "qualifier": "612920b7",
+      "owner": "5b5eeffe",
+      "label": "FISHING: SPECIES CAUGHT",
+      "grade": "named"
+    },
+    {
+      "base": "9eee75df",
+      "qualifier": "82ace2d4",
+      "owner": "5b5eeffe",
+      "label": "FLASH GRENADE: ACCURACY",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "82ace2d4",
+      "owner": "5b5eeffe",
+      "label": "FLASH GRENADE: KILLS",
+      "grade": "named"
+    },
+    {
+      "base": "2bacc26b",
+      "qualifier": "82ace2d4",
+      "owner": "5b5eeffe",
+      "label": "FLASH GRENADE: TIME EQUIPPED",
+      "grade": "named"
+    },
+    {
+      "base": "53f5b035",
+      "qualifier": "e391e9e5",
+      "owner": "5b5eeffe",
+      "label": "FOCUS BUFFS",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "e391e9e5",
+      "owner": "25350e5c",
+      "label": "FOCUS LEVELED UP (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "e391e9e5",
+      "owner": "b3634b85",
+      "label": "FOCUS LEVELED UP (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "def0d42f",
+      "qualifier": "e391e9e5",
+      "owner": "5b5eeffe",
+      "label": "FOCUS OVERPOWERS",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "a34b1939",
+      "owner": "5b5eeffe",
+      "label": "FOOD",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "a34b1939",
+      "owner": "25350e5c",
+      "label": "FOOD (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "a34b1939",
+      "owner": "b3634b85",
+      "label": "FOOD (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "358351b9",
+      "qualifier": "a34b1939",
+      "owner": "5b5eeffe",
+      "label": "FOOD EATEN",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "ee19a961",
+      "owner": "5b5eeffe",
+      "label": "FOUND IN WORLD",
+      "grade": "named"
+    },
+    {
+      "base": "66c83505",
+      "qualifier": "336165a1",
+      "owner": "5b5eeffe",
+      "label": "GANG OPERATIONS CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "336165a1",
+      "owner": "5b5eeffe",
+      "label": "GANG OPERATIONS CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "5ed90554",
+      "qualifier": "336165a1",
+      "owner": "a305bf01",
+      "label": "GANG OPERATIONS HIT TOGETHER",
+      "grade": "named"
+    },
+    {
+      "base": "c11dbddf",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "GARAGES OWNED",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "f29e8ad2",
+      "owner": "5b5eeffe",
+      "label": "GAS & RECHARGES",
+      "grade": "named"
+    },
+    {
+      "base": "0a5c48b6",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "GYM EXERCISES COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "0a5c48b6",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "GYM EXERCISES COMPLETED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "0a5c48b6",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "GYM EXERCISES COMPLETED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "2becc89c",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "GYM MEMBERSHIPS PURCHASED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "6cd8740f",
+      "owner": "5b5eeffe",
+      "label": "HAIRSTYLIST",
+      "grade": "named"
+    },
+    {
+      "base": "53f5b035",
+      "qualifier": "d94afe36",
+      "owner": "5b5eeffe",
+      "label": "HEALTH BUFFS",
+      "grade": "named"
+    },
+    {
+      "base": "def0d42f",
+      "qualifier": "d94afe36",
+      "owner": "5b5eeffe",
+      "label": "HEALTH OVERPOWERS",
+      "grade": "named"
+    },
+    {
+      "base": "6464101c",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "HEAT AREAS CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "2ca26a52",
+      "qualifier": "d3f50e77",
+      "owner": "5b5eeffe",
+      "label": "HELICOPTERS STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "21fe96e9",
+      "owner": "5b5eeffe",
+      "label": "HIT & RUN KILLS",
+      "grade": "named"
+    },
+    {
+      "base": "647a7788",
+      "qualifier": "5d32a699",
+      "owner": "5b5eeffe",
+      "label": "HIT 'N' RUN VC: CASH WON",
+      "grade": "named"
+    },
+    {
+      "base": "4e653980",
+      "qualifier": "5d32a699",
+      "owner": "5b5eeffe",
+      "label": "HIT 'N' RUN VC: RACES LOST",
+      "grade": "named"
+    },
+    {
+      "base": "2984a514",
+      "qualifier": "5d32a699",
+      "owner": "5b5eeffe",
+      "label": "HIT 'N' RUN VC: RACES WON",
+      "grade": "named"
+    },
+    {
+      "base": "793dfa4a",
+      "qualifier": "5d32a699",
+      "owner": "5b5eeffe",
+      "label": "HIT 'N' RUN VC: TOTAL RACES ENTERED",
+      "grade": "named"
+    },
+    {
+      "base": "6df10691",
+      "qualifier": "5d32a699",
+      "owner": "5b5eeffe",
+      "label": "HIT 'N' RUN VC: UNIQUE RACES ENTERED",
+      "grade": "named"
+    },
+    {
+      "base": "d70bb3fc",
+      "qualifier": "5d32a699",
+      "owner": "5b5eeffe",
+      "label": "HIT 'N' RUN VC: UNIQUE RACES WON",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "3c364b57",
+      "owner": "5b5eeffe",
+      "label": "HOTEL STAFF TIPS",
+      "grade": "named"
+    },
+    {
+      "base": "1ac5ed92",
+      "qualifier": "9858a1a4",
+      "owner": "5b5eeffe",
+      "label": "IMPOUNDED STASH BAG VALUE LOST",
+      "grade": "named"
+    },
+    {
+      "base": "055577d5",
+      "qualifier": "9858a1a4",
+      "owner": "5b5eeffe",
+      "label": "IMPOUNDED STASH BAG VALUE RECOVERED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "d0bc4475",
+      "owner": "25350e5c",
+      "label": "INVESTMENTS MADE (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "d0bc4475",
+      "owner": "b3634b85",
+      "label": "INVESTMENTS MADE (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "830d57d1",
+      "owner": "5b5eeffe",
+      "label": "JEWELRY FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "830d57d1",
+      "owner": "5b5eeffe",
+      "label": "JEWELRY FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "830d57d1",
+      "owner": "25350e5c",
+      "label": "JEWELRY FENCED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "830d57d1",
+      "owner": "b3634b85",
+      "label": "JEWELRY FENCED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "cc1794f6",
+      "qualifier": "933d5fd7",
+      "owner": "5b5eeffe",
+      "label": "K9 UNITS EVADED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "064b814a",
+      "owner": "5b5eeffe",
+      "label": "KENTON SETS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "24f4b38d",
+      "qualifier": "6a41b3e8",
+      "owner": "5b5eeffe",
+      "label": "KEYS CLONED",
+      "grade": "named"
+    },
+    {
+      "base": "39e665be",
+      "qualifier": "7f850cc4",
+      "owner": "5b5eeffe",
+      "label": "KINGFISHERS: ENCOUNTERS",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "7f850cc4",
+      "owner": "5b5eeffe",
+      "label": "KINGFISHERS: MEMBERS KILLED",
+      "grade": "named"
+    },
+    {
+      "base": "dc6cb343",
+      "qualifier": "7f850cc4",
+      "owner": "5b5eeffe",
+      "label": "KINGFISHERS: OPERATION GOODS STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "66c83505",
+      "qualifier": "7f850cc4",
+      "owner": "5b5eeffe",
+      "label": "KINGFISHERS: OPERATIONS CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "da2d2c14",
+      "qualifier": "7f850cc4",
+      "owner": "5b5eeffe",
+      "label": "KINGFISHERS: OPERATIONS DISCOVERED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "8b00064c",
+      "owner": "5b5eeffe",
+      "label": "LAND VEHICLE",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "8b00064c",
+      "owner": "25350e5c",
+      "label": "LAND VEHICLE (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "8b00064c",
+      "owner": "b3634b85",
+      "label": "LAND VEHICLE (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "5534050d",
+      "qualifier": "8b00064c",
+      "owner": "5b5eeffe",
+      "label": "LAND VEHICLES DESTROYED",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "11ca4541",
+      "owner": "25350e5c",
+      "label": "LAW ENFORCEMENT INCAPACITATED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "11ca4541",
+      "owner": "b3634b85",
+      "label": "LAW ENFORCEMENT INCAPACITATED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "11ca4541",
+      "owner": "25350e5c",
+      "label": "LAW ENFORCEMENT KILLED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "11ca4541",
+      "owner": "b3634b85",
+      "label": "LAW ENFORCEMENT KILLED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "79f58149",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "LOCKBOXES ROBBED",
+      "grade": "named"
+    },
+    {
+      "base": "a34c03a5",
+      "qualifier": "e067fc5a",
+      "owner": "5b5eeffe",
+      "label": "LONGEST TIME WITH 6-STAR WANTED LEVEL",
+      "grade": "named"
+    },
+    {
+      "base": "a34c03a5",
+      "qualifier": "df3407b5",
+      "owner": "5b5eeffe",
+      "label": "LONGEST WANTED DURATION",
+      "grade": "named"
+    },
+    {
+      "base": "a34c03a5",
+      "qualifier": "df3407b5",
+      "owner": "25350e5c",
+      "label": "LONGEST WANTED DURATION (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "a34c03a5",
+      "qualifier": "df3407b5",
+      "owner": "b3634b85",
+      "label": "LONGEST WANTED DURATION (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "1ac5ed92",
+      "qualifier": "91f9a755",
+      "owner": "5b5eeffe",
+      "label": "LOST ON ARREST",
+      "grade": "named"
+    },
+    {
+      "base": "1ac5ed92",
+      "qualifier": "37a41bb6",
+      "owner": "5b5eeffe",
+      "label": "LOST ON DEATH",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "c74b1db9",
+      "owner": "5b5eeffe",
+      "label": "MADE FROM LOOTING",
+      "grade": "named"
+    },
+    {
+      "base": "a4c912f9",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "MADE FROM MUGGINGS",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "a224761e",
+      "owner": "5b5eeffe",
+      "label": "MAGAZINES, BOOKS & COMICS FOUND",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "f2100f6e",
+      "owner": "5b5eeffe",
+      "label": "MARKED BILLS FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "f2100f6e",
+      "owner": "5b5eeffe",
+      "label": "MARKED BILLS FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "f2100f6e",
+      "owner": "25350e5c",
+      "label": "MARKED BILLS FENCED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "f2100f6e",
+      "owner": "b3634b85",
+      "label": "MARKED BILLS FENCED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "17ae107f",
+      "qualifier": "7505ef42",
+      "owner": "5b5eeffe",
+      "label": "MASKS EQUIPPED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "e07dddc2",
+      "owner": "5b5eeffe",
+      "label": "MEDITATION SPOTS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "e07dddc2",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "MEDITATION SPOTS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "75e82aea",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "MEDITATIONS",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "ad7b8c13",
+      "owner": "5b5eeffe",
+      "label": "MILITARY INCAPACITATED",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "ad7b8c13",
+      "owner": "5b5eeffe",
+      "label": "MILITARY KILLED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "ef2d00a2",
+      "owner": "5b5eeffe",
+      "label": "MINI GOLF LOCATIONS PLAYED",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "e7c56e9c",
+      "owner": "5b5eeffe",
+      "label": "MISC SPENDING",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "5c8bc9a8",
+      "owner": "5b5eeffe",
+      "label": "MOD SHOP",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "MONEY EARNED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "MONEY EARNED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "8870468e",
+      "owner": "25350e5c",
+      "label": "MOST COMMON HEALTH STATE (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "8870468e",
+      "owner": "b3634b85",
+      "label": "MOST COMMON HEALTH STATE (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "2ca26a52",
+      "qualifier": "e77840dc",
+      "owner": "5b5eeffe",
+      "label": "MOTORCYCLES STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "986f9d9b",
+      "owner": "5b5eeffe",
+      "label": "NARCOTICS FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "986f9d9b",
+      "owner": "5b5eeffe",
+      "label": "NARCOTICS FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "986f9d9b",
+      "owner": "25350e5c",
+      "label": "NARCOTICS FENCED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "986f9d9b",
+      "owner": "b3634b85",
+      "label": "NARCOTICS FENCED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "98787966",
+      "owner": "5b5eeffe",
+      "label": "NOOSE AGENTS INCAPACITATED",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "98787966",
+      "owner": "5b5eeffe",
+      "label": "NOOSE AGENTS KILLED",
+      "grade": "named"
+    },
+    {
+      "base": "2494118a",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "OPTIONAL TASKS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "dd245b9c",
+      "owner": "5b5eeffe",
+      "label": "OVERALL VEHICLE",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "dd245b9c",
+      "owner": "25350e5c",
+      "label": "OVERALL VEHICLE (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "dd245b9c",
+      "owner": "b3634b85",
+      "label": "OVERALL VEHICLE (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "84c98ecb",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "OWNED VEHICLES DESTROYED",
+      "grade": "named"
+    },
+    {
+      "base": "8939ab04",
+      "qualifier": "0a19a19f",
+      "owner": "5b5eeffe",
+      "label": "PARTNER RECOGNITION CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "85209c63",
+      "qualifier": "394a10cc",
+      "owner": "5b5eeffe",
+      "label": "PAYDAY LOAN JOBS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "394a10cc",
+      "owner": "5b5eeffe",
+      "label": "PAYDAY LOAN JOBS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "2ca26a52",
+      "qualifier": "198530f1",
+      "owner": "5b5eeffe",
+      "label": "PLANES STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "da956bab",
+      "owner": "5b5eeffe",
+      "label": "POOL OPPONENTS DEFEATED",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "1a10b2a1",
+      "owner": "5b5eeffe",
+      "label": "PUBLIC TRANSPORT PAID FOR",
+      "grade": "named"
+    },
+    {
+      "base": "348d8fa4",
+      "qualifier": "1a10b2a1",
+      "owner": "5b5eeffe",
+      "label": "PUBLIC TRANSPORT TAKEN",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "785b43aa",
+      "owner": "5b5eeffe",
+      "label": "RACE CHALLENGE GOLD MEDALS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "07b3c2bf",
+      "owner": "5b5eeffe",
+      "label": "ROAD TOLLS PAID",
+      "grade": "named"
+    },
+    {
+      "base": "3cc7fbb1",
+      "qualifier": "dbe4bf79",
+      "owner": "25350e5c",
+      "label": "ROBBERIES COMMITTED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "3cc7fbb1",
+      "qualifier": "dbe4bf79",
+      "owner": "b3634b85",
+      "label": "ROBBERIES COMMITTED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "3cc7fbb1",
+      "qualifier": "dbe4bf79",
+      "owner": "a305bf01",
+      "label": "ROBBERIES TOGETHER",
+      "grade": "named"
+    },
+    {
+      "base": "cc1c74f4",
+      "qualifier": "00000000",
+      "owner": "a510dffc",
+      "label": "RODGERS RANCH & SHOOTING RANGE: MEDALS",
+      "grade": "named"
+    },
+    {
+      "base": "b39d03a1",
+      "qualifier": "00000000",
+      "owner": "a510dffc",
+      "label": "RODGERS RANCH & SHOOTING RANGE: RANGES UNLOCKED",
+      "grade": "named"
+    },
+    {
+      "base": "bac2b791",
+      "qualifier": "00000000",
+      "owner": "a510dffc",
+      "label": "RODGERS RANCH & SHOOTING RANGE: SHOTS FIRED",
+      "grade": "named"
+    },
+    {
+      "base": "fcf37417",
+      "qualifier": "00000000",
+      "owner": "a510dffc",
+      "label": "RODGERS RANCH & SHOOTING RANGE: TIME AT RANGE",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "a9698a9f",
+      "owner": "5b5eeffe",
+      "label": "ROOM SERVICE PAID FOR",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "7352bf49",
+      "owner": "5b5eeffe",
+      "label": "RUGGER RHODE: DISTANCE TRAVELED",
+      "grade": "named"
+    },
+    {
+      "base": "89ed7597",
+      "qualifier": "7352bf49",
+      "owner": "5b5eeffe",
+      "label": "RUGGER RHODE: TIME DRIVEN",
+      "grade": "named"
+    },
+    {
+      "base": "ea5d9ff6",
+      "qualifier": "7352bf49",
+      "owner": "5b5eeffe",
+      "label": "RUGGER RHODE: TOP SPEED REACHED",
+      "grade": "named"
+    },
+    {
+      "base": "348d8fa4",
+      "qualifier": "57c2e5f7",
+      "owner": "5b5eeffe",
+      "label": "RYDEME TRIPS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "57c2e5f7",
+      "owner": "5b5eeffe",
+      "label": "RYDEME TRIPS PAID FOR",
+      "grade": "named"
+    },
+    {
+      "base": "555be214",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "SAFES ROBBED",
+      "grade": "named"
+    },
+    {
+      "base": "3568f5fe",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "SHOOTING RANGE GOLD MEDALS",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "3568f5fe",
+      "owner": "5b5eeffe",
+      "label": "SHOOTING RANGE GOLD MEDALS",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "125b4637",
+      "owner": "5b5eeffe",
+      "label": "SHOTS FIRED",
+      "grade": "named"
+    },
+    {
+      "base": "85209c63",
+      "qualifier": "03db1ca3",
+      "owner": "5b5eeffe",
+      "label": "SMASH 'N' GRABS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "03db1ca3",
+      "owner": "5b5eeffe",
+      "label": "SMASH 'N' GRABS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "75e82aea",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "SOLO MEDITATIONS (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "75e82aea",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "SOLO MEDITATIONS (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "7a51a424",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON ACTIVITIES",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "7d6ba517",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON ALCOHOL",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "125b4637",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON AMMO",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "82463c37",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON ATTRACTION TICKETS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "72e6ef74",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON BODY ARMOR",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "d244e9cb",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON CLOTHING",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "543652ce",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON DRINKS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "b6ac7163",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON EXPLOSIVES",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "a3855b81",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON FAST FOOD",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "a34b1939",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON FOOD",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "e6657b17",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON GARAGES",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "f7df3bd4",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON GRILLZ",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "864b03ae",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON HAIR & FACIAL HAIR",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "53a1ec2c",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON MAKEUP",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "c52b5a8b",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON MELEE WEAPONS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "0980b953",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON NAIL SERVICES",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "5b5d91fd",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON PARACHUTES",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "1b2ae76c",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON PIERCINGS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "dbdb757b",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON SNACKS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "cbaaacff",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON TATTOOS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "09235861",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON VEHICLE MODS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "12e74b83",
+      "owner": "5b5eeffe",
+      "label": "SPENT ON ZOMBIX",
+      "grade": "named"
+    },
+    {
+      "base": "53f5b035",
+      "qualifier": "650f93d8",
+      "owner": "5b5eeffe",
+      "label": "STAMINA BUFFS",
+      "grade": "named"
+    },
+    {
+      "base": "def0d42f",
+      "qualifier": "650f93d8",
+      "owner": "5b5eeffe",
+      "label": "STAMINA OVERPOWERS",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "7f85cc27",
+      "owner": "5b5eeffe",
+      "label": "STANDARD ISSUE WEAPONS",
+      "grade": "named"
+    },
+    {
+      "base": "9afe26cc",
+      "qualifier": "dd245b9c",
+      "owner": "5b5eeffe",
+      "label": "STANDOUT VEHICLES FOUND",
+      "grade": "named"
+    },
+    {
+      "base": "1ac5ed92",
+      "qualifier": "9858a1a4",
+      "owner": "25350e5c",
+      "label": "STASH BAG VALUE LOST (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "1ac5ed92",
+      "qualifier": "9858a1a4",
+      "owner": "b3634b85",
+      "label": "STASH BAG VALUE LOST (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "53f5b035",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "STATS BUFFED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "53f5b035",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "STATS BUFFED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "def0d42f",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "STATS OVERPOWERED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "def0d42f",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "STATS OVERPOWERED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "e13e7922",
+      "owner": "5b5eeffe",
+      "label": "STEALTH TAKEDOWNS",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "e13e7922",
+      "owner": "25350e5c",
+      "label": "STEALTH TAKEDOWNS (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "e13e7922",
+      "owner": "b3634b85",
+      "label": "STEALTH TAKEDOWNS (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "85209c63",
+      "qualifier": "9fd5c77f",
+      "owner": "5b5eeffe",
+      "label": "STICK UPS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "9fd5c77f",
+      "owner": "5b5eeffe",
+      "label": "STICK UPS FULLY COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "ae6e9c22",
+      "owner": "5b5eeffe",
+      "label": "STORY COMPLETION",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "ba36579a",
+      "owner": "25350e5c",
+      "label": "STRENGTH LEVELED UP (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "ba36579a",
+      "owner": "b3634b85",
+      "label": "STRENGTH LEVELED UP (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "f3c2e93b",
+      "qualifier": "3cd8dd9f",
+      "owner": "5b5eeffe",
+      "label": "STUNT JUMPS: CHALLENGES COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "44c9b543",
+      "qualifier": "3cd8dd9f",
+      "owner": "5b5eeffe",
+      "label": "STUNT JUMPS: COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "725ce4e1",
+      "qualifier": "3cd8dd9f",
+      "owner": "5b5eeffe",
+      "label": "STUNT JUMPS: DISCOVERED",
+      "grade": "named"
+    },
+    {
+      "base": "44c9b543",
+      "qualifier": "0a1a8fe7",
+      "owner": "5b5eeffe",
+      "label": "STUNTS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "0a1a8fe7",
+      "owner": "5b5eeffe",
+      "label": "STUNTS COMPLETED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "af53ded1",
+      "owner": "5b5eeffe",
+      "label": "TASK REWARDS",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "540d4f03",
+      "owner": "5b5eeffe",
+      "label": "TATTOO PARLOR",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "08dcb100",
+      "owner": "5b5eeffe",
+      "label": "TAXI RIDES PAID FOR",
+      "grade": "named"
+    },
+    {
+      "base": "348d8fa4",
+      "qualifier": "08dcb100",
+      "owner": "5b5eeffe",
+      "label": "TAXIS TAKEN",
+      "grade": "named"
+    },
+    {
+      "base": "fcf37417",
+      "qualifier": "1c857fcb",
+      "owner": "5b5eeffe",
+      "label": "TIME HOLDING HANDS",
+      "grade": "named"
+    },
+    {
+      "base": "42cf676b",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "TIME IN COMBAT (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "42cf676b",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "TIME IN COMBAT (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "fcf37417",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "TIME PLAYED",
+      "grade": "named"
+    },
+    {
+      "base": "fcf37417",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "TIME PLAYED AS JASON | TIME PLAYED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "fcf37417",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "TIME PLAYED AS LUCIA | TIME PLAYED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "fcf37417",
+      "qualifier": "00000000",
+      "owner": "99b6b6dc",
+      "label": "TIME PLAYED TOGETHER",
+      "grade": "named"
+    },
+    {
+      "base": "4c54d4c8",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "TIME SPENT IN HEAT AREAS",
+      "grade": "named"
+    },
+    {
+      "base": "4771a1ee",
+      "qualifier": "e067fc5a",
+      "owner": "5b5eeffe",
+      "label": "TIME SPENT WITH A 6-STAR WANTED LEVEL",
+      "grade": "named"
+    },
+    {
+      "base": "f0be0038",
+      "qualifier": "d52465d7",
+      "owner": "5b5eeffe",
+      "label": "TIMES WANTED",
+      "grade": "named"
+    },
+    {
+      "base": "f0be0038",
+      "qualifier": "d52465d7",
+      "owner": "25350e5c",
+      "label": "TIMES WANTED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "f0be0038",
+      "qualifier": "d52465d7",
+      "owner": "b3634b85",
+      "label": "TIMES WANTED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "9c0e774c",
+      "owner": "25350e5c",
+      "label": "TIMES WEIGHT GAINED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "6a2101ee",
+      "qualifier": "9c0e774c",
+      "owner": "b3634b85",
+      "label": "TIMES WEIGHT GAINED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "bc5bfe69",
+      "qualifier": "9c0e774c",
+      "owner": "25350e5c",
+      "label": "TIMES WEIGHT LOST (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "bc5bfe69",
+      "qualifier": "9c0e774c",
+      "owner": "b3634b85",
+      "label": "TIMES WEIGHT LOST (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "0787d01e",
+      "owner": "5b5eeffe",
+      "label": "TIPS PAID",
+      "grade": "named"
+    },
+    {
+      "base": "aca35019",
+      "qualifier": "00000000",
+      "owner": "25350e5c",
+      "label": "TOTAL ACCURACY (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "aca35019",
+      "qualifier": "00000000",
+      "owner": "b3634b85",
+      "label": "TOTAL ACCURACY (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "91f9a755",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "TOTAL ARRESTS",
+      "grade": "named"
+    },
+    {
+      "base": "1ac5ed92",
+      "qualifier": "3eb4e114",
+      "owner": "5b5eeffe",
+      "label": "TOTAL BUCKME FUNDS LOST",
+      "grade": "named"
+    },
+    {
+      "base": "c17af4b3",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "TOTAL DEATHS",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "TOTAL EARNED",
+      "grade": "named"
+    },
+    {
+      "base": "1ac5ed92",
+      "qualifier": "a20abac2",
+      "owner": "5b5eeffe",
+      "label": "TOTAL POCKET CASH LOST",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "c347b104",
+      "owner": "5b5eeffe",
+      "label": "TOTAL ROBBERY TAKE",
+      "grade": "named"
+    },
+    {
+      "base": "348d8fa4",
+      "qualifier": "eef65fe1",
+      "owner": "5b5eeffe",
+      "label": "TOTAL VEHICLES REGISTERED",
+      "grade": "named"
+    },
+    {
+      "base": "f0be0038",
+      "qualifier": "df3407b5",
+      "owner": "25350e5c",
+      "label": "TOTAL WANTED STARS (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "f0be0038",
+      "qualifier": "df3407b5",
+      "owner": "b3634b85",
+      "label": "TOTAL WANTED STARS (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "f0be0038",
+      "qualifier": "df3407b5",
+      "owner": "5b5eeffe",
+      "label": "TOTAL WANTED STARS GAINED",
+      "grade": "named"
+    },
+    {
+      "base": "d27ac355",
+      "qualifier": "a2663418",
+      "owner": "5b5eeffe",
+      "label": "UNDERWATER",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "3c1ff692",
+      "owner": "5b5eeffe",
+      "label": "UNDERWATER DISCOVERIES FOUND | UNDERWATER DISCOVERIES: DISCOVERIES MADE",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "d70bb3fc",
+      "owner": "5b5eeffe",
+      "label": "UNIQUE RACES WON",
+      "grade": "named"
+    },
+    {
+      "base": "d70bb3fc",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "UNIQUE RACES WON",
+      "grade": "named"
+    },
+    {
+      "base": "9afe26cc",
+      "qualifier": "e68a4a98",
+      "owner": "5b5eeffe",
+      "label": "UNIQUE WEAPON VARIANTS FOUND",
+      "grade": "named"
+    },
+    {
+      "base": "8939ab04",
+      "qualifier": "45835226",
+      "owner": "5b5eeffe",
+      "label": "UNKNOWN SUSPECT STATUS REGAINED",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "57bdaca7",
+      "owner": "5b5eeffe",
+      "label": "VAPES USED",
+      "grade": "named"
+    },
+    {
+      "base": "06907d0c",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "VAULTS HIT",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "7aee1fa5",
+      "owner": "5b5eeffe",
+      "label": "VAULTS HIT",
+      "grade": "named"
+    },
+    {
+      "base": "a3fcc411",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "VAULTS ROBBED",
+      "grade": "named"
+    },
+    {
+      "base": "8939ab04",
+      "qualifier": "dd245b9c",
+      "owner": "5b5eeffe",
+      "label": "VEHICLE RECOGNITION CLEARED",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "da9f6448",
+      "owner": "5b5eeffe",
+      "label": "VEHICLE RECOVERY COSTS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "eef65fe1",
+      "owner": "5b5eeffe",
+      "label": "VEHICLE REGISTRATION COSTS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "eaa1daf8",
+      "owner": "5b5eeffe",
+      "label": "VEHICLE REPAIR AND MAINTENANCE COSTS",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "45d2d4c4",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "45d2d4c4",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES FENCED",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "45d2d4c4",
+      "owner": "25350e5c",
+      "label": "VEHICLES FENCED (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "d5188146",
+      "qualifier": "45d2d4c4",
+      "owner": "b3634b85",
+      "label": "VEHICLES FENCED (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "2a038a8b",
+      "qualifier": "dd245b9c",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES HOTWIRED",
+      "grade": "named"
+    },
+    {
+      "base": "58418031",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES IMPOUNDED",
+      "grade": "named"
+    },
+    {
+      "base": "b8c33c74",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES INCAPACITATED",
+      "grade": "named"
+    },
+    {
+      "base": "348d8fa4",
+      "qualifier": "b6bbefd4",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES RECHARGED",
+      "grade": "named"
+    },
+    {
+      "base": "348d8fa4",
+      "qualifier": "f29e8ad2",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES REFUELED",
+      "grade": "named"
+    },
+    {
+      "base": "348d8fa4",
+      "qualifier": "2c71251f",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES RENTED",
+      "grade": "named"
+    },
+    {
+      "base": "5ebb4b3c",
+      "qualifier": "00000000",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES RESPRAYED AT PAY 'N' SPRAYS",
+      "grade": "named"
+    },
+    {
+      "base": "18a68431",
+      "qualifier": "dd245b9c",
+      "owner": "25350e5c",
+      "label": "VEHICLES STOLEN (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "18a68431",
+      "qualifier": "dd245b9c",
+      "owner": "b3634b85",
+      "label": "VEHICLES STOLEN (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "24f4b38d",
+      "qualifier": "4cea18f5",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES STOLEN BY BREAKING IN",
+      "grade": "named"
+    },
+    {
+      "base": "24f4b38d",
+      "qualifier": "c2fd74e5",
+      "owner": "5b5eeffe",
+      "label": "VEHICLES STOLEN WITH SLIM JIM",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "e92206e3",
+      "owner": "5b5eeffe",
+      "label": "VIDEO GAMES PLAYED",
+      "grade": "named"
+    },
+    {
+      "base": "cc1794f6",
+      "qualifier": "4538c3b2",
+      "owner": "5b5eeffe",
+      "label": "WANTED EVADED IN AIRCRAFT",
+      "grade": "named"
+    },
+    {
+      "base": "cc1794f6",
+      "qualifier": "8b00064c",
+      "owner": "5b5eeffe",
+      "label": "WANTED EVADED IN LAND VEHICLE",
+      "grade": "named"
+    },
+    {
+      "base": "cc1794f6",
+      "qualifier": "001db47a",
+      "owner": "5b5eeffe",
+      "label": "WANTED EVADED IN WATERCRAFT",
+      "grade": "named"
+    },
+    {
+      "base": "cc1794f6",
+      "qualifier": "f5a638b9",
+      "owner": "5b5eeffe",
+      "label": "WANTED EVADED ON FOOT",
+      "grade": "named"
+    },
+    {
+      "base": "60d17e5d",
+      "qualifier": "df3407b5",
+      "owner": "5b5eeffe",
+      "label": "WANTED STARS LOST",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "001db47a",
+      "owner": "5b5eeffe",
+      "label": "WATERCRAFT",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "001db47a",
+      "owner": "25350e5c",
+      "label": "WATERCRAFT (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "001db47a",
+      "owner": "b3634b85",
+      "label": "WATERCRAFT (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "5534050d",
+      "qualifier": "001db47a",
+      "owner": "5b5eeffe",
+      "label": "WATERCRAFT DESTROYED",
+      "grade": "named"
+    },
+    {
+      "base": "2ca26a52",
+      "qualifier": "6910f770",
+      "owner": "5b5eeffe",
+      "label": "WATERCRAFT STOLEN",
+      "grade": "named"
+    },
+    {
+      "base": "d3526971",
+      "qualifier": "3854e2d1",
+      "owner": "5b5eeffe",
+      "label": "WAiNK LOCATIONS SCANNED",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "e68a4a98",
+      "owner": "5b5eeffe",
+      "label": "WEAPON",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "e68a4a98",
+      "owner": "25350e5c",
+      "label": "WEAPON (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "875b5e28",
+      "qualifier": "e68a4a98",
+      "owner": "b3634b85",
+      "label": "WEAPON (Lucia)",
+      "grade": "named"
+    },
+    {
+      "base": "993c7b64",
+      "qualifier": "812c088e",
+      "owner": "5b5eeffe",
+      "label": "WEAPON INCAPACITATIONS",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "812c088e",
+      "owner": "5b5eeffe",
+      "label": "WEAPON KILLS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "6c6d502c",
+      "owner": "5b5eeffe",
+      "label": "WEAPON MODS",
+      "grade": "named"
+    },
+    {
+      "base": "9752184e",
+      "qualifier": "1ce5644c",
+      "owner": "5b5eeffe",
+      "label": "WEAPONIZED VEHICLE KILLS",
+      "grade": "named"
+    },
+    {
+      "base": "f5f071e8",
+      "qualifier": "803e392c",
+      "owner": "5b5eeffe",
+      "label": "WEAPONS",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "d93d54af",
+      "owner": "5b5eeffe",
+      "label": "WEED SMOKED",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "12e74b83",
+      "owner": "5b5eeffe",
+      "label": "ZOMBIX TAKEN",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "12e74b83",
+      "owner": "25350e5c",
+      "label": "ZOMBIX TAKEN (Jason)",
+      "grade": "named"
+    },
+    {
+      "base": "0213173c",
+      "qualifier": "12e74b83",
+      "owner": "b3634b85",
+      "label": "ZOMBIX TAKEN (Lucia)",
+      "grade": "named"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Racing and race challenges",
+  "entry": "sections/racing/README.md",
+  "files": [
+    "sections/racing/records.md",
+    "sections/racing/RACE-CHALLENGES-VERIFIED.tsv",
+    "sections/racing/races-fields.tsv",
+    "sections/racing/trials-fields.tsv",
+    "generated/race-rewards.tsv",
+    "generated/contentpools-race-range-map.json",
+    "generated/named/race-challenges.json",
+    "generated/race-groups-map.json",
+    "sections/racing/race_results.py.txt"
+  ]
+}

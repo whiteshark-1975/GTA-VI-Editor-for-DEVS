@@ -1,0 +1,58 @@
+{
+  "note": "World totals vs checklist 'of' thresholds. Checklist lines in 07-completion-lines.md. Cross-checked against public walkthrough completion pages (Dec 2026).",
+  "checklist_unlock": "100% menu only after main story ending; returns to Protective Custody Ch5",
+  "main_missions": 94,
+  "lines": {
+    "optionaltasks": {"of": 100, "world_note": "optional missions map icons"},
+    "gangs": {"of": 39},
+    "bankjobs": {"of": 22},
+    "paydayloans": {"of": 7},
+    "smashngrabs": {"of": 34, "repeatable_stores": true},
+    "stickups": {"of": 50},
+    "narcotics": {"of": 100000, "unit": "USD_fenced"},
+    "jewelry": {"of": 100000, "unit": "USD_fenced"},
+    "markedbills": {"of": 250000, "unit": "USD_fenced"},
+    "vaults": {"of": 8},
+    "vehiclesfenced": {"of": 200000, "unit": "USD_fenced"},
+    "kenton": {"of": 5, "world_sets": 7},
+    "cardsets": {"of": 15, "world_sets": 18},
+    "waink": {"of": 100},
+    "underwater": {"of": 33},
+    "magazines": {"of": 30},
+    "meditation": {"of": 15, "named_spots_listed_publicly": 10, "note": "checklist of=15; public spot list may be incomplete"},
+    "flamingos": {"of": 100, "world_total": 125},
+    "playlists": {"of": 2, "example": "The Vault Radio via WAiNK poster"},
+    "styles": {"of": 70},
+    "races": {"of": 30, "groups_named": ["Hit 'n' Run VC", "Thrillbilly Mud Club", "Gellhorn", "others"]},
+    "racechallenges": {"of": 10},
+    "shootingranges": {"of": 42, "venues_named": ["Griffin Range (Balsero)", "Rodgers Ranch (Port Gellhorn)"]},
+    "videogames": {"of": 4, "names": ["Street Trash III", "Time Jackers Rewind", "Tenebrae Lux", "Bang For Your Buck"]},
+    "pool": {"of": 5, "world_opponents": 7},
+    "minigolf": {"of": 2, "world_courses": 3, "names": ["King Gator Adventure Golf", "Frontier Adventure Golf", "Dino Golf Challenge"]},
+    "hoops": {"of": 90},
+    "drones": {"of": 42, "venues": 14, "brand": "Top Fun"},
+    "stunts": {"of": 300},
+    "challenges": {"of": 70, "world_total": 80, "categories": 8},
+    "bret": {"of": 15, "unlock_mission": "Veteran Hunted after Coffee Break (Ch2)", "location": "Dawson Dam, Lummox County"},
+    "vehicles": {"of": 200},
+    "weapons": {"of": 50},
+    "animals": {"of": 100}
+  },
+  "range_gold_rewards": {
+    "Rodgers Ranch all gold": "Nightmare KZ-59",
+    "Griffin Range all gold": "Pocketblast DSG",
+    "Gear Up + all ranges gold": "M306 TMR"
+  },
+  "street_racing_unlock": "Dealer's Choice (Ch3) → Hit 'n' Run VC group chat",
+  "1010_murals": {
+    "count": 5,
+    "unlock": "Dealer's Choice (Ch3) → Snapmatic Discovery post NEW 1010xGROTTI COLLAB",
+    "names": [
+      "Privatized Pain Socialized Gains",
+      "You Signed the Terms and Conditions",
+      "Loophole Architecture",
+      "Extraction Service",
+      "Compliance Theater"
+    ]
+  }
+}

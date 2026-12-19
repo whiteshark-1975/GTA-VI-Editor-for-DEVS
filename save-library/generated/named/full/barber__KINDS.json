@@ -1,0 +1,18 @@
+{
+  "source": "engine/barber.py KINDS",
+  "count": 2,
+  "data": {
+    "lucia": [
+      "style",
+      "colour",
+      "brows",
+      "lashes"
+    ],
+    "jason": [
+      "style",
+      "colour",
+      "beard",
+      "beardColour"
+    ]
+  }
+}

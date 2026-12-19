@@ -1,0 +1,83 @@
+{
+  "module": "encounters",
+  "consts": {
+    "DUMPSTER": 977476081,
+    "FAMILIES": {
+      "977476081": [
+        "dumpsterped",
+        "Dumpster Lawyer",
+        "xbox"
+      ]
+    },
+    "FEATURE": "encounters",
+    "K_ATTRACT": "$0x781a1d67",
+    "K_CAT": "$0x3e37b632",
+    "K_ENGAGE": "$0xda3b659a",
+    "K_EXHAUST": "$0x144f6d73",
+    "K_EXPIRE": "$0x3fe7456c",
+    "K_FC": "$0x4eaa5ba8",
+    "K_FE": "$0x4355c489",
+    "K_NAMES": "$0x126c38b0",
+    "K_VAR": "$0x2db5fcdb",
+    "NEVER": 4294967295,
+    "SEC": 1956511655
+  },
+  "sample_live": {
+    "feature": "encounters",
+    "families": [
+      {
+        "id": "3a4319f1",
+        "script": "dumpsterped",
+        "name": "Dumpster Lawyer",
+        "tested": "xbox",
+        "records": 4,
+        "never": 4,
+        "timed": 0,
+        "free": 0,
+        "canReset": true,
+        "rows": [
+          {
+            "index": 188,
+            "variation": 1,
+            "category": 2,
+            "expires": 4294967295,
+            "state": "never"
+          },
+          {
+            "index": 376,
+            "variation": 0,
+            "category": 2,
+            "expires": 4294967295,
+            "state": "never"
+          },
+          {
+            "index": 384,
+            "variation": 1,
+            "category": 1,
+            "expires": 4294967295,
+            "state": "never"
+          },
+          {
+            "index": 449,
+            "variation": 0,
+            "category": 1,
+            "expires": 4294967295,
+            "state": "never"
+          }
+        ],
+        "engagement": {
+          "attract": 3,
+          "engage": 2,
+          "exhaust": 2
+        }
+      }
+    ],
+    "records": 478,
+    "others": {
+      "families": 215,
+      "records": 474,
+      "never": 386
+    },
+    "risk": "experimental"
+  }
+}

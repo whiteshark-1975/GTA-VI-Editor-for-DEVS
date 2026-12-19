@@ -1,0 +1,125 @@
+{
+  "source": "activities2.RACE_CHALLENGES and in-game map order. Hashes checked with featurelib.h.",
+  "count": 13,
+  "named": 13,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "5d16f293",
+      "internal": "waningsandsmx",
+      "label": "Waning Sands - Motocross Stunt Run",
+      "grade": "named",
+      "field": "bestscore",
+      "unit": "points",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "4f1f599e",
+      "internal": "hamletbackyardbmx",
+      "label": "Hamlet - BMX Stunt Run",
+      "grade": "named",
+      "field": "bestscore",
+      "unit": "points",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "e656ded1",
+      "internal": "mountkalagadownhillmtb",
+      "label": "Mount Kalaga - Cycling Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "1dcf1743",
+      "internal": "mudclubairtime",
+      "label": "Thrillbilly Mud Club - Air Time Stunt Run",
+      "grade": "named",
+      "field": "bestscore",
+      "unit": "points",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "51fbd5e3",
+      "internal": "mudclubswamprun",
+      "label": "Thrillbilly Mud Club - Swamp Run Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": false
+    },
+    {
+      "hash": "db9cc39d",
+      "internal": "mudclubhillclimb",
+      "label": "Thrillbilly Mud Club - Hill Climb Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "9caae678",
+      "internal": "mudclubmxambienttimetrial",
+      "label": "Thrillbilly Mud Club - Dirt Track Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "5f1c728d",
+      "internal": "mudclubmudovalambienttimetrial",
+      "label": "Thrillbilly Mud Club - Oval Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "90bfb16a",
+      "internal": "mudclubdragstrip",
+      "label": "Thrillbilly Mud Club - Drag Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "751cc590",
+      "internal": "hamletambienttimetrial",
+      "label": "Boone Speedway - Speedway Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "f1ce4060",
+      "internal": "gellhornracewayambienttimetrial",
+      "label": "Gellhorn Raceway - Raceway Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "ac802adf",
+      "internal": "gellhornracewaydragstrip",
+      "label": "Gellhorn Raceway - Dragway Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    },
+    {
+      "hash": "83bc934e",
+      "internal": "ambrosiaambienttimetrial",
+      "label": "Ambrosia Raceway - Raceway Trial",
+      "grade": "named",
+      "field": "besttime",
+      "unit": "ms",
+      "mapScreenChecked": true
+    }
+  ]
+}

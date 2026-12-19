@@ -1,0 +1,24 @@
+{
+  "module": "gungear",
+  "feature": "gungear",
+  "consts": {
+    "CAMO_SLOT": "06ff21b4",
+    "CHARACTERS": {
+      "count": 2
+    },
+    "F": "$0x63b44f39",
+    "FEATURE": "gungear",
+    "M32": "ffffffff",
+    "NAME": {
+      "count": 2
+    },
+    "NTH": {
+      "count": 2
+    },
+    "SEC": "d3f59a5e"
+  },
+  "sample_live_keys": [
+    "lucia",
+    "jason"
+  ]
+}

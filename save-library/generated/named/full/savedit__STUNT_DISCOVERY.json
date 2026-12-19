@@ -1,0 +1,10 @@
+{
+  "source": "engine/savedit.py STUNT_DISCOVERY",
+  "count": 4,
+  "data": {
+    "jumps": 129342613,
+    "base": 3968081461,
+    "bridges": 254129218,
+    "knife": 3368126063
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "group": 6,
+  "phase": 1,
+  "status": "partial observation, needs review",
+  "source": "Gone Fishing SARC0003, 2026-12-16 04:40:42, zero active scans",
+  "baseline_sha256": "1ed7bf7bba2ef0d6b4136f278349a31a74c6d75c4e5f02320cebefa90a70fdb4",
+  "test_sha256": "2adc62e5265fdb0088acedc6f72cd62d41997c20eea1e16047a230221554df34",
+  "scan_hashes_in_round_order": [
+    "0x5a9c11d8",
+    "0x90557d4a",
+    "0x7ec3da27",
+    "0xa5722783",
+    "0x2338a30a",
+    "0x120800a9",
+    "0x47d26c3d",
+    "0x365cc952",
+    "0xcb68f474",
+    "0xad6cb894"
+  ],
+  "observed_locations_by_checklist_id": {
+    "021": "St. Lucia Lighthouse",
+    "040": "Lovers Lookout",
+    "046": "Deserted Home",
+    "067": "Mother Rushwood",
+    "071": "Chariot to Valhalla",
+    "075": "Monument Of Leonida",
+    "084": "Fatal Incursion Plaque",
+    "086": "TriAngler Sculpture"
+  },
+  "individual_pairs": [],
+  "unaccounted_count": 2,
+  "notes": "Eight visible. Prerequisite dependency possible but unverified. Retest all ten against a later story baseline with the same scan setup. No specific hash singled out."
+}

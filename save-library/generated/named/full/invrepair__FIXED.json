@@ -1,0 +1,9 @@
+{
+  "source": "engine/invrepair.py FIXED",
+  "count": 3,
+  "data": [
+    "duplicate_rows",
+    "items_listed_twice",
+    "parent_dangling"
+  ]
+}

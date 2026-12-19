@@ -1,0 +1,154 @@
+"""Index the companion website's original photos by section and unambiguous title."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import unicodedata
+from collections import defaultdict
+
+BASE = Path(__file__).resolve().parent
+INDEX = BASE / "item-photos.json"
+PHOTOS = json.loads(INDEX.read_text(encoding="utf8")) if INDEX.exists() else {}
+CATEGORIES = {
+    "vehicles": "vehicles", "wildlife": "animals", "equipment": "equipment", "characters": "contacts",
+    "robberies": "robberies", "activities": "activities", "story-missions": "story-recap",
+    "standard-issue": "weapons", "unique-weapons": "variants", "collectible-cards": "cards",
+}
+TEAMS = ("Flamingos", "Narcos", "Manatees", "Club Futbol", "Swingers", "Penetrators", "Wrath",
+         "Corkers", "Panic", "Pounders", "BY Wrestling", "Hooker", "Delights", "JOH", "N1N",
+         "Ratface", "Am Hero", "Eduni")
+
+
+def slug(text):
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub("[^a-z0-9]", "", text.lower())
+
+
+def photo_key(domain, tab, row):
+    if (domain == "vehicles" and tab == "standouts") or row.get("editGroup") == "Wyman's Cars":
+        return "standouts/" + slug(row["label"])
+    if row.get("inferred") or row.get("unverified") or "Record " in row.get("description", ""):
+        return None
+    if tab == "variants":
+        domain = "variants"
+    if domain in ("collections", "stats") and row.get("editGroup") in TEAMS:
+        domain = "cards/" + row["editGroup"]
+    return domain + "/" + slug(row["label"])
+
+
+def decorate(domain, tab, rows, photos=None):
+    photos = PHOTOS if photos is None else photos
+    for row in rows:
+        key = photo_key(domain, tab, row)
+        if key in photos:
+            row["photo"] = photos[key]
+        if row.get("detailRows"):
+            decorate(domain, tab, row["detailRows"], photos)
+
+
+def catalog(root):
+    matches = defaultdict(set)
+    for folder, domain in CATEGORIES.items():
+        doc = json.loads((root / "data" / (folder + ".json")).read_text(encoding="utf-8-sig"))
+        files = defaultdict(list)
+        for path in (root / "images/items" / folder).iterdir():
+            if path.suffix.lower() not in (".webp", ".png", ".jpg", ".jpeg", ".avif") or not path.is_file():
+                continue
+            if re.search(r"-[2-9]$|-location$", path.stem):
+                continue
+            stem = path.stem.removesuffix("-1")
+            files[slug(stem)].append(path)
+            if folder == "activities" and stem.startswith("stunt-jump-") and path.stem.endswith("-1"):
+                matches["activities/" + slug(stem[11:])].add(path)
+        for i, group in enumerate(doc["categories"]):
+            if folder == "vehicles" and group["name"].startswith("Not in"):
+                continue
+            namespace = "standouts" if folder == "vehicles" and group["name"].startswith("Standouts") else domain
+            if folder == "collectible-cards":
+                team = TEAMS[i]
+                if slug(team) not in slug(group["name"]) and team not in ("Club Futbol", "BY Wrestling", "JOH", "N1N", "Am Hero", "Eduni"):
+                    raise ValueError(group["name"])
+                namespace += "/" + team
+            for item in group["items"]:
+                if folder == "robberies" and item["id"].startswith(("vault-", "fence-")):
+                    continue
+                title = item["name"].split(" (Griffin")[0].split(" (Rodgers")[0]
+                if folder == "wildlife":
+                    title = {"American Red Fox": "Red Fox",
+                             "Leonida Cottonmouth": "Leonida Cottonmouth Snake",
+                             "White River Otter": "North American White River Otter",
+                             "Gulf Coast Sheep": "Gulf Coast Ewe",
+                             "Chimpanzee": "Western Chimpanzee"}.get(title, title)
+                if folder == "activities":
+                    title = title.removeprefix("Top Fun Drones – ")
+                    title = {"Gellhorn Dragway Trial": "Gellhorn drag strip", "Mud Club Drag Trial": "Mud Club drag strip",
+                             "Kalaga Cycling Trial": "Mount Kalaga downhill"}.get(title, title)
+                    title = title.removesuffix(" Trial").removesuffix(" Stunt Run")
+                if folder == "characters":
+                    title = {"Donnie": "Donnie Carter", "Dunk": "Dunk Porter", "Kenton": "Kenton Rees",
+                             "Moses": "Moses Watkins", "Pilot Pete": "Pete Wozniak", "Randy": "Randy Kozlov",
+                             "Tyrone": "Tyrone Russo", "Yasmani": "Yasmani Cabrera"}.get(title, title)
+                if folder == "collectible-cards" and team == "Flamingos":
+                    title = title.removesuffix(" (White)")
+                if namespace == "standouts":
+                    title = {"venturas-blvd-elegy-90": "Venturas Blvd Elegy",
+                             "brimstone-golfer-so": "Brimstone Golfer",
+                             "truth-and-justice-caracara": "Truth & Justice Caracara"}.get(item["id"], item["id"])
+                key = namespace + "/" + slug(title)
+                candidates = files.get(slug(item["id"]), [])
+                if len(candidates) > 1:
+                    candidates = [p for p in candidates if p.stem.endswith("-1")]
+                if not candidates:
+                    candidates = files.get(slug(title), [])
+                matches[key].update(candidates)
+    return {k: next(iter(v)) for k, v in matches.items() if len(v) == 1}
+
+
+def build(root):
+    import editor
+    from server import DEFAULT_SOURCE
+    candidates = catalog(root)
+    folder = editor.create_work_dir(BASE / "work", DEFAULT_SOURCE)
+    folder.mkdir(exist_ok=False)
+    selected = {}
+    out = BASE / "static" / "photos"
+    out.mkdir(exist_ok=True)
+    try:
+        instance = editor.SaveEditor(DEFAULT_SOURCE, folder)
+        for d in instance.domains():
+            if d["id"] in ("stats", "advanced", "gangs", "cheats", "challenges"):
+                continue
+            for tab in d["subnav"] or [dict(id="", section=d["sections"][0])]:
+                page = instance.fields(tab["section"], domain=d["id"], subnav=tab["id"], limit=500)
+                rows = page["fields"] + page["menu"]
+                for row in rows + [c for r in rows for c in r.get("detailRows", [])]:
+                    key = photo_key(d["id"], tab["id"], row)
+                    # Preserve supplemental portraits when the website has only a map or no image.
+                    if d["id"] == "animals" and key and key not in candidates:
+                        local = PHOTOS.get(key, "")
+                        if local.startswith("/photos/") and (BASE / "static" / local[1:]).is_file():
+                            selected[key] = local
+                        else:
+                            raise ValueError(f"Missing animal portrait: {row['label']}")
+                        continue
+                    if key not in candidates or key in selected:
+                        continue
+                    src = candidates[key]
+                    digest = hashlib.sha256(src.read_bytes()).hexdigest()[:20]
+                    target = out / (digest + src.suffix.lower())
+                    if not target.exists():
+                        shutil.copyfile(src, target)
+                    if target.read_bytes() != src.read_bytes():
+                        raise ValueError(src)
+                    selected[key] = "/photos/" + target.name
+        INDEX.write_text(json.dumps(selected, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf8")
+        from collections import Counter
+        print(Counter(k.split("/")[0] for k in selected))
+    finally:
+        shutil.rmtree(folder)
+
+
+if __name__ == "__main__":
+    import sys
+    build(Path(sys.argv[1]))

@@ -1,0 +1,17 @@
+{
+  "source": "engine/collectibles2.py MAGAZINE_TOPICS",
+  "count": 11,
+  "data": [
+    "cars",
+    "conspiracy",
+    "fishing",
+    "fitness",
+    "guns",
+    "prepper",
+    "superrich",
+    "wealth",
+    "maleporno",
+    "femaleporno",
+    "spanishgossip"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "WAiNK and underwater discoveries",
+  "entry": "sections/waink/README.md",
+  "files": [
+    "sections/waink/records.md",
+    "generated/waink-r10-crosswalk.tsv",
+    "generated/scan146-session-20261216-192958.tsv",
+    "generated/waink-exploration-33.tsv",
+    "generated/waink-progress-labels.tsv",
+    "generated/waink-save-garage-108.tsv",
+    "generated/waink-test-manifests.tsv",
+    "generated/scan146-indexed.json",
+    "generated/waink-named-locations.json",
+    "generated/waink-phase1-group-01.json",
+    "generated/waink-phase1-group-02.json",
+    "generated/waink-phase1-group-06.json",
+    "generated/waink-r02-observations.json",
+    "generated/waink-tracker-r10.json",
+    "sections/waink/scan_records.py.txt"
+  ]
+}

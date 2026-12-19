@@ -1,0 +1,238 @@
+{
+  "source": "engine/garagemods.py SLOTS",
+  "count": 58,
+  "data": [
+    [
+      "bumper_f",
+      "Front bumper"
+    ],
+    [
+      "bumper_r",
+      "Rear bumper"
+    ],
+    [
+      "splitter",
+      "Splitter"
+    ],
+    [
+      "skirts",
+      "Side skirts"
+    ],
+    [
+      "skirt_splitter",
+      "Skirt splitter"
+    ],
+    [
+      "spoiler",
+      "Spoiler"
+    ],
+    [
+      "roof_spoiler",
+      "Roof spoiler"
+    ],
+    [
+      "diffuser",
+      "Diffuser"
+    ],
+    [
+      "bonnet",
+      "Hood"
+    ],
+    [
+      "intakes",
+      "Intakes"
+    ],
+    [
+      "exhaust",
+      "Exhaust"
+    ],
+    [
+      "grill",
+      "Grille"
+    ],
+    [
+      "bullbars",
+      "Bull bar"
+    ],
+    [
+      "skidplate",
+      "Skid plate"
+    ],
+    [
+      "snorkel",
+      "Snorkel"
+    ],
+    [
+      "wings",
+      "Wings"
+    ],
+    [
+      "wing_mirrors",
+      "Mirrors"
+    ],
+    [
+      "roof",
+      "Roof"
+    ],
+    [
+      "roof_attachments",
+      "Roof rack"
+    ],
+    [
+      "roof_accessories",
+      "Roof accessories"
+    ],
+    [
+      "lights_roof",
+      "Roof lights"
+    ],
+    [
+      "aerials",
+      "Aerial"
+    ],
+    [
+      "aerial_mounts",
+      "Aerial mount"
+    ],
+    [
+      "towing",
+      "Towing"
+    ],
+    [
+      "truckbed_accessories",
+      "Truck bed"
+    ],
+    [
+      "rims",
+      "Rims"
+    ],
+    [
+      "wheel_rim_size",
+      "Wheel size"
+    ],
+    [
+      "livery",
+      "Livery"
+    ],
+    [
+      "plate_front_rear",
+      "Plate design"
+    ],
+    [
+      "plate_base",
+      "Plate frame"
+    ],
+    [
+      "plate_position",
+      "Plate position"
+    ],
+    [
+      "respray_ext_bumper_f",
+      "Front bumper finish"
+    ],
+    [
+      "respray_ext_bumper_r",
+      "Rear bumper finish"
+    ],
+    [
+      "respray_ext_bonnet",
+      "Hood finish"
+    ],
+    [
+      "respray_ext_mirrors",
+      "Mirror finish"
+    ],
+    [
+      "respray_ext_trim1",
+      "Trim finish"
+    ],
+    [
+      "respray_ext_roof",
+      "Roof finish"
+    ],
+    [
+      "respray_ext_spoiler_body",
+      "Spoiler finish"
+    ],
+    [
+      "respray_ext_bedliner",
+      "Truck bed liner"
+    ],
+    [
+      "respray_eng_exh_tips",
+      "Exhaust tip finish"
+    ],
+    [
+      "respray_int_stitching",
+      "Interior stitching"
+    ],
+    [
+      "respray_wheel_brake_caliper",
+      "Brake calipers"
+    ],
+    [
+      "light_tint_front",
+      "Headlight tint"
+    ],
+    [
+      "exhaust_vfx",
+      "Exhaust flames"
+    ],
+    [
+      "engine",
+      "Engine"
+    ],
+    [
+      "transmission",
+      "Transmission"
+    ],
+    [
+      "boost",
+      "Boost"
+    ],
+    [
+      "bumper_f_canards",
+      "Canards"
+    ],
+    [
+      "roof_scoops",
+      "Roof scoop"
+    ],
+    [
+      "sidesteps",
+      "Side steps"
+    ],
+    [
+      "induction",
+      "Induction"
+    ],
+    [
+      "bonnet_catches",
+      "Hood catches"
+    ],
+    [
+      "interior_rollcage",
+      "Roll cage"
+    ],
+    [
+      "steering",
+      "Steering wheel"
+    ],
+    [
+      "seats",
+      "Seats"
+    ],
+    [
+      "interior_shifter_head",
+      "Shifter"
+    ],
+    [
+      "plaques",
+      "Interior plaque"
+    ],
+    [
+      "tyres_sidewall_sticker",
+      "Tyre lettering"
+    ]
+  ]
+}

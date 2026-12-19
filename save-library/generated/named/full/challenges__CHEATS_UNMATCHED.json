@@ -1,0 +1,121 @@
+{
+  "source": "engine/challenges.py CHEATS_UNMATCHED",
+  "count": 23,
+  "data": [
+    [
+      null,
+      "Spawns a Vapid Stanier G2 Taxi.",
+      "Complete 5 sports challenges."
+    ],
+    [
+      null,
+      "Spawns a Brimstone Golfer.",
+      "Complete all sports challenges."
+    ],
+    [
+      null,
+      "Spawns an Interstate Ambulance.",
+      "Discover the Interstate Ambulance in the Progress menu."
+    ],
+    [
+      null,
+      "Spawns an MTL Pumper.",
+      "Discover the MTL Pumper in the Progress menu."
+    ],
+    [
+      null,
+      "Spawns an HVY Bulldozer.",
+      "Discover the HVY Bulldozer in the Progress menu."
+    ],
+    [
+      null,
+      "Spawns an Inflatable Flamingo.",
+      "Destroy 50 cocaine flamingos."
+    ],
+    [
+      "Parachute",
+      "Adds a parachute to your loadout.",
+      "Complete 50 skydives or base jumps from 91.5 meters or higher."
+    ],
+    [
+      "All Explosive Weapons",
+      "Adds all explosive weapons to your loadout with full ammo.",
+      "Throw 100 grenades."
+    ],
+    [
+      "Exploding Bottles",
+      "All bottles explode when damaged.",
+      "Throw 100 molotovs."
+    ],
+    [
+      "Max Ammo",
+      "Fills all ammo to maximum.",
+      "Win 25 bronze medals or higher at shooting ranges."
+    ],
+    [
+      "Infinite Ammo",
+      "Ammo never runs out.",
+      "Win 25 silver medals or higher at shooting ranges."
+    ],
+    [
+      "No Reload",
+      "Ammo never runs out with no need to reload.",
+      "Win 25 gold medals at shooting ranges."
+    ],
+    [
+      "Repair Vehicle",
+      "Fully repairs your current vehicle.",
+      "Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club, and Boone Speedway."
+    ],
+    [
+      "Move Time Forward",
+      "Moves the time of day forward.",
+      "Find 10 collectible watches."
+    ],
+    [
+      "Pause Time of Day",
+      "Pauses the current time of day.",
+      "Find 20 collectible watches."
+    ],
+    [
+      "Cycle Weather",
+      "Adjusts the weather conditions.",
+      "Reveal the entire map."
+    ],
+    [
+      "Pixel Art",
+      "Applies a pixelated filter.",
+      "Make $250,000 selling collectibles."
+    ],
+    [
+      "Neon Jungle",
+      "Applies neon highlights to the world.",
+      "Discover all 16 Girlypop Vehicles."
+    ],
+    [
+      "Yesteryear",
+      "Applies a black & white CRT TV filter.",
+      "Discover the Ridgway."
+    ],
+    [
+      "Migraine",
+      "Applies a blurred, distorted filter.",
+      "Survive 6 minutes with a 6-star wanted level."
+    ],
+    [
+      "Bubblegum",
+      "Turns the world purple and yellow with sparkling highlights.",
+      "Find all 24 collectible cards for the Vice City Flamingos."
+    ],
+    [
+      "Powdered Sugar",
+      "Turns the world white with sparkling highlights.",
+      "Scan all space debris with WAiNK."
+    ],
+    [
+      "Cataclysm",
+      "Fills the world with murky smoke.",
+      "Discover Martha's Vamos in the Progress menu."
+    ]
+  ]
+}

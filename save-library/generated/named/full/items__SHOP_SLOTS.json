@@ -1,0 +1,15 @@
+{
+  "source": "engine/items.py SHOP_SLOTS",
+  "count": 9,
+  "data": {
+    "68146fbf": "hair",
+    "c428c925": "hair",
+    "d1845892": "makeup",
+    "908ce235": "nail_polish",
+    "6d815602": "toenail_polish",
+    "6c67c3c3": "grillz",
+    "1eeeb258": "hair",
+    "104ddb0a": "hair",
+    "da736954": "hair"
+  }
+}

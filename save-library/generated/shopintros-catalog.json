@@ -1,0 +1,23 @@
+{
+  "module": "shopintros",
+  "feature": "shopIntros",
+  "consts": {
+    "FEATURE": "shopIntros",
+    "INNER": "$0x45a134ec",
+    "K_INTROS": "$0x0328bf05",
+    "K_SEEN": "$0x36671760",
+    "K_SHOP": "$0x94c33bd6",
+    "SCRIPT": "$0x24d043f2",
+    "SEC": "7459c1a4",
+    "SHOPS": {
+      "count": 13
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "shops",
+    "seen",
+    "missing",
+    "risk"
+  ]
+}

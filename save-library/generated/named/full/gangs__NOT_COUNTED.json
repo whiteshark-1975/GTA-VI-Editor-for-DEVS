@@ -1,0 +1,26 @@
+{
+  "source": "engine/gangs.py NOT_COUNTED",
+  "count": 5,
+  "data": {
+    "compoundkingfishersstilthouse": [
+      "Kingfishers Stilt House",
+      "Not one of the 39: no description in the game text, probably cut."
+    ],
+    "e6902700": [
+      "Unnamed location",
+      "Not one of the 39: no name in the game text."
+    ],
+    "compoundpttyillegalgoodsstore": [
+      "Illegal Goods Store",
+      "Not one of the 39: Ultimate Edition bonus, not needed for 100%."
+    ],
+    "bankdruthers": [
+      "Bank (Druthers)",
+      "Not a gang operation."
+    ],
+    "bankfleecavcia": [
+      "Bank (Fleeca VCIA)",
+      "Not a gang operation."
+    ]
+  }
+}

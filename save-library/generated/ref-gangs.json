@@ -1,0 +1,20 @@
+{
+  "source": "notes/reference/gangs.md",
+  "count": 2,
+  "named": 2,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "e6902700",
+      "internal": "",
+      "label": "compound",
+      "grade": "Unnamed location"
+    },
+    {
+      "hash": "7fc09fac",
+      "internal": "criminal",
+      "label": "front",
+      "grade": "Barbershop Drugs (front)"
+    }
+  ]
+}

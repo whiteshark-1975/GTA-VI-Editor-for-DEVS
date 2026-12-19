@@ -1,0 +1,797 @@
+{
+  "count": 99,
+  "items": [
+    {
+      "hash": "01b42dd9",
+      "label": [
+        "assault_rifle",
+        "Compact Assault Rifle",
+        "Kozlov Hind Assault Rifle"
+      ]
+    },
+    {
+      "hash": "0208ac5f",
+      "label": [
+        "melee",
+        "",
+        "Driver"
+      ]
+    },
+    {
+      "hash": "027df103",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "13a8dc79",
+      "label": [
+        "sniper_rifle",
+        "Sporting Sniper Rifle",
+        "Laird 350 Sniper"
+      ]
+    },
+    {
+      "hash": "1cdd313e",
+      "label": [
+        "assault_rifle",
+        "Bullpup Rifle",
+        "Heathen Assault Rifle"
+      ]
+    },
+    {
+      "hash": "1d1eabbb",
+      "label": [
+        "melee",
+        "",
+        "Putter"
+      ]
+    },
+    {
+      "hash": "1f1a340c",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "1fef3cbd",
+      "label": [
+        "launcher",
+        "Rocket Launcher",
+        "H-AT Launcher"
+      ]
+    },
+    {
+      "hash": "218cbd7d",
+      "label": [
+        "shotgun",
+        "Semi-Auto Stubby Shotgun",
+        "Girardi Verro Shotgun"
+      ]
+    },
+    {
+      "hash": "241c85a2",
+      "label": [
+        "smg",
+        "Micro SMG",
+        "W-10 SMG"
+      ]
+    },
+    {
+      "hash": "25dcbacc",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "25eae03c",
+      "label": [
+        "thrown",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "298d4e30",
+      "label": [
+        "assault_rifle",
+        "Carbine Rifle",
+        "Duke 556 Assault Rifle"
+      ]
+    },
+    {
+      "hash": "29e48687",
+      "label": [
+        "melee",
+        "",
+        "Baseball Bat"
+      ]
+    },
+    {
+      "hash": "29eb8ae0",
+      "label": [
+        "pistol",
+        ".50 Cal Pistol",
+        "Kalinga .50 Pistol"
+      ]
+    },
+    {
+      "hash": "2ada4ba0",
+      "label": [
+        "melee",
+        "",
+        "Wrench"
+      ]
+    },
+    {
+      "hash": "2b14d923",
+      "label": [
+        "melee",
+        "",
+        "Iron"
+      ]
+    },
+    {
+      "hash": "2e40179c",
+      "label": [
+        "shotgun",
+        "Semi-Auto Shotgun",
+        "Girardi AZ1200 Shotgun"
+      ]
+    },
+    {
+      "hash": "2edafb4b",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "2f824957",
+      "label": [
+        "sniper_rifle",
+        "Combat Sniper Rifle",
+        "FF-SR Sniper"
+      ]
+    },
+    {
+      "hash": "304358ed",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "362c337e",
+      "label": [
+        "pistol",
+        "Military Pistol",
+        "Girardi ES9 Pistol"
+      ]
+    },
+    {
+      "hash": "3a7f4de1",
+      "label": [
+        "shotgun",
+        "Double Barrel Shotgun",
+        "Shrewsbury Drifter Shotgun"
+      ]
+    },
+    {
+      "hash": "3b209582",
+      "label": [
+        "smg",
+        "Tactical SMG",
+        "Deever Tech DSG SMG"
+      ]
+    },
+    {
+      "hash": "3bb4edf6",
+      "label": [
+        "melee",
+        "",
+        "Hammer"
+      ]
+    },
+    {
+      "hash": "3db03763",
+      "label": [
+        "sniper_rifle",
+        "Hunting Sniper Rifle",
+        "SM-69 Sniper"
+      ]
+    },
+    {
+      "hash": "3def9f33",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "40c2bfb8",
+      "label": [
+        "revolver",
+        "Compact Revolver",
+        "WCR1 Compact Revolver"
+      ]
+    },
+    {
+      "hash": "42a2194a",
+      "label": [
+        "smg",
+        "Combat SMG",
+        "Schlamm DW-9 SMG"
+      ]
+    },
+    {
+      "hash": "44b3e022",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "4969611c",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "517ab3f0",
+      "label": [
+        "thrown",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "535741a4",
+      "label": [
+        "melee",
+        "",
+        "Wrench"
+      ]
+    },
+    {
+      "hash": "5694b416",
+      "label": [
+        "small_game_rifle",
+        "Small Game Rifle",
+        "W-22 Small Game Rifle"
+      ]
+    },
+    {
+      "hash": "573fe73a",
+      "label": [
+        "melee",
+        "",
+        "Hammer"
+      ]
+    },
+    {
+      "hash": "57df654f",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "5875b5dc",
+      "label": [
+        "pistol",
+        "Service Pistol",
+        "Klose K17 Pistol"
+      ]
+    },
+    {
+      "hash": "58a6daa2",
+      "label": [
+        "pistol",
+        "Automatic Pistol",
+        "Klose K17 MCD Pistol"
+      ]
+    },
+    {
+      "hash": "5dd5e66d",
+      "label": [
+        "assault_rifle",
+        "Assault Rifle",
+        "KZ-59 Assault Rifle"
+      ]
+    },
+    {
+      "hash": "5ddf8e20",
+      "label": [
+        "launcher",
+        "Rocket Launcher",
+        "H-AT Launcher"
+      ]
+    },
+    {
+      "hash": "5ea6e528",
+      "label": [
+        "smg",
+        "Heavy SMG",
+        "Vatra SMG"
+      ]
+    },
+    {
+      "hash": "62315124",
+      "label": [
+        "shotgun",
+        "Auto Shotgun",
+        "KVGA-12 Shotgun"
+      ]
+    },
+    {
+      "hash": "63701876",
+      "label": [
+        "pistol",
+        "Heavy Pistol",
+        "Duke 1922 Pistol"
+      ]
+    },
+    {
+      "hash": "63900e61",
+      "label": [
+        "revolver",
+        "Magnum Revolver",
+        "Duke Mustang .357 Revolver"
+      ]
+    },
+    {
+      "hash": "6531e559",
+      "label": [
+        "melee",
+        "",
+        "Wrench"
+      ]
+    },
+    {
+      "hash": "6b992eee",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "6d3c24f6",
+      "label": [
+        "melee",
+        "",
+        "Wedge"
+      ]
+    },
+    {
+      "hash": "6ee185ac",
+      "label": [
+        "shotgun",
+        "Sporting Shotgun",
+        "MK Longshot Shotgun"
+      ]
+    },
+    {
+      "hash": "7115d13a",
+      "label": [
+        "launcher",
+        "Rotary Grenade Launcher",
+        "GLR40 Launcher"
+      ]
+    },
+    {
+      "hash": "72e7b75c",
+      "label": [
+        "melee",
+        "",
+        "Hammer"
+      ]
+    },
+    {
+      "hash": "73c0e6bd",
+      "label": [
+        "shotgun",
+        "Stubby Shotgun",
+        "Gorse 425 Shotgun"
+      ]
+    },
+    {
+      "hash": "74fbf8d2",
+      "label": [
+        "melee",
+        "",
+        "Mini Putter"
+      ]
+    },
+    {
+      "hash": "77080f3e",
+      "label": [
+        "tactical_rifle",
+        "Combat Rifle",
+        "W-14 Rifle"
+      ]
+    },
+    {
+      "hash": "78f78bad",
+      "label": [
+        "smg",
+        "Assault SMG",
+        "PD-90 SMG"
+      ]
+    },
+    {
+      "hash": "796a1f2a",
+      "label": [
+        "revolver",
+        "Special Revolver",
+        "H&L Morgan Revolver"
+      ]
+    },
+    {
+      "hash": "817f229b",
+      "label": [
+        "smg",
+        "Machine Pistol",
+        "Type 9 SMG"
+      ]
+    },
+    {
+      "hash": "82ace2d4",
+      "label": [
+        "thrown",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "8a47693c",
+      "label": [
+        "shotgun",
+        "Combat Shotgun",
+        "Comshot 12 Shotgun"
+      ]
+    },
+    {
+      "hash": "8a545ec9",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "8d6185fc",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "92b24a47",
+      "label": [
+        "melee",
+        "",
+        "Hammer"
+      ]
+    },
+    {
+      "hash": "98e79c22",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "9a605b86",
+      "label": [
+        "launcher",
+        "Compact Grenade Launcher",
+        "Boomer Launcher"
+      ]
+    },
+    {
+      "hash": "9b877501",
+      "label": [
+        "smg",
+        "Military SMG",
+        "VF5 SMG"
+      ]
+    },
+    {
+      "hash": "9c7767fe",
+      "label": [
+        "special",
+        "",
+        "Bullhead Speargun"
+      ]
+    },
+    {
+      "hash": "9fcad864",
+      "label": [
+        "pistol",
+        "Tactical Pistol",
+        "Schlamm DRX Pistol"
+      ]
+    },
+    {
+      "hash": "a0f6d6a7",
+      "label": [
+        "pistol",
+        "Compact Pistol",
+        "Nipper .38 Pistol"
+      ]
+    },
+    {
+      "hash": "a17b7528",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "a4c51aae",
+      "label": [
+        "shotgun",
+        "Heavy Shotgun",
+        "Girardi Super400 Shotgun"
+      ]
+    },
+    {
+      "hash": "a856495a",
+      "label": [
+        "melee",
+        "",
+        "Baseball Bat"
+      ]
+    },
+    {
+      "hash": "a96d4140",
+      "label": [
+        "revolver",
+        "Heavy Revolver",
+        "Scorpio Akulus Revolver"
+      ]
+    },
+    {
+      "hash": "acbf3e81",
+      "label": [
+        "tactical_rifle",
+        "Marksman Rifle",
+        "M306 Rifle"
+      ]
+    },
+    {
+      "hash": "b0942fb7",
+      "label": [
+        "revolver",
+        "Double Action Revolver",
+        "H&L .38 Revolver"
+      ]
+    },
+    {
+      "hash": "b371b958",
+      "label": [
+        "assault_rifle",
+        "Special Carbine",
+        "VF-G1 Assault Rifle"
+      ]
+    },
+    {
+      "hash": "b46f4efe",
+      "label": [
+        "pistol",
+        "Burst Pistol",
+        "Girardi ES18 Pistol"
+      ]
+    },
+    {
+      "hash": "bb98e9a9",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "c24e18bf",
+      "label": [
+        "thrown",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "c4e9d4ed",
+      "label": [
+        "sniper_rifle",
+        "Advanced Sniper Rifle",
+        "SMS-01 Sniper"
+      ]
+    },
+    {
+      "hash": "c64cc482",
+      "label": [
+        "melee",
+        "",
+        "Wrench"
+      ]
+    },
+    {
+      "hash": "cd41efd4",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "cecd88ab",
+      "label": [
+        "special",
+        "",
+        "Flasher Flare Gun"
+      ]
+    },
+    {
+      "hash": "cf339c0d",
+      "label": [
+        "tactical_rifle",
+        "Marksman Elite Rifle",
+        "M306 TMR Rifle"
+      ]
+    },
+    {
+      "hash": "d1882243",
+      "label": [
+        "machine_gun",
+        "Combat Machine Gun",
+        "M350 LMG"
+      ]
+    },
+    {
+      "hash": "d20c3144",
+      "label": [
+        "assault_rifle",
+        "Battle Rifle",
+        "FRA Assault Rifle"
+      ]
+    },
+    {
+      "hash": "d39bacd9",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "d5b28de0",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "dc972f17",
+      "label": [
+        "melee",
+        "",
+        "Wrench"
+      ]
+    },
+    {
+      "hash": "dd26fa33",
+      "label": [
+        "shotgun",
+        "Sporting Sawed-Off",
+        "MK Shortstraw Shotgun"
+      ]
+    },
+    {
+      "hash": "e685e32f",
+      "label": [
+        "tactical_rifle",
+        "Tactical Rifle",
+        "H&L Mediator Rifle"
+      ]
+    },
+    {
+      "hash": "e9578d10",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "ec26da4a",
+      "label": [
+        "melee",
+        "",
+        "Knife"
+      ]
+    },
+    {
+      "hash": "ed6e6008",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    },
+    {
+      "hash": "edda1bf8",
+      "label": [
+        "smg",
+        "Compact Military SMG",
+        "VF5C SMG"
+      ]
+    },
+    {
+      "hash": "f238661c",
+      "label": [
+        "shotgun",
+        "Pump Action Shotgun",
+        "Moreland 850 Shotgun"
+      ]
+    },
+    {
+      "hash": "f2fb85f4",
+      "label": [
+        "machine_gun",
+        "Assault Machine Gun",
+        "LMG 6 Machine Gun"
+      ]
+    },
+    {
+      "hash": "f591e1d5",
+      "label": [
+        "special",
+        "",
+        "Shocker Stun Gun"
+      ]
+    },
+    {
+      "hash": "f6a49c8c",
+      "label": [
+        "shotgun",
+        "Double Barrel Sawed-Off",
+        "Shrewsbury Hobo Shotgun"
+      ]
+    },
+    {
+      "hash": "f6f083a9",
+      "label": [
+        "sniper_rifle",
+        "Heavy Sniper Rifle",
+        "FF-50 Sniper"
+      ]
+    },
+    {
+      "hash": "fb1f3128",
+      "label": [
+        "melee",
+        "",
+        ""
+      ]
+    }
+  ]
+}

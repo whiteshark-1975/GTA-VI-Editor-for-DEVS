@@ -1,0 +1,678 @@
+{
+  "source": "engine/gamelabels.py OWNER_LABELS",
+  "count": 134,
+  "named": 134,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "0044803f",
+      "label": "Another Life",
+      "grade": "named"
+    },
+    {
+      "hash": "028f9e1c",
+      "label": "Brother to Brother",
+      "grade": "named"
+    },
+    {
+      "hash": "02a29f45",
+      "label": "South Leonida Real Estate",
+      "grade": "named"
+    },
+    {
+      "hash": "03cdad54",
+      "label": "Thrillbillies",
+      "grade": "named"
+    },
+    {
+      "hash": "03da4607",
+      "label": "Gone Fishing",
+      "grade": "named"
+    },
+    {
+      "hash": "04914e8d",
+      "label": "Here, Kitty Kitty",
+      "grade": "named"
+    },
+    {
+      "hash": "050f6e37",
+      "label": "Operation Savage Glory",
+      "grade": "named"
+    },
+    {
+      "hash": "070c0c9b",
+      "label": "The End of the Road",
+      "grade": "named"
+    },
+    {
+      "hash": "07134551",
+      "label": "Mami Knows Best",
+      "grade": "named"
+    },
+    {
+      "hash": "07560abe",
+      "label": "Buck Me",
+      "grade": "named"
+    },
+    {
+      "hash": "0a2f20f8",
+      "label": "Checking Out",
+      "grade": "named"
+    },
+    {
+      "hash": "0a980553",
+      "label": "Close Surveillance",
+      "grade": "named"
+    },
+    {
+      "hash": "0bda9996",
+      "label": "Behind on Payments",
+      "grade": "named"
+    },
+    {
+      "hash": "10a6af1b",
+      "label": "Sunset",
+      "grade": "named"
+    },
+    {
+      "hash": "10be4c94",
+      "label": "Don Gone",
+      "grade": "named"
+    },
+    {
+      "hash": "11609837",
+      "label": "Spin on This",
+      "grade": "named"
+    },
+    {
+      "hash": "125aa80e",
+      "label": "Headliners",
+      "grade": "named"
+    },
+    {
+      "hash": "143ade4f",
+      "label": "Twin Flames",
+      "grade": "named"
+    },
+    {
+      "hash": "145c5b23",
+      "label": "Just Moved In",
+      "grade": "named"
+    },
+    {
+      "hash": "17a0e182",
+      "label": "Randy's Wish List",
+      "grade": "named"
+    },
+    {
+      "hash": "1a05c1ab",
+      "label": "Home Sweet Home",
+      "grade": "named"
+    },
+    {
+      "hash": "1ad63200",
+      "label": "See You Again",
+      "grade": "named"
+    },
+    {
+      "hash": "1b5b1c56",
+      "label": "Cash Injections",
+      "grade": "named"
+    },
+    {
+      "hash": "1fb50a82",
+      "label": "Sinfrontera National Bank",
+      "grade": "named"
+    },
+    {
+      "hash": "21d03e4f",
+      "label": "Hey Arnold!",
+      "grade": "named"
+    },
+    {
+      "hash": "2625203a",
+      "label": "Ocean Beach",
+      "grade": "named"
+    },
+    {
+      "hash": "2b2ca2c9",
+      "label": "Safe Word",
+      "grade": "named"
+    },
+    {
+      "hash": "2be94893",
+      "label": "Car Service",
+      "grade": "named"
+    },
+    {
+      "hash": "2c9251ad",
+      "label": "Coffee Break",
+      "grade": "named"
+    },
+    {
+      "hash": "2ce5451c",
+      "label": "The End of the Road",
+      "grade": "named"
+    },
+    {
+      "hash": "2d7d2164",
+      "label": "Lab Fees",
+      "grade": "named"
+    },
+    {
+      "hash": "2f494854",
+      "label": "Feng Shui",
+      "grade": "named"
+    },
+    {
+      "hash": "30f17e42",
+      "label": "Swamped",
+      "grade": "named"
+    },
+    {
+      "hash": "349c946f",
+      "label": "Just a Scratch",
+      "grade": "named"
+    },
+    {
+      "hash": "34a82283",
+      "label": "Starting From Zero",
+      "grade": "named"
+    },
+    {
+      "hash": "37108ffc",
+      "label": "VCIA Takedown",
+      "grade": "named"
+    },
+    {
+      "hash": "373641d7",
+      "label": "Hidden Charges",
+      "grade": "named"
+    },
+    {
+      "hash": "3c9b93b4",
+      "label": "What's in the Bag?",
+      "grade": "named"
+    },
+    {
+      "hash": "3d819159",
+      "label": "Delivery Method",
+      "grade": "named"
+    },
+    {
+      "hash": "3d8b5d44",
+      "label": "Bumper to Bumper",
+      "grade": "named"
+    },
+    {
+      "hash": "3e56d9e3",
+      "label": "Operation Savage Glory",
+      "grade": "named"
+    },
+    {
+      "hash": "404ec96f",
+      "label": "Power Play",
+      "grade": "named"
+    },
+    {
+      "hash": "41183694",
+      "label": "Lawyer Up",
+      "grade": "named"
+    },
+    {
+      "hash": "420623af",
+      "label": "Recalibration",
+      "grade": "named"
+    },
+    {
+      "hash": "42c1fe07",
+      "label": "Dodo, Rise!",
+      "grade": "named"
+    },
+    {
+      "hash": "43449fd5",
+      "label": "Ambulance Chaser",
+      "grade": "named"
+    },
+    {
+      "hash": "44457a80",
+      "label": "Welcome to Vice City",
+      "grade": "named"
+    },
+    {
+      "hash": "45a85dea",
+      "label": "The AudaCity",
+      "grade": "named"
+    },
+    {
+      "hash": "4ac3eb03",
+      "label": "The Last Mile: Passing the Torch",
+      "grade": "named"
+    },
+    {
+      "hash": "4cb8cc47",
+      "label": "Down to Earth",
+      "grade": "named"
+    },
+    {
+      "hash": "4f235ee9",
+      "label": "Tyrone",
+      "grade": "named"
+    },
+    {
+      "hash": "4fcfbeed",
+      "label": "Take Out Kitty Litter",
+      "grade": "named"
+    },
+    {
+      "hash": "512baeb5",
+      "label": "Quit Your Job, Sell Your House",
+      "grade": "named"
+    },
+    {
+      "hash": "5184743f",
+      "label": "Making Gainz",
+      "grade": "named"
+    },
+    {
+      "hash": "5288aa0f",
+      "label": "Security Expert",
+      "grade": "named"
+    },
+    {
+      "hash": "58ca4532",
+      "label": "Doggie Bag",
+      "grade": "named"
+    },
+    {
+      "hash": "58fb9d4b",
+      "label": "Fully Catered",
+      "grade": "named"
+    },
+    {
+      "hash": "5ae70594",
+      "label": "Unwanted Attention",
+      "grade": "named"
+    },
+    {
+      "hash": "5c00d590",
+      "label": "Dubious Provenance",
+      "grade": "named"
+    },
+    {
+      "hash": "5c5386eb",
+      "label": "Caught Slipping",
+      "grade": "named"
+    },
+    {
+      "hash": "5e85ced6",
+      "label": "Airport Heist - Training Setup",
+      "grade": "named"
+    },
+    {
+      "hash": "5efd1f79",
+      "label": "Hometown Heroes",
+      "grade": "named"
+    },
+    {
+      "hash": "5f04e6e1",
+      "label": "Bird in the Hand",
+      "grade": "named"
+    },
+    {
+      "hash": "5f4ae7b9",
+      "label": "Climbing the Cellerichain",
+      "grade": "named"
+    },
+    {
+      "hash": "612225c1",
+      "label": "Catching a Whale",
+      "grade": "named"
+    },
+    {
+      "hash": "617a1865",
+      "label": "Island Dreams",
+      "grade": "named"
+    },
+    {
+      "hash": "62131f35",
+      "label": "Prologue",
+      "grade": "named"
+    },
+    {
+      "hash": "641c4974",
+      "label": "Company Cars",
+      "grade": "named"
+    },
+    {
+      "hash": "69342474",
+      "label": "Building a Life",
+      "grade": "named"
+    },
+    {
+      "hash": "69804b7d",
+      "label": "Delivery Day",
+      "grade": "named"
+    },
+    {
+      "hash": "6b92d0ba",
+      "label": "Moses",
+      "grade": "named"
+    },
+    {
+      "hash": "6bf5fc36",
+      "label": "Hidden Charges",
+      "grade": "named"
+    },
+    {
+      "hash": "6f300b0f",
+      "label": "Dirty Work",
+      "grade": "named"
+    },
+    {
+      "hash": "6fb30a0f",
+      "label": "Amateur Hour",
+      "grade": "named"
+    },
+    {
+      "hash": "71431e6f",
+      "label": "Fresh Evidence",
+      "grade": "named"
+    },
+    {
+      "hash": "73bfc775",
+      "label": "Ride or Die",
+      "grade": "named"
+    },
+    {
+      "hash": "74367573",
+      "label": "Taking Liberties",
+      "grade": "named"
+    },
+    {
+      "hash": "75c603d9",
+      "label": "Credit Check",
+      "grade": "named"
+    },
+    {
+      "hash": "766ee092",
+      "label": "Child's Play",
+      "grade": "named"
+    },
+    {
+      "hash": "7acf21d1",
+      "label": "Protective Custody",
+      "grade": "named"
+    },
+    {
+      "hash": "8037df2a",
+      "label": "Hazardous Materials",
+      "grade": "named"
+    },
+    {
+      "hash": "80c53aad",
+      "label": "Girls' Trip",
+      "grade": "named"
+    },
+    {
+      "hash": "8286bde8",
+      "label": "Treasure Hunter - Rivals",
+      "grade": "named"
+    },
+    {
+      "hash": "82c3e446",
+      "label": "Aerial Application",
+      "grade": "named"
+    },
+    {
+      "hash": "845ad609",
+      "label": "Mall Rats",
+      "grade": "named"
+    },
+    {
+      "hash": "87ea06e1",
+      "label": "Adventures in Babysitting",
+      "grade": "named"
+    },
+    {
+      "hash": "8acced29",
+      "label": "Maritime Disputes",
+      "grade": "named"
+    },
+    {
+      "hash": "8b35b6cc",
+      "label": "Tourist Trap",
+      "grade": "named"
+    },
+    {
+      "hash": "8c6fadd2",
+      "label": "Crosstown Traffic",
+      "grade": "named"
+    },
+    {
+      "hash": "91e56ead",
+      "label": "Slam Dunk",
+      "grade": "named"
+    },
+    {
+      "hash": "94e786df",
+      "label": "Twist Wrist, Smash, Grab",
+      "grade": "named"
+    },
+    {
+      "hash": "97628e9f",
+      "label": "Coming Home",
+      "grade": "named"
+    },
+    {
+      "hash": "9b42c930",
+      "label": "Breakfast Run",
+      "grade": "named"
+    },
+    {
+      "hash": "a3bc7019",
+      "label": "Veteran Hunted",
+      "grade": "named"
+    },
+    {
+      "hash": "a3e62b5f",
+      "label": "Play Nurse",
+      "grade": "named"
+    },
+    {
+      "hash": "a4f1724d",
+      "label": "Day Release",
+      "grade": "named"
+    },
+    {
+      "hash": "ae78970f",
+      "label": "Dubious Provenance",
+      "grade": "named"
+    },
+    {
+      "hash": "b16a68e5",
+      "label": "Puff Puff Pass",
+      "grade": "named"
+    },
+    {
+      "hash": "b55619a6",
+      "label": "Honest Abe",
+      "grade": "named"
+    },
+    {
+      "hash": "b5c5cbea",
+      "label": "Cooties",
+      "grade": "named"
+    },
+    {
+      "hash": "b68ccbec",
+      "label": "Meet the Heders",
+      "grade": "named"
+    },
+    {
+      "hash": "b8033a30",
+      "label": "Photo/Shoot",
+      "grade": "named"
+    },
+    {
+      "hash": "b9f57af0",
+      "label": "The Missing Link",
+      "grade": "named"
+    },
+    {
+      "hash": "bcb712d0",
+      "label": "Daily Driver",
+      "grade": "named"
+    },
+    {
+      "hash": "c14e510a",
+      "label": "Bring Out the Chimp",
+      "grade": "named"
+    },
+    {
+      "hash": "c78679a8",
+      "label": "Heavy Lifting",
+      "grade": "named"
+    },
+    {
+      "hash": "c8513199",
+      "label": "Pipework",
+      "grade": "named"
+    },
+    {
+      "hash": "c9bb6db9",
+      "label": "Too Much Baggage",
+      "grade": "named"
+    },
+    {
+      "hash": "cb69e1a3",
+      "label": "Advanced Skunk Apeonomics",
+      "grade": "named"
+    },
+    {
+      "hash": "cc31ef42",
+      "label": "Gear Up",
+      "grade": "named"
+    },
+    {
+      "hash": "cc35fe30",
+      "label": "Skunk Apeology 101",
+      "grade": "named"
+    },
+    {
+      "hash": "ce6ef82c",
+      "label": "Boobie Time",
+      "grade": "named"
+    },
+    {
+      "hash": "d06a1205",
+      "label": "PEACH!",
+      "grade": "named"
+    },
+    {
+      "hash": "d1d619dd",
+      "label": "Buddy...?",
+      "grade": "named"
+    },
+    {
+      "hash": "d1e3e73e",
+      "label": "Dealer's Choice",
+      "grade": "named"
+    },
+    {
+      "hash": "d39f75a7",
+      "label": "Watch It",
+      "grade": "named"
+    },
+    {
+      "hash": "d4f31cf4",
+      "label": "The Final Flush",
+      "grade": "named"
+    },
+    {
+      "hash": "dcf9647d",
+      "label": "Clonin' Keys, Makin' Gs",
+      "grade": "named"
+    },
+    {
+      "hash": "dd0de1f0",
+      "label": "VC Baby",
+      "grade": "named"
+    },
+    {
+      "hash": "dfdfe85f",
+      "label": "Sisters of the Sea",
+      "grade": "named"
+    },
+    {
+      "hash": "e0b68a56",
+      "label": "First Impressions",
+      "grade": "named"
+    },
+    {
+      "hash": "e3b184f3",
+      "label": "Team Building",
+      "grade": "named"
+    },
+    {
+      "hash": "e5de4b4d",
+      "label": "Overnight Charges",
+      "grade": "named"
+    },
+    {
+      "hash": "e8e69f02",
+      "label": "Mansion Thrax",
+      "grade": "named"
+    },
+    {
+      "hash": "e9816d77",
+      "label": "The Cartel Heist",
+      "grade": "named"
+    },
+    {
+      "hash": "ec68edb2",
+      "label": "Find Donnie's Package",
+      "grade": "named"
+    },
+    {
+      "hash": "ee41dcf6",
+      "label": "Company Property",
+      "grade": "named"
+    },
+    {
+      "hash": "ef2899ea",
+      "label": "Bricked Up",
+      "grade": "named"
+    },
+    {
+      "hash": "f17f1279",
+      "label": "Dubious Provenance",
+      "grade": "named"
+    },
+    {
+      "hash": "f59bc26a",
+      "label": "Discharge Time",
+      "grade": "named"
+    },
+    {
+      "hash": "f7fabd00",
+      "label": "Afternoon Delight",
+      "grade": "named"
+    },
+    {
+      "hash": "f8869e20",
+      "label": "Party Hard",
+      "grade": "named"
+    },
+    {
+      "hash": "fe5bfe97",
+      "label": "Clear Skies",
+      "grade": "named"
+    },
+    {
+      "hash": "ff79e6ec",
+      "label": "Top Billing",
+      "grade": "named"
+    }
+  ]
+}

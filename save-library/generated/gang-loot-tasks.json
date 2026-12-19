@@ -1,0 +1,152 @@
+[
+  {
+    "owner": "2c2805fa",
+    "hash": "81a945f4",
+    "internal": "m7weedgrowfindweapon",
+    "label": "Marabunta Grande Type 9 SMG"
+  },
+  {
+    "owner": "2c2805fa",
+    "hash": "5b7d3198",
+    "internal": "m7weedgrowfindvehicle",
+    "label": "Albany Verdant Buccaneer"
+  },
+  {
+    "owner": "2c2805fa",
+    "hash": "98716d44",
+    "internal": "m7weedgrowopensafe",
+    "label": "Safe"
+  },
+  {
+    "owner": "2c2805fa",
+    "hash": "d4144a19",
+    "internal": "m7weedgrowwarehousesafe",
+    "label": "Warehouse safe"
+  },
+  {
+    "owner": "9571600d",
+    "hash": "e1d1ffbe",
+    "internal": "carwashuniqueweapon",
+    "label": "Final Chapter Shortstraw Shotgun"
+  },
+  {
+    "owner": "9571600d",
+    "hash": "375f5d10",
+    "internal": "carwashuniquevehicle",
+    "label": "Bravado Devil's Rope Gauntlet"
+  },
+  {
+    "owner": "9571600d",
+    "hash": "e7a57fa9",
+    "internal": "carwashsafe",
+    "label": "Garage office safe"
+  },
+  {
+    "owner": "ae66d898",
+    "hash": "1e41eb1b",
+    "internal": "recordingstudiouniqueweapon",
+    "label": "San4San K17 Pistol"
+  },
+  {
+    "owner": "ae66d898",
+    "hash": "57a15e80",
+    "internal": "recordingstudiovehicle",
+    "label": "Buckingham Bourbon Windsor"
+  },
+  {
+    "owner": "ae66d898",
+    "hash": "a803df63",
+    "internal": "recordingstudiosafe",
+    "label": "Recording room safe"
+  },
+  {
+    "owner": "c6168629",
+    "hash": "6f7b4ead",
+    "internal": "graffitilabshotgun",
+    "label": "Hostile Super400 Shotgun"
+  },
+  {
+    "owner": "c6168629",
+    "hash": "4a78efa9",
+    "internal": "graffitilabsafe",
+    "label": "Office safe"
+  },
+  {
+    "owner": "4b3cabc3",
+    "hash": "912d0830",
+    "internal": "industrialweedgrowuniqueweapon",
+    "label": "Chronic Vatra"
+  },
+  {
+    "owner": "4b3cabc3",
+    "hash": "8c8b252d",
+    "internal": "industrialweedgrowuniquevehicle",
+    "label": "Vapid Cultivator Sandking"
+  },
+  {
+    "owner": "4b3cabc3",
+    "hash": "bc990401",
+    "internal": "industrialweedgrowsafe",
+    "label": "Office safe"
+  },
+  {
+    "owner": "5fe3c3ea",
+    "hash": "c71099d7",
+    "internal": "weaponsexportuniqueweapon",
+    "label": "GRX 556 Assault Rifle"
+  },
+  {
+    "owner": "5fe3c3ea",
+    "hash": "0dfe598f",
+    "internal": "weaponsexportuniquevehicle",
+    "label": "Canis Gunrunner Kamacho"
+  },
+  {
+    "owner": "5fe3c3ea",
+    "hash": "e882001f",
+    "internal": "weaponsexportuniquewatchcollectible",
+    "label": "Crowex Octane Midas"
+  },
+  {
+    "owner": "5fe3c3ea",
+    "hash": "e2f46dde",
+    "internal": "weaponsexportuniquesafe",
+    "label": "Office safe"
+  },
+  {
+    "owner": "4058221e",
+    "hash": "40b5d76a",
+    "internal": "cmp_drgkp_uniqueweapon",
+    "label": "Kingpin Heathen Assault Rifle"
+  },
+  {
+    "owner": "4058221e",
+    "hash": "37d50f8d",
+    "internal": "cmp_drgkp_uniquevehicle",
+    "label": "Progen Royal Ruby Emerus"
+  },
+  {
+    "owner": "4058221e",
+    "hash": "c6e7fcb8",
+    "internal": "cmp_drgkp_armorysafe1",
+    "label": "Armoury safe 1"
+  },
+  {
+    "owner": "4058221e",
+    "hash": "b48f5807",
+    "internal": "cmp_drgkp_armorysafe2",
+    "label": "Armoury safe 2"
+  },
+  {
+    "owner": "3953cce8",
+    "hash": "62f59685",
+    "internal": "koltworksafe",
+    "label": "Safe"
+  },
+  {
+    "owner": "2e7a0f25",
+    "hash": "2c63ad9b",
+    "internal": "fishingshacksuniqueweapon",
+    "label": "Kingfishers W-22"
+  }
+]

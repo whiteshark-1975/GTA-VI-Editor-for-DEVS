@@ -1,0 +1,285 @@
+Discovery ID	Name	Model	Separate model ID	Category	Aliases	Editor page
+0xb98738f8	Obey Animus	animus		Sedans		Sedans
+0xd3d366b1	Karin Asterope GZ	asterope2		Sedans		Sedans
+0xff2cd77b	Bravado Bogan	bogan		Sedans		Sedans
+0xedd516c6	'07 Bravado Buffalo	buffalo		Sedans		Sedans
+0x36f2d2cf	'19 Bravado Buffalo	buffalo6		Sedans		Sedans
+0x16186345	Dinka Chavos XS	chavosxs		Sedans		Sedans
+0xd7278283	Albany Emperor '85	emperor		Sedans		Sedans
+0x3a196cea	Karin Feroci '98	feroci		Sedans		Sedans
+0xedb3aebd	BF Greta	greta		Sedans		Sedans
+0x7eaac5f4	'92 Willard Grouse	grouse		Sedans		Sedans
+0xf55d2f7a	'80 Declasse Impaler	impaler6		Sedans		Sedans
+0x8a6354b8	'29 Declasse Impaler	meritlx		Sedans		Sedans
+0xe3788bb1	'95 Declasse Impaler SZ	impaler5		Sedans		Sedans
+0x34dd8aa1	Karin Intruder	intruder		Sedans		Sedans
+0xf38c4245	Ocelot Jugular	jugular		Sedans		Sedans
+0x57a536c6	Vapid Lowline	lowline		Sedans		Sedans
+0x615872f5	'71 Declasse Parkland	parkland		Sedans		Sedans
+0x20fe4623	Schyster PMP 700	pmp700		Sedans		Sedans
+0xbb6b404f	Albany Primo	primo		Sedans		Sedans
+0xa4d99b7d	Coil Raiden	raiden		Sedans		Sedans
+0xcff986eb	Benefactor Schafter S	schafters		Sedans		Sedans
+0xa7ede74d	Vapid Stanier '98	stanier		Sedans		Sedans
+0x33f2dea5	Vapid Stanier G2	stanierg2		Sedans		Sedans
+0x3adb9758	Dinka Sugoi	sugoi		Sedans		Sedans
+0xcc891feb	'61 Sirius Sungrazer	sungrazer		Sedans		Sedans
+0xb5d306a4	Obey Tailgater S	tailgater2		Sedans		Sedans
+0xfe77eae6	Willard Transient	willard		Sedans		Sedans
+0x56cdee7d	Albany V-STR	vstr		Sedans		Sedans
+0xdcbe2e3f	'85 Schyster Woodland	woodland		Sedans		Sedans
+0xd756460c	'65 Albany Buccaneer	buccaneer		Muscle		Muscle
+0x0443b4f4	'55 Declasse Bobcat 500	declasse500		Muscle		Muscle
+0x56d42971	'72 Declasse Tulip	tulip		Muscle		Muscle
+0x14d69010	'65 Dundreary Chino	chino		Muscle		Muscle
+0x3c4e2113	'64 Invetero Coquette	coquette2		Muscle		Muscle
+0x04ce68ac	Vapid Dominator	dominator		Muscle		Muscle
+0x196f9418	Vapid Dominator ASP	dominator7		Muscle		Muscle
+0xe5b3aca1	Vapid Dominator GT	dominator9		Muscle		Muscle
+0xe2234987	'65 Vapid Dominator	dominatorclassic		Muscle		Muscle
+0xfa9d4065	'59 Albany Devanity	devanity		Muscle		Muscle
+0xcb84df29	'70 Vapid Ganado	ganado		Muscle		Muscle
+0x734c5e50	Bravado Gauntlet Hellfire	gauntlet4		Muscle		Muscle
+0x817afaad	'69 Bravado Gauntlet Custom	gauntlet5		Muscle		Muscle
+0x00e83c17	'50 Albany Hermes	hermes		Muscle		Muscle
+0x81634188	'77 Albany Manana	manana		Muscle		Muscle
+0x831a21d5	'77 Imponte Phoenix	phoenix		Muscle		Muscle
+0x59e0fbf3	'72 Declasse Picador	picador		Muscle		Muscle
+0x2b7f9de3	'56 Vapid Slamvan	slamvan		Muscle		Muscle
+0xa6a7128a	'68 Classique Stallion	stallion		Muscle		Muscle
+0x1004eda4	'78 Declasse Tulip M-100	tulip2		Muscle		Muscle
+0xfd128dfd	'74 Declasse Vamos	vamos		Muscle		Muscle
+0x1635c007	Declasse Vigero ZX Convertible	vigero3		Muscle		Muscle
+0x6f946279	'67 Declasse Yosemite	yosemite		Muscle		Muscle
+0x2bd3b846	'55 Vapid Stanier	stanier55		Muscle		Muscle
+0x4c3fff49	'72 Schyster Deviant	deviant		Muscle		Muscle
+0x31ff82bb	'67 Sirius Transgressor	transgressor	0x59b35f0c	Muscle		Muscle
+0x8777ee43	Declasse Akane	akane		Coupes		Coupes
+0xb8e2ae18	Übermacht Apoc	zion2		Coupes		Coupes
+0x32f45821	'93 Dundreary Arcturus	arcturus		Coupes		Coupes
+0x3dee5eda	Dinka Blista '85	blista2		Coupes		Coupes
+0x68a5d1ef	Übermacht Cypher	cypher		Coupes		Coupes
+0x28eab80f	Obey 8F Drafter	drafter		Coupes		Coupes
+0x0bba2261	Annis Elegy '90	elegy		Coupes		Coupes
+0xe43c11e5	Fathom FR36	fr36		Coupes		Coupes
+0x7836ce2f	'85 Karin Futo	futo		Coupes		Coupes
+0x23ca25f2	'32 Vapid Hustler	hustler		Coupes		Coupes
+0x2a083060	'90 Willard Lasso	lasso		Coupes		Coupes
+0xe550775b	Ascot Paragon	paragon		Coupes		Coupes
+0xe9805550	Maibatsu Penumbra	penumbra		Coupes		Coupes
+0xd3be5f0c	'97 Maibatsu Penumbra FF	penumbraff		Coupes		Coupes
+0xf26ceff9	Imponte Ruiner '82	ruiner		Coupes		Coupes
+0x34cfa6fa	Benefactor Schutzen	schutzen		Coupes		Coupes
+0xa42fc3a5	Emperor Vectre	vectre		Coupes		Coupes
+0x8cf5cae1	Buckingham Windsor Drop	windsor2		Coupes		Coupes
+0x63171d46	'64 Declasse Mamba GT	mambagt		Sports		Sports
+0xfc878c91	'85 Ubermacht Sentinel	sentinelclassic2		Sports		Sports
+0xc189e231	'88 Pfister Comet	cometretro		Sports		Sports
+0xc1e908d2	Bravado Banshee	banshee		Sports		Sports
+0x39da2754	Emperor Sultan	sultan		Sports		Sports
+0x7b8ab45f	Grotti Carbonizzare	carbonizzare		Sports		Sports
+0x067bc037	Invetero Coquette	coquette		Sports		Sports
+0x98f65a5e	Invetero Coquette D10	coquette4		Sports		Sports
+0x440851d8	Pfister Comet S2	comet7		Sports		Sports
+0x91ca96ee	Pfister Neon	neon		Sports		Sports
+0xa774b5a6	Benefactor Schafter V12	schafter3		Sports	Benefactor Shafter V12	Sports
+0x4dc079d7	Pfister Growler	growler		Sports		Sports
+0x070da056	Reynolds Kit Car	wymankitcar		Sports		Sports
+0x0d4e5f4d	'95 Grotti Cheetah	cheetah2		Supercars		Supercars
+0xac33179c	'96 Pegassi Infernus	infernus2		Supercars		Supercars
+0xbb78956a	Grotti Itali RSX	italirsx		Supercars		Supercars
+0x1044926f	Pegassi Tempesta	tempesta		Supercars		Supercars
+0x78529595	Pegassi Vitello	vitello		Supercars		Supercars
+0x3944d5a0	Piccia Furia	furia		Supercars		Supercars
+0x4ee74355	Progen Emerus	emerus		Supercars		Supercars
+0x3e3d1f59	Truffade Thrax	thrax		Supercars		Supercars
+0xd757d97d	Granforma Zorrusso	zorrusso		Supercars	Grandforma Zorrusso	Supercars
+0xcf37bcc3	'82 Canis Crawler	crawler		SUVs		SUVs
+0xea6a047f	'95 Annis Hellion	hellion		SUVs		SUVs
+0x462fe277	Benefactor Dubsta	dubsta		SUVs	Benefactor Pubsta	SUVs
+0x1b8165d3	Buckingham Jubilee	jubilee		SUVs		SUVs
+0xcc8a305c	Gallivanter Baller ST-D	baller8		SUVs		SUVs
+0xba5334ac	Pegassi Toros	toros		SUVs		SUVs
+0xd77e5276	Ubermacht Rebla GTS	reblagts		SUVs		SUVs
+0xfdaebf27	Vapid Aleutian	aleutian		SUVs		SUVs
+0x16c43d15	Vapid Montagne XL	montagnexl		SUVs		SUVs
+0x258c9364	Pfister Astron	astron		SUVs		SUVs
+0x08852855	Gallivanter Baller	baller2		SUVs		SUVs
+0x1677cbb9	Declasse Granger 3600LX	granger3600lx		SUVs		SUVs
+0x9628879c	Declasse Granger	granger		SUVs		SUVs
+0xce0b9f22	Dundreary Landstalker XL	landstalker2		SUVs		SUVs
+0xc29f8f4e	Albany Cavalcade XL	cavalcade3		SUVs		SUVs
+0x47bbcf2e	Benefactor XLS	xls		SUVs		SUVs
+0xd2389392	Bravado Dorado	dorado		SUVs		SUVs
+0xd7c7b446	Bravado Gresley XT	gresleyxt		SUVs		SUVs
+0xf8c2e0e7	Canis Kamacho	kamacho		SUVs		SUVs
+0x36848602	Canis Mesa	mesa		SUVs		SUVs
+0xe8ee6ce3	Karin Allander	allander		SUVs		SUVs
+0xe1b7c320	Vapid Montagne	montagne		SUVs		SUVs
+0xa4a4e453	Vapid Riata	riata		SUVs		Pickups
+0xab092c04	'95 Bravado Bison 900	bison900		Pickups		Pickups
+0x8ef5e388	Declasse Yosemite 1500	yosemite1500		Pickups		Pickups
+0x28b67aca	Karin Contender	contender		Pickups		Pickups
+0x39dd8bb8	Vapid Reclaimer	reclaimer		Pickups		Pickups
+0xfefd644f	Bravado Bison	bison		Pickups		Pickups
+0x3fc5d440	Declasse Bobcat XL '84	bobcatxl		Pickups		Pickups
+0xf3a5f200	Vapid Caracara 4x4	caracara4x4		Pickups		Pickups
+0xb802dd46	Karin Rebel '84	rebel		Pickups		Pickups
+0xddc0337e	Vapid Sandking XL	sandking_4dr		Pickups		Pickups
+0xb9ab1496	'70 Vapid Reclaimer	reclaimerclassic		Pickups		Pickups
+0x62d848c4	'81 Declasse Walton	walton		Pickups		Pickups
+0x52db01e0	'86 Declasse Rancher	rancher		Pickups		Pickups
+0x17b17bf8	Bravado Bison 1800	bison1800		Pickups		Pickups
+0x50a8bee2	Bravado Bison 3800	bison3800		Pickups		Pickups
+0x4e393796	Vapid Montagne Pickup	montagnepu		Pickups		Pickups
+0x5255a737	Vapid Sandking XT	sandkingxt		Pickups		Pickups
+0x0b6cd7a4	'77 BF Bandito	bandito		Off-road		Off-road
+0xe0011fc7	'67 Vapid Dominator Buggy	dominatorbuggy		Off-road		Off-road
+0x194c4397	Mer-Can Blast	blast		Off-road		Off-road
+0x44546439	'73 BF Injection	bfinjection4		Off-road		Off-road
+0x49863e9c	Vapid Marshall	marshall		Off-road		Off-road
+0x185e2ff3	Mer-Can Outlaw	outlaw		Off-road		Off-road
+0x12516aec	Bravado Swamp Blaster	swamp		Off-road		Off-road
+0x8e08ec82	HVY Wastelander	wastelander		Off-road		Off-road
+0xf8d48e7a	'78 Osprey Journey	journey		Vans		Vans
+0x1779bdf3	'79 Bravado Youga XL	yougaxl		Vans		Vans
+0xafbb2ca4	'98 Declasse Burrito	burrito		Vans		Vans
+0x898eccea	Brute Boxville	boxville		Vans		Vans
+0x4543b74d	Vapid Rumpo	rumpo		Vans		Vans
+0xcfb3870c	Vapid Speedo	speedo		Vans		Vans
+0x3d29cd2b	Bravado Youga '74	youga2		Vans		Vans
+0x875550ce	Vapid Shuttle	shuttle		Vans		Vans
+0xae679517	Vapid Shifter	shifter		Vans		Vans
+0x5f1cde43	Benefactor Spritz	spritz		Vans		Vans
+0xed7eada4	Bravado Sojourn	minivan		Vans		Vans
+0xae2cc02a	Karin Vivanite	vivanite		Vans		Vans
+0x3e5dc117	Willard '83 Moocher	moocher		Vans		Vans
+0x11598105	Willard '95 Trotter	trotter		Vans		Vans
+0x6882fa73	'72 Dinka Enduro	enduro		Bikes		Bikes
+0xb16e0de6	Maibatsu Boomazoom	mobilityscooter		Bikes		Bikes
+0xa5325278	Maibatsu Manchez	manchez		Bikes		Bikes
+0x2ef89e46	Maibatsu Sanchez	sanchez		Bikes		Bikes
+0x00abb0c0	Nagasaki Carbon RS	carbonrs		Bikes		Bikes
+0x4e4efe36	Nagasaki SFB 1000	sfb1000		Bikes		Bikes
+0x2d6d913b	Principe Alvino V1	alvinov1		Bikes		Bikes
+0x43779c54	Tuff BMX	bmx		Bikes		Bikes
+0x4b70d427	Western Nightblade	nightblade2		Bikes		Bikes
+0xde05fb87	Western Zombie Bobber	zombieb		Bikes		Bikes
+0xe5ba6858	Nagasaki Street Blazer	blazer4		Bikes		Bikes
+0x9c669788	Dinka Double-T	double		Bikes		Bikes
+0x794cb30c	Principe Esskey	esskey		Bikes		Bikes
+0x11cbc051	Dinka Verus	verus		Bikes		Bikes
+0x3c7261b2	Blade 500	blade500		Bikes		Watercraft
+0x7324e3d9	Del Perro Erode	erode		Bikes		Bikes
+0xf4e1aa15	Del Perro Scorcher	scorcher		Bikes		Bikes
+0x81e38f7f	LCC Avarus	avarus		Bikes		Bikes
+0xa91f52d1	Nagasaki Nimbe	nimbe		Bikes		Bikes
+0x015e402d	Shift-E Fan-E	eboost		Bikes		Bikes
+0x8a7c7ac3	Taci Ragno	ragno		Bikes		Bikes
+0x1aba13b5	Walter Cruiser	cruiser		Bikes		Bikes
+0x0aaa8b43	Western Sovereign 107	sovereign107		Bikes		Bikes
+0xe54c8bcf	Airboat 09	airgator		Watercraft		Watercraft
+0x1b0b0c83	Bombora S23 CCS	bombora		Watercraft		Watercraft
+0xe593f7e3	Crest Kayak	kayak		Watercraft		Watercraft
+0x17df5ec2	Shitzu Squalo	squalo		Watercraft		Watercraft
+0x7c0d5fbd	Speeder 700 GT	speeder700gt		Watercraft		Watercraft
+0x4912da6a	Rugger Hemming	hemming		Watercraft		Watercraft
+0x68874308	Rugger Cretacean	cretacean		Watercraft		Watercraft
+0x928c8bbc	Lure Predator L20S	skivvy		Watercraft		Watercraft
+0x220b7718	Hulls Pontoon	pontoon		Watercraft		Watercraft
+0x345b8f37	Seashark Hydroblast	seashark		Watercraft		Watercraft
+0xaa8e730d	Calder Torlan	torlan		Watercraft		Watercraft
+0xc50e1fdc	Calder Yakuruna	yakuruna		Watercraft		Watercraft
+0x69f61675	Clarion	clarion		Watercraft		Watercraft
+0x3d961290	Dingus Como	dinghy		Watercraft		Watercraft
+0x8c308d16	Dingus Nepa	nepa		Watercraft		Watercraft
+0x7d7c88c0	Hulls Sea Enchantress	seaenchantress		Watercraft		Watercraft
+0xba1a380d	Lure Predator L35P	lurepredator		Watercraft		Watercraft
+0xbdfea41a	Nagasaki Tao	tao		Watercraft		Watercraft
+0x255fc509	Rugger Fortune	fortune		Watercraft		Watercraft
+0xf219af13	Rugger Rhode	rhode		Watercraft		Watercraft
+0xb66ead61	Seashark Azure	azure		Watercraft		Watercraft
+0xe36b87a2	Seashark Sedna	sedna		Watercraft		Watercraft
+0x8e6971d3	Bottcher 015A	jet2		Aircraft		Aircraft
+0x3f119114	Bottcher 020	jet		Aircraft		Aircraft
+0x05071b2d	Lapwing 300-H	duster2		Aircraft		Aircraft
+0xaae49679	Decker Crake	crake		Aircraft		Aircraft
+0xca495705	Mammoth Dodo	dodo		Aircraft		Aircraft
+0x39d6779e	Bottcher Duster	duster		Aircraft		Aircraft
+0x8c0b8052	Lapwing Mallard	mallard		Aircraft		Aircraft
+0x97e55d11	Lapwing Mammatus	mammatus		Aircraft		Aircraft
+0x9d0450ca	Buckingham Maverick	maverick		Aircraft		Aircraft
+0xb2cf7250	Lapwing Nimbus	nimbus		Aircraft		Aircraft
+0xd4ae63d9	Nagasaki Sea Sparrow	seasparrow		Aircraft		Aircraft
+0xb79c1bf5	Buckingham Shamal	shamal		Aircraft		Aircraft
+0xd88841ab	Lapwing Streamer 216-C	216cstreamer	0x8316534f	Aircraft		Aircraft
+0x881b4b5a	Buckingham SuperVolito	supervolito		Aircraft		Aircraft
+0xebc24df2	Buckingham Swift	swift		Aircraft		Aircraft
+0x920016f1	Buckingham Volatus	volatus		Aircraft		Aircraft
+0x0a90ed5c	'81 Jobuilt Phantom Custom	phantom3		Trucks		Trucks
+0x7a61b330	Interstate Benson '97	benson		Trucks		Trucks
+0x70cb15b3	Vapid Guardian TX2	guardiantx2		Trucks		Trucks
+0x35ed670b	Maibatsu Mule	mule		Trucks		Trucks
+0xb12314e0	'80 Interstate Yankee	towtruck		Trucks / Utility		Utility
+0x02e19879	Declasse D7700	tiptruck		Trucks		Trucks
+0x21eee87d	MTL Packer	packer		Trucks		Trucks
+0x5d0aac8f	HVY Airtug	airtug		Utility		Utility
+0x44623884	Maibatsu Caddy	caddy		Utility		Utility
+0xdff0594c	'82 Maibatsu Caddy	caddy2		Utility		Utility
+0x77f52591	Vapid '32 Golfer	golfcarthotrod		Utility		Utility
+0x58e49664	Lifta	forklift		Utility		Utility
+0xcd935ef9	Brute Ripley	ripley		Utility		Utility
+0x744ca80d	Brute Taco Van	taco		Utility		Utility
+0x5dbbf4ba	TH42 Telehandler	telehandler		Utility		Utility
+0x45d56ada	Declasse Ambulance	ambulance		Emergency		Emergency
+0xd09e6bcd	Interstate Ambulance	ambulance2		Emergency		Emergency
+0x5a9ec131	Hauners Brigade	brigade		Emergency		Emergency
+0x65bca221	MTL Pumper	firetruk2		Emergency		Emergency
+0xf0e46aee	Dingus Garda	coastguard		Emergency		Emergency
+0xb822a1aa	Brute Police Riot	riot		Emergency		Emergency
+0x6827cf72	'99 Interstate Stockade	stockade		Emergency		Emergency
+0x2189d250	Hauners APC	apc		Military		Military
+0x2f03547b	Bottcher Buzzard	buzzard		Military		Military
+0xfcfcb68b	Hauners Cargobob	cargobob		Military		Military
+0xb39b0ae6	Hauners P-996 Lazer	lazer		Military		Military
+0xd80f4a44	'92 Mammoth Patriot	patriot3		Military		Military
+0x2ea68690	Hauners Rhino Tank	rhino		Military		Military
+0x45990315	Hauners Ridgway	ridgway		Military		Military
+0xa09e15fd	Buckingham Valkyrie	valkyrie		Military		Military
+0x7074f39d	HVY Bulldozer	bulldozer		Industrial		Industrial
+0x5e2e6cb6	MTL CR5013	crane		Industrial		Industrial
+0x810369e2	Dump	dump		Industrial		Industrial
+0xa63b5647	B3000 Excavator	digger		Industrial		Industrial
+0x35d92731	Stanley Furrow TC 2350	furrowtc2350	0x375e35b9	Industrial		Industrial
+0x843b73de	'99 Jack Sheepe Fieldmaster	tractor2		Industrial		Industrial
+0x4c80eb0e	Whiffler Airport Bus	airbus		Transport		Transport
+0xf57463bb	Whiffler Bus	bus2		Transport		Transport
+0x84718d34	Whiffler Dashound	coach		Transport		Transport
+0x0df7de53	Brute Rental Bus	rentalbus	0xbe819c63	Transport		Transport
+0x9a0dc77f	Hulls Seacab	seacab		Transport		Transport
+0x865b7f60	Taxi			Transport		Transport
+0x457926d1	'70 Riata	riataclassic		SUVs		SUVs
+0xa5be6c3c	'95 Bison	bison4		Pickups		Outside editor menu
+0xafca1a4f	Aphid	aphid		Bikes		Bikes
+0x17420102	'72 Cliffhanger	cliffhanger		Bikes		Bikes
+0x20898aff	Crusher	crusher		Bikes		Bikes
+0x25676eaf	FCR 1000	fcr		Bikes		Bikes
+0x26321e67	Lectro	lectro		Bikes		Bikes
+0x4ec25b53	Lombike	lombike		Bikes		Bikes
+0x4339cd69	Aerobike	tribike		Bikes		Bikes
+0x0535315e	Pulsebike	pulsebike		Bikes		Outside editor menu
+0x1eec0540	CB69	calder	0x6c2bb75f	Watercraft		Watercraft
+0x50f2d941	Dibnah	dibnah		Watercraft		Watercraft
+0x0273c534	Flatdeck	flatdeck		Watercraft		Watercraft
+0xc1ce1183	Marquis	marquis		Watercraft		Watercraft
+0x5f677ec0	Shasa	shasa		Watercraft		Watercraft
+0xc9c60901	DZY 200	dzy200		Aircraft		Outside editor menu
+0x635d0e90	DZY 80	dzy80		Aircraft		Outside editor menu
+0x1517d4d9	Police Maverick	polmav		Aircraft		Outside editor menu
+0x7fc98542	Police Lowline			Police		Outside editor menu
+0x9d45fc69	Police Montagne	montagne_police		Police		Outside editor menu
+0x32b91ae8	Biff	biff		Trucks		Trucks
+0x5a82f9ae	Hauler	hauler		Trucks		Trucks
+0x2954a08a	Iota	iota		Trucks		Trucks
+0x9c46d824	MB2-10	mb210		Trucks		Trucks
+0x9a5b1dcc	Rubble	rubble		Trucks		Trucks

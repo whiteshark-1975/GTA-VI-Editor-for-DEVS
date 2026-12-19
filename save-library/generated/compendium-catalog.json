@@ -1,0 +1,45 @@
+{
+  "module": "compendium",
+  "feature": "compendium",
+  "consts": {
+    "CANDIDATES": {
+      "count": 3
+    },
+    "C_ANIMALS": "animals",
+    "C_ANIMALS2": "4fa68fa3",
+    "C_BASE": "2b12592f",
+    "C_STANDARD": "8dc8c123",
+    "C_VEHICLES": "vehicles",
+    "C_WEAPONS": "weapons",
+    "FEATURE": "compendium",
+    "FOR_100": {
+      "count": 3
+    },
+    "GROUPS": {
+      "count": 3
+    },
+    "K_FLAGS": "$0x4b621302",
+    "K_LIST": "$0x1b02caf4",
+    "K_NAMES": "$0x872289a1",
+    "K_TYPE": "$0x53786a88",
+    "SEC": "dbf71c51",
+    "SEEN": {
+      "count": 4
+    },
+    "STUDIED": "studied",
+    "UNNAMED": {
+      "count": 29
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "types",
+    "counters",
+    "checklist",
+    "people",
+    "equipment",
+    "flagMeaning",
+    "risk",
+    "notes"
+  ]
+}

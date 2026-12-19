@@ -1,0 +1,162 @@
+{
+  "source": "engine/gangs.py MAP_NAMES",
+  "count": 39,
+  "data": {
+    "compoundkingfishersfishingshacks": [
+      1,
+      "Fishing Shacks"
+    ],
+    "compoundkingfishersbreedingcamp": [
+      2,
+      "Sunrise RV Park"
+    ],
+    "compoundkingfishersseedymotel": [
+      3,
+      "Manatee Motel"
+    ],
+    "compoundkoltbowlingalley": [
+      4,
+      "Kingpin Bowling"
+    ],
+    "compoundkoltworkvangarage": [
+      5,
+      "June Warehouse"
+    ],
+    "compoundkoltabandonedhotel": [
+      6,
+      "La Cascara Motel"
+    ],
+    "compoundkoltandassociatesdocks": [
+      7,
+      "Brooks Boatworks"
+    ],
+    "compoundkoltstashhouse": [
+      8,
+      "Stash House"
+    ],
+    "compoundm7junkyard": [
+      9,
+      "M7 Compound"
+    ],
+    "compoundm7weedgrow": [
+      10,
+      "Weed Grow"
+    ],
+    "compoundlapolillanegrafishwarehouse": [
+      11,
+      "Palmer Fishing Warehouse"
+    ],
+    "compoundlapolillanegrasafehouse": [
+      12,
+      "Watson Bay Safehouse"
+    ],
+    "compoundfinalchaptermethfacility": [
+      13,
+      "Farm Fix Meth Lab"
+    ],
+    "frontfinalchapterbikerbar": [
+      14,
+      "Biker Hideout"
+    ],
+    "compoundfinalchaptercarwash": [
+      15,
+      "Hog Stars Garage"
+    ],
+    "compoundfinalchapterclubhouse": [
+      16,
+      "Irons Building Supply"
+    ],
+    "compoundsan4sanrecordingstudio": [
+      17,
+      "Sound4Sound Studio"
+    ],
+    "compoundsan4sandrughouse": [
+      18,
+      "La Perle Trap House"
+    ],
+    "frontsan4sanrareshoes": [
+      19,
+      "Illegal Sneaker Trade"
+    ],
+    "compoundsan4sanimportgarage": [
+      20,
+      "JanJak's Garage"
+    ],
+    "compoundsan4santowerblock": [
+      21,
+      "Parlor Apartments"
+    ],
+    "compoundpttyhouselockup": [
+      22,
+      "Southside Trap House"
+    ],
+    "compoundpttyabandonedcommunitycenter": [
+      23,
+      "Kamar Devon Community Center"
+    ],
+    "compoundguardiabrothersboatyard": [
+      24,
+      "Saber Shipping Yard"
+    ],
+    "compoundguardiabrothersstagingpoint": [
+      25,
+      "Casa Guardia"
+    ],
+    "compoundguardiabrothersdistributioncenter": [
+      26,
+      "Saber Shipping Facility"
+    ],
+    "frontcriminalexoticanimals": [
+      27,
+      "Exotic Animals Front"
+    ],
+    "compoundcriminalgraffitilab": [
+      28,
+      "Mill Station Radar Base"
+    ],
+    "compoundcriminalindustrialweedgrow": [
+      29,
+      "Industrial Weed Grow"
+    ],
+    "compoundcriminalvehiclechopshop": [
+      30,
+      "Slator Towing Inc"
+    ],
+    "compoundcriminalweaponsexport": [
+      31,
+      "Leonida Carrier Warehouse"
+    ],
+    "frontcriminalcigarimport": [
+      32,
+      "Cigar Import Front"
+    ],
+    "compoundcriminalcartheftring": [
+      33,
+      "Chatfield Storage & Logistics"
+    ],
+    "compoundcriminalecstasygarage": [
+      34,
+      "Ocean Beach Lab"
+    ],
+    "compoundcriminaldrugkingpin": [
+      35,
+      "Vespucci Mansion"
+    ],
+    "frontcriminalgasstationmeth": [
+      36,
+      "Gas Station Meth Front"
+    ],
+    "compoundcriminalmushroomgrow": [
+      37,
+      "Walker Farm"
+    ],
+    "7fc09fac": [
+      38,
+      "Backroom Weed Front"
+    ],
+    "compoundcriminalnarcoboatrunner": [
+      39,
+      "Carter Mining Boathouse"
+    ]
+  }
+}

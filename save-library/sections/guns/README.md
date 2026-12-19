@@ -1,0 +1,88 @@
+# Weapons, variants and ammo
+
+[All topics](../README.md) · [AI file list](index.json)
+
+Read menu.tsv for the Progress list. Variant rows include the parent and slot. The discovery flag, shared unlock, character inventory and equipped kit are four separate checks. Check duplicate parent rows and preserve the active kit. The 228 discovery records include additional entries outside the 196 menu rows.
+
+## Guides and data
+
+- [menu.tsv](../../sections/guns/menu.tsv)
+- [additional.tsv](../../sections/guns/additional.tsv)
+- [ownership.md](../../sections/guns/ownership.md)
+- [kit-observations.md](../../sections/guns/kit-observations.md)
+- [VARIANT-OWNERSHIP.md](../../VARIANT-OWNERSHIP.md)
+- [ISLAND-POACHER-SARC0001.md](../../ISLAND-POACHER-SARC0001.md)
+- [13-weapons-discovery.md](../../13-weapons-discovery.md)
+- [weapons-fields.tsv](../../sections/guns/weapons-fields.tsv)
+
+## Catalogs
+
+- [progress-counts.json](../../sections/guns/progress-counts.json)
+- [range-rewards.json](../../generated/range-rewards.json)
+- [guns.json](../../generated/named/guns.json)
+- [gunvariants-recipes.json](../../generated/named/gunvariants-recipes.json)
+- [gun-recipes.json](../../generated/named/gun-recipes.json)
+- [ammo-catalog.json](../../generated/ammo-catalog.json)
+- [gundata-catalog.json](../../generated/gundata-catalog.json)
+- [gungear-catalog.json](../../generated/gungear-catalog.json)
+- [guns-catalog.json](../../generated/guns-catalog.json)
+- [gamekits-labels.json](../../generated/named/gamekits-labels.json)
+- [gamekits-recipes.json](../../generated/named/gamekits-recipes.json)
+- [ref-weapons.json](../../generated/ref-weapons.json)
+- [weapon-cosmetics-pins.json](../../generated/weapon-cosmetics-pins.json)
+- [weapontypes-catalog.json](../../generated/weapontypes-catalog.json)
+- [weapontypes-kits.json](../../generated/weapontypes-kits.json)
+- [weapontypes-weapons.json](../../generated/weapontypes-weapons.json)
+- [weaponunlocks-catalog.json](../../generated/weaponunlocks-catalog.json)
+
+## Reference logic
+
+- [variant_fields.py.txt](../../sections/guns/variant_fields.py.txt)
+- [gun_finish_catalog.py.txt](../../sections/guns/gun_finish_catalog.py.txt)
+- [gun_labels.py.txt](../../sections/guns/gun_labels.py.txt)
+- [gun_setup_catalog.py.txt](../../sections/guns/gun_setup_catalog.py.txt)
+- [gun_setups.py.txt](../../sections/guns/gun_setups.py.txt)
+- [k17_appearance.py.txt](../../sections/guns/k17_appearance.py.txt)
+- [weapon_records.py.txt](../../sections/guns/weapon_records.py.txt)
+- [ammo.py](../../engine/ammo.py)
+- [guns.py](../../engine/guns.py)
+- [gungear.py](../../engine/gungear.py)
+- [gundata.py](../../engine/gundata.py)
+- [gunvariants.py](../../engine/gunvariants.py)
+- [weaponawards.py](../../engine/weaponawards.py)
+- [weapontypes.py](../../engine/weapontypes.py)
+- [weaponunlocks.py](../../engine/weaponunlocks.py)
+- [gamekits.py](../../engine/gamekits.py)
+
+## Constants
+
+- [ammo__SPECIAL.json](../../generated/named/full/ammo__SPECIAL.json)
+- [gamekits__FINISH_ONLY_BEFORE.json](../../generated/named/full/gamekits__FINISH_ONLY_BEFORE.json)
+- [gamekits__HASHES.json](../../generated/named/full/gamekits__HASHES.json)
+- [gamekits__LABELS.json](../../generated/named/full/gamekits__LABELS.json)
+- [gamekits__NEW_155.json](../../generated/named/full/gamekits__NEW_155.json)
+- [gamekits__RECIPES.json](../../generated/named/full/gamekits__RECIPES.json)
+- [gundata__EVIDENCE.json](../../generated/named/full/gundata__EVIDENCE.json)
+- [gundata__EXPERIMENTAL_RECIPES.json](../../generated/named/full/gundata__EXPERIMENTAL_RECIPES.json)
+- [gundata__JASON.json](../../generated/named/full/gundata__JASON.json)
+- [gundata__LUCIA.json](../../generated/named/full/gundata__LUCIA.json)
+- [gundata__NOT_OFFERED.json](../../generated/named/full/gundata__NOT_OFFERED.json)
+- [gundata__RECIPES.json](../../generated/named/full/gundata__RECIPES.json)
+- [gundata__THROWN.json](../../generated/named/full/gundata__THROWN.json)
+- [gundata__THROWN_155.json](../../generated/named/full/gundata__THROWN_155.json)
+- [gundata__THROWN_COLUMNS.json](../../generated/named/full/gundata__THROWN_COLUMNS.json)
+- [guns__CHARACTERS.json](../../generated/named/full/guns__CHARACTERS.json)
+- [guns__EXTRA_KEYS.json](../../generated/named/full/guns__EXTRA_KEYS.json)
+- [guns__INVENTORY_ID.json](../../generated/named/full/guns__INVENTORY_ID.json)
+- [guns__OTHER.json](../../generated/named/full/guns__OTHER.json)
+- [guns__PS5_TESTED.json](../../generated/named/full/guns__PS5_TESTED.json)
+- [guns__STANDOUT_WAYS.json](../../generated/named/full/guns__STANDOUT_WAYS.json)
+- [gunvariants__EXTRA_MODS.json](../../generated/named/full/gunvariants__EXTRA_MODS.json)
+- [gunvariants__KIT_SLOT.json](../../generated/named/full/gunvariants__KIT_SLOT.json)
+- [gunvariants__NAMED_VARIANTS.json](../../generated/named/full/gunvariants__NAMED_VARIANTS.json)
+- [gunvariants__RECIPES.json](../../generated/named/full/gunvariants__RECIPES.json)
+- [gunvariants__VARIANTS.json](../../generated/named/full/gunvariants__VARIANTS.json)
+- [weaponawards__AWARDS.json](../../generated/named/full/weaponawards__AWARDS.json)
+- [weapontypes__KITS.json](../../generated/named/full/weapontypes__KITS.json)
+- [weapontypes__TYPES.json](../../generated/named/full/weapontypes__TYPES.json)
+- [weapontypes__WEAPONS.json](../../generated/named/full/weapontypes__WEAPONS.json)

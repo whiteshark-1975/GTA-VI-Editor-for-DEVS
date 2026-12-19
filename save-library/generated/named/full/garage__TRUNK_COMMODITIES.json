@@ -1,0 +1,102 @@
+{
+  "source": "engine/garage.py TRUNK_COMMODITIES",
+  "count": 16,
+  "data": [
+    {
+      "id": "faef2a6a",
+      "label": "Marked Bills T5",
+      "unitValue": 180,
+      "bag": "0f8b3aa4"
+    },
+    {
+      "id": "4d394efd",
+      "label": "Marked Bills T4",
+      "unitValue": null,
+      "bag": "0f8b3aa4"
+    },
+    {
+      "id": "0e75d177",
+      "label": "Marked Bills T3",
+      "unitValue": null,
+      "bag": "0f8b3aa4"
+    },
+    {
+      "id": "20b875fc",
+      "label": "Marked Bills T2",
+      "unitValue": null,
+      "bag": "970d49ae"
+    },
+    {
+      "id": "38aa25df",
+      "label": "Marked Bills T1",
+      "unitValue": null,
+      "bag": "8c703474"
+    },
+    {
+      "id": "e60d02f5",
+      "label": "Cocaine",
+      "unitValue": 1200,
+      "bag": "8c703474"
+    },
+    {
+      "id": "c4068de5",
+      "label": "Half Brick Cocaine",
+      "unitValue": null,
+      "bag": "970d49ae"
+    },
+    {
+      "id": "446b2ffd",
+      "label": "Crystal (Meth)",
+      "unitValue": 830,
+      "bag": "8c703474"
+    },
+    {
+      "id": "befb879f",
+      "label": "Weed",
+      "unitValue": 0,
+      "bag": "8c703474"
+    },
+    {
+      "id": "2344ad8c",
+      "label": "Lean",
+      "unitValue": 0,
+      "bag": "8c703474"
+    },
+    {
+      "id": "1447376b",
+      "label": "Acid",
+      "unitValue": null,
+      "bag": "970d49ae"
+    },
+    {
+      "id": "849efa14",
+      "label": "Shrooms",
+      "unitValue": null,
+      "bag": "0f8b3aa4"
+    },
+    {
+      "id": "f0c21b48",
+      "label": "Jewelry High",
+      "unitValue": 210,
+      "bag": "970d49ae"
+    },
+    {
+      "id": "961ede90",
+      "label": "Jewelry Low",
+      "unitValue": 90,
+      "bag": "970d49ae"
+    },
+    {
+      "id": "c7e59bac",
+      "label": "Jewelry",
+      "unitValue": null,
+      "bag": "8c703474"
+    },
+    {
+      "id": "8f07f1c7",
+      "label": "Imitation Jewelry",
+      "unitValue": null,
+      "bag": "970d49ae"
+    }
+  ]
+}

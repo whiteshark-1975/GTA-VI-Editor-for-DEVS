@@ -1,0 +1,68 @@
+{
+  "source": "engine/gamekits.py LABELS",
+  "count": 15,
+  "named": 15,
+  "unnamed": 0,
+  "items": [
+    {
+      "key": "cf339c0d",
+      "value": "Hillinger M306 TMR"
+    },
+    {
+      "key": "62315124",
+      "value": "Kozlov KVGA-12"
+    },
+    {
+      "key": "1cdd313e",
+      "value": "Hillinger Heathen"
+    },
+    {
+      "key": "b46f4efe",
+      "value": "Girardi ES18"
+    },
+    {
+      "key": "a96d4140",
+      "value": "Scorpio Akulus"
+    },
+    {
+      "key": "8a47693c",
+      "value": "Goodwin Comshot 12"
+    },
+    {
+      "key": "f6f083a9",
+      "value": "Fairview FF-50"
+    },
+    {
+      "key": "c4e9d4ed",
+      "value": "Shrewsbury SMS-01"
+    },
+    {
+      "key": "58a6daa2",
+      "value": "Klose K17 MCD"
+    },
+    {
+      "key": "78f78bad",
+      "value": "AdB PD-90"
+    },
+    {
+      "key": "acbf3e81",
+      "value": "Hillinger M306"
+    },
+    {
+      "key": "7115d13a",
+      "value": "Deever Tech GLR40"
+    },
+    {
+      "key": "1fef3cbd",
+      "value": "Hauners H-AT"
+    },
+    {
+      "key": "517ab3f0",
+      "value": "Molotov"
+    },
+    {
+      "key": "82ace2d4",
+      "value": "Flash Grenade"
+    }
+  ]
+}

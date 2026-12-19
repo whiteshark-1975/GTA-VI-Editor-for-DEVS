@@ -1,0 +1,3385 @@
+{
+  "of": 480,
+  "teams": {
+    "amhero": "Am Hero",
+    "bywrestling": "BY Wrestling",
+    "clubfutbol": "Club Futbol",
+    "corkers": "Corkers",
+    "delights": "Delights",
+    "eduni": "Eduni",
+    "flamingos": "Flamingos",
+    "hooker": "Hooker",
+    "joh": "JOH",
+    "manatees": "Manatees",
+    "n1n": "N1N",
+    "narcos": "Narcos",
+    "panic": "Panic",
+    "penetrators": "Penetrators",
+    "pounders": "Pounders",
+    "ratface": "Ratface",
+    "swingers": "Swingers",
+    "wrath": "Wrath"
+  },
+  "cards": [
+    {
+      "key": "00f01fa2",
+      "item": "baf3cba4",
+      "team": "panic",
+      "player": "orlov",
+      "label": "Nikkander Orlov (Silver)"
+    },
+    {
+      "key": "02d39699",
+      "item": "7206c01a",
+      "team": "clubfutbol",
+      "player": "badge",
+      "label": "Badge (Silver)"
+    },
+    {
+      "key": "0343c784",
+      "item": "a42a186c",
+      "team": "joh",
+      "player": "kelly",
+      "label": "Kelly (Purple)"
+    },
+    {
+      "key": "048d7be0",
+      "item": "a0a753be",
+      "team": "wrath",
+      "player": "barnett",
+      "label": "B'ryan Barnett (Bronze)"
+    },
+    {
+      "key": "049e23a3",
+      "item": "d0a1d183",
+      "team": "pounders",
+      "player": "taber",
+      "label": "Lionel Taber"
+    },
+    {
+      "key": "050c218c",
+      "item": "c49f48cc",
+      "team": "bywrestling",
+      "player": "lukex",
+      "label": "Luke X"
+    },
+    {
+      "key": "06c445b2",
+      "item": "577d19cf",
+      "team": "eduni",
+      "player": "effects",
+      "label": "Side Effect (Blue)"
+    },
+    {
+      "key": "077e70f7",
+      "item": "b6e2a9a7",
+      "team": "eduni",
+      "player": "rightwing",
+      "label": "Right Wing (Silver)"
+    },
+    {
+      "key": "08c8f7c2",
+      "item": "1188f562",
+      "team": "ratface",
+      "player": "deathswallow",
+      "label": "Death of Swallow (Maroon)"
+    },
+    {
+      "key": "08fb3d65",
+      "item": "b9e6e094",
+      "team": "narcos",
+      "player": "kasey",
+      "label": "Carl Kasey"
+    },
+    {
+      "key": "092176f0",
+      "item": "f8fa6ab5",
+      "team": "n1n",
+      "player": "serena",
+      "label": "Serena (Silver)"
+    },
+    {
+      "key": "0a211716",
+      "item": "4c728db6",
+      "team": "swingers",
+      "player": "king",
+      "label": "Duke King (Red)"
+    },
+    {
+      "key": "0ae56874",
+      "item": "e40cc153",
+      "team": "ratface",
+      "player": "betrayal",
+      "label": "Silver Age Betrayal (Blue)"
+    },
+    {
+      "key": "0b5e4e80",
+      "item": "8e8b1d58",
+      "team": "ratface",
+      "player": "ratface",
+      "label": "Ratface (Purple)"
+    },
+    {
+      "key": "0c8425d7",
+      "item": "c5677f21",
+      "team": "joh",
+      "player": "luckett",
+      "label": "Zaria \u201cRI RI\u201d Luckett (Gold)"
+    },
+    {
+      "key": "0d803ab7",
+      "item": "1f3379b9",
+      "team": "flamingos",
+      "player": "cruz",
+      "label": "Julian Cruz (Gold)"
+    },
+    {
+      "key": "0da43565",
+      "item": "bbe76628",
+      "team": "n1n",
+      "player": "serena",
+      "label": "Serena (Gold)"
+    },
+    {
+      "key": "0db76332",
+      "item": "0f5bc280",
+      "team": "corkers",
+      "player": "herndon",
+      "label": "Anthony Herndon (Gold)"
+    },
+    {
+      "key": "0de8779b",
+      "item": "b8e2608a",
+      "team": "amhero",
+      "player": "flamer",
+      "label": "Flamer (Blue)"
+    },
+    {
+      "key": "0ec8cc84",
+      "item": "b233299c",
+      "team": "bywrestling",
+      "player": "katiek",
+      "label": "Katie K"
+    },
+    {
+      "key": "0f292365",
+      "item": "4e2ce494",
+      "team": "wrath",
+      "player": "goosen",
+      "label": "Bruce Goosen"
+    },
+    {
+      "key": "0f489d54",
+      "item": "2600ab73",
+      "team": "penetrators",
+      "player": "avain",
+      "label": "Alexander Avain (Silver)"
+    },
+    {
+      "key": "1012f014",
+      "item": "5d9cb39a",
+      "team": "ratface",
+      "player": "ratster",
+      "label": "The Ratster (Purple)"
+    },
+    {
+      "key": "10154655",
+      "item": "48fd6808",
+      "team": "pounders",
+      "player": "maivia",
+      "label": "Laki Maivia (Gold)"
+    },
+    {
+      "key": "106d0e1a",
+      "item": "9e01d11f",
+      "team": "joh",
+      "player": "kadisha",
+      "label": "Kadisha (Red)"
+    },
+    {
+      "key": "109d60e4",
+      "item": "ce9f9858",
+      "team": "amhero",
+      "player": "unclesam",
+      "label": "Great Uncle Sam (Red)"
+    },
+    {
+      "key": "10f2c7c7",
+      "item": "4fd9f1ad",
+      "team": "manatees",
+      "player": "schneeman",
+      "label": "Jacob Schneeman"
+    },
+    {
+      "key": "133604f0",
+      "item": "bf864e03",
+      "team": "bywrestling",
+      "player": "smith",
+      "label": "Blood Smith"
+    },
+    {
+      "key": "137b77d0",
+      "item": "fc687176",
+      "team": "n1n",
+      "player": "amie",
+      "label": "Aimie (Pink)"
+    },
+    {
+      "key": "13947c0a",
+      "item": "9f5c4145",
+      "team": "clubfutbol",
+      "player": "burke",
+      "label": "Ellie Burke (Teal)"
+    },
+    {
+      "key": "1400ef20",
+      "item": "dc4f3ef7",
+      "team": "ratface",
+      "player": "ratster",
+      "label": "The Ratster (Blue)"
+    },
+    {
+      "key": "1448d99e",
+      "item": "71d8461d",
+      "team": "manatees",
+      "player": "rivers",
+      "label": "Maleek Rivers (Bronze)"
+    },
+    {
+      "key": "14bd4f01",
+      "item": "da23b97a",
+      "team": "pounders",
+      "player": "goldbart",
+      "label": "Maximus Goldbart (Silver)"
+    },
+    {
+      "key": "14ce6f2d",
+      "item": "a5789394",
+      "team": "narcos",
+      "player": "adams",
+      "label": "Otis Adams (Teal)"
+    },
+    {
+      "key": "1510a096",
+      "item": "773df4d1",
+      "team": "joh",
+      "player": "pace",
+      "label": "Pricilla Pace (Silver)"
+    },
+    {
+      "key": "153b7d71",
+      "item": "3a249e68",
+      "team": "joh",
+      "player": "pace",
+      "label": "Pricilla Pace (Bronze)"
+    },
+    {
+      "key": "154ab3df",
+      "item": "e16a93cb",
+      "team": "panic",
+      "player": "carter",
+      "label": "Damarion Carter (Silver)"
+    },
+    {
+      "key": "15b41cd5",
+      "item": "2ef563bc",
+      "team": "ratface",
+      "player": "illuminaughty",
+      "label": "Illuminaughty (Purple)"
+    },
+    {
+      "key": "15dd4bcb",
+      "item": "07e515bd",
+      "team": "flamingos",
+      "player": "cienfuegos",
+      "label": "Angel Cienfuegos (Pink)"
+    },
+    {
+      "key": "165485f2",
+      "item": "265c5333",
+      "team": "joh",
+      "player": "luckett",
+      "label": "Zaria \u201cRI RI\u201d Luckett (Bronze)"
+    },
+    {
+      "key": "16d5af68",
+      "item": "187eaed1",
+      "team": "joh",
+      "player": "watts",
+      "label": "Jada Watts (Gold)"
+    },
+    {
+      "key": "176224ac",
+      "item": "4a34c251",
+      "team": "corkers",
+      "player": "jackson",
+      "label": "Terrence Jackson (Red)"
+    },
+    {
+      "key": "189e765a",
+      "item": "7ab1667c",
+      "team": "ratface",
+      "player": "todd",
+      "label": "Todd (Maroon)"
+    },
+    {
+      "key": "18c5df20",
+      "item": "2f319dc8",
+      "team": "pounders",
+      "player": "butler",
+      "label": "Rider Butler (Bronze)"
+    },
+    {
+      "key": "1901834a",
+      "item": "caae35bf",
+      "team": "wrath",
+      "player": "bowery",
+      "label": "James Bowery (Blue)"
+    },
+    {
+      "key": "192e1dd8",
+      "item": "d346eb10",
+      "team": "hooker",
+      "player": "sapphire",
+      "label": "Sapphire (Gold)"
+    },
+    {
+      "key": "19d57817",
+      "item": "c9f76de5",
+      "team": "n1n",
+      "player": "serena",
+      "label": "Serena (Bronze)"
+    },
+    {
+      "key": "1a078da5",
+      "item": "03e0f65e",
+      "team": "flamingos",
+      "player": "caballero",
+      "label": "Mateo Caballero (Bronze)"
+    },
+    {
+      "key": "1b8aba5c",
+      "item": "36c0c54d",
+      "team": "joh",
+      "player": "christel",
+      "label": "Christel (Pink)"
+    },
+    {
+      "key": "1be6ce57",
+      "item": "675d1d14",
+      "team": "penetrators",
+      "player": "volkov",
+      "label": "Lev Volkov (Bronze)"
+    },
+    {
+      "key": "1d4206b7",
+      "item": "5e1b9c6e",
+      "team": "flamingos",
+      "player": "lee",
+      "label": "Thunder Lee"
+    },
+    {
+      "key": "1d782bea",
+      "item": "647d4f40",
+      "team": "narcos",
+      "player": "mackjr",
+      "label": "Dylan Ezequiel Mack Jr. (Silver)"
+    },
+    {
+      "key": "1db04e77",
+      "item": "eea77696",
+      "team": "manatees",
+      "player": "alford",
+      "label": "Delord Nathan Alford"
+    },
+    {
+      "key": "1ef84be7",
+      "item": "0e0afdbc",
+      "team": "delights",
+      "player": "mjason",
+      "label": "Jason"
+    },
+    {
+      "key": "1f241309",
+      "item": "bd7cd441",
+      "team": "pounders",
+      "player": "maivia",
+      "label": "Laki Maivia (Bronze)"
+    },
+    {
+      "key": "1f9efe8f",
+      "item": "89eac83e",
+      "team": "amhero",
+      "player": "immigrintasma",
+      "label": "Immigrantasma (Red)"
+    },
+    {
+      "key": "20440a6a",
+      "item": "a8c93e54",
+      "team": "delights",
+      "player": "fvicki",
+      "label": "Vicki"
+    },
+    {
+      "key": "20736295",
+      "item": "83b6ac32",
+      "team": "swingers",
+      "player": "garcia",
+      "label": "Juan Carlos Garcia"
+    },
+    {
+      "key": "21224c7f",
+      "item": "abb12925",
+      "team": "n1n",
+      "player": "meghan",
+      "label": "Meghan (Gold)"
+    },
+    {
+      "key": "220e9418",
+      "item": "a1726110",
+      "team": "amhero",
+      "player": "flamerrw",
+      "label": "Flamer & Right Wing (White)"
+    },
+    {
+      "key": "22364108",
+      "item": "b1546ae4",
+      "team": "delights",
+      "player": "ftracy",
+      "label": "Tracy"
+    },
+    {
+      "key": "232a8d5d",
+      "item": "e4cb0a63",
+      "team": "hooker",
+      "player": "kalisha",
+      "label": "Kalisha (Bronze)"
+    },
+    {
+      "key": "23be296f",
+      "item": "30eb9e71",
+      "team": "wrath",
+      "player": "trinh",
+      "label": "Thien Trinh (Bronze)"
+    },
+    {
+      "key": "24d59d1c",
+      "item": "bfe4bc01",
+      "team": "delights",
+      "player": "fnicole",
+      "label": "Nicole"
+    },
+    {
+      "key": "24de9824",
+      "item": "2eac085e",
+      "team": "wrath",
+      "player": "bowery",
+      "label": "James Bowery (Silver)"
+    },
+    {
+      "key": "263f5855",
+      "item": "e429c235",
+      "team": "penetrators",
+      "player": "berry",
+      "label": "Lamont Berry"
+    },
+    {
+      "key": "2643e352",
+      "item": "70587277",
+      "team": "panic",
+      "player": "allen",
+      "label": "Quinton Allen (Gold)"
+    },
+    {
+      "key": "2703387e",
+      "item": "aaeff334",
+      "team": "swingers",
+      "player": "yamada",
+      "label": "Ichiro Yamada (Silver)"
+    },
+    {
+      "key": "2a1f8754",
+      "item": "e4913175",
+      "team": "wrath",
+      "player": "pearson",
+      "label": "Dartanyon Pearson"
+    },
+    {
+      "key": "2a4de7b5",
+      "item": "af9b613e",
+      "team": "hooker",
+      "player": "boris",
+      "label": "Boris (Gold)"
+    },
+    {
+      "key": "2a7ad729",
+      "item": "c4f5a57b",
+      "team": "panic",
+      "player": "allen",
+      "label": "Quinton Allen (Bronze)"
+    },
+    {
+      "key": "2b088cfb",
+      "item": "d4162e48",
+      "team": "eduni",
+      "player": "mri",
+      "label": "MR.I (Pink)"
+    },
+    {
+      "key": "2b282f5d",
+      "item": "6922a899",
+      "team": "manatees",
+      "player": "rivers",
+      "label": "Maleek Rivers (Silver)"
+    },
+    {
+      "key": "2bf4af29",
+      "item": "407b1422",
+      "team": "hooker",
+      "player": "diego",
+      "label": "Diego"
+    },
+    {
+      "key": "2d2fae79",
+      "item": "b29df0e0",
+      "team": "hooker",
+      "player": "drake",
+      "label": "Drake (Silver)"
+    },
+    {
+      "key": "2df1f57b",
+      "item": "66f8927c",
+      "team": "eduni",
+      "player": "fornicator",
+      "label": "Fornicator (Pink)"
+    },
+    {
+      "key": "2e054e23",
+      "item": "0c673db7",
+      "team": "panic",
+      "player": "allen",
+      "label": "Quinton Allen (Silver)"
+    },
+    {
+      "key": "2e092ba0",
+      "item": "a69f3d6f",
+      "team": "clubfutbol",
+      "player": "harris",
+      "label": "Ian Harris (Silver)"
+    },
+    {
+      "key": "2e58cad9",
+      "item": "b9d063e0",
+      "team": "eduni",
+      "player": "mri",
+      "label": "MR.I (Orange)"
+    },
+    {
+      "key": "2e5df19d",
+      "item": "2a31fb5b",
+      "team": "eduni",
+      "player": "effects",
+      "label": "Side Effect (Pink)"
+    },
+    {
+      "key": "2e76183b",
+      "item": "09f68107",
+      "team": "joh",
+      "player": "jemila",
+      "label": "Jemila (Purple)"
+    },
+    {
+      "key": "2ea8a406",
+      "item": "b5896095",
+      "team": "eduni",
+      "player": "placebo",
+      "label": "Dr. Placebo (Orange)"
+    },
+    {
+      "key": "2ea8be21",
+      "item": "2129973a",
+      "team": "joh",
+      "player": "monalisa",
+      "label": "MonaLi$a (Bronze)"
+    },
+    {
+      "key": "2f888f16",
+      "item": "441bb4dc",
+      "team": "swingers",
+      "player": "yamada",
+      "label": "Ichiro Yamada (Gold)"
+    },
+    {
+      "key": "2f98ba8e",
+      "item": "3e52546c",
+      "team": "wrath",
+      "player": "trinh",
+      "label": "Thien Trinh (Silver)"
+    },
+    {
+      "key": "2fa55a7c",
+      "item": "1cbb2946",
+      "team": "bywrestling",
+      "player": "deangelo",
+      "label": "Chrissy Deangelo"
+    },
+    {
+      "key": "2fdd616b",
+      "item": "2f3822f4",
+      "team": "corkers",
+      "player": "turner",
+      "label": "Franklin Turner (Bronze)"
+    },
+    {
+      "key": "2feda9f6",
+      "item": "a2cdabc8",
+      "team": "corkers",
+      "player": "fuente",
+      "label": "Jesus De Fuente"
+    },
+    {
+      "key": "2ff95c91",
+      "item": "533d7d4a",
+      "team": "wrath",
+      "player": "barnett",
+      "label": "B'ryan Barnett (Silver)"
+    },
+    {
+      "key": "2ffc0d8f",
+      "item": "3f905bbf",
+      "team": "ratface",
+      "player": "illuminaughty",
+      "label": "Illuminaughty (Blue)"
+    },
+    {
+      "key": "303b5db5",
+      "item": "9b4b59b8",
+      "team": "corkers",
+      "player": "larios",
+      "label": "Carlos Larios (Silver)"
+    },
+    {
+      "key": "30545cfb",
+      "item": "2e558e5a",
+      "team": "penetrators",
+      "player": "volkov",
+      "label": "Lev Volkov (Silver)"
+    },
+    {
+      "key": "305ea4a2",
+      "item": "dd7f8869",
+      "team": "pounders",
+      "player": "mease",
+      "label": "Dravy Mease (Red)"
+    },
+    {
+      "key": "30996ab4",
+      "item": "e0e929cf",
+      "team": "narcos",
+      "player": "mcvee",
+      "label": "Nicky McVee (Gold)"
+    },
+    {
+      "key": "30c0b846",
+      "item": "0d88f318",
+      "team": "panic",
+      "player": "orlov",
+      "label": "Nikkander Orlov (Yellow)"
+    },
+    {
+      "key": "31934269",
+      "item": "78830409",
+      "team": "corkers",
+      "player": "herndon",
+      "label": "Anthony Herndon (Silver)"
+    },
+    {
+      "key": "3271ab33",
+      "item": "4bf746c0",
+      "team": "ratface",
+      "player": "krueks",
+      "label": "Captain Kreuks (Purple)"
+    },
+    {
+      "key": "32e13752",
+      "item": "63b264b3",
+      "team": "wrath",
+      "player": "pokeii",
+      "label": "Anthony Poke II (Red)"
+    },
+    {
+      "key": "32f3cd36",
+      "item": "097646b9",
+      "team": "amhero",
+      "player": "unclesam",
+      "label": "Great Uncle Sam (Blue)"
+    },
+    {
+      "key": "331a3317",
+      "item": "e23602d6",
+      "team": "joh",
+      "player": "kelly",
+      "label": "Kelly (Pink)"
+    },
+    {
+      "key": "33e24a63",
+      "item": "dd03cd61",
+      "team": "swingers",
+      "player": "freeman",
+      "label": "Christian Freeman (Blue)"
+    },
+    {
+      "key": "340f43ae",
+      "item": "9aeef9fb",
+      "team": "clubfutbol",
+      "player": "juarez",
+      "label": "Lupin Juarez"
+    },
+    {
+      "key": "341ce88d",
+      "item": "19dac670",
+      "team": "bywrestling",
+      "player": "mclean",
+      "label": "Danny McLean"
+    },
+    {
+      "key": "34ddead6",
+      "item": "5e649fc3",
+      "team": "panic",
+      "player": "markic",
+      "label": "Jakob Markic (Purple)"
+    },
+    {
+      "key": "351ae1d5",
+      "item": "6eab07b0",
+      "team": "narcos",
+      "player": "rook",
+      "label": "Leroy Rook (Silver)"
+    },
+    {
+      "key": "352aec78",
+      "item": "1e0bb066",
+      "team": "delights",
+      "player": "fperla",
+      "label": "Perla"
+    },
+    {
+      "key": "36e3667a",
+      "item": "ebb7da48",
+      "team": "eduni",
+      "player": "placebo",
+      "label": "Dr. Placebo (Blue)"
+    },
+    {
+      "key": "36e8d5b3",
+      "item": "7994df56",
+      "team": "manatees",
+      "player": "macklerath",
+      "label": "Georgie Macklerath (Silver)"
+    },
+    {
+      "key": "376eba26",
+      "item": "aca237ed",
+      "team": "swingers",
+      "player": "kendricks",
+      "label": "Steven Kendricks"
+    },
+    {
+      "key": "3828bd3a",
+      "item": "26446c84",
+      "team": "clubfutbol",
+      "player": "badge",
+      "label": "Badge (Bronze)"
+    },
+    {
+      "key": "386388c3",
+      "item": "729a71cb",
+      "team": "wrath",
+      "player": "orlowski",
+      "label": "Alvin Orlowski"
+    },
+    {
+      "key": "386b274a",
+      "item": "5d223021",
+      "team": "manatees",
+      "player": "macklerath",
+      "label": "Georgie Macklerath (Bronze)"
+    },
+    {
+      "key": "398583c2",
+      "item": "04730232",
+      "team": "wrath",
+      "player": "stine",
+      "label": "Robbie Stine (Bronze)"
+    },
+    {
+      "key": "39e106d7",
+      "item": "03aa1c8b",
+      "team": "pounders",
+      "player": "paton",
+      "label": "Zander Paton"
+    },
+    {
+      "key": "39fb6a26",
+      "item": "99f9eaf6",
+      "team": "flamingos",
+      "player": "toye",
+      "label": "Harold Toye (Blue)"
+    },
+    {
+      "key": "3b6d2154",
+      "item": "181e0d88",
+      "team": "joh",
+      "player": "pace",
+      "label": "Pricilla Pace (Gold)"
+    },
+    {
+      "key": "3cb89cae",
+      "item": "584b55a6",
+      "team": "panic",
+      "player": "orlov",
+      "label": "Nikkander Orlov (Purple)"
+    },
+    {
+      "key": "3dacd128",
+      "item": "e39ddd8b",
+      "team": "corkers",
+      "player": "jackson",
+      "label": "Terrence Jackson (Blue)"
+    },
+    {
+      "key": "3df219a7",
+      "item": "2b56264f",
+      "team": "joh",
+      "player": "campbell",
+      "label": "Lexi Campbell (Silver)"
+    },
+    {
+      "key": "3f354d82",
+      "item": "6b51e43e",
+      "team": "clubfutbol",
+      "player": "wolff",
+      "label": "Oskar Wolff (Silver)"
+    },
+    {
+      "key": "3ff90023",
+      "item": "5ef96b24",
+      "team": "delights",
+      "player": "mlucky",
+      "label": "Lucky"
+    },
+    {
+      "key": "3ffcccce",
+      "item": "3d6b815e",
+      "team": "n1n",
+      "player": "meghan",
+      "label": "Meghan (Bronze)"
+    },
+    {
+      "key": "4050b116",
+      "item": "4b19d735",
+      "team": "hooker",
+      "player": "sapphire",
+      "label": "Sapphire (Bronze)"
+    },
+    {
+      "key": "407d7114",
+      "item": "89599be2",
+      "team": "wrath",
+      "player": "trinh",
+      "label": "Thien Trinh (Gold)"
+    },
+    {
+      "key": "40dcd84c",
+      "item": "0cbf5643",
+      "team": "flamingos",
+      "player": "whitlock",
+      "label": "Ulysses Whitlock (Bronze)"
+    },
+    {
+      "key": "41af7863",
+      "item": "004f662a",
+      "team": "n1n",
+      "player": "jesenia",
+      "label": "Jesenia (Gold)"
+    },
+    {
+      "key": "41d0bdf5",
+      "item": "a231350d",
+      "team": "panic",
+      "player": "belton",
+      "label": "Jackson Belton"
+    },
+    {
+      "key": "42343ab7",
+      "item": "efdd24b9",
+      "team": "clubfutbol",
+      "player": "burke",
+      "label": "Ellie Burke (Silver)"
+    },
+    {
+      "key": "42eddfca",
+      "item": "ff1b0088",
+      "team": "n1n",
+      "player": "louise",
+      "label": "Louise (Bronze)"
+    },
+    {
+      "key": "431072a0",
+      "item": "bb4f7867",
+      "team": "narcos",
+      "player": "lewicki",
+      "label": "Kyle Lewicki (Silver)"
+    },
+    {
+      "key": "435704f8",
+      "item": "437a3781",
+      "team": "panic",
+      "player": "ericks",
+      "label": "Terrance Ericks (Silver)"
+    },
+    {
+      "key": "43b480e2",
+      "item": "cfd49d2a",
+      "team": "amhero",
+      "player": "educatedwoman",
+      "label": "The Educated Woman (Blue)"
+    },
+    {
+      "key": "43f750a4",
+      "item": "5294f00f",
+      "team": "eduni",
+      "player": "capsule",
+      "label": "Capsule (Pink)"
+    },
+    {
+      "key": "4405a8d8",
+      "item": "2ceb1d4e",
+      "team": "narcos",
+      "player": "heffer",
+      "label": "Beck R. Heffer (Orange)"
+    },
+    {
+      "key": "4459b221",
+      "item": "1f35cf76",
+      "team": "joh",
+      "player": "jemila",
+      "label": "Jemila (Pink)"
+    },
+    {
+      "key": "445f338f",
+      "item": "c1892bd4",
+      "team": "penetrators",
+      "player": "marcus",
+      "label": "Noah Marcus (Silver)"
+    },
+    {
+      "key": "44dae8b3",
+      "item": "cadf0a03",
+      "team": "delights",
+      "player": "mlance",
+      "label": "Lance"
+    },
+    {
+      "key": "453d6953",
+      "item": "5911609b",
+      "team": "wrath",
+      "player": "pokeii",
+      "label": "Anthony Poke II (Blue)"
+    },
+    {
+      "key": "455a340e",
+      "item": "82cb8b85",
+      "team": "eduni",
+      "player": "placebo",
+      "label": "Dr. Placebo (Pink)"
+    },
+    {
+      "key": "45c614ed",
+      "item": "4d05c6d9",
+      "team": "narcos",
+      "player": "heffer",
+      "label": "Beck R. Heffer (Silver)"
+    },
+    {
+      "key": "46288c46",
+      "item": "6f5e60a2",
+      "team": "amhero",
+      "player": "samandblunt",
+      "label": "Great Uncle Sam & President Blunt (Blue)"
+    },
+    {
+      "key": "4657c20f",
+      "item": "e9409a85",
+      "team": "clubfutbol",
+      "player": "wolff",
+      "label": "Oskar Wolff (Pink)"
+    },
+    {
+      "key": "46a57460",
+      "item": "fef89dda",
+      "team": "ratface",
+      "player": "wokester",
+      "label": "Wokester (Purple)"
+    },
+    {
+      "key": "46c45c76",
+      "item": "808e9d20",
+      "team": "panic",
+      "player": "ericks",
+      "label": "Terrance Ericks (Bronze)"
+    },
+    {
+      "key": "470093f0",
+      "item": "025ed890",
+      "team": "swingers",
+      "player": "velasco",
+      "label": "Lalo Velasco (Silver)"
+    },
+    {
+      "key": "4850c2f2",
+      "item": "a901ca35",
+      "team": "clubfutbol",
+      "player": "badge",
+      "label": "Badge (Gold)"
+    },
+    {
+      "key": "48941959",
+      "item": "61d13e6d",
+      "team": "hooker",
+      "player": "kalvyn",
+      "label": "Kalvyn"
+    },
+    {
+      "key": "48f7bcd2",
+      "item": "a776ce82",
+      "team": "clubfutbol",
+      "player": "croydon",
+      "label": "Emma Croydon (Silver)"
+    },
+    {
+      "key": "4ac7f0df",
+      "item": "65a595c3",
+      "team": "penetrators",
+      "player": "richardson",
+      "label": "Demario Richardson (Silver)"
+    },
+    {
+      "key": "4af76a4f",
+      "item": "108c0af3",
+      "team": "eduni",
+      "player": "vaccerine",
+      "label": "Vaccerine (Orange)"
+    },
+    {
+      "key": "4bccff6b",
+      "item": "2f50cf90",
+      "team": "pounders",
+      "player": "beach",
+      "label": "Granian Beach"
+    },
+    {
+      "key": "4c36ff68",
+      "item": "50d26808",
+      "team": "delights",
+      "player": "fdaisy",
+      "label": "Daisy"
+    },
+    {
+      "key": "4cb81f91",
+      "item": "46b3cc44",
+      "team": "bywrestling",
+      "player": "sterling",
+      "label": "Judas Sterling"
+    },
+    {
+      "key": "4ce552cf",
+      "item": "e24caa3b",
+      "team": "amhero",
+      "player": "rightwing",
+      "label": "Right Wing (Blue)"
+    },
+    {
+      "key": "4d01e51d",
+      "item": "3ebdedf4",
+      "team": "joh",
+      "player": "blue",
+      "label": "Brianna Blue (Red)"
+    },
+    {
+      "key": "4d3f38a3",
+      "item": "d6637f49",
+      "team": "clubfutbol",
+      "player": "correo",
+      "label": "Leon Correo (Gold)"
+    },
+    {
+      "key": "4de89038",
+      "item": "0e13cd46",
+      "team": "bywrestling",
+      "player": "heavy",
+      "label": "L.Heavy"
+    },
+    {
+      "key": "4e613e05",
+      "item": "5f1cb75a",
+      "team": "delights",
+      "player": "fnevaeh",
+      "label": "Nevaeh"
+    },
+    {
+      "key": "4ee46f64",
+      "item": "0b3ac213",
+      "team": "joh",
+      "player": "kelly",
+      "label": "Kelly (Red)"
+    },
+    {
+      "key": "4f1062af",
+      "item": "ccd34222",
+      "team": "bywrestling",
+      "player": "wild",
+      "label": "J.D. Wild"
+    },
+    {
+      "key": "4f602f8c",
+      "item": "5e91eaf4",
+      "team": "clubfutbol",
+      "player": "northgate",
+      "label": "Gerry Northgate"
+    },
+    {
+      "key": "500f931f",
+      "item": "55f89860",
+      "team": "pounders",
+      "player": "quintana",
+      "label": "Benjamin Quintana"
+    },
+    {
+      "key": "50679dce",
+      "item": "098af602",
+      "team": "ratface",
+      "player": "todd",
+      "label": "Todd (Blue)"
+    },
+    {
+      "key": "508153b4",
+      "item": "4c0c97f9",
+      "team": "corkers",
+      "player": "clemmons",
+      "label": "Jonah Clemmons (Red)"
+    },
+    {
+      "key": "50cdf5cf",
+      "item": "978bd9d5",
+      "team": "clubfutbol",
+      "player": "florence",
+      "label": "Anne Florence (Teal)"
+    },
+    {
+      "key": "50f1e1ad",
+      "item": "67efacb0",
+      "team": "wrath",
+      "player": "alaalatoa",
+      "label": "Atonga Alaalatoa"
+    },
+    {
+      "key": "5140ad28",
+      "item": "8aace121",
+      "team": "n1n",
+      "player": "clarissa",
+      "label": "Clarissa (Gold)"
+    },
+    {
+      "key": "514a3436",
+      "item": "bafaa5d3",
+      "team": "hooker",
+      "player": "angel",
+      "label": "Angel (Gold)"
+    },
+    {
+      "key": "514c6370",
+      "item": "247ef803",
+      "team": "joh",
+      "player": "campbell",
+      "label": "Lexi Campbell (Gold)"
+    },
+    {
+      "key": "51f0c6dd",
+      "item": "00ac5f01",
+      "team": "ratface",
+      "player": "krueks",
+      "label": "Captain Kreuks (Blue)"
+    },
+    {
+      "key": "5300b78e",
+      "item": "47130b69",
+      "team": "hooker",
+      "player": "crystal",
+      "label": "Crystal"
+    },
+    {
+      "key": "5419be28",
+      "item": "4d6e3aa6",
+      "team": "pounders",
+      "player": "topolski",
+      "label": "Randolph Topolski (Silver)"
+    },
+    {
+      "key": "55600f1e",
+      "item": "91cc9c06",
+      "team": "joh",
+      "player": "monalisa",
+      "label": "MonaLi$a (Gold)"
+    },
+    {
+      "key": "56932e79",
+      "item": "cca7728f",
+      "team": "clubfutbol",
+      "player": "badge",
+      "label": "Badge (Teal)"
+    },
+    {
+      "key": "571f0c03",
+      "item": "63628e7a",
+      "team": "panic",
+      "player": "camp",
+      "label": "Carl Camp"
+    },
+    {
+      "key": "579de0e2",
+      "item": "b239231e",
+      "team": "ratface",
+      "player": "ifred",
+      "label": "iFred (Purple)"
+    },
+    {
+      "key": "57bfd80f",
+      "item": "6c532ed8",
+      "team": "n1n",
+      "player": "julia",
+      "label": "Julia (Gold)"
+    },
+    {
+      "key": "57d4bf08",
+      "item": "b3efc003",
+      "team": "amhero",
+      "player": "they",
+      "label": "They (White)"
+    },
+    {
+      "key": "58309dfa",
+      "item": "e5d65d0f",
+      "team": "eduni",
+      "player": "ratface",
+      "label": "Ratface (Bronze)"
+    },
+    {
+      "key": "587acc34",
+      "item": "852ebb34",
+      "team": "corkers",
+      "player": "larios",
+      "label": "Carlos Larios (Bronze)"
+    },
+    {
+      "key": "59c57d17",
+      "item": "63d7107b",
+      "team": "corkers",
+      "player": "clemmons",
+      "label": "Jonah Clemmons (Blue)"
+    },
+    {
+      "key": "5b41c467",
+      "item": "686f8544",
+      "team": "wrath",
+      "player": "ibarrajr",
+      "label": "Armando Ibarra JR."
+    },
+    {
+      "key": "5bb7ec56",
+      "item": "7945bdcd",
+      "team": "amhero",
+      "player": "immigrintasma",
+      "label": "Immigrantasma (White)"
+    },
+    {
+      "key": "5bc358b9",
+      "item": "4702fb2e",
+      "team": "n1n",
+      "player": "meghan",
+      "label": "Meghan (Silver)"
+    },
+    {
+      "key": "5be3221a",
+      "item": "c9ece599",
+      "team": "hooker",
+      "player": "boris",
+      "label": "Boris (Silver)"
+    },
+    {
+      "key": "5bfc8b0a",
+      "item": "4089babb",
+      "team": "joh",
+      "player": "monalisa",
+      "label": "MonaLi$a (Silver)"
+    },
+    {
+      "key": "5c5ff1a6",
+      "item": "8f37d463",
+      "team": "ratface",
+      "player": "wokester",
+      "label": "Wokester (Blue)"
+    },
+    {
+      "key": "5c8e41ce",
+      "item": "b262b93d",
+      "team": "amhero",
+      "player": "immigrintasma",
+      "label": "Immigrantasma (Blue)"
+    },
+    {
+      "key": "5d52749e",
+      "item": "3f3ee6fc",
+      "team": "hooker",
+      "player": "kalisha",
+      "label": "Kalisha (Gold)"
+    },
+    {
+      "key": "5db33c04",
+      "item": "a5e14f54",
+      "team": "panic",
+      "player": "robinson",
+      "label": "Lloyd Robinson"
+    },
+    {
+      "key": "5e5bc632",
+      "item": "8b84904f",
+      "team": "joh",
+      "player": "vanessa",
+      "label": "Vanessa (Silver)"
+    },
+    {
+      "key": "5eab2610",
+      "item": "38845506",
+      "team": "delights",
+      "player": "famber",
+      "label": "Amber"
+    },
+    {
+      "key": "5ecd5d10",
+      "item": "dab99f75",
+      "team": "swingers",
+      "player": "delgado",
+      "label": "Christian Delgado"
+    },
+    {
+      "key": "5f09452e",
+      "item": "ae17f614",
+      "team": "flamingos",
+      "player": "cienfuegos",
+      "label": "Angel Cienfuegos (Silver)"
+    },
+    {
+      "key": "5fa2c633",
+      "item": "5072080e",
+      "team": "manatees",
+      "player": "ross",
+      "label": "Anthony Ross (Pink)"
+    },
+    {
+      "key": "5fc2e954",
+      "item": "b81c40f6",
+      "team": "penetrators",
+      "player": "avain",
+      "label": "Alexander Avain (Orange)"
+    },
+    {
+      "key": "603cd250",
+      "item": "537c3602",
+      "team": "ratface",
+      "player": "ratface",
+      "label": "Ratface (Maroon)"
+    },
+    {
+      "key": "6107c6d0",
+      "item": "4d65d19b",
+      "team": "narcos",
+      "player": "mcvee",
+      "label": "Nicky McVee (Bronze)"
+    },
+    {
+      "key": "61928faa",
+      "item": "4a9a3058",
+      "team": "amhero",
+      "player": "rwvlw",
+      "label": "Right Wing vs Left Wing (Red)"
+    },
+    {
+      "key": "6203180e",
+      "item": "6a7f9160",
+      "team": "flamingos",
+      "player": "toye",
+      "label": "Harold Toye (Silver)"
+    },
+    {
+      "key": "620d0c57",
+      "item": "d288a1a2",
+      "team": "hooker",
+      "player": "bambi",
+      "label": "Bambi"
+    },
+    {
+      "key": "627feb34",
+      "item": "e9db31f9",
+      "team": "bywrestling",
+      "player": "oglade",
+      "label": "Cherry O' Glade"
+    },
+    {
+      "key": "62a4557c",
+      "item": "9e2266a3",
+      "team": "ratface",
+      "player": "deathswallow",
+      "label": "Death of Swallow (Purple)"
+    },
+    {
+      "key": "62afce89",
+      "item": "cc1c0c00",
+      "team": "joh",
+      "player": "vanessa",
+      "label": "Vanessa (Gold)"
+    },
+    {
+      "key": "62c191a7",
+      "item": "c1db695d",
+      "team": "pounders",
+      "player": "brooks",
+      "label": "Tyson Brooks"
+    },
+    {
+      "key": "64ef2d07",
+      "item": "c9b0133c",
+      "team": "manatees",
+      "player": "morgan",
+      "label": "John Morgan (Pink)"
+    },
+    {
+      "key": "6594783f",
+      "item": "8c28c2ec",
+      "team": "penetrators",
+      "player": "richardson",
+      "label": "Demario Richardson (Gold)"
+    },
+    {
+      "key": "6659d2bf",
+      "item": "ce57660e",
+      "team": "n1n",
+      "player": "lenora",
+      "label": "Lenora (Purple)"
+    },
+    {
+      "key": "66f11953",
+      "item": "4e2e7190",
+      "team": "narcos",
+      "player": "heffer",
+      "label": "Beck R. Heffer (Teal)"
+    },
+    {
+      "key": "673ef516",
+      "item": "954e7f7a",
+      "team": "clubfutbol",
+      "player": "wolff",
+      "label": "Oskar Wolff (Teal)"
+    },
+    {
+      "key": "6789b250",
+      "item": "05d3d9b1",
+      "team": "corkers",
+      "player": "larios",
+      "label": "Carlos Larios (Gold)"
+    },
+    {
+      "key": "67dc8559",
+      "item": "991266e0",
+      "team": "panic",
+      "player": "markic",
+      "label": "Jakob Markic (Silver)"
+    },
+    {
+      "key": "6940ca38",
+      "item": "e02df49b",
+      "team": "ratface",
+      "player": "duo",
+      "label": "Disastrous Duo (Purple)"
+    },
+    {
+      "key": "69818e68",
+      "item": "3e31c434",
+      "team": "penetrators",
+      "player": "herbert",
+      "label": "Remy Herbert (Orange)"
+    },
+    {
+      "key": "6a66b4b9",
+      "item": "a5f95e1f",
+      "team": "joh",
+      "player": "luckett",
+      "label": "Zaria \u201cRI RI\u201d Luckett (Silver)"
+    },
+    {
+      "key": "6a80ceaf",
+      "item": "12df5cc7",
+      "team": "panic",
+      "player": "carter",
+      "label": "Damarion Carter (Purple)"
+    },
+    {
+      "key": "6b661eaf",
+      "item": "439cb022",
+      "team": "joh",
+      "player": "christel",
+      "label": "Christel (Red)"
+    },
+    {
+      "key": "6b6f10f7",
+      "item": "acdcf8c9",
+      "team": "joh",
+      "player": "watts",
+      "label": "Jada Watts (Silver)"
+    },
+    {
+      "key": "6b9ec648",
+      "item": "75df15b2",
+      "team": "joh",
+      "player": "blue",
+      "label": "Brianna Blue (Pink)"
+    },
+    {
+      "key": "6ba59690",
+      "item": "424a74f9",
+      "team": "eduni",
+      "player": "clownman",
+      "label": "Funny Bones (Blue)"
+    },
+    {
+      "key": "6c608f07",
+      "item": "67b0d772",
+      "team": "narcos",
+      "player": "adams",
+      "label": "Otis Adams (Orange)"
+    },
+    {
+      "key": "6c6e29d4",
+      "item": "ccac60b4",
+      "team": "panic",
+      "player": "mohammed",
+      "label": "Oluwa Mohammed"
+    },
+    {
+      "key": "6d5f84e8",
+      "item": "1d5221b4",
+      "team": "ratface",
+      "player": "ifred",
+      "label": "iFred (Blue)"
+    },
+    {
+      "key": "6e1772d4",
+      "item": "238528f0",
+      "team": "ratface",
+      "player": "deathswallow",
+      "label": "Death of Swallow (Blue)"
+    },
+    {
+      "key": "6f06a3da",
+      "item": "eb004d72",
+      "team": "narcos",
+      "player": "bello",
+      "label": "Antoine Bello"
+    },
+    {
+      "key": "6f1cd701",
+      "item": "9117bd52",
+      "team": "n1n",
+      "player": "amie",
+      "label": "Aimie (Purple)"
+    },
+    {
+      "key": "6fc07d27",
+      "item": "6f8c53e3",
+      "team": "eduni",
+      "player": "vaccerine",
+      "label": "Vaccerine (Pink)"
+    },
+    {
+      "key": "7020e158",
+      "item": "7d4a0ad6",
+      "team": "narcos",
+      "player": "powers",
+      "label": "Bryson Powers"
+    },
+    {
+      "key": "708daff3",
+      "item": "3724b23d",
+      "team": "clubfutbol",
+      "player": "harris",
+      "label": "Ian Harris (Gold)"
+    },
+    {
+      "key": "70aea6d9",
+      "item": "f9af6cb0",
+      "team": "amhero",
+      "player": "quinn",
+      "label": "President Quinn (Blue)"
+    },
+    {
+      "key": "71eaf1c2",
+      "item": "4f9d7c7a",
+      "team": "amhero",
+      "player": "educatedwoman",
+      "label": "The Educated Woman (White)"
+    },
+    {
+      "key": "721099cd",
+      "item": "e1750eda",
+      "team": "delights",
+      "player": "fcrystal",
+      "label": "Crystal"
+    },
+    {
+      "key": "72ee9d8f",
+      "item": "eb7bc886",
+      "team": "corkers",
+      "player": "buono",
+      "label": "Samuel Buono (Red)"
+    },
+    {
+      "key": "7324880e",
+      "item": "f81cbcbc",
+      "team": "manatees",
+      "player": "taufua",
+      "label": "Tusi Taufua (Green)"
+    },
+    {
+      "key": "7329b6ad",
+      "item": "93a5dec7",
+      "team": "n1n",
+      "player": "clarissa",
+      "label": "Clarissa (Silver)"
+    },
+    {
+      "key": "7341ab52",
+      "item": "e171f9a2",
+      "team": "manatees",
+      "player": "brizzolato",
+      "label": "Dominic Brizzolato (Bronze)"
+    },
+    {
+      "key": "73d11232",
+      "item": "92b95c68",
+      "team": "flamingos",
+      "player": "woodsworth",
+      "label": "Sammy Woodsworth"
+    },
+    {
+      "key": "74314490",
+      "item": "2d059fbd",
+      "team": "hooker",
+      "player": "drake",
+      "label": "Drake (Gold)"
+    },
+    {
+      "key": "7578d8bb",
+      "item": "bdf7e361",
+      "team": "eduni",
+      "player": "feminemesis",
+      "label": "Femi-Nemesis (Gold)"
+    },
+    {
+      "key": "75e96e06",
+      "item": "ca0ab1d0",
+      "team": "corkers",
+      "player": "buono",
+      "label": "Samuel Buono (Silver)"
+    },
+    {
+      "key": "763592f8",
+      "item": "5c01fda8",
+      "team": "swingers",
+      "player": "balls",
+      "label": "Blake Balls (Silver)"
+    },
+    {
+      "key": "776dea32",
+      "item": "7d979b09",
+      "team": "amhero",
+      "player": "blunt",
+      "label": "President Blunt (Blue)"
+    },
+    {
+      "key": "77e5e66a",
+      "item": "93d74d62",
+      "team": "corkers",
+      "player": "buono",
+      "label": "Samuel Buono (Blue)"
+    },
+    {
+      "key": "77f0b5cc",
+      "item": "4f917321",
+      "team": "flamingos",
+      "player": "norton",
+      "label": "Bill Norton"
+    },
+    {
+      "key": "7818f724",
+      "item": "3871b82a",
+      "team": "eduni",
+      "player": "capsule",
+      "label": "Capsule (Blue)"
+    },
+    {
+      "key": "78922e61",
+      "item": "e94d3e71",
+      "team": "amhero",
+      "player": "they",
+      "label": "They (Red)"
+    },
+    {
+      "key": "799ee75e",
+      "item": "5e111556",
+      "team": "pounders",
+      "player": "apa",
+      "label": "Sione Apa (Red)"
+    },
+    {
+      "key": "79a860b4",
+      "item": "f3979bfc",
+      "team": "penetrators",
+      "player": "marcus",
+      "label": "Noah Marcus (Gold)"
+    },
+    {
+      "key": "79c3abc4",
+      "item": "c5e68caf",
+      "team": "joh",
+      "player": "malena",
+      "label": "Malena (Red)"
+    },
+    {
+      "key": "7a2ad505",
+      "item": "7e461b9e",
+      "team": "ratface",
+      "player": "duo",
+      "label": "Disastrous Duo (Maroon)"
+    },
+    {
+      "key": "7bff2e99",
+      "item": "2bd3be62",
+      "team": "swingers",
+      "player": "rugama",
+      "label": "Mario Rugama (Blue)"
+    },
+    {
+      "key": "7c92a41b",
+      "item": "45c22c5f",
+      "team": "pounders",
+      "player": "topolski",
+      "label": "Randolph Topolski (Bronze)"
+    },
+    {
+      "key": "7d4b1705",
+      "item": "38777c4e",
+      "team": "eduni",
+      "player": "rightwing",
+      "label": "Right Wing (Gold)"
+    },
+    {
+      "key": "7e7c2259",
+      "item": "dc900c97",
+      "team": "ratface",
+      "player": "diddler",
+      "label": "Diddler (Purple)"
+    },
+    {
+      "key": "7f0a9519",
+      "item": "f77fb98d",
+      "team": "narcos",
+      "player": "rook",
+      "label": "Leroy Rook (Gold)"
+    },
+    {
+      "key": "7fb140e2",
+      "item": "0dfc8ab0",
+      "team": "corkers",
+      "player": "clemmons",
+      "label": "Jonah Clemmons (Silver)"
+    },
+    {
+      "key": "800d7c8a",
+      "item": "f4752c8b",
+      "team": "delights",
+      "player": "fcleo",
+      "label": "Cleo"
+    },
+    {
+      "key": "814bde98",
+      "item": "7d0a7b4b",
+      "team": "n1n",
+      "player": "amie",
+      "label": "Aimie (Red)"
+    },
+    {
+      "key": "81c6da2c",
+      "item": "15b72301",
+      "team": "hooker",
+      "player": "angel",
+      "label": "Angel (Silver)"
+    },
+    {
+      "key": "8233cd45",
+      "item": "61b0e851",
+      "team": "amhero",
+      "player": "rwtruck",
+      "label": "Right Wing's Truck (Red)"
+    },
+    {
+      "key": "828862ba",
+      "item": "69051a99",
+      "team": "n1n",
+      "player": "clarissa",
+      "label": "Clarissa (Bronze)"
+    },
+    {
+      "key": "82e1fe79",
+      "item": "89637f50",
+      "team": "panic",
+      "player": "ericks",
+      "label": "Terrance Ericks (Gold)"
+    },
+    {
+      "key": "830f3ee3",
+      "item": "e5f55bab",
+      "team": "amhero",
+      "player": "rwvlw",
+      "label": "Right Wing vs Left Wing (White)"
+    },
+    {
+      "key": "83c356b6",
+      "item": "8bbc3d32",
+      "team": "ratface",
+      "player": "ratster",
+      "label": "The Ratster (Maroon)"
+    },
+    {
+      "key": "841cceb8",
+      "item": "2ed124e7",
+      "team": "manatees",
+      "player": "taufua",
+      "label": "Tusi Taufua (Silver)"
+    },
+    {
+      "key": "855fa773",
+      "item": "3d233130",
+      "team": "swingers",
+      "player": "balls",
+      "label": "Blake Balls (Gold)"
+    },
+    {
+      "key": "85ea4553",
+      "item": "3dc133a9",
+      "team": "manatees",
+      "player": "taufua",
+      "label": "Tusi Taufua (Pink)"
+    },
+    {
+      "key": "86b8fb8b",
+      "item": "c4b31622",
+      "team": "n1n",
+      "player": "lenora",
+      "label": "Lenora (Pink)"
+    },
+    {
+      "key": "87046b41",
+      "item": "53c6c6c5",
+      "team": "joh",
+      "player": "christel",
+      "label": "Christel (Purple)"
+    },
+    {
+      "key": "87b4e7f1",
+      "item": "24882221",
+      "team": "flamingos",
+      "player": "delgado",
+      "label": "Elias Delgado (Pink)"
+    },
+    {
+      "key": "88b7b6d9",
+      "item": "a29c60ab",
+      "team": "clubfutbol",
+      "player": "florence",
+      "label": "Anne Florence (Silver)"
+    },
+    {
+      "key": "89826a64",
+      "item": "a1c126c5",
+      "team": "amhero",
+      "player": "flamer",
+      "label": "Flamer (Red)"
+    },
+    {
+      "key": "8997d8ce",
+      "item": "d2bdb53b",
+      "team": "wrath",
+      "player": "briggs",
+      "label": "Tayson Briggs"
+    },
+    {
+      "key": "8a0d4170",
+      "item": "95743cc6",
+      "team": "n1n",
+      "player": "georgia",
+      "label": "Georgia (Purple)"
+    },
+    {
+      "key": "8a56e7a3",
+      "item": "2f5d221e",
+      "team": "n1n",
+      "player": "chrissie",
+      "label": "Chrissie (Pink)"
+    },
+    {
+      "key": "8b433016",
+      "item": "e8617e0b",
+      "team": "eduni",
+      "player": "surgeon",
+      "label": "General Surgeon (Blue)"
+    },
+    {
+      "key": "8c307541",
+      "item": "c59ebb1c",
+      "team": "n1n",
+      "player": "julia",
+      "label": "Julia (Bronze)"
+    },
+    {
+      "key": "8c87e1d5",
+      "item": "0b092b1f",
+      "team": "eduni",
+      "player": "ratface",
+      "label": "Ratface (Silver)"
+    },
+    {
+      "key": "8cffb5bf",
+      "item": "d7de76b4",
+      "team": "flamingos",
+      "player": "cruz",
+      "label": "Julian Cruz (Silver)"
+    },
+    {
+      "key": "8d7539a8",
+      "item": "f93e0857",
+      "team": "manatees",
+      "player": "brizzolato",
+      "label": "Dominic Brizzolato (Gold)"
+    },
+    {
+      "key": "8dfec2d8",
+      "item": "4f270065",
+      "team": "amhero",
+      "player": "samandblunt",
+      "label": "Great Uncle Sam & President Blunt (Red)"
+    },
+    {
+      "key": "8e68a5d2",
+      "item": "8a96cd39",
+      "team": "ratface",
+      "player": "betrayal",
+      "label": "Silver Age Betrayal (Maroon)"
+    },
+    {
+      "key": "905b2dc8",
+      "item": "249c15db",
+      "team": "bywrestling",
+      "player": "shovel",
+      "label": "Shovel"
+    },
+    {
+      "key": "90e341ef",
+      "item": "38b78733",
+      "team": "wrath",
+      "player": "yee",
+      "label": "Christian Yee (Silver)"
+    },
+    {
+      "key": "912ad862",
+      "item": "fb9ad7fd",
+      "team": "penetrators",
+      "player": "marcus",
+      "label": "Noah Marcus (Bronze)"
+    },
+    {
+      "key": "91de8e2a",
+      "item": "31f55326",
+      "team": "manatees",
+      "player": "macklerath",
+      "label": "Georgie Macklerath (Gold)"
+    },
+    {
+      "key": "9243f182",
+      "item": "5b425ba6",
+      "team": "hooker",
+      "player": "braelynne",
+      "label": "Beverly (Bronze)"
+    },
+    {
+      "key": "93b99652",
+      "item": "d4447384",
+      "team": "pounders",
+      "player": "apa",
+      "label": "Sione Apa (Silver)"
+    },
+    {
+      "key": "94169672",
+      "item": "56239d87",
+      "team": "delights",
+      "player": "fthelma",
+      "label": "Thelma"
+    },
+    {
+      "key": "9780fc9d",
+      "item": "635ebd15",
+      "team": "clubfutbol",
+      "player": "badge",
+      "label": "Badge (Pink)"
+    },
+    {
+      "key": "97a50bc8",
+      "item": "3a6d15c5",
+      "team": "flamingos",
+      "player": "toye",
+      "label": "Harold Toye (Pink)"
+    },
+    {
+      "key": "97c73a3b",
+      "item": "3942bada",
+      "team": "ratface",
+      "player": "swallow",
+      "label": "Swallow (Maroon)"
+    },
+    {
+      "key": "9878a8d4",
+      "item": "7fc1ef21",
+      "team": "wrath",
+      "player": "yee",
+      "label": "Christian Yee (Red)"
+    },
+    {
+      "key": "995a0d10",
+      "item": "87fd434f",
+      "team": "pounders",
+      "player": "goldbart",
+      "label": "Maximus Goldbart (Red)"
+    },
+    {
+      "key": "9a0d66b5",
+      "item": "54ecbc08",
+      "team": "n1n",
+      "player": "lavinia",
+      "label": "Lavinia (Red)"
+    },
+    {
+      "key": "9a2458bb",
+      "item": "4a16045d",
+      "team": "amhero",
+      "player": "unclesam",
+      "label": "Great Uncle Sam (White)"
+    },
+    {
+      "key": "9ac312b5",
+      "item": "fdb60ef0",
+      "team": "amhero",
+      "player": "quinn",
+      "label": "President Quinn (Red)"
+    },
+    {
+      "key": "9b7e440b",
+      "item": "2c7de9a1",
+      "team": "corkers",
+      "player": "turner",
+      "label": "Franklin Turner (Silver)"
+    },
+    {
+      "key": "9bbd9a9c",
+      "item": "7628b200",
+      "team": "flamingos",
+      "player": "whitlock",
+      "label": "Ulysses Whitlock (Gold)"
+    },
+    {
+      "key": "9c302718",
+      "item": "d0866a27",
+      "team": "pounders",
+      "player": "butler",
+      "label": "Rider Butler (Gold)"
+    },
+    {
+      "key": "9c327f87",
+      "item": "8b3f214d",
+      "team": "swingers",
+      "player": "rugama",
+      "label": "Mario Rugama (Red)"
+    },
+    {
+      "key": "9d541504",
+      "item": "e9cb7bcb",
+      "team": "narcos",
+      "player": "mackjr",
+      "label": "Dylan Ezequiel Mack Jr. (Gold)"
+    },
+    {
+      "key": "9d8a7381",
+      "item": "555cd5cd",
+      "team": "pounders",
+      "player": "mease",
+      "label": "Dravy Mease (Yellow)"
+    },
+    {
+      "key": "9da2089c",
+      "item": "34ab35e4",
+      "team": "amhero",
+      "player": "rightwing",
+      "label": "Right Wing (Red)"
+    },
+    {
+      "key": "9e5de013",
+      "item": "8670c4d1",
+      "team": "joh",
+      "player": "watts",
+      "label": "Jada Watts (Bronze)"
+    },
+    {
+      "key": "9e8c5f38",
+      "item": "48b77985",
+      "team": "penetrators",
+      "player": "yapa",
+      "label": "Rion Yapa (Silver)"
+    },
+    {
+      "key": "9ecc9b92",
+      "item": "d938d3a2",
+      "team": "flamingos",
+      "player": "cienfuegos",
+      "label": "Angel Cienfuegos (Blue)"
+    },
+    {
+      "key": "9f0d8320",
+      "item": "c6616b4f",
+      "team": "ratface",
+      "player": "diddler",
+      "label": "Diddler (Blue)"
+    },
+    {
+      "key": "9fea54ae",
+      "item": "62cb5e4a",
+      "team": "narcos",
+      "player": "mcvee",
+      "label": "Nicky McVee (Silver)"
+    },
+    {
+      "key": "a059e3de",
+      "item": "d6d65e91",
+      "team": "corkers",
+      "player": "jackson",
+      "label": "Terrence Jackson (Silver)"
+    },
+    {
+      "key": "a12d802f",
+      "item": "061fac9b",
+      "team": "swingers",
+      "player": "velasco",
+      "label": "Lalo Velasco (Bronze)"
+    },
+    {
+      "key": "a1397659",
+      "item": "f5c991f8",
+      "team": "penetrators",
+      "player": "volkov",
+      "label": "Lev Volkov (Gold)"
+    },
+    {
+      "key": "a18a53f9",
+      "item": "f8f56e89",
+      "team": "manatees",
+      "player": "morgan",
+      "label": "John Morgan (Green)"
+    },
+    {
+      "key": "a267245f",
+      "item": "a8b0f874",
+      "team": "amhero",
+      "player": "blunt",
+      "label": "President Blunt (Red)"
+    },
+    {
+      "key": "a31a4dd7",
+      "item": "1639e31a",
+      "team": "amhero",
+      "player": "they",
+      "label": "They (Blue)"
+    },
+    {
+      "key": "a36d8c59",
+      "item": "8f9a1dd6",
+      "team": "eduni",
+      "player": "feminemesis",
+      "label": "Femi-Nemesis (Silver)"
+    },
+    {
+      "key": "a37bf492",
+      "item": "aba0d2bc",
+      "team": "n1n",
+      "player": "lavinia",
+      "label": "Lavinia (Pink)"
+    },
+    {
+      "key": "a6eea6bc",
+      "item": "9680e62c",
+      "team": "amhero",
+      "player": "rwtruck",
+      "label": "Right Wing's Truck (Blue)"
+    },
+    {
+      "key": "a7eefdc2",
+      "item": "c100a92c",
+      "team": "wrath",
+      "player": "stine",
+      "label": "Robbie Stine (Silver)"
+    },
+    {
+      "key": "a8870043",
+      "item": "68e1d5f4",
+      "team": "panic",
+      "player": "markic",
+      "label": "Jakob Markic (Yellow)"
+    },
+    {
+      "key": "a88eb28c",
+      "item": "2eb02a13",
+      "team": "manatees",
+      "player": "zeidan",
+      "label": "Ali Zeidan"
+    },
+    {
+      "key": "a8f8a6b2",
+      "item": "7da1611b",
+      "team": "delights",
+      "player": "mmario",
+      "label": "Mario"
+    },
+    {
+      "key": "a90e42dc",
+      "item": "02405be8",
+      "team": "flamingos",
+      "player": "delgado",
+      "label": "Elias Delgado (Silver)"
+    },
+    {
+      "key": "a9660de6",
+      "item": "e1f42c14",
+      "team": "eduni",
+      "player": "clownman",
+      "label": "Funny Bones (Pink)"
+    },
+    {
+      "key": "a9f8ab84",
+      "item": "9ba7c25e",
+      "team": "swingers",
+      "player": "balls",
+      "label": "Blake Balls (Bronze)"
+    },
+    {
+      "key": "aab63b7d",
+      "item": "21144e3d",
+      "team": "penetrators",
+      "player": "petrov",
+      "label": "Dimitri Petrov"
+    },
+    {
+      "key": "aaf44d24",
+      "item": "91bd8f82",
+      "team": "ratface",
+      "player": "krueks",
+      "label": "Captain Kreuks (Maroon)"
+    },
+    {
+      "key": "abdc90aa",
+      "item": "5467b2d2",
+      "team": "wrath",
+      "player": "pokeii",
+      "label": "Anthony Poke II (Silver)"
+    },
+    {
+      "key": "ac419293",
+      "item": "c09f63a6",
+      "team": "amhero",
+      "player": "rightwing",
+      "label": "Right Wing (White)"
+    },
+    {
+      "key": "ac7088f0",
+      "item": "12790968",
+      "team": "flamingos",
+      "player": "hall",
+      "label": "Julian Hall"
+    },
+    {
+      "key": "ad78c423",
+      "item": "838c8cf1",
+      "team": "swingers",
+      "player": "freeman",
+      "label": "Christian Freeman (Red)"
+    },
+    {
+      "key": "adcf3fc2",
+      "item": "010fb75b",
+      "team": "pounders",
+      "player": "goldbart",
+      "label": "Maximus Goldbart (Yellow)"
+    },
+    {
+      "key": "af16bad8",
+      "item": "743fd232",
+      "team": "joh",
+      "player": "malena",
+      "label": "Malena (Pink)"
+    },
+    {
+      "key": "af4edfa8",
+      "item": "95ace1aa",
+      "team": "corkers",
+      "player": "gomez",
+      "label": "Xavier Gomez"
+    },
+    {
+      "key": "afa41321",
+      "item": "99273a0a",
+      "team": "swingers",
+      "player": "buxton",
+      "label": "Garth Buxton"
+    },
+    {
+      "key": "afa50449",
+      "item": "cefe5c73",
+      "team": "hooker",
+      "player": "kalisha",
+      "label": "Kalisha (Silver)"
+    },
+    {
+      "key": "afc55da3",
+      "item": "c705b52d",
+      "team": "pounders",
+      "player": "johnson",
+      "label": "Bingo Johnson"
+    },
+    {
+      "key": "afd5868d",
+      "item": "66c1f9e5",
+      "team": "joh",
+      "player": "kadisha",
+      "label": "Kadisha (Pink)"
+    },
+    {
+      "key": "b02cc92c",
+      "item": "2c8e62a1",
+      "team": "pounders",
+      "player": "butler",
+      "label": "Rider Butler (Silver)"
+    },
+    {
+      "key": "b071fa32",
+      "item": "91fb76be",
+      "team": "hooker",
+      "player": "braelynne",
+      "label": "Beverly (Gold)"
+    },
+    {
+      "key": "b0eaa998",
+      "item": "57774afe",
+      "team": "joh",
+      "player": "jemila",
+      "label": "Jemila (Red)"
+    },
+    {
+      "key": "b1a147ee",
+      "item": "cabb9c7f",
+      "team": "hooker",
+      "player": "boris",
+      "label": "Boris (Bronze)"
+    },
+    {
+      "key": "b20e375c",
+      "item": "5cd15eb3",
+      "team": "wrath",
+      "player": "yee",
+      "label": "Christian Yee (Blue)"
+    },
+    {
+      "key": "b3760039",
+      "item": "9ebe8542",
+      "team": "ratface",
+      "player": "swallow",
+      "label": "Swallow (Purple)"
+    },
+    {
+      "key": "b3d1bde1",
+      "item": "f1863692",
+      "team": "corkers",
+      "player": "turner",
+      "label": "Franklin Turner (Gold)"
+    },
+    {
+      "key": "b4a5d204",
+      "item": "1dfbad65",
+      "team": "wrath",
+      "player": "barnett",
+      "label": "B'ryan Barnett (Gold)"
+    },
+    {
+      "key": "b51c2cef",
+      "item": "e7296178",
+      "team": "n1n",
+      "player": "braelynn",
+      "label": "Braelynn (Pink)"
+    },
+    {
+      "key": "b5484e80",
+      "item": "759873b6",
+      "team": "panic",
+      "player": "bello",
+      "label": "Chibuike Bello (Bronze)"
+    },
+    {
+      "key": "b59983a5",
+      "item": "f4e701e5",
+      "team": "n1n",
+      "player": "jesenia",
+      "label": "Jesenia (Bronze)"
+    },
+    {
+      "key": "b60960ed",
+      "item": "0bb1a300",
+      "team": "delights",
+      "player": "fkandi",
+      "label": "Kandi"
+    },
+    {
+      "key": "b6e7969f",
+      "item": "0eb577a1",
+      "team": "ratface",
+      "player": "wokester",
+      "label": "Wokester (Maroon)"
+    },
+    {
+      "key": "b70f8a81",
+      "item": "e599b358",
+      "team": "n1n",
+      "player": "louise",
+      "label": "Louise (Silver)"
+    },
+    {
+      "key": "b7e92849",
+      "item": "c7ff1f09",
+      "team": "clubfutbol",
+      "player": "harris",
+      "label": "Ian Harris (Pink)"
+    },
+    {
+      "key": "b95194d0",
+      "item": "adb39921",
+      "team": "joh",
+      "player": "blue",
+      "label": "Brianna Blue (Purple)"
+    },
+    {
+      "key": "b994ccef",
+      "item": "d200a153",
+      "team": "ratface",
+      "player": "diddler",
+      "label": "Diddler (Maroon)"
+    },
+    {
+      "key": "ba057c5c",
+      "item": "73a1cfc3",
+      "team": "swingers",
+      "player": "king",
+      "label": "Duke King (Blue)"
+    },
+    {
+      "key": "badd9b00",
+      "item": "d91c0b2b",
+      "team": "delights",
+      "player": "mchip",
+      "label": "Chip"
+    },
+    {
+      "key": "baf7745a",
+      "item": "de306013",
+      "team": "clubfutbol",
+      "player": "correo",
+      "label": "Leon Correo (Pink)"
+    },
+    {
+      "key": "bb862ca0",
+      "item": "887ffef8",
+      "team": "delights",
+      "player": "fharley",
+      "label": "Harley"
+    },
+    {
+      "key": "bc824dfc",
+      "item": "af84929f",
+      "team": "ratface",
+      "player": "ifred",
+      "label": "iFred (Maroon)"
+    },
+    {
+      "key": "bd3486bd",
+      "item": "e608ff92",
+      "team": "swingers",
+      "player": "velasco",
+      "label": "Lalo Velasco (Gold)"
+    },
+    {
+      "key": "bdb9f6d0",
+      "item": "51dfcba4",
+      "team": "manatees",
+      "player": "stills",
+      "label": "Manniken Stills"
+    },
+    {
+      "key": "bf3ea6e9",
+      "item": "5631c78e",
+      "team": "pounders",
+      "player": "mease",
+      "label": "Dravy Mease (Silver)"
+    },
+    {
+      "key": "bfb94f95",
+      "item": "1cf5c466",
+      "team": "panic",
+      "player": "carter",
+      "label": "Damarion Carter (Yellow)"
+    },
+    {
+      "key": "bfd206fb",
+      "item": "9dcd37f1",
+      "team": "narcos",
+      "player": "mackjr",
+      "label": "Dylan Ezequiel Mack Jr. (Bronze)"
+    },
+    {
+      "key": "bfdb61e1",
+      "item": "32f7896b",
+      "team": "penetrators",
+      "player": "avain",
+      "label": "Alexander Avain (Blue)"
+    },
+    {
+      "key": "c0172b83",
+      "item": "7818d5a1",
+      "team": "narcos",
+      "player": "lewicki",
+      "label": "Kyle Lewicki (Orange)"
+    },
+    {
+      "key": "c0216890",
+      "item": "6ae549e5",
+      "team": "bywrestling",
+      "player": "hughes",
+      "label": "Axel Hughes"
+    },
+    {
+      "key": "c12ca6ff",
+      "item": "7e40edf3",
+      "team": "swingers",
+      "player": "yamada",
+      "label": "Ichiro Yamada (Bronze)"
+    },
+    {
+      "key": "c15610e6",
+      "item": "d74b0660",
+      "team": "n1n",
+      "player": "braelynn",
+      "label": "Braelynn (Red)"
+    },
+    {
+      "key": "c15aa621",
+      "item": "c4d94ec3",
+      "team": "manatees",
+      "player": "pierce",
+      "label": "Reggie Pierce"
+    },
+    {
+      "key": "c1b9a927",
+      "item": "a2c29bea",
+      "team": "joh",
+      "player": "kadisha",
+      "label": "Kadisha (Purple)"
+    },
+    {
+      "key": "c2116bb5",
+      "item": "011bcd1e",
+      "team": "joh",
+      "player": "vanessa",
+      "label": "Vanessa (Bronze)"
+    },
+    {
+      "key": "c30be253",
+      "item": "122217e0",
+      "team": "clubfutbol",
+      "player": "vasquez",
+      "label": "Renata Vasquez (Teal)"
+    },
+    {
+      "key": "c3f6e7a3",
+      "item": "0d580c72",
+      "team": "flamingos",
+      "player": "caballero",
+      "label": "Mateo Caballero (Gold)"
+    },
+    {
+      "key": "c4c45597",
+      "item": "5fdf0660",
+      "team": "swingers",
+      "player": "rugama",
+      "label": "Mario Rugama (Silver)"
+    },
+    {
+      "key": "c4dde9b0",
+      "item": "6d8a2b11",
+      "team": "amhero",
+      "player": "educatedwoman",
+      "label": "The Educated Woman (Red)"
+    },
+    {
+      "key": "c573f8fd",
+      "item": "1c0dba86",
+      "team": "ratface",
+      "player": "illuminaughty",
+      "label": "Illuminaughty (Maroon)"
+    },
+    {
+      "key": "c6181e1e",
+      "item": "2315be52",
+      "team": "corkers",
+      "player": "ayala",
+      "label": "Miguel Ayala"
+    },
+    {
+      "key": "c6d35567",
+      "item": "43400b21",
+      "team": "eduni",
+      "player": "diagnosis",
+      "label": "Diagnosis (Orange)"
+    },
+    {
+      "key": "c6d47706",
+      "item": "0a5f276f",
+      "team": "eduni",
+      "player": "diagnosis",
+      "label": "Diagnosis (Blue)"
+    },
+    {
+      "key": "c6f36a5e",
+      "item": "d682e892",
+      "team": "pounders",
+      "player": "maivia",
+      "label": "Laki Maivia (Silver)"
+    },
+    {
+      "key": "c7e45d2f",
+      "item": "3eee66d2",
+      "team": "penetrators",
+      "player": "yapa",
+      "label": "Rion Yapa (Blue)"
+    },
+    {
+      "key": "c8d653ae",
+      "item": "1bac2d4e",
+      "team": "n1n",
+      "player": "chrissie",
+      "label": "Chrissie (Purple)"
+    },
+    {
+      "key": "c8ea9878",
+      "item": "902a86a0",
+      "team": "amhero",
+      "player": "rwtruck",
+      "label": "Right Wing's Truck (White)"
+    },
+    {
+      "key": "c9053093",
+      "item": "71832f73",
+      "team": "clubfutbol",
+      "player": "vasquez",
+      "label": "Renata Vasquez (Pink)"
+    },
+    {
+      "key": "c9564945",
+      "item": "e719b664",
+      "team": "narcos",
+      "player": "roncevic",
+      "label": "Branko Roncevic"
+    },
+    {
+      "key": "c95e17b4",
+      "item": "89a93886",
+      "team": "delights",
+      "player": "mcyrus",
+      "label": "Cyrus"
+    },
+    {
+      "key": "c9d2ce29",
+      "item": "1c1f8026",
+      "team": "panic",
+      "player": "bello",
+      "label": "Chibuike Bello (Silver)"
+    },
+    {
+      "key": "ca34b660",
+      "item": "0de6a29a",
+      "team": "corkers",
+      "player": "choo",
+      "label": "Si-Woo Choo"
+    },
+    {
+      "key": "ca690080",
+      "item": "759b992e",
+      "team": "hooker",
+      "player": "skyla",
+      "label": "Skyla"
+    },
+    {
+      "key": "cbbb99ae",
+      "item": "26c82620",
+      "team": "clubfutbol",
+      "player": "kasimu",
+      "label": "Ayokunumi Kasimu"
+    },
+    {
+      "key": "cca8c342",
+      "item": "8e20947f",
+      "team": "amhero",
+      "player": "quinn",
+      "label": "President Quinn (White)"
+    },
+    {
+      "key": "cce23291",
+      "item": "46186c24",
+      "team": "bywrestling",
+      "player": "bonez",
+      "label": "Chico Bonez"
+    },
+    {
+      "key": "cd135d16",
+      "item": "cb0631aa",
+      "team": "amhero",
+      "player": "samandblunt",
+      "label": "Great Uncle Sam & President Blunt (White)"
+    },
+    {
+      "key": "ce29e394",
+      "item": "3285f11f",
+      "team": "eduni",
+      "player": "mri",
+      "label": "MR.I (Blue)"
+    },
+    {
+      "key": "ce5e68e1",
+      "item": "0183caf3",
+      "team": "eduni",
+      "player": "effects",
+      "label": "Side Effect (Orange)"
+    },
+    {
+      "key": "cf7537e3",
+      "item": "47356c6c",
+      "team": "flamingos",
+      "player": "spears",
+      "label": "Charlie Spears"
+    },
+    {
+      "key": "cfdb45fa",
+      "item": "7975fc3d",
+      "team": "flamingos",
+      "player": "whitlock",
+      "label": "Ulysses Whitlock (Silver)"
+    },
+    {
+      "key": "d042a161",
+      "item": "9975b46e",
+      "team": "penetrators",
+      "player": "herbert",
+      "label": "Remy Herbert (Blue)"
+    },
+    {
+      "key": "d0a624a5",
+      "item": "69c63c9c",
+      "team": "clubfutbol",
+      "player": "burke",
+      "label": "Ellie Burke (Pink)"
+    },
+    {
+      "key": "d1c83399",
+      "item": "6114195b",
+      "team": "eduni",
+      "player": "capsule",
+      "label": "Capsule (Orange)"
+    },
+    {
+      "key": "d274f429",
+      "item": "58818a33",
+      "team": "panic",
+      "player": "bernard",
+      "label": "Marquise Bernard"
+    },
+    {
+      "key": "d2a4f27f",
+      "item": "6060d25b",
+      "team": "eduni",
+      "player": "ratface",
+      "label": "Ratface (Gold)"
+    },
+    {
+      "key": "d3a2f817",
+      "item": "97ed64cf",
+      "team": "n1n",
+      "player": "louise",
+      "label": "Louise (Gold)"
+    },
+    {
+      "key": "d41f1c72",
+      "item": "931e9e99",
+      "team": "wrath",
+      "player": "bowery",
+      "label": "James Bowery (Red)"
+    },
+    {
+      "key": "d477ad69",
+      "item": "370e28e6",
+      "team": "manatees",
+      "player": "rivers",
+      "label": "Maleek River (Gold)"
+    },
+    {
+      "key": "d4fbc37a",
+      "item": "88099f20",
+      "team": "corkers",
+      "player": "maravilla",
+      "label": "Victor Maravilla"
+    },
+    {
+      "key": "d54d51bd",
+      "item": "dc5ea7a6",
+      "team": "manatees",
+      "player": "morgan",
+      "label": "John Morgan (Silver)"
+    },
+    {
+      "key": "d5b89747",
+      "item": "f889d215",
+      "team": "corkers",
+      "player": "watanabe",
+      "label": "Aoi Watanabe"
+    },
+    {
+      "key": "d5badc22",
+      "item": "ae1b4ddc",
+      "team": "narcos",
+      "player": "lewicki",
+      "label": "Kyle Lewicki (Teal)"
+    },
+    {
+      "key": "d9558bac",
+      "item": "fedde7d3",
+      "team": "clubfutbol",
+      "player": "croydon",
+      "label": "Emma Croydon (Pink)"
+    },
+    {
+      "key": "d98cf3c8",
+      "item": "cfddd462",
+      "team": "flamingos",
+      "player": "caballero",
+      "label": "Mateo Caballero (Silver)"
+    },
+    {
+      "key": "da4ef492",
+      "item": "bf69aaed",
+      "team": "clubfutbol",
+      "player": "correo",
+      "label": "Leon Correo (Silver)"
+    },
+    {
+      "key": "da632e8f",
+      "item": "b2247035",
+      "team": "clubfutbol",
+      "player": "vasquez",
+      "label": "Renata Vasquez (Silver)"
+    },
+    {
+      "key": "dacfae14",
+      "item": "aed8c9f4",
+      "team": "swingers",
+      "player": "king",
+      "label": "Duke King (Silver)"
+    },
+    {
+      "key": "db26cc1d",
+      "item": "ed7c3d81",
+      "team": "narcos",
+      "player": "schulz",
+      "label": "Christoph Schulz"
+    },
+    {
+      "key": "dc287a59",
+      "item": "149f5044",
+      "team": "narcos",
+      "player": "rook",
+      "label": "Leroy Rook (Bronze)"
+    },
+    {
+      "key": "dd120c4f",
+      "item": "30162a3c",
+      "team": "amhero",
+      "player": "flamer",
+      "label": "Flamer (White)"
+    },
+    {
+      "key": "dd3d61eb",
+      "item": "c6643117",
+      "team": "ratface",
+      "player": "ratface",
+      "label": "Ratface (Blue)"
+    },
+    {
+      "key": "dd6228aa",
+      "item": "84243039",
+      "team": "eduni",
+      "player": "clownman",
+      "label": "Funny Bones (Orange)"
+    },
+    {
+      "key": "ddb0cb10",
+      "item": "e8cf3a5e",
+      "team": "n1n",
+      "player": "jesenia",
+      "label": "Jesenia (Silver)"
+    },
+    {
+      "key": "ddb90a80",
+      "item": "2e5be598",
+      "team": "hooker",
+      "player": "angel",
+      "label": "Angel (Bronze)"
+    },
+    {
+      "key": "df3c54c5",
+      "item": "ff4754a5",
+      "team": "pounders",
+      "player": "topolski",
+      "label": "Randolph Topolski (Gold)"
+    },
+    {
+      "key": "dfdfbb20",
+      "item": "2d0677df",
+      "team": "swingers",
+      "player": "freeman",
+      "label": "Christian Freeman (Silver)"
+    },
+    {
+      "key": "e02065d5",
+      "item": "155f20a7",
+      "team": "manatees",
+      "player": "marcus",
+      "label": "Gouwan Marcus"
+    },
+    {
+      "key": "e08f15a2",
+      "item": "283423cb",
+      "team": "wrath",
+      "player": "stine",
+      "label": "Robbie Stine (Gold)"
+    },
+    {
+      "key": "e1b971f4",
+      "item": "411ed51e",
+      "team": "manatees",
+      "player": "brizzolato",
+      "label": "Dominic Brizzolato (Silver)"
+    },
+    {
+      "key": "e1d7e82f",
+      "item": "5e2bb105",
+      "team": "ratface",
+      "player": "duo",
+      "label": "Disastrous Duo (Blue)"
+    },
+    {
+      "key": "e1e95d20",
+      "item": "31148aaa",
+      "team": "hooker",
+      "player": "chastity",
+      "label": "Chastity"
+    },
+    {
+      "key": "e23e1294",
+      "item": "39950f98",
+      "team": "clubfutbol",
+      "player": "florence",
+      "label": "Anne Florence (Pink)"
+    },
+    {
+      "key": "e24d3dec",
+      "item": "83ef8755",
+      "team": "penetrators",
+      "player": "yapa",
+      "label": "Rion Yapa (Orange)"
+    },
+    {
+      "key": "e2e8ad2e",
+      "item": "e98e7441",
+      "team": "eduni",
+      "player": "rightwing",
+      "label": "Right Wing (Bronze)"
+    },
+    {
+      "key": "e31bef60",
+      "item": "88bc8549",
+      "team": "clubfutbol",
+      "player": "croydon",
+      "label": "Emma Croydon (Gold)"
+    },
+    {
+      "key": "e33a6d7a",
+      "item": "dc2dcd96",
+      "team": "eduni",
+      "player": "surgeon",
+      "label": "General Surgeon (Pink)"
+    },
+    {
+      "key": "e3f4df6e",
+      "item": "ea3c7ce9",
+      "team": "penetrators",
+      "player": "deng",
+      "label": "Wenyen Deng"
+    },
+    {
+      "key": "e49629b7",
+      "item": "f2991444",
+      "team": "joh",
+      "player": "malena",
+      "label": "Malena (Purple)"
+    },
+    {
+      "key": "e5ee1416",
+      "item": "698340d0",
+      "team": "hooker",
+      "player": "drake",
+      "label": "Drake (Bronze)"
+    },
+    {
+      "key": "e7937d92",
+      "item": "52203263",
+      "team": "narcos",
+      "player": "adams",
+      "label": "Otis Adams (Silver)"
+    },
+    {
+      "key": "e7e860ff",
+      "item": "2a243a3a",
+      "team": "swingers",
+      "player": "kim",
+      "label": "Seo-Jun Kim"
+    },
+    {
+      "key": "e8031239",
+      "item": "f33d98b8",
+      "team": "eduni",
+      "player": "vaccerine",
+      "label": "Vaccerine (Blue)"
+    },
+    {
+      "key": "ea22b147",
+      "item": "582ae0b2",
+      "team": "joh",
+      "player": "campbell",
+      "label": "Lexi Campbell (Bronze)"
+    },
+    {
+      "key": "ea68dcf2",
+      "item": "6fb57b16",
+      "team": "penetrators",
+      "player": "richardson",
+      "label": "Demario Richardson (Bronze)"
+    },
+    {
+      "key": "eabd9406",
+      "item": "0a7a1865",
+      "team": "amhero",
+      "player": "flamerrw",
+      "label": "Flamer & Right Wing (Red)"
+    },
+    {
+      "key": "ebd4f621",
+      "item": "11aff1e9",
+      "team": "eduni",
+      "player": "fornicator",
+      "label": "Fornicator (Blue)"
+    },
+    {
+      "key": "ec773775",
+      "item": "ceb3c854",
+      "team": "penetrators",
+      "player": "miles",
+      "label": "D'Angelou Miles"
+    },
+    {
+      "key": "ed13c814",
+      "item": "c2986d32",
+      "team": "n1n",
+      "player": "georgia",
+      "label": "Georgia (Pink)"
+    },
+    {
+      "key": "eea3bcf7",
+      "item": "6e934365",
+      "team": "n1n",
+      "player": "lavinia",
+      "label": "Lavinia (Purple)"
+    },
+    {
+      "key": "eeb227a7",
+      "item": "8ad04a5e",
+      "team": "eduni",
+      "player": "fornicator",
+      "label": "Fornicator (Orange)"
+    },
+    {
+      "key": "ef22a845",
+      "item": "99165a10",
+      "team": "eduni",
+      "player": "feminemesis",
+      "label": "Femi-Nemesis (Bronze)"
+    },
+    {
+      "key": "ef358d87",
+      "item": "dcd90830",
+      "team": "narcos",
+      "player": "stevenson",
+      "label": "Andre Stevenson"
+    },
+    {
+      "key": "ef711b98",
+      "item": "b928a048",
+      "team": "n1n",
+      "player": "braelynn",
+      "label": "Braelynn (Purple)"
+    },
+    {
+      "key": "ef91f4b2",
+      "item": "8129963c",
+      "team": "amhero",
+      "player": "blunt",
+      "label": "President Blunt (White)"
+    },
+    {
+      "key": "f0531458",
+      "item": "2b0478b0",
+      "team": "swingers",
+      "player": "zamudio",
+      "label": "Ricardo Zamudio"
+    },
+    {
+      "key": "f0a0ce00",
+      "item": "5b536bd7",
+      "team": "n1n",
+      "player": "georgia",
+      "label": "Georgia (Red)"
+    },
+    {
+      "key": "f0c56036",
+      "item": "86fccdfa",
+      "team": "flamingos",
+      "player": "flores",
+      "label": "Jude Flores"
+    },
+    {
+      "key": "f10cc09c",
+      "item": "ce7aa2d1",
+      "team": "clubfutbol",
+      "player": "prettyman",
+      "label": "Sue Prettyman"
+    },
+    {
+      "key": "f114c845",
+      "item": "a35d2d24",
+      "team": "n1n",
+      "player": "julia",
+      "label": "Julia (Silver)"
+    },
+    {
+      "key": "f1d4484b",
+      "item": "34933f66",
+      "team": "penetrators",
+      "player": "blanc",
+      "label": "Taylor Blanc"
+    },
+    {
+      "key": "f2cc2369",
+      "item": "0903d073",
+      "team": "penetrators",
+      "player": "herbert",
+      "label": "Remy Herbert (Silver)"
+    },
+    {
+      "key": "f4b78cdd",
+      "item": "3ce7154a",
+      "team": "manatees",
+      "player": "ross",
+      "label": "Anthony Ross (Silver)"
+    },
+    {
+      "key": "f4d87bb4",
+      "item": "4dcdc1ff",
+      "team": "pounders",
+      "player": "apa",
+      "label": "Sione Apa (Yellow)"
+    },
+    {
+      "key": "f50a7b2f",
+      "item": "226a0304",
+      "team": "penetrators",
+      "player": "rodriguez",
+      "label": "Asher Rodriguez"
+    },
+    {
+      "key": "f55317af",
+      "item": "8ee535c9",
+      "team": "amhero",
+      "player": "rwvlw",
+      "label": "Right Wing vs Left Wing (Blue)"
+    },
+    {
+      "key": "f6895f6b",
+      "item": "7002a2b0",
+      "team": "ratface",
+      "player": "betrayal",
+      "label": "Silver Age Betrayal (Purple)"
+    },
+    {
+      "key": "f694607c",
+      "item": "7183c8b1",
+      "team": "hooker",
+      "player": "braelynne",
+      "label": "Beverly (Silver)"
+    },
+    {
+      "key": "f69a5487",
+      "item": "f6c9f4cb",
+      "team": "flamingos",
+      "player": "cruz",
+      "label": "Julian Cruz (Bronze)"
+    },
+    {
+      "key": "f86da63b",
+      "item": "a7cf598a",
+      "team": "flamingos",
+      "player": "delgado",
+      "label": "Elias Delgado (Blue)"
+    },
+    {
+      "key": "f8860e6b",
+      "item": "6f4582ee",
+      "team": "ratface",
+      "player": "swallow",
+      "label": "Swallow (Blue)"
+    },
+    {
+      "key": "f9675d91",
+      "item": "65a0fdd0",
+      "team": "n1n",
+      "player": "chrissie",
+      "label": "Chrissie (Red)"
+    },
+    {
+      "key": "f96fde74",
+      "item": "5ba22fad",
+      "team": "eduni",
+      "player": "surgeon",
+      "label": "General Surgeon (Orange)"
+    },
+    {
+      "key": "f9facab0",
+      "item": "dbf1af3f",
+      "team": "panic",
+      "player": "bello",
+      "label": "Chibuike Bello (Gold)"
+    },
+    {
+      "key": "fa9daf56",
+      "item": "06bfc6f2",
+      "team": "corkers",
+      "player": "herndon",
+      "label": "Anthony Herndon (Bronze)"
+    },
+    {
+      "key": "fabee403",
+      "item": "a8373218",
+      "team": "eduni",
+      "player": "diagnosis",
+      "label": "Diagnosis (Pink)"
+    },
+    {
+      "key": "fb848249",
+      "item": "85c0a816",
+      "team": "amhero",
+      "player": "flamerrw",
+      "label": "Flamer & Right Wing (Blue)"
+    },
+    {
+      "key": "fd33c453",
+      "item": "ec017107",
+      "team": "ratface",
+      "player": "todd",
+      "label": "Todd (Purple)"
+    },
+    {
+      "key": "fd41e095",
+      "item": "b4f81009",
+      "team": "hooker",
+      "player": "sapphire",
+      "label": "Sapphire (Silver)"
+    },
+    {
+      "key": "ff358ccb",
+      "item": "5967ecc3",
+      "team": "panic",
+      "player": "lopez",
+      "label": "Santiago Lopez"
+    },
+    {
+      "key": "ff938ecf",
+      "item": "515304c0",
+      "team": "manatees",
+      "player": "ross",
+      "label": "Anthony Ross (Green)"
+    },
+    {
+      "key": "fff7d795",
+      "item": "e7257da8",
+      "team": "n1n",
+      "player": "lenora",
+      "label": "Lenora (Red)"
+    }
+  ]
+}

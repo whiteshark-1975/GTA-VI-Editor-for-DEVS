@@ -1,0 +1,606 @@
+{
+  "source": "engine/garagepaint.py FINISHES",
+  "count": 40,
+  "data": {
+    "0201d444": {
+      "name": null,
+      "word": 1341408502,
+      "parts": [
+        2850930218,
+        1172828192,
+        1707319274
+      ],
+      "film": 1.5,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "10222876": {
+      "name": "Fine Flake Glitter Flip",
+      "word": 3211456820,
+      "parts": [
+        3317067850,
+        2629033457,
+        1761092024
+      ],
+      "film": 1.5,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0349,
+      "shift": true,
+      "shop": true
+    },
+    "105470e9": {
+      "name": null,
+      "word": 698218570,
+      "parts": [
+        2552961701,
+        942625967,
+        2382164060
+      ],
+      "film": 1.25,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "19289399": {
+      "name": null,
+      "word": 4031047279,
+      "parts": [
+        2362249479,
+        1430063851,
+        1929383383
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "204510ce": {
+      "name": null,
+      "word": 878546377,
+      "parts": [
+        3328931661,
+        2609126235,
+        2155697501
+      ],
+      "film": 2.0,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "2a7f85b0": {
+      "name": null,
+      "word": 2816099730,
+      "parts": [
+        2325561144,
+        1636959032,
+        2646496638
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "30bf7a04": {
+      "name": null,
+      "word": 4054857091,
+      "parts": [
+        3804610404,
+        1108854356,
+        3698252935
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "366f3d22": {
+      "name": null,
+      "word": 4264698227,
+      "parts": [
+        3003371646,
+        397546421,
+        712550741
+      ],
+      "film": 1.75,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "36b36c2f": {
+      "name": "Matte Metallic",
+      "word": 3923882810,
+      "parts": [
+        1053268324,
+        989464592,
+        430176905
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "42d5b274": {
+      "name": "Pearlescent",
+      "word": 3742288869,
+      "parts": [
+        2229695516,
+        2124439964,
+        2630651399
+      ],
+      "film": 0.2054,
+      "ior": 2.5957,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": true
+    },
+    "433647ed": {
+      "name": "Brushed Metal",
+      "word": 1209057392,
+      "parts": [
+        3482284306,
+        2273374215,
+        1143874246
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "44c6d9d1": {
+      "name": null,
+      "word": 2866576069,
+      "parts": [
+        2699996244,
+        4276249110,
+        381190613
+      ],
+      "film": 2.5,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "4abe544f": {
+      "name": "Solid Satin",
+      "word": 165982498,
+      "parts": [
+        3824716020,
+        3452357918,
+        751393188
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "4b072ce3": {
+      "name": null,
+      "word": 2729127414,
+      "parts": [
+        2943314816,
+        3121869634,
+        1894188544
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "5af00623": {
+      "name": null,
+      "word": 1688694364,
+      "parts": [
+        2402945259,
+        4045653657,
+        1189569074
+      ],
+      "film": 2.25,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "5f5955b0": {
+      "name": "Fine Flake Glitter",
+      "word": 2285608617,
+      "parts": [
+        981998879,
+        1660243105,
+        4159362145
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": true,
+      "flakeSize": 0.0349,
+      "shift": false,
+      "shop": true
+    },
+    "66376b0e": {
+      "name": null,
+      "word": 577452570,
+      "parts": [
+        3167491728,
+        1807123843,
+        3099811446
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "685a2213": {
+      "name": null,
+      "word": 3246925012,
+      "parts": [
+        3100465289,
+        2335570911,
+        782511712
+      ],
+      "film": 2.75,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "6bf3ff46": {
+      "name": "Flip",
+      "word": 175743848,
+      "parts": [
+        3328931661,
+        2609126235,
+        2155697501
+      ],
+      "film": 2.0,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": true
+    },
+    "76ea09df": {
+      "name": null,
+      "word": 2513505665,
+      "parts": [
+        3054257818,
+        4209122031,
+        2449645397
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "7a1ae020": {
+      "name": "Medium Flake Glitter Flip",
+      "word": 2340714500,
+      "parts": [
+        2701698339,
+        3923493878,
+        2828638362
+      ],
+      "film": 1.5,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0694,
+      "shift": true,
+      "shop": true
+    },
+    "82a82f4a": {
+      "name": null,
+      "word": 1405416526,
+      "parts": [
+        1283981968,
+        2239381646,
+        1063185705
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "84a73461": {
+      "name": null,
+      "word": 22193391,
+      "parts": [
+        2693625299,
+        2012003047,
+        3960399429
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "9429d3bd": {
+      "name": "Smooth Gloss",
+      "word": 3554420202,
+      "parts": [
+        1109565833,
+        1728494886,
+        2056194670
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "a6efcf0a": {
+      "name": "Chrome",
+      "word": 3599834048,
+      "parts": [
+        3621059258,
+        3895348888,
+        343119304
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "ab65883b": {
+      "name": null,
+      "word": 184500057,
+      "parts": [
+        3374702642,
+        3271014903,
+        4017581382
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "af7cbb2b": {
+      "name": null,
+      "word": 3252459452,
+      "parts": [
+        95080661,
+        990912376,
+        3067818995
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "b34c3e84": {
+      "name": null,
+      "word": 2216944923,
+      "parts": [
+        3945711164,
+        274446336,
+        2423192336
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": false
+    },
+    "c671e0d0": {
+      "name": null,
+      "word": 2060784616,
+      "parts": [
+        97330579,
+        333199977,
+        1937825355
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.01,
+      "shift": false,
+      "shop": false
+    },
+    "d21501e3": {
+      "name": "Premium Metallic",
+      "word": 933632086,
+      "parts": [
+        1613462431,
+        1220528351,
+        995243683
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "d5ca7221": {
+      "name": "Solid Metallic",
+      "word": 3035140053,
+      "parts": [
+        292037922,
+        1680500938,
+        3727661697
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "d97f8340": {
+      "name": null,
+      "word": 4251459551,
+      "parts": [
+        2873376983,
+        3797657865,
+        3347899271
+      ],
+      "film": 1.0,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "e2e3c639": {
+      "name": "Medium Flake Glitter",
+      "word": 835652956,
+      "parts": [
+        3741777769,
+        1684858492,
+        1069253868
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": true,
+      "flakeSize": 0.0694,
+      "shift": false,
+      "shop": true
+    },
+    "efddaffc": {
+      "name": null,
+      "word": 3403037372,
+      "parts": [
+        1635429701,
+        1664461511,
+        3109504796
+      ],
+      "film": 0.75,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "f78ca205": {
+      "name": "Gloss",
+      "word": 2066847263,
+      "parts": [
+        4218867377,
+        1876934463,
+        4081047950
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "f7ba48ed": {
+      "name": "Solid Matte",
+      "word": 2402721139,
+      "parts": [
+        1661662182,
+        4084086340,
+        4264324441
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": false,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "f8c33f7d": {
+      "name": "Large Flake Glitter",
+      "word": 2691976357,
+      "parts": [
+        1520461692,
+        2163718308,
+        1526210761
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": true,
+      "flakeSize": 0.1041,
+      "shift": false,
+      "shop": true
+    },
+    "f98f5243": {
+      "name": "Satin Metallic",
+      "word": 3671690825,
+      "parts": [
+        3120420954,
+        2665237939,
+        347998563
+      ],
+      "film": 0.0,
+      "ior": 1.0,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": false,
+      "shop": true
+    },
+    "fb08c65a": {
+      "name": null,
+      "word": 487415593,
+      "parts": [
+        1352928152,
+        3095090513,
+        2894409080
+      ],
+      "film": 0.5,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.0,
+      "shift": true,
+      "shop": false
+    },
+    "fee854b0": {
+      "name": "Large Flake Glitter Flip",
+      "word": 1529091526,
+      "parts": [
+        3422665808,
+        2201916258,
+        361962974
+      ],
+      "film": 1.5,
+      "ior": 2.2969,
+      "flakes": true,
+      "flakeSize": 0.1041,
+      "shift": true,
+      "shop": true
+    }
+  }
+}

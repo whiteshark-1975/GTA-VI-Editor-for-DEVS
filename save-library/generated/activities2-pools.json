@@ -1,0 +1,385 @@
+{
+  "POOL_NAME": {
+    "2230650631": "streetracingvicecity",
+    "2663450687": "offroadracing",
+    "1477962559": "ambrosiaracing",
+    "498193289": "hamletracing",
+    "1228933441": "droneracing",
+    "3131508257": "0xbaa70621",
+    "3215981815": "0xbfaffcf7",
+    "72779273": "0x04568609",
+    "572479673": "0x221f58b9",
+    "693738182": "0x29599ac6",
+    "1232732789": "0x497a0275",
+    "1672281922": "0x63acff42",
+    "1970812365": "0x757835cd",
+    "2110944155": "0x7dd2739b",
+    "3008904302": "0xb3583c6e",
+    "3035955858": "0xb4f50292",
+    "3514915063": "0xd18158f7",
+    "3831633747": "0xe4621753",
+    "3942398002": "0xeafc3832"
+  },
+  "POOL_PLACES": {
+    "1228933441": [
+      "5bf7f75e",
+      "9d6d8fb4"
+    ],
+    "72779273": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "572479673": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "693738182": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "1232732789": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "1672281922": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "1970812365": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "2110944155": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "3008904302": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "3035955858": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "3514915063": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "3831633747": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ],
+    "3942398002": [
+      "5bf7f75e",
+      "9d6d8fb4",
+      "c9640383",
+      "8e75a817"
+    ]
+  },
+  "POOL_VENUES": [
+    "pooldelights",
+    "poolkowaachobee",
+    "poolrustyanchor",
+    "poolskeetersbar",
+    "poolthethirstywolf",
+    "poolzoticos",
+    "02ee1e5a"
+  ],
+  "RACE_POOL": {
+    "2230650631": [
+      "84f50707",
+      "streetracingvicecity",
+      "Hit 'n' Run VC",
+      [
+        "f4d0a39b",
+        "c4be67cf",
+        "39866147",
+        "26d2fc23",
+        "d127b3d7",
+        "3ac927da",
+        "0b863717",
+        "8b22e946",
+        "45dd8f27",
+        "e933f7cf"
+      ]
+    ],
+    "2663450687": [
+      "9ec1083f",
+      "offroadracing",
+      "Thrillbilly Mud Club",
+      [
+        "bc898905",
+        "5aaaa3de",
+        "e0dbc8bf"
+      ]
+    ],
+    "3131508257": [
+      "baa70621",
+      "0xbaa70621",
+      "Animal Crackers",
+      [
+        "cc4e80de",
+        "c795f7c9",
+        "44318f9c",
+        "058fb3c5",
+        "dfe1a18a",
+        "c5216ccf",
+        "6c022c07",
+        "087362c2"
+      ]
+    ],
+    "3215981815": [
+      "bfaffcf7",
+      "0xbfaffcf7",
+      "Gellhorn Raceway",
+      [
+        "35580a1d",
+        "a24d4e35",
+        "16b7aca7",
+        "06c18012"
+      ]
+    ]
+  },
+  "RACE_CONTENT": [
+    [
+      "84f50707",
+      "streetracingvicecity",
+      "Hit 'n' Run VC",
+      [
+        "f4d0a39b",
+        "c4be67cf",
+        "39866147",
+        "26d2fc23",
+        "d127b3d7",
+        "3ac927da",
+        "0b863717",
+        "8b22e946",
+        "45dd8f27",
+        "e933f7cf"
+      ]
+    ],
+    [
+      "9ec1083f",
+      "offroadracing",
+      "Thrillbilly Mud Club",
+      [
+        "bc898905",
+        "5aaaa3de",
+        "e0dbc8bf"
+      ]
+    ],
+    [
+      "baa70621",
+      "0xbaa70621",
+      "Animal Crackers",
+      [
+        "cc4e80de",
+        "c795f7c9",
+        "44318f9c",
+        "058fb3c5",
+        "dfe1a18a",
+        "c5216ccf",
+        "6c022c07",
+        "087362c2"
+      ]
+    ],
+    [
+      "bfaffcf7",
+      "0xbfaffcf7",
+      "Gellhorn Raceway",
+      [
+        "35580a1d",
+        "a24d4e35",
+        "16b7aca7",
+        "06c18012"
+      ]
+    ]
+  ],
+  "RANGE_CONTENT": {
+    "72779273": [
+      "b4d1a265",
+      "4e4bb6ea",
+      "fbd3e5f3",
+      "da1b3e06"
+    ],
+    "572479673": [
+      "a07450dd",
+      "69e83b71",
+      "dc7c91a9"
+    ],
+    "693738182": [
+      "ae1d7a42",
+      "61abdd6f",
+      "52e38549",
+      "4a666242"
+    ],
+    "1232732789": [
+      "e960f116",
+      "878cd8f2",
+      "cb04f2c3",
+      "d74096b0"
+    ],
+    "1672281922": [
+      "844c7222",
+      "aec8fcb7",
+      "de033223",
+      "f53165a0"
+    ],
+    "1970812365": [
+      "e4359acc",
+      "27221e93",
+      "5077ba08"
+    ],
+    "2110944155": [
+      "69bf6078",
+      "3c9f7849",
+      "b3ed8f11"
+    ],
+    "3008904302": [
+      "058e0b27",
+      "0bedba97",
+      "6c009c2d",
+      "21c6a077"
+    ],
+    "3035955858": [
+      "2b18956f",
+      "e7073fa1",
+      "5806758e"
+    ],
+    "3514915063": [
+      "67ccaa85",
+      "bdaf3773",
+      "95c14b03"
+    ],
+    "3831633747": [
+      "c9783aa5",
+      "e94ba72f",
+      "5c0631ae"
+    ],
+    "3942398002": [
+      "a1a387b5",
+      "f8695cf8",
+      "953721d0",
+      "6df6d64e"
+    ]
+  },
+  "DRONE_CONTENT": [
+    "7462089b",
+    "fb3f19d3",
+    "2344ead1",
+    "f895ad70",
+    "719590b5",
+    "4a4099fa",
+    "00afebb2",
+    "0950ac18",
+    "b379ce54",
+    "c447f737",
+    "ddf0e754",
+    "4e81d418",
+    "5d6f0fae",
+    "2892e14f",
+    "3f518cab",
+    "29f48d05",
+    "0cfdfe08",
+    "6c9befff",
+    "86e8462a",
+    "9050c67a",
+    "7125c1f4",
+    "f494ac7a",
+    "e2756b2c",
+    "3ce0eead",
+    "a37bf978",
+    "45b62187",
+    "50b5f1b5",
+    "4ab1aa54",
+    "99e5eab5",
+    "e463c274",
+    "6684b8c4",
+    "ed6ebaae",
+    "816427c8",
+    "a9843c8f",
+    "46e5a2f5",
+    "634ef707",
+    "aa190e8f",
+    "a07a926c",
+    "35afe082",
+    "034f502d",
+    "7b2a29e6",
+    "3a6fe8f8"
+  ],
+  "DRONE_VENUES": [
+    "ambrosia",
+    "balsero",
+    "buckskinswamp",
+    "capri",
+    "daltonisland",
+    "downtown",
+    "draperisland",
+    "hamlet",
+    "millport",
+    "moreausawmill",
+    "portgellhorn",
+    "vicebeach",
+    "waningsands",
+    "watsonbay"
+  ],
+  "VC_CONTENT": [
+    "f4d0a39b",
+    "c4be67cf",
+    "39866147",
+    "26d2fc23",
+    "d127b3d7",
+    "3ac927da",
+    "0b863717"
+  ],
+  "LC_CONTENT": [
+    "cc4e80de",
+    "c795f7c9",
+    "44318f9c",
+    "058fb3c5",
+    "dfe1a18a",
+    "c5216ccf",
+    "6c022c07",
+    "087362c2"
+  ],
+  "MUD_CONTENT": [
+    "bc898905",
+    "5aaaa3de",
+    "e0dbc8bf"
+  ],
+  "GELLHORN_CONTENT": [
+    "35580a1d",
+    "a24d4e35",
+    "16b7aca7",
+    "06c18012"
+  ],
+  "ids": {
+    "DRONE_POOL_ID": "49400941",
+    "GELLHORN_POOL_ID": "bfaffcf7",
+    "LC_POOL_ID": "baa70621",
+    "VC_POOL_ID": "84f50707",
+    "OFFROAD_POOL_ID": "9ec1083f"
+  }
+}

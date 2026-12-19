@@ -1,0 +1,13 @@
+{
+  "source": "engine/robberies.py STICKUP_MAYBE",
+  "count": 7,
+  "data": [
+    "delistorerobberylocations",
+    "ammunationrobberylocations",
+    "electronicsstorerobberylocations",
+    "barrobberylocations",
+    "barberrobberylocations",
+    "tattoorobberylocations",
+    "atmrobberylocations"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "engine/savedit.py STUNT_DISCOVERY_IDS",
+  "count": 3,
+  "data": {
+    "jumps": [
+      "jumps"
+    ],
+    "base": [
+      "base"
+    ],
+    "bridges": [
+      "bridges",
+      "knife"
+    ]
+  }
+}

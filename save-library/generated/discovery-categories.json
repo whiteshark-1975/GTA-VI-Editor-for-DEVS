@@ -1,0 +1,592 @@
+{
+  "sec": "940e954d",
+  "count": 73,
+  "named": 51,
+  "unnamed": 22,
+  "categories": [
+    {
+      "hash": "570bff9c",
+      "size": 112,
+      "name": "Ahol street art",
+      "kind": "collectible",
+      "bits": "streetartahol",
+      "known": true
+    },
+    {
+      "hash": "e4c5d48d",
+      "size": 75,
+      "name": "Ambient bars? (barambient, unconfirmed)",
+      "kind": "unknown",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "3a15db98",
+      "size": 22,
+      "name": "Banks",
+      "kind": "place",
+      "bits": "bank",
+      "known": true
+    },
+    {
+      "hash": "973f529a",
+      "size": 5,
+      "name": "Barbers",
+      "kind": "place",
+      "bits": "barber",
+      "known": true
+    },
+    {
+      "hash": "908033a2",
+      "size": 5,
+      "name": "Barbers and makeup? (barbermakeup, unconfirmed)",
+      "kind": "unknown",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "ce2c423e",
+      "size": 2,
+      "name": "Bargain stores",
+      "kind": "place",
+      "bits": "bargainstore",
+      "known": true
+    },
+    {
+      "hash": "80409109",
+      "size": 37,
+      "name": "Bars",
+      "kind": "place",
+      "bits": "bar",
+      "known": true
+    },
+    {
+      "hash": "ec841e35",
+      "size": 25,
+      "name": "Base jumps",
+      "kind": "stunt",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "007b0d05",
+      "size": 14,
+      "name": "Basketball hoops: Kelly County",
+      "kind": "collectible",
+      "bits": "basketball_kellycounty",
+      "known": true
+    },
+    {
+      "hash": "d6327067",
+      "size": 14,
+      "name": "Basketball hoops: Leonard County",
+      "kind": "collectible",
+      "bits": "basketball_leonardcounty",
+      "known": true
+    },
+    {
+      "hash": "08957af2",
+      "size": 5,
+      "name": "Basketball hoops: Lummox County",
+      "kind": "collectible",
+      "bits": "basketball_lummoxcounty",
+      "known": true
+    },
+    {
+      "hash": "3b81b871",
+      "size": 18,
+      "name": "Basketball hoops: Mariana County",
+      "kind": "collectible",
+      "bits": "basketball_marianacounty",
+      "known": true
+    },
+    {
+      "hash": "7cb6fc16",
+      "size": 49,
+      "name": "Basketball hoops: Vice-Dale County",
+      "kind": "collectible",
+      "bits": "basketball_vicedalecounty",
+      "known": true
+    },
+    {
+      "hash": "9978380b",
+      "size": 6,
+      "name": "Car washes",
+      "kind": "place",
+      "bits": "carwash",
+      "known": true
+    },
+    {
+      "hash": "c2286f01",
+      "size": 17,
+      "name": "Clothing stores",
+      "kind": "place",
+      "bits": "clothing",
+      "known": true
+    },
+    {
+      "hash": "0a1d2e2d",
+      "size": 70,
+      "name": "Convenience stores",
+      "kind": "place",
+      "bits": "convenience",
+      "known": true
+    },
+    {
+      "hash": "359a0e32",
+      "size": 79,
+      "name": "Delis",
+      "kind": "place",
+      "bits": "deli",
+      "known": true
+    },
+    {
+      "hash": "8c1a765c",
+      "size": 16,
+      "name": "Drive-thrus",
+      "kind": "place",
+      "bits": "drivethru",
+      "known": true
+    },
+    {
+      "hash": "049177fe",
+      "size": 14,
+      "name": "Electronics stores",
+      "kind": "place",
+      "bits": "electronics",
+      "known": true
+    },
+    {
+      "hash": "e69efb52",
+      "size": 16,
+      "name": "Fast food drive-thrus",
+      "kind": "place",
+      "bits": "fastfooddrivethru",
+      "known": true
+    },
+    {
+      "hash": "a3855b81",
+      "size": 5,
+      "name": "Fast food restaurants",
+      "kind": "place",
+      "bits": "fastfood",
+      "known": true
+    },
+    {
+      "hash": "20cee0c9",
+      "size": 4,
+      "name": "Faux shops? (fauxshops, unconfirmed)",
+      "kind": "unknown",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "3a6b47cb",
+      "size": 4,
+      "name": "Final Chapter",
+      "kind": "gang",
+      "bits": "finalchapter",
+      "known": true
+    },
+    {
+      "hash": "19b39fbd",
+      "size": 37,
+      "name": "Food counters",
+      "kind": "place",
+      "bits": "counter",
+      "known": true
+    },
+    {
+      "hash": "aa91f7c1",
+      "size": 45,
+      "name": "Food trucks",
+      "kind": "place",
+      "bits": "foodtruck",
+      "known": true
+    },
+    {
+      "hash": "d3044985",
+      "size": 5,
+      "name": "Fronts",
+      "kind": "gang",
+      "bits": "fronts",
+      "known": true
+    },
+    {
+      "hash": "0f9c45d3",
+      "size": 3,
+      "name": "Gang 0f9c45d3",
+      "kind": "gang",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "9386ea4c",
+      "size": 2,
+      "name": "Gang 9386ea4c",
+      "kind": "gang",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "6a0bf12f",
+      "size": 57,
+      "name": "Gas stations",
+      "kind": "place",
+      "bits": "gasstation",
+      "known": true
+    },
+    {
+      "hash": "047430ea",
+      "size": 9,
+      "name": "Gyms",
+      "kind": "place",
+      "bits": "gym",
+      "known": true
+    },
+    {
+      "hash": "d85c6e4d",
+      "size": 20,
+      "name": "Jewelry stores",
+      "kind": "place",
+      "bits": "jewelry",
+      "known": true
+    },
+    {
+      "hash": "7f850cc4",
+      "size": 3,
+      "name": "Kingfishers",
+      "kind": "gang",
+      "bits": "kingfishers",
+      "known": true
+    },
+    {
+      "hash": "fcc7049b",
+      "size": 78,
+      "name": "Kiosks",
+      "kind": "place",
+      "bits": "kiosk",
+      "known": true
+    },
+    {
+      "hash": "c8c1866f",
+      "size": 40,
+      "name": "Knife flights",
+      "kind": "stunt",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "15ec0179",
+      "size": 5,
+      "name": "Kolt & Associates",
+      "kind": "gang",
+      "bits": "koltandassociates",
+      "known": true
+    },
+    {
+      "hash": "0869eb84",
+      "size": 2,
+      "name": "La Polilla Negra",
+      "kind": "gang",
+      "bits": "lapolillanegra",
+      "known": true
+    },
+    {
+      "hash": "f2d189b2",
+      "size": 14,
+      "name": "Liquor stores",
+      "kind": "place",
+      "bits": "liquor",
+      "known": true
+    },
+    {
+      "hash": "b8650d01",
+      "size": 7,
+      "name": "Loan stores",
+      "kind": "place",
+      "bits": "loan",
+      "known": true
+    },
+    {
+      "hash": "8515596a",
+      "size": 2,
+      "name": "Nightclubs",
+      "kind": "place",
+      "bits": "nightclub",
+      "known": true
+    },
+    {
+      "hash": "10710633",
+      "size": 10,
+      "name": "Other criminals",
+      "kind": "gang",
+      "bits": "othercriminals",
+      "known": true
+    },
+    {
+      "hash": "ae8a0040",
+      "size": 13,
+      "name": "Pawn shops",
+      "kind": "place",
+      "bits": "pawn",
+      "known": true
+    },
+    {
+      "hash": "51029d88",
+      "size": 6,
+      "name": "Pawn shops (weapons)",
+      "kind": "place",
+      "bits": "pawnweapon",
+      "known": true
+    },
+    {
+      "hash": "3da6786c",
+      "size": 19,
+      "name": "Pay 'n' Spray",
+      "kind": "place",
+      "bits": "payandspray",
+      "known": true
+    },
+    {
+      "hash": "4bb8431d",
+      "size": 4,
+      "name": "San4San",
+      "kind": "gang",
+      "bits": "san4san",
+      "known": true
+    },
+    {
+      "hash": "b68e74bd",
+      "size": 17,
+      "name": "Shoe stores",
+      "kind": "place",
+      "bits": "shoe",
+      "known": true
+    },
+    {
+      "hash": "ff992f08",
+      "size": 2,
+      "name": "Shooting ranges",
+      "kind": "place",
+      "bits": "shootingrange",
+      "known": true
+    },
+    {
+      "hash": "6ddc7642",
+      "size": 13,
+      "name": "Souvenir shops",
+      "kind": "place",
+      "bits": "souvenir",
+      "known": true
+    },
+    {
+      "hash": "07b59c95",
+      "size": 130,
+      "name": "Stunt jumps",
+      "kind": "stunt",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "43d760cb",
+      "size": 11,
+      "name": "Tattoo parlors",
+      "kind": "place",
+      "bits": "tattoo",
+      "known": true
+    },
+    {
+      "hash": "0f25b442",
+      "size": 202,
+      "name": "Under the bridge",
+      "kind": "stunt",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "a452f0bf",
+      "size": 122,
+      "name": "WAiNK scans and underwater discoveries? (likely, unconfirmed)",
+      "kind": "unknown",
+      "bits": null,
+      "known": true
+    },
+    {
+      "hash": "018c64b6",
+      "size": 4,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "200384af",
+      "size": 99,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "286fa610",
+      "size": 10,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "2cddda1c",
+      "size": 287,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "453c1e7c",
+      "size": 25,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "48d6f312",
+      "size": 6,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "49729722",
+      "size": 8,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "55862f48",
+      "size": 35,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "5a5d0eac",
+      "size": 127,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "71e580f6",
+      "size": 48,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "741cf5a0",
+      "size": 2,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "78f795d4",
+      "size": 6,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "809630e3",
+      "size": 4,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "83444fce",
+      "size": 6,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "96da0717",
+      "size": 2,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "96ea6837",
+      "size": 46,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "be77c0fd",
+      "size": 9,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "c5a7de66",
+      "size": 2,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "c5c374dc",
+      "size": 188,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "dd94c23e",
+      "size": 5,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "f2011a8f",
+      "size": 4,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    },
+    {
+      "hash": "fab2dbe2",
+      "size": 168,
+      "name": null,
+      "kind": "unknown",
+      "bits": null,
+      "known": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+Relative path	Catalog path	JSON type	Array sizes in sample
+$0x0ee9fd77/$0x9cd89bd0	ArcadeCabinetSurvivorSaveData/CurrentRun	int	
+$0x0ee9fd77/$0xb7a7a159	ArcadeCabinetSurvivorSaveData/CardsBitSet	int	
+$0x6b07e995/*/$0x125d4d6e/$0x232757ed	ArcadeCabinetHunterSaveData/*/Level1Stats/IsUnlocked	bool	1
+$0x6b07e995/*/$0x125d4d6e/$0x5de5557a	ArcadeCabinetHunterSaveData/*/Level1Stats/HighScore	int	1
+$0x6b07e995/*/$0x257a4d13/$0x232757ed	ArcadeCabinetHunterSaveData/*/Level3Stats/IsUnlocked	bool	1
+$0x6b07e995/*/$0x257a4d13/$0x5de5557a	ArcadeCabinetHunterSaveData/*/Level3Stats/HighScore	int	1
+$0x6b07e995/*/$0x688ae941/$data	ArcadeCabinetHunterSaveData/*/CabinetId/$data	str	1
+$0x6b07e995/*/$0xe6fa83b3/$0x232757ed	ArcadeCabinetHunterSaveData/*/Level2Stats/IsUnlocked	bool	1
+$0x6b07e995/*/$0xe6fa83b3/$0x5de5557a	ArcadeCabinetHunterSaveData/*/Level2Stats/HighScore	int	1
+$0x6d50996e/*/$0x18ad8439	ArcadeCabinetLeaderBoardSaveData/*/Score	int	2
+$0x6d50996e/*/$0x688ae941/$data	ArcadeCabinetLeaderBoardSaveData/*/CabinetId/$data	str	2
+$0xb934af6a/$0x2d28cfda	ArcadeGameTwinStickShooterPlayerSaveData/WorldStateFlagsBitset	int	
+$0xb934af6a/$0x38949341	ArcadeGameTwinStickShooterPlayerSaveData/EnemiesKilled	int	
+$0xb934af6a/$0x43362dbe	ArcadeGameTwinStickShooterPlayerSaveData/ElapsedTimeMs	int	
+$0xb934af6a/$0x80d7f268	ArcadeGameTwinStickShooterPlayerSaveData/CurrentWeapon	int	
+$0xb934af6a/$0xb42bea57	ArcadeGameTwinStickShooterPlayerSaveData/$0xb42bea57	int	
+$0xbf0d99ef/$0x04f56d95	ArcadeGamePuzzleAdventureWorldSaveData/$0x04f56d95	int	
+$0xbf0d99ef/$0x3379a8a7/$x	ArcadeGamePuzzleAdventureWorldSaveData/PlayerPosition/$x	float	
+$0xbf0d99ef/$0x3379a8a7/$y	ArcadeGamePuzzleAdventureWorldSaveData/PlayerPosition/$y	float	
+$0xbf0d99ef/$0x3379a8a7/$z	ArcadeGamePuzzleAdventureWorldSaveData/PlayerPosition/$z	float	
+$0xbf0d99ef/$0x6ebf7b21	ArcadeGamePuzzleAdventureWorldSaveData/RandomisationSeed	int	
+$0xbf0d99ef/$0x820021a8/$data/*	ArcadeGamePuzzleAdventureWorldSaveData/RandomisationIteration/$data/*	int	10
+$0xbf0d99ef/$0x952242d1	ArcadeGamePuzzleAdventureWorldSaveData/PuzzleCompletionBitset	int	
+$0xbf0d99ef/$0xa3754101	ArcadeGamePuzzleAdventureWorldSaveData/$0xa3754101	int	
+$0xbf0d99ef/$0xa401d8b2	ArcadeGamePuzzleAdventureWorldSaveData/WorldStateFlags	int	
+$0xbf0d99ef/$0xe07b4d37	ArcadeGamePuzzleAdventureWorldSaveData/PlayerHeading	float	
+$0xbf0d99ef/$0xf00d2580/$data/*	ArcadeGamePuzzleAdventureWorldSaveData/$0xf00d2580/$data/*	int	11
+$0xd6b0d3fd/*/$0x232757ed	ArcadeGameTwinStickShooterWeaponSaveData/*/IsUnlocked	bool	1
+$0xd6b0d3fd/*/$0xa00382ed	ArcadeGameTwinStickShooterWeaponSaveData/*/CurrentAmmo	int	1
+$0xd6b0d3fd/*/$0xa99c100b	ArcadeGameTwinStickShooterWeaponSaveData/*/WeaponType	int	1
+$0xdd4657bd/*/$0xd23696be	ArcadeCabinetSurvivorCardSaveData/*/CurrentLevel	int	11

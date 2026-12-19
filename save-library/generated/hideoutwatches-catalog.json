@@ -1,0 +1,29 @@
+{
+  "module": "hideoutwatches",
+  "feature": "hideoutWatches",
+  "consts": {
+    "BRANDS": {
+      "count": 3
+    },
+    "COLLECTIBLE_GARMENT": {
+      "count": 2
+    },
+    "FEATURE": "hideoutWatches",
+    "LOCATION_GARMENT": {
+      "count": 5
+    },
+    "STORY_WATCHES": {
+      "count": 1
+    },
+    "WHO_CODE": {
+      "count": 2
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "locations",
+    "risk",
+    "offered",
+    "keep"
+  ]
+}

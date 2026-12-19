@@ -1,0 +1,9 @@
+{
+  "module": "garageplates",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "The game's plate_text part words (garage.py, PLATES): data only.",
+  "tables": {
+    "PLATE_TEXT_SLOT": "a622a940"
+  }
+}

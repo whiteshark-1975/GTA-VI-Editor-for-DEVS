@@ -1,0 +1,58 @@
+{
+  "source": "engine/activities2.py RACE_CHALLENGES",
+  "count": 13,
+  "data": [
+    [
+      1595699853,
+      "Thrillbilly Mud Club - Oval Trial"
+    ],
+    [
+      1964819856,
+      "Boone Speedway - Speedway Trial"
+    ],
+    [
+      2210173774,
+      "Ambrosia Raceway - Raceway Trial"
+    ],
+    [
+      2628445816,
+      "Thrillbilly Mud Club - Dirt Track Trial"
+    ],
+    [
+      "gellhornracewayambienttimetrial",
+      "Gellhorn Raceway - Raceway Trial"
+    ],
+    [
+      "gellhornracewaydragstrip",
+      "Gellhorn Raceway - Dragway Trial"
+    ],
+    [
+      "mountkalagadownhillmtb",
+      "Mount Kalaga - Cycling Trial"
+    ],
+    [
+      "hamletbackyardbmx",
+      "Hamlet - BMX Stunt Run"
+    ],
+    [
+      1561784979,
+      "Waning Sands - Motocross Stunt Run"
+    ],
+    [
+      "mudclubairtime",
+      "Thrillbilly Mud Club - Air Time Stunt Run"
+    ],
+    [
+      "mudclubhillclimb",
+      "Thrillbilly Mud Club - Hill Climb Trial"
+    ],
+    [
+      "mudclubswamprun",
+      "Thrillbilly Mud Club - Swamp Run Trial"
+    ],
+    [
+      "mudclubdragstrip",
+      "Thrillbilly Mud Club - Drag Trial"
+    ]
+  ]
+}

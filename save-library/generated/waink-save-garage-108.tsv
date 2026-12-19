@@ -1,0 +1,109 @@
+Category	Map label	GTAVIMap marker ID	Progress text ID	Progress key
+Landmarks	Sahara Arena	xqcgw2	0x3fb96e1a	PROG_COLLECT_COL_PHOTO_SAHARA_ARENA
+Landmarks	Downtown Periscope	yrq05	0xc1238efe	PROG_COLLECT_COL_PHOTO_PERISCOPE
+Landmarks	Dock Ring	1w7j3cq	0x442be316	PROG_COLLECT_COL_PHOTO_DOCK_RING
+Landmarks	IAA's Friends of Freedom	1vgpzcp	0x3d3dee91	PROG_COLLECT_COL_PHOTO_MEMORIAL_RUSSO
+Landmarks	Kalaga Lookout	113e0bd	0x23c1f983	PROG_COLLECT_COL_PHOTO_REGISTER_STONE
+Landmarks	Bonanza Giant	1ip2yer	0xaf94c27f	PROG_COLLECT_COL_PHOTO_FOREST_FIGURE
+Landmarks	Lawton Co. Paper Mill	cu69lo	0x5d02b0f6	PROG_COLLECT_COL_PHOTO_PAPER_MILL
+Landmarks	Grayson Assembly	lui01q	0xb7fa074d	PROG_COLLECT_COL_PHOTO_CEMETERY_CHURCH
+Landmarks	Grayson Cairns	10yb4ca	0xa49f8a88	PROG_COLLECT_COL_PHOTO_STONE_SCULPTURES
+Landmarks	Outlaw's Cabin	1m0mutr	0x5911a022	PROG_COLLECT_COL_PHOTO_OLD_TIME_01
+Landmarks	Hoffman Observatory	1672we8	0x3c8722f0	PROG_COLLECT_COL_PHOTO_OBSERVATORY
+Landmarks	Farmer Scrumpy's Apple Orchard	gung7t	0xa4833949	PROG_COLLECT_COL_PHOTO_APPLE_FARM
+Landmarks	Howe Dairy Farm's Big Udder	ccyx8p	0xcd50d4f9	PROG_COLLECT_COL_PHOTO_COW_SILO
+Landmarks	Tucker's Citrus Farms Water Tower	xc7mvi	0x1f53443a	PROG_COLLECT_COL_PHOTO_TUCKERS
+Landmarks	Wild Hog Point Radar Base	vty7kl	0xb5cac85c	PROG_COLLECT_COL_PHOTO_RADAR_DOME
+Landmarks	Sky Ride	1nxvx3g	0x379531e0	PROG_COLLECT_COL_PHOTO_GONDOLA
+Landmarks	Vice City Sign	1jgvwej	0xb9ba205e	PROG_COLLECT_COL_PHOTO_VC_SIGN
+Landmarks	Pelican Valley Observation Tower	1mhq5pn	0x21013dbb	PROG_COLLECT_COL_PHOTO_OBSERVATION_TOWER
+Landmarks	Tallaloko Amphitheater	11tl2jw	0xdeb1ca1b	PROG_COLLECT_COL_PHOTO_ABANDONED_AMPHITHEATER
+Landmarks	Unidentified Building	zhl50b	0x63b3da16	PROG_COLLECT_COL_PHOTO_BIG_WAR_PRES_BUNKER
+Landmarks	St. Lucia Lighthouse	1ksubxn	0x1869eada	PROG_COLLECT_COL_PHOTO_LIGHTHOUSE_MYSTERY
+Landmarks	Fleeca Field	1dcbw1r	0x69e7cc01	PROG_COLLECT_COL_PHOTO_FLEECA_FIELD
+Landmarks	Riquezas Keys Radome	1ch750o	0x1ffad55f	PROG_COLLECT_COL_PHOTO_RADAR_BASE
+Landmarks	Badger R&D Tower	f70sgv	0x686f06f4	PROG_COLLECT_COL_PHOTO_OFFICE_TOWER_KEYLENTO
+Landmarks	Bobcat Key Experimental Home	ixmtu2	0x30a32c6c	PROG_COLLECT_COL_PHOTO_BUBBLE_BAR
+Landmarks	Belpoint Lighthouse	134ahi8	0xe2aa5b57	PROG_COLLECT_COL_PHOTO_LIGHTHOUSE_BELPOINT
+Landmarks	Thicc Herbie	1ux03lf	0x139d694f	PROG_COLLECT_COL_PHOTO_BLIMP_STATION
+Landmarks	Gellhorn Fun Fair	1qsjx5i	0x20d3f4f9	PROG_COLLECT_COL_PHOTO_ABANDONED_FAIRGROUND
+Landmarks	Old Goliath	1rzhkv6	0x236e78db	PROG_COLLECT_COL_PHOTO_ANCIENT_OAK
+Landmarks	Aqua Stadium	hvx4sg	0x00387c0e	PROG_COLLECT_COL_PHOTO_AQUA_STADIUM
+Landmarks	Courtland Park Stadium	r9140j	0x0aa07f43	PROG_COLLECT_COL_PHOTO_TENNIS_COMPLEX
+Curiosities	C0-B8 Fairing	1jzqu7r	0xa90becc2	PROG_COLLECT_COL_PHOTO_SERA_SPACELAUNCH_03
+Curiosities	Wreck of the Meerwunder	y4qhav	0xa85673e1	PROG_COLLECT_COL_PHOTO_BEACHED_CARGO
+Curiosities	C0-B8 Debris	18ilzuk	0x76ce0847	PROG_COLLECT_COL_PHOTO_SERA_SPACELAUNCH_02
+Curiosities	Pet Cemetery	msgu3q	0x7bd5272b	PROG_COLLECT_COL_PHOTO_PET_CEMETERY
+Curiosities	C0-B8 Engine	j2t9d1	0x8884abb4	PROG_COLLECT_COL_PHOTO_SERA_SPACELAUNCH_01
+Curiosities	Fairy Lane	o1kvhw	0x9ac1f8fc	PROG_COLLECT_COL_PHOTO_FAIRYLAND_DRUG_TRIP
+Curiosities	Fossilized Prints	wy7rtz	0x8bcffcd5	PROG_COLLECT_COL_PHOTO_DINO_TRACKS
+Curiosities	Imperial Spanish Ruins	17epy5u	0x33dfa639	PROG_COLLECT_COL_PHOTO_ANCIENT_WALL
+Curiosities	Lovers Lookout	153d7at	0x7f2456a3	PROG_COLLECT_COL_PHOTO_LOVERS_TREES
+Curiosities	Big Entrance	pp6rmh	0xbc16c4a2	PROG_COLLECT_COL_PHOTO_SERA_BUNKER
+Curiosities	Anti Sugar Residence	m5rs22	0x5e6e7965	PROG_COLLECT_COL_PHOTO_BIG_SUGAR_03
+Curiosities	Dino Golf	13uai45	0xdac93308	PROG_COLLECT_COL_PHOTO_DINO_WORLD
+Curiosities	Hovercraft Crash	mc5644	0x2ec43bdd	PROG_COLLECT_COL_PHOTO_ABANDONED_HOVERCRAFT
+Curiosities	Selkie Hole	9r3dy2	0xca0a06b5	PROG_COLLECT_COL_PHOTO_UNDERWATER_SPRINGS
+Curiosities	Deserted Home	bss4e6	0x29fcf103	PROG_COLLECT_COL_PHOTO_KUDZU_HOUSE
+Curiosities	Vibrant Pond	14guv5w	0xc012e164	PROG_COLLECT_COL_PHOTO_TOXIC_DUMP
+Curiosities	Camp Moonflower	1ug41fo	0x1884f867	PROG_COLLECT_COL_PHOTO_CAMP_MOONFLOWER
+Curiosities	Intriguing Substance	1ooslad	0xa83ce6f1	PROG_COLLECT_COL_PHOTO_GREEN_SLIME
+Curiosities	Promotional Sand Vehicles	io013l	0x1a2e5e92	PROG_COLLECT_COL_PHOTO_SAND_CARS
+Curiosities	Goose Key Carcass	12tyy0w	0xcbe96ac3	PROG_COLLECT_COL_PHOTO_SEA_CREATURE_05
+Curiosities	Christmas House	1i8irn3	0xa50df29d	PROG_COLLECT_COL_PHOTO_HOLIDAY_HOUSE
+Curiosities	Plunge Masters Deep Sea Chalet	128laf4	0x86ef1cbe	PROG_COLLECT_COL_PHOTO_UNDERWATER_HOTEL_01
+Curiosities	Dead Sharks	tvl02h	0x936c4c6d	PROG_COLLECT_COL_PHOTO_DEAD_SHARKS
+Curiosities	NoFlusher Homestead	s6bvuh	0xb5315ee1	PROG_COLLECT_COL_PHOTO_ISLAND_CAMP
+Curiosities	Wetman Bay Carcass	cqvfjk	0xb412bb22	PROG_COLLECT_COL_PHOTO_SEA_CREATURE_02
+Curiosities	Desert Island Piano	1np35dp	0xd6ea65d5	PROG_COLLECT_COL_PHOTO_SANDBAR_PUZZLE_01
+Curiosities	Derelict Spy Vessel	2lej4u	0x55f1747b	PROG_COLLECT_COL_PHOTO_BIG_WAR_SPY_BOAT
+Curiosities	Beach Party Site	b6w7di	0x25723068	PROG_COLLECT_COL_PHOTO_DRIFTWOOD_HOUSE_01
+Curiosities	Abismo Key Carcass	17z96to	0x82ddd8b9	PROG_COLLECT_COL_PHOTO_SEA_CREATURE_01
+Curiosities	Fingerpost	ngxdx7	0xb529e319	PROG_COLLECT_COL_PHOTO_SIGNPOSTS
+Curiosities	Spaceship House	1msfdun	0xaa2208f8	PROG_COLLECT_COL_PHOTO_SPACESHIP_HOUSE
+Curiosities	Halloween House	79zr5g	0xc5cc78f6	PROG_COLLECT_COL_PHOTO_HALLOWEEN_HOUSE
+Curiosities	Belville Topiary	1vy8da2	0x1228898d	PROG_COLLECT_COL_PHOTO_SCULPTED_SHRUBBERY
+Curiosities	Unidentified Animal Pen (UAP)	16jsudy	0xbbd9effa	PROG_COLLECT_COL_PHOTO_UFO_ANIMAL_HOUSE
+Curiosities	Mermaid Display	1a3vozm	0xe678c5df	PROG_COLLECT_COL_PHOTO_FORMALDEHYDE_MERMAID
+Sculptures	Mother Rushwood	1ie7xl3	0x8faf6b52	PROG_COLLECT_COL_PHOTO_NATURE_STATUE
+Sculptures	Leonida Snow	h8u74g	0x63434e34	PROG_COLLECT_COL_PHOTO_SCULPTURE_COCAINE
+Sculptures	Pixel Fountain	hd54kl	0xececbeb8	PROG_COLLECT_COL_PHOTO_FOUNTAIN
+Sculptures	Colossus	mm97pl	0x7ef06adb	PROG_COLLECT_COL_PHOTO_SCULPTURE_COLOSSUS
+Sculptures	Chariot to Valhalla	1ot444i	0xe7717b04	PROG_COLLECT_COL_PHOTO_MOTO_MEMORIAL_01
+Sculptures	Junkyard T-Rex	17a46pl	0xc4f3d559	PROG_COLLECT_COL_PHOTO_HUBCAPASAURUS
+Sculptures	Thrillbilly Mascot	4zylen	0x722dbbcb	PROG_COLLECT_COL_PHOTO_SCULPTURE_TIRE
+Sculptures	Monument of Leonidan Supremacy	1slwbiw	0xfe95893f	PROG_COLLECT_COL_PHOTO_WAR_MONUMENT
+Sculptures	Monument Of Leonida	qnoq6m	0x01a0fc24	PROG_COLLECT_COL_PHOTO_MONUMENT_LEONIDA
+Sculptures	Buckskin Swamp Totem	qpu7yr	0xa78bc60c	PROG_COLLECT_COL_PHOTO_SCULPTURE_SWAMP
+Sculptures	Gimme All Your Oil	16cuq3u	0x74097121	PROG_COLLECT_COL_PHOTO_WATER_PISTOL
+Sculptures	Catalan Blvd Garden	1ps0gb9	0xe59d7829	PROG_COLLECT_COL_PHOTO_SCULPTURE_TYPOE
+Sculptures	FLAM Gummies	jq3woi	0x4a689aef	PROG_COLLECT_COL_PHOTO_SCULPTURE_BEAR
+Sculptures	Princess Robot Bubblegum Statue	1s6v6ur	0x1422cee0	PROG_COLLECT_COL_PHOTO_SCULPTURE_SKULL
+Sculptures	Vice Museum of Art Sculpture	1mcy09c	0xee77e589	PROG_COLLECT_COL_PHOTO_EMOJI_TOTEM
+Sculptures	Neptune Rises	1nr5838	0x5cca4289	PROG_COLLECT_COL_PHOTO_VC_MONSTER_SCULPTURE
+Sculptures	Large Lure	hwmvky	0xf380b002	PROG_COLLECT_COL_PHOTO_ANGLING
+Sculptures	Fatal Incursion Plaque	1pozpa4	0x1e7ae23d	PROG_COLLECT_COL_PHOTO_LOST_PLANE_01
+Sculptures	The Wonder Whale	rlxy9p	0x15d07d19	PROG_COLLECT_COL_PHOTO_WONDER_WHALE
+Sculptures	TriAngler Sculpture	1bpgldi	0xd99a116d	PROG_COLLECT_COL_PHOTO_MARLIN_SCULPTURE
+Sculptures	Grassrivers Visitor Center Statue	rum915	0x6d12561d	PROG_COLLECT_COL_PHOTO_VISITOR_CENTER_GRASS
+Sculptures	The Grand Turkey of Capri	rqj8ap	0x9f199c56	PROG_COLLECT_COL_PHOTO_SCULPTURE_TURKEY
+Sculptures	Blanco Memorial	k9riui	0xe58c29f3	PROG_COLLECT_COL_PHOTO_SERA_VC_MONUMENT
+Peewees Billboards	Peewees Billboard - Lummox County	bibowk		
+Peewees Billboards	Peewees Billboard - Mariana County	zz8frt		
+Peewees Billboards	Peewees Billboard - Vice-Dale County	1868ho2		
+Peewees Billboards	Peewees Billboard - Leonard County	w5u9qd		
+No Flusher Tags	No Flusher Tag - Washington Beach 4	1sij726		
+No Flusher Tags	No Flusher Tag - Washington Beach 3	1tci053		
+No Flusher Tags	No Flusher Tag - Washington Beach 2	1t2ieg4		
+No Flusher Tags	No Flusher Tag - Washington Beach 5	1ssisr5		
+No Flusher Tags	No Flusher Tag - Washington Beach 1	1twh7j1		
+No Flusher Tags	No Flusher Tag - Ocean Beach 5	yv4793		
+No Flusher Tags	No Flusher Tag - Ocean Beach 3	yb4zv5		
+No Flusher Tags	No Flusher Tag - Ocean Beach 4	yl4lk4		
+No Flusher Tags	No Flusher Tag - Ocean Beach 2	y15e66		
+No Flusher Tags	No Flusher Tag - Ocean Beach 7	zf3en1		
+No Flusher Tags	No Flusher Tag - Ocean Beach 6	z53sy2		
+No Flusher Tags	No Flusher Tag - Ocean Beach 1	xr5sh7		
+No Flusher Tags	No Flusher Tag - Ocean Beach 8	v99d8g		
+No Flusher Tags	No Flusher Tag - Ocean Beach 10	1pea81t		
+No Flusher Tags	No Flusher Tag - Ocean Beach 9	vj8yxf		

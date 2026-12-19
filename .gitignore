@@ -1,0 +1,21 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/Animal photos.txt
+!/requirements.txt
+!/smoke_test.py
+!/app/
+!/app/**
+!/save-library/
+!/save-library/**
+**/__pycache__/
+*.pyc
+.env*
+*.key
+*.pem
+*.sarc
+*.log
+SARC[0-9]*
+!/save-library/sample-save/SARC0001

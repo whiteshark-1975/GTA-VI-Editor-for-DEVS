@@ -1,0 +1,1376 @@
+{
+  "source": "notes/reference/weapons.md",
+  "count": 228,
+  "named": 228,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "d20c3144",
+      "internal": "weaponspec_autorifle_battle_default",
+      "label": "AdB FRA",
+      "grade": "seen"
+    },
+    {
+      "hash": "d1882243",
+      "internal": "weaponspec_heavy_combatmg_default",
+      "label": "AdB M350",
+      "grade": "seen"
+    },
+    {
+      "hash": "78f78bad",
+      "internal": "weaponspec_smg_assault_default",
+      "label": "AdB PD-90",
+      "grade": "seen"
+    },
+    {
+      "hash": "a856495a",
+      "internal": "weaponspec_melee_bat_metal",
+      "label": "Aluminum Bat",
+      "grade": "seen"
+    },
+    {
+      "hash": "9c7767fe",
+      "internal": "weaponspec_launched_speargun_default",
+      "label": "Arras Bullhead",
+      "grade": "named"
+    },
+    {
+      "hash": "cecd88ab",
+      "internal": "weaponspec_special_flaregun_default",
+      "label": "Arras Flasher",
+      "grade": "named"
+    },
+    {
+      "hash": "b1ac303b",
+      "internal": "weaponkit_pistol_civilian_excon_puzzbwsb_01",
+      "label": "Assassin Nipper .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "29e48687",
+      "internal": "weaponspec_melee_bat_default",
+      "label": "BASEBALL BAT",
+      "grade": "seen"
+    },
+    {
+      "hash": "5ea6e528",
+      "internal": "weaponspec_smg_heavy_default",
+      "label": "BZI Vatra",
+      "grade": "seen"
+    },
+    {
+      "hash": "8be3aa44",
+      "internal": "weaponkit_shotgun_sbs_short_shop_featured_01",
+      "label": "Backdoor Hobo",
+      "grade": "seen"
+    },
+    {
+      "hash": "65761b58",
+      "internal": "weaponkit_melee_bat_character_baelux_01",
+      "label": "Bae-Luxe's Bat",
+      "grade": "seen"
+    },
+    {
+      "hash": "9b775a81",
+      "internal": "weaponkit_smg_micro_character_dimez_02",
+      "label": "Bae-Luxe's W-10",
+      "grade": "seen"
+    },
+    {
+      "hash": "6dbbea37",
+      "internal": "weaponkit_shotgun_pumpaction_short_shop_featured_01",
+      "label": "Basher Gorse 425",
+      "grade": "seen"
+    },
+    {
+      "hash": "304358ed",
+      "internal": "weaponspec_melee_baton_default",
+      "label": "Baton",
+      "grade": "named"
+    },
+    {
+      "hash": "9d09b5d0",
+      "internal": "weaponkit_pistol_fiftycal_reward_puzzbew_01",
+      "label": "Black Eagle Import Kalinga .50",
+      "grade": "seen"
+    },
+    {
+      "hash": "d6856f41",
+      "internal": "weaponkit_tacrifle_marksman_adv_excon_puzzbew_01",
+      "label": "Black Eagle Import M306 TMR",
+      "grade": "seen"
+    },
+    {
+      "hash": "5a297b68",
+      "internal": "weaponkit_pistol_service_excon_dtmku_01",
+      "label": "Brainwasher 1922",
+      "grade": "named"
+    },
+    {
+      "hash": "e9578d10",
+      "internal": "weaponspec_melee_knuckle_default",
+      "label": "Brass Knuckles",
+      "grade": "seen"
+    },
+    {
+      "hash": "da248785",
+      "internal": "weaponkit_pistol_service_character_brian_01",
+      "label": "Brian's 1922",
+      "grade": "named"
+    },
+    {
+      "hash": "4024a027",
+      "internal": "weaponkit_shotgun_combat_shop_featured_01",
+      "label": "Bruiser Super400",
+      "grade": "seen"
+    },
+    {
+      "hash": "db02c2bc",
+      "internal": "weaponkit_melee_bat_metal_excon_discodw_01",
+      "label": "Buntosaurus Bat",
+      "grade": "seen"
+    },
+    {
+      "hash": "8d6185fc",
+      "internal": "weaponspec_melee_knife_fixed",
+      "label": "Bushcraft Knife",
+      "grade": "seen"
+    },
+    {
+      "hash": "a9d4522f",
+      "internal": "weaponkit_shotgun_pumpaction_reward_law_01",
+      "label": "CPD Moreland 850",
+      "grade": "seen"
+    },
+    {
+      "hash": "818f19bc",
+      "internal": "weaponkit_pistol_polymer_bonus_lucia_01",
+      "label": "Caminos Signature K17",
+      "grade": "seen"
+    },
+    {
+      "hash": "6267136c",
+      "internal": "weaponkit_melee_bat_reward_candysuxx_01",
+      "label": "Candy Suxxx Bat",
+      "grade": "named"
+    },
+    {
+      "hash": "24708d4a",
+      "internal": "weaponkit_revolver_civilian_excon_puzzscp1d_01",
+      "label": "Cargo H&L .38",
+      "grade": "named"
+    },
+    {
+      "hash": "38065d83",
+      "internal": "weaponkit_smg_micro_reward_s4s_01",
+      "label": "Chromium W-10",
+      "grade": "seen"
+    },
+    {
+      "hash": "7ac01354",
+      "internal": "weaponkit_smg_heavy_cmp_indwg_01",
+      "label": "Chronic Vatra",
+      "grade": "seen"
+    },
+    {
+      "hash": "573fe73a",
+      "internal": "",
+      "label": "Claw Hammer",
+      "grade": "seen"
+    },
+    {
+      "hash": "f59f9d17",
+      "internal": "",
+      "label": "Claw Hammer",
+      "grade": "seen"
+    },
+    {
+      "hash": "d5b28de0",
+      "internal": "",
+      "label": "Cleaver",
+      "grade": "seen"
+    },
+    {
+      "hash": "92b24a47",
+      "internal": "",
+      "label": "Club Hammer",
+      "grade": "seen"
+    },
+    {
+      "hash": "2f1c94e7",
+      "internal": "weaponkit_autorifle_carbine_reward_kolt_01",
+      "label": "Clunker 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "d127a8df",
+      "internal": "weaponkit_autorifle_carbine_excon_discopsu_01",
+      "label": "Cockroach Xtreme 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "f591e1d5",
+      "internal": "weaponspec_special_stungun_default",
+      "label": "Coil Shocker",
+      "grade": "named"
+    },
+    {
+      "hash": "62dd0d81",
+      "internal": "weaponkit_autorifle_carbine_excon_puzzbwsh_01",
+      "label": "Cold War 556",
+      "grade": "named"
+    },
+    {
+      "hash": "4969611c",
+      "internal": "",
+      "label": "Combat Knife",
+      "grade": "seen"
+    },
+    {
+      "hash": "f7d3f9b2",
+      "internal": "weaponkit_smg_machine_excon_discoba_01",
+      "label": "Conspiracist Type 9",
+      "grade": "seen"
+    },
+    {
+      "hash": "51d3a2e9",
+      "internal": "weaponkit_pistol_fiftycal_excon_discopt1_01",
+      "label": "Convict Kalinga .50",
+      "grade": "named"
+    },
+    {
+      "hash": "5e50e4e2",
+      "internal": "weaponkit_tacrifle_hunting_excon_puzzscp2_01",
+      "label": "Copperheads W-14",
+      "grade": "named"
+    },
+    {
+      "hash": "56d31b70",
+      "internal": "weaponkit_revolver_magnum_excon_discosts_01",
+      "label": "Couch Potato Mustang .357",
+      "grade": "seen"
+    },
+    {
+      "hash": "9da186b7",
+      "internal": "weaponkit_smg_compact_excon_secrearo_01",
+      "label": "Crabshack VF5",
+      "grade": "seen"
+    },
+    {
+      "hash": "d39bacd9",
+      "internal": "weaponspec_melee_crowbar_01a",
+      "label": "Crowbar",
+      "grade": "named"
+    },
+    {
+      "hash": "d1f59b29",
+      "internal": "weaponkit_sniper_hunter_excon_discocs2_01",
+      "label": "Cruel Huntsman's SM-69",
+      "grade": "seen"
+    },
+    {
+      "hash": "b8c92e0f",
+      "internal": "weaponkit_melee_knife_fixed_excon_secrelm3_01",
+      "label": "Cursed Knife",
+      "grade": "named"
+    },
+    {
+      "hash": "520e3438",
+      "internal": "weaponkit_pistol_polymer_character_dwnply_01",
+      "label": "DWNPLY's K17",
+      "grade": "named"
+    },
+    {
+      "hash": "80cdcb78",
+      "internal": "weaponkit_shotgun_sbs_shop_featured_01",
+      "label": "Darknite Drifter",
+      "grade": "seen"
+    },
+    {
+      "hash": "53371ed1",
+      "internal": "weaponkit_smg_combatpdw_shop_featured_01",
+      "label": "Dazzler DW-9",
+      "grade": "seen"
+    },
+    {
+      "hash": "a8151ff9",
+      "internal": "weaponkit_pistol_service_excon_puzzmba2_01",
+      "label": "Deadringer 1922",
+      "grade": "named"
+    },
+    {
+      "hash": "3b209582",
+      "internal": "weaponspec_smg_tactical_default",
+      "label": "Deever Tech DSG",
+      "grade": "seen"
+    },
+    {
+      "hash": "7115d13a",
+      "internal": "weaponspec_launched_grenade_default",
+      "label": "Deever Tech GLR40",
+      "grade": "seen"
+    },
+    {
+      "hash": "11a1b24a",
+      "internal": "weaponkit_shotgun_sbs_standard_excon_discomc_01",
+      "label": "Dirty Drifter",
+      "grade": "named"
+    },
+    {
+      "hash": "ec26da4a",
+      "internal": "weaponspec_melee_knife_diver",
+      "label": "Diving Knife",
+      "grade": "seen"
+    },
+    {
+      "hash": "d6587a06",
+      "internal": "weaponkit_revolver_civilian_character_donnie_01",
+      "label": "Donnie's H&L .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "50f88a6e",
+      "internal": "weaponkit_melee_knife_fixed_character_donnie_01",
+      "label": "Donnie's Knife",
+      "grade": "named"
+    },
+    {
+      "hash": "c40f3ec4",
+      "internal": "weaponkit_smg_heavy_excon_puzzys_01",
+      "label": "Double Cross Vatra",
+      "grade": "named"
+    },
+    {
+      "hash": "ec0bdc6a",
+      "internal": "weaponkit_autorifle_assault_excon_discodps_01",
+      "label": "Drug Mule KZ-59",
+      "grade": "seen"
+    },
+    {
+      "hash": "63701876",
+      "internal": "weaponspec_pistol_service_default",
+      "label": "Duke 1922",
+      "grade": "seen"
+    },
+    {
+      "hash": "298d4e30",
+      "internal": "weaponspec_autorifle_carbine_default",
+      "label": "Duke 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "63900e61",
+      "internal": "weaponspec_revolver_magnum_default",
+      "label": "Duke Mustang .357",
+      "grade": "seen"
+    },
+    {
+      "hash": "9e7557a0",
+      "internal": "weaponkit_pistol_polymer_auto_ie_dump_01",
+      "label": "Dumpster K17 MCD",
+      "grade": "named"
+    },
+    {
+      "hash": "599a84fe",
+      "internal": "weaponkit_pistol_military_bonus_jason_01",
+      "label": "Duval Signature ES9",
+      "grade": "seen"
+    },
+    {
+      "hash": "bb98e9a9",
+      "internal": "weaponspec_melee_knife_edc",
+      "label": "EDC Knife",
+      "grade": "seen"
+    },
+    {
+      "hash": "4e1ccd51",
+      "internal": "weaponkit_pistol_polymer_excon_discodca_01",
+      "label": "EJ's K17",
+      "grade": "seen"
+    },
+    {
+      "hash": "0bfab262",
+      "internal": "weaponkit_smg_tactical_cmp_goods_01",
+      "label": "Eris Fresh DSG",
+      "grade": "seen"
+    },
+    {
+      "hash": "02679e44",
+      "internal": "weaponkit_melee_knife_diver_discoapp2",
+      "label": "Explorer's Knife",
+      "grade": "named"
+    },
+    {
+      "hash": "73196453",
+      "internal": "weaponkit_sniper_hunter_excon_secresdr2_01",
+      "label": "FIB SM-69",
+      "grade": "named"
+    },
+    {
+      "hash": "82ace2d4",
+      "internal": "weaponspec_thrown_flashbang_default",
+      "label": "FLASH GRENADE",
+      "grade": "seen"
+    },
+    {
+      "hash": "f6f083a9",
+      "internal": "weaponspec_sniper_heavy_default",
+      "label": "Fairview FF-50",
+      "grade": "seen"
+    },
+    {
+      "hash": "2f824957",
+      "internal": "weaponspec_sniper_service_default",
+      "label": "Fairview FF-SR",
+      "grade": "seen"
+    },
+    {
+      "hash": "29eb8ae0",
+      "internal": "weaponspec_pistol_fiftycal_default",
+      "label": "Fairview Kalinga .50",
+      "grade": "seen"
+    },
+    {
+      "hash": "79e5735b",
+      "internal": "weaponkit_shotgun_auto_reward_fchapter_01",
+      "label": "Final Chapter KVGA-12",
+      "grade": "seen"
+    },
+    {
+      "hash": "e6e3a4e2",
+      "internal": "weaponkit_shotgun_double_short_cmp_cwash_01",
+      "label": "Final Chapter Shortstraw",
+      "grade": "seen"
+    },
+    {
+      "hash": "0369e5c7",
+      "internal": "weaponkit_sniper_country_shop_featured_01",
+      "label": "Fincredible Laird 350",
+      "grade": "seen"
+    },
+    {
+      "hash": "1d0118bb",
+      "internal": "weaponkit_sniper_hunter_shop_featured_01",
+      "label": "Firebreak SM-69",
+      "grade": "named"
+    },
+    {
+      "hash": "73c0e6bd",
+      "internal": "weaponspec_shotgun_pumpaction_short",
+      "label": "Fortune & Son Gorse 425",
+      "grade": "seen"
+    },
+    {
+      "hash": "13a8dc79",
+      "internal": "weaponspec_sniper_country_default",
+      "label": "Fortune & Son Laird 350",
+      "grade": "seen"
+    },
+    {
+      "hash": "f238661c",
+      "internal": "weaponspec_shotgun_pumpaction_default",
+      "label": "Fortune & Son Moreland 850",
+      "grade": "seen"
+    },
+    {
+      "hash": "c24e18bf",
+      "internal": "weaponspec_thrown_grenade_default",
+      "label": "Frag Grenade",
+      "grade": "seen"
+    },
+    {
+      "hash": "9c1bf672",
+      "internal": "weaponkit_heavy_gpmg_character_kordell_01",
+      "label": "Francisco's LMG 6",
+      "grade": "seen"
+    },
+    {
+      "hash": "879291fc",
+      "internal": "weaponkit_smg_combatpdw_ie_furpt_01",
+      "label": "Furry DW-9",
+      "grade": "seen"
+    },
+    {
+      "hash": "362c337e",
+      "internal": "weaponspec_pistol_military_default",
+      "label": "GIRARDI ES9",
+      "grade": "seen"
+    },
+    {
+      "hash": "00e292b5",
+      "internal": "weaponkit_autorifle_carbine_reward_cmp_wpnex_02",
+      "label": "GRX 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "64572c77",
+      "internal": "weaponkit_pistol_fiftycal_character_gil_01",
+      "label": "Gil's Kalinga .50",
+      "grade": "seen"
+    },
+    {
+      "hash": "2e40179c",
+      "internal": "weaponspec_shotgun_semiauto_default",
+      "label": "Girardi AZ1200",
+      "grade": "seen"
+    },
+    {
+      "hash": "b46f4efe",
+      "internal": "weaponspec_pistol_military_burst",
+      "label": "Girardi ES18",
+      "grade": "seen"
+    },
+    {
+      "hash": "a4c51aae",
+      "internal": "weaponspec_shotgun_combat_default",
+      "label": "Girardi Super400",
+      "grade": "seen"
+    },
+    {
+      "hash": "218cbd7d",
+      "internal": "weaponspec_shotgun_semiauto_short",
+      "label": "Girardi Verro",
+      "grade": "seen"
+    },
+    {
+      "hash": "0208ac5f",
+      "internal": "",
+      "label": "Golf Club",
+      "grade": "seen"
+    },
+    {
+      "hash": "6d3c24f6",
+      "internal": "",
+      "label": "Golf Club",
+      "grade": "seen"
+    },
+    {
+      "hash": "74fbf8d2",
+      "internal": "",
+      "label": "Golf Club",
+      "grade": "seen"
+    },
+    {
+      "hash": "8a47693c",
+      "internal": "weaponspec_shotgun_assault_default",
+      "label": "Goodwin Comshot 12",
+      "grade": "seen"
+    },
+    {
+      "hash": "f2fb85f4",
+      "internal": "weaponspec_heavy_gpmg_default",
+      "label": "Goodwin LMG 6",
+      "grade": "seen"
+    },
+    {
+      "hash": "e2d331af",
+      "internal": "weaponkit_autorifle_battle_reward_guardia_01",
+      "label": "Guardia Brothers FRA",
+      "grade": "seen"
+    },
+    {
+      "hash": "6856d78e",
+      "internal": "weaponkit_smg_compact_reward_guardia_01",
+      "label": "Guardia Brothers VF5",
+      "grade": "seen"
+    },
+    {
+      "hash": "9ba43839",
+      "internal": "weaponkit_sniper_hunter_adv_ie_gunnt_01",
+      "label": "Gun Nut SMS-01",
+      "grade": "seen"
+    },
+    {
+      "hash": "a0bb0fa6",
+      "internal": "weaponkit_shotgun_pumpaction_reward_kolt_01",
+      "label": "Gutterball Moreland 850",
+      "grade": "seen"
+    },
+    {
+      "hash": "1fef3cbd",
+      "internal": "weaponspec_launched_rpg_default",
+      "label": "Hauners H-AT",
+      "grade": "seen"
+    },
+    {
+      "hash": "5ddf8e20",
+      "internal": "weaponspec_launched_rpg_homing",
+      "label": "Hauners H-AT",
+      "grade": "seen"
+    },
+    {
+      "hash": "b0942fb7",
+      "internal": "weaponspec_revolver_civilian_default",
+      "label": "Hawk & Little .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "e685e32f",
+      "internal": "weaponspec_tacrifle_carbine_default",
+      "label": "Hawk & Little Mediator",
+      "grade": "seen"
+    },
+    {
+      "hash": "796a1f2a",
+      "internal": "weaponspec_revolver_long_default",
+      "label": "Hawk & Little Morgan",
+      "grade": "seen"
+    },
+    {
+      "hash": "ec552a26",
+      "internal": "weaponkit_shotgun_assault_mission_dtchdt_01",
+      "label": "Hellspawn Comshot 12",
+      "grade": "named"
+    },
+    {
+      "hash": "9a605b86",
+      "internal": "weaponspec_launched_compactgl_default",
+      "label": "Hillinger Boomer",
+      "grade": "seen"
+    },
+    {
+      "hash": "1cdd313e",
+      "internal": "weaponspec_autorifle_bullpup_default",
+      "label": "Hillinger Heathen",
+      "grade": "seen"
+    },
+    {
+      "hash": "acbf3e81",
+      "internal": "weaponspec_tacrifle_marksman_default",
+      "label": "Hillinger M306",
+      "grade": "seen"
+    },
+    {
+      "hash": "cf339c0d",
+      "internal": "weaponspec_tacrifle_marksman_adv",
+      "label": "Hillinger M306 TMR",
+      "grade": "seen"
+    },
+    {
+      "hash": "1fff4d15",
+      "internal": "weaponkit_revolver_magnum_shop_featured_01",
+      "label": "Honky Tonk Mustang .357",
+      "grade": "seen"
+    },
+    {
+      "hash": "0d6f81ae",
+      "internal": "weaponkit_shotgun_combat_cmp_grlab_01",
+      "label": "Hostile Super400",
+      "grade": "seen"
+    },
+    {
+      "hash": "50b817d4",
+      "internal": "weaponkit_sniper_country_ie_ha_01",
+      "label": "Hunter's Laird 350",
+      "grade": "seen"
+    },
+    {
+      "hash": "6b992eee",
+      "internal": "weaponspec_melee_knife_default",
+      "label": "Hunting Knife",
+      "grade": "seen"
+    },
+    {
+      "hash": "f80bfc1e",
+      "internal": "weaponkit_sniper_hunter_adv_excon_secresdr3_01",
+      "label": "IAA SMS-01",
+      "grade": "named"
+    },
+    {
+      "hash": "e96513dc",
+      "internal": "weaponkit_sniper_service_excon_secresdr4_01",
+      "label": "Internal Affairs FF-SR",
+      "grade": "named"
+    },
+    {
+      "hash": "3761eb13",
+      "internal": "weaponkit_revolver_compact_shop_featured_01",
+      "label": "Iron & Oak WCR1",
+      "grade": "seen"
+    },
+    {
+      "hash": "811509a3",
+      "internal": "weaponkit_sniper_heavy_ie_murder_01",
+      "label": "Island Poacher FF-50",
+      "grade": "seen"
+    },
+    {
+      "hash": "e7a27cdf",
+      "internal": "weaponkit_revolver_civilian_shop_featured_01",
+      "label": "Jack Sheepe H&L .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "f2abae5d",
+      "internal": "weaponkit_sniper_hunter_mission_collehunt_01",
+      "label": "Killtelligence SM-69",
+      "grade": "seen"
+    },
+    {
+      "hash": "cfe4614a",
+      "internal": "weaponkit_revolver_heavy_reward_kfish_01",
+      "label": "Kingfishers Akulus",
+      "grade": "seen"
+    },
+    {
+      "hash": "639ca278",
+      "internal": "weaponkit_sniper_country_reward_kfish_01",
+      "label": "Kingfishers Laird 350",
+      "grade": "seen"
+    },
+    {
+      "hash": "0cb1ac53",
+      "internal": "weaponkit_tacrifle_sporting_reward_kfish_01",
+      "label": "Kingfishers W-22",
+      "grade": "seen"
+    },
+    {
+      "hash": "4cd636ac",
+      "internal": "weaponkit_autorifle_bullpup_cmp_drgkp_01",
+      "label": "Kingpin Heathen",
+      "grade": "seen"
+    },
+    {
+      "hash": "5875b5dc",
+      "internal": "weaponspec_pistol_polymer_default",
+      "label": "Klose K17",
+      "grade": "seen"
+    },
+    {
+      "hash": "58a6daa2",
+      "internal": "weaponspec_pistol_polymer_auto",
+      "label": "Klose K17 MCD",
+      "grade": "seen"
+    },
+    {
+      "hash": "60daf863",
+      "internal": "weaponkit_autorifle_carbine_reward_kolt_02",
+      "label": "Kolt & Associates 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "2734929a",
+      "internal": "weaponkit_smg_heavy_reward_kolt_01",
+      "label": "Kolt & Associates Vatra",
+      "grade": "seen"
+    },
+    {
+      "hash": "01b42dd9",
+      "internal": "weaponspec_autorifle_assault_short",
+      "label": "Kozlov Hind",
+      "grade": "seen"
+    },
+    {
+      "hash": "62315124",
+      "internal": "weaponspec_shotgun_auto_default",
+      "label": "Kozlov KVGA-12",
+      "grade": "seen"
+    },
+    {
+      "hash": "5dd5e66d",
+      "internal": "weaponspec_autorifle_assault_default",
+      "label": "Kozlov KZ-59",
+      "grade": "seen"
+    },
+    {
+      "hash": "c487db86",
+      "internal": "weaponkit_autorifle_assault_reward_lpn_01",
+      "label": "La Polilla Negra KZ-59",
+      "grade": "seen"
+    },
+    {
+      "hash": "9f65abb0",
+      "internal": "weaponkit_autorifle_special_reward_lpn_01",
+      "label": "La Polilla Negra VF-G1",
+      "grade": "seen"
+    },
+    {
+      "hash": "dae3171d",
+      "internal": "weaponkit_autorifle_assault_short_shop_featured_01",
+      "label": "Little Cuba Hind",
+      "grade": "seen"
+    },
+    {
+      "hash": "555e2464",
+      "internal": "weaponkit_smg_micro_reward_excon_01",
+      "label": "Little Friend W-10",
+      "grade": "named"
+    },
+    {
+      "hash": "f71dd6de",
+      "internal": "weaponkit_pistol_civilian_character_lucia_prologue",
+      "label": "Low Point Nipper .38",
+      "grade": "named"
+    },
+    {
+      "hash": "b45b016e",
+      "internal": "weaponkit_revolver_civilian_excon_secreotrcf_01",
+      "label": "Lyle's H&L .38",
+      "grade": "named"
+    },
+    {
+      "hash": "ed6e6008",
+      "internal": "weaponspec_melee_machete_default",
+      "label": "Machete",
+      "grade": "seen"
+    },
+    {
+      "hash": "3a6bbcfc",
+      "internal": "weaponkit_pistol_civilian_shop_featured_01",
+      "label": "Mahi Nipper .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "72e7b75c",
+      "internal": "",
+      "label": "Mallet",
+      "grade": "seen"
+    },
+    {
+      "hash": "d7979f08",
+      "internal": "weaponkit_shotgun_sbs_short_ie_tortr_01",
+      "label": "Marabunta Grande Hobo",
+      "grade": "seen"
+    },
+    {
+      "hash": "6ff3db61",
+      "internal": "weaponkit_autorifle_assault_reward_m7_01",
+      "label": "Marabunta Grande KZ-59",
+      "grade": "seen"
+    },
+    {
+      "hash": "ffb3151d",
+      "internal": "weaponkit_smg_machine_reward_m7_01",
+      "label": "Marabunta Grande Type 9",
+      "grade": "seen"
+    },
+    {
+      "hash": "017f9fed",
+      "internal": "weaponkit_pistol_service_excon_secreotrbf_01",
+      "label": "Martha's 1922",
+      "grade": "named"
+    },
+    {
+      "hash": "6ee185ac",
+      "internal": "weaponspec_shotgun_double_default",
+      "label": "Mason & Keen Longshot",
+      "grade": "seen"
+    },
+    {
+      "hash": "dd26fa33",
+      "internal": "weaponspec_shotgun_double_short",
+      "label": "Mason & Keen Shortstraw",
+      "grade": "seen"
+    },
+    {
+      "hash": "0dcc553c",
+      "internal": "weaponkit_heavy_gpmg_puzzscp3_01",
+      "label": "Mercenary LMG 6",
+      "grade": "named"
+    },
+    {
+      "hash": "e0fb4976",
+      "internal": "weaponkit_smg_compact_ie_psmug_01",
+      "label": "Midlife Crisis VF5",
+      "grade": "named"
+    },
+    {
+      "hash": "9d587f85",
+      "internal": "weaponkit_sniper_country_css_mmgmp_01",
+      "label": "Mister Mangrove Laird 350",
+      "grade": "seen"
+    },
+    {
+      "hash": "517ab3f0",
+      "internal": "weaponspec_thrown_molotov_default",
+      "label": "Molotov",
+      "grade": "seen"
+    },
+    {
+      "hash": "95ce7b6c",
+      "internal": "weaponkit_pistol_service_excon_puzzmba2_02",
+      "label": "Money Bag 1922",
+      "grade": "named"
+    },
+    {
+      "hash": "7334a196",
+      "internal": "weaponkit_smg_micro_shop_featured_01",
+      "label": "Moneymaker W-10",
+      "grade": "seen"
+    },
+    {
+      "hash": "95587c52",
+      "internal": "weaponkit_pistol_service_character_monty_01",
+      "label": "Monty's 1922",
+      "grade": "seen"
+    },
+    {
+      "hash": "0616263a",
+      "internal": "weaponkit_tacrifle_carbine_shop_featured_01",
+      "label": "Mossy Mediator",
+      "grade": "seen"
+    },
+    {
+      "hash": "4c727943",
+      "internal": "weaponkit_smg_machine_shop_featured_01",
+      "label": "Neon Sunset Type 9",
+      "grade": "seen"
+    },
+    {
+      "hash": "619a96e0",
+      "internal": "weaponkit_autorifle_assault_shop_featured_01",
+      "label": "Nightmare KZ-59",
+      "grade": "named"
+    },
+    {
+      "hash": "64c5a615",
+      "internal": "weaponkit_pistol_polymer_shop_featured_01",
+      "label": "Nite Raptor K17",
+      "grade": "seen"
+    },
+    {
+      "hash": "fe7650ac",
+      "internal": "weaponkit_shotgun_semiauto_shop_featured_01",
+      "label": "Nitepower AZ1200",
+      "grade": "seen"
+    },
+    {
+      "hash": "97e22c2f",
+      "internal": "weaponkit_pistol_polymer_reward_ptt_01",
+      "label": "PTT Youngin$ K17",
+      "grade": "seen"
+    },
+    {
+      "hash": "2c65966e",
+      "internal": "weaponkit_autorifle_assault_character_pete_01",
+      "label": "Pete's KZ-59",
+      "grade": "seen"
+    },
+    {
+      "hash": "2edafb4b",
+      "internal": "",
+      "label": "Pipe",
+      "grade": "seen"
+    },
+    {
+      "hash": "2ada4ba0",
+      "internal": "",
+      "label": "Pipe Wrench",
+      "grade": "seen"
+    },
+    {
+      "hash": "dc972f17",
+      "internal": "",
+      "label": "Pipe Wrench",
+      "grade": "seen"
+    },
+    {
+      "hash": "21c5830f",
+      "internal": "weaponkit_smg_tactical_shop_featured_01",
+      "label": "Pocketblast DSG",
+      "grade": "named"
+    },
+    {
+      "hash": "25dcbacc",
+      "internal": "weaponspec_melee_poolcue_default",
+      "label": "Pool Cue",
+      "grade": "seen"
+    },
+    {
+      "hash": "f823d5f4",
+      "internal": "weaponkit_pistol_military_reward_ccart_01",
+      "label": "Quarter Mile ES9",
+      "grade": "seen"
+    },
+    {
+      "hash": "70c4d65d",
+      "internal": "weaponkit_pistol_service_character_raul_01",
+      "label": "Raul's 1922",
+      "grade": "named"
+    },
+    {
+      "hash": "2d4b3165",
+      "internal": "weaponkit_autorifle_carbine_character_raul_01",
+      "label": "Raul's CQB 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "8af6ecb7",
+      "internal": "weaponkit_autorifle_carbine_character_raul_02",
+      "label": "Raul's Heist 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "dbcadd80",
+      "internal": "weaponkit_tacrifle_sporting_excon_discotif_01",
+      "label": "Redneck W-22",
+      "grade": "named"
+    },
+    {
+      "hash": "dd6a1fb3",
+      "internal": "weaponkit_revolver_civilian_reward_fchapter_01",
+      "label": "Ride Free H&L .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "20f85842",
+      "internal": "weaponkit_pistol_tactical_shop_featured_01",
+      "label": "Rogue Alpha DRX",
+      "grade": "seen"
+    },
+    {
+      "hash": "71500633",
+      "internal": "weaponkit_smg_micro_character_dimez_01",
+      "label": "Roxy's W-10",
+      "grade": "seen"
+    },
+    {
+      "hash": "e60b1c1f",
+      "internal": "weaponkit_pistol_service_excon_puzzbwpb_01",
+      "label": "Russo's 1922",
+      "grade": "named"
+    },
+    {
+      "hash": "1eac0ce3",
+      "internal": "weaponkit_shotgun_pumpaction_short_reward_s4s_01",
+      "label": "San4San Gorse 425",
+      "grade": "named"
+    },
+    {
+      "hash": "c8db537a",
+      "internal": "weaponkit_pistol_polymer_reward_s4s_01",
+      "label": "San4San K17",
+      "grade": "seen"
+    },
+    {
+      "hash": "e4e24e72",
+      "internal": "weaponkit_autorifle_assault_reward_s4s_01",
+      "label": "San4San KZ-59",
+      "grade": "seen"
+    },
+    {
+      "hash": "026f10c5",
+      "internal": "weaponkit_pistol_military_shop_featured_01",
+      "label": "Sand Storm ES9",
+      "grade": "seen"
+    },
+    {
+      "hash": "9fcad864",
+      "internal": "weaponspec_pistol_tactical_default",
+      "label": "Schlamm DRX",
+      "grade": "seen"
+    },
+    {
+      "hash": "42a2194a",
+      "internal": "weaponspec_smg_combatpdw_default",
+      "label": "Schlamm DW-9",
+      "grade": "seen"
+    },
+    {
+      "hash": "a96d4140",
+      "internal": "weaponspec_revolver_heavy_default",
+      "label": "Scorpio Akulus",
+      "grade": "seen"
+    },
+    {
+      "hash": "a0f6d6a7",
+      "internal": "weaponspec_pistol_civilian_default",
+      "label": "Scorpio Nipper .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "e2e00556",
+      "internal": "weaponkit_smg_compact_reward_kolt_short_01",
+      "label": "Scrapper VF5C",
+      "grade": "seen"
+    },
+    {
+      "hash": "6980d289",
+      "internal": "weaponkit_tacrifle_hunting_shop_featured_01",
+      "label": "Shack Attack W-14",
+      "grade": "seen"
+    },
+    {
+      "hash": "8d73e454",
+      "internal": "weaponkit_melee_knife_diver_excon_discosc_01",
+      "label": "Shark Knife",
+      "grade": "named"
+    },
+    {
+      "hash": "57df654f",
+      "internal": "weaponspec_melee_shovel_02a",
+      "label": "Shovel",
+      "grade": "named"
+    },
+    {
+      "hash": "cd41efd4",
+      "internal": "weaponspec_melee_spade_02a",
+      "label": "Shovel",
+      "grade": "named"
+    },
+    {
+      "hash": "fb1f3128",
+      "internal": "weaponspec_melee_shovel_01a",
+      "label": "Shovel",
+      "grade": "named"
+    },
+    {
+      "hash": "3a7f4de1",
+      "internal": "weaponspec_shotgun_sbs_default",
+      "label": "Shrewsbury Drifter",
+      "grade": "seen"
+    },
+    {
+      "hash": "f6a49c8c",
+      "internal": "weaponspec_shotgun_sbs_short",
+      "label": "Shrewsbury Hobo",
+      "grade": "seen"
+    },
+    {
+      "hash": "3db03763",
+      "internal": "weaponspec_sniper_hunter_default",
+      "label": "Shrewsbury SM-69",
+      "grade": "seen"
+    },
+    {
+      "hash": "c4e9d4ed",
+      "internal": "weaponspec_sniper_hunter_adv",
+      "label": "Shrewsbury SMS-01",
+      "grade": "seen"
+    },
+    {
+      "hash": "027df103",
+      "internal": "weaponspec_melee_sledgehammer_01a",
+      "label": "Sledgehammer",
+      "grade": "named"
+    },
+    {
+      "hash": "f1652289",
+      "internal": "weaponkit_shotgun_pumpaction_short_excon_discodaic_01",
+      "label": "Smuggler Gorse 425",
+      "grade": "seen"
+    },
+    {
+      "hash": "6e8770ba",
+      "internal": "weaponkit_melee_knife_combat_excon_discohtot_01",
+      "label": "Soldier's Combat Knife",
+      "grade": "named"
+    },
+    {
+      "hash": "44b3e022",
+      "internal": "weaponspec_melee_spade_01a",
+      "label": "Spade",
+      "grade": "named"
+    },
+    {
+      "hash": "0a9f3c6b",
+      "internal": "weaponkit_smg_heavy_shop_featured_01",
+      "label": "Spangled Vatra",
+      "grade": "seen"
+    },
+    {
+      "hash": "5f754aa1",
+      "internal": "weaponkit_autorifle_carbine_shop_featured_01",
+      "label": "Star Spangled 556",
+      "grade": "seen"
+    },
+    {
+      "hash": "25eae03c",
+      "internal": "weaponspec_thrown_bomb_default",
+      "label": "Sticky Bomb",
+      "grade": "seen"
+    },
+    {
+      "hash": "0eb9aede",
+      "internal": "weaponkit_pistol_polymer_auto_excon_discomdd_01",
+      "label": "Stoner K17 MCD",
+      "grade": "named"
+    },
+    {
+      "hash": "a17b7528",
+      "internal": "",
+      "label": "Survival Knife",
+      "grade": "seen"
+    },
+    {
+      "hash": "4b9fc780",
+      "internal": "weaponkit_revolver_heavy_excon_discocs2_01",
+      "label": "Swamp Bait Akulus",
+      "grade": "seen"
+    },
+    {
+      "hash": "3def9f33",
+      "internal": "",
+      "label": "Switchblade",
+      "grade": "seen"
+    },
+    {
+      "hash": "83c4ecc5",
+      "internal": "weaponkit_melee_knife_fixed_ie_puzzthp_01",
+      "label": "Tallaloko Knife",
+      "grade": "named"
+    },
+    {
+      "hash": "ab657cd9",
+      "internal": "weaponkit_pistol_military_burst_reward_guardia_01",
+      "label": "The Guardian ES18",
+      "grade": "seen"
+    },
+    {
+      "hash": "fa45f3cf",
+      "internal": "weaponkit_pistol_tactical_excon_discoopvc_01",
+      "label": "The Patriarch DRX",
+      "grade": "seen"
+    },
+    {
+      "hash": "0094be96",
+      "internal": "weaponkit_pistol_service_shop_featured_01",
+      "label": "The Silver 1922",
+      "grade": "seen"
+    },
+    {
+      "hash": "92ac39dc",
+      "internal": "weaponkit_shotgun_semiauto_short_reward_fchapter_01",
+      "label": "Throttler Verro",
+      "grade": "seen"
+    },
+    {
+      "hash": "c64cc482",
+      "internal": "",
+      "label": "Torque Wrench",
+      "grade": "seen"
+    },
+    {
+      "hash": "e467d276",
+      "internal": "weaponkit_pistol_civilian_excon_discocp1_01",
+      "label": "Turnt Nipper .38",
+      "grade": "seen"
+    },
+    {
+      "hash": "b042ca80",
+      "internal": "weaponkit_sniper_country_excon_discohs2_01",
+      "label": "Twin's Laird 350",
+      "grade": "seen"
+    },
+    {
+      "hash": "71ce2f14",
+      "internal": "weaponkit_smg_micro_character_tyrone_01",
+      "label": "Tyrone's W-10",
+      "grade": "seen"
+    },
+    {
+      "hash": "a634a68b",
+      "internal": "weaponkit_shotgun_assault_excon_discoklmg_01",
+      "label": "Unpacked Comshot 12",
+      "grade": "seen"
+    },
+    {
+      "hash": "b371b958",
+      "internal": "weaponspec_autorifle_special_default",
+      "label": "VOM FEUER VF-G1",
+      "grade": "seen"
+    },
+    {
+      "hash": "1cdb2cbb",
+      "internal": "weaponkit_autorifle_bullpup_shop_featured_01",
+      "label": "Vice City Heathen",
+      "grade": "seen"
+    },
+    {
+      "hash": "9b877501",
+      "internal": "weaponspec_smg_compact_default",
+      "label": "Vom Feuer VF5",
+      "grade": "seen"
+    },
+    {
+      "hash": "edda1bf8",
+      "internal": "weaponspec_smg_compact_short",
+      "label": "Vom Feuer VF5C",
+      "grade": "seen"
+    },
+    {
+      "hash": "fc3c459d",
+      "internal": "weaponkit_shotgun_pumpaction_shop_featured_01",
+      "label": "Watcher Pro Moreland 850",
+      "grade": "seen"
+    },
+    {
+      "hash": "d93f5080",
+      "internal": "weaponkit_shotgun_double_shop_featured_01",
+      "label": "Woodhatch Longshot",
+      "grade": "seen"
+    },
+    {
+      "hash": "241c85a2",
+      "internal": "weaponspec_smg_micro_default",
+      "label": "Wortham W-10",
+      "grade": "seen"
+    },
+    {
+      "hash": "77080f3e",
+      "internal": "weaponspec_tacrifle_hunting_default",
+      "label": "Wortham W-14",
+      "grade": "seen"
+    },
+    {
+      "hash": "5694b416",
+      "internal": "weaponspec_tacrifle_sporting_default",
+      "label": "Wortham W-22",
+      "grade": "seen"
+    },
+    {
+      "hash": "40c2bfb8",
+      "internal": "weaponspec_revolver_compact_default",
+      "label": "Wortham WCR1",
+      "grade": "seen"
+    },
+    {
+      "hash": "6531e559",
+      "internal": "",
+      "label": "Wrench",
+      "grade": "seen"
+    },
+    {
+      "hash": "817f229b",
+      "internal": "weaponspec_smg_machine_default",
+      "label": "Zhang Wu Type 9",
+      "grade": "seen"
+    },
+    {
+      "hash": "4b76ed28",
+      "internal": "weaponkit_pistol_civilian_reward_3am_01",
+      "label": "Zodiac Nipper .38",
+      "grade": "named"
+    },
+    {
+      "hash": "673fe88a",
+      "internal": "weaponspec_melee_golfclub_default",
+      "label": "Golf Club",
+      "grade": "seen"
+    },
+    {
+      "hash": "dfd9e0ba",
+      "internal": "weaponspec_melee_hammer_default",
+      "label": "Hammer",
+      "grade": "seen"
+    },
+    {
+      "hash": "e107d85a",
+      "internal": "weaponspec_melee_pipewrench_default",
+      "label": "Pipe Wrench",
+      "grade": "seen"
+    },
+    {
+      "hash": "f575ff13",
+      "internal": "weaponspec_melee_switchblade_default",
+      "label": "Switchblade",
+      "grade": "named"
+    },
+    {
+      "hash": "b6bbbe49",
+      "internal": "weaponspec_proximity_mine_default",
+      "label": "Proximity Mine",
+      "grade": "named"
+    }
+  ]
+}

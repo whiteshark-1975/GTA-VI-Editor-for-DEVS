@@ -1,0 +1,10 @@
+{
+  "source": "engine/guns.py STANDOUT_WAYS",
+  "count": 4,
+  "data": [
+    "both",
+    "lucia",
+    "jason",
+    "pickup"
+  ]
+}

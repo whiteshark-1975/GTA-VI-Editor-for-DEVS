@@ -1,0 +1,46 @@
+{
+  "module": "sidemissions",
+  "feature": "sidemissions",
+  "consts": {
+    "EDITED": {
+      "count": 4
+    },
+    "FEATURE": "sidemissions",
+    "INNER": "$0x45a134ec",
+    "K_ACTIVE": "$0x94a3467d",
+    "K_AO": "$0xaf556d70",
+    "K_AO_FLAGS": "$0x4b621302",
+    "K_AO_ID": "$0xe30a73b2",
+    "K_AO_STATE": "$0x53261866",
+    "K_FLAGSTATE": "$0xe7c7e525",
+    "K_ID": "$0xea0ddfb4",
+    "K_NAME": "$0xacec22be",
+    "K_RECORDS": "$0x7ed0c5af",
+    "K_STATEFLAGS": "$0x56df0684",
+    "K_TYPE": "$0x56a4ee91",
+    "MAX_PICK": "00000190",
+    "OFFERED_STATES": {
+      "count": 2
+    },
+    "OPTIONAL_TYPES": {
+      "count": 2
+    },
+    "SCRIPT": "$0x24d043f2",
+    "SEC_AMBIENT": "86572177",
+    "SEC_COMPLETION": "5299e475",
+    "SEC_DISCOVERY": "940e954d",
+    "STATUS": "experimental",
+    "TESTED": "community tester, PS5, Dec 2026: the save loads and plays. Not tested: rewards, re-offers, side-mission strands."
+  },
+  "sample_live_keys": [
+    "feature",
+    "status",
+    "tested",
+    "chapter",
+    "tasks",
+    "count",
+    "records",
+    "counter",
+    "of"
+  ]
+}

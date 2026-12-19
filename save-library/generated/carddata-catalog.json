@@ -1,0 +1,21 @@
+{
+  "module": "carddata",
+  "consts": {
+    "CARDS": {
+      "count": 480,
+      "sample": [
+        "(15736738, 3136539556, 'panic', 'orlov', 'Nikkander Orlov (Silver)')",
+        "(47421081, 1913045018, 'clubfutbol', 'badge', 'Badge (Silver)')",
+        "(54773636, 2754222188, 'joh', 'kelly', 'Kelly (Purple)')",
+        "(76381152, 2695320510, 'wrath', 'barnett', \"B'ryan Barnett (Bronze)\")",
+        "(77472675, 3500265859, 'pounders', 'taber', 'Lionel Taber')",
+        "(84681100, 3298773196, 'bywrestling', 'lukex', 'Luke X')",
+        "(113526194, 1467816399, 'eduni', 'effects', 'Side Effect (Blue)')",
+        "(125726967, 3068307879, 'eduni', 'rightwing', 'Right Wing (Silver)')"
+      ]
+    },
+    "TEAM_NAMES": {
+      "count": 18
+    }
+  }
+}

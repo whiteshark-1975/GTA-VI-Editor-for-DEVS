@@ -1,0 +1,8 @@
+{
+  "source": "engine/vehicleshare.py PLACEHOLDERS",
+  "count": 2,
+  "data": [
+    "BOB  RU\u0000",
+    "BOB  RU "
+  ]
+}

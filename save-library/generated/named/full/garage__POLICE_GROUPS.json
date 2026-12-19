@@ -1,0 +1,12 @@
+{
+  "source": "engine/garage.py POLICE_GROUPS",
+  "count": 6,
+  "data": [
+    "police",
+    "sheriff_highway",
+    "slicktop",
+    "police_spec",
+    "fire_ems",
+    "other"
+  ]
+}

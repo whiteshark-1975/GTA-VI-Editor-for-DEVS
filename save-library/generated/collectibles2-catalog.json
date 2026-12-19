@@ -1,0 +1,165 @@
+{
+  "module": "collectibles2",
+  "feature": "collectibles",
+  "consts": {
+    "AHOL_MAP": "570bff9c",
+    "ALIASES": {
+      "count": 6
+    },
+    "ALL_SETS": {
+      "count": 2
+    },
+    "BOOKSWAPS": {
+      "count": 7
+    },
+    "BY_CAT": {
+      "count": 13
+    },
+    "CARD_CHARACTERS": {
+      "count": 2
+    },
+    "CARD_SETS_DONE": {
+      "count": 2
+    },
+    "CARD_SETS_TURNED_IN": {
+      "count": 2
+    },
+    "CARD_TEAMS": {
+      "count": 18
+    },
+    "CATEGORIES": {
+      "count": 13
+    },
+    "COLS": {
+      "count": 2
+    },
+    "DOUBLOONS_OCIO": {
+      "count": 4
+    },
+    "EXPERIMENTAL": {
+      "count": 7
+    },
+    "FEATURE": "collectibles",
+    "GATED": {
+      "count": 2
+    },
+    "GATE_NEEDS": {
+      "count": 2
+    },
+    "GOLD_DOUBLOONS": {
+      "count": 99
+    },
+    "HIDEOUT_WATCHES": {
+      "count": 8
+    },
+    "HOOPS": {
+      "count": 100
+    },
+    "KENTON_SETS": {
+      "count": 2
+    },
+    "KENTON_TREASURES": {
+      "count": 30
+    },
+    "K_COUNT": "$0x69e24cfe",
+    "K_FLAGS": "$0xcab27d5f",
+    "K_I": "$0xa474d047",
+    "K_KEYS": "$0x2c99b768",
+    "K_TIME": "$0xa7cc5745",
+    "K_TURNED": "$0x9607f9af",
+    "K_U": "$0xbc515b02",
+    "LINE_LABELS": {
+      "count": 2
+    },
+    "LINE_SETS": {
+      "count": 2
+    },
+    "M32": "ffffffff",
+    "MAGAZINES": {
+      "count": 11
+    },
+    "MAGAZINE_PROBABLE": {
+      "count": 0
+    },
+    "MAGAZINE_TOPICS": {
+      "count": 11
+    },
+    "MAGAZINE_UNNAMED": {
+      "count": 1
+    },
+    "MAGSTYLES": {
+      "count": 39
+    },
+    "MAGSTYLE_BACK_DEFAULT": {
+      "count": 1
+    },
+    "MAGSTYLE_GROUPS": {
+      "count": 4
+    },
+    "NC": "numcollected",
+    "NO_SELECT": {
+      "count": 2
+    },
+    "N_ENTRIES": {
+      "count": 2
+    },
+    "OCIO_COUNTS": {
+      "count": 4
+    },
+    "REASONS": {
+      "count": 7
+    },
+    "REPAIRS": {
+      "count": 6
+    },
+    "REPAIR_EXP": {
+      "count": 5
+    },
+    "SCRIPT_BLOCK": "$0x24d043f2",
+    "SEC": "e4fcc5fa",
+    "SEL_CODES": {
+      "count": 10
+    },
+    "SHAPES": {
+      "count": 8
+    },
+    "SPAWN": "ec2a7ce9",
+    "SPAWN_PATH": {
+      "count": 5
+    },
+    "TP": "totalprogressmade",
+    "UNDERWATER_KNOWN": {
+      "count": 1
+    },
+    "WATCHES": {
+      "count": 34
+    },
+    "WATCH_BRANDS": {
+      "count": 3
+    },
+    "WRITABLE": {
+      "count": 3
+    },
+    "WYMAN": {
+      "count": 5
+    },
+    "WYMAN_SHELLS": {
+      "count": 2
+    },
+    "WYMAN_SHELLS_ALL": {
+      "count": 15
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "saveTime",
+    "categories",
+    "other",
+    "repairs",
+    "lines",
+    "tables",
+    "possible",
+    "risk",
+    "notes"
+  ]
+}

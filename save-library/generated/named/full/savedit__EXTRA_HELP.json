@@ -1,0 +1,10 @@
+{
+  "source": "engine/savedit.py EXTRA_HELP",
+  "count": 4,
+  "data": {
+    "overall_pct": "The game shows the value you set; it is not counted again on load.",
+    "challenges": "It also changes CHALLENGES COMPLETED on the 100% checklist.",
+    "stunts_total": "The 100% checklist reads a separate count of unique stunts, so this does not change it.",
+    "stunt_jumps": "The 100% checklist reads a separate count of unique stunts, so this does not change it."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "source": "engine/garage.py INSTALLED_PART_SLOTS",
+  "count": 28,
+  "data": [
+    [
+      "engine",
+      "Engine"
+    ],
+    [
+      "brakediscs",
+      "Brake discs"
+    ],
+    [
+      "exhaust",
+      "Exhaust"
+    ],
+    [
+      "intakes",
+      "Intakes"
+    ],
+    [
+      "body_kit",
+      "Body kit"
+    ],
+    [
+      "bumper_f",
+      "Front bumper"
+    ],
+    [
+      "bumper_r",
+      "Rear bumper"
+    ],
+    [
+      "bonnet",
+      "Hood"
+    ],
+    [
+      "bonnet_catches",
+      "Hood catches"
+    ],
+    [
+      "splitter",
+      "Splitter"
+    ],
+    [
+      "spoiler",
+      "Spoiler"
+    ],
+    [
+      "roof",
+      "Roof"
+    ],
+    [
+      "roof_attachments",
+      "Roof rack"
+    ],
+    [
+      "aerials",
+      "Aerial"
+    ],
+    [
+      "truckbed_accessories",
+      "Truck bed"
+    ],
+    [
+      "livery",
+      "Livery"
+    ],
+    [
+      "manufacturer_window_tints",
+      "Window tint"
+    ],
+    [
+      "light_tint_front",
+      "Headlight tint"
+    ],
+    [
+      "rims",
+      "Rims"
+    ],
+    [
+      "wheel_rim_size",
+      "Wheel size"
+    ],
+    [
+      "tyre_presets",
+      "Tyres"
+    ],
+    [
+      "tyres_sidewall_sticker",
+      "Tyre lettering"
+    ],
+    [
+      "seats",
+      "Seats"
+    ],
+    [
+      "steering",
+      "Steering wheel"
+    ],
+    [
+      "interior_shifter_head",
+      "Shifter"
+    ],
+    [
+      "plaques",
+      "Interior plaque"
+    ],
+    [
+      "paynspray_paint",
+      "Custom paint"
+    ],
+    [
+      "manufacturer_paint",
+      "Factory paint"
+    ]
+  ]
+}

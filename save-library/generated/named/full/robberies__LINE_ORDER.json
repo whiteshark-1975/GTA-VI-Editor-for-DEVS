@@ -1,0 +1,13 @@
+{
+  "source": "engine/robberies.py LINE_ORDER",
+  "count": 7,
+  "data": [
+    "bankjobs",
+    "paydayloans",
+    "smashngrabs",
+    "stickups",
+    "vaults",
+    "convenience",
+    "liquor"
+  ]
+}

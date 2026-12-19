@@ -1,0 +1,10 @@
+{
+  "source": "engine/activities2.py RANGE_TIERS",
+  "count": 4,
+  "data": [
+    "beginner",
+    "intermediate",
+    "advanced",
+    "master"
+  ]
+}

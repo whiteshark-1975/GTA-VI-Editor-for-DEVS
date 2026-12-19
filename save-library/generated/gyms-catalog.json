@@ -1,0 +1,31 @@
+{
+  "module": "gyms",
+  "feature": "gyms",
+  "consts": {
+    "COUNTER": {
+      "count": 2
+    },
+    "FEATURE": "gyms",
+    "FREE_GYMS": {
+      "count": 1
+    },
+    "GYMS": {
+      "count": 8
+    },
+    "ITEM": {
+      "count": 8
+    },
+    "PLAYER_ROOT": "48c58e62",
+    "SLOT_DOCUMENT": "b0b67f6b"
+  },
+  "sample_live_keys": [
+    "feature",
+    "gyms",
+    "owned",
+    "possible",
+    "counter",
+    "freeGyms",
+    "risk",
+    "notes"
+  ]
+}

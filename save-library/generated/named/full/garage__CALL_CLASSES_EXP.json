@@ -1,0 +1,16 @@
+{
+  "source": "engine/garage.py CALL_CLASSES_EXP",
+  "count": 10,
+  "data": [
+    "Off-Road Vehicles",
+    "Trucks",
+    "Industrial",
+    "Emergency",
+    "Utility",
+    "Transport Vehicles",
+    "Other land vehicles",
+    "Watercraft",
+    "SUVs",
+    "Bikes"
+  ]
+}

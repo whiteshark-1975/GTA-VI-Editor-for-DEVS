@@ -1,0 +1,24 @@
+{
+  "title": "Cash and ledger",
+  "entry": "sections/money/README.md",
+  "files": [
+    "27-money-ledger.md",
+    "sections/money/history-fields.tsv",
+    "generated/fencing-catalog.json",
+    "generated/money-constants.json",
+    "generated/money-ledger-deep.json",
+    "generated/money-ledger-keywalk.json",
+    "generated/money-sec-hashes.json",
+    "sections/money/money_history.py.txt",
+    "engine/money.py",
+    "engine/fencing.py",
+    "generated/named/full/fencing__BUYERS.json",
+    "generated/named/full/levels__OWNER.json",
+    "generated/named/full/fencing__FENCES.json",
+    "generated/named/full/fencing__LINE_ORDER.json",
+    "generated/named/full/fencing__LINES.json",
+    "generated/named/full/money__CHECKING_BOXES.json",
+    "generated/named/full/money__K_SUBLISTS.json",
+    "generated/named/full/money__TIERS.json"
+  ]
+}

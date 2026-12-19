@@ -1,0 +1,28 @@
+{
+  "module": "discovery",
+  "feature": "discovery",
+  "consts": {
+    "BLOCKED": {
+      "count": 3
+    },
+    "CATEGORIES": {
+      "count": 73
+    },
+    "FEATURE": "discovery",
+    "K_BITS": "$0x78807d00",
+    "K_DISCOVERED": "$0x78807d00",
+    "K_HASH": "$0x9525e813",
+    "K_NAME": "$0xacec22be",
+    "K_RECORDS": "$0x713b0597",
+    "SEC": "940e954d"
+  },
+  "sample_live_keys": [
+    "feature",
+    "categories",
+    "counts",
+    "possible",
+    "otherDiscovered",
+    "risk",
+    "notes"
+  ]
+}

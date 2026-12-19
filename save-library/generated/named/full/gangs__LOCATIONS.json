@@ -1,0 +1,314 @@
+{
+  "source": "engine/gangs.py LOCATIONS",
+  "count": 44,
+  "data": [
+    [
+      "compoundkingfishersbreedingcamp",
+      "kingfishers",
+      "compound",
+      "Breeding Camp",
+      "lakeside RV park (Sunrise RV Park) on Cottonmouth Lake"
+    ],
+    [
+      "compoundkingfishersfishingshacks",
+      "kingfishers",
+      "compound",
+      "Fishing Shacks",
+      "island shacks receiving cocaine by seaplane"
+    ],
+    [
+      "compoundkingfishersseedymotel",
+      "kingfishers",
+      "compound",
+      "Seedy Motel",
+      "dilapidated motel on the edge of the wildlife preserve (Pelican Valley)"
+    ],
+    [
+      "compoundkingfishersstilthouse",
+      "kingfishers",
+      "compound",
+      "Stilt House",
+      null
+    ],
+    [
+      "compoundkoltabandonedhotel",
+      "koltandassociates",
+      "compound",
+      "Abandoned Hotel",
+      "derelict hotel in Port Gellhorn"
+    ],
+    [
+      "compoundkoltandassociatesdocks",
+      "koltandassociates",
+      "compound",
+      "Docks",
+      "docks in Port Gellhorn"
+    ],
+    [
+      "compoundkoltbowlingalley",
+      "koltandassociates",
+      "compound",
+      "Bowling Alley",
+      "abandoned Kingpin Bowling alley"
+    ],
+    [
+      "compoundkoltstashhouse",
+      "koltandassociates",
+      "compound",
+      "Stash House",
+      "small house in Port Gellhorn"
+    ],
+    [
+      "compoundkoltworkvangarage",
+      "koltandassociates",
+      "compound",
+      "Work Van Garage",
+      "June Warehouse, where the pill vans are kept (Port Gellhorn)"
+    ],
+    [
+      3868206848,
+      null,
+      "compound",
+      "Unnamed location",
+      null
+    ],
+    [
+      "compoundfinalchaptercarwash",
+      "finalchapter",
+      "compound",
+      "Car Wash",
+      "Hog Stars garage behind Big Joe's Car Wash, Ambrosia"
+    ],
+    [
+      "compoundfinalchapterclubhouse",
+      "finalchapter",
+      "compound",
+      "Clubhouse",
+      "large compound beyond a vehicle graveyard"
+    ],
+    [
+      "compoundfinalchaptermethfacility",
+      "finalchapter",
+      "compound",
+      "Meth Facility",
+      "rural meth facility near Bellville"
+    ],
+    [
+      "frontfinalchapterbikerbar",
+      "finalchapter",
+      "front",
+      "Biker Bar (front)",
+      "biker bar near Ambrosia / Lake Leonida"
+    ],
+    [
+      "compoundsan4sandrughouse",
+      "san4san",
+      "compound",
+      "Drug House",
+      "house in La Perle"
+    ],
+    [
+      "compoundsan4sanimportgarage",
+      "san4san",
+      "compound",
+      "Import Garage",
+      "old auto body shop in La Perle"
+    ],
+    [
+      "compoundsan4sanrecordingstudio",
+      "san4san",
+      "compound",
+      "Recording Studio",
+      "run-down recording studio in Stockyard"
+    ],
+    [
+      "compoundsan4santowerblock",
+      "san4san",
+      "compound",
+      "Tower Block",
+      "apartment complex in Rockridge"
+    ],
+    [
+      "frontsan4sanrareshoes",
+      "san4san",
+      "front",
+      "Rare Shoes (front)",
+      null
+    ],
+    [
+      "compoundguardiabrothersboatyard",
+      "guardiabrothers",
+      "compound",
+      "Boatyard",
+      "boatyard on Northbrook Drive, Little Cuba"
+    ],
+    [
+      "compoundguardiabrothersdistributioncenter",
+      "guardiabrothers",
+      "compound",
+      "Distribution Center",
+      "Saber Shipping yard / industrial facility in Balsero"
+    ],
+    [
+      "compoundguardiabrothersstagingpoint",
+      "guardiabrothers",
+      "compound",
+      "Staging Point",
+      "run-down building in Little Cuba"
+    ],
+    [
+      "compoundlapolillanegrafishwarehouse",
+      "lapolillanegra",
+      "compound",
+      "Fish Warehouse",
+      null
+    ],
+    [
+      "compoundlapolillanegrasafehouse",
+      "lapolillanegra",
+      "compound",
+      "Safe House",
+      "secluded, heavily fortified compound"
+    ],
+    [
+      "compoundm7junkyard",
+      "m7",
+      "compound",
+      "Junkyard",
+      "Nova Auto junkyard on the edge of Hamlet"
+    ],
+    [
+      "compoundm7weedgrow",
+      "m7",
+      "compound",
+      "Weed Grow",
+      "hydroponic tents in the woods outside Millport"
+    ],
+    [
+      "compoundpttyabandonedcommunitycenter",
+      "ptty",
+      "compound",
+      "Abandoned Community Center",
+      "Kamar Devon community center, Southside"
+    ],
+    [
+      "compoundpttyhouselockup",
+      "ptty",
+      "compound",
+      "House Lockup",
+      null
+    ],
+    [
+      "compoundpttyillegalgoodsstore",
+      "ptty",
+      "compound",
+      "Illegal Goods Store",
+      null
+    ],
+    [
+      "compoundcriminalcartheftring",
+      "criminal",
+      "compound",
+      "Car Theft Ring",
+      null
+    ],
+    [
+      "compoundcriminaldrugkingpin",
+      "criminal",
+      "compound",
+      "Drug Kingpin",
+      null
+    ],
+    [
+      "compoundcriminalecstasygarage",
+      "criminal",
+      "compound",
+      "Ecstasy Garage",
+      "ecstasy lab behind a garage door in Ocean Beach"
+    ],
+    [
+      "compoundcriminalgraffitilab",
+      "criminal",
+      "compound",
+      "Graffiti Lab",
+      null
+    ],
+    [
+      "compoundcriminalindustrialweedgrow",
+      "criminal",
+      "compound",
+      "Industrial Weed Grow",
+      "factory in North Mariana County"
+    ],
+    [
+      "compoundcriminalmushroomgrow",
+      "criminal",
+      "compound",
+      "Mushroom Grow",
+      "remote farm in Frogswater"
+    ],
+    [
+      "compoundcriminalnarcoboatrunner",
+      "criminal",
+      "compound",
+      "Narco Boat Runner",
+      null
+    ],
+    [
+      "compoundcriminalvehiclechopshop",
+      "criminal",
+      "compound",
+      "Vehicle Chop Shop",
+      "chop shop in a towing lot in Salton"
+    ],
+    [
+      "compoundcriminalweaponsexport",
+      "criminal",
+      "compound",
+      "Weapons Export",
+      "secure storage compound in Balsero"
+    ],
+    [
+      "frontcriminalcigarimport",
+      "criminal",
+      "front",
+      "Cigar Import (front)",
+      "back room of a liquor store in La Perle"
+    ],
+    [
+      "frontcriminalexoticanimals",
+      "criminal",
+      "front",
+      "Exotic Animals (front)",
+      "liquor store in Key Lento"
+    ],
+    [
+      "frontcriminalgasstationmeth",
+      "criminal",
+      "front",
+      "Gas Station Meth (front)",
+      "gas station in Emerald Springs"
+    ],
+    [
+      2143330220,
+      "criminal",
+      "front",
+      "Barbershop Drugs (front)",
+      "the game text has a \"Barbershop Weed Front\""
+    ],
+    [
+      "bankdruthers",
+      null,
+      "bank",
+      "Bank (Druthers)",
+      null
+    ],
+    [
+      "bankfleecavcia",
+      null,
+      "bank",
+      "Bank (Fleeca VCIA)",
+      null
+    ]
+  ]
+}

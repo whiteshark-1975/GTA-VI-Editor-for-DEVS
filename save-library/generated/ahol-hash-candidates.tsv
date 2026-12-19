@@ -1,0 +1,113 @@
+Piece	Hash	Status	Complete runs	Options	Possible categories	First run	Second run
+001	0xfde58ff0	Candidate	G9, G11	8	Mattresses, Tires, Wheels, Fridges, TVs, Containers, Buckets, Pallets	G9	G11
+002	0x2a396897	Candidate	G9, G12	8	Mattresses, Tires, Wheels, Fridges, Armchairs, TVs, Containers, Cones	G9	G12
+003	0x17f3440b	Candidate	G9, G13	8	Mattresses, Tires, Wheels, Armchairs, TVs, Containers, Buckets, Pallets	G9	G13
+004	0x961ac05c	Candidate	G9, G14	7	Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Pallets	G9	G14
+005	0x44831d2e	Candidate	G9	10	Mattresses, Tires, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Buckets, Pallets	G9	R1
+006	0x7548feb9	Candidate	G9, R2	8	Mattresses, Tires, Wheels, Fridges, TVs, Cones, Buckets, Pallets	G9	R2
+007	0x62f65a14	Candidate	G9, R4	8	Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Pallets	G9	R4
+008	0xf62d8090	Single-piece observation	G8	1	Wheels	G8	
+009	0x0804243d	Candidate	G9, R5	6	Armchairs, TVs, Containers, Cones, Buckets, Pallets	G9	R5
+010	0x48aa2474	Candidate	G9, R6	6	Tires, Wheels, Fridges, Cones, Buckets, Pallets	G9	R6
+011	0x3b3d099a	Candidate	G9, R7	7	Mattresses, Fridges, TVs, Containers, Cones, Buckets, Pallets	G9	R7
+012	0xa4fd5d19	Candidate	G9, R8	8	Mattresses, Tires, Fridges, Armchairs, TVs, Cones, Buckets, Pallets	G9	R8
+013	0xd5743e02	Candidate	G9, R9	8	Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Buckets	G9	R9
+014	0x803f939e	Candidate	G9, R10	8	Tires, Fridges, Armchairs, TVs, Containers, Cones, Buckets, Pallets	G9	R10
+015	0xb2057729	Candidate	G10, G11	5	Tires, Wheels, Containers, Buckets, Pallets	G10	G11
+016	0x33e67ae1	Candidate	G10, G12	5	Tires, Wheels, Containers, Cones, Chairs	G10	G12
+017	0x25d2deba	Candidate	G10, G13	5	Tires, Wheels, Containers, Buckets, Pallets	G10	G13
+018	0x1004b31e	Candidate	G10, G14	5	Containers, Cones, Buckets, Pallets, Chairs	G10	G14
+019	0x00a61461	Candidate	G10	7	Tires, Wheels, Containers, Cones, Buckets, Pallets, Chairs	G10	R1
+020	0xc9e48f43	Candidate	G10, R2	6	Tires, Wheels, Cones, Buckets, Pallets, Chairs	G10	R2
+021	0xd2c2a0ff	Candidate	G10, R3	6	Wheels, Containers, Cones, Buckets, Pallets, Chairs	G10	R3
+022	0x9d43b602	Candidate	G10, R5	5	Containers, Cones, Buckets, Pallets, Chairs	G10	R5
+023	0xf8136ba0	Candidate	G10, R6	6	Tires, Wheels, Cones, Buckets, Pallets, Chairs	G10	R6
+024	0x0c7d9474	Candidate	G10, R7	5	Containers, Cones, Buckets, Pallets, Chairs	G10	R7
+025	0x673f49f6	Candidate	G10, R8	5	Tires, Cones, Buckets, Pallets, Chairs	G10	R8
+026	0x31dd5f33	Candidate	G10, R9	5	Wheels, Containers, Cones, Buckets, Chairs	G10	R9
+027	0x3ab370df	Candidate	G10, R10	5	Tires, Containers, Cones, Buckets, Pallets	G10	R10
+028	0x5403237e	Candidate	G11, G12	6	Mattresses, Tires, Wheels, Fridges, TVs, Containers	G11	G12
+029	0xa62a47cb	Candidate	G11, G13	7	Mattresses, Tires, Wheels, TVs, Containers, Buckets, Pallets	G11	G13
+030	0x3188dd62	Candidate	G11, G14	5	Mattresses, Fridges, Containers, Buckets, Pallets	G11	G14
+031	0x3b3bf0c8	Candidate	G11	8	Mattresses, Tires, Wheels, Fridges, TVs, Containers, Buckets, Pallets	G11	R1
+032	0x21cfbdf8	Candidate	G11, R2	7	Mattresses, Tires, Wheels, Fridges, TVs, Buckets, Pallets	G11	R2
+033	0x6b2b50ae	Candidate	G11, R3	6	Mattresses, Wheels, Fridges, Containers, Buckets, Pallets	G11	R3
+034	0x25d64605	Candidate	G11, R4	6	Mattresses, Wheels, Fridges, TVs, Containers, Pallets	G11	R4
+035	0x0f801959	Candidate	G11, R6	5	Tires, Wheels, Fridges, Buckets, Pallets	G11	R6
+036	0x5ac72fe6	Candidate	G11, R7	6	Mattresses, Fridges, TVs, Containers, Buckets, Pallets	G11	R7
+037	0xa414c280	Candidate	G11, R8	6	Mattresses, Tires, Fridges, TVs, Buckets, Pallets	G11	R8
+038	0x7b43f0df	Candidate	G11, R9	6	Mattresses, Wheels, Fridges, TVs, Containers, Buckets	G11	R9
+039	0x489b8b8f	Candidate	G11, R10	6	Tires, Fridges, TVs, Containers, Buckets, Pallets	G11	R10
+040	0x84228624	Candidate	G12, G13	6	Mattresses, Tires, Wheels, Armchairs, TVs, Containers	G12	G13
+041	0x92ed23b9	Candidate	G12, G14	6	Mattresses, Fridges, Armchairs, Containers, Cones, Chairs	G12	G14
+042	0xa8b04f3f	Candidate	G12	9	Mattresses, Tires, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Chairs	G12	R1
+043	0xb3526483	Candidate	G12, R2	7	Mattresses, Tires, Wheels, Fridges, TVs, Cones, Chairs	G12	R2
+044	0xcb6a14b2	Candidate	G12, R3	7	Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Chairs	G12	R3
+045	0xd928b02f	Candidate	G12, R4	7	Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones	G12	R4
+046	0xefe5dda9	Candidate	G12, R5	5	Armchairs, TVs, Containers, Cones, Chairs	G12	R5
+047	0xfe7b7ad4	Candidate	G12, R7	6	Mattresses, Fridges, TVs, Containers, Cones, Chairs	G12	R7
+048	0xb7fb6da1	Candidate	G12, R8	7	Mattresses, Tires, Fridges, Armchairs, TVs, Cones, Chairs	G12	R8
+049	0xa5c0c92c	Candidate	G12, R9	8	Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Chairs	G12	R9
+050	0x2a6bd15c	Candidate	G12, R10	6	Tires, Fridges, Armchairs, TVs, Containers, Cones	G12	R10
+051	0x5ee33a4a	Candidate	G13, G14	5	Mattresses, Armchairs, Containers, Buckets, Pallets	G13	G14
+052	0x86e10a45	Candidate	G13	8	Mattresses, Tires, Wheels, Armchairs, TVs, Containers, Buckets, Pallets	G13	R1
+053	0xadaf57e1	Candidate	G13, R2	6	Mattresses, Tires, Wheels, TVs, Buckets, Pallets	G13	R2
+054	0x6343430a	Candidate	G13, R3	6	Mattresses, Wheels, Armchairs, Containers, Buckets, Pallets	G13	R3
+055	0x981cacbc	Candidate	G13, R4	6	Mattresses, Wheels, Armchairs, TVs, Containers, Pallets	G13	R4
+056	0xb450e52c	Candidate	G13, R5	5	Armchairs, TVs, Containers, Buckets, Pallets	G13	R5
+057	0xa8f9ce7e	Candidate	G13, R6	4	Tires, Wheels, Buckets, Pallets	G13	R6
+058	0x9f373af9	Candidate	G13, R8	6	Mattresses, Tires, Armchairs, TVs, Buckets, Pallets	G13	R8
+059	0x853d0705	Candidate	G13, R9	6	Mattresses, Wheels, Armchairs, TVs, Containers, Buckets	G13	R9
+060	0xaaa1de4a	Candidate	G13, R10	6	Tires, Armchairs, TVs, Containers, Buckets, Pallets	G13	R10
+061	0xad5ee3c4	Candidate	G14	8	Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Pallets, Chairs	G14	R1
+062	0x3f1b873f	Candidate	G14, R2	6	Mattresses, Fridges, Cones, Buckets, Pallets, Chairs	G14	R2
+063	0x513dab83	Candidate	G14, R3	8	Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Pallets, Chairs	G14	R3
+064	0xcd0fa329	Candidate	G14, R4	6	Mattresses, Fridges, Armchairs, Containers, Cones, Pallets	G14	R4
+065	0xded946bc	Candidate	G14, R5	6	Armchairs, Containers, Cones, Buckets, Pallets, Chairs	G14	R5
+066	0xf1966c36	Candidate	G14, R6	5	Fridges, Cones, Buckets, Pallets, Chairs	G14	R6
+067	0x83160f33	Candidate	G14, R7	7	Mattresses, Fridges, Containers, Cones, Buckets, Pallets, Chairs	G14	R7
+068	0x13cb309f	Candidate	G14, R9	7	Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Chairs	G14	R9
+069	0x2580d40a	Candidate	G14, R10	6	Fridges, Armchairs, Containers, Cones, Buckets, Pallets	G14	R10
+070	0xb47a70db	Candidate	R2	9	Mattresses, Tires, Wheels, Fridges, TVs, Cones, Buckets, Pallets, Chairs	R1	R2
+071	0xa22a4c3b	Candidate	R3	9	Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Buckets, Pallets, Chairs	R1	R3
+072	0x11d42bd1	Candidate	R4	8	Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Pallets	R1	R4
+073	0xfe0b043f	Candidate	R5	7	Armchairs, TVs, Containers, Cones, Buckets, Pallets, Chairs	R1	R5
+074	0x6c4760ba	Candidate	R6	7	Tires, Wheels, Fridges, Cones, Buckets, Pallets, Chairs	R1	R6
+075	0x5a793d1e	Candidate	R7	8	Mattresses, Fridges, TVs, Containers, Cones, Buckets, Pallets, Chairs	R1	R7
+076	0xd67e3526	Candidate	R8	9	Mattresses, Tires, Fridges, Armchairs, TVs, Cones, Buckets, Pallets, Chairs	R1	R8
+077	0xc4af9189	Candidate	R10	8	Tires, Fridges, Armchairs, TVs, Containers, Cones, Buckets, Pallets	R1	R10
+078	0x3561f2ec	Candidate	R2, R3	7	Mattresses, Wheels, Fridges, Cones, Buckets, Pallets, Chairs	R2	R3
+079	0x2331ce8c	Candidate	R2, R4	6	Mattresses, Wheels, Fridges, TVs, Cones, Pallets	R2	R4
+080	0x7f9ff867	Candidate	R2, R5	5	TVs, Cones, Buckets, Pallets, Chairs	R2	R5
+081	0x11849c32	Candidate	R2, R6	7	Tires, Wheels, Fridges, Cones, Buckets, Pallets, Chairs	R2	R6
+082	0x1742a7ae	Candidate	R2, R7	7	Mattresses, Fridges, TVs, Cones, Buckets, Pallets, Chairs	R2	R7
+083	0x2910cb4a	Candidate	R2, R8	8	Mattresses, Tires, Fridges, TVs, Cones, Buckets, Pallets, Chairs	R2	R8
+084	0xbccd72c1	Candidate	R2, R9	7	Mattresses, Wheels, Fridges, TVs, Cones, Buckets, Chairs	R2	R9
+085	0x4e9e1664	Candidate	R3, R4	7	Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Pallets	R3	R4
+086	0x61613bea	Candidate	R3, R5	6	Armchairs, Containers, Cones, Buckets, Pallets, Chairs	R3	R5
+087	0x732bdf7f	Candidate	R3, R6	6	Wheels, Fridges, Cones, Buckets, Pallets, Chairs	R3	R6
+088	0xedf5d511	Candidate	R3, R7	7	Mattresses, Fridges, Containers, Cones, Buckets, Pallets, Chairs	R3	R7
+089	0x00e3faed	Candidate	R3, R8	7	Mattresses, Fridges, Armchairs, Cones, Buckets, Pallets, Chairs	R3	R8
+090	0x1c6ab0de	Candidate	R3, R9	8	Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Buckets, Chairs	R3	R9
+091	0x2eb05569	Candidate	R3, R10	6	Fridges, Armchairs, Containers, Cones, Buckets, Pallets	R3	R10
+092	0xb08d5921	Candidate	R4, R5	5	Armchairs, TVs, Containers, Cones, Pallets	R4	R5
+093	0xc2ddfdc2	Candidate	R4, R6	4	Wheels, Fridges, Cones, Pallets	R4	R6
+094	0x53bf9f87	Candidate	R4, R7	6	Mattresses, Fridges, TVs, Containers, Cones, Pallets	R4	R7
+095	0x656fc2e7	Candidate	R4, R8	6	Mattresses, Fridges, Armchairs, TVs, Cones, Pallets	R4	R8
+096	0xa2793d01	Candidate	R4, R9	7	Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones	R4	R9
+097	0xb44b60a5	Candidate	R4, R10	6	Fridges, Armchairs, TVs, Containers, Cones, Pallets	R4	R10
+098	0x45280260	Candidate	R5, R6	4	Cones, Buckets, Pallets, Chairs	R5	R6
+099	0x58df29ce	Candidate	R5, R7	6	TVs, Containers, Cones, Buckets, Pallets, Chairs	R5	R7
+100	0xb96088dd	Candidate	R5, R8	6	Armchairs, TVs, Cones, Buckets, Pallets, Chairs	R5	R8
+101	0xc71ba453	Candidate	R5, R9	6	Armchairs, TVs, Containers, Cones, Buckets, Chairs	R5	R9
+102	0xd5d541c6	Candidate	R5, R10	6	Armchairs, TVs, Containers, Cones, Buckets, Pallets	R5	R10
+103	0x73cc7dae	Candidate	R6, R7	5	Fridges, Cones, Buckets, Pallets, Chairs	R6	R7
+104	0x02681aeb	Candidate	R6, R8	6	Tires, Fridges, Cones, Buckets, Pallets, Chairs	R6	R8
+105	0x10253665	Candidate	R6, R9	5	Wheels, Fridges, Cones, Buckets, Chairs	R6	R9
+106	0x1eead3f0	Candidate	R6, R10	5	Tires, Fridges, Cones, Buckets, Pallets	R6	R10
+107	0x40da97cf	Candidate	R7, R8	7	Mattresses, Fridges, TVs, Cones, Buckets, Pallets, Chairs	R7	R8
+108	0x4b43aca1	Candidate	R7, R9	7	Mattresses, Fridges, TVs, Containers, Cones, Buckets, Chairs	R7	R9
+109	0x590e4836	Candidate	R7, R10	6	Fridges, TVs, Containers, Cones, Buckets, Pallets	R7	R10
+110	0xd8714a9e	Candidate	R8, R9	7	Mattresses, Fridges, Armchairs, TVs, Cones, Buckets, Chairs	R8	R9
+111	0x42399e2d	Candidate	R8, R10	7	Tires, Fridges, Armchairs, TVs, Cones, Buckets, Pallets	R8	R10
+112	0xb096fae6	Candidate	R9, R10	6	Fridges, Armchairs, TVs, Containers, Cones, Buckets	R9	R10

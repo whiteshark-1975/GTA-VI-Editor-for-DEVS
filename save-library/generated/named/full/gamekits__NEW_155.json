@@ -1,0 +1,12 @@
+{
+  "source": "engine/gamekits.py NEW_155",
+  "count": 6,
+  "data": [
+    "weaponspec_pistol_polymer_auto",
+    "weaponspec_smg_assault_default",
+    "weaponspec_tacrifle_marksman_default",
+    "weaponspec_launched_grenade_default",
+    "weaponspec_launched_rpg_default",
+    "weaponspec_heavy_gpmg_default"
+  ]
+}

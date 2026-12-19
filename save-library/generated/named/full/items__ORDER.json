@@ -1,0 +1,11 @@
+{
+  "source": "engine/items.py ORDER",
+  "count": 5,
+  "data": {
+    "weapon": 0,
+    "weapon_kit": 1,
+    "attachment": 2,
+    "camo": 2,
+    "finish": 2
+  }
+}

@@ -1,0 +1,1636 @@
+[
+  {
+    "items": [
+      {
+        "id": "arcadegamesurvivor",
+        "label": "Street Trash III Dezombifier (survivor)",
+        "started": true,
+        "completed": true
+      },
+      {
+        "id": "arcadegametenebrae",
+        "label": "Tenebrae Lux",
+        "started": true,
+        "completed": true
+      },
+      {
+        "id": "arcadegamebangforyourbuck",
+        "label": "Bang for Your Buck",
+        "started": true,
+        "completed": true
+      },
+      {
+        "id": "arcadegametimejackersrewind",
+        "label": "Time Jackers Rewind",
+        "started": true,
+        "completed": true
+      }
+    ],
+    "done": 4,
+    "itemsTotal": 4,
+    "consistent": true,
+    "unlocks": {
+      "done": 4,
+      "of": 4,
+      "locked": [],
+      "unlisted": []
+    },
+    "key": "videogames",
+    "label": "VIDEO GAMES PLAYED",
+    "counter": 4,
+    "of": 4,
+    "shown": 4,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "verified",
+    "levels": [
+      "full",
+      "counter"
+    ],
+    "done_line": true
+  },
+  {
+    "items": [
+      {
+        "id": "063f3aef",
+        "group": null,
+        "won": 6,
+        "played": 7
+      },
+      {
+        "id": "138ed13e",
+        "group": null,
+        "won": 15,
+        "played": 17
+      },
+      {
+        "id": "1545ad16",
+        "group": null,
+        "won": 14,
+        "played": 16
+      },
+      {
+        "id": "1759b54c",
+        "group": null,
+        "won": 6,
+        "played": 8
+      },
+      {
+        "id": "1cd960c4",
+        "group": null,
+        "won": 10,
+        "played": 12
+      },
+      {
+        "id": "2c40df1a",
+        "group": null,
+        "won": 5,
+        "played": 6
+      },
+      {
+        "id": "2df90ee6",
+        "group": null,
+        "won": 6,
+        "played": 7
+      },
+      {
+        "id": "35dfe3cc",
+        "group": null,
+        "won": 7,
+        "played": 9
+      },
+      {
+        "id": "3998e6ec",
+        "group": null,
+        "won": 5,
+        "played": 6
+      },
+      {
+        "id": "39ef7a77",
+        "group": null,
+        "won": 4,
+        "played": 5
+      },
+      {
+        "id": "3a97b294",
+        "group": null,
+        "won": 15,
+        "played": 16
+      },
+      {
+        "id": "3bc1fa0e",
+        "group": null,
+        "won": 9,
+        "played": 10
+      },
+      {
+        "id": "3cb1207f",
+        "group": null,
+        "won": 4,
+        "played": 5
+      },
+      {
+        "id": "40500734",
+        "group": null,
+        "won": 13,
+        "played": 16
+      },
+      {
+        "id": "45ed32eb",
+        "group": null,
+        "won": 17,
+        "played": 18
+      },
+      {
+        "id": "4849131c",
+        "group": null,
+        "won": 10,
+        "played": 11
+      },
+      {
+        "id": "520f3da1",
+        "group": null,
+        "won": 7,
+        "played": 8
+      },
+      {
+        "id": "62fc6d09",
+        "group": null,
+        "won": 15,
+        "played": 17
+      },
+      {
+        "id": "7a88f79b",
+        "group": null,
+        "won": 7,
+        "played": 8
+      },
+      {
+        "id": "8a528867",
+        "group": null,
+        "won": 12,
+        "played": 13
+      },
+      {
+        "id": "933828f9",
+        "group": null,
+        "won": 13,
+        "played": 14
+      },
+      {
+        "id": "959544ac",
+        "group": null,
+        "won": 10,
+        "played": 11
+      },
+      {
+        "id": "968b33a9",
+        "group": null,
+        "won": 10,
+        "played": 13
+      },
+      {
+        "id": "a9710164",
+        "group": null,
+        "won": 10,
+        "played": 13
+      },
+      {
+        "id": "aad55c3d",
+        "group": null,
+        "won": 11,
+        "played": 12
+      },
+      {
+        "id": "b9dffa52",
+        "group": null,
+        "won": 9,
+        "played": 11
+      },
+      {
+        "id": "ba1e9b50",
+        "group": "vcgroup",
+        "won": 8,
+        "played": 11
+      },
+      {
+        "id": "bc6ebba5",
+        "group": null,
+        "won": 11,
+        "played": 12
+      },
+      {
+        "id": "bf54853b",
+        "group": null,
+        "won": 14,
+        "played": 17
+      },
+      {
+        "id": "c84cb7ac",
+        "group": null,
+        "won": 13,
+        "played": 15
+      },
+      {
+        "id": "c85c8052",
+        "group": "vcgroup",
+        "won": 12,
+        "played": 13
+      },
+      {
+        "id": "cd8a21a6",
+        "group": null,
+        "won": 13,
+        "played": 15
+      },
+      {
+        "id": "d88ca927",
+        "group": null,
+        "won": 8,
+        "played": 9
+      },
+      {
+        "id": "dc4de70d",
+        "group": null,
+        "won": 7,
+        "played": 8
+      },
+      {
+        "id": "e2b74c00",
+        "group": null,
+        "won": 3,
+        "played": 4
+      },
+      {
+        "id": "e9bf7da0",
+        "group": null,
+        "won": 10,
+        "played": 12
+      },
+      {
+        "id": "ecd5c9f9",
+        "group": null,
+        "won": 14,
+        "played": 17
+      },
+      {
+        "id": "f2f6f630",
+        "group": null,
+        "won": 4,
+        "played": 7
+      },
+      {
+        "id": "f600aec8",
+        "group": null,
+        "won": 4,
+        "played": 6
+      },
+      {
+        "id": "fc237a04",
+        "group": null,
+        "won": 12,
+        "played": 14
+      },
+      {
+        "id": "ff7f818a",
+        "group": "thrillbillymudclubgroup",
+        "won": 13,
+        "played": 15
+      }
+    ],
+    "groups": [
+      {
+        "id": "vcgroup",
+        "label": "Hit 'n' Run VC",
+        "size": 9,
+        "sizeSource": "stats screen",
+        "uniqueWon": 10,
+        "uniquePlayed": 9,
+        "won": 73,
+        "played": 84,
+        "completed": 73,
+        "lost": 11,
+        "cash": 226738
+      },
+      {
+        "id": "thrillbillymudclubgroup",
+        "label": "Thrillbilly Mud Club",
+        "size": 8,
+        "sizeSource": "guides",
+        "uniqueWon": 8,
+        "uniquePlayed": 8,
+        "won": 77,
+        "played": 89,
+        "completed": 77,
+        "lost": 12,
+        "cash": 232001
+      },
+      {
+        "id": "gellhornracewaygroup",
+        "label": "Gellhorn Raceway",
+        "size": 11,
+        "sizeSource": "guides",
+        "uniqueWon": 11,
+        "uniquePlayed": 11,
+        "won": 129,
+        "played": 155,
+        "completed": 132,
+        "lost": 26,
+        "cash": 540510
+      },
+      {
+        "id": "hamletboonespeedwaygroup",
+        "label": "Boone Speedway",
+        "size": 2,
+        "sizeSource": "guides",
+        "uniqueWon": 2,
+        "uniquePlayed": 2,
+        "won": 22,
+        "played": 24,
+        "completed": 22,
+        "lost": 2,
+        "cash": 37400
+      },
+      {
+        "id": "ambrosiagroup",
+        "label": "Ambrosia Raceway",
+        "size": 2,
+        "sizeSource": "guides",
+        "uniqueWon": 2,
+        "uniquePlayed": 2,
+        "won": 17,
+        "played": 19,
+        "completed": 17,
+        "lost": 2,
+        "cash": 42925
+      },
+      {
+        "id": "lcgroup",
+        "label": "Animal Crackers (by elimination)",
+        "size": 8,
+        "sizeSource": "guides",
+        "uniqueWon": 8,
+        "uniquePlayed": 8,
+        "won": 58,
+        "played": 73,
+        "completed": 58,
+        "lost": 15,
+        "cash": 212454
+      }
+    ],
+    "done": 41,
+    "itemsTotal": 41,
+    "consistent": true,
+    "groupGap": {
+      "uniqueWon": 0,
+      "won": 20,
+      "played": 20
+    },
+    "groupsConsistent": false,
+    "records": [
+      {
+        "pool": "streetracingvicecity",
+        "label": "Hit 'n' Run VC",
+        "present": true,
+        "known": 10,
+        "won": 10,
+        "contents": 10
+      },
+      {
+        "pool": "offroadracing",
+        "label": "Thrillbilly Mud Club",
+        "present": true,
+        "known": 3,
+        "won": 3,
+        "contents": 8
+      },
+      {
+        "pool": "0xbaa70621",
+        "label": "Animal Crackers",
+        "present": true,
+        "known": 8,
+        "won": 8,
+        "contents": 8
+      },
+      {
+        "pool": "0xbfaffcf7",
+        "label": "Gellhorn Raceway",
+        "present": true,
+        "known": 4,
+        "won": 4,
+        "contents": 5
+      }
+    ],
+    "unlocks": {
+      "done": 5,
+      "of": 5,
+      "locked": [],
+      "unlisted": []
+    },
+    "key": "races",
+    "label": "UNIQUE RACES WON",
+    "counter": 41,
+    "of": 30,
+    "shown": 30,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "tested",
+    "levels": [
+      "full",
+      "counter"
+    ],
+    "done_line": true
+  },
+  {
+    "medals": {
+      "gold": 13
+    },
+    "belowGold": 0,
+    "items": [
+      {
+        "id": "5f1c728d",
+        "label": null,
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "751cc590",
+        "label": null,
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "83bc934e",
+        "label": null,
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "9caae678",
+        "label": null,
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "gellhornracewayambienttimetrial",
+        "label": "Gellhorn Raceway time trial",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "gellhornracewaydragstrip",
+        "label": "Gellhorn Raceway drag strip",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "mountkalagadownhillmtb",
+        "label": "Mount Kalaga downhill MTB",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "hamletbackyardbmx",
+        "label": "Hamlet backyard BMX",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "5d16f293",
+        "label": null,
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "mudclubairtime",
+        "label": "Mud Club air time",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "mudclubhillclimb",
+        "label": "Mud Club hill climb",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "mudclubswamprun",
+        "label": "Mud Club swamp run",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      },
+      {
+        "id": "mudclubdragstrip",
+        "label": "Mud Club drag strip",
+        "medal": 4,
+        "medalName": "gold",
+        "gold": true
+      }
+    ],
+    "done": 13,
+    "itemsTotal": 13,
+    "consistent": true,
+    "unlocks": {
+      "done": 9,
+      "of": 9,
+      "locked": [],
+      "unlisted": []
+    },
+    "key": "racechallenges",
+    "label": "RACE CHALLENGE GOLD MEDALS",
+    "counter": 13,
+    "of": 10,
+    "shown": 10,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "inferred",
+    "levels": [
+      "full",
+      "counter"
+    ],
+    "done_line": true
+  },
+  {
+    "medals": {
+      "gold": 42
+    },
+    "belowGold": 0,
+    "items": [
+      {
+        "id": "griffin3pointrange/beginner",
+        "venue": "griffin",
+        "range": "griffin3pointrange",
+        "rangeLabel": "3-Point Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 27017
+      },
+      {
+        "id": "griffin3pointrange/intermediate",
+        "venue": "griffin",
+        "range": "griffin3pointrange",
+        "rangeLabel": "3-Point Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 28318
+      },
+      {
+        "id": "griffin3pointrange/advanced",
+        "venue": "griffin",
+        "range": "griffin3pointrange",
+        "rangeLabel": "3-Point Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 44274
+      },
+      {
+        "id": "griffinhookrange/beginner",
+        "venue": "griffin",
+        "range": "griffinhookrange",
+        "rangeLabel": "Hook Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 34376
+      },
+      {
+        "id": "griffinhookrange/intermediate",
+        "venue": "griffin",
+        "range": "griffinhookrange",
+        "rangeLabel": "Hook Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 46849
+      },
+      {
+        "id": "griffinhookrange/advanced",
+        "venue": "griffin",
+        "range": "griffinhookrange",
+        "rangeLabel": "Hook Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 44767
+      },
+      {
+        "id": "griffinlooprange/beginner",
+        "venue": "griffin",
+        "range": "griffinlooprange",
+        "rangeLabel": "Loop Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 59680
+      },
+      {
+        "id": "griffinlooprange/intermediate",
+        "venue": "griffin",
+        "range": "griffinlooprange",
+        "rangeLabel": "Loop Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 64518
+      },
+      {
+        "id": "griffinlooprange/advanced",
+        "venue": "griffin",
+        "range": "griffinlooprange",
+        "rangeLabel": "Loop Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 56764
+      },
+      {
+        "id": "griffincompoundrange/intermediate",
+        "venue": "griffin",
+        "range": "griffincompoundrange",
+        "rangeLabel": "Compound Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 70501
+      },
+      {
+        "id": "griffincompoundrange/advanced",
+        "venue": "griffin",
+        "range": "griffincompoundrange",
+        "rangeLabel": "Compound Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 77497
+      },
+      {
+        "id": "griffincompoundrange/master",
+        "venue": "griffin",
+        "range": "griffincompoundrange",
+        "rangeLabel": "Compound Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 58700
+      },
+      {
+        "id": "griffinmazerange/intermediate",
+        "venue": "griffin",
+        "range": "griffinmazerange",
+        "rangeLabel": "Maze Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 58606
+      },
+      {
+        "id": "griffinmazerange/advanced",
+        "venue": "griffin",
+        "range": "griffinmazerange",
+        "rangeLabel": "Maze Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 48602
+      },
+      {
+        "id": "griffinmazerange/master",
+        "venue": "griffin",
+        "range": "griffinmazerange",
+        "rangeLabel": "Maze Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 78794
+      },
+      {
+        "id": "griffinvillarange/intermediate",
+        "venue": "griffin",
+        "range": "griffinvillarange",
+        "rangeLabel": "Villa Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 37792
+      },
+      {
+        "id": "griffinvillarange/advanced",
+        "venue": "griffin",
+        "range": "griffinvillarange",
+        "rangeLabel": "Villa Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 68927
+      },
+      {
+        "id": "griffinvillarange/master",
+        "venue": "griffin",
+        "range": "griffinvillarange",
+        "rangeLabel": "Villa Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 79964
+      },
+      {
+        "id": "rodgersalienrange/beginner",
+        "venue": "rodgers",
+        "range": "rodgersalienrange",
+        "rangeLabel": "Alien Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2124
+      },
+      {
+        "id": "rodgersalienrange/intermediate",
+        "venue": "rodgers",
+        "range": "rodgersalienrange",
+        "rangeLabel": "Alien Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 1788
+      },
+      {
+        "id": "rodgersalienrange/advanced",
+        "venue": "rodgers",
+        "range": "rodgersalienrange",
+        "rangeLabel": "Alien Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2104
+      },
+      {
+        "id": "rodgersalienrange/master",
+        "venue": "rodgers",
+        "range": "rodgersalienrange",
+        "rangeLabel": "Alien Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2569
+      },
+      {
+        "id": "rodgerscopsandrobbersrange/beginner",
+        "venue": "rodgers",
+        "range": "rodgerscopsandrobbersrange",
+        "rangeLabel": "Cops & Robbers Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 1275
+      },
+      {
+        "id": "rodgerscopsandrobbersrange/intermediate",
+        "venue": "rodgers",
+        "range": "rodgerscopsandrobbersrange",
+        "rangeLabel": "Cops & Robbers Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 1801
+      },
+      {
+        "id": "rodgerscopsandrobbersrange/advanced",
+        "venue": "rodgers",
+        "range": "rodgerscopsandrobbersrange",
+        "rangeLabel": "Cops & Robbers Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2140
+      },
+      {
+        "id": "rodgerscopsandrobbersrange/master",
+        "venue": "rodgers",
+        "range": "rodgerscopsandrobbersrange",
+        "rangeLabel": "Cops & Robbers Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2104
+      },
+      {
+        "id": "rodgershuntingrange/beginner",
+        "venue": "rodgers",
+        "range": "rodgershuntingrange",
+        "rangeLabel": "Hunting Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 1200
+      },
+      {
+        "id": "rodgershuntingrange/intermediate",
+        "venue": "rodgers",
+        "range": "rodgershuntingrange",
+        "rangeLabel": "Hunting Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2882
+      },
+      {
+        "id": "rodgershuntingrange/advanced",
+        "venue": "rodgers",
+        "range": "rodgershuntingrange",
+        "rangeLabel": "Hunting Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 3361
+      },
+      {
+        "id": "rodgershuntingrange/master",
+        "venue": "rodgers",
+        "range": "rodgershuntingrange",
+        "rangeLabel": "Hunting Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 3104
+      },
+      {
+        "id": "rodgersmarketrange/beginner",
+        "venue": "rodgers",
+        "range": "rodgersmarketrange",
+        "rangeLabel": "Market Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 1874
+      },
+      {
+        "id": "rodgersmarketrange/intermediate",
+        "venue": "rodgers",
+        "range": "rodgersmarketrange",
+        "rangeLabel": "Market Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2961
+      },
+      {
+        "id": "rodgersmarketrange/advanced",
+        "venue": "rodgers",
+        "range": "rodgersmarketrange",
+        "rangeLabel": "Market Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2516
+      },
+      {
+        "id": "rodgersmarketrange/master",
+        "venue": "rodgers",
+        "range": "rodgersmarketrange",
+        "rangeLabel": "Market Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 3364
+      },
+      {
+        "id": "rodgerssaloonrange/beginner",
+        "venue": "rodgers",
+        "range": "rodgerssaloonrange",
+        "rangeLabel": "Saloon Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2099
+      },
+      {
+        "id": "rodgerssaloonrange/intermediate",
+        "venue": "rodgers",
+        "range": "rodgerssaloonrange",
+        "rangeLabel": "Saloon Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2858
+      },
+      {
+        "id": "rodgerssaloonrange/advanced",
+        "venue": "rodgers",
+        "range": "rodgerssaloonrange",
+        "rangeLabel": "Saloon Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 1428
+      },
+      {
+        "id": "rodgerssaloonrange/master",
+        "venue": "rodgers",
+        "range": "rodgerssaloonrange",
+        "rangeLabel": "Saloon Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 3071
+      },
+      {
+        "id": "rodgersundeadrange/beginner",
+        "venue": "rodgers",
+        "range": "rodgersundeadrange",
+        "rangeLabel": "Zombie Range",
+        "tier": "beginner",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 3300
+      },
+      {
+        "id": "rodgersundeadrange/intermediate",
+        "venue": "rodgers",
+        "range": "rodgersundeadrange",
+        "rangeLabel": "Zombie Range",
+        "tier": "intermediate",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2189
+      },
+      {
+        "id": "rodgersundeadrange/advanced",
+        "venue": "rodgers",
+        "range": "rodgersundeadrange",
+        "rangeLabel": "Zombie Range",
+        "tier": "advanced",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 2468
+      },
+      {
+        "id": "rodgersundeadrange/master",
+        "venue": "rodgers",
+        "range": "rodgersundeadrange",
+        "rangeLabel": "Zombie Range",
+        "tier": "master",
+        "medal": 4,
+        "medalName": "gold",
+        "unlocked": true,
+        "bestScore": 3291
+      }
+    ],
+    "done": 42,
+    "itemsTotal": 42,
+    "consistent": true,
+    "counterMismatches": [],
+    "venues": [
+      {
+        "id": "griffin",
+        "label": "Griffin Shooting Range",
+        "medals": 54,
+        "rangesUnlocked": 6
+      },
+      {
+        "id": "rodgers",
+        "label": "Rodgers Ranch & Shooting Range",
+        "medals": 72,
+        "rangesUnlocked": 6
+      }
+    ],
+    "records": [
+      {
+        "pool": "0x04568609",
+        "label": "Shooting range",
+        "present": true,
+        "known": 4,
+        "won": 4,
+        "contents": 4
+      },
+      {
+        "pool": "0x221f58b9",
+        "label": "Shooting range",
+        "present": true,
+        "known": 3,
+        "won": 3,
+        "contents": 3
+      },
+      {
+        "pool": "0x29599ac6",
+        "label": "Shooting range",
+        "present": true,
+        "known": 4,
+        "won": 4,
+        "contents": 4
+      },
+      {
+        "pool": "0x497a0275",
+        "label": "Shooting range",
+        "present": true,
+        "known": 4,
+        "won": 4,
+        "contents": 4
+      },
+      {
+        "pool": "0x63acff42",
+        "label": "Shooting range",
+        "present": true,
+        "known": 4,
+        "won": 4,
+        "contents": 4
+      },
+      {
+        "pool": "0x757835cd",
+        "label": "Shooting range",
+        "present": true,
+        "known": 3,
+        "won": 3,
+        "contents": 3
+      },
+      {
+        "pool": "0x7dd2739b",
+        "label": "Shooting range",
+        "present": true,
+        "known": 3,
+        "won": 3,
+        "contents": 3
+      },
+      {
+        "pool": "0xb3583c6e",
+        "label": "Shooting range",
+        "present": true,
+        "known": 4,
+        "won": 4,
+        "contents": 4
+      },
+      {
+        "pool": "0xb4f50292",
+        "label": "Shooting range",
+        "present": true,
+        "known": 3,
+        "won": 3,
+        "contents": 3
+      },
+      {
+        "pool": "0xd18158f7",
+        "label": "Shooting range",
+        "present": true,
+        "known": 3,
+        "won": 3,
+        "contents": 3
+      },
+      {
+        "pool": "0xe4621753",
+        "label": "Shooting range",
+        "present": true,
+        "known": 3,
+        "won": 3,
+        "contents": 3
+      },
+      {
+        "pool": "0xeafc3832",
+        "label": "Shooting range",
+        "present": true,
+        "known": 4,
+        "won": 4,
+        "contents": 4
+      }
+    ],
+    "key": "shootingranges",
+    "label": "SHOOTING RANGE GOLD MEDALS",
+    "counter": 42,
+    "of": 42,
+    "shown": 42,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "verified",
+    "levels": [
+      "full",
+      "counter"
+    ],
+    "done_line": true
+  },
+  {
+    "items": [
+      {
+        "id": "pooldelights",
+        "flag": true,
+        "gamesWon": 1
+      },
+      {
+        "id": "poolkowaachobee",
+        "flag": true,
+        "gamesWon": 1
+      },
+      {
+        "id": "poolrustyanchor",
+        "flag": true,
+        "gamesWon": 1
+      },
+      {
+        "id": "poolskeetersbar",
+        "flag": true,
+        "gamesWon": 1
+      },
+      {
+        "id": "poolthethirstywolf",
+        "flag": true,
+        "gamesWon": 1
+      },
+      {
+        "id": "poolzoticos",
+        "flag": true,
+        "gamesWon": 1
+      },
+      {
+        "id": "02ee1e5a",
+        "flag": true,
+        "gamesWon": 1
+      }
+    ],
+    "done": 7,
+    "itemsTotal": 7,
+    "consistent": false,
+    "gamesStarted": 8,
+    "gamesWon": 7,
+    "key": "pool",
+    "label": "POOL OPPONENTS DEFEATED",
+    "counter": 12,
+    "of": 5,
+    "shown": 5,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "inferred",
+    "levels": [
+      "full",
+      "counter"
+    ],
+    "done_line": true
+  },
+  {
+    "items": [
+      {
+        "id": "frontieradventuregolf",
+        "label": "Frontier Adventure Golf",
+        "completed": true,
+        "games18": 1,
+        "games9": 1
+      },
+      {
+        "id": "kinggatoradventuregolf",
+        "label": "King Gator Adventure Golf",
+        "completed": true,
+        "games18": 1,
+        "games9": 1
+      }
+    ],
+    "done": 2,
+    "itemsTotal": 2,
+    "consistent": false,
+    "key": "minigolf",
+    "label": "MINI GOLF LOCATIONS PLAYED",
+    "counter": 4,
+    "of": 2,
+    "shown": 2,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "inferred",
+    "levels": [
+      "full",
+      "counter"
+    ],
+    "done_line": true
+  },
+  {
+    "items": [
+      {
+        "id": "ambrosia",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "balsero",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "buckskinswamp",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "capri",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "daltonisland",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "downtown",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "draperisland",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "hamlet",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "millport",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "moreausawmill",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "portgellhorn",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "vicebeach",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "waningsands",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      },
+      {
+        "id": "watsonbay",
+        "found": true,
+        "routesCompleted": 3,
+        "routes": [
+          {
+            "route": "routea",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routeb",
+            "state": 3,
+            "attempts": 1
+          },
+          {
+            "route": "routec",
+            "state": 3,
+            "attempts": 1
+          }
+        ],
+        "consistent": true
+      }
+    ],
+    "done": 42,
+    "itemsTotal": 42,
+    "found": 14,
+    "consistent": true,
+    "records": [
+      {
+        "pool": "droneracing",
+        "label": "Top Fun Drones",
+        "present": true,
+        "known": 42,
+        "won": 42,
+        "contents": 42
+      }
+    ],
+    "unlocks": {
+      "done": 14,
+      "of": 14,
+      "locked": [],
+      "unlisted": []
+    },
+    "key": "drones",
+    "label": "DRONE TIME TRIALS COMPLETED",
+    "counter": 42,
+    "of": 42,
+    "shown": 42,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "tested",
+    "levels": [
+      "full",
+      "counter"
+    ],
+    "done_line": true
+  },
+  {
+    "items": [],
+    "done": 15,
+    "itemsTotal": 15,
+    "storyWide": 15,
+    "contact": 15,
+    "consistent": true,
+    "speciesSold": null,
+    "animalsSold": 114,
+    "key": "bret",
+    "label": "BRET'S TARGET DECKS",
+    "counter": 15,
+    "of": 15,
+    "shown": 15,
+    "percent": 100.0,
+    "percentConsistent": true,
+    "confidence": "counter_only",
+    "levels": [
+      "counter"
+    ],
+    "done_line": true
+  }
+]

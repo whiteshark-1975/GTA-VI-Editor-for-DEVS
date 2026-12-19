@@ -1,0 +1,19 @@
+Route	Record	Field	Section32	Key32	Name	Mode
+activities/games	Bang for Your Buck	Unlocked	0x6df5d2cf	0x016d229f	unlock_arcade_bang_for_your_buck_unlocked	arcade_access
+activities/games	Street Trash III Dezombifier (survivor)	Unlocked	0x6df5d2cf	0x2e3041c2	unlock_arcade_survivor_unlocked	arcade_access
+activities/games	Tenebrae Lux	Unlocked	0x6df5d2cf	0xcc1652c7	unlock_arcade_tenebrae_unlocked	arcade_access
+activities/games	Time Jackers Rewind	Unlocked	0x7f587594	0xee48ebc0	unlock_arcade_time_jackers_rewind_unlocked	arcade_access
+activities/top-fun-drones	Ambrosia	Fee paid	0x6df5d2cf	0x47094af7	unlock_story000_drone_racing_payment_ambrosia_paid	drone_fee
+activities/top-fun-drones	Balsero	Fee paid	0x7f587594	0xfc2edb2c	unlock_story000_drone_racing_payment_balsero_paid	drone_fee
+activities/top-fun-drones	Buckskin Swamp	Fee paid	0x6df5d2cf	0xa16902b2	unlock_story000_drone_racing_payment_buckskin_swamp_paid	drone_fee
+activities/top-fun-drones	Capri	Fee paid	0x7f587594	0xc24a963e	unlock_story000_drone_racing_payment_capri_paid	drone_fee
+activities/top-fun-drones	Dalton Island	Fee paid	0x6df5d2cf	0x31da7953	unlock_story000_drone_racing_payment_dalton_island_paid	drone_fee
+activities/top-fun-drones	Downtown	Fee paid	0x6df5d2cf	0x490134e2	unlock_story000_drone_racing_payment_downtown_paid	drone_fee
+activities/top-fun-drones	Draper Island	Fee paid	0x6df5d2cf	0xf27f1787	unlock_story000_drone_racing_payment_draper_island_paid	drone_fee
+activities/top-fun-drones	Hamlet	Fee paid	0x6df5d2cf	0xe70c60ac	unlock_story000_drone_racing_payment_hamlet_paid	drone_fee
+activities/top-fun-drones	Millport	Fee paid	0x6df5d2cf	0xdac773b8	unlock_story000_drone_racing_payment_millport_paid	drone_fee
+activities/top-fun-drones	Moreau Sawmill	Fee paid	0x6df5d2cf	0x644a2f68	unlock_story000_drone_racing_payment_moreau_paid	drone_fee
+activities/top-fun-drones	Port Gellhorn	Fee paid	0x7f587594	0x062ff891	unlock_story000_drone_racing_payment_port_gellhorn_paid	drone_fee
+activities/top-fun-drones	Vice Beach	Fee paid	0x7f587594	0x42cf9475	unlock_story000_drone_racing_payment_vice_beach_paid	drone_fee
+activities/top-fun-drones	Waning Sands	Fee paid	0x7f587594	0xd92ca95e	unlock_story000_drone_racing_payment_waning_sands_paid	drone_fee
+activities/top-fun-drones	Watson Bay	Fee paid	0x6df5d2cf	0xc6558264	unlock_story000_drone_racing_payment_watson_bay_paid	drone_fee

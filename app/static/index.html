@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev Preview 05 · Whiteshark | GTA VI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path fill="#62eddd" d="M3 32C18 27 24 6 42 5 35 12 33 21 38 29L28 27 32 21 23 28 16 32Z"/><path fill="#ff936a" d="M4 38Q17 30 28 33T46 32Q39 40 26 38T4 38"/></svg>
+      <div><p class="eyebrow" id="sourceName">Local editor · Windows</p>
+      <h1>Whiteshark <span>GTA VI</span></h1></div>
+    </div>
+    <div class="top-actions">
+      <button id="undoButton" class="secondary" disabled>Undo</button>
+      <button id="revertButton" class="danger" disabled>Revert all</button>
+      <a id="downloadLink" class="button" hidden>Download working save</a>
+      <button id="reviewBlocked" class="secondary" hidden>Review pending edits</button>
+    </div>
+  </header>
+  <p id="sessionWarning" class="error" role="alert" hidden></p>
+
+  <dialog id="photoViewer" aria-label="Image viewer">
+    <div><strong id="photoName" aria-live="polite"></strong><span id="photoPosition"></span><button type="button" id="photoClose">Close ×</button></div>
+    <section><img id="photoLarge" alt=""><p id="photoMissing" hidden></p></section>
+    <div><button id="photoPrev" type="button">← Previous</button><button type="button" id="photoZoom">Original size</button><button type="button" id="photoNext">Next →</button></div>
+  </dialog>
+  <main>
+    <section id="openPanel" class="panel">
+      <p class="eyebrow">STORY MODE &nbsp; / &nbsp; LOCAL WORKSPACE</p><h2>Read my save</h2>
+      <p>
+        The editor copies your file before making any change. The source file is never modified.
+        Use a decrypted JSAV save, not an encrypted console file.
+      </p>
+      <div class="picker-row">
+        <button type="button" id="desktopPick">Choose save file</button>
+        <label class="file-picker">
+          <span>Browse instead</span>
+          <input id="saveFile" type="file">
+        </label>
+        <span id="selectedFile" class="muted">No file selected</span>
+      </div>
+      <label class="file-picker"><span>Inspect checkpoint headers</span><input type="file" id="checkpoints" multiple></label>
+      <div id="checkpointReport"></div>
+      <button type="button" id="returnEditor" class="secondary" hidden>Return to current save</button>
+      <p id="openError" class="error" role="alert"></p>
+    </section>
+
+    <section id="editorPanel" hidden>
+      <div class="workspace">
+        <nav id="domainList" class="domain-tabs" aria-label="Editor areas"></nav>
+        <div class="desk">
+      <nav class="toolbelt" aria-label="Save tools">
+        <button data-tool="atlas">Leonida map</button><button data-tool="preset">999% Me</button><button data-tool="health">Save health</button>
+        <button data-tool="world">World</button><button data-tool="times">Time records</button><button data-tool="inventory">Inventory</button><button data-tool="compare">Compare</button>
+        <button data-tool="backups">Backups</button><button data-tool="history">Changes</button>
+        <button type="button" id="switchSave">Open another save</button><button id="redo" disabled>Redo</button><button data-tool="search">Find anything &nbsp; Ctrl K</button>
+      <details id="fileDetails"><summary>File details</summary><div>      <p class="muted" id="backupPath" hidden style="overflow-wrap:anywhere;user-select:text"></p>
+      <div class="status-strip">
+        <div><span>Sections</span><strong id="sectionCount">0</strong></div>
+        <div><button id="advancedButton" class="secondary">Advanced / Raw</button> <strong id="fieldCount">0</strong></div>
+        <div><span>Changes</span><strong id="historyCount">0</strong></div>
+        <div><span>Working size</span><strong id="workingSize">0 B</strong></div>
+      </div>
+
+</div></details></nav>
+        <section class="panel field-panel">
+          <div class="panel-heading field-heading">
+            <div>
+              <p id="sectionEyebrow" class="eyebrow">SELECT AN AREA</p>
+              <h2 id="sectionTitle">Editable fields</h2>
+            </div>
+            <div class="field-header-actions">
+              <span id="fieldTotal" class="count"></span>
+              <button type="button" class="secondary" id="focusDesk" aria-pressed="false" title="Hide navigation and expand the editor">Expand</button>
+              <button id="stuntOutside" class="secondary" hidden></button>
+              <button id="returnCompare" type="button" class="secondary" hidden>Back to Compare</button>
+              <button id="presetConflict" type="button" class="secondary" hidden>Review conflict · 999% Me needs a separate Apply</button>
+              <button id="applyChanges" disabled><span id="applyLabel">Apply changes</span> <span id="pendingCount"></span></button>
+            </div>
+          </div>
+        <nav id="subnavList" class="subnav-tabs" aria-label="Editor subareas"></nav>
+        <nav id="carCategories" class="subnav-tabs" aria-label="Car categories" hidden></nav>
+        <div id="tertiaryList" class="tertiary-tabs" hidden>
+          <label for="tertiarySelect">Standout category</label>
+          <select id="tertiarySelect" aria-label="Standout category"></select>
+        </div>
+
+          <div class="field-tools">
+            <select id="sectionSelect" aria-label="Section in this area"></select>
+            <input id="fieldSearch" type="search" placeholder="Filter records">
+            <button id="searchButton">Filter</button>
+            <div class="layout-options" hidden>
+              <button type="button" id="listView" aria-pressed="true">Table</button>
+              <button type="button" id="galleryView" aria-pressed="false">Gallery</button>
+            </div>
+          </div>
+          <div id="fieldList" class="field-list">
+            <p class="muted">Choose a section to inspect every primitive field.</p>
+          </div>
+          <div class="pagination">
+            <button id="prevPage" class="secondary" disabled>Previous</button>
+            <span id="pageInfo"></span>
+            <button id="nextPage" class="secondary" disabled>Next</button>
+          </div>
+        </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="studio">
+    <header><div><span class="eyebrow" id="studioStamp"></span><h2 id="toolTitle"></h2></div>
+      <button id="closeStudio" class="secondary">Close &nbsp; ×</button></header>
+    <div id="toolBody"></div>
+  </dialog>
+  <footer>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener">https://github.com/NotHGM/save-garage</a>) · Unofficial modified version · <button class="secondary" id="credits">Credits</button></footer>
+  <dialog id="creditsDialog"><h2>Whiteshark Gaming</h2>
+  <p>Pre-made outfits by XenonKing.</p>
+  <p>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener">https://github.com/NotHGM/save-garage</a>)</p><p>This is an unofficial modified version of Save Garage. NotHGM does not maintain or support this build.</p>
+  <p>Special thanks to Skiller for the hash grinding.</p><p>See save-library/engine/NOTICE and LICENSE for credits and terms.</p><form method="dialog"><button>Close</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+  <script src="/studio.js"></script>
+</body>
+</html>

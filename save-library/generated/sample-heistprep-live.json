@@ -1,0 +1,105 @@
+{
+  "feature": "heistPrep",
+  "heists": [
+    {
+      "key": "bank",
+      "name": "The Cartel Heist (bank)",
+      "state": "done",
+      "steps": [
+        {
+          "key": "plan1",
+          "n": 1,
+          "required": true,
+          "done": true,
+          "unlock": "7835c38e"
+        },
+        {
+          "key": "towers",
+          "n": 2,
+          "required": true,
+          "done": true,
+          "count": 3,
+          "of": 3
+        },
+        {
+          "key": "plan3",
+          "n": 3,
+          "required": false,
+          "done": true,
+          "unlock": "82a7d7b1"
+        },
+        {
+          "key": "plan4",
+          "n": 4,
+          "required": false,
+          "done": true,
+          "unlock": "f452267f"
+        }
+      ],
+      "finaleReady": true,
+      "unlocks": 14,
+      "unlocksKnown": 17,
+      "unknownUnlocks": []
+    },
+    {
+      "key": "airport",
+      "name": "The airport heist",
+      "state": "done",
+      "steps": [
+        {
+          "key": "plan1",
+          "n": 1,
+          "required": true,
+          "done": true,
+          "unlock": "6fcbf3cf"
+        },
+        {
+          "key": "plan2",
+          "n": 2,
+          "required": true,
+          "done": true,
+          "unlock": "5aeb2b8c"
+        },
+        {
+          "key": "plan3",
+          "n": 3,
+          "required": true,
+          "done": true,
+          "unlock": "fea3d954"
+        },
+        {
+          "key": "plan4",
+          "n": 4,
+          "required": false,
+          "done": true,
+          "unlock": "38892a36"
+        }
+      ],
+      "finaleReady": true,
+      "unlocks": 7,
+      "unlocksKnown": 9,
+      "unknownUnlocks": []
+    }
+  ],
+  "risk": "experimental",
+  "towers": {
+    "count": 3,
+    "of": 3,
+    "ids": [
+      "57837023",
+      "69d514c6",
+      "7bac3874"
+    ],
+    "canRaise": false,
+    "why": "heist_done"
+  },
+  "intel": {
+    "have": true,
+    "canAdd": false,
+    "why": "has_intel"
+  },
+  "charges": [
+    "8cafa4ca",
+    "a36b473f"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "module": "weaponunlocks",
+  "consts": {
+    "FEATURE": "variant_unlock",
+    "GAME_UNHELD": "frozenset({4195542929})",
+    "GARMENTS": "frozenset({1294835712, 1315479553, 3482853376, 770613254, 1827241993, 3360104457, 3399229451, 4099858441, 1561993230, 3651092495, 2363809808, 3916685328, 1556520980, 988643349, 1938186267, 3076710434,",
+    "GARMENT_LABEL": "Owned garments shown in the wardrobe",
+    "K_IDS": "$0xc17a88eb",
+    "K_STATES": "$0xd681b464",
+    "LABEL": "Weapon variants made equippable",
+    "OWNED": 15,
+    "PS5_CONFIRMED": "frozenset({1376662584, 3596122630})",
+    "STALE_LABEL": "Weapon variants no longer held, no longer marked owned",
+    "VARIANT_KITS": "frozenset({3596122630, 3100192271, 1690674709, 4161535006, 3859487775, 3965004326, 1076142119, 2548182063, 2849264175, 1901069875, 1841031735, 1376662584, 2611230777, 102114874, 2980851771, 553146434,"
+  }
+}

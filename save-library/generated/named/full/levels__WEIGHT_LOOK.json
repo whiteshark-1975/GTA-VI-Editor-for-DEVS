@@ -1,0 +1,10 @@
+{
+  "source": "engine/levels.py WEIGHT_LOOK",
+  "count": 4,
+  "data": [
+    40,
+    60,
+    80,
+    100
+  ]
+}

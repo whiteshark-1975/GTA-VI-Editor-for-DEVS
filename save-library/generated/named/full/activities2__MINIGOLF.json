@@ -1,0 +1,14 @@
+{
+  "source": "engine/activities2.py MINIGOLF",
+  "count": 2,
+  "data": [
+    [
+      "frontieradventuregolf",
+      "Frontier Adventure Golf"
+    ],
+    [
+      "kinggatoradventuregolf",
+      "King Gator Adventure Golf"
+    ]
+  ]
+}

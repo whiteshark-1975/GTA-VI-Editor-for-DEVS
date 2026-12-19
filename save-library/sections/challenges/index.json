@@ -1,0 +1,29 @@
+{
+  "title": "Challenges, trophies and cheats",
+  "entry": "sections/challenges/README.md",
+  "files": [
+    "23-challenges-cheats.md",
+    "sections/challenges/challenges-fields.tsv",
+    "sections/challenges/cheats-fields.tsv",
+    "sections/challenges/progress-counts.json",
+    "generated/challenges-catalog.json",
+    "generated/challenges-full.json",
+    "generated/challenges-meta.json",
+    "generated/cheatdata-catalog.json",
+    "generated/trophydata-catalog.json",
+    "sections/challenges/challenge_rewards.py.txt",
+    "engine/challenges.py",
+    "engine/cheatdata.py",
+    "engine/trophydata.py",
+    "generated/named/full/challenges__CATEGORIES.json",
+    "generated/named/full/challenges__CHEAT_PAIRS.json",
+    "generated/named/full/challenges__CHEATS.json",
+    "generated/named/full/challenges__CHEATS_UNMATCHED.json",
+    "generated/named/full/challenges__CHEATS_UNMATCHED_IDS.json",
+    "generated/named/full/challenges__KNOWN.json",
+    "generated/named/full/challenges__OTHER_SETS.json",
+    "generated/named/full/challenges__REWARDS.json",
+    "generated/named/full/cheatdata__CHEATS.json",
+    "generated/named/full/trophydata__REASONS.json"
+  ]
+}

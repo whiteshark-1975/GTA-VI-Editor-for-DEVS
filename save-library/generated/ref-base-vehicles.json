@@ -1,0 +1,1718 @@
+{
+  "source": "notes/reference/base-vehicles.md",
+  "count": 285,
+  "named": 285,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "865b7f60",
+      "internal": "",
+      "label": "Taxi",
+      "grade": "seen"
+    },
+    {
+      "hash": "edd516c6",
+      "internal": "buffalo",
+      "label": "'07 Buffalo",
+      "grade": "seen"
+    },
+    {
+      "hash": "36f2d2cf",
+      "internal": "buffalo6",
+      "label": "'19 Buffalo",
+      "grade": "seen"
+    },
+    {
+      "hash": "8a6354b8",
+      "internal": "meritlx",
+      "label": "'20 Impaler",
+      "grade": "seen"
+    },
+    {
+      "hash": "77f52591",
+      "internal": "golfcarthotrod",
+      "label": "'32 Golfer",
+      "grade": "named"
+    },
+    {
+      "hash": "23ca25f2",
+      "internal": "hustler",
+      "label": "'32 Hustler",
+      "grade": "seen"
+    },
+    {
+      "hash": "00e83c17",
+      "internal": "hermes",
+      "label": "'50 Hermes",
+      "grade": "named"
+    },
+    {
+      "hash": "0443b4f4",
+      "internal": "declasse500",
+      "label": "'55 Bobcat 500",
+      "grade": "named"
+    },
+    {
+      "hash": "2bd3b846",
+      "internal": "stanier55",
+      "label": "'55 Stanier",
+      "grade": "seen"
+    },
+    {
+      "hash": "2b7f9de3",
+      "internal": "slamvan",
+      "label": "'56 Slamvan",
+      "grade": "named"
+    },
+    {
+      "hash": "fa9d4065",
+      "internal": "devanity",
+      "label": "'59 Devanity",
+      "grade": "named"
+    },
+    {
+      "hash": "cc891feb",
+      "internal": "sungrazer",
+      "label": "'61 Sungrazer",
+      "grade": "named"
+    },
+    {
+      "hash": "3c4e2113",
+      "internal": "coquette2",
+      "label": "'64 Coquette",
+      "grade": "named"
+    },
+    {
+      "hash": "63171d46",
+      "internal": "mambagt",
+      "label": "'64 Mamba GT",
+      "grade": "seen"
+    },
+    {
+      "hash": "d756460c",
+      "internal": "buccaneer",
+      "label": "'65 Buccaneer",
+      "grade": "named"
+    },
+    {
+      "hash": "14d69010",
+      "internal": "chino",
+      "label": "'65 Chino",
+      "grade": "named"
+    },
+    {
+      "hash": "e2234987",
+      "internal": "dominatorclassic",
+      "label": "'65 Dominator",
+      "grade": "seen"
+    },
+    {
+      "hash": "fe6d9e0b",
+      "internal": "dominatorbuggy",
+      "label": "'67 Dominator Buggy",
+      "grade": "named"
+    },
+    {
+      "hash": "6f946279",
+      "internal": "yosemite",
+      "label": "'67 Yosemite",
+      "grade": "named"
+    },
+    {
+      "hash": "a6a7128a",
+      "internal": "stallion",
+      "label": "'68 Stallion",
+      "grade": "seen"
+    },
+    {
+      "hash": "817afaad",
+      "internal": "gauntlet5",
+      "label": "'69 Gauntlet Custom",
+      "grade": "named"
+    },
+    {
+      "hash": "b9ab1496",
+      "internal": "reclaimerclassic",
+      "label": "'70 Reclaimer",
+      "grade": "named"
+    },
+    {
+      "hash": "457926d1",
+      "internal": "riataclassic",
+      "label": "'70 Riata",
+      "grade": "named"
+    },
+    {
+      "hash": "cb84df29",
+      "internal": "ganado",
+      "label": "'70 VAPID GANADO",
+      "grade": "seen"
+    },
+    {
+      "hash": "615872f5",
+      "internal": "parkland",
+      "label": "'71 Parkland",
+      "grade": "seen"
+    },
+    {
+      "hash": "17420102",
+      "internal": "cliffhanger",
+      "label": "'72 Cliffhanger",
+      "grade": "named"
+    },
+    {
+      "hash": "4c3fff49",
+      "internal": "deviant",
+      "label": "'72 Deviant",
+      "grade": "named"
+    },
+    {
+      "hash": "6882fa73",
+      "internal": "enduro",
+      "label": "'72 Enduro",
+      "grade": "seen"
+    },
+    {
+      "hash": "59e0fbf3",
+      "internal": "picador",
+      "label": "'72 Picador",
+      "grade": "seen"
+    },
+    {
+      "hash": "56d42971",
+      "internal": "tulip",
+      "label": "'72 Tulip",
+      "grade": "seen"
+    },
+    {
+      "hash": "44546439",
+      "internal": "bfinjection4",
+      "label": "'73 Injection",
+      "grade": "named"
+    },
+    {
+      "hash": "fd128dfd",
+      "internal": "vamos",
+      "label": "'74 Vamos",
+      "grade": "seen"
+    },
+    {
+      "hash": "3d29cd2b",
+      "internal": "youga2",
+      "label": "'74 Youga",
+      "grade": "named"
+    },
+    {
+      "hash": "0b6cd7a4",
+      "internal": "bandito",
+      "label": "'77 Bandito",
+      "grade": "seen"
+    },
+    {
+      "hash": "81634188",
+      "internal": "manana",
+      "label": "'77 Manana",
+      "grade": "seen"
+    },
+    {
+      "hash": "831a21d5",
+      "internal": "phoenix",
+      "label": "'77 Phoenix",
+      "grade": "seen"
+    },
+    {
+      "hash": "f8d48e7a",
+      "internal": "journey",
+      "label": "'78 Journey",
+      "grade": "named"
+    },
+    {
+      "hash": "1004eda4",
+      "internal": "tulip2",
+      "label": "'78 Tulip M-100",
+      "grade": "named"
+    },
+    {
+      "hash": "1779bdf3",
+      "internal": "yougaxl",
+      "label": "'79 Youga XL",
+      "grade": "named"
+    },
+    {
+      "hash": "f55d2f7a",
+      "internal": "impaler6",
+      "label": "'80 Impaler",
+      "grade": "seen"
+    },
+    {
+      "hash": "b12314e0",
+      "internal": "towtruck",
+      "label": "'80 Yankee",
+      "grade": "seen"
+    },
+    {
+      "hash": "0a90ed5c",
+      "internal": "phantom3",
+      "label": "'81 Phantom Custom",
+      "grade": "named"
+    },
+    {
+      "hash": "62d848c4",
+      "internal": "walton",
+      "label": "'81 Walton",
+      "grade": "named"
+    },
+    {
+      "hash": "dff0594c",
+      "internal": "caddy2",
+      "label": "'82 Caddy",
+      "grade": "named"
+    },
+    {
+      "hash": "cf37bcc3",
+      "internal": "crawler",
+      "label": "'82 Crawler",
+      "grade": "seen"
+    },
+    {
+      "hash": "f26ceff9",
+      "internal": "ruiner",
+      "label": "'82 Ruiner",
+      "grade": "seen"
+    },
+    {
+      "hash": "3e5dc117",
+      "internal": "moocher",
+      "label": "'83 Moocher",
+      "grade": "named"
+    },
+    {
+      "hash": "3fc5d440",
+      "internal": "bobcatxl",
+      "label": "'84 Bobcat XL",
+      "grade": "named"
+    },
+    {
+      "hash": "b802dd46",
+      "internal": "rebel",
+      "label": "'84 Rebel",
+      "grade": "seen"
+    },
+    {
+      "hash": "3dee5eda",
+      "internal": "blista2",
+      "label": "'85 Blista",
+      "grade": "seen"
+    },
+    {
+      "hash": "d7278283",
+      "internal": "emperor",
+      "label": "'85 Emperor",
+      "grade": "seen"
+    },
+    {
+      "hash": "7836ce2f",
+      "internal": "futo",
+      "label": "'85 Futo",
+      "grade": "seen"
+    },
+    {
+      "hash": "fc878c91",
+      "internal": "sentinelclassic2",
+      "label": "'85 Sentinel",
+      "grade": "seen"
+    },
+    {
+      "hash": "dcbe2e3f",
+      "internal": "woodland",
+      "label": "'85 Woodland",
+      "grade": "named"
+    },
+    {
+      "hash": "52db01e0",
+      "internal": "rancher",
+      "label": "'86 Rancher",
+      "grade": "seen"
+    },
+    {
+      "hash": "c189e231",
+      "internal": "cometretro",
+      "label": "'88 Comet",
+      "grade": "named"
+    },
+    {
+      "hash": "0bba2261",
+      "internal": "elegy",
+      "label": "'90 Elegy",
+      "grade": "seen"
+    },
+    {
+      "hash": "7eaac5f4",
+      "internal": "grouse",
+      "label": "'92 Grouse",
+      "grade": "seen"
+    },
+    {
+      "hash": "d80f4a44",
+      "internal": "patriot3",
+      "label": "'92 Patriot",
+      "grade": "seen"
+    },
+    {
+      "hash": "32f45821",
+      "internal": "arcturus",
+      "label": "'93 Arcturus",
+      "grade": "named"
+    },
+    {
+      "hash": "a5be6c3c",
+      "internal": "bison4",
+      "label": "'95 Bison",
+      "grade": "named"
+    },
+    {
+      "hash": "ab092c04",
+      "internal": "bison900",
+      "label": "'95 Bison 900",
+      "grade": "seen"
+    },
+    {
+      "hash": "0d4e5f4d",
+      "internal": "cheetah2",
+      "label": "'95 Cheetah",
+      "grade": "seen"
+    },
+    {
+      "hash": "ea6a047f",
+      "internal": "hellion",
+      "label": "'95 Hellion",
+      "grade": "seen"
+    },
+    {
+      "hash": "e3788bb1",
+      "internal": "impaler5",
+      "label": "'95 Impaler SZ",
+      "grade": "seen"
+    },
+    {
+      "hash": "11598105",
+      "internal": "trotter",
+      "label": "'95 Trotter",
+      "grade": "named"
+    },
+    {
+      "hash": "ac33179c",
+      "internal": "infernus2",
+      "label": "'96 Infernus",
+      "grade": "seen"
+    },
+    {
+      "hash": "7a61b330",
+      "internal": "benson",
+      "label": "'97 Benson",
+      "grade": "named"
+    },
+    {
+      "hash": "d3be5f0c",
+      "internal": "penumbraff",
+      "label": "'97 Penumbra FF",
+      "grade": "named"
+    },
+    {
+      "hash": "afbb2ca4",
+      "internal": "burrito",
+      "label": "'98 Burrito",
+      "grade": "seen"
+    },
+    {
+      "hash": "3a196cea",
+      "internal": "feroci",
+      "label": "'98 Feroci",
+      "grade": "seen"
+    },
+    {
+      "hash": "a7ede74d",
+      "internal": "stanier",
+      "label": "'98 Stanier",
+      "grade": "seen"
+    },
+    {
+      "hash": "843b73de",
+      "internal": "tractor2",
+      "label": "'99 Fieldmaster",
+      "grade": "named"
+    },
+    {
+      "hash": "6827cf72",
+      "internal": "stockade",
+      "label": "'99 Stockade",
+      "grade": "named"
+    },
+    {
+      "hash": "3f119114",
+      "internal": "jet",
+      "label": "020",
+      "grade": "seen"
+    },
+    {
+      "hash": "8316534f",
+      "internal": "216cstreamer",
+      "label": "Streamer 216-C",
+      "grade": "named"
+    },
+    {
+      "hash": "05071b2d",
+      "internal": "duster2",
+      "label": "300-H",
+      "grade": "seen"
+    },
+    {
+      "hash": "3c7261b2",
+      "internal": "blade500",
+      "label": "500",
+      "grade": "seen"
+    },
+    {
+      "hash": "7c0d5fbd",
+      "internal": "speeder700gt",
+      "label": "700 GT",
+      "grade": "seen"
+    },
+    {
+      "hash": "28eab80f",
+      "internal": "drafter",
+      "label": "8F Drafter",
+      "grade": "named"
+    },
+    {
+      "hash": "32e37f93",
+      "internal": "airgator",
+      "label": "AIRGATOR AIRBOAT 09",
+      "grade": "named"
+    },
+    {
+      "hash": "2189d250",
+      "internal": "apc",
+      "label": "APC",
+      "grade": "named"
+    },
+    {
+      "hash": "b8e2ae18",
+      "internal": "zion2",
+      "label": "APOC",
+      "grade": "seen"
+    },
+    {
+      "hash": "4339cd69",
+      "internal": "tribike",
+      "label": "Aerobike",
+      "grade": "named"
+    },
+    {
+      "hash": "4c80eb0e",
+      "internal": "airbus",
+      "label": "Airport Bus",
+      "grade": "named"
+    },
+    {
+      "hash": "5d0aac8f",
+      "internal": "airtug",
+      "label": "Airtug",
+      "grade": "seen"
+    },
+    {
+      "hash": "8777ee43",
+      "internal": "akane",
+      "label": "Akane",
+      "grade": "seen"
+    },
+    {
+      "hash": "fdaebf27",
+      "internal": "aleutian",
+      "label": "Aleutian",
+      "grade": "named"
+    },
+    {
+      "hash": "e8ee6ce3",
+      "internal": "allander",
+      "label": "Allander",
+      "grade": "seen"
+    },
+    {
+      "hash": "2d6d913b",
+      "internal": "alvinov1",
+      "label": "Alvino V1",
+      "grade": "seen"
+    },
+    {
+      "hash": "45d56ada",
+      "internal": "ambulance",
+      "label": "Ambulance",
+      "grade": "seen"
+    },
+    {
+      "hash": "d09e6bcd",
+      "internal": "ambulance2",
+      "label": "Ambulance",
+      "grade": "named"
+    },
+    {
+      "hash": "b98738f8",
+      "internal": "animus",
+      "label": "Animus",
+      "grade": "seen"
+    },
+    {
+      "hash": "afca1a4f",
+      "internal": "aphid",
+      "label": "Aphid",
+      "grade": "named"
+    },
+    {
+      "hash": "d3d366b1",
+      "internal": "asterope2",
+      "label": "Asterope GZ",
+      "grade": "seen"
+    },
+    {
+      "hash": "258c9364",
+      "internal": "astron",
+      "label": "Astron",
+      "grade": "seen"
+    },
+    {
+      "hash": "81e38f7f",
+      "internal": "avarus",
+      "label": "Avarus",
+      "grade": "seen"
+    },
+    {
+      "hash": "b66ead61",
+      "internal": "azure",
+      "label": "Azure",
+      "grade": "named"
+    },
+    {
+      "hash": "43779c54",
+      "internal": "bmx",
+      "label": "BMX",
+      "grade": "seen"
+    },
+    {
+      "hash": "270b486f",
+      "internal": "bombora",
+      "label": "BOMBORA S23 CCS",
+      "grade": "named"
+    },
+    {
+      "hash": "8e6971d3",
+      "internal": "jet2",
+      "label": "BOTTCHER 015A",
+      "grade": "seen"
+    },
+    {
+      "hash": "9d0450ca",
+      "internal": "maverick",
+      "label": "BUCKINGHAM MAVERICK",
+      "grade": "seen"
+    },
+    {
+      "hash": "08852855",
+      "internal": "baller2",
+      "label": "Baller",
+      "grade": "seen"
+    },
+    {
+      "hash": "c1e908d2",
+      "internal": "banshee",
+      "label": "Banshee",
+      "grade": "seen"
+    },
+    {
+      "hash": "32b91ae8",
+      "internal": "biff",
+      "label": "Biff",
+      "grade": "named"
+    },
+    {
+      "hash": "fefd644f",
+      "internal": "bison",
+      "label": "Bison",
+      "grade": "seen"
+    },
+    {
+      "hash": "17b17bf8",
+      "internal": "bison1800",
+      "label": "Bison 1800",
+      "grade": "seen"
+    },
+    {
+      "hash": "50a8bee2",
+      "internal": "bison3800",
+      "label": "Bison 3800",
+      "grade": "seen"
+    },
+    {
+      "hash": "194c4397",
+      "internal": "blast",
+      "label": "Blast",
+      "grade": "seen"
+    },
+    {
+      "hash": "ff2cd77b",
+      "internal": "bogan",
+      "label": "Bogan",
+      "grade": "seen"
+    },
+    {
+      "hash": "b16e0de6",
+      "internal": "",
+      "label": "Boomazoom",
+      "grade": "seen"
+    },
+    {
+      "hash": "898eccea",
+      "internal": "boxville",
+      "label": "Boxville",
+      "grade": "seen"
+    },
+    {
+      "hash": "5a9ec131",
+      "internal": "brigade",
+      "label": "Brigade",
+      "grade": "seen"
+    },
+    {
+      "hash": "7074f39d",
+      "internal": "bulldozer",
+      "label": "Bulldozer",
+      "grade": "named"
+    },
+    {
+      "hash": "ac0ebe9c",
+      "internal": "bus2_frag",
+      "label": "Bus",
+      "grade": "named"
+    },
+    {
+      "hash": "f57463bb",
+      "internal": "bus2",
+      "label": "Bus",
+      "grade": "named"
+    },
+    {
+      "hash": "2f03547b",
+      "internal": "buzzard",
+      "label": "Buzzard",
+      "grade": "named"
+    },
+    {
+      "hash": "2a083060",
+      "internal": "lasso",
+      "label": "CALDER YAKURUNA (one of these two vehicle models)",
+      "grade": "seen"
+    },
+    {
+      "hash": "c50e1fdc",
+      "internal": "yakuruna",
+      "label": "CALDER YAKURUNA (one of these two vehicle models)",
+      "grade": "seen"
+    },
+    {
+      "hash": "5e2e6cb6",
+      "internal": "crane",
+      "label": "CR5013",
+      "grade": "named"
+    },
+    {
+      "hash": "e593f7e3",
+      "internal": "kayak",
+      "label": "CREST KAYAK",
+      "grade": "seen"
+    },
+    {
+      "hash": "44623884",
+      "internal": "caddy",
+      "label": "Caddy",
+      "grade": "seen"
+    },
+    {
+      "hash": "6c2bb75f",
+      "internal": "calder",
+      "label": "Calder",
+      "grade": "named"
+    },
+    {
+      "hash": "f3a5f200",
+      "internal": "caracara4x4",
+      "label": "Caracara 4x4",
+      "grade": "seen"
+    },
+    {
+      "hash": "00abb0c0",
+      "internal": "carbonrs",
+      "label": "Carbon RS",
+      "grade": "named"
+    },
+    {
+      "hash": "7b8ab45f",
+      "internal": "carbonizzare",
+      "label": "Carbonizzare",
+      "grade": "seen"
+    },
+    {
+      "hash": "fcfcb68b",
+      "internal": "cargobob",
+      "label": "Cargobob",
+      "grade": "seen"
+    },
+    {
+      "hash": "c29f8f4e",
+      "internal": "cavalcade3",
+      "label": "Cavalcade XL",
+      "grade": "seen"
+    },
+    {
+      "hash": "69f61675",
+      "internal": "clarion",
+      "label": "Clarion",
+      "grade": "seen"
+    },
+    {
+      "hash": "440851d8",
+      "internal": "comet7",
+      "label": "Comet S2",
+      "grade": "seen"
+    },
+    {
+      "hash": "3d961290",
+      "internal": "dinghy",
+      "label": "Como",
+      "grade": "seen"
+    },
+    {
+      "hash": "28b67aca",
+      "internal": "contender",
+      "label": "Contender",
+      "grade": "seen"
+    },
+    {
+      "hash": "067bc037",
+      "internal": "coquette",
+      "label": "Coquette",
+      "grade": "seen"
+    },
+    {
+      "hash": "98f65a5e",
+      "internal": "coquette4",
+      "label": "Coquette D10",
+      "grade": "seen"
+    },
+    {
+      "hash": "aae49679",
+      "internal": "crake",
+      "label": "Crake",
+      "grade": "named"
+    },
+    {
+      "hash": "68874308",
+      "internal": "cretacean",
+      "label": "Cretacean",
+      "grade": "named"
+    },
+    {
+      "hash": "1aba13b5",
+      "internal": "cruiser",
+      "label": "Cruiser",
+      "grade": "seen"
+    },
+    {
+      "hash": "20898aff",
+      "internal": "crusher",
+      "label": "Crusher",
+      "grade": "named"
+    },
+    {
+      "hash": "68a5d1ef",
+      "internal": "cypher",
+      "label": "Cypher",
+      "grade": "seen"
+    },
+    {
+      "hash": "02e19879",
+      "internal": "tiptruck",
+      "label": "D7700",
+      "grade": "named"
+    },
+    {
+      "hash": "16186345",
+      "internal": "chavosxs",
+      "label": "DINKA CHAVOS XS",
+      "grade": "seen"
+    },
+    {
+      "hash": "c9c60901",
+      "internal": "dzy200",
+      "label": "DZY 200",
+      "grade": "named"
+    },
+    {
+      "hash": "635d0e90",
+      "internal": "dzy80",
+      "label": "DZY 80",
+      "grade": "named"
+    },
+    {
+      "hash": "84718d34",
+      "internal": "coach",
+      "label": "Dashound",
+      "grade": "seen"
+    },
+    {
+      "hash": "50f2d941",
+      "internal": "dibnah",
+      "label": "Dibnah",
+      "grade": "named"
+    },
+    {
+      "hash": "04ce68ac",
+      "internal": "dominator",
+      "label": "Dominator",
+      "grade": "seen"
+    },
+    {
+      "hash": "196f9418",
+      "internal": "dominator7",
+      "label": "Dominator ASP",
+      "grade": "named"
+    },
+    {
+      "hash": "e5b3aca1",
+      "internal": "dominator9",
+      "label": "Dominator GT",
+      "grade": "seen"
+    },
+    {
+      "hash": "d2389392",
+      "internal": "dorado",
+      "label": "Dorado",
+      "grade": "seen"
+    },
+    {
+      "hash": "9c669788",
+      "internal": "double",
+      "label": "Double-T",
+      "grade": "named"
+    },
+    {
+      "hash": "462fe277",
+      "internal": "dubsta",
+      "label": "Dubsta",
+      "grade": "seen"
+    },
+    {
+      "hash": "810369e2",
+      "internal": "dump",
+      "label": "Dump",
+      "grade": "named"
+    },
+    {
+      "hash": "39d6779e",
+      "internal": "duster",
+      "label": "Duster",
+      "grade": "named"
+    },
+    {
+      "hash": "4ee74355",
+      "internal": "emerus",
+      "label": "Emerus",
+      "grade": "named"
+    },
+    {
+      "hash": "7324e3d9",
+      "internal": "erode",
+      "label": "Erode",
+      "grade": "seen"
+    },
+    {
+      "hash": "794cb30c",
+      "internal": "esskey",
+      "label": "Esskey",
+      "grade": "named"
+    },
+    {
+      "hash": "015e402d",
+      "internal": "eboost",
+      "label": "FAN-E",
+      "grade": "seen"
+    },
+    {
+      "hash": "25676eaf",
+      "internal": "fcr",
+      "label": "FCR 1000",
+      "grade": "named"
+    },
+    {
+      "hash": "e43c11e5",
+      "internal": "fr36",
+      "label": "FR36",
+      "grade": "named"
+    },
+    {
+      "hash": "0273c534",
+      "internal": "flatdeck",
+      "label": "Flatdeck",
+      "grade": "named"
+    },
+    {
+      "hash": "255fc509",
+      "internal": "fortune",
+      "label": "Fortune",
+      "grade": "named"
+    },
+    {
+      "hash": "3944d5a0",
+      "internal": "furia",
+      "label": "Furia",
+      "grade": "seen"
+    },
+    {
+      "hash": "cc8a305c",
+      "internal": "baller8",
+      "label": "GALLIVANTER BALLER ST-D",
+      "grade": "seen"
+    },
+    {
+      "hash": "f0e46aee",
+      "internal": "coastguard",
+      "label": "Garda",
+      "grade": "seen"
+    },
+    {
+      "hash": "734c5e50",
+      "internal": "gauntlet4",
+      "label": "Gauntlet Hellfire",
+      "grade": "seen"
+    },
+    {
+      "hash": "9628879c",
+      "internal": "granger",
+      "label": "Granger",
+      "grade": "seen"
+    },
+    {
+      "hash": "1677cbb9",
+      "internal": "granger3600lx",
+      "label": "Granger 3600LX",
+      "grade": "seen"
+    },
+    {
+      "hash": "d7c7b446",
+      "internal": "gresleyxt",
+      "label": "Gresley XT",
+      "grade": "named"
+    },
+    {
+      "hash": "edb3aebd",
+      "internal": "greta",
+      "label": "Greta",
+      "grade": "seen"
+    },
+    {
+      "hash": "4dc079d7",
+      "internal": "growler",
+      "label": "Growler",
+      "grade": "named"
+    },
+    {
+      "hash": "70cb15b3",
+      "internal": "guardiantx2",
+      "label": "Guardian TX2",
+      "grade": "named"
+    },
+    {
+      "hash": "5a82f9ae",
+      "internal": "hauler",
+      "label": "Hauler",
+      "grade": "seen"
+    },
+    {
+      "hash": "4912da6a",
+      "internal": "hemming",
+      "label": "Hemming",
+      "grade": "seen"
+    },
+    {
+      "hash": "34dd8aa1",
+      "internal": "intruder",
+      "label": "Intruder",
+      "grade": "seen"
+    },
+    {
+      "hash": "2954a08a",
+      "internal": "iota",
+      "label": "Iota",
+      "grade": "named"
+    },
+    {
+      "hash": "bb78956a",
+      "internal": "italirsx",
+      "label": "Itali RSX",
+      "grade": "seen"
+    },
+    {
+      "hash": "1b8165d3",
+      "internal": "jubilee",
+      "label": "Jubilee",
+      "grade": "seen"
+    },
+    {
+      "hash": "f38c4245",
+      "internal": "jugular",
+      "label": "Jugular",
+      "grade": "seen"
+    },
+    {
+      "hash": "f8c2e0e7",
+      "internal": "kamacho",
+      "label": "Kamacho",
+      "grade": "named"
+    },
+    {
+      "hash": "070da056",
+      "internal": "wymankitcar",
+      "label": "Kit Car",
+      "grade": "named"
+    },
+    {
+      "hash": "928c8bbc",
+      "internal": "skivvy",
+      "label": "L20S",
+      "grade": "named"
+    },
+    {
+      "hash": "ba1a380d",
+      "internal": "",
+      "label": "L35P",
+      "grade": "seen"
+    },
+    {
+      "hash": "ce0b9f22",
+      "internal": "landstalker2",
+      "label": "Landstalker XL",
+      "grade": "seen"
+    },
+    {
+      "hash": "26321e67",
+      "internal": "lectro",
+      "label": "Lectro",
+      "grade": "named"
+    },
+    {
+      "hash": "58e49664",
+      "internal": "forklift",
+      "label": "Lifta",
+      "grade": "named"
+    },
+    {
+      "hash": "4ec25b53",
+      "internal": "lombike",
+      "label": "Lombike",
+      "grade": "seen"
+    },
+    {
+      "hash": "57a536c6",
+      "internal": "lowline",
+      "label": "Lowline",
+      "grade": "seen"
+    },
+    {
+      "hash": "ca495705",
+      "internal": "dodo",
+      "label": "MAMMOTH DODO",
+      "grade": "seen"
+    },
+    {
+      "hash": "9c46d824",
+      "internal": "mb210",
+      "label": "MB2-10",
+      "grade": "seen"
+    },
+    {
+      "hash": "8c0b8052",
+      "internal": "mallard",
+      "label": "Mallard",
+      "grade": "named"
+    },
+    {
+      "hash": "97e55d11",
+      "internal": "mammatus",
+      "label": "Mammatus",
+      "grade": "seen"
+    },
+    {
+      "hash": "a5325278",
+      "internal": "manchez",
+      "label": "Manchez",
+      "grade": "seen"
+    },
+    {
+      "hash": "c1ce1183",
+      "internal": "marquis",
+      "label": "Marquis",
+      "grade": "named"
+    },
+    {
+      "hash": "49863e9c",
+      "internal": "marshall",
+      "label": "Marshall",
+      "grade": "named"
+    },
+    {
+      "hash": "36848602",
+      "internal": "mesa",
+      "label": "Mesa",
+      "grade": "named"
+    },
+    {
+      "hash": "e1b7c320",
+      "internal": "montagne",
+      "label": "Montagne",
+      "grade": "seen"
+    },
+    {
+      "hash": "4e393796",
+      "internal": "montagnepu",
+      "label": "Montagne Pickup",
+      "grade": "named"
+    },
+    {
+      "hash": "16c43d15",
+      "internal": "montagnexl",
+      "label": "Montagne XL",
+      "grade": "seen"
+    },
+    {
+      "hash": "35ed670b",
+      "internal": "mule",
+      "label": "Mule",
+      "grade": "named"
+    },
+    {
+      "hash": "91ca96ee",
+      "internal": "neon",
+      "label": "Neon",
+      "grade": "seen"
+    },
+    {
+      "hash": "8c308d16",
+      "internal": "nepa",
+      "label": "Nepa",
+      "grade": "seen"
+    },
+    {
+      "hash": "4b70d427",
+      "internal": "nightblade2",
+      "label": "Nightblade",
+      "grade": "seen"
+    },
+    {
+      "hash": "a91f52d1",
+      "internal": "nimbe",
+      "label": "Nimbe",
+      "grade": "seen"
+    },
+    {
+      "hash": "b2cf7250",
+      "internal": "nimbus",
+      "label": "Nimbus",
+      "grade": "named"
+    },
+    {
+      "hash": "185e2ff3",
+      "internal": "outlaw",
+      "label": "Outlaw",
+      "grade": "named"
+    },
+    {
+      "hash": "b39b0ae6",
+      "internal": "lazer",
+      "label": "P-996 LAZER",
+      "grade": "seen"
+    },
+    {
+      "hash": "20fe4623",
+      "internal": "pmp700",
+      "label": "PMP 700",
+      "grade": "named"
+    },
+    {
+      "hash": "21eee87d",
+      "internal": "packer",
+      "label": "Packer",
+      "grade": "named"
+    },
+    {
+      "hash": "e550775b",
+      "internal": "paragon",
+      "label": "Paragon",
+      "grade": "seen"
+    },
+    {
+      "hash": "e9805550",
+      "internal": "penumbra",
+      "label": "Penumbra",
+      "grade": "seen"
+    },
+    {
+      "hash": "1517d4d9",
+      "internal": "polmav",
+      "label": "Police Maverick",
+      "grade": "named"
+    },
+    {
+      "hash": "b822a1aa",
+      "internal": "riot",
+      "label": "Police Riot",
+      "grade": "seen"
+    },
+    {
+      "hash": "220b7718",
+      "internal": "pontoon",
+      "label": "Pontoon",
+      "grade": "named"
+    },
+    {
+      "hash": "bb6b404f",
+      "internal": "primo",
+      "label": "Primo",
+      "grade": "named"
+    },
+    {
+      "hash": "0535315e",
+      "internal": "pulsebike",
+      "label": "Pulsebike",
+      "grade": "named"
+    },
+    {
+      "hash": "65bca221",
+      "internal": "firetruk2",
+      "label": "Pumper",
+      "grade": "named"
+    },
+    {
+      "hash": "f219af13",
+      "internal": "rhode",
+      "label": "RUGGER RHODE",
+      "grade": "seen"
+    },
+    {
+      "hash": "8a7c7ac3",
+      "internal": "ragno",
+      "label": "Ragno",
+      "grade": "seen"
+    },
+    {
+      "hash": "a4d99b7d",
+      "internal": "raiden",
+      "label": "Raiden",
+      "grade": "seen"
+    },
+    {
+      "hash": "d77e5276",
+      "internal": "reblagts",
+      "label": "Rebla GTS",
+      "grade": "seen"
+    },
+    {
+      "hash": "39dd8bb8",
+      "internal": "reclaimer",
+      "label": "Reclaimer",
+      "grade": "seen"
+    },
+    {
+      "hash": "2ea68690",
+      "internal": "rhino",
+      "label": "Rhino Tank",
+      "grade": "named"
+    },
+    {
+      "hash": "a4a4e453",
+      "internal": "riata",
+      "label": "Riata",
+      "grade": "seen"
+    },
+    {
+      "hash": "45990315",
+      "internal": "ridgway",
+      "label": "Ridgway",
+      "grade": "named"
+    },
+    {
+      "hash": "cd935ef9",
+      "internal": "ripley",
+      "label": "Ripley",
+      "grade": "named"
+    },
+    {
+      "hash": "9a5b1dcc",
+      "internal": "rubble",
+      "label": "Rubble",
+      "grade": "named"
+    },
+    {
+      "hash": "4543b74d",
+      "internal": "rumpo",
+      "label": "Rumpo",
+      "grade": "seen"
+    },
+    {
+      "hash": "4e4efe36",
+      "internal": "sfb1000",
+      "label": "SFB 1000",
+      "grade": "seen"
+    },
+    {
+      "hash": "2ef89e46",
+      "internal": "sanchez",
+      "label": "Sanchez",
+      "grade": "seen"
+    },
+    {
+      "hash": "ddc0337e",
+      "internal": "sandking_4dr",
+      "label": "Sandking XL",
+      "grade": "seen"
+    },
+    {
+      "hash": "5255a737",
+      "internal": "sandkingxt",
+      "label": "Sandking XT",
+      "grade": "named"
+    },
+    {
+      "hash": "cff986eb",
+      "internal": "schafters",
+      "label": "Schafter S",
+      "grade": "seen"
+    },
+    {
+      "hash": "a774b5a6",
+      "internal": "schafter3",
+      "label": "Schafter V12",
+      "grade": "seen"
+    },
+    {
+      "hash": "34cfa6fa",
+      "internal": "schutzen",
+      "label": "Schutzen",
+      "grade": "seen"
+    },
+    {
+      "hash": "f4e1aa15",
+      "internal": "scorcher",
+      "label": "Scorcher",
+      "grade": "seen"
+    },
+    {
+      "hash": "65ec9656",
+      "internal": "seaenchantress",
+      "label": "Sea Enchantress",
+      "grade": "named"
+    },
+    {
+      "hash": "d4ae63d9",
+      "internal": "seasparrow",
+      "label": "Sea Sparrow",
+      "grade": "seen"
+    },
+    {
+      "hash": "9a0dc77f",
+      "internal": "seacab",
+      "label": "Seacab",
+      "grade": "named"
+    },
+    {
+      "hash": "c2974024",
+      "internal": "seashark",
+      "label": "Seashark",
+      "grade": "named"
+    },
+    {
+      "hash": "e36b87a2",
+      "internal": "sedna",
+      "label": "Sedna",
+      "grade": "named"
+    },
+    {
+      "hash": "b79c1bf5",
+      "internal": "shamal",
+      "label": "Shamal",
+      "grade": "named"
+    },
+    {
+      "hash": "5f677ec0",
+      "internal": "shasa",
+      "label": "Shasa",
+      "grade": "seen"
+    },
+    {
+      "hash": "ae679517",
+      "internal": "shifter",
+      "label": "Shifter",
+      "grade": "seen"
+    },
+    {
+      "hash": "875550ce",
+      "internal": "shuttle",
+      "label": "Shuttle",
+      "grade": "named"
+    },
+    {
+      "hash": "ed7eada4",
+      "internal": "minivan",
+      "label": "Sojourn",
+      "grade": "seen"
+    },
+    {
+      "hash": "0aaa8b43",
+      "internal": "sovereign107",
+      "label": "Sovereign 107",
+      "grade": "seen"
+    },
+    {
+      "hash": "cfb3870c",
+      "internal": "speedo",
+      "label": "Speedo",
+      "grade": "seen"
+    },
+    {
+      "hash": "5f1cde43",
+      "internal": "spritz",
+      "label": "Spritz",
+      "grade": "named"
+    },
+    {
+      "hash": "17df5ec2",
+      "internal": "squalo",
+      "label": "Squalo",
+      "grade": "seen"
+    },
+    {
+      "hash": "33f2dea5",
+      "internal": "stanierg2",
+      "label": "Stanier G2",
+      "grade": "seen"
+    },
+    {
+      "hash": "e5ba6858",
+      "internal": "blazer4",
+      "label": "Street Blazer",
+      "grade": "named"
+    },
+    {
+      "hash": "3adb9758",
+      "internal": "sugoi",
+      "label": "Sugoi",
+      "grade": "seen"
+    },
+    {
+      "hash": "39da2754",
+      "internal": "sultan",
+      "label": "Sultan",
+      "grade": "seen"
+    },
+    {
+      "hash": "ebc24df2",
+      "internal": "swift",
+      "label": "Swift",
+      "grade": "named"
+    },
+    {
+      "hash": "5dbbf4ba",
+      "internal": "telehandler",
+      "label": "TH42 Telehandler",
+      "grade": "named"
+    },
+    {
+      "hash": "744ca80d",
+      "internal": "taco",
+      "label": "Taco Van",
+      "grade": "named"
+    },
+    {
+      "hash": "b5d306a4",
+      "internal": "tailgater2",
+      "label": "Tailgater S",
+      "grade": "seen"
+    },
+    {
+      "hash": "bdfea41a",
+      "internal": "tao",
+      "label": "Tao",
+      "grade": "named"
+    },
+    {
+      "hash": "1044926f",
+      "internal": "tempesta",
+      "label": "Tempesta",
+      "grade": "seen"
+    },
+    {
+      "hash": "3e3d1f59",
+      "internal": "thrax",
+      "label": "Thrax",
+      "grade": "seen"
+    },
+    {
+      "hash": "aa8e730d",
+      "internal": "torlan",
+      "label": "Torlan",
+      "grade": "named"
+    },
+    {
+      "hash": "ba5334ac",
+      "internal": "toros",
+      "label": "Toros",
+      "grade": "seen"
+    },
+    {
+      "hash": "56cdee7d",
+      "internal": "vstr",
+      "label": "V-STR",
+      "grade": "seen"
+    },
+    {
+      "hash": "a09e15fd",
+      "internal": "valkyrie",
+      "label": "Valkyrie",
+      "grade": "named"
+    },
+    {
+      "hash": "a42fc3a5",
+      "internal": "vectre",
+      "label": "Vectre",
+      "grade": "seen"
+    },
+    {
+      "hash": "11cbc051",
+      "internal": "verus",
+      "label": "Verus",
+      "grade": "named"
+    },
+    {
+      "hash": "1635c007",
+      "internal": "vigero3",
+      "label": "Vigero ZX Convertible",
+      "grade": "named"
+    },
+    {
+      "hash": "78529595",
+      "internal": "vitello",
+      "label": "Vitello",
+      "grade": "seen"
+    },
+    {
+      "hash": "ae2cc02a",
+      "internal": "vivanite",
+      "label": "Vivanite",
+      "grade": "seen"
+    },
+    {
+      "hash": "920016f1",
+      "internal": "volatus",
+      "label": "Volatus",
+      "grade": "named"
+    },
+    {
+      "hash": "8e08ec82",
+      "internal": "wastelander",
+      "label": "Wastelander",
+      "grade": "named"
+    },
+    {
+      "hash": "737daec2",
+      "internal": "willard",
+      "label": "Willard",
+      "grade": "named"
+    },
+    {
+      "hash": "8cf5cae1",
+      "internal": "windsor2",
+      "label": "Windsor Drop",
+      "grade": "named"
+    },
+    {
+      "hash": "47bbcf2e",
+      "internal": "xls",
+      "label": "XLS",
+      "grade": "seen"
+    },
+    {
+      "hash": "8ef5e388",
+      "internal": "yosemite1500",
+      "label": "Yosemite 1500",
+      "grade": "seen"
+    },
+    {
+      "hash": "de05fb87",
+      "internal": "zombieb",
+      "label": "Zombie Bobber",
+      "grade": "named"
+    },
+    {
+      "hash": "d757d97d",
+      "internal": "zorrusso",
+      "label": "Zorrusso",
+      "grade": "seen"
+    },
+    {
+      "hash": "0bee388d",
+      "internal": "digger",
+      "label": "B3000 Excavator",
+      "grade": "named"
+    },
+    {
+      "hash": "375e35b9",
+      "internal": "furrowtc2350",
+      "label": "Furrow TC 2350",
+      "grade": "named"
+    },
+    {
+      "hash": "8332a49a",
+      "internal": "lurepredator",
+      "label": "L35P",
+      "grade": "named"
+    },
+    {
+      "hash": "a9cd7aa5",
+      "internal": "mobilityscooter",
+      "label": "Boomazoom",
+      "grade": "named"
+    },
+    {
+      "hash": "be819c63",
+      "internal": "rentalbus",
+      "label": "Rental Bus",
+      "grade": "named"
+    },
+    {
+      "hash": "2a54c47d",
+      "internal": "supervolito",
+      "label": "SuperVolito",
+      "grade": "named"
+    },
+    {
+      "hash": "12516aec",
+      "internal": "swamp",
+      "label": "Swamp Blaster",
+      "grade": "named"
+    },
+    {
+      "hash": "59b35f0c",
+      "internal": "transgressor",
+      "label": "'67 Transgressor",
+      "grade": "named"
+    }
+  ]
+}

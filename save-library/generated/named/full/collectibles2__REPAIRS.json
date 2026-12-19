@@ -1,0 +1,13 @@
+{
+  "source": "engine/collectibles2.py REPAIRS",
+  "count": 7,
+  "data": [
+    "card_items",
+    "wyman_shells",
+    "hideout_watches",
+    "cards_back",
+    "magazine_styles_unlock",
+    "magazine_styles_back",
+    "murals_1010"
+  ]
+}

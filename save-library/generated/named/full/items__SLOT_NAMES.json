@@ -1,0 +1,16 @@
+{
+  "source": "engine/items.py SLOT_NAMES",
+  "count": 10,
+  "data": {
+    "68146fbf": "hair style",
+    "c428c925": "hair colour",
+    "d1845892": "make-up",
+    "908ce235": "nail polish",
+    "6d815602": "toenail polish",
+    "6c67c3c3": "grillz",
+    "1eeeb258": "facial hair",
+    "104ddb0a": "facial hair colour",
+    "da736954": "body hair",
+    "1e13e02c": "tattoos"
+  }
+}

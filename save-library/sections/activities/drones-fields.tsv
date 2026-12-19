@@ -1,0 +1,171 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+activities/top-fun-drones		Ambrosia	Attempts	0x3cd82f9f	ambrosia	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Ambrosia	Attempts	0x3cd82f9f	ambrosia	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Ambrosia	Attempts	0x3cd82f9f	ambrosia	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Ambrosia	Best time	0x3cd82f9f	ambrosia	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Ambrosia	Best time	0x3cd82f9f	ambrosia	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Ambrosia	Best time	0x3cd82f9f	ambrosia	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Ambrosia	Counter	0x3cd82f9f	ambrosia	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Ambrosia	Found	0x3cd82f9f	ambrosia	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Ambrosia	Route result	0x3cd82f9f	ambrosia	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Ambrosia	Route result	0x3cd82f9f	ambrosia	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Ambrosia	Route result	0x3cd82f9f	ambrosia	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Ambrosia	Venue best	0x3cd82f9f	ambrosia	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Balsero	Attempts	0x51c2e05b	balsero	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Balsero	Attempts	0x51c2e05b	balsero	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Balsero	Attempts	0x51c2e05b	balsero	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Balsero	Best time	0x51c2e05b	balsero	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Balsero	Best time	0x51c2e05b	balsero	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Balsero	Best time	0x51c2e05b	balsero	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Balsero	Counter	0x51c2e05b	balsero	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Balsero	Found	0x51c2e05b	balsero	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Balsero	Route result	0x51c2e05b	balsero	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Balsero	Route result	0x51c2e05b	balsero	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Balsero	Route result	0x51c2e05b	balsero	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Balsero	Venue best	0x51c2e05b	balsero	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Attempts	0xb9685140	buckskinswamp	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Attempts	0xb9685140	buckskinswamp	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Attempts	0xb9685140	buckskinswamp	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Best time	0xb9685140	buckskinswamp	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Best time	0xb9685140	buckskinswamp	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Best time	0xb9685140	buckskinswamp	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Counter	0xb9685140	buckskinswamp	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Found	0xb9685140	buckskinswamp	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Route result	0xb9685140	buckskinswamp	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Route result	0xb9685140	buckskinswamp	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Route result	0xb9685140	buckskinswamp	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Buckskin Swamp	Venue best	0xb9685140	buckskinswamp	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Capri	Attempts	0xdeb3e8b0	capri	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Capri	Attempts	0xdeb3e8b0	capri	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Capri	Attempts	0xdeb3e8b0	capri	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Capri	Best time	0xdeb3e8b0	capri	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Capri	Best time	0xdeb3e8b0	capri	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Capri	Best time	0xdeb3e8b0	capri	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Capri	Counter	0xdeb3e8b0	capri	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Capri	Found	0xdeb3e8b0	capri	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Capri	Route result	0xdeb3e8b0	capri	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Capri	Route result	0xdeb3e8b0	capri	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Capri	Route result	0xdeb3e8b0	capri	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Capri	Venue best	0xdeb3e8b0	capri	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Dalton Island	Attempts	0xbacbf749	daltonisland	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Dalton Island	Attempts	0xbacbf749	daltonisland	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Dalton Island	Attempts	0xbacbf749	daltonisland	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Dalton Island	Best time	0xbacbf749	daltonisland	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Dalton Island	Best time	0xbacbf749	daltonisland	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Dalton Island	Best time	0xbacbf749	daltonisland	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Dalton Island	Counter	0xbacbf749	daltonisland	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Dalton Island	Found	0xbacbf749	daltonisland	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Dalton Island	Route result	0xbacbf749	daltonisland	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Dalton Island	Route result	0xbacbf749	daltonisland	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Dalton Island	Route result	0xbacbf749	daltonisland	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Dalton Island	Venue best	0xbacbf749	daltonisland	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Downtown	Attempts	0x1fc6d6c0	downtown	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Downtown	Attempts	0x1fc6d6c0	downtown	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Downtown	Attempts	0x1fc6d6c0	downtown	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Downtown	Best time	0x1fc6d6c0	downtown	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Downtown	Best time	0x1fc6d6c0	downtown	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Downtown	Best time	0x1fc6d6c0	downtown	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Downtown	Counter	0x1fc6d6c0	downtown	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Downtown	Found	0x1fc6d6c0	downtown	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Downtown	Route result	0x1fc6d6c0	downtown	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Downtown	Route result	0x1fc6d6c0	downtown	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Downtown	Route result	0x1fc6d6c0	downtown	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Downtown	Venue best	0x1fc6d6c0	downtown	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Draper Island	Attempts	0x085bcaec	draperisland	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Draper Island	Attempts	0x085bcaec	draperisland	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Draper Island	Attempts	0x085bcaec	draperisland	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Draper Island	Best time	0x085bcaec	draperisland	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Draper Island	Best time	0x085bcaec	draperisland	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Draper Island	Best time	0x085bcaec	draperisland	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Draper Island	Counter	0x085bcaec	draperisland	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Draper Island	Found	0x085bcaec	draperisland	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Draper Island	Route result	0x085bcaec	draperisland	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Draper Island	Route result	0x085bcaec	draperisland	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Draper Island	Route result	0x085bcaec	draperisland	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Draper Island	Venue best	0x085bcaec	draperisland	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Hamlet	Attempts	0x46fd1bd8	hamlet	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Hamlet	Attempts	0x46fd1bd8	hamlet	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Hamlet	Attempts	0x46fd1bd8	hamlet	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Hamlet	Best time	0x46fd1bd8	hamlet	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Hamlet	Best time	0x46fd1bd8	hamlet	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Hamlet	Best time	0x46fd1bd8	hamlet	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Hamlet	Counter	0x46fd1bd8	hamlet	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Hamlet	Found	0x46fd1bd8	hamlet	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Hamlet	Route result	0x46fd1bd8	hamlet	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Hamlet	Route result	0x46fd1bd8	hamlet	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Hamlet	Route result	0x46fd1bd8	hamlet	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Hamlet	Venue best	0x46fd1bd8	hamlet	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Millport	Attempts	0x174fba75	millport	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Millport	Attempts	0x174fba75	millport	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Millport	Attempts	0x174fba75	millport	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Millport	Best time	0x174fba75	millport	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Millport	Best time	0x174fba75	millport	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Millport	Best time	0x174fba75	millport	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Millport	Counter	0x174fba75	millport	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Millport	Found	0x174fba75	millport	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Millport	Route result	0x174fba75	millport	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Millport	Route result	0x174fba75	millport	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Millport	Route result	0x174fba75	millport	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Millport	Venue best	0x174fba75	millport	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Attempts	0x7ac3c89b	moreausawmill	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Attempts	0x7ac3c89b	moreausawmill	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Attempts	0x7ac3c89b	moreausawmill	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Best time	0x7ac3c89b	moreausawmill	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Best time	0x7ac3c89b	moreausawmill	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Best time	0x7ac3c89b	moreausawmill	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Counter	0x7ac3c89b	moreausawmill	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Found	0x7ac3c89b	moreausawmill	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Route result	0x7ac3c89b	moreausawmill	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Route result	0x7ac3c89b	moreausawmill	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Route result	0x7ac3c89b	moreausawmill	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Moreau Sawmill	Venue best	0x7ac3c89b	moreausawmill	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Attempts	0x6f6a1339	portgellhorn	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Attempts	0x6f6a1339	portgellhorn	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Attempts	0x6f6a1339	portgellhorn	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Best time	0x6f6a1339	portgellhorn	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Best time	0x6f6a1339	portgellhorn	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Best time	0x6f6a1339	portgellhorn	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Counter	0x6f6a1339	portgellhorn	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Found	0x6f6a1339	portgellhorn	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Route result	0x6f6a1339	portgellhorn	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Route result	0x6f6a1339	portgellhorn	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Route result	0x6f6a1339	portgellhorn	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Port Gellhorn	Venue best	0x6f6a1339	portgellhorn	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Top Fun Drones	Venue counter	0x5b5eeffe	Total	0xa628b460	droneracesfound	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Vice Beach	Attempts	0xdb188b8a	vicebeach	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Vice Beach	Attempts	0xdb188b8a	vicebeach	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Vice Beach	Attempts	0xdb188b8a	vicebeach	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Vice Beach	Best time	0xdb188b8a	vicebeach	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Vice Beach	Best time	0xdb188b8a	vicebeach	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Vice Beach	Best time	0xdb188b8a	vicebeach	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Vice Beach	Counter	0xdb188b8a	vicebeach	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Vice Beach	Found	0xdb188b8a	vicebeach	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Vice Beach	Route result	0xdb188b8a	vicebeach	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Vice Beach	Route result	0xdb188b8a	vicebeach	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Vice Beach	Route result	0xdb188b8a	vicebeach	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Vice Beach	Venue best	0xdb188b8a	vicebeach	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Waning Sands	Attempts	0x928f6272	waningsands	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Waning Sands	Attempts	0x928f6272	waningsands	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Waning Sands	Attempts	0x928f6272	waningsands	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Waning Sands	Best time	0x928f6272	waningsands	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Waning Sands	Best time	0x928f6272	waningsands	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Waning Sands	Best time	0x928f6272	waningsands	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Waning Sands	Counter	0x928f6272	waningsands	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Waning Sands	Found	0x928f6272	waningsands	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Waning Sands	Route result	0x928f6272	waningsands	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Waning Sands	Route result	0x928f6272	waningsands	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Waning Sands	Route result	0x928f6272	waningsands	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Waning Sands	Venue best	0x928f6272	waningsands	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones		Watson Bay	Attempts	0x787e4c22	watsonbay	0x5a13ac35	attempts	0x1f0298ab	routea	int32		game_stat	Control
+activities/top-fun-drones		Watson Bay	Attempts	0x787e4c22	watsonbay	0x5a13ac35	attempts	0x739ec1e2	routec	int32		game_stat	Control
+activities/top-fun-drones		Watson Bay	Attempts	0x787e4c22	watsonbay	0x5a13ac35	attempts	0x89ecee7e	routeb	int32		game_stat	Control
+activities/top-fun-drones		Watson Bay	Best time	0x787e4c22	watsonbay	0x8a04ad88	besttime	0x1f0298ab	routea	int64	ms	game_stat	Control
+activities/top-fun-drones		Watson Bay	Best time	0x787e4c22	watsonbay	0x8a04ad88	besttime	0x739ec1e2	routec	int64	ms	game_stat	Control
+activities/top-fun-drones		Watson Bay	Best time	0x787e4c22	watsonbay	0x8a04ad88	besttime	0x89ecee7e	routeb	int64	ms	game_stat	Control
+activities/top-fun-drones		Watson Bay	Counter	0x787e4c22	watsonbay	0xf70a8f87	routescompleted	0x00000000		u8		game_stat	Control
+activities/top-fun-drones		Watson Bay	Found	0x787e4c22	watsonbay	0x66593d26	found	0x00000000		bool		game_stat	Control
+activities/top-fun-drones		Watson Bay	Route result	0x787e4c22	watsonbay	0x9164bfef	completionstate	0x1f0298ab	routea	u8		game_stat	Control
+activities/top-fun-drones		Watson Bay	Route result	0x787e4c22	watsonbay	0x9164bfef	completionstate	0x739ec1e2	routec	u8		game_stat	Control
+activities/top-fun-drones		Watson Bay	Route result	0x787e4c22	watsonbay	0x9164bfef	completionstate	0x89ecee7e	routeb	u8		game_stat	Control
+activities/top-fun-drones		Watson Bay	Venue best	0x787e4c22	watsonbay	0x8a04ad88	besttime	0x00000000		int64	ms	game_stat	Control
+activities/top-fun-drones | stats/completion		Top Fun Drones | Drone Time Trials Completed	Route counter | Linked counter	0x5b5eeffe	Total	0xed95c41d	droneracesroutescompleted	0x00000000		int32	count	game_stat | direct	Control

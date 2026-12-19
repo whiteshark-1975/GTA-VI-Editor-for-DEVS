@@ -1,0 +1,33 @@
+Page	Family	Hash	Name	Internal	Counters
+Additional		0xf59f9d17	Claw Hammer		
+Additional		0x573fe73a	Claw Hammer		
+Additional		0xd5b28de0	Cleaver		
+Additional		0x92b24a47	Club Hammer		
+Additional		0x4969611c	Combat Knife		
+Additional		0x0208ac5f	Golf Club		
+Additional		0x6d3c24f6	Golf Club		
+Additional		0x74fbf8d2	Golf Club		
+Additional		0x72e7b75c	Mallet		
+Additional		0x2edafb4b	Pipe		
+Additional		0x2ada4ba0	Pipe Wrench		
+Additional		0xdc972f17	Pipe Wrench		
+Additional		0xa17b7528	Survival Knife		
+Additional		0x3def9f33	Switchblade		
+Additional		0xc64cc482	Torque Wrench		
+Additional		0x6531e559	Wrench		
+Additional	launched	0x9c7767fe	Arras Bullhead	weaponspec_launched_speargun_default	weapons | standard
+Additional	launched	0x5ddf8e20	Hauners H-AT	weaponspec_launched_rpg_homing	
+Additional	melee	0xa856495a	Aluminum Bat	weaponspec_melee_bat_metal	
+Additional	melee	0x304358ed	Baton	weaponspec_melee_baton_default	weapons | standard
+Additional	melee	0x8d6185fc	Bushcraft Knife	weaponspec_melee_knife_fixed	
+Additional	melee	0xd39bacd9	Crowbar	weaponspec_melee_crowbar_01a	
+Additional	melee	0xec26da4a	Diving Knife	weaponspec_melee_knife_diver	
+Additional	melee	0xbb98e9a9	EDC Knife	weaponspec_melee_knife_edc	
+Additional	melee	0xfb1f3128	Shovel	weaponspec_melee_shovel_01a	
+Additional	melee	0x57df654f	Shovel	weaponspec_melee_shovel_02a	
+Additional	melee	0xcd41efd4	Shovel	weaponspec_melee_spade_02a	
+Additional	melee	0x027df103	Sledgehammer	weaponspec_melee_sledgehammer_01a	
+Additional	melee	0x44b3e022	Spade	weaponspec_melee_spade_01a	
+Additional	proximity	0xb6bbbe49	Proximity Mine	weaponspec_proximity_mine_default	weapons | standard
+Additional	special	0xcecd88ab	Arras Flasher	weaponspec_special_flaregun_default	weapons | standard
+Additional	special	0xf591e1d5	Coil Shocker	weaponspec_special_stungun_default	weapons | standard

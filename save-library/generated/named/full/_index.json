@@ -1,0 +1,6981 @@
+{
+  "count": 574,
+  "tables": [
+    {
+      "file": "itemcatalog__ITEMS.json",
+      "module": "itemcatalog",
+      "name": "ITEMS",
+      "count": 7045
+    },
+    {
+      "file": "gamenames__ITEMS.json",
+      "module": "gamenames",
+      "name": "ITEMS",
+      "count": 6973
+    },
+    {
+      "file": "garmentnames_i18n__ITEMS.json",
+      "module": "garmentnames_i18n",
+      "name": "ITEMS",
+      "count": 6173
+    },
+    {
+      "file": "garmentnames__LABELS.json",
+      "module": "garmentnames",
+      "name": "LABELS",
+      "count": 5722
+    },
+    {
+      "file": "garmentfamilies__VARIANTS.json",
+      "module": "garmentfamilies",
+      "name": "VARIANTS",
+      "count": 5388
+    },
+    {
+      "file": "gamelabels__QUALIFIER_LABELS.json",
+      "module": "gamelabels",
+      "name": "QUALIFIER_LABELS",
+      "count": 2843
+    },
+    {
+      "file": "statnames__QUALIFIER_NAMES.json",
+      "module": "statnames",
+      "name": "QUALIFIER_NAMES",
+      "count": 2547
+    },
+    {
+      "file": "hairdata__NAMES.json",
+      "module": "hairdata",
+      "name": "NAMES",
+      "count": 2394
+    },
+    {
+      "file": "garmentfamilies__FAMILIES.json",
+      "module": "garmentfamilies",
+      "name": "FAMILIES",
+      "count": 2373
+    },
+    {
+      "file": "textlabels__SUFFIX_TEXT.json",
+      "module": "textlabels",
+      "name": "SUFFIX_TEXT",
+      "count": 2360
+    },
+    {
+      "file": "garagemods__NAMES.json",
+      "module": "garagemods",
+      "name": "NAMES",
+      "count": 1564
+    },
+    {
+      "file": "charlooksnpc__LOOKS.json",
+      "module": "charlooksnpc",
+      "name": "LOOKS",
+      "count": 1271
+    },
+    {
+      "file": "gamewardrobeitems__NOT_OFFERED.json",
+      "module": "gamewardrobeitems",
+      "name": "NOT_OFFERED",
+      "count": 1147
+    },
+    {
+      "file": "itemnames__ITEM_NAMES.json",
+      "module": "itemnames",
+      "name": "ITEM_NAMES",
+      "count": 965
+    },
+    {
+      "file": "npcgarments__SAME_MODEL.json",
+      "module": "npcgarments",
+      "name": "SAME_MODEL",
+      "count": 930
+    },
+    {
+      "file": "fogdata__CELLS.json",
+      "module": "fogdata",
+      "name": "CELLS",
+      "count": 837
+    },
+    {
+      "file": "tattoodata__TATTOOS.json",
+      "module": "tattoodata",
+      "name": "TATTOOS",
+      "count": 772
+    },
+    {
+      "file": "textlabels__TEXT.json",
+      "module": "textlabels",
+      "name": "TEXT",
+      "count": 693
+    },
+    {
+      "file": "../../key-names-catalog.json",
+      "module": "savekeys",
+      "name": "KEY_NAMES",
+      "count": 613
+    },
+    {
+      "file": "charlooksdata__ROLES.json",
+      "module": "charlooksdata",
+      "name": "ROLES",
+      "count": 561
+    },
+    {
+      "file": "itemnames__SLOT_NAMES.json",
+      "module": "itemnames",
+      "name": "SLOT_NAMES",
+      "count": 554
+    },
+    {
+      "file": "carddata__CARDS.json",
+      "module": "carddata",
+      "name": "CARDS",
+      "count": 480
+    },
+    {
+      "file": "../outfits.json",
+      "module": "outfitdata",
+      "name": "OUTFITS",
+      "count": 443
+    },
+    {
+      "file": "garmentdata__FOUND.json",
+      "module": "garmentdata",
+      "name": "FOUND",
+      "count": 405
+    },
+    {
+      "file": "barberdata__NAMES.json",
+      "module": "barberdata",
+      "name": "NAMES",
+      "count": 397
+    },
+    {
+      "file": "gamelabels__GAME_LABELS.json",
+      "module": "gamelabels",
+      "name": "GAME_LABELS",
+      "count": 393
+    },
+    {
+      "file": "statnames__BASE_NAMES.json",
+      "module": "statnames",
+      "name": "BASE_NAMES",
+      "count": 340
+    },
+    {
+      "file": "garagedata__MODELS.json",
+      "module": "garagedata",
+      "name": "MODELS",
+      "count": 334
+    },
+    {
+      "file": "garagemods__MODS.json",
+      "module": "garagemods",
+      "name": "MODS",
+      "count": 315
+    },
+    {
+      "file": "garagepartswap__SKELETON.json",
+      "module": "garagepartswap",
+      "name": "SKELETON",
+      "count": 315
+    },
+    {
+      "file": "mm_gmods154__MODS.json",
+      "module": "mm_gmods154",
+      "name": "MODS",
+      "count": 292
+    },
+    {
+      "file": "sidemissionsdata__TASKS.json",
+      "module": "sidemissionsdata",
+      "name": "TASKS",
+      "count": 264
+    },
+    {
+      "file": "completiondata__BRIDGES_AND_KNIFE_FLIGHTS.json",
+      "module": "completiondata",
+      "name": "BRIDGES_AND_KNIFE_FLIGHTS",
+      "count": 242
+    },
+    {
+      "file": "statnames__OWNER_NAMES.json",
+      "module": "statnames",
+      "name": "OWNER_NAMES",
+      "count": 235
+    },
+    {
+      "file": "garagevariants__CONFIG.json",
+      "module": "garagevariants",
+      "name": "CONFIG",
+      "count": 224
+    },
+    {
+      "file": "itemnames__ITEM_LABELS.json",
+      "module": "itemnames",
+      "name": "ITEM_LABELS",
+      "count": 221
+    },
+    {
+      "file": "garagevariants__STANDOUTS.json",
+      "module": "garagevariants",
+      "name": "STANDOUTS",
+      "count": 184
+    },
+    {
+      "file": "robberies__LOCATIONS.json",
+      "module": "robberies",
+      "name": "LOCATIONS",
+      "count": 175
+    },
+    {
+      "file": "garagepartswap__MOUNTS.json",
+      "module": "garagepartswap",
+      "name": "MOUNTS",
+      "count": 165
+    },
+    {
+      "file": "gamelabels__OWNER_LABELS.json",
+      "module": "gamelabels",
+      "name": "OWNER_LABELS",
+      "count": 134
+    },
+    {
+      "file": "completiondata__STUNT_JUMPS.json",
+      "module": "completiondata",
+      "name": "STUNT_JUMPS",
+      "count": 130
+    },
+    {
+      "file": "weapontypes__KITS.json",
+      "module": "weapontypes",
+      "name": "KITS",
+      "count": 130
+    },
+    {
+      "file": "vehiclenames__NAMES.json",
+      "module": "vehiclenames",
+      "name": "NAMES",
+      "count": 119
+    },
+    {
+      "file": "garagepaint__PART_ITEM.json",
+      "module": "garagepaint",
+      "name": "PART_ITEM",
+      "count": 117
+    },
+    {
+      "file": "teleportdata__SPOTS.json",
+      "module": "teleportdata",
+      "name": "SPOTS",
+      "count": 114
+    },
+    {
+      "file": "garmentnames_i18n__OWN.json",
+      "module": "garmentnames_i18n",
+      "name": "OWN",
+      "count": 108
+    },
+    {
+      "file": "weapontypes__WEAPONS.json",
+      "module": "weapontypes",
+      "name": "WEAPONS",
+      "count": 99
+    },
+    {
+      "file": "itemcatalog__GUNS.json",
+      "module": "itemcatalog",
+      "name": "GUNS",
+      "count": 96
+    },
+    {
+      "file": "tasks__KNOWN_OPTIONAL.json",
+      "module": "tasks",
+      "name": "KNOWN_OPTIONAL",
+      "count": 95
+    },
+    {
+      "file": "garageplatedesigns__DESIGNS.json",
+      "module": "garageplatedesigns",
+      "name": "DESIGNS",
+      "count": 94
+    },
+    {
+      "file": "garagetrunks__GAME.json",
+      "module": "garagetrunks",
+      "name": "GAME",
+      "count": 93
+    },
+    {
+      "file": "garmentdata__TYPES.json",
+      "module": "garmentdata",
+      "name": "TYPES",
+      "count": 90
+    },
+    {
+      "file": "itemcatalog__TYPES.json",
+      "module": "itemcatalog",
+      "name": "TYPES",
+      "count": 89
+    },
+    {
+      "file": "invrepair__VMOD_SUFFIXES.json",
+      "module": "invrepair",
+      "name": "VMOD_SUFFIXES",
+      "count": 79
+    },
+    {
+      "file": "npcgarments__PEOPLE.json",
+      "module": "npcgarments",
+      "name": "PEOPLE",
+      "count": 77
+    },
+    {
+      "file": "discovery__CATEGORIES.json",
+      "module": "discovery",
+      "name": "CATEGORIES",
+      "count": 73
+    },
+    {
+      "file": "vehicleshare_data__SUFFIXES.json",
+      "module": "vehicleshare_data",
+      "name": "SUFFIXES",
+      "count": 72
+    },
+    {
+      "file": "weaponawards__AWARDS.json",
+      "module": "weaponawards",
+      "name": "AWARDS",
+      "count": 66
+    },
+    {
+      "file": "../../section-names-catalog.json",
+      "module": "savekeys",
+      "name": "SECTION_NAMES",
+      "count": 65
+    },
+    {
+      "file": "garments__EVIDENCE.json",
+      "module": "garments",
+      "name": "EVIDENCE",
+      "count": 63
+    },
+    {
+      "file": "cheatdata__CHEATS.json",
+      "module": "cheatdata",
+      "name": "CHEATS",
+      "count": 62
+    },
+    {
+      "file": "meanings__QUALIFIER.json",
+      "module": "meanings",
+      "name": "QUALIFIER",
+      "count": 62
+    },
+    {
+      "file": "gunvariants__KIT_SLOT.json",
+      "module": "gunvariants",
+      "name": "KIT_SLOT",
+      "count": 59
+    },
+    {
+      "file": "garagemods__SLOTS.json",
+      "module": "garagemods",
+      "name": "SLOTS",
+      "count": 58
+    },
+    {
+      "file": "garagedata__DONORS.json",
+      "module": "garagedata",
+      "name": "DONORS",
+      "count": 56
+    },
+    {
+      "file": "standoutdata__RECIPES.json",
+      "module": "standoutdata",
+      "name": "RECIPES",
+      "count": 55
+    },
+    {
+      "file": "garagetrunks__SEEN.json",
+      "module": "garagetrunks",
+      "name": "SEEN",
+      "count": 54
+    },
+    {
+      "file": "outfitdata__NAMES.json",
+      "module": "outfitdata",
+      "name": "NAMES",
+      "count": 54
+    },
+    {
+      "file": "phonecontacts__CONTACTS.json",
+      "module": "phonecontacts",
+      "name": "CONTACTS",
+      "count": 53
+    },
+    {
+      "file": "fog__PLACE.json",
+      "module": "fog",
+      "name": "PLACE",
+      "count": 52
+    },
+    {
+      "file": "../../fog-named.json",
+      "module": "fogdata",
+      "name": "NAMED",
+      "count": 52
+    },
+    {
+      "file": "garagemods__LOOSE.json",
+      "module": "garagemods",
+      "name": "LOOSE",
+      "count": 49
+    },
+    {
+      "file": "charlooksdata__SKIPPED.json",
+      "module": "charlooksdata",
+      "name": "SKIPPED",
+      "count": 48
+    },
+    {
+      "file": "gunvariants__VARIANTS.json",
+      "module": "gunvariants",
+      "name": "VARIANTS",
+      "count": 46
+    },
+    {
+      "file": "gangs__LOCATIONS.json",
+      "module": "gangs",
+      "name": "LOCATIONS",
+      "count": 44
+    },
+    {
+      "file": "activities2__DRONE_CONTENT.json",
+      "module": "activities2",
+      "name": "DRONE_CONTENT",
+      "count": 42
+    },
+    {
+      "file": "barberdata__BEARDS.json",
+      "module": "barberdata",
+      "name": "BEARDS",
+      "count": 42
+    },
+    {
+      "file": "activities2__RACES.json",
+      "module": "activities2",
+      "name": "RACES",
+      "count": 41
+    },
+    {
+      "file": "garagevariants__NOTE.json",
+      "module": "garagevariants",
+      "name": "NOTE",
+      "count": 41
+    },
+    {
+      "file": "garments__TYPE_RULES.json",
+      "module": "garments",
+      "name": "TYPE_RULES",
+      "count": 41
+    },
+    {
+      "file": "completiondata__KNIFE_FLIGHTS.json",
+      "module": "completiondata",
+      "name": "KNIFE_FLIGHTS",
+      "count": 40
+    },
+    {
+      "file": "garagepaint__FINISHES.json",
+      "module": "garagepaint",
+      "name": "FINISHES",
+      "count": 40
+    },
+    {
+      "file": "garagepolicevariants__VARIANTS.json",
+      "module": "garagepolicevariants",
+      "name": "VARIANTS",
+      "count": 40
+    },
+    {
+      "file": "gangs__MAP_NAMES.json",
+      "module": "gangs",
+      "name": "MAP_NAMES",
+      "count": 39
+    },
+    {
+      "file": "garagedata__PROPERTIES.json",
+      "module": "garagedata",
+      "name": "PROPERTIES",
+      "count": 39
+    },
+    {
+      "file": "npcgarments__WORN_BY.json",
+      "module": "npcgarments",
+      "name": "WORN_BY",
+      "count": 39
+    },
+    {
+      "file": "sidemissionsdata__REFUSED.json",
+      "module": "sidemissionsdata",
+      "name": "REFUSED",
+      "count": 37
+    },
+    {
+      "file": "gangs__ITEM_LABELS.json",
+      "module": "gangs",
+      "name": "ITEM_LABELS",
+      "count": 60
+    },
+    {
+      "file": "garagemods__LISTS.json",
+      "module": "garagemods",
+      "name": "LISTS",
+      "count": 35
+    },
+    {
+      "file": "storyhair__STYLES.json",
+      "module": "storyhair",
+      "name": "STYLES",
+      "count": 35
+    },
+    {
+      "file": "savedit__SPEC_MAX.json",
+      "module": "savedit",
+      "name": "SPEC_MAX",
+      "count": 34
+    },
+    {
+      "file": "charlooksdata__PRESETS.json",
+      "module": "charlooksdata",
+      "name": "PRESETS",
+      "count": 33
+    },
+    {
+      "file": "garagemods__GROUPS.json",
+      "module": "garagemods",
+      "name": "GROUPS",
+      "count": 32
+    },
+    {
+      "file": "storyblock__GEARUP_GUNS.json",
+      "module": "storyblock",
+      "name": "GEARUP_GUNS",
+      "count": 32
+    },
+    {
+      "file": "garagemods__NEW.json",
+      "module": "garagemods",
+      "name": "NEW",
+      "count": 31
+    },
+    {
+      "file": "outfitdata__SLOTS.json",
+      "module": "outfitdata",
+      "name": "SLOTS",
+      "count": 31
+    },
+    {
+      "file": "collectibles2__KENTON_TREASURES.json",
+      "module": "collectibles2",
+      "name": "KENTON_TREASURES",
+      "count": 30
+    },
+    {
+      "file": "garagepolice__POLICE_MODELS.json",
+      "module": "garagepolice",
+      "name": "POLICE_MODELS",
+      "count": 30
+    },
+    {
+      "file": "outfitdata__TYPES.json",
+      "module": "outfitdata",
+      "name": "TYPES",
+      "count": 30
+    },
+    {
+      "file": "barber__TONES.json",
+      "module": "barber",
+      "name": "TONES",
+      "count": 29
+    },
+    {
+      "file": "compendium__UNNAMED.json",
+      "module": "compendium",
+      "name": "UNNAMED",
+      "count": 29
+    },
+    {
+      "file": "garage__INSTALLED_PART_SLOTS.json",
+      "module": "garage",
+      "name": "INSTALLED_PART_SLOTS",
+      "count": 28
+    },
+    {
+      "file": "garagepaint__OFFER.json",
+      "module": "garagepaint",
+      "name": "OFFER",
+      "count": 27
+    },
+    {
+      "file": "garagepartswap__SLOTS.json",
+      "module": "garagepartswap",
+      "name": "SLOTS",
+      "count": 27
+    },
+    {
+      "file": "mm_gmods154__SLOTS.json",
+      "module": "mm_gmods154",
+      "name": "SLOTS",
+      "count": 27
+    },
+    {
+      "file": "gunvariants__EXTRA_MODS.json",
+      "module": "gunvariants",
+      "name": "EXTRA_MODS",
+      "count": 26
+    },
+    {
+      "file": "challenges__CHEATS.json",
+      "module": "challenges",
+      "name": "CHEATS",
+      "count": 25
+    },
+    {
+      "file": "completiondata__BASE_JUMPS.json",
+      "module": "completiondata",
+      "name": "BASE_JUMPS",
+      "count": 25
+    },
+    {
+      "file": "gunvariants__NAMED_VARIANTS.json",
+      "module": "gunvariants",
+      "name": "NAMED_VARIANTS",
+      "count": 25
+    },
+    {
+      "file": "garagemods__SHARED.json",
+      "module": "garagemods",
+      "name": "SHARED",
+      "count": 24
+    },
+    {
+      "file": "garagevariants__POLICE_SPEC.json",
+      "module": "garagevariants",
+      "name": "POLICE_SPEC",
+      "count": 24
+    },
+    {
+      "file": "challenges__CHEATS_UNMATCHED.json",
+      "module": "challenges",
+      "name": "CHEATS_UNMATCHED",
+      "count": 23
+    },
+    {
+      "file": "challenges__CHEATS_UNMATCHED_IDS.json",
+      "module": "challenges",
+      "name": "CHEATS_UNMATCHED_IDS",
+      "count": 23
+    },
+    {
+      "file": "garagevariants__GAME_STOCK.json",
+      "module": "garagevariants",
+      "name": "GAME_STOCK",
+      "count": 23
+    },
+    {
+      "file": "gundata__EXPERIMENTAL_RECIPES.json",
+      "module": "gundata",
+      "name": "EXPERIMENTAL_RECIPES",
+      "count": 23
+    },
+    {
+      "file": "gunvariants__RECIPES.json",
+      "module": "gunvariants",
+      "name": "RECIPES",
+      "count": 23
+    },
+    {
+      "file": "tasks__SIDE_MISSIONS.json",
+      "module": "tasks",
+      "name": "SIDE_MISSIONS",
+      "count": 22
+    },
+    {
+      "file": "savedit__AMMO_TYPES.json",
+      "module": "savedit",
+      "name": "AMMO_TYPES",
+      "count": 21
+    },
+    {
+      "file": "gamenames__COLOURWAYS.json",
+      "module": "gamenames",
+      "name": "COLOURWAYS",
+      "count": 20
+    },
+    {
+      "file": "meanings__BASE.json",
+      "module": "meanings",
+      "name": "BASE",
+      "count": 20
+    },
+    {
+      "file": "mm_gmods154__LOOSE.json",
+      "module": "mm_gmods154",
+      "name": "LOOSE",
+      "count": 20
+    },
+    {
+      "file": "tasks__STORY_TITLES.json",
+      "module": "tasks",
+      "name": "STORY_TITLES",
+      "count": 20
+    },
+    {
+      "file": "equip__STATE_WORDS.json",
+      "module": "equip",
+      "name": "STATE_WORDS",
+      "count": 19
+    },
+    {
+      "file": "garagepolicekit__DEPARTMENTS.json",
+      "module": "garagepolicekit",
+      "name": "DEPARTMENTS",
+      "count": 19
+    },
+    {
+      "file": "garagevariants__DROPPED.json",
+      "module": "garagevariants",
+      "name": "DROPPED",
+      "count": 19
+    },
+    {
+      "file": "garagevariants__MISSION.json",
+      "module": "garagevariants",
+      "name": "MISSION",
+      "count": 19
+    },
+    {
+      "file": "garagevariants__MODEL3D.json",
+      "module": "garagevariants",
+      "name": "MODEL3D",
+      "count": 19
+    },
+    {
+      "file": "activities__SPOTS.json",
+      "module": "activities",
+      "name": "SPOTS",
+      "count": 18
+    },
+    {
+      "file": "carddata__TEAM_NAMES.json",
+      "module": "carddata",
+      "name": "TEAM_NAMES",
+      "count": 18
+    },
+    {
+      "file": "garagemods__NOT_3D.json",
+      "module": "garagemods",
+      "name": "NOT_3D",
+      "count": 18
+    },
+    {
+      "file": "gundata__EVIDENCE.json",
+      "module": "gundata",
+      "name": "EVIDENCE",
+      "count": 18
+    },
+    {
+      "file": "gundata__RECIPES.json",
+      "module": "gundata",
+      "name": "RECIPES",
+      "count": 18
+    },
+    {
+      "file": "radio__STATIONS.json",
+      "module": "radio",
+      "name": "STATIONS",
+      "count": 18
+    },
+    {
+      "file": "reapply__PICKS.json",
+      "module": "reapply",
+      "name": "PICKS",
+      "count": 18
+    },
+    {
+      "file": "app__STATE.json",
+      "module": "app",
+      "name": "STATE",
+      "count": 17
+    },
+    {
+      "file": "gundata__LUCIA.json",
+      "module": "gundata",
+      "name": "LUCIA",
+      "count": 17
+    },
+    {
+      "file": "activities2__POOL_TABLES.json",
+      "module": "activities2",
+      "name": "POOL_TABLES",
+      "count": 16
+    },
+    {
+      "file": "charlooks__GROUP.json",
+      "module": "charlooks",
+      "name": "GROUP",
+      "count": 16
+    },
+    {
+      "file": "charlooksnpc__ROLES.json",
+      "module": "charlooksnpc",
+      "name": "ROLES",
+      "count": 16
+    },
+    {
+      "file": "curlshim__ALIASES.json",
+      "module": "curlshim",
+      "name": "ALIASES",
+      "count": 16
+    },
+    {
+      "file": "garage__TRUNK_COMMODITIES.json",
+      "module": "garage",
+      "name": "TRUNK_COMMODITIES",
+      "count": 16
+    },
+    {
+      "file": "garagepolicekit__MODELS.json",
+      "module": "garagepolicekit",
+      "name": "MODELS",
+      "count": 16
+    },
+    {
+      "file": "garagevariants__CALLED.json",
+      "module": "garagevariants",
+      "name": "CALLED",
+      "count": 16
+    },
+    {
+      "file": "gundata__JASON.json",
+      "module": "gundata",
+      "name": "JASON",
+      "count": 16
+    },
+    {
+      "file": "outfitdata__SHOWN_LABELS.json",
+      "module": "outfitdata",
+      "name": "SHOWN_LABELS",
+      "count": 16
+    },
+    {
+      "file": "app__CLOCK_KEEPS.json",
+      "module": "app",
+      "name": "CLOCK_KEEPS",
+      "count": 15
+    },
+    {
+      "file": "collectibles2__WYMAN_SHELLS_ALL.json",
+      "module": "collectibles2",
+      "name": "WYMAN_SHELLS_ALL",
+      "count": 15
+    },
+    {
+      "file": "gamekits__LABELS.json",
+      "module": "gamekits",
+      "name": "LABELS",
+      "count": 15
+    },
+    {
+      "file": "activities2__DRONE_FEES.json",
+      "module": "activities2",
+      "name": "DRONE_FEES",
+      "count": 14
+    },
+    {
+      "file": "activities2__DRONE_VENUES.json",
+      "module": "activities2",
+      "name": "DRONE_VENUES",
+      "count": 14
+    },
+    {
+      "file": "app__SESSION_FIELDS.json",
+      "module": "app",
+      "name": "SESSION_FIELDS",
+      "count": 14
+    },
+    {
+      "file": "gamekits__RECIPES.json",
+      "module": "gamekits",
+      "name": "RECIPES",
+      "count": 14
+    },
+    {
+      "file": "savedit__COMPLETION_PARTS.json",
+      "module": "savedit",
+      "name": "COMPLETION_PARTS",
+      "count": 14
+    },
+    {
+      "file": "activities2__RACE_CHALLENGES.json",
+      "module": "activities2",
+      "name": "RACE_CHALLENGES",
+      "count": 13
+    },
+    {
+      "file": "app__JOB.json",
+      "module": "app",
+      "name": "JOB",
+      "count": 13
+    },
+    {
+      "file": "collectibles2__CATEGORIES.json",
+      "module": "collectibles2",
+      "name": "CATEGORIES",
+      "count": 13
+    },
+    {
+      "file": "fogleave__SNAPSHOTS.json",
+      "module": "fogleave",
+      "name": "SNAPSHOTS",
+      "count": 13
+    },
+    {
+      "file": "garmentnames_i18n__DESC.json",
+      "module": "garmentnames_i18n",
+      "name": "DESC",
+      "count": 13
+    },
+    {
+      "file": "garmentnames_i18n__LANGS.json",
+      "module": "garmentnames_i18n",
+      "name": "LANGS",
+      "count": 13
+    },
+    {
+      "file": "hashnames__KIND_WORDS.json",
+      "module": "hashnames",
+      "name": "KIND_WORDS",
+      "count": 13
+    },
+    {
+      "file": "shopintros__SHOPS.json",
+      "module": "shopintros",
+      "name": "SHOPS",
+      "count": 13
+    },
+    {
+      "file": "weapontypes__TYPES.json",
+      "module": "weapontypes",
+      "name": "TYPES",
+      "count": 13
+    },
+    {
+      "file": "xboxsave__WEB_START.json",
+      "module": "xboxsave",
+      "name": "WEB_START",
+      "count": 13
+    },
+    {
+      "file": "activities2__RANGE_CONTENT.json",
+      "module": "activities2",
+      "name": "RANGE_CONTENT",
+      "count": 12
+    },
+    {
+      "file": "activities2__RANGE_LABELS.json",
+      "module": "activities2",
+      "name": "RANGE_LABELS",
+      "count": 12
+    },
+    {
+      "file": "moddedlooks__COMBOS.json",
+      "module": "moddedlooks",
+      "name": "COMBOS",
+      "count": 12
+    },
+    {
+      "file": "rangerewards__REWARDS.json",
+      "module": "rangerewards",
+      "name": "REWARDS",
+      "count": 12
+    },
+    {
+      "file": "vehicles_compendium__CAPS.json",
+      "module": "vehicles_compendium",
+      "name": "CAPS",
+      "count": 12
+    },
+    {
+      "file": "vehicles_compendium__PAGES.json",
+      "module": "vehicles_compendium",
+      "name": "PAGES",
+      "count": 12
+    },
+    {
+      "file": "charlooks__WORN_ROLES.json",
+      "module": "charlooks",
+      "name": "WORN_ROLES",
+      "count": 11
+    },
+    {
+      "file": "collectibles2__MAGAZINE_TOPICS.json",
+      "module": "collectibles2",
+      "name": "MAGAZINE_TOPICS",
+      "count": 11
+    },
+    {
+      "file": "copyedits__PARTS.json",
+      "module": "copyedits",
+      "name": "PARTS",
+      "count": 11
+    },
+    {
+      "file": "garagemods__NEW_157.json",
+      "module": "garagemods",
+      "name": "NEW_157",
+      "count": 11
+    },
+    {
+      "file": "garments__CATEGORIES.json",
+      "module": "garments",
+      "name": "CATEGORIES",
+      "count": 11
+    },
+    {
+      "file": "itemnames__VEHICLE_MODELS.json",
+      "module": "itemnames",
+      "name": "VEHICLE_MODELS",
+      "count": 11
+    },
+    {
+      "file": "outfitdata__OUTFIT_SLOTS.json",
+      "module": "outfitdata",
+      "name": "OUTFIT_SLOTS",
+      "count": 11
+    },
+    {
+      "file": "sharecode2_data__SET1_CRC.json",
+      "module": "sharecode2_data",
+      "name": "SET1_CRC",
+      "count": 11
+    },
+    {
+      "file": "app__STATIC_TYPES.json",
+      "module": "app",
+      "name": "STATIC_TYPES",
+      "count": 10
+    },
+    {
+      "file": "barber__NAME_TONES.json",
+      "module": "barber",
+      "name": "NAME_TONES",
+      "count": 10
+    },
+    {
+      "file": "collectibles2__SEL_CODES.json",
+      "module": "collectibles2",
+      "name": "SEL_CODES",
+      "count": 10
+    },
+    {
+      "file": "fog__LEAVE_PREFER.json",
+      "module": "fog",
+      "name": "LEAVE_PREFER",
+      "count": 10
+    },
+    {
+      "file": "garage__CALL_CLASSES_EXP.json",
+      "module": "garage",
+      "name": "CALL_CLASSES_EXP",
+      "count": 10
+    },
+    {
+      "file": "garmentnames_i18n__TEXT.json",
+      "module": "garmentnames_i18n",
+      "name": "TEXT",
+      "count": 10
+    },
+    {
+      "file": "items__SLOT_NAMES.json",
+      "module": "items",
+      "name": "SLOT_NAMES",
+      "count": 10
+    },
+    {
+      "file": "savedit__AMMO_FULL.json",
+      "module": "savedit",
+      "name": "AMMO_FULL",
+      "count": 10
+    },
+    {
+      "file": "trophydata__REASONS.json",
+      "module": "trophydata",
+      "name": "REASONS",
+      "count": 10
+    },
+    {
+      "file": "vehicles_compendium__GAME_NAMES.json",
+      "module": "vehicles_compendium",
+      "name": "GAME_NAMES",
+      "count": 10
+    },
+    {
+      "file": "winfirewall__VENDORS.json",
+      "module": "winfirewall",
+      "name": "VENDORS",
+      "count": 10
+    },
+    {
+      "file": "activities2__RACE_CHALLENGE_UNLOCKS.json",
+      "module": "activities2",
+      "name": "RACE_CHALLENGE_UNLOCKS",
+      "count": 9
+    },
+    {
+      "file": "activities2__VC_RACES.json",
+      "module": "activities2",
+      "name": "VC_RACES",
+      "count": 9
+    },
+    {
+      "file": "app__NEEDS_SIGNIN.json",
+      "module": "app",
+      "name": "NEEDS_SIGNIN",
+      "count": 9
+    },
+    {
+      "file": "app__SIGNIN.json",
+      "module": "app",
+      "name": "SIGNIN",
+      "count": 9
+    },
+    {
+      "file": "challenges__REWARDS.json",
+      "module": "challenges",
+      "name": "REWARDS",
+      "count": 9
+    },
+    {
+      "file": "fencing__FENCES.json",
+      "module": "fencing",
+      "name": "FENCES",
+      "count": 9
+    },
+    {
+      "file": "gamekits__HASHES.json",
+      "module": "gamekits",
+      "name": "HASHES",
+      "count": 9
+    },
+    {
+      "file": "../../../sections/gangs/progress-counts.json",
+      "module": "gangs",
+      "name": "TOTALS",
+      "count": 9
+    },
+    {
+      "file": "items__SHOP_SLOTS.json",
+      "module": "items",
+      "name": "SHOP_SLOTS",
+      "count": 9
+    },
+    {
+      "file": "robberies__TYPES.json",
+      "module": "robberies",
+      "name": "TYPES",
+      "count": 9
+    },
+    {
+      "file": "savedit__GROUP_TYPES.json",
+      "module": "savedit",
+      "name": "GROUP_TYPES",
+      "count": 9
+    },
+    {
+      "file": "tryonpieces__MASCOT_MODELS.json",
+      "module": "tryonpieces",
+      "name": "MASCOT_MODELS",
+      "count": 9
+    },
+    {
+      "file": "activities2__LC_CONTENT.json",
+      "module": "activities2",
+      "name": "LC_CONTENT",
+      "count": 8
+    },
+    {
+      "file": "activities2__RACE_MEDAL_INT.json",
+      "module": "activities2",
+      "name": "RACE_MEDAL_INT",
+      "count": 8
+    },
+    {
+      "file": "app__MAP_ART_TYPES.json",
+      "module": "app",
+      "name": "MAP_ART_TYPES",
+      "count": 8
+    },
+    {
+      "file": "challenges__CATEGORIES.json",
+      "module": "challenges",
+      "name": "CATEGORIES",
+      "count": 8
+    },
+    {
+      "file": "challenges__KNOWN.json",
+      "module": "challenges",
+      "name": "KNOWN",
+      "count": 8
+    },
+    {
+      "file": "charlooks__ZONE_ROLES.json",
+      "module": "charlooks",
+      "name": "ZONE_ROLES",
+      "count": 8
+    },
+    {
+      "file": "collectibles2__HIDEOUT_WATCHES.json",
+      "module": "collectibles2",
+      "name": "HIDEOUT_WATCHES",
+      "count": 8
+    },
+    {
+      "file": "collectibles2__SHAPES.json",
+      "module": "collectibles2",
+      "name": "SHAPES",
+      "count": 8
+    },
+    {
+      "file": "gamekits__FINISH_ONLY_BEFORE.json",
+      "module": "gamekits",
+      "name": "FINISH_ONLY_BEFORE",
+      "count": 8
+    },
+    {
+      "file": "gangs__PER_GANG.json",
+      "module": "gangs",
+      "name": "PER_GANG",
+      "count": 8
+    },
+    {
+      "file": "garage__SPECIAL_VEHICLES.json",
+      "module": "garage",
+      "name": "SPECIAL_VEHICLES",
+      "count": 8
+    },
+    {
+      "file": "gyms__GYMS.json",
+      "module": "gyms",
+      "name": "GYMS",
+      "count": 8
+    },
+    {
+      "file": "itemcatalog__TAGS.json",
+      "module": "itemcatalog",
+      "name": "TAGS",
+      "count": 8
+    },
+    {
+      "file": "mmchar__MODELS.json",
+      "module": "mmchar",
+      "name": "MODELS",
+      "count": 8
+    },
+    {
+      "file": "player__CHAR_KEYS.json",
+      "module": "player",
+      "name": "CHAR_KEYS",
+      "count": 8
+    },
+    {
+      "file": "reapply__ACTIVITY_LINES.json",
+      "module": "reapply",
+      "name": "ACTIVITY_LINES",
+      "count": 8
+    },
+    {
+      "file": "storyhair__BEARDS.json",
+      "module": "storyhair",
+      "name": "BEARDS",
+      "count": 8
+    },
+    {
+      "file": "activities2__POOL_VENUES.json",
+      "module": "activities2",
+      "name": "POOL_VENUES",
+      "count": 7
+    },
+    {
+      "file": "activities2__VC_BEST.json",
+      "module": "activities2",
+      "name": "VC_BEST",
+      "count": 7
+    },
+    {
+      "file": "activities2__VC_CONTENT.json",
+      "module": "activities2",
+      "name": "VC_CONTENT",
+      "count": 7
+    },
+    {
+      "file": "app__QUEUE_STAGES.json",
+      "module": "app",
+      "name": "QUEUE_STAGES",
+      "count": 7
+    },
+    {
+      "file": "challenges__CHEAT_PAIRS.json",
+      "module": "challenges",
+      "name": "CHEAT_PAIRS",
+      "count": 7
+    },
+    {
+      "file": "collectibles2__EXPERIMENTAL.json",
+      "module": "collectibles2",
+      "name": "EXPERIMENTAL",
+      "count": 7
+    },
+    {
+      "file": "collectibles2__REASONS.json",
+      "module": "collectibles2",
+      "name": "REASONS",
+      "count": 7
+    },
+    {
+      "file": "collectibles2__REPAIRS.json",
+      "module": "collectibles2",
+      "name": "REPAIRS",
+      "count": 7
+    },
+    {
+      "file": "garage__UNOWN_WHY.json",
+      "module": "garage",
+      "name": "UNOWN_WHY",
+      "count": 7
+    },
+    {
+      "file": "garagepaint__SEEN.json",
+      "module": "garagepaint",
+      "name": "SEEN",
+      "count": 7
+    },
+    {
+      "file": "garageplatedesigns__GROUPS.json",
+      "module": "garageplatedesigns",
+      "name": "GROUPS",
+      "count": 7
+    },
+    {
+      "file": "garlic__PROXY_SCHEMES.json",
+      "module": "garlic",
+      "name": "PROXY_SCHEMES",
+      "count": 7
+    },
+    {
+      "file": "guns__EXTRA_KEYS.json",
+      "module": "guns",
+      "name": "EXTRA_KEYS",
+      "count": 7
+    },
+    {
+      "file": "outfiteditor__HARD_CODES.json",
+      "module": "outfiteditor",
+      "name": "HARD_CODES",
+      "count": 7
+    },
+    {
+      "file": "player__SKILL_SLOTS.json",
+      "module": "player",
+      "name": "SKILL_SLOTS",
+      "count": 7
+    },
+    {
+      "file": "robberies__LINE_ORDER.json",
+      "module": "robberies",
+      "name": "LINE_ORDER",
+      "count": 7
+    },
+    {
+      "file": "robberies__STICKUP_MAYBE.json",
+      "module": "robberies",
+      "name": "STICKUP_MAYBE",
+      "count": 7
+    },
+    {
+      "file": "sharecode2_data__SUFFIXES.json",
+      "module": "sharecode2_data",
+      "name": "SUFFIXES",
+      "count": 7
+    },
+    {
+      "file": "storyhair__REASONS.json",
+      "module": "storyhair",
+      "name": "REASONS",
+      "count": 7
+    },
+    {
+      "file": "vehicles_compendium__OTHER_PAGES.json",
+      "module": "vehicles_compendium",
+      "name": "OTHER_PAGES",
+      "count": 7
+    },
+    {
+      "file": "activities2__RACE_GROUPS.json",
+      "module": "activities2",
+      "name": "RACE_GROUPS",
+      "count": 6
+    },
+    {
+      "file": "app__PLATFORM_MODES.json",
+      "module": "app",
+      "name": "PLATFORM_MODES",
+      "count": 6
+    },
+    {
+      "file": "app__PLATFORM_README.json",
+      "module": "app",
+      "name": "PLATFORM_README",
+      "count": 6
+    },
+    {
+      "file": "app__PLATFORM_TARGETS.json",
+      "module": "app",
+      "name": "PLATFORM_TARGETS",
+      "count": 6
+    },
+    {
+      "file": "app__TURN_OUTCOMES.json",
+      "module": "app",
+      "name": "TURN_OUTCOMES",
+      "count": 6
+    },
+    {
+      "file": "assetgrant__STATES.json",
+      "module": "assetgrant",
+      "name": "STATES",
+      "count": 6
+    },
+    {
+      "file": "barber__BEARD_WORN.json",
+      "module": "barber",
+      "name": "BEARD_WORN",
+      "count": 6
+    },
+    {
+      "file": "barber__LABEL.json",
+      "module": "barber",
+      "name": "LABEL",
+      "count": 6
+    },
+    {
+      "file": "consumables__GAME_TEXT.json",
+      "module": "consumables",
+      "name": "GAME_TEXT",
+      "count": 6
+    },
+    {
+      "file": "gamekits__NEW_155.json",
+      "module": "gamekits",
+      "name": "NEW_155",
+      "count": 6
+    },
+    {
+      "file": "garage__POLICE_GROUPS.json",
+      "module": "garage",
+      "name": "POLICE_GROUPS",
+      "count": 6
+    },
+    {
+      "file": "garage__SPOT_ORDER.json",
+      "module": "garage",
+      "name": "SPOT_ORDER",
+      "count": 6
+    },
+    {
+      "file": "invslots__GROUPS.json",
+      "module": "invslots",
+      "name": "GROUPS",
+      "count": 6
+    },
+    {
+      "file": "itemcode__ROUTES.json",
+      "module": "itemcode",
+      "name": "ROUTES",
+      "count": 6
+    },
+    {
+      "file": "meanings__OWNER.json",
+      "module": "meanings",
+      "name": "OWNER",
+      "count": 6
+    },
+    {
+      "file": "storyhair__NPC_STYLES.json",
+      "module": "storyhair",
+      "name": "NPC_STYLES",
+      "count": 6
+    },
+    {
+      "file": "teleportdata__AREA_ORDER.json",
+      "module": "teleportdata",
+      "name": "AREA_ORDER",
+      "count": 6
+    },
+    {
+      "file": "world__K.json",
+      "module": "world",
+      "name": "K",
+      "count": 6
+    },
+    {
+      "file": "activities2__MEDALS.json",
+      "module": "activities2",
+      "name": "MEDALS",
+      "count": 5
+    },
+    {
+      "file": "activities2__RACE_SERIES.json",
+      "module": "activities2",
+      "name": "RACE_SERIES",
+      "count": 5
+    },
+    {
+      "file": "ammo__SPECIAL.json",
+      "module": "ammo",
+      "name": "SPECIAL",
+      "count": 5
+    },
+    {
+      "file": "app__PLATFORM_NAMES.json",
+      "module": "app",
+      "name": "PLATFORM_NAMES",
+      "count": 5
+    },
+    {
+      "file": "barber__BEARD_COLOUR_WORN.json",
+      "module": "barber",
+      "name": "BEARD_COLOUR_WORN",
+      "count": 5
+    },
+    {
+      "file": "barberdata__BEARD_COLOURS.json",
+      "module": "barberdata",
+      "name": "BEARD_COLOURS",
+      "count": 5
+    },
+    {
+      "file": "collectibles2__MURALS_1010.json",
+      "module": "collectibles2",
+      "name": "MURALS_1010",
+      "count": 5
+    },
+    {
+      "file": "collectibles2__REPAIR_EXP.json",
+      "module": "collectibles2",
+      "name": "REPAIR_EXP",
+      "count": 5
+    },
+    {
+      "file": "gangs__NOT_COUNTED.json",
+      "module": "gangs",
+      "name": "NOT_COUNTED",
+      "count": 5
+    },
+    {
+      "file": "garage__WEAR_ROWS.json",
+      "module": "garage",
+      "name": "WEAR_ROWS",
+      "count": 5
+    },
+    {
+      "file": "garagearmed__ARMED.json",
+      "module": "garagearmed",
+      "name": "ARMED",
+      "count": 5
+    },
+    {
+      "file": "garagepolice__ROOF_BARS.json",
+      "module": "garagepolice",
+      "name": "ROOF_BARS",
+      "count": 5
+    },
+    {
+      "file": "garagetrunks__ESTIMATE.json",
+      "module": "garagetrunks",
+      "name": "ESTIMATE",
+      "count": 5
+    },
+    {
+      "file": "garagetrunks__TYPE.json",
+      "module": "garagetrunks",
+      "name": "TYPE",
+      "count": 5
+    },
+    {
+      "file": "garagevariants__LOOKS.json",
+      "module": "garagevariants",
+      "name": "LOOKS",
+      "count": 5
+    },
+    {
+      "file": "garlic__PROXY_VARS.json",
+      "module": "garlic",
+      "name": "PROXY_VARS",
+      "count": 5
+    },
+    {
+      "file": "gtatitles__REGIONS.json",
+      "module": "gtatitles",
+      "name": "REGIONS",
+      "count": 5
+    },
+    {
+      "file": "hideoutwatches__LOCATION_GARMENT.json",
+      "module": "hideoutwatches",
+      "name": "LOCATION_GARMENT",
+      "count": 5
+    },
+    {
+      "file": "hoops__COUNTIES.json",
+      "module": "hoops",
+      "name": "COUNTIES",
+      "count": 5
+    },
+    {
+      "file": "invrepair__UNFIXED.json",
+      "module": "invrepair",
+      "name": "UNFIXED",
+      "count": 5
+    },
+    {
+      "file": "itemcode__GEAR.json",
+      "module": "itemcode",
+      "name": "GEAR",
+      "count": 5
+    },
+    {
+      "file": "items__ORDER.json",
+      "module": "items",
+      "name": "ORDER",
+      "count": 5
+    },
+    {
+      "file": "npcgarments__SWAPPED_LOOKS.json",
+      "module": "npcgarments",
+      "name": "SWAPPED_LOOKS",
+      "count": 5
+    },
+    {
+      "file": "relayworker__STATES.json",
+      "module": "relayworker",
+      "name": "STATES",
+      "count": 5
+    },
+    {
+      "file": "robberies__VAULT_BANKS.json",
+      "module": "robberies",
+      "name": "VAULT_BANKS",
+      "count": 5
+    },
+    {
+      "file": "socialposts__CHAPTER_TAGS.json",
+      "module": "socialposts",
+      "name": "CHAPTER_TAGS",
+      "count": 5
+    },
+    {
+      "file": "socialposts__NP_EMPTY.json",
+      "module": "socialposts",
+      "name": "NP_EMPTY",
+      "count": 5
+    },
+    {
+      "file": "storyhair__JASON_STYLES.json",
+      "module": "storyhair",
+      "name": "JASON_STYLES",
+      "count": 5
+    },
+    {
+      "file": "teleport__MARKER_LABEL.json",
+      "module": "teleport",
+      "name": "MARKER_LABEL",
+      "count": 5
+    },
+    {
+      "file": "tryonpieces__MASCOT_OUTFIT_KITS.json",
+      "module": "tryonpieces",
+      "name": "MASCOT_OUTFIT_KITS",
+      "count": 5
+    },
+    {
+      "file": "vehicles_compendium__EXTRA_PAGES.json",
+      "module": "vehicles_compendium",
+      "name": "EXTRA_PAGES",
+      "count": 5
+    },
+    {
+      "file": "vehstats__DAMAGE_TAGS.json",
+      "module": "vehstats",
+      "name": "DAMAGE_TAGS",
+      "count": 5
+    },
+    {
+      "file": "activities2__ARCADE.json",
+      "module": "activities2",
+      "name": "ARCADE",
+      "count": 4
+    },
+    {
+      "file": "activities2__ARCADE_UNLOCKS.json",
+      "module": "activities2",
+      "name": "ARCADE_UNLOCKS",
+      "count": 4
+    },
+    {
+      "file": "activities2__CHALLENGE_CHILD.json",
+      "module": "activities2",
+      "name": "CHALLENGE_CHILD",
+      "count": 4
+    },
+    {
+      "file": "activities2__GELLHORN_CONTENT.json",
+      "module": "activities2",
+      "name": "GELLHORN_CONTENT",
+      "count": 4
+    },
+    {
+      "file": "activities2__GOLF_CHILD.json",
+      "module": "activities2",
+      "name": "GOLF_CHILD",
+      "count": 4
+    },
+    {
+      "file": "activities2__POOL_CHILD.json",
+      "module": "activities2",
+      "name": "POOL_CHILD",
+      "count": 4
+    },
+    {
+      "file": "activities2__RACE_CHILD.json",
+      "module": "activities2",
+      "name": "RACE_CHILD",
+      "count": 4
+    },
+    {
+      "file": "activities2__RANGE_CHILD.json",
+      "module": "activities2",
+      "name": "RANGE_CHILD",
+      "count": 4
+    },
+    {
+      "file": "activities2__RANGE_TIERS.json",
+      "module": "activities2",
+      "name": "RANGE_TIERS",
+      "count": 4
+    },
+    {
+      "file": "app__DECRYPTS.json",
+      "module": "app",
+      "name": "DECRYPTS",
+      "count": 4
+    },
+    {
+      "file": "app__OUTFIT_ART_EXTS.json",
+      "module": "app",
+      "name": "OUTFIT_ART_EXTS",
+      "count": 4
+    },
+    {
+      "file": "app__OUTFIT_ART_ORDER.json",
+      "module": "app",
+      "name": "OUTFIT_ART_ORDER",
+      "count": 4
+    },
+    {
+      "file": "app__OWN_STATS.json",
+      "module": "app",
+      "name": "OWN_STATS",
+      "count": 4
+    },
+    {
+      "file": "app__QUEUE_RETRY_WAITS.json",
+      "module": "app",
+      "name": "QUEUE_RETRY_WAITS",
+      "count": 4
+    },
+    {
+      "file": "barber__SLOT.json",
+      "module": "barber",
+      "name": "SLOT",
+      "count": 4
+    },
+    {
+      "file": "charlooks__CACHE_SKIP.json",
+      "module": "charlooks",
+      "name": "CACHE_SKIP",
+      "count": 4
+    },
+    {
+      "file": "charlooksworn__LOOKS.json",
+      "module": "charlooksworn",
+      "name": "LOOKS",
+      "count": 4
+    },
+    {
+      "file": "collectibles2__MAGSTYLE_GROUPS.json",
+      "module": "collectibles2",
+      "name": "MAGSTYLE_GROUPS",
+      "count": 4
+    },
+    {
+      "file": "collectibles2__OCIO_COUNTS.json",
+      "module": "collectibles2",
+      "name": "OCIO_COUNTS",
+      "count": 4
+    },
+    {
+      "file": "ed25519__ZERO.json",
+      "module": "ed25519",
+      "name": "ZERO",
+      "count": 4
+    },
+    {
+      "file": "fencing__BUYERS.json",
+      "module": "fencing",
+      "name": "BUYERS",
+      "count": 4
+    },
+    {
+      "file": "fencing__LINES.json",
+      "module": "fencing",
+      "name": "LINES",
+      "count": 4
+    },
+    {
+      "file": "fencing__LINE_ORDER.json",
+      "module": "fencing",
+      "name": "LINE_ORDER",
+      "count": 4
+    },
+    {
+      "file": "gangs__SLOTS.json",
+      "module": "gangs",
+      "name": "SLOTS",
+      "count": 4
+    },
+    {
+      "file": "garage__EXPERIMENTAL_KINDS.json",
+      "module": "garage",
+      "name": "EXPERIMENTAL_KINDS",
+      "count": 4
+    },
+    {
+      "file": "garage__PSPEC_CLASH.json",
+      "module": "garage",
+      "name": "PSPEC_CLASH",
+      "count": 4
+    },
+    {
+      "file": "garage__SIREN_KEYS.json",
+      "module": "garage",
+      "name": "SIREN_KEYS",
+      "count": 4
+    },
+    {
+      "file": "garage__STANDOUT_SPOT_WHY.json",
+      "module": "garage",
+      "name": "STANDOUT_SPOT_WHY",
+      "count": 4
+    },
+    {
+      "file": "garagetrunks__TYPES.json",
+      "module": "garagetrunks",
+      "name": "TYPES",
+      "count": 4
+    },
+    {
+      "file": "growth__CAPACITY.json",
+      "module": "growth",
+      "name": "CAPACITY",
+      "count": 4
+    },
+    {
+      "file": "growth__LABEL.json",
+      "module": "growth",
+      "name": "LABEL",
+      "count": 4
+    },
+    {
+      "file": "guns__STANDOUT_WAYS.json",
+      "module": "guns",
+      "name": "STANDOUT_WAYS",
+      "count": 4
+    },
+    {
+      "file": "items__PHONE_KINDS.json",
+      "module": "items",
+      "name": "PHONE_KINDS",
+      "count": 4
+    },
+    {
+      "file": "levels__WEIGHT_LOOK.json",
+      "module": "levels",
+      "name": "WEIGHT_LOOK",
+      "count": 4
+    },
+    {
+      "file": "money__CHECKING_BOXES.json",
+      "module": "money",
+      "name": "CHECKING_BOXES",
+      "count": 4
+    },
+    {
+      "file": "money__K_SUBLISTS.json",
+      "module": "money",
+      "name": "K_SUBLISTS",
+      "count": 4
+    },
+    {
+      "file": "money__TIERS.json",
+      "module": "money",
+      "name": "TIERS",
+      "count": 4
+    },
+    {
+      "file": "platforms__PLATFORMS.json",
+      "module": "platforms",
+      "name": "PLATFORMS",
+      "count": 4
+    },
+    {
+      "file": "player__KEYS.json",
+      "module": "player",
+      "name": "KEYS",
+      "count": 4
+    },
+    {
+      "file": "removeclothes__KEPT_WHY.json",
+      "module": "removeclothes",
+      "name": "KEPT_WHY",
+      "count": 4
+    },
+    {
+      "file": "robberies__BANK_TYPES.json",
+      "module": "robberies",
+      "name": "BANK_TYPES",
+      "count": 4
+    },
+    {
+      "file": "robberies__OTHER_TYPES.json",
+      "module": "robberies",
+      "name": "OTHER_TYPES",
+      "count": 4
+    },
+    {
+      "file": "savedit__EXTRA_HELP.json",
+      "module": "savedit",
+      "name": "EXTRA_HELP",
+      "count": 4
+    },
+    {
+      "file": "savedit__STUNT_DISCOVERY.json",
+      "module": "savedit",
+      "name": "STUNT_DISCOVERY",
+      "count": 4
+    },
+    {
+      "file": "savedit__STUNT_RECORD.json",
+      "module": "savedit",
+      "name": "STUNT_RECORD",
+      "count": 4
+    },
+    {
+      "file": "savedit__STUNT_RUN_BASES.json",
+      "module": "savedit",
+      "name": "STUNT_RUN_BASES",
+      "count": 4
+    },
+    {
+      "file": "saveline__LANES.json",
+      "module": "saveline",
+      "name": "LANES",
+      "count": 4
+    },
+    {
+      "file": "slotnotes__SCOPES.json",
+      "module": "slotnotes",
+      "name": "SCOPES",
+      "count": 4
+    },
+    {
+      "file": "socialposts__CHAPTER_DONE_TAGS.json",
+      "module": "socialposts",
+      "name": "CHAPTER_DONE_TAGS",
+      "count": 4
+    },
+    {
+      "file": "socialposts__NP_BOOLS.json",
+      "module": "socialposts",
+      "name": "NP_BOOLS",
+      "count": 4
+    },
+    {
+      "file": "storyhair__LASHES.json",
+      "module": "storyhair",
+      "name": "LASHES",
+      "count": 4
+    },
+    {
+      "file": "tryonpieces__SEC_KINDS.json",
+      "module": "tryonpieces",
+      "name": "SEC_KINDS",
+      "count": 4
+    },
+    {
+      "file": "activities2__DRONE_ROUTES.json",
+      "module": "activities2",
+      "name": "DRONE_ROUTES",
+      "count": 3
+    },
+    {
+      "file": "activities2__GOLF_CHALLENGES.json",
+      "module": "activities2",
+      "name": "GOLF_CHALLENGES",
+      "count": 3
+    },
+    {
+      "file": "activities2__KNOWN_RACE_GROUP.json",
+      "module": "activities2",
+      "name": "KNOWN_RACE_GROUP",
+      "count": 3
+    },
+    {
+      "file": "activities2__MUD_CONTENT.json",
+      "module": "activities2",
+      "name": "MUD_CONTENT",
+      "count": 3
+    },
+    {
+      "file": "activities2__VC_SEEN.json",
+      "module": "activities2",
+      "name": "VC_SEEN",
+      "count": 3
+    },
+    {
+      "file": "app__ECHO_LINES.json",
+      "module": "app",
+      "name": "ECHO_LINES",
+      "count": 3
+    },
+    {
+      "file": "app__OWN_CHECK.json",
+      "module": "app",
+      "name": "OWN_CHECK",
+      "count": 3
+    },
+    {
+      "file": "app__PATH_INFO.json",
+      "module": "app",
+      "name": "PATH_INFO",
+      "count": 3
+    },
+    {
+      "file": "app__QUEUE_KINDS.json",
+      "module": "app",
+      "name": "QUEUE_KINDS",
+      "count": 3
+    },
+    {
+      "file": "app__TIMED_STAGES.json",
+      "module": "app",
+      "name": "TIMED_STAGES",
+      "count": 3
+    },
+    {
+      "file": "app__UNSUPPORTED_REQUEST.json",
+      "module": "app",
+      "name": "UNSUPPORTED_REQUEST",
+      "count": 3
+    },
+    {
+      "file": "barber__DOUBLED.json",
+      "module": "barber",
+      "name": "DOUBLED",
+      "count": 3
+    },
+    {
+      "file": "barber__PLURAL.json",
+      "module": "barber",
+      "name": "PLURAL",
+      "count": 3
+    },
+    {
+      "file": "challenges__OTHER_SETS.json",
+      "module": "challenges",
+      "name": "OTHER_SETS",
+      "count": 3
+    },
+    {
+      "file": "charlooks__GROUPS.json",
+      "module": "charlooks",
+      "name": "GROUPS",
+      "count": 3
+    },
+    {
+      "file": "collectibles2__WATCH_BRANDS.json",
+      "module": "collectibles2",
+      "name": "WATCH_BRANDS",
+      "count": 3
+    },
+    {
+      "file": "collectibles2__WRITABLE.json",
+      "module": "collectibles2",
+      "name": "WRITABLE",
+      "count": 3
+    },
+    {
+      "file": "compendium__FOR_100.json",
+      "module": "compendium",
+      "name": "FOR_100",
+      "count": 3
+    },
+    {
+      "file": "discovery__BLOCKED.json",
+      "module": "discovery",
+      "name": "BLOCKED",
+      "count": 3
+    },
+    {
+      "file": "fog__AVOID.json",
+      "module": "fog",
+      "name": "AVOID",
+      "count": 3
+    },
+    {
+      "file": "gangs__GANG_STAT.json",
+      "module": "gangs",
+      "name": "GANG_STAT",
+      "count": 3
+    },
+    {
+      "file": "gangs__WATCH_LABELS.json",
+      "module": "gangs",
+      "name": "WATCH_LABELS",
+      "count": 3
+    },
+    {
+      "file": "garage__PLATE_EDIT.json",
+      "module": "garage",
+      "name": "PLATE_EDIT",
+      "count": 3
+    },
+    {
+      "file": "garage__TRUNK_BAGS.json",
+      "module": "garage",
+      "name": "TRUNK_BAGS",
+      "count": 3
+    },
+    {
+      "file": "garage__UPGRADE_ORDER.json",
+      "module": "garage",
+      "name": "UPGRADE_ORDER",
+      "count": 3
+    },
+    {
+      "file": "garagedata__EDITION_CARS.json",
+      "module": "garagedata",
+      "name": "EDITION_CARS",
+      "count": 3
+    },
+    {
+      "file": "garagelooks__BODY_KIT.json",
+      "module": "garagelooks",
+      "name": "BODY_KIT",
+      "count": 3
+    },
+    {
+      "file": "garagelooks__CONFIG.json",
+      "module": "garagelooks",
+      "name": "CONFIG",
+      "count": 3
+    },
+    {
+      "file": "garagelooks__LOOKS.json",
+      "module": "garagelooks",
+      "name": "LOOKS",
+      "count": 3
+    },
+    {
+      "file": "garagelooks__NOTE.json",
+      "module": "garagelooks",
+      "name": "NOTE",
+      "count": 3
+    },
+    {
+      "file": "garagepaint__LAYERS.json",
+      "module": "garagepaint",
+      "name": "LAYERS",
+      "count": 3
+    },
+    {
+      "file": "garlic__NOT_CAPACITY.json",
+      "module": "garlic",
+      "name": "NOT_CAPACITY",
+      "count": 3
+    },
+    {
+      "file": "gtatitles__KNOWN.json",
+      "module": "gtatitles",
+      "name": "KNOWN",
+      "count": 3
+    },
+    {
+      "file": "heistprep__CHARGES.json",
+      "module": "heistprep",
+      "name": "CHARGES",
+      "count": 3
+    },
+    {
+      "file": "heistprep__TOWERS.json",
+      "module": "heistprep",
+      "name": "TOWERS",
+      "count": 3
+    },
+    {
+      "file": "hideoutwatches__BRANDS.json",
+      "module": "hideoutwatches",
+      "name": "BRANDS",
+      "count": 3
+    },
+    {
+      "file": "invrepair__FIXED.json",
+      "module": "invrepair",
+      "name": "FIXED",
+      "count": 3
+    },
+    {
+      "file": "items__PART_KINDS.json",
+      "module": "items",
+      "name": "PART_KINDS",
+      "count": 3
+    },
+    {
+      "file": "levels__ATTRS.json",
+      "module": "levels",
+      "name": "ATTRS",
+      "count": 3
+    },
+    {
+      "file": "levels__KEEP_COUNTS.json",
+      "module": "levels",
+      "name": "KEEP_COUNTS",
+      "count": 3
+    },
+    {
+      "file": "levels__LABEL.json",
+      "module": "levels",
+      "name": "LABEL",
+      "count": 3
+    },
+    {
+      "file": "levels__LEVEL.json",
+      "module": "levels",
+      "name": "LEVEL",
+      "count": 3
+    },
+    {
+      "file": "levels__LEVEL_MAX.json",
+      "module": "levels",
+      "name": "LEVEL_MAX",
+      "count": 3
+    },
+    {
+      "file": "levels__POINTS.json",
+      "module": "levels",
+      "name": "POINTS",
+      "count": 3
+    },
+    {
+      "file": "localworker__OPERATIONS.json",
+      "module": "localworker",
+      "name": "OPERATIONS",
+      "count": 3
+    },
+    {
+      "file": "magstyleunlocks__GROUP_ITEMS.json",
+      "module": "magstyleunlocks",
+      "name": "GROUP_ITEMS",
+      "count": 3
+    },
+    {
+      "file": "mmchar__WORKING.json",
+      "module": "mmchar",
+      "name": "WORKING",
+      "count": 3
+    },
+    {
+      "file": "npcgarments__COUNTS.json",
+      "module": "npcgarments",
+      "name": "COUNTS",
+      "count": 3
+    },
+    {
+      "file": "phonecontacts__PHONE.json",
+      "module": "phonecontacts",
+      "name": "PHONE",
+      "count": 3
+    },
+    {
+      "file": "phonecontacts__SIMS.json",
+      "module": "phonecontacts",
+      "name": "SIMS",
+      "count": 3
+    },
+    {
+      "file": "platforms__XBOX_FORMAT.json",
+      "module": "platforms",
+      "name": "XBOX_FORMAT",
+      "count": 3
+    },
+    {
+      "file": "robberies__STICKUP_TYPES.json",
+      "module": "robberies",
+      "name": "STICKUP_TYPES",
+      "count": 3
+    },
+    {
+      "file": "savedit__AMMO_NONLETHAL.json",
+      "module": "savedit",
+      "name": "AMMO_NONLETHAL",
+      "count": 3
+    },
+    {
+      "file": "savedit__LUCIA_JASON.json",
+      "module": "savedit",
+      "name": "LUCIA_JASON",
+      "count": 3
+    },
+    {
+      "file": "savedit__STUNT_DISCOVERY_IDS.json",
+      "module": "savedit",
+      "name": "STUNT_DISCOVERY_IDS",
+      "count": 3
+    },
+    {
+      "file": "statnames__OWNER_LABELS.json",
+      "module": "statnames",
+      "name": "OWNER_LABELS",
+      "count": 3
+    },
+    {
+      "file": "storyhair__BROWS.json",
+      "module": "storyhair",
+      "name": "BROWS",
+      "count": 3
+    },
+    {
+      "file": "tasks__TYPES.json",
+      "module": "tasks",
+      "name": "TYPES",
+      "count": 3
+    },
+    {
+      "file": "../../tattoos-styles.json",
+      "module": "tattoodata",
+      "name": "STYLES",
+      "count": 3
+    },
+    {
+      "file": "tattoos__LOOK_RECORDS.json",
+      "module": "tattoos",
+      "name": "LOOK_RECORDS",
+      "count": 3
+    },
+    {
+      "file": "teleport__AXES.json",
+      "module": "teleport",
+      "name": "AXES",
+      "count": 3
+    },
+    {
+      "file": "teleport__LEVELS.json",
+      "module": "teleport",
+      "name": "LEVELS",
+      "count": 3
+    },
+    {
+      "file": "tryonpieces__LUCIA_CLOSEST.json",
+      "module": "tryonpieces",
+      "name": "LUCIA_CLOSEST",
+      "count": 3
+    },
+    {
+      "file": "updater__ASSETS.json",
+      "module": "updater",
+      "name": "ASSETS",
+      "count": 3
+    },
+    {
+      "file": "updater__LINUX_TOP.json",
+      "module": "updater",
+      "name": "LINUX_TOP",
+      "count": 3
+    },
+    {
+      "file": "winfirewall__CATEGORY.json",
+      "module": "winfirewall",
+      "name": "CATEGORY",
+      "count": 3
+    },
+    {
+      "file": "winfirewall__NEEDED.json",
+      "module": "winfirewall",
+      "name": "NEEDED",
+      "count": 3
+    },
+    {
+      "file": "winfirewall__OUR_PROGRAMS.json",
+      "module": "winfirewall",
+      "name": "OUR_PROGRAMS",
+      "count": 3
+    },
+    {
+      "file": "activities2__DRONE_CHILD.json",
+      "module": "activities2",
+      "name": "DRONE_CHILD",
+      "count": 2
+    },
+    {
+      "file": "activities2__FULL_NEEDS_OK.json",
+      "module": "activities2",
+      "name": "FULL_NEEDS_OK",
+      "count": 2
+    },
+    {
+      "file": "activities2__LEVELS.json",
+      "module": "activities2",
+      "name": "LEVELS",
+      "count": 2
+    },
+    {
+      "file": "activities2__MINIGOLF.json",
+      "module": "activities2",
+      "name": "MINIGOLF",
+      "count": 2
+    },
+    {
+      "file": "activities2__VENUES.json",
+      "module": "activities2",
+      "name": "VENUES",
+      "count": 2
+    },
+    {
+      "file": "levels__OWNER.json",
+      "module": "activities",
+      "name": "CHARACTERS",
+      "count": 2
+    },
+    {
+      "file": "activities__PCT.json",
+      "module": "activities",
+      "name": "PCT",
+      "count": 2
+    },
+    {
+      "file": "activities__UNIQUE.json",
+      "module": "activities",
+      "name": "UNIQUE",
+      "count": 2
+    },
+    {
+      "file": "app__ENC_TRANSIENT.json",
+      "module": "app",
+      "name": "ENC_TRANSIENT",
+      "count": 2
+    },
+    {
+      "file": "app__GARLIC_REFUSED.json",
+      "module": "app",
+      "name": "GARLIC_REFUSED",
+      "count": 2
+    },
+    {
+      "file": "app__JOB_THREAD.json",
+      "module": "app",
+      "name": "JOB_THREAD",
+      "count": 2
+    },
+    {
+      "file": "app__KEY_REFUSED.json",
+      "module": "app",
+      "name": "KEY_REFUSED",
+      "count": 2
+    },
+    {
+      "file": "app__LIMIT_CODES.json",
+      "module": "app",
+      "name": "LIMIT_CODES",
+      "count": 2
+    },
+    {
+      "file": "app__NO_GLOBAL_IPV6.json",
+      "module": "app",
+      "name": "NO_GLOBAL_IPV6",
+      "count": 2
+    },
+    {
+      "file": "app__PATH_JOBS.json",
+      "module": "app",
+      "name": "PATH_JOBS",
+      "count": 2
+    },
+    {
+      "file": "app__SAVED_EDITS.json",
+      "module": "app",
+      "name": "SAVED_EDITS",
+      "count": 2
+    },
+    {
+      "file": "app__TURN.json",
+      "module": "app",
+      "name": "TURN",
+      "count": 2
+    },
+    {
+      "file": "app__UPLOAD_WAITS.json",
+      "module": "app",
+      "name": "UPLOAD_WAITS",
+      "count": 2
+    },
+    {
+      "file": "barber__KINDS.json",
+      "module": "barber",
+      "name": "KINDS",
+      "count": 2
+    },
+    {
+      "file": "barber__WHO.json",
+      "module": "barber",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "barberdata__COLOURS.json",
+      "module": "barberdata",
+      "name": "COLOURS",
+      "count": 2
+    },
+    {
+      "file": "barberdata__STYLES.json",
+      "module": "barberdata",
+      "name": "STYLES",
+      "count": 2
+    },
+    {
+      "file": "charlooks__GROOMING.json",
+      "module": "charlooks",
+      "name": "GROOMING",
+      "count": 2
+    },
+    {
+      "file": "charlooks__HEAD_ROLES.json",
+      "module": "charlooks",
+      "name": "HEAD_ROLES",
+      "count": 2
+    },
+    {
+      "file": "charlooks__OWN_LOOK.json",
+      "module": "charlooks",
+      "name": "OWN_LOOK",
+      "count": 2
+    },
+    {
+      "file": "charlooks__WHO.json",
+      "module": "charlooks",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "charlooksdata__OWN.json",
+      "module": "charlooksdata",
+      "name": "OWN",
+      "count": 2
+    },
+    {
+      "file": "cloudcheck__NORMAL_BLOCKS.json",
+      "module": "cloudcheck",
+      "name": "NORMAL_BLOCKS",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__ALL_SETS.json",
+      "module": "collectibles2",
+      "name": "ALL_SETS",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__CARD_CHARACTERS.json",
+      "module": "collectibles2",
+      "name": "CARD_CHARACTERS",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__CARD_SETS_DONE.json",
+      "module": "collectibles2",
+      "name": "CARD_SETS_DONE",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__GATED.json",
+      "module": "collectibles2",
+      "name": "GATED",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__GATE_NEEDS.json",
+      "module": "collectibles2",
+      "name": "GATE_NEEDS",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__KENTON_SETS.json",
+      "module": "collectibles2",
+      "name": "KENTON_SETS",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__LINE_LABELS.json",
+      "module": "collectibles2",
+      "name": "LINE_LABELS",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__LINE_SETS.json",
+      "module": "collectibles2",
+      "name": "LINE_SETS",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__NO_SELECT.json",
+      "module": "collectibles2",
+      "name": "NO_SELECT",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__N_ENTRIES.json",
+      "module": "collectibles2",
+      "name": "N_ENTRIES",
+      "count": 2
+    },
+    {
+      "file": "collectibles2__WYMAN_SHELLS.json",
+      "module": "collectibles2",
+      "name": "WYMAN_SHELLS",
+      "count": 2
+    },
+    {
+      "file": "curlshim__SYSTEM_CA_DIRS.json",
+      "module": "curlshim",
+      "name": "SYSTEM_CA_DIRS",
+      "count": 2
+    },
+    {
+      "file": "encsave__SFO_BLOCKS_KEYS.json",
+      "module": "encsave",
+      "name": "SFO_BLOCKS_KEYS",
+      "count": 2
+    },
+    {
+      "file": "equip__HIDES.json",
+      "module": "equip",
+      "name": "HIDES",
+      "count": 2
+    },
+    {
+      "file": "equip__WHO.json",
+      "module": "equip",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "levels__OWNER.json",
+      "module": "fencing",
+      "name": "CHARACTERS",
+      "count": 2
+    },
+    {
+      "file": "garage__CALLED_TRACKER_WORDS.json",
+      "module": "garage",
+      "name": "CALLED_TRACKER_WORDS",
+      "count": 2
+    },
+    {
+      "file": "garage__SWAP_ROW_SLOTS.json",
+      "module": "garage",
+      "name": "SWAP_ROW_SLOTS",
+      "count": 2
+    },
+    {
+      "file": "garage__TRACKER_ITEMS.json",
+      "module": "garage",
+      "name": "TRACKER_ITEMS",
+      "count": 2
+    },
+    {
+      "file": "garage__UNOWN_ORIGIN_WHY.json",
+      "module": "garage",
+      "name": "UNOWN_ORIGIN_WHY",
+      "count": 2
+    },
+    {
+      "file": "garagepolice__POLICE_MARKERS.json",
+      "module": "garagepolice",
+      "name": "POLICE_MARKERS",
+      "count": 2
+    },
+    {
+      "file": "garagepolicevariants__TRACKER_ITEMS.json",
+      "module": "garagepolicevariants",
+      "name": "TRACKER_ITEMS",
+      "count": 2
+    },
+    {
+      "file": "garagetracker__SCP_BOOLS.json",
+      "module": "garagetracker",
+      "name": "SCP_BOOLS",
+      "count": 2
+    },
+    {
+      "file": "garlic__ANSWER_ARGS.json",
+      "module": "garlic",
+      "name": "ANSWER_ARGS",
+      "count": 2
+    },
+    {
+      "file": "garlic__LOCAL_FILE_EXITS.json",
+      "module": "garlic",
+      "name": "LOCAL_FILE_EXITS",
+      "count": 2
+    },
+    {
+      "file": "garlic__REVOKE_SINCE.json",
+      "module": "garlic",
+      "name": "REVOKE_SINCE",
+      "count": 2
+    },
+    {
+      "file": "garments__BODY_WHO.json",
+      "module": "garments",
+      "name": "BODY_WHO",
+      "count": 2
+    },
+    {
+      "file": "outfitshare__WHO.json",
+      "module": "garments",
+      "name": "WHO_CODE",
+      "count": 2
+    },
+    {
+      "file": "levels__NAME.json",
+      "module": "growth",
+      "name": "NAMES",
+      "count": 2
+    },
+    {
+      "file": "gundata__NOT_OFFERED.json",
+      "module": "gundata",
+      "name": "NOT_OFFERED",
+      "count": 2
+    },
+    {
+      "file": "gundata__THROWN.json",
+      "module": "gundata",
+      "name": "THROWN",
+      "count": 2
+    },
+    {
+      "file": "gundata__THROWN_155.json",
+      "module": "gundata",
+      "name": "THROWN_155",
+      "count": 2
+    },
+    {
+      "file": "gundata__THROWN_COLUMNS.json",
+      "module": "gundata",
+      "name": "THROWN_COLUMNS",
+      "count": 2
+    },
+    {
+      "file": "guns__CHARACTERS.json",
+      "module": "guns",
+      "name": "CHARACTERS",
+      "count": 2
+    },
+    {
+      "file": "guns__INVENTORY_ID.json",
+      "module": "guns",
+      "name": "INVENTORY_ID",
+      "count": 2
+    },
+    {
+      "file": "guns__OTHER.json",
+      "module": "guns",
+      "name": "OTHER",
+      "count": 2
+    },
+    {
+      "file": "guns__PS5_TESTED.json",
+      "module": "guns",
+      "name": "PS5_TESTED",
+      "count": 2
+    },
+    {
+      "file": "gyms__COUNTER.json",
+      "module": "gyms",
+      "name": "COUNTER",
+      "count": 2
+    },
+    {
+      "file": "hideoutwatches__COLLECTIBLE_GARMENT.json",
+      "module": "hideoutwatches",
+      "name": "COLLECTIBLE_GARMENT",
+      "count": 2
+    },
+    {
+      "file": "items__WHO_CODE.json",
+      "module": "hideoutwatches",
+      "name": "WHO_CODE",
+      "count": 2
+    },
+    {
+      "file": "hoops__ERIS.json",
+      "module": "hoops",
+      "name": "ERIS",
+      "count": 2
+    },
+    {
+      "file": "hoops__GAME_WRITTEN_COUNTY.json",
+      "module": "hoops",
+      "name": "GAME_WRITTEN_COUNTY",
+      "count": 2
+    },
+    {
+      "file": "hoops__LAYUPS.json",
+      "module": "hoops",
+      "name": "LAYUPS",
+      "count": 2
+    },
+    {
+      "file": "hoops__SCORED_ENTRY.json",
+      "module": "hoops",
+      "name": "SCORED_ENTRY",
+      "count": 2
+    },
+    {
+      "file": "hoops__STREAK.json",
+      "module": "hoops",
+      "name": "STREAK",
+      "count": 2
+    },
+    {
+      "file": "levels__NAME.json",
+      "module": "invrepair",
+      "name": "NAME",
+      "count": 2
+    },
+    {
+      "file": "invrepair__NTH.json",
+      "module": "invrepair",
+      "name": "NTH",
+      "count": 2
+    },
+    {
+      "file": "itemcode__WHO.json",
+      "module": "itemcode",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "items__WHO_CODE.json",
+      "module": "items",
+      "name": "WHO_CODE",
+      "count": 2
+    },
+    {
+      "file": "levels__METER.json",
+      "module": "levels",
+      "name": "METER",
+      "count": 2
+    },
+    {
+      "file": "levels__MUSCLE_LOOK.json",
+      "module": "levels",
+      "name": "MUSCLE_LOOK",
+      "count": 2
+    },
+    {
+      "file": "levels__NAME.json",
+      "module": "levels",
+      "name": "NAME",
+      "count": 2
+    },
+    {
+      "file": "levels__OWNER.json",
+      "module": "levels",
+      "name": "OWNER",
+      "count": 2
+    },
+    {
+      "file": "levels__RECORD.json",
+      "module": "levels",
+      "name": "RECORD",
+      "count": 2
+    },
+    {
+      "file": "localworker__USES.json",
+      "module": "localworker",
+      "name": "USES",
+      "count": 2
+    },
+    {
+      "file": "magstyleunlocks__TATTOOS_KNOWN.json",
+      "module": "magstyleunlocks",
+      "name": "TATTOOS_KNOWN",
+      "count": 2
+    },
+    {
+      "file": "mmchar__REPLACES.json",
+      "module": "mmchar",
+      "name": "REPLACES",
+      "count": 2
+    },
+    {
+      "file": "mmchar__WHO.json",
+      "module": "mmchar",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "models3d__WARDROBE.json",
+      "module": "models3d",
+      "name": "WARDROBE",
+      "count": 2
+    },
+    {
+      "file": "nails__KINDS.json",
+      "module": "nails",
+      "name": "KINDS",
+      "count": 2
+    },
+    {
+      "file": "nails__LABEL.json",
+      "module": "nails",
+      "name": "LABEL",
+      "count": 2
+    },
+    {
+      "file": "nails__WHO.json",
+      "module": "nails",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "outfiteditor__ACK_CODES.json",
+      "module": "outfiteditor",
+      "name": "ACK_CODES",
+      "count": 2
+    },
+    {
+      "file": "outfiteditor__ALLOWED_CODES.json",
+      "module": "outfiteditor",
+      "name": "ALLOWED_CODES",
+      "count": 2
+    },
+    {
+      "file": "outfiteditor__PS5_SEEN.json",
+      "module": "outfiteditor",
+      "name": "PS5_SEEN",
+      "count": 2
+    },
+    {
+      "file": "outfiteditor__WHO.json",
+      "module": "outfiteditor",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "outfits__ENTRIES.json",
+      "module": "outfits",
+      "name": "ENTRIES",
+      "count": 2
+    },
+    {
+      "file": "outfitshare__WHO.json",
+      "module": "outfitshare",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "platforms__PARTS.json",
+      "module": "platforms",
+      "name": "PARTS",
+      "count": 2
+    },
+    {
+      "file": "player__BODY_SLOTS.json",
+      "module": "player",
+      "name": "BODY_SLOTS",
+      "count": 2
+    },
+    {
+      "file": "player__CHARACTERS.json",
+      "module": "player",
+      "name": "CHARACTERS",
+      "count": 2
+    },
+    {
+      "file": "guns__INVENTORY_ID.json",
+      "module": "player",
+      "name": "INVENTORY_ID",
+      "count": 2
+    },
+    {
+      "file": "player__SKILL_CHOICES.json",
+      "module": "player",
+      "name": "SKILL_CHOICES",
+      "count": 2
+    },
+    {
+      "file": "rangerewards__PICK.json",
+      "module": "rangerewards",
+      "name": "PICK",
+      "count": 2
+    },
+    {
+      "file": "savedit__STAT_PATH.json",
+      "module": "savedit",
+      "name": "STAT_PATH",
+      "count": 2
+    },
+    {
+      "file": "savedit__STUNT_COUNTIES.json",
+      "module": "savedit",
+      "name": "STUNT_COUNTIES",
+      "count": 2
+    },
+    {
+      "file": "savedit__STUNT_EXTRA_OPTION.json",
+      "module": "savedit",
+      "name": "STUNT_EXTRA_OPTION",
+      "count": 2
+    },
+    {
+      "file": "savedit__STUNT_OPTIONS.json",
+      "module": "savedit",
+      "name": "STUNT_OPTIONS",
+      "count": 2
+    },
+    {
+      "file": "saveline__DRAIN_RECHECK.json",
+      "module": "saveline",
+      "name": "DRAIN_RECHECK",
+      "count": 2
+    },
+    {
+      "file": "saveline__RESERVED.json",
+      "module": "saveline",
+      "name": "RESERVED",
+      "count": 2
+    },
+    {
+      "file": "sidemissions__OFFERED_STATES.json",
+      "module": "sidemissions",
+      "name": "OFFERED_STATES",
+      "count": 2
+    },
+    {
+      "file": "sidemissions__OPTIONAL_TYPES.json",
+      "module": "sidemissions",
+      "name": "OPTIONAL_TYPES",
+      "count": 2
+    },
+    {
+      "file": "socialposts__MODES.json",
+      "module": "socialposts",
+      "name": "MODES",
+      "count": 2
+    },
+    {
+      "file": "socialposts__NP_FLOW_DONE.json",
+      "module": "socialposts",
+      "name": "NP_FLOW_DONE",
+      "count": 2
+    },
+    {
+      "file": "statnames__INFERRED_BASE.json",
+      "module": "statnames",
+      "name": "INFERRED_BASE",
+      "count": 2
+    },
+    {
+      "file": "storyblock__CHARACTERS.json",
+      "module": "storyblock",
+      "name": "CHARACTERS",
+      "count": 2
+    },
+    {
+      "file": "storyhair__COLOURS.json",
+      "module": "storyhair",
+      "name": "COLOURS",
+      "count": 2
+    },
+    {
+      "file": "tasks__COUNTER.json",
+      "module": "tasks",
+      "name": "COUNTER",
+      "count": 2
+    },
+    {
+      "file": "tasks__PCT.json",
+      "module": "tasks",
+      "name": "PCT",
+      "count": 2
+    },
+    {
+      "file": "tattoodata__POOLS.json",
+      "module": "tattoodata",
+      "name": "POOLS",
+      "count": 2
+    },
+    {
+      "file": "tattoodata__UNNAMED.json",
+      "module": "tattoodata",
+      "name": "UNNAMED",
+      "count": 2
+    },
+    {
+      "file": "tattoos__WHO.json",
+      "module": "tattoos",
+      "name": "WHO",
+      "count": 2
+    },
+    {
+      "file": "teleport__Z_RANGE.json",
+      "module": "teleport",
+      "name": "Z_RANGE",
+      "count": 2
+    },
+    {
+      "file": "updater__LAUNCHERS.json",
+      "module": "updater",
+      "name": "LAUNCHERS",
+      "count": 2
+    },
+    {
+      "file": "vehiclenames__GERMAN.json",
+      "module": "vehiclenames",
+      "name": "GERMAN",
+      "count": 2
+    },
+    {
+      "file": "vehicles_compendium__FLAGS.json",
+      "module": "vehicles_compendium",
+      "name": "FLAGS",
+      "count": 2
+    },
+    {
+      "file": "vehicles_compendium__PCT.json",
+      "module": "vehicles_compendium",
+      "name": "PCT",
+      "count": 2
+    },
+    {
+      "file": "vehicleshare__PLACEHOLDERS.json",
+      "module": "vehicleshare",
+      "name": "PLACEHOLDERS",
+      "count": 2
+    },
+    {
+      "file": "wearstates__GAME.json",
+      "module": "wearstates",
+      "name": "GAME",
+      "count": 2
+    },
+    {
+      "file": "winfirewall__MS_WORDS.json",
+      "module": "winfirewall",
+      "name": "MS_WORDS",
+      "count": 2
+    },
+    {
+      "file": "activities2__EXTRAS.json",
+      "module": "activities2",
+      "name": "EXTRAS",
+      "count": 1
+    },
+    {
+      "file": "app__JOB_FAILED_CODES.json",
+      "module": "app",
+      "name": "JOB_FAILED_CODES",
+      "count": 1
+    },
+    {
+      "file": "app__PAIRING_TMP.json",
+      "module": "app",
+      "name": "PAIRING_TMP",
+      "count": 1
+    },
+    {
+      "file": "app__PROC.json",
+      "module": "app",
+      "name": "PROC",
+      "count": 1
+    },
+    {
+      "file": "app__RELAY.json",
+      "module": "app",
+      "name": "RELAY",
+      "count": 1
+    },
+    {
+      "file": "app__SRV.json",
+      "module": "app",
+      "name": "SRV",
+      "count": 1
+    },
+    {
+      "file": "collectibles2__MAGAZINE_UNNAMED.json",
+      "module": "collectibles2",
+      "name": "MAGAZINE_UNNAMED",
+      "count": 1
+    },
+    {
+      "file": "collectibles2__MAGSTYLE_BACK_DEFAULT.json",
+      "module": "collectibles2",
+      "name": "MAGSTYLE_BACK_DEFAULT",
+      "count": 1
+    },
+    {
+      "file": "collectibles2__UNDERWATER_KNOWN.json",
+      "module": "collectibles2",
+      "name": "UNDERWATER_KNOWN",
+      "count": 1
+    },
+    {
+      "file": "encounters__FAMILIES.json",
+      "module": "encounters",
+      "name": "FAMILIES",
+      "count": 1
+    },
+    {
+      "file": "equip__EXTRA_SLOTS.json",
+      "module": "equip",
+      "name": "EXTRA_SLOTS",
+      "count": 1
+    },
+    {
+      "file": "gamenames__VEHICLES.json",
+      "module": "gamenames",
+      "name": "VEHICLES",
+      "count": 1
+    },
+    {
+      "file": "gangs__CRACKED.json",
+      "module": "gangs",
+      "name": "CRACKED",
+      "count": 1
+    },
+    {
+      "file": "garagetracker__UNLOCK_OR.json",
+      "module": "garagetracker",
+      "name": "UNLOCK_OR",
+      "count": 1
+    },
+    {
+      "file": "garagetracker__UNLOCK_SET.json",
+      "module": "garagetracker",
+      "name": "UNLOCK_SET",
+      "count": 1
+    },
+    {
+      "file": "garagetrunks__GAME_DIFFERS.json",
+      "module": "garagetrunks",
+      "name": "GAME_DIFFERS",
+      "count": 1
+    },
+    {
+      "file": "garagevariants__FROM_SAVE.json",
+      "module": "garagevariants",
+      "name": "FROM_SAVE",
+      "count": 1
+    },
+    {
+      "file": "garmentnames__ALSO.json",
+      "module": "garmentnames",
+      "name": "ALSO",
+      "count": 1
+    },
+    {
+      "file": "gtatitles__SEEN.json",
+      "module": "gtatitles",
+      "name": "SEEN",
+      "count": 1
+    },
+    {
+      "file": "gyms__FREE_GYMS.json",
+      "module": "gyms",
+      "name": "FREE_GYMS",
+      "count": 1
+    },
+    {
+      "file": "hideoutwatches__STORY_WATCHES.json",
+      "module": "hideoutwatches",
+      "name": "STORY_WATCHES",
+      "count": 1
+    },
+    {
+      "file": "invrepair__BUSY.json",
+      "module": "invrepair",
+      "name": "BUSY",
+      "count": 1
+    },
+    {
+      "file": "items__TRY_ON.json",
+      "module": "items",
+      "name": "TRY_ON",
+      "count": 1
+    },
+    {
+      "file": "localworker__DECRYPT_PARAMS.json",
+      "module": "localworker",
+      "name": "DECRYPT_PARAMS",
+      "count": 1
+    },
+    {
+      "file": "magstyleunlocks__GROUPS_NOT_WRITTEN.json",
+      "module": "magstyleunlocks",
+      "name": "GROUPS_NOT_WRITTEN",
+      "count": 1
+    },
+    {
+      "file": "outfits__RETIRED.json",
+      "module": "outfits",
+      "name": "RETIRED",
+      "count": 1
+    },
+    {
+      "file": "reapply__MEDAL_INT_LINES.json",
+      "module": "reapply",
+      "name": "MEDAL_INT_LINES",
+      "count": 1
+    },
+    {
+      "file": "robberies__MONTAGE.json",
+      "module": "robberies",
+      "name": "MONTAGE",
+      "count": 1
+    },
+    {
+      "file": "sharecode2_data__VERSIONS.json",
+      "module": "sharecode2_data",
+      "name": "VERSIONS",
+      "count": 1
+    },
+    {
+      "file": "socialposts__EVENTS.json",
+      "module": "socialposts",
+      "name": "EVENTS",
+      "count": 1
+    },
+    {
+      "file": "standout__RECIPE_NOTES.json",
+      "module": "standout",
+      "name": "RECIPE_NOTES",
+      "count": 1
+    },
+    {
+      "file": "storyhair__WHO.json",
+      "module": "storyhair",
+      "name": "WHO",
+      "count": 1
+    },
+    {
+      "file": "tasks__SEEN_IN.json",
+      "module": "tasks",
+      "name": "SEEN_IN",
+      "count": 1
+    },
+    {
+      "file": "updater__FINAL.json",
+      "module": "updater",
+      "name": "FINAL",
+      "count": 1
+    },
+    {
+      "file": "updater__FIRST_RUN.json",
+      "module": "updater",
+      "name": "FIRST_RUN",
+      "count": 1
+    },
+    {
+      "file": "updater__RUN_LOCK.json",
+      "module": "updater",
+      "name": "RUN_LOCK",
+      "count": 1
+    },
+    {
+      "file": "updater__SHELLS.json",
+      "module": "updater",
+      "name": "SHELLS",
+      "count": 1
+    },
+    {
+      "file": "vehicles_compendium__UNCOUNTED_KEYS.json",
+      "module": "vehicles_compendium",
+      "name": "UNCOUNTED_KEYS",
+      "count": 1
+    },
+    {
+      "file": "vehicles_compendium__UNCOUNTED_PAGES.json",
+      "module": "vehicles_compendium",
+      "name": "UNCOUNTED_PAGES",
+      "count": 1
+    }
+  ],
+  "skipped": [
+    {
+      "file": "activities.py",
+      "name": "ST",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities.py",
+      "name": "MIRRORED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "PLACES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "POOL_NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "DRONE_PLACES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "RACE_CONTENT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "RACE_POOL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "DRONE_RECORDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "POOL_PLACES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "RANGE_PLACES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "RANGE_RECORDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "RANGES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "MEDAL_BASES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "UNLOCKS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "UNLOCK_NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "EXTRA",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "LINES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "LINE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "READERS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "COURSE_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "activities2.py",
+      "name": "WRITERS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "M32",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "Q",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "SLOT_AMMO",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "STANDARD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "NONLETHAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "AMOUNT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "ALL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "BY_HASH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "FULL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "LABEL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ammo.py",
+      "name": "ITEM_NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "MAX_RECOVERY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "FROZEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DESKTOP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "ROOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "MAC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DATA",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "ASSET_GRANTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DT_PORTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DT_ANNOUNCE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DT_ADVERTISE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "NETIFS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "PORT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "BIND",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "ALLOW_NETS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "OK_HOSTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "TOKEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "COOKIE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "SHELL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "SHELL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "CLOSED_PAGE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "MAP_ART_DIR",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "GTA_TITLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "WORLD_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "PY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "INPROC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "FW_PROGRAM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "LAST_SEEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "LOCK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DEV_KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "ACCOUNT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "G",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "QUEUE_WAIT_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "TOKEN_PROVIDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "POOL_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "POOL_CRYPT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "OFFDEVICE_SERVICES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "UPDATER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "RESTART",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "CHOICE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "CANCEL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "LINE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "HOME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "CONSOLE_DIR_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "FW_PAIR_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "GT_PAIR_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "PSN_ACCOUNT_PREFIX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DISK_FULL_ERRNO",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DENIED_ERRNO",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DISK_MIN_FREE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "EDIT_MIN_FREE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "PATH_ERRNO",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "TOOL_FULL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "TOOL_DENIED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "TOOL_NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "SLOT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "OUTFIT_ART_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "RESTORE_HOURS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "DECRYPT_STALE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "BACKUP_MIGRATION",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "SEARCH_LINE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "GLOBAL_IPV6",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "REQUEST",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "XBOX_ID_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "app.py",
+      "name": "BROWSER_ENV",
+      "why": "not a plain table"
+    },
+    {
+      "file": "assetgrant.py",
+      "name": "URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "assetgrant.py",
+      "name": "GRANT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "assetgrant.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "OUTFIT_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "RESET_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "STORY_COLOUR",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "EXPLORER_BEARDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "BEARD_KITS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "BC_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "BC_SUBS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "BROW_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "LASH_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "ALL_STYLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "ALL_COLOURS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "NAMES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "OFFER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "BY_ID",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "KIT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barber.py",
+      "name": "TOKEN_AT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barberdata.py",
+      "name": "ALL_STYLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barberdata.py",
+      "name": "ALL_COLOURS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barberdata.py",
+      "name": "ALL_BEARDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "barberdata.py",
+      "name": "ALL_BEARD_COLOURS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "bootstrap.py",
+      "name": "TOP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "bootstrap.py",
+      "name": "FORBIDDEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "B_COUNTER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "STORY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "CATEGORY_OF",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "CHEAT_RECORD_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "CHEAT_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "BY_UNLOCK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "BY_TRACKER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "challenges.py",
+      "name": "CHEAT_TEXT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "OUTFIT_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "KIT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "HEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "OUTFIT_STATES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "PARTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "KEEP_ROLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "KEEP_KITS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "CW_CACHE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "CW_LOOK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "CW_OUTFIT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "ROLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "GEN_CACHE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "ALL_CACHE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "PRESETS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "charlooks.py",
+      "name": "WORN_KITS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "checklist.py",
+      "name": "OVERALL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "checklist.py",
+      "name": "LINES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "checklist.py",
+      "name": "BY_KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "checklist.py",
+      "name": "WEIGHTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "checklist.py",
+      "name": "ITEM_CHECKS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "cloudcheck.py",
+      "name": "BLOCK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "cloudcheck.py",
+      "name": "FULL_SET_BYTES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "SPAWN_PATH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "COLS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "HOOPS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "AHOL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "FLAMINGO_SUFFIXES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "FLAMINGOS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "MAGAZINES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "BOOKSWAPS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "WATCHES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "MAGSTYLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "WYMAN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "SCAN146",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "DOUBLOONS_OCIO",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "GOLD_DOUBLOONS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "INF303",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "METEORITES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "CARD_SETS_TURNED_IN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "CARDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "CARD_ITEM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "CARD_TEAM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "CARD_PLAYER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "CARD_LABEL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "CARD_TEAMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "BY_CAT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "ALIASES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "collectibles2.py",
+      "name": "EXTRA_INFINITE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "compendium.py",
+      "name": "SEEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "compendium.py",
+      "name": "WEAPON_NOT_STANDARD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "compendium.py",
+      "name": "CANDIDATES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "compendium.py",
+      "name": "GROUPS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "completiondata.py",
+      "name": "UNDER_BRIDGES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "M32",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "Q",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "POCKET",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "CONSUMABLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "EXPERIMENTAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "ALL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "EXP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "MOST",
+      "why": "not a plain table"
+    },
+    {
+      "file": "consumables.py",
+      "name": "LABEL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "curlshim.py",
+      "name": "VERSION_LINE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "drafts.py",
+      "name": "KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "drafts.py",
+      "name": "MAX_DRAFT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "drafts.py",
+      "name": "MAX_TOTAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "drafts.py",
+      "name": "MAX_AGE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "drafts.py",
+      "name": "SECRETISH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ed25519.py",
+      "name": "P",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ed25519.py",
+      "name": "L",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ed25519.py",
+      "name": "D",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ed25519.py",
+      "name": "SQRT_M1",
+      "why": "not a plain table"
+    },
+    {
+      "file": "ed25519.py",
+      "name": "B",
+      "why": "not a plain table"
+    },
+    {
+      "file": "encsave.py",
+      "name": "IMAGE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "encsave.py",
+      "name": "PFS_MAGIC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "encsave.py",
+      "name": "PFS_BLOCK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "encsave.py",
+      "name": "MAX_IMAGE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "encsave.py",
+      "name": "MAX_UPLOAD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "encsave.py",
+      "name": "ACCOUNT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "equip.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "equip.py",
+      "name": "OUTFIT_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "equip.py",
+      "name": "SLOT_NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "equip.py",
+      "name": "EXTRA_NAMES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "equip.py",
+      "name": "NAMED_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "equip.py",
+      "name": "STATES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "equip.py",
+      "name": "VERIFIED_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "featurelib.py",
+      "name": "joaat",
+      "why": "not a plain table"
+    },
+    {
+      "file": "fencing.py",
+      "name": "STORY_H",
+      "why": "not a plain table"
+    },
+    {
+      "file": "fog.py",
+      "name": "NAMED_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "fog.py",
+      "name": "REGION_ID",
+      "why": "not a plain table"
+    },
+    {
+      "file": "fog.py",
+      "name": "ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "fog.py",
+      "name": "KNOWN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "fog.py",
+      "name": "CLEAR",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gamewardrobeitems.py",
+      "name": "GAME_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gangs.py",
+      "name": "K_KNOWN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gangs.py",
+      "name": "GANGS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gangs.py",
+      "name": "FRONTS_CATEGORY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gangs.py",
+      "name": "ALL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gangs.py",
+      "name": "CATEGORY_SIZES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gangs.py",
+      "name": "K_TASKS_UNLOCKED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "LISTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "K_VEH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "MAIN_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "VEH_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "BOOL_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "SIGNED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "K_LEDGER_LISTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "OWNER_MAP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "OWNER_LABEL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "GARAGES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "SPOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "SPOT_INDEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_ITEM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_SIZES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_SIZE_BY_ITEM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_SLOT_INDEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_PRESETS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_BAG_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRUNK_CATALOG",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "NO_REG_CLASSES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "WEAR_CLASSES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "TRACKER_WORDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "OMITTED_PARTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "VARIANT_OMITTED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "ITEM_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "ITEM_BUDGET",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "ITEM_HEADROOM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "SPECIAL_PS5_TESTED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "HELD_BACK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "EDITION_EXPERIMENTAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "EDITION_GARAGE_ONLY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "UPGRADE_KEYS_TOP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "UPGRADE_KEYS_ADD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "UPGRADES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "MODELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "GD_TRUNK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "EDITIONS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "AIRCRAFT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "CALLABLE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "CALLABLE_EXP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "CALL_ANY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "SLOT_CARS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "CRASH_WARN_MODELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "CRASH_WARN_POLICE_SPEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "CRASH_WARN_CALL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "PROPERTIES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "PLATE_GAP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "AUTOSAVE_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "DONOR_BYTES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "PARTSWAP_NEVER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "MOVE_OUT_BITS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "POLICE_SPEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "POLICE_SPEC_PS5",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "SHERIFF_HIGHWAY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "POLICE_LOOK_PS5",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garage.py",
+      "name": "STANDOUT_TRUNK_6",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagemods.py",
+      "name": "ITEM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagemods.py",
+      "name": "LOOSE_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagemods.py",
+      "name": "LABELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagemods.py",
+      "name": "NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagemods.py",
+      "name": "GROUP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepartswap.py",
+      "name": "BONES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepartswap.py",
+      "name": "MOUNT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garageplatedesigns.py",
+      "name": "SEEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garageplatedesigns.py",
+      "name": "WORD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garageplatedesigns.py",
+      "name": "BY_DESIGN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garageplates.py",
+      "name": "PLATE_TEXT_WORDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolice.py",
+      "name": "ROOF_BAR_BY_HASH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolice.py",
+      "name": "POLICE_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolice.py",
+      "name": "POLICE_MODEL_HASHES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolicekit.py",
+      "name": "SIREN_SOUNDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolicekit.py",
+      "name": "ALL_LIVERIES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolicekit.py",
+      "name": "ALL_LIGHTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolicevariants.py",
+      "name": "BY_KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagepolicevariants.py",
+      "name": "BY_PRESET",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagestock.py",
+      "name": "STOCK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garagevariants.py",
+      "name": "OVERSIZED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "subprocess",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "USER_AGENT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "TOKEN_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "DEVICE_CODE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "USER_CODE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "INSTALL_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "HEAD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garlic.py",
+      "name": "CURL_RELATIVE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garmentdrops.py",
+      "name": "DROPPED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garments.py",
+      "name": "GARMENT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "garments.py",
+      "name": "STATES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "growth.py",
+      "name": "CODE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "growth.py",
+      "name": "PATH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "growth.py",
+      "name": "OWNER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gtatitles.py",
+      "name": "TITLE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gtatitles.py",
+      "name": "CONTENT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gtatitles.py",
+      "name": "SAVE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gtatitles.py",
+      "name": "NAME_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gundata.py",
+      "name": "ALL_RECIPES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gundata.py",
+      "name": "EXPERIMENTAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gundata.py",
+      "name": "EXPERIMENTAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gungear.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gungear.py",
+      "name": "M32",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gungear.py",
+      "name": "F",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "M32",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "LISTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "K_WEAPONS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "MAIN_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "WEAPON_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "BOOL_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "NTH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "ROOT_ITEM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "ROOT_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "OFFERED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "ALL_RECIPES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "EXPERIMENTAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "UNLISTED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "UNARMED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "THROWN_BY_HASH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "THROWN_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "NEW_155",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "LEGENDARY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "STANDOUT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "STORY_STANDOUT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "guns.py",
+      "name": "STANDOUT_KITS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gunvariants.py",
+      "name": "DISCOVERED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gyms.py",
+      "name": "SLOT_DOCUMENT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gyms.py",
+      "name": "PLAYER_ROOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "gyms.py",
+      "name": "ITEM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hairdata.py",
+      "name": "STYLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hairdata.py",
+      "name": "COLOURS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "heistprep.py",
+      "name": "HEISTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hideoutwatches.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hoops.py",
+      "name": "LABEL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hoops.py",
+      "name": "COUNTY_OF",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hoops.py",
+      "name": "MAP_CATEGORY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hoops.py",
+      "name": "COUNTY_TOTALS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "hoops.py",
+      "name": "KNOWN_COUNTY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "inproc.py",
+      "name": "CURRENT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "inproc.py",
+      "name": "TOOL_OF",
+      "why": "not a plain table"
+    },
+    {
+      "file": "installtoken.py",
+      "name": "TOKEN_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "installtoken.py",
+      "name": "INSTALL_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "installtoken.py",
+      "name": "ENROLL_URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "installtoken.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "invrepair.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "invrepair.py",
+      "name": "LISTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "invslots.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "invslots.py",
+      "name": "MONEY_ROOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "invslots.py",
+      "name": "VEHICLE_ROOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "invslots.py",
+      "name": "OWN_BOXES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "itemcode.py",
+      "name": "HEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "itemcode.py",
+      "name": "NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "itemcode.py",
+      "name": "MODELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "M32",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "U64",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "LISTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "WARDROBE_COLUMNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "GUNS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "BEARD_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "GEAR_KINDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "SHOWN_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "SHOWN_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "FAMILIES_PAGE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "SHOWN_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "ONLY_IN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "POCKET",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "REMOVABLE_KINDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "VEST_GARMENTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "OWNER_ONLY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "VEST_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "VEST_WORN_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "LOCKER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "items.py",
+      "name": "VARIANTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "levels.py",
+      "name": "PATH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "levels.py",
+      "name": "CHAR_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "MAX_FRAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "MAX_ARCHIVE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "MAX_UNPACKED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "CHUNK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "SAFE_INTEGER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "HOST_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "VALUE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "ACCOUNT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "NAME_PART_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "BAD_ZIP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "localworker.py",
+      "name": "NOT_HELPER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "lookrepair.py",
+      "name": "PIERCING",
+      "why": "not a plain table"
+    },
+    {
+      "file": "lookrepair.py",
+      "name": "HEADS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "lookrepair.py",
+      "name": "STORY_PIERCINGS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "main.py",
+      "name": "FROZEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "main.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "mm_gmods154.py",
+      "name": "ITEM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "mm_gmods154.py",
+      "name": "LOOSE_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "mm_gmods154.py",
+      "name": "LABELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "mmchar.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "mmchar.py",
+      "name": "HEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "moddedlooks.py",
+      "name": "LOOKS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "moddedlooks.py",
+      "name": "COSTUME_LOOKS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "models3d.py",
+      "name": "ASSETS_BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "models3d.py",
+      "name": "OK_EXTENSIONS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "models3d.py",
+      "name": "NEEDS_DECODER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "models3d.py",
+      "name": "DECODED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "models3d.py",
+      "name": "GRANT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "models3d.py",
+      "name": "IMPORTMAP",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "MONEY_CAT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "BANKS_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "BOX_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "CASH_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "PENDING_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "PROPERTY_STORAGE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "BIG_BOXES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "ITEM_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "SAVINGS_BOXES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "ACCOUNTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "MONEY_STATS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "STASH_STAT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "money.py",
+      "name": "PARSED_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "netifs.py",
+      "name": "Address",
+      "why": "not a plain table"
+    },
+    {
+      "file": "netifs.py",
+      "name": "BSD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "ENTRY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "BUNDLED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "STORY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "BARE_PIECES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "LAYERS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "TIGHTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "UNDIES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "HIDES_ANY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfiteditor.py",
+      "name": "ONE_BODY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "ENTRY_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "NTH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "OUTFIT_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "OUTFIT_ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "LISTED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "BY_ID",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "GEAR",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "RECORD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "KEY_LEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "TRUNK_KINDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "TRUNK_COSTUME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "NO_TRUNK_MODELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "OWNED_ONLY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfits.py",
+      "name": "OWNED_ONLY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "VERSION2",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "PREFIX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "LETTER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "MAX_FILE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "HEX8",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "B64",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "CTRL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "INVISIBLE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "DASHES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "HEAD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "outfitshare.py",
+      "name": "PIECE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "SAVES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "STORY_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "CONTAINER_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "VERSION_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "MAX_UPLOAD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "MAX_UNPACKED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "DEVICE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "platforms.py",
+      "name": "SLOT_NAME_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "SET_NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "OUTFIT_KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "VEST",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "VEST_SLOT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "VESTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "NEVER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "player.py",
+      "name": "PROFILES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "radio.py",
+      "name": "VAULT_ON",
+      "why": "not a plain table"
+    },
+    {
+      "file": "rangerewards.py",
+      "name": "AWARDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "reapply.py",
+      "name": "APPLY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "RELAY_URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "TOKEN_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "CRYPT_URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "STATUS_URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "NAME_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "ACCOUNT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "CODE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "POOL_BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "POOL_KEYS_URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "POOL_CRYPT_URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "relayworker.py",
+      "name": "POOL_STATUS_URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "NEW_FLAGS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "JOB_FLAGS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "JOB_TYPES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "ALL_TYPES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "LINE_SUMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "STICKUP_SURE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "LINES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "BY_ID",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "WRITABLE_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "BANK_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "LARGE_BANKS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "LIKELY_VAULTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "robberies.py",
+      "name": "VAULT_SETS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savebrowse.py",
+      "name": "READ_ONLY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savebrowse.py",
+      "name": "FIELD_RULES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "joaat",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "TYPE_RANGE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "MONEY_BASES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "VAL_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "EARN_SOURCES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "AMMO_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "AMMO_HASH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "AMMO_LABELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "SLOT_AMMO",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "Spec",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "STARS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "FEATURED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "FEATURED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "DEFAULT_MAX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "STUNT_GROUPS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "COMPLETION_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "STUNT_KINDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "STUNT_GROUP_OF",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savedit.py",
+      "name": "STUNT_KIND_OF",
+      "why": "not a plain table"
+    },
+    {
+      "file": "saveline.py",
+      "name": "URL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "saveline.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "savetimes.py",
+      "name": "ISO_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "sharecode2.py",
+      "name": "SETS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "sharecode2_data.py",
+      "name": "TABLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "sidemissions.py",
+      "name": "EDITED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "slotnotes.py",
+      "name": "KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "socialposts.py",
+      "name": "BY_KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "socialposts.py",
+      "name": "NP_FLOW_WAIT_ROW",
+      "why": "not a plain table"
+    },
+    {
+      "file": "socialposts.py",
+      "name": "MISSABLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "socialposts.py",
+      "name": "MISSABLE_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "socialposts.py",
+      "name": "REOFFER_MISSABLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "ART",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "TRACKER_PARTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "TRACKER_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "CONFIG_LOOKS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "GAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "CALLED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "MISSION",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "ALL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "BY_PRESET",
+      "why": "not a plain table"
+    },
+    {
+      "file": "standout.py",
+      "name": "WRONG_FACING_CAPTURES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyblock.py",
+      "name": "MISSIONS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyblock.py",
+      "name": "BY_ID",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyblock.py",
+      "name": "ROOM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyblock.py",
+      "name": "ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyfixes.py",
+      "name": "CMD_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyfixes.py",
+      "name": "FIXES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyfixes.py",
+      "name": "BY_KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "OUTFIT_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "STYLE_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "NPC_STYLE_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "STORY_STYLE_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "COLOUR_NAMES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "KIT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "TOKEN_AT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "KIT_NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "storyhair.py",
+      "name": "KIT_STATE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tasks.py",
+      "name": "PROFILE_OWNERS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tasks.py",
+      "name": "B_MEDAL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tasks.py",
+      "name": "THRESHOLD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tasks.py",
+      "name": "WEAK_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tasks.py",
+      "name": "STORY_MISSION_OWNERS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tattoos.py",
+      "name": "BASE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tattoos.py",
+      "name": "FOLLOW_RECORDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tattoos.py",
+      "name": "NAME",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tattoos.py",
+      "name": "RETIRED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tattoos.py",
+      "name": "SEEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tattoos.py",
+      "name": "OFFER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "teleport.py",
+      "name": "CHARACTERS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "teleport.py",
+      "name": "GRID_FILE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "teleport.py",
+      "name": "SPOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "trophydata.py",
+      "name": "Trophy",
+      "why": "not a plain table"
+    },
+    {
+      "file": "trophydata.py",
+      "name": "TROPHIES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "trophydata.py",
+      "name": "GRADE_ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "BAG_KINDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "MASK_KINDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "KIT_KINDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "SECURITY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "PIECES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "BY_ID",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "TRUNK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "DROPPED_OK",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "NOT_SHOWN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "NO_SHOW",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "NO_SHOW_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "NO_SHOW_INT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "tryonpieces.py",
+      "name": "MASCOT_IDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "PUBLIC_KEY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "CHECK_EVERY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "ASSET_LIMIT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "PLATFORM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "EXECUTABLE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "FROZEN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "VERSION_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "SUMS_LINE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "NAME_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "BUNDLE_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "WIN_RESERVED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "HELD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "updater.py",
+      "name": "UNSAFE_TEXT",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehiclenames.py",
+      "name": "BY_HASH",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehiclenames.py",
+      "name": "INDEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "SEC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "T_VEHICLES",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "NOT_OFFERED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "LIKELY",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "VEHICLE_DATA",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "PAGE_OF",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "EXTRA_MODELS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicles_compendium.py",
+      "name": "HELD_ORDER",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "PREFIX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "PREFIX2",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "MAX_FILE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "J",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "HEX8",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "B64",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "CTRL",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "ALL_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "FILE_CAR_KEYS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "NEVER_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "SHARED_SLOTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "WORD_INDEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "ITEM_INDEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "SUFFIX_INDEX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "WORD_TIERS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare.py",
+      "name": "TRUNK_ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare_data.py",
+      "name": "WORDS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehicleshare_data.py",
+      "name": "ITEMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehstats.py",
+      "name": "REPAIRED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehstats.py",
+      "name": "EMPTY_DEFORM",
+      "why": "not a plain table"
+    },
+    {
+      "file": "vehstats.py",
+      "name": "PERF",
+      "why": "not a plain table"
+    },
+    {
+      "file": "wardrobecheck.py",
+      "name": "CLOTHING",
+      "why": "not a plain table"
+    },
+    {
+      "file": "wardrobecheck.py",
+      "name": "WHO",
+      "why": "not a plain table"
+    },
+    {
+      "file": "weaponunlocks.py",
+      "name": "PS5_CONFIRMED",
+      "why": "not a plain table"
+    },
+    {
+      "file": "weaponunlocks.py",
+      "name": "VARIANT_KITS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "weaponunlocks.py",
+      "name": "GARMENTS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "weaponunlocks.py",
+      "name": "GAME_UNHELD",
+      "why": "not a plain table"
+    },
+    {
+      "file": "winfirewall.py",
+      "name": "RULE_TCP_PUBLIC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "winfirewall.py",
+      "name": "RULE_UDP_PUBLIC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "winfirewall.py",
+      "name": "NOWIN",
+      "why": "not a plain table"
+    },
+    {
+      "file": "winpath.py",
+      "name": "WINDOWS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "winpath.py",
+      "name": "UNC_PREFIX",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "STORY_FLAGS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "PLATFORMS",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "PS5_AUTOSAVE_SIZE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "SLOT_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "MAX_FILE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "MAX_JSAV",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "Header",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "Keys",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "MAX_KEY_FILE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "PFS_MAGIC",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "PARTIAL_NAME_RE",
+      "why": "not a plain table"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "ARCHIVE_MAGIC",
+      "why": "Object of type bytes is not JSON serializable"
+    },
+    {
+      "file": "xboxsave.py",
+      "name": "SAVE_MAGIC",
+      "why": "Object of type bytes is not JSON serializable"
+    }
+  ]
+}

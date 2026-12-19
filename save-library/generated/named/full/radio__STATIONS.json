@@ -1,0 +1,24 @@
+{
+  "source": "engine/radio.py STATIONS",
+  "count": 18,
+  "data": {
+    "48548c26": "Media Player",
+    "89290e4e": "Flash FM",
+    "a7e557a1": "VCRR",
+    "c93a6878": "V-Rock",
+    "f7aa5da0": "Vice City FM",
+    "bd4f1e73": "Honey FM",
+    "a9a65866": "Cocoteo FM",
+    "5869fb39": "The Chamber 106.6",
+    "cbecb4f9": "Stockyard FM",
+    "ef31c3e4": "Kaleidoscope FM",
+    "f3992334": "AfroBank FM",
+    "bd3ee99f": "Gloriana Blues Radio",
+    "6c585bec": "Emotion 98.3",
+    "52d5c2c4": "Symphony FM",
+    "1e46dd6f": "Radio La Ola",
+    "f2082835": "Back Country Radio",
+    "cbc02b72": "Dirty South Classics",
+    "914c61b6": "The Vault Radio"
+  }
+}

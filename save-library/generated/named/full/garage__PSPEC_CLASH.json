@@ -1,0 +1,10 @@
+{
+  "source": "engine/garage.py PSPEC_CLASH",
+  "count": 4,
+  "data": {
+    "edition": "an edition car",
+    "standout": "a standout",
+    "call": "a ScooterBrothers call",
+    "norecord": "no car record"
+  }
+}

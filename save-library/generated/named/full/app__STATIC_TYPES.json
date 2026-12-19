@@ -1,0 +1,16 @@
+{
+  "source": "engine/app.py STATIC_TYPES",
+  "count": 10,
+  "data": {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+    ".svg": "image/svg+xml",
+    ".webp": "image/webp",
+    ".png": "image/png",
+    ".woff2": "font/woff2",
+    ".gz": "application/octet-stream"
+  }
+}

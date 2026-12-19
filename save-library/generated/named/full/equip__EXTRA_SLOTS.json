@@ -1,0 +1,7 @@
+{
+  "source": "engine/equip.py EXTRA_SLOTS",
+  "count": 1,
+  "data": [
+    "slotid_wardrobe_gloves"
+  ]
+}

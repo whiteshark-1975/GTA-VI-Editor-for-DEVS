@@ -1,0 +1,18 @@
+{
+  "module": "garagearmed",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "Armed builds of the callable vehicles whose record carries no weapon mount (garage.py ARMED BUILDS; EXPERIMENTAL,",
+  "tables": {
+    "ARMED": {
+      "count": 5,
+      "sample": {
+        "2189d250": 13,
+        "2f03547b": 13,
+        "a09e15fd": 13,
+        "d4ae63d9": 13,
+        "d80f4a44": 13
+      }
+    }
+  }
+}

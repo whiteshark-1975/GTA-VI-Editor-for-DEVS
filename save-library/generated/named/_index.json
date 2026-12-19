@@ -1,0 +1,208 @@
+{
+  "what": "Doc catalogs. Every row the engine already holds. No samples, no dropped hashes.",
+  "files": [
+    {
+      "file": "qualifier-labels.json",
+      "about": "Game text on a qualifier hash (shops, animals, stunts, vehicles)",
+      "count": 2843,
+      "named": 2843,
+      "unnamed": 0
+    },
+    {
+      "file": "owner-labels.json",
+      "about": "Stat owner hash → mission or place title",
+      "count": 134,
+      "named": 134,
+      "unnamed": 0
+    },
+    {
+      "file": "game-stat-labels.json",
+      "about": "Every stats-screen line (base, qualifier, owner, label)",
+      "count": 393,
+      "named": 393,
+      "unnamed": 0
+    },
+    {
+      "file": "item-labels.json",
+      "about": "Game text keyed by item hash",
+      "count": 221,
+      "named": 221,
+      "unnamed": 0
+    },
+    {
+      "file": "item-internal-names.json",
+      "about": "Every recovered item internal name, hashed",
+      "count": 965,
+      "named": 965,
+      "unnamed": 0
+    },
+    {
+      "file": "slot-names.json",
+      "about": "Every inventory slot name, hashed",
+      "count": 554,
+      "named": 554,
+      "unnamed": 0
+    },
+    {
+      "file": "stat-field-names.json",
+      "about": "Every stat child-field name, hashed",
+      "count": 340,
+      "named": 340,
+      "unnamed": 0
+    },
+    {
+      "file": "clothing.json",
+      "about": "Every wardrobe hash in garmentnames, with its display name",
+      "count": 5722,
+      "named": 5722,
+      "unnamed": 0
+    },
+    {
+      "file": "items.json",
+      "about": "Every wardrobe and gear item row, fields included",
+      "count": 7045,
+      "named": 4691,
+      "unnamed": 2354
+    },
+    {
+      "file": "game-item-names.json",
+      "about": "Game item-database names",
+      "count": 6973,
+      "named": 6973,
+      "unnamed": 0
+    },
+    {
+      "file": "vehicles.json",
+      "about": "Game vehicle model names",
+      "count": 1,
+      "named": 1,
+      "unnamed": 0
+    },
+    {
+      "file": "colourways.json",
+      "about": "Game colour and print names on a garment hash",
+      "count": 20,
+      "named": 20,
+      "unnamed": 0
+    },
+    {
+      "file": "guns.json",
+      "about": "Every gun hash, name when the catalogue has one, full recipe",
+      "count": 96,
+      "named": 96,
+      "unnamed": 0
+    },
+    {
+      "file": "gun-recipes.json",
+      "about": "Every verified gun recipe, every part",
+      "count": 18,
+      "named": 18,
+      "unnamed": 0
+    },
+    {
+      "file": "stunt-jumps.json",
+      "about": "All 130 stunt-jump hashes with place name, pin, challenge, county",
+      "count": 130,
+      "named": 130,
+      "unnamed": 0
+    },
+    {
+      "file": "base-jumps.json",
+      "about": "BASE jumps and confirmed pin matches",
+      "count": 25,
+      "named": 25,
+      "unnamed": 0
+    },
+    {
+      "file": "knife-flights.json",
+      "about": "All 40 knife-flight hashes",
+      "count": 40,
+      "named": 0,
+      "unnamed": 40
+    },
+    {
+      "file": "under-the-bridge.json",
+      "about": "All under-the-bridge hashes",
+      "count": 202,
+      "named": 0,
+      "unnamed": 202
+    },
+    {
+      "file": "tattoos.json",
+      "about": "Every parlour tattoo hash, name when the game has one",
+      "count": 772,
+      "named": 687,
+      "unnamed": 85
+    },
+    {
+      "file": "cards.json",
+      "about": "All 480 collectible cards",
+      "count": 480,
+      "named": 480,
+      "unnamed": 0
+    },
+    {
+      "file": "vehicle-rename-words.json",
+      "about": "Every phone vehicle-rename word",
+      "count": 119,
+      "named": 119,
+      "unnamed": 0
+    },
+    {
+      "file": "outfit-internal-names.json",
+      "about": "Every outfit piece internal name",
+      "count": 54,
+      "named": 54,
+      "unnamed": 0
+    },
+    {
+      "file": "outfits.json",
+      "about": "Every bundled outfit, full piece list",
+      "count": 443,
+      "named": 443,
+      "unnamed": 0
+    },
+    {
+      "file": "barberdata-names.json",
+      "about": "Barber styles",
+      "count": 397,
+      "named": 397,
+      "unnamed": 0
+    },
+    {
+      "file": "hairdata-names.json",
+      "about": "Hair names",
+      "count": 2394,
+      "named": 2394,
+      "unnamed": 0
+    },
+    {
+      "file": "gunvariants-recipes.json",
+      "about": "Gun variant recipes",
+      "count": 23,
+      "named": 23,
+      "unnamed": 0
+    },
+    {
+      "file": "gamekits-labels.json",
+      "about": "Game kit labels",
+      "count": 15,
+      "named": 15,
+      "unnamed": 0
+    },
+    {
+      "file": "gamekits-recipes.json",
+      "about": "Game kit recipes",
+      "count": 14,
+      "named": 14,
+      "unnamed": 0
+    },
+    {
+      "file": "race-challenges.json",
+      "about": "Race Challenge qualifiers in map order",
+      "count": 13,
+      "named": 13,
+      "unnamed": 0
+    }
+  ]
+}

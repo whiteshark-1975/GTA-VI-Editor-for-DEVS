@@ -1,0 +1,14 @@
+{
+  "source": "engine/charlooks.py ZONE_ROLES",
+  "count": 8,
+  "data": [
+    "head",
+    "eyes",
+    "hair",
+    "hands",
+    "feet",
+    "lashes",
+    "eyecaps",
+    "teeth"
+  ]
+}

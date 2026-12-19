@@ -1,0 +1,415 @@
+{
+  "count": 82,
+  "sections": {
+    "029bbf82": {
+      "name": "MasterVersion",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 75
+    },
+    "6ac593ca": {
+      "name": "FogOfWar",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 38071
+    },
+    "765fb4e3": {
+      "name": "SimpleVariables",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 305
+    },
+    "d3f59a5e": {
+      "name": "Inventory (money.SEC_INV)",
+      "source": "engine-alias",
+      "text_len": 590355
+    },
+    "6df5d2cf": {
+      "name": "UnlockItem packed block 0",
+      "source": "engine-alias",
+      "text_len": 22552
+    },
+    "7f587594": {
+      "name": "UnlockItem packed block 1",
+      "source": "engine-alias",
+      "text_len": 19999
+    },
+    "038b7dfc": {
+      "name": "UnlockItem packed block 2 (empty)",
+      "source": "engine-alias",
+      "text_len": 128
+    },
+    "84ca8078": {
+      "name": "UnlockItem packed block 3 (empty)",
+      "source": "engine-alias",
+      "text_len": 128
+    },
+    "148e710f": {
+      "name": "UnlocksMarkedNew (CodeSaveBlock)",
+      "source": "content-inferred",
+      "text_len": 118
+    },
+    "7dae2735": {
+      "name": "MiniMap",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 480
+    },
+    "e528fe31": {
+      "name": "PlayerPed",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 234
+    },
+    "dbf71c51": {
+      "name": "Compendium",
+      "source": "engine-alias",
+      "text_len": 16260
+    },
+    "56e4cf96": {
+      "name": "PersChars",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 122527
+    },
+    "00894282": {
+      "name": "StuntJumps",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 52
+    },
+    "9eb34864": {
+      "name": "RadioStations",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 79948
+    },
+    "72194fcc": {
+      "name": "Garages",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 67
+    },
+    "7e56d644": {
+      "name": "Vehicles",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 69255
+    },
+    "c3fe6d91": {
+      "name": "PersistentDataStore",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 83
+    },
+    "b2a81841": {
+      "name": "Camera",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 132
+    },
+    "227edfca": {
+      "name": "AIDialogue",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 443
+    },
+    "3000010d": {
+      "name": "Challenges",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 26249
+    },
+    "e4fcc5fa": {
+      "name": "Collectibles tables (Unique+Infinite)",
+      "source": "engine-alias",
+      "text_len": 41011
+    },
+    "5399d3f4": {
+      "name": "Persistence",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 85335
+    },
+    "b86613ff": {
+      "name": "Audio",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 3803
+    },
+    "fdc1a7e8": {
+      "name": "Factions",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 82
+    },
+    "ba7a26ca": {
+      "name": "ContentPools",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 32182
+    },
+    "e576e2f2": {
+      "name": "Phone contacts list",
+      "source": "engine-alias",
+      "text_len": 2965
+    },
+    "8496351d": {
+      "name": "ContentTags",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 43998
+    },
+    "940e954d": {
+      "name": "Discovery",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 54696
+    },
+    "749dffa7": {
+      "name": "Cooldowns",
+      "source": "engine-alias",
+      "text_len": 40565
+    },
+    "22a87829": {
+      "name": "PlayerCharacter",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 734
+    },
+    "dee848ca": {
+      "name": "Enterprises",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 22589
+    },
+    "996ec08e": {
+      "name": "Photos",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 4587
+    },
+    "f3b0a9d2": {
+      "name": "InGameMedia",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 1204
+    },
+    "f3401149": {
+      "name": "NonInteractiveEvents",
+      "source": "engine-alias",
+      "text_len": 149
+    },
+    "3a4cbf5d": {
+      "name": "Robbery",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 67082
+    },
+    "0635cbd9": {
+      "name": "Stats (money.SEC_STAT)",
+      "source": "engine-alias",
+      "text_len": 355436
+    },
+    "9653b39d": {
+      "name": "PlayerAppearance",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 85156
+    },
+    "d9851844": {
+      "name": "ScriptFlow",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 113206
+    },
+    "bb410330": {
+      "name": "Script objectives / ObjectiveLabel block",
+      "source": "content-inferred",
+      "text_len": 540
+    },
+    "b9d00096": {
+      "name": "ScriptCellphoneGallery",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 506
+    },
+    "94038a79": {
+      "name": "ScriptNewsApp",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 16194
+    },
+    "557e6aef": {
+      "name": "ScriptSocialMedia",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 143398
+    },
+    "d78473bf": {
+      "name": "ScriptTextMessage",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 212471
+    },
+    "c2789fda": {
+      "name": "ScriptSaveBlock (empty array bank)",
+      "source": "content-inferred",
+      "text_len": 185
+    },
+    "96f1a1c3": {
+      "name": "ScriptCellphoneSim",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 12652
+    },
+    "bc20f32c": {
+      "name": "DynamicLocationSaveData",
+      "source": "content-inferred",
+      "text_len": 759
+    },
+    "c5c89169": {
+      "name": "ScriptContentPersistent",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 40228
+    },
+    "63872e4a": {
+      "name": "ScriptPersistentProps",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 453
+    },
+    "7459c1a4": {
+      "name": "ScriptShops",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 895
+    },
+    "6296c122": {
+      "name": "ScriptBankLedger",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 32158
+    },
+    "dd2f5bec": {
+      "name": "ScriptFence",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 6043
+    },
+    "e20d2759": {
+      "name": "ScriptOutfits",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 5723
+    },
+    "46f14889": {
+      "name": "ScriptCharacterPhysique",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 20800
+    },
+    "39f9d084": {
+      "name": "ScriptVehicleTracking",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 1107
+    },
+    "8f773abc": {
+      "name": "ScriptArcadeGames",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 1190
+    },
+    "d7bab5ff": {
+      "name": "ScriptEntityInteraction",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 1990
+    },
+    "a59a2a6d": {
+      "name": "ScriptAmbientInteraction",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 994
+    },
+    "f0e30b1d": {
+      "name": "ScriptTutorials",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 11113
+    },
+    "86572177": {
+      "name": "ScriptAmbientObjective",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 46879
+    },
+    "20c37cf5": {
+      "name": "ScriptAppearanceDirector",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 1375
+    },
+    "e9bcf3c7": {
+      "name": "ScriptHeist",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 2151
+    },
+    "138c815f": {
+      "name": "ScriptLaw",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 270
+    },
+    "ec2a7ce9": {
+      "name": "ScriptInitialSpawn",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 330
+    },
+    "f74954e3": {
+      "name": "ScriptPlayerCharacterSchedule",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 275
+    },
+    "5299e475": {
+      "name": "ScriptGameCompletion",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 20360
+    },
+    "a9bfefa7": {
+      "name": "ScriptSaveBlock (empty)",
+      "source": "content-inferred",
+      "text_len": 66
+    },
+    "e83610aa": {
+      "name": "ScriptMissionChallenges",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 130
+    },
+    "c99f0815": {
+      "name": "Content link SourceContent/TargetContent",
+      "source": "content-inferred",
+      "text_len": 191
+    },
+    "82d20a80": {
+      "name": "ScriptCachedTimer",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 512
+    },
+    "e239d1ec": {
+      "name": "ScriptUGCPhotos",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 1290
+    },
+    "4d0260c2": {
+      "name": "ScriptPartnerSwitcher",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 104
+    },
+    "822c98af": {
+      "name": "ScriptPartnerFencing",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 187
+    },
+    "930cf081": {
+      "name": "ScriptTemperament",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 314
+    },
+    "4bd07eca": {
+      "name": "ScriptVehicleSummoner",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 131
+    },
+    "f7b54200": {
+      "name": "ScriptMediaDisplay",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 944
+    },
+    "8aea0b6b": {
+      "name": "ScriptSportsActivities",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 338
+    },
+    "ded7dcd6": {
+      "name": "ScriptTimeOfDayCheckpoint",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 97
+    },
+    "56115c7a": {
+      "name": "ScriptChitChat",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 4881
+    },
+    "1f85d07f": {
+      "name": "ScriptItemEffect",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 66
+    },
+    "658093ff": {
+      "name": "ScriptPodcastEpisode",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 3683
+    },
+    "1ed95b5e": {
+      "name": "ScriptRadioFlow",
+      "source": "savekeys.SECTION_NAMES",
+      "text_len": 12280
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "engine/barber.py PLURAL",
+  "count": 3,
+  "data": {
+    "style": "hairstyles",
+    "colour": "hair colours",
+    "beard": "beards"
+  }
+}

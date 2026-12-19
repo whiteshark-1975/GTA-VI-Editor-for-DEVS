@@ -1,0 +1,11 @@
+{
+  "source": "engine/socialposts.py NP_EMPTY",
+  "count": 5,
+  "data": {
+    "ints": [],
+    "bools": [],
+    "tags": [],
+    "flowDone": [],
+    "flowWait": false
+  }
+}

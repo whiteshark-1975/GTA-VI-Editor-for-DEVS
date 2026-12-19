@@ -1,0 +1,19 @@
+{
+  "source": "engine/sharecode2_data.py VERSIONS",
+  "count": 1,
+  "data": [
+    {
+      "garments": 12072,
+      "states": 84,
+      "labels": 70,
+      "models": 334,
+      "presets": 282,
+      "words": 1736,
+      "items": 1737,
+      "suffixes": 7,
+      "rowitems": 7550,
+      "pslots": 58,
+      "parts": 9931
+    }
+  ]
+}

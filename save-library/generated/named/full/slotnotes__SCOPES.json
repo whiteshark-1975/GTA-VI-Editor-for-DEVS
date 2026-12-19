@@ -1,0 +1,10 @@
+{
+  "source": "engine/slotnotes.py SCOPES",
+  "count": 4,
+  "data": [
+    "ps5",
+    "ps5-download",
+    "xbox",
+    "file"
+  ]
+}

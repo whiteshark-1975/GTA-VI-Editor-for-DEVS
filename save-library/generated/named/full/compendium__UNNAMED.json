@@ -1,0 +1,122 @@
+{
+  "source": "engine/compendium.py UNNAMED",
+  "count": 29,
+  "data": {
+    "39f29f10": [
+      "Whitetail Doe",
+      "uncounted"
+    ],
+    "dabd068c": [
+      "Cheddar Biscuit",
+      "uncounted"
+    ],
+    "bf2b065a": [
+      "Peaches",
+      "uncounted"
+    ],
+    "f59f9d17": [
+      "Claw Hammer",
+      "uncounted"
+    ],
+    "4969611c": [
+      "Combat Knife",
+      "uncounted"
+    ],
+    "d17e2826": [
+      "Metal Detector",
+      "equipment"
+    ],
+    "ba1a380d": [
+      "L35P",
+      "base"
+    ],
+    "865b7f60": [
+      "Taxi",
+      "base"
+    ],
+    "b16e0de6": [
+      "Boomazoom",
+      "base"
+    ],
+    "7f7dc726": [
+      null,
+      "standout"
+    ],
+    "fdc63d86": [
+      "Venturas BLVD Elegy",
+      "standout"
+    ],
+    "d7c5bf8c": [
+      "Cellerica Caddy",
+      "standout"
+    ],
+    "7fc98542": [
+      "Police Lowline",
+      "uncounted"
+    ],
+    "6a8f503d": [
+      "Shining Sea Squalo",
+      "base or standout"
+    ],
+    "345b8f37": [
+      "Hydroblast",
+      "base or standout"
+    ],
+    "e54c8bcf": [
+      "Airboat 09",
+      "base or standout"
+    ],
+    "7d7c88c0": [
+      "Sea Enchantress",
+      "base or standout"
+    ],
+    "fe77eae6": [
+      "Transient",
+      "base or standout"
+    ],
+    "1b0b0c83": [
+      "S23 CCS",
+      "base or standout"
+    ],
+    "c5541dcf": [
+      null,
+      "base or standout"
+    ],
+    "4c1ed648": [
+      null,
+      "base or standout"
+    ],
+    "a63b5647": [
+      "B3000 Excavator",
+      "base or standout"
+    ],
+    "836ba642": [
+      null,
+      "base or standout"
+    ],
+    "881b4b5a": [
+      "SuperVolito",
+      "base or standout"
+    ],
+    "de08b098": [
+      null,
+      "base or standout"
+    ],
+    "05cec17e": [
+      null,
+      "base or standout"
+    ],
+    "fbc312fd": [
+      "Vapid Dominator Buggy",
+      "base or standout"
+    ],
+    "e0011fc7": [
+      "'67 Dominator Buggy",
+      "base or standout"
+    ],
+    "5c07a028": [
+      null,
+      "base or standout"
+    ]
+  }
+}

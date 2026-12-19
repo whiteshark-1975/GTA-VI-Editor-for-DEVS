@@ -1,0 +1,386 @@
+{
+  "source": "engine/tasks.py KNOWN_OPTIONAL",
+  "count": 95,
+  "data": {
+    "822e57a2": [
+      null,
+      null
+    ],
+    "83598d66": [
+      null,
+      null
+    ],
+    "845ad609": [
+      "Mall Rats",
+      "csc_drt_mall"
+    ],
+    "8729196d": [
+      null,
+      null
+    ],
+    "873335fd": [
+      null,
+      null
+    ],
+    "8913a1db": [
+      null,
+      null
+    ],
+    "897e7590": [
+      null,
+      null
+    ],
+    "8b8f432d": [
+      null,
+      null
+    ],
+    "8bc5133b": [
+      null,
+      null
+    ],
+    "8c9379f4": [
+      "Collect your Venturas BLVD Elegy",
+      null
+    ],
+    "8cfa0575": [
+      "Explore Capri Together",
+      null
+    ],
+    "8d14cfe4": [
+      "The Last Mile: Stormy Weather",
+      null
+    ],
+    "8d988d0c": [
+      null,
+      null
+    ],
+    "8da04fdf": [
+      null,
+      null
+    ],
+    "900bf652": [
+      null,
+      null
+    ],
+    "94e786df": [
+      "Twist Wrist, Smash, Grab",
+      "csc_drt_cnvy"
+    ],
+    "9d73bcef": [
+      "Save for the Future",
+      null
+    ],
+    "9f66e473": [
+      null,
+      null
+    ],
+    "a3bc7019": [
+      "Veteran Hunted",
+      "collehunttut"
+    ],
+    "abd9a24f": [
+      null,
+      null
+    ],
+    "ad8c8a22": [
+      null,
+      null
+    ],
+    "b16a68e5": [
+      "Puff Puff Pass",
+      "csc_mlm_wrhs"
+    ],
+    "b2ad7e36": [
+      "Recover Stashed Cocaine",
+      null
+    ],
+    "b9c704b2": [
+      null,
+      null
+    ],
+    "c1805a52": [
+      null,
+      null
+    ],
+    "c313872d": [
+      null,
+      null
+    ],
+    "c655f1b7": [
+      null,
+      null
+    ],
+    "c6a4785b": [
+      null,
+      null
+    ],
+    "c7a4a8c4": [
+      null,
+      null
+    ],
+    "cc55096c": [
+      null,
+      null
+    ],
+    "cd211559": [
+      null,
+      null
+    ],
+    "cef46b49": [
+      "Read the Label",
+      null
+    ],
+    "d06a1205": [
+      "PEACH!",
+      "csc_mlm_initi"
+    ],
+    "d6b633ab": [
+      null,
+      null
+    ],
+    "da9123e7": [
+      null,
+      null
+    ],
+    "dd3cb651": [
+      "Go Home and Sleep",
+      null
+    ],
+    "dfa27b73": [
+      null,
+      null
+    ],
+    "e3d0f7e5": [
+      "¡Dale Mamba!",
+      null
+    ],
+    "e77dd015": [
+      "If the Clothes Fit",
+      null
+    ],
+    "e9ced5a4": [
+      "Save for the Future",
+      null
+    ],
+    "ee5fe964": [
+      "The Last Mile: Hostile Takeover",
+      null
+    ],
+    "f10c61e4": [
+      null,
+      null
+    ],
+    "f51ef13e": [
+      "Flowers For a Lady",
+      null
+    ],
+    "f618ee38": [
+      "Save for the Future",
+      null
+    ],
+    "f7806a93": [
+      null,
+      null
+    ],
+    "fe519aab": [
+      null,
+      null
+    ],
+    "ff9d7107": [
+      "It's a Date!",
+      null
+    ],
+    "028f9e1c": [
+      "Brother to Brother",
+      "csc_srs_bybst"
+    ],
+    "03cdad54": [
+      "Thrillbillies",
+      "mtl_mud"
+    ],
+    "05e84bf3": [
+      null,
+      null
+    ],
+    "07d1d866": [
+      null,
+      null
+    ],
+    "0aabbf63": [
+      "Bad Driver!",
+      null
+    ],
+    "0d1f3bb2": [
+      null,
+      null
+    ],
+    "0ff67528": [
+      null,
+      null
+    ],
+    "174e9b2c": [
+      null,
+      null
+    ],
+    "1a132d06": [
+      null,
+      null
+    ],
+    "1a82f38d": [
+      null,
+      null
+    ],
+    "1bb53970": [
+      "Save for the Future",
+      null
+    ],
+    "1e92251a": [
+      null,
+      null
+    ],
+    "2007429b": [
+      "Collect your '55 Vapid Stanier",
+      null
+    ],
+    "21069d86": [
+      null,
+      null
+    ],
+    "2590efe8": [
+      "Collect your Dominator Buggy",
+      null
+    ],
+    "30d513e9": [
+      "Pick Up Groceries",
+      null
+    ],
+    "33049e46": [
+      null,
+      null
+    ],
+    "381a4ecf": [
+      null,
+      null
+    ],
+    "3ab5a176": [
+      null,
+      null
+    ],
+    "3d8b5d44": [
+      "Bumper to Bumper",
+      "csc_srs_ropes"
+    ],
+    "408331e8": [
+      "The Impaler",
+      null
+    ],
+    "449725be": [
+      null,
+      null
+    ],
+    "47dc640a": [
+      "Join a Street Race",
+      null
+    ],
+    "480b310b": [
+      null,
+      null
+    ],
+    "4a4d3b03": [
+      null,
+      null
+    ],
+    "4ac3eb03": [
+      "The Last Mile: Passing the Torch",
+      "com_smglr_rp"
+    ],
+    "4d41c9ff": [
+      "Collect Felipe's Gift",
+      null
+    ],
+    "50c7efbc": [
+      null,
+      null
+    ],
+    "55224cae": [
+      "Get the Chop",
+      null
+    ],
+    "56fa677a": [
+      "That's Where The Money Is...",
+      null
+    ],
+    "57079dae": [
+      null,
+      null
+    ],
+    "57b4d816": [
+      null,
+      null
+    ],
+    "5dcd3cd3": [
+      "Dre'Quan's Gift",
+      null
+    ],
+    "5e11feed": [
+      null,
+      null
+    ],
+    "5e14f15d": [
+      null,
+      null
+    ],
+    "5efd1f79": [
+      "Hometown Heroes",
+      "csc_drt_final"
+    ],
+    "63fbdba0": [
+      null,
+      null
+    ],
+    "64957eea": [
+      "Keepsake",
+      null
+    ],
+    "65531245": [
+      null,
+      null
+    ],
+    "666760c3": [
+      null,
+      null
+    ],
+    "6c1c74f9": [
+      null,
+      null
+    ],
+    "6f54bf34": [
+      null,
+      null
+    ],
+    "72acea45": [
+      null,
+      null
+    ],
+    "74ed2fe5": [
+      "The Last Mile: Over and Out",
+      null
+    ],
+    "779dd79b": [
+      null,
+      null
+    ],
+    "78bbbfa1": [
+      null,
+      null
+    ],
+    "795a52f3": [
+      null,
+      null
+    ],
+    "79e44764": [
+      "Find the Lost Drugs",
+      null
+    ]
+  }
+}

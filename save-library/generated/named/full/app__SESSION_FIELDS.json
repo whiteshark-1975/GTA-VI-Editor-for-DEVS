@@ -1,0 +1,20 @@
+{
+  "source": "engine/app.py SESSION_FIELDS",
+  "count": 14,
+  "data": [
+    "session",
+    "slots",
+    "user",
+    "users",
+    "title",
+    "fileCount",
+    "selectionId",
+    "entryId",
+    "readyToUpload",
+    "skipped",
+    "reuseSummary",
+    "platform",
+    "encrypted",
+    "titleCopy"
+  ]
+}

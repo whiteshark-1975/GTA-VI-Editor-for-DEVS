@@ -1,0 +1,10 @@
+{
+  "source": "engine/savedit.py STUNT_RUN_BASES",
+  "count": 4,
+  "data": [
+    "farthestdist",
+    "fastestspeed",
+    "maxairtime",
+    "activity_distance_in"
+  ]
+}

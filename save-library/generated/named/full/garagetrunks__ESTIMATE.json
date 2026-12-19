@@ -1,0 +1,11 @@
+{
+  "source": "engine/garagetrunks.py ESTIMATE",
+  "count": 5,
+  "data": {
+    "bandito": 2,
+    "blast": 2,
+    "outlaw": 2,
+    "spritz": 2,
+    "trotter": 2
+  }
+}

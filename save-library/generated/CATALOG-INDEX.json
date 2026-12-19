@@ -1,0 +1,685 @@
+{
+  "files": [
+    {
+      "file": "1010-murals-world.json",
+      "bytes": 833
+    },
+    {
+      "file": "activities-catalog.json",
+      "bytes": 556
+    },
+    {
+      "file": "activities2-catalog.json",
+      "bytes": 3395
+    },
+    {
+      "file": "activities2-drone_content.json",
+      "bytes": 2422
+    },
+    {
+      "file": "activities2-drone_venues.json",
+      "bytes": 819
+    },
+    {
+      "file": "activities2-engine-consts.json",
+      "bytes": 30529
+    },
+    {
+      "file": "activities2-pools.json",
+      "bytes": 7006
+    },
+    {
+      "file": "ammo-catalog.json",
+      "bytes": 7803
+    },
+    {
+      "file": "animals-aquatic-subset.json",
+      "bytes": 4580
+    },
+    {
+      "file": "apply-modules-index.json",
+      "bytes": 17371
+    },
+    {
+      "file": "barber-catalog.json",
+      "bytes": 334602
+    },
+    {
+      "file": "bret-target-decks.json",
+      "bytes": 217
+    },
+    {
+      "file": "carddata-catalog.json",
+      "bytes": 778
+    },
+    {
+      "file": "CATALOG-INDEX.json",
+      "bytes": 12685
+    },
+    {
+      "file": "challenges-catalog.json",
+      "bytes": 1502
+    },
+    {
+      "file": "challenges-full.json",
+      "bytes": 49006
+    },
+    {
+      "file": "challenges-meta.json",
+      "bytes": 4261
+    },
+    {
+      "file": "charlooks-catalog.json",
+      "bytes": 1055
+    },
+    {
+      "file": "cheatdata-catalog.json",
+      "bytes": 15898
+    },
+    {
+      "file": "checklist-catalog.json",
+      "bytes": 58328
+    },
+    {
+      "file": "collectible-cards.json",
+      "bytes": 76380
+    },
+    {
+      "file": "collectibles2-catalog.json",
+      "bytes": 2827
+    },
+    {
+      "file": "collectibles2-meta.json",
+      "bytes": 11156
+    },
+    {
+      "file": "collectibles2-named-sets.json",
+      "bytes": 20404
+    },
+    {
+      "file": "collectibles2-sets.json",
+      "bytes": 3008
+    },
+    {
+      "file": "compendium-catalog.json",
+      "bytes": 854
+    },
+    {
+      "file": "completion-world-totals.json",
+      "bytes": 2842
+    },
+    {
+      "file": "completiondata-catalog.json",
+      "bytes": 319
+    },
+    {
+      "file": "consumables-catalog.json",
+      "bytes": 13642
+    },
+    {
+      "file": "contentpool-names.json",
+      "bytes": 647
+    },
+    {
+      "file": "contentpools-race-range-map.json",
+      "bytes": 8186
+    },
+    {
+      "file": "discovery-catalog.json",
+      "bytes": 528
+    },
+    {
+      "file": "discovery-categories.json",
+      "bytes": 12082
+    },
+    {
+      "file": "domain-coverage.json",
+      "bytes": 1315
+    },
+    {
+      "file": "encounters-catalog.json",
+      "bytes": 1884
+    },
+    {
+      "file": "engine-modules.json",
+      "bytes": 17116
+    },
+    {
+      "file": "equip-catalog.json",
+      "bytes": 830
+    },
+    {
+      "file": "fencing-catalog.json",
+      "bytes": 4472
+    },
+    {
+      "file": "fog-catalog.json",
+      "bytes": 863
+    },
+    {
+      "file": "fog-meta.json",
+      "bytes": 144
+    },
+    {
+      "file": "fog-named.json",
+      "bytes": 1494
+    },
+    {
+      "file": "gangs-catalog.json",
+      "bytes": 2145
+    },
+    {
+      "file": "gangs-engine.json",
+      "bytes": 13371
+    },
+    {
+      "file": "garage-catalog.json",
+      "bytes": 9627
+    },
+    {
+      "file": "garage-modules-index.json",
+      "bytes": 34822
+    },
+    {
+      "file": "garagearmed-catalog.json",
+      "bytes": 429
+    },
+    {
+      "file": "garagedata-catalog.json",
+      "bytes": 738
+    },
+    {
+      "file": "garagelooks-catalog.json",
+      "bytes": 1174
+    },
+    {
+      "file": "garagemods-catalog.json",
+      "bytes": 4422
+    },
+    {
+      "file": "garagepaint-catalog.json",
+      "bytes": 1163
+    },
+    {
+      "file": "garagepartswap-catalog.json",
+      "bytes": 1464
+    },
+    {
+      "file": "garageplatedesigns-catalog.json",
+      "bytes": 861
+    },
+    {
+      "file": "garageplates-catalog.json",
+      "bytes": 222
+    },
+    {
+      "file": "garagepolice-catalog.json",
+      "bytes": 1049
+    },
+    {
+      "file": "garagepolicekit-catalog.json",
+      "bytes": 983
+    },
+    {
+      "file": "garagepolicevariants-catalog.json",
+      "bytes": 761
+    },
+    {
+      "file": "garagestock-catalog.json",
+      "bytes": 466
+    },
+    {
+      "file": "garagetracker-catalog.json",
+      "bytes": 693
+    },
+    {
+      "file": "garagetrunks-catalog.json",
+      "bytes": 1399
+    },
+    {
+      "file": "garagevariants-catalog.json",
+      "bytes": 4923
+    },
+    {
+      "file": "garment-labels.json",
+      "bytes": 724412
+    },
+    {
+      "file": "garment-remove-deny.json",
+      "bytes": 161
+    },
+    {
+      "file": "garment-story-deny.json",
+      "bytes": 4435
+    },
+    {
+      "file": "growth-catalog.json",
+      "bytes": 2440
+    },
+    {
+      "file": "gundata-catalog.json",
+      "bytes": 1328
+    },
+    {
+      "file": "gungear-catalog.json",
+      "bytes": 388
+    },
+    {
+      "file": "guns-catalog.json",
+      "bytes": 2380
+    },
+    {
+      "file": "gyms-catalog.json",
+      "bytes": 478
+    },
+    {
+      "file": "gyms.json",
+      "bytes": 1199
+    },
+    {
+      "file": "heistprep-catalog.json",
+      "bytes": 4788
+    },
+    {
+      "file": "hideoutwatches-catalog.json",
+      "bytes": 473
+    },
+    {
+      "file": "hoops-catalog.json",
+      "bytes": 1216
+    },
+    {
+      "file": "hoops-county.json",
+      "bytes": 4719
+    },
+    {
+      "file": "inventory-slot-names.json",
+      "bytes": 25146
+    },
+    {
+      "file": "invrepair-catalog.json",
+      "bytes": 588
+    },
+    {
+      "file": "invslots-catalog.json",
+      "bytes": 153
+    },
+    {
+      "file": "items-catalog.json",
+      "bytes": 1764
+    },
+    {
+      "file": "key-names-catalog.json",
+      "bytes": 19909
+    },
+    {
+      "file": "levels-catalog.json",
+      "bytes": 4523
+    },
+    {
+      "file": "LIBRARY-AUDIT.json",
+      "bytes": 3051
+    },
+    {
+      "file": "lookrepair-catalog.json",
+      "bytes": 235
+    },
+    {
+      "file": "magstyleunlocks-catalog.json",
+      "bytes": 1658
+    },
+    {
+      "file": "meditation-stat.json",
+      "bytes": 176
+    },
+    {
+      "file": "mmchar-catalog.json",
+      "bytes": 721
+    },
+    {
+      "file": "money-constants.json",
+      "bytes": 882
+    },
+    {
+      "file": "money-ledger-deep.json",
+      "bytes": 3512
+    },
+    {
+      "file": "money-ledger-keywalk.json",
+      "bytes": 4724
+    },
+    {
+      "file": "money-sec-hashes.json",
+      "bytes": 85
+    },
+    {
+      "file": "nails-catalog.json",
+      "bytes": 1489
+    },
+    {
+      "file": "NEEDS-BY-DOMAIN.json",
+      "bytes": 151
+    },
+    {
+      "file": "NEEDS-TRANSLATION.json",
+      "bytes": 15318
+    },
+    {
+      "file": "newsapp-catalog.json",
+      "bytes": 408
+    },
+    {
+      "file": "outfiteditor-catalog.json",
+      "bytes": 1117
+    },
+    {
+      "file": "outfits-catalog.json",
+      "bytes": 1099
+    },
+    {
+      "file": "permanent-stat-upgrades-world.json",
+      "bytes": 1321
+    },
+    {
+      "file": "phonecontacts-catalog.json",
+      "bytes": 5978
+    },
+    {
+      "file": "player-catalog.json",
+      "bytes": 7816
+    },
+    {
+      "file": "race-groups-map.json",
+      "bytes": 13214
+    },
+    {
+      "file": "radio-catalog.json",
+      "bytes": 573
+    },
+    {
+      "file": "radio-stations.json",
+      "bytes": 707
+    },
+    {
+      "file": "range-rewards.json",
+      "bytes": 3159
+    },
+    {
+      "file": "rangerewards-catalog.json",
+      "bytes": 595
+    },
+    {
+      "file": "records-stats-catalog.json",
+      "bytes": 21879
+    },
+    {
+      "file": "ref-animals.json",
+      "bytes": 47797
+    },
+    {
+      "file": "ref-base-jumps.json",
+      "bytes": 1529
+    },
+    {
+      "file": "ref-base-vehicles.json",
+      "bytes": 35731
+    },
+    {
+      "file": "ref-collectibles.json",
+      "bytes": 57864
+    },
+    {
+      "file": "ref-games-progress.json",
+      "bytes": 694
+    },
+    {
+      "file": "ref-gangs.json",
+      "bytes": 379
+    },
+    {
+      "file": "ref-knife-flights.json",
+      "bytes": 233
+    },
+    {
+      "file": "ref-stunt-jumps.json",
+      "bytes": 7800
+    },
+    {
+      "file": "ref-under-the-bridge.json",
+      "bytes": 14471
+    },
+    {
+      "file": "ref-unique-vehicles.json",
+      "bytes": 57150
+    },
+    {
+      "file": "ref-weapons.json",
+      "bytes": 36166
+    },
+    {
+      "file": "reference-index.json",
+      "bytes": 1060
+    },
+    {
+      "file": "removeclothes-catalog.json",
+      "bytes": 164
+    },
+    {
+      "file": "robberies-catalog.json",
+      "bytes": 27490
+    },
+    {
+      "file": "sample-activities2-lines.json",
+      "bytes": 37515
+    },
+    {
+      "file": "sample-activities2-live.json",
+      "bytes": 42909
+    },
+    {
+      "file": "sample-challenges-live.json",
+      "bytes": 20026
+    },
+    {
+      "file": "sample-checklist-live.json",
+      "bytes": 24475
+    },
+    {
+      "file": "sample-collectibles2-live.json",
+      "bytes": 89107
+    },
+    {
+      "file": "sample-contentpools-live.json",
+      "bytes": 46590
+    },
+    {
+      "file": "sample-discovery-live.json",
+      "bytes": 19838
+    },
+    {
+      "file": "sample-fencing-live.json",
+      "bytes": 3432
+    },
+    {
+      "file": "sample-fishing-log.json",
+      "bytes": 14986
+    },
+    {
+      "file": "sample-fishing-scan.json",
+      "bytes": 334
+    },
+    {
+      "file": "sample-fog-live.json",
+      "bytes": 8126
+    },
+    {
+      "file": "sample-gangs-live.json",
+      "bytes": 64129
+    },
+    {
+      "file": "sample-gyms-live.json",
+      "bytes": 2466
+    },
+    {
+      "file": "sample-heistprep-live.json",
+      "bytes": 2115
+    },
+    {
+      "file": "sample-hoops-live.json",
+      "bytes": 22116
+    },
+    {
+      "file": "sample-radio-live.json",
+      "bytes": 4172
+    },
+    {
+      "file": "sample-robberies-live.json",
+      "bytes": 76972
+    },
+    {
+      "file": "sample-sidemissions-live.json",
+      "bytes": 47545
+    },
+    {
+      "file": "sample-social-missed-live.json",
+      "bytes": 1262
+    },
+    {
+      "file": "sample-storyblock-live.json",
+      "bytes": 7732
+    },
+    {
+      "file": "sample-tasks-live.json",
+      "bytes": 52677
+    },
+    {
+      "file": "sarc-sections.json",
+      "bytes": 10134
+    },
+    {
+      "file": "savebrowse-catalog.json",
+      "bytes": 190
+    },
+    {
+      "file": "savedit-catalog.json",
+      "bytes": 1957
+    },
+    {
+      "file": "scan146-hashes.json",
+      "bytes": 2193
+    },
+    {
+      "file": "scan146-indexed.json",
+      "bytes": 8399
+    },
+    {
+      "file": "section-aliases-live.json",
+      "bytes": 10581
+    },
+    {
+      "file": "section-names-catalog.json",
+      "bytes": 2216
+    },
+    {
+      "file": "shop-intros.json",
+      "bytes": 1128
+    },
+    {
+      "file": "shopintros-catalog.json",
+      "bytes": 428
+    },
+    {
+      "file": "sidemissions-catalog.json",
+      "bytes": 1124
+    },
+    {
+      "file": "socialposts-catalog.json",
+      "bytes": 1683
+    },
+    {
+      "file": "socialposts-engine.json",
+      "bytes": 4792
+    },
+    {
+      "file": "storyblock-catalog.json",
+      "bytes": 493
+    },
+    {
+      "file": "storyfixes-catalog.json",
+      "bytes": 718
+    },
+    {
+      "file": "storyhair-catalog.json",
+      "bytes": 977
+    },
+    {
+      "file": "tasks-catalog.json",
+      "bytes": 68781
+    },
+    {
+      "file": "tattoos-catalog.json",
+      "bytes": 782
+    },
+    {
+      "file": "tattoos-pools.json",
+      "bytes": 173
+    },
+    {
+      "file": "tattoos-styles.json",
+      "bytes": 84
+    },
+    {
+      "file": "tattoos-tattoos.json",
+      "bytes": 129502
+    },
+    {
+      "file": "tattoos-unnamed.json",
+      "bytes": 157
+    },
+    {
+      "file": "teleport-catalog.json",
+      "bytes": 732
+    },
+    {
+      "file": "trophydata-catalog.json",
+      "bytes": 41603
+    },
+    {
+      "file": "unique-unidentified-pool.json",
+      "bytes": 3068
+    },
+    {
+      "file": "vehicles_compendium-catalog.json",
+      "bytes": 1097
+    },
+    {
+      "file": "waink-named-locations.json",
+      "bytes": 2746
+    },
+    {
+      "file": "weapon-cosmetics-pins.json",
+      "bytes": 299
+    },
+    {
+      "file": "weapontypes-catalog.json",
+      "bytes": 182
+    },
+    {
+      "file": "weapontypes-kits.json",
+      "bytes": 10900
+    },
+    {
+      "file": "weapontypes-weapons.json",
+      "bytes": 13288
+    },
+    {
+      "file": "weaponunlocks-catalog.json",
+      "bytes": 909
+    },
+    {
+      "file": "world-catalog.json",
+      "bytes": 985
+    }
+  ],
+  "file_count": 170
+}

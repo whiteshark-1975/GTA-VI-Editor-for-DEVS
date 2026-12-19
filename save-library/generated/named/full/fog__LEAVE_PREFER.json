@@ -1,0 +1,16 @@
+{
+  "source": "engine/fog.py LEAVE_PREFER",
+  "count": 10,
+  "data": [
+    "saintattawayislands",
+    "maroonkey",
+    "abismokey",
+    "corsairkey",
+    "bobcatkey",
+    "millport",
+    "waningsands",
+    "belville",
+    "emeraldsprings",
+    "hamlet"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "module": "garagevariants",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "The game's vehicle variants added in 1.54.0 (garage.py GAME VARIANTS; EXPERIMENTAL). What is checked and left",
+  "tables": {
+    "CALLED": {
+      "count": 16,
+      "sample": {
+        "(2449479409, 230104415)": 8,
+        "(710198397, 1008927349)": 8,
+        "(2349563986, 3169084364)": 8,
+        "(2634305738, 2001301955)": 8,
+        "(2349563986, 3237853043)": 8,
+        "(3568198617, 1739398243)": 8,
+        "(2999939664, 1665088995)": 8,
+        "(3080461301, 3845861460)": 8
+      }
+    },
+    "CONFIG": {
+      "count": 224,
+      "sample": {
+        "(1141395928, 637373062)": 4,
+        "(196747873, 3431258701)": 18,
+        "(1177543287, 563735175)": 6,
+        "(3816328113, 4069440551)": 8,
+        "(2272783939, 115431562)": 5,
+        "(393854451, 586918275)": 1,
+        "(3526923154, 3967715727)": 14,
+        "(3793963399, 3206658417)": 7
+      }
+    },
+    "DROPPED": {
+      "count": 19,
+      "sample": {
+        "(987469656, 1427401229)": 1,
+        "(987469656, 1121338769)": 1,
+        "(987469656, 2025861476)": 2,
+        "(987469656, 1719340250)": 1,
+        "(1353236194, 2358875977)": 0,
+        "(1353236194, 2642560076)": 2,
+        "(3114996886, 1829170071)": 7,
+        "(3114996886, 2111409468)": 4
+      }
+    },
+    "FROM_SAVE": {
+      "count": 1,
+      "sample": {
+        "(2272783939, 115431562)": "a car share code dangar._. (Discord) took from their own save, 10 Dec 2026"
+      }
+    },
+    "GAME_STOCK": {
+      "count": 23,
+      "sample": {
+        "d09e6bcd": 12,
+        "2189d250": 12,
+        "d3d366b1": 12,
+        "194c4397": 12,
+        "e5ba6858": 12,
+        "05071b2d": 12,
+        "015e402d": 12,
+        "d7278283": 12
+      }
+    },
+    "LOOKS": {
+      "count": 5,
+      "sample": {
+        "(1141395928, 637373062)": 8,
+        "(196747873, 3431258701)": 8,
+        "(1177543287, 563735175)": 8,
+        "(3816328113, 4069440551)": 8,
+        "(2272783939, 115431562)": 8
+      }
+    },
+    "MISSION": {
+      "count": 19,
+      "sample": {
+        "(987469656, 1427401229)": 8,
+        "(987469656, 1121338769)": 8,
+        "(987469656, 2025861476)": 8,
+        "(987469656, 1719340250)": 8,
+        "(1353236194, 2358875977)": 8,
+        "(1353236194, 2642560076)": 8,
+        "(3114996886, 1829170071)": 8,
+        "(3114996886, 2111409468)": 8
+      }
+    },
+    "MODEL3D": {
+      "count": 19,
+      "sample": {
+        "(987469656, 1427401229)": "5b653ef6",
+        "(987469656, 1121338769)": "5b653ef6",
+        "(987469656, 2025861476)": "5b653ef6",
+        "(987469656, 1719340250)": "5b653ef6",
+        "(1353236194, 2358875977)": "0d84c659",
+        "(1353236194, 2642560076)": "85e85c24",
+        "(3114996886, 1829170071)": "6e7590fc",
+        "(3114996886, 2111409468)": "6e7590fc"
+      }
+    },
+    "NOTE": {
+      "count": 41,
+      "sample": {
+        "(1141395928, 637373062)": "the hard roof; the game keeps it as OriginalPresets 25fd8a86 (GitHub #137, nichtlegacy)",
+        "(196747873, 3431258701)": "the body kit with the wide arches",
+        "(1177543287, 563735175)": "the body kit with the wide arches",
+        "(3816328113, 4069440551)": "the pig ears and light bar on the roof (impaler5 roof c8351e9e), the front plow (impaler5_scoop), cyan headlights and pink exhaust flames: the car of the heist on the track (Discord request, 1.57.0)",
+        "(2272783939, 115431562)": "the anime wrap (livery part 31c04842: four anime stickers), street rims (rim_street_020): the car parked at a house in the Keys; the game keeps it as OriginalPresets 06e1588a (a player's share code, Discord request, 1.57.0)",
+        "(3087195462, 3971031615)": "GitHub #170: clips and explodes when its garage door is opened; call it with ScooterBrothers",
+        "(2449479409, 230104415)": "called with ScooterBrothers in a road car's slot: a garage holds no Aircraft",
+        "(710198397, 1008927349)": "called with ScooterBrothers in a road car's slot: a garage holds no Aircraft"
+      }
+    },
+    "POLICE_SPEC": {
+      "count": 24,
+      "sample": {
+        "fdaebf27": "186742c0",
+        "d09e6bcd": "780f5bbd",
+        "2189d250": "f8dbaf0a",
+        "17b17bf8": "70612be3",
+        "ab092c04": "d64503b7",
+        "194c4397": "4990d39e",
+        "edd516c6": "f2ecaa9d",
+        "36f2d2cf": "d5b0c1fb"
+      }
+    },
+    "STANDOUTS": {
+      "count": 184,
+      "sample": {
+        "(393854451, 586918275)": 8,
+        "(3526923154, 3967715727)": 8,
+        "(3793963399, 3206658417)": 8,
+        "(2795967114, 3847951246)": 8,
+        "(71546100, 4294299401)": 8,
+        "(788045382, 2577908112)": 8,
+        "(3720360830, 3825670501)": 8,
+        "(3854198872, 3350627093)": 8
+      }
+    }
+  }
+}

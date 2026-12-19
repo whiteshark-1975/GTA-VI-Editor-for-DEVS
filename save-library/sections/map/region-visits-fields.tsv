@@ -1,0 +1,53 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+world/regions	Map discovery	Abismo Key	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xded56fd9	region_abismokey	bool		region_visit	Control
+world/regions	Map discovery	Ambrosia	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x7c331e5d	region_ambrosia	bool		region_visit	Control
+world/regions	Map discovery	Bel Point	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x3e87e216	region_belpoint	bool		region_visit	Control
+world/regions	Map discovery	Belville	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xcd4716bd	region_belville	bool		region_visit	Control
+world/regions	Map discovery	Bobcat Key	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x391f98c4	region_bobcatkey	bool		region_visit	Control
+world/regions	Map discovery	Bonanza	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xed7d8ec8	region_bonanza	bool		region_visit	Control
+world/regions	Map discovery	Buckskin Swamp	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x078e106c	region_buckskinswamp	bool		region_visit	Control
+world/regions	Map discovery	Capri	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x4fbd2782	region_capri	bool		region_visit	Control
+world/regions	Map discovery	Corsair Key	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x0b8d34d9	region_corsairkey	bool		region_visit	Control
+world/regions	Map discovery	Crude Islands	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x507f928e	region_crudeislands	bool		region_visit	Control
+world/regions	Map discovery	Draper Island	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xa8f27383	region_draperisland	bool		region_visit	Control
+world/regions	Map discovery	East Lummox County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x17b47bc6	region_eastlummoxcounty	bool		region_visit	Control
+world/regions	Map discovery	Emerald Springs	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x9e851ab5	region_emeraldsprings	bool		region_visit	Control
+world/regions	Map discovery	Featherstone Islands	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xfd8fca46	region_featherstoneislands	bool		region_visit	Control
+world/regions	Map discovery	Frampton Islands	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xea4e29fd	region_framptonislands	bool		region_visit	Control
+world/regions	Map discovery	Frogswater	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xda3baf92	region_frogswater	bool		region_visit	Control
+world/regions	Map discovery	Gellhorn	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x5e9b9f76	region_gellhorn	bool		region_visit	Control
+world/regions	Map discovery	Grassrivers	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x594a3502	region_grassrivers	bool		region_visit	Control
+world/regions	Map discovery	Grayson	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x98e72fd5	region_grayson	bool		region_visit	Control
+world/regions	Map discovery	Hamlet	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xd07be7e5	region_hamlet	bool		region_visit	Control
+world/regions	Map discovery	Hyde Island	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x06e05c4b	region_hydeisland	bool		region_visit	Control
+world/regions	Map discovery	Kalaga	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xe1a9ea46	region_kalaga	bool		region_visit	Control
+world/regions	Map discovery	Key Lento	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xeedd0b38	region_keylento	bool		region_visit	Control
+world/regions	Map discovery	Little Hardin Island	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x55329dd9	region_littlehardinisland	bool		region_visit	Control
+world/regions	Map discovery	Manifest Canyon	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x3f961e26	region_manifestcanyon	bool		region_visit	Control
+world/regions	Map discovery	Maroon Key	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x8fed0e6d	region_maroonkey	bool		region_visit	Control
+world/regions	Map discovery	Mile Zero Air Station	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x290261ad	region_milezeroairstation	bool		region_visit	Control
+world/regions	Map discovery	Millport	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xab6f999e	region_millport	bool		region_visit	Control
+world/regions	Map discovery	Moreau	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x934fb564	region_moreau	bool		region_visit	Control
+world/regions	Map discovery	North Kelly County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xd47916d2	region_northkellycounty	bool		region_visit	Control
+world/regions	Map discovery	North Leonard County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xf644df84	region_northleonardcounty	bool		region_visit	Control
+world/regions	Map discovery	North Mariana County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x06a92cee	region_northmarianacounty	bool		region_visit	Control
+world/regions	Map discovery	Permit Keys	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xed27eeb4	region_permitkeys	bool		region_visit	Control
+world/regions	Map discovery	Port Gellhorn	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xeacf7df7	region_portgellhorn	bool		region_visit	Control
+world/regions	Map discovery	Richard Barebone National Park	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x043fcfc9	region_richardbarebonenationalpark	bool		region_visit	Control
+world/regions	Map discovery	Riquezas Keys	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xace4a350	region_riquezaskeys	bool		region_visit	Control
+world/regions	Map discovery	Saint Attaway Islands	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x415e35d6	region_saintattawayislands	bool		region_visit	Control
+world/regions	Map discovery	Sandbars	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xabd717c3	region_sandbars	bool		region_visit	Control
+world/regions	Map discovery	Shoeless Keys	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xecf8f604	region_shoelesskeys	bool		region_visit	Control
+world/regions	Map discovery	South Kelly County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xf2419c98	region_southkellycounty	bool		region_visit	Control
+world/regions	Map discovery	South Leonard County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x6ad3a80e	region_southleonardcounty	bool		region_visit	Control
+world/regions	Map discovery	South Vice-Dale County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xcdc7967f	region_southvicedalecounty	bool		region_visit	Control
+world/regions	Map discovery	Southwest Lummox County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xac9a97bb	region_southwestlummoxcounty	bool		region_visit	Control
+world/regions	Map discovery	Southwind	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xc35db71d	region_southwind	bool		region_visit	Control
+world/regions	Map discovery	VCIA	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x6f6fc62e	region_vcia	bool		region_visit	Control
+world/regions	Map discovery	Vice Beach	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x19d1f577	region_vice_beach	bool		region_visit	Control
+world/regions	Map discovery	Vice City	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x3d22d248	region_vicecity	bool		region_visit	Control
+world/regions	Map discovery	Waning Sands	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x4b7b641a	region_waningsands	bool		region_visit	Control
+world/regions	Map discovery	Watson Bay	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x2d5a9574	region_watsonbay	bool		region_visit	Control
+world/regions	Map discovery	West Vice-Dale County	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0x56f8964b	region_westvicedalecounty	bool		region_visit	Control
+world/regions	Map discovery	Wild Hog Point	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xc27a272e	region_wildhogpoint	bool		region_visit	Control
+world/regions	Map discovery	Zephyr Islands	Visited	0x5b5eeffe	Total	0x0f4a0603	discoveredmapregion	0xe3b082b9	region_zephyrislands	bool		region_visit	Control

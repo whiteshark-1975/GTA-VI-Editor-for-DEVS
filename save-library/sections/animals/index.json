@@ -1,0 +1,14 @@
+{
+  "title": "Animals and hunting",
+  "entry": "sections/animals/README.md",
+  "files": [
+    "12-animals.md",
+    "sections/animals/animal-matrix.tsv",
+    "sections/animals/animals-fields.tsv",
+    "sections/animals/animal-pages.json",
+    "sections/animals/animal-variants.json",
+    "generated/ref-animals.json",
+    "generated/animals-aquatic-subset.json",
+    "sections/animals/animal_discovery.py.txt"
+  ]
+}

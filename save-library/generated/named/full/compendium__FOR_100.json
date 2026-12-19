@@ -1,0 +1,9 @@
+{
+  "source": "engine/compendium.py FOR_100",
+  "count": 3,
+  "data": {
+    "animals": 100,
+    "vehicles": 200,
+    "weapons": 50
+  }
+}

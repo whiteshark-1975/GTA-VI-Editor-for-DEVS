@@ -1,0 +1,19 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+collections/exploration	Meditation	Meditation spot 1	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x2eeb9ddd		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 10	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xa0cfdd13		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 11	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xa3088621		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 12	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xaaacf0cd		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 13	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xb448a8a1		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 14	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xba2d8fce		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 15	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xc37fa272		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 16	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xc7a54f5a		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 17	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xe7db6b29		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 18	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0xea10142f		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 2	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x4e7cb866		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 3	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x555feac5		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 4	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x64a7f37a		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 5	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x67c08f86		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 6	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x7c6a1448		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 7	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x8335543e		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 8	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x8c9bb4ab		bool		direct	Control
+collections/exploration	Meditation	Meditation spot 9	Completed	0x5b5eeffe	Total	0xa74bee3d	meditatedatspot	0x9132e266		bool		direct	Control

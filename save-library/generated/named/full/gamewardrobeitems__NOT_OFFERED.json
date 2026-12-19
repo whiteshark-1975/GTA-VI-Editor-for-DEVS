@@ -1,0 +1,6888 @@
+{
+  "source": "engine/gamewardrobeitems.py NOT_OFFERED",
+  "count": 1147,
+  "data": {
+    "00186f21": [
+      "Muted Platinum Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "00694392": [
+      "Goldfish & Koi",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "00875c50": [
+      "Unlock My Heart",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0099fbbc": [
+      "Platinum-Pink Ombré Straight Lob",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "009af4d0": [
+      "Flower",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0106d882": [
+      "Intense Orange",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "012eb1e9": [
+      "Sakura Branch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "014e455e": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "01b8431e": [
+      "Chained Three-Eyed Dog",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "023cb8c1": [
+      "Lips",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0274b368": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "02851771": [
+      "Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "02a95f3b": [
+      "Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "02a9c05c": [
+      "Small Nick Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "02f45b60": [
+      "Chestnut Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "03025214": [
+      "Sailor Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0366c929": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "0378e43c": [
+      "Cyber Glyph Gunner",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "037e300b": [
+      "Feather",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "03fc7fc1": [
+      "Body Armor (Earthy Green)",
+      "garment",
+      "J",
+      "the item database gives it several slots (9fd13851, d7e2d44a)"
+    ],
+    "04465ce7": [
+      "Mia",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "04978c49": [
+      "Long Straight Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0499cce3": [
+      "Medusa",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "04db3efd": [
+      "Flames",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "04ed641e": [
+      "Buena Suerte, Mala Suerte",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "051361f0": [
+      "Honor Among Thieves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0532d9d4": [
+      "Wavy High Ponytail & Braids",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0539d7b1": [
+      "Matador",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "05d775b1": [
+      "Sad Jester",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0666cda6": [
+      "Graffiti Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "06efa773": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "0703e410": [
+      "Leaves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "072d35cc": [
+      "Twin Scorpions",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "074691bc": [
+      "Butterfly Floral",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "075eb3a2": [
+      "Martini",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0776d216": [
+      "Two-Tone Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "07ac3411": [
+      "Platinum Twin Line Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "07c20c0b": [
+      "Make It Rain",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "07d29494": [
+      "Anchor",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "07f3877b": [
+      "Bun & Asymmetrical Side Fringe",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "081dde99": [
+      "Love is Thicker Than Blood",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "08683747": [
+      "Cherries",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "087f0169": [
+      "Por Mi Familia Me Sacrificaré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "088f6611": [
+      "Blonde-Brown Ombré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0892669c": [
+      "Dark Chestnut Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "08b64701": [
+      "Orange & Yellow Tiger Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "08bd7232": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "08fe0e70": [
+      "Leopard Print",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "09002d44": [
+      "Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "092396e0": [
+      "Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "09384329": [
+      "Reaper with Peacock",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "094e8ca1": [
+      "Soy Como Soy",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "095f2de5": [
+      "Against All Odds",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "09b5d153": [
+      "Live Every Day",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "09e8ad42": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "0a583c2e": [
+      "Light Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0ad3d798": [
+      "Aqua Blue Twinkle Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0b405a7c": [
+      "Griffin Range Adept",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0c517518": [
+      "Wavy High Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0d478648": [
+      "In Case of Doubt, Attack",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0d7d648c": [
+      "Lotus",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0dd7d3d0": [
+      "Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0de8325e": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "0e26986b": [
+      "Man's Ruin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0e5568f5": [
+      "Cherub",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0e566bda": [
+      "Lilac",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0e9bf06c": [
+      "Bubblegum Sidekicks",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0ea92d24": [
+      "Skull & Crossbones",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0ed3b80b": [
+      "High Twin Buns",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0ed5fde4": [
+      "Flower Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "0fe089e9": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "102e3dbe": [
+      "Flyin' Brian",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1037c777": [
+      "Beaded Cornrows Fade",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1086a4e8": [
+      "Life & Death Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "10dd7bdb": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "10f874c7": [
+      "Pierced Torso",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "11071ba2": [
+      "Sin Miedo",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1121b4aa": [
+      "Vivid Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1184d696": [
+      "Brown Ash",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "125e4a37": [
+      "Significant Other",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "12647b3d": [
+      "Strawberry Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "13636eb5": [
+      "Skull & Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "137f69c0": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "13852c62": [
+      "Lovely Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "14013af3": [
+      "Exploder",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "140a2f46": [
+      "Straight Lob & Wide Headband",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1435edb4": [
+      "Undercut Pixie Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "14491965": [
+      "Seahorse",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "14cea566": [
+      "Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "151818ed": [
+      "Touching Hands",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1537f67f": [
+      "Sailor Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "156e44d1": [
+      "Duality Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1626f86a": [
+      "City Lady",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1650852d": [
+      "Giddy Up",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1681dc8f": [
+      "Sakura Branch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "16977595": [
+      "Gentleman Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "16aa589b": [
+      "Reaper Head",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "16c26e5d": [
+      "X Design Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "16e7626d": [
+      "Skulls & Roses",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "16ee21d2": [
+      "Maiden Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1828048e": [
+      "Skull & Crossbones",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "18a6b84d": [
+      "Butterfly Lady",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "19393658": [
+      "Dagger Through Hearts",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "19d15847": [
+      "Pink & Blonde Mosaic Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1a13788b": [
+      "Straight Side Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1a63fce2": [
+      "Fire Clover",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1a89f2ea": [
+      "Wavy Slick Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1ae720c5": [
+      "Spider Web",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1af9a087": [
+      "Scorpion",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1b4b89d4": [
+      "Patriot Beer",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1b501757": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "1d013211": [
+      "Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1d0ac77c": [
+      "Eagle",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1d164075": [
+      "Crazy Young Minds Break",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1d2561b9": [
+      "Medusa's Gaze",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1d4dfe97": [
+      "Griffin Range Adept",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1da20708": [
+      "Skewered Skulls",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1dacd69d": [
+      "Warm Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1db2e362": [
+      "Gator Girl",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1db87671": [
+      "Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1df8fc92": [
+      "Sessanta Nove Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1e1dc398": [
+      "Dotted Fan",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1e259c1d": [
+      "Black Paisley",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1e61ab1c": [
+      "Angel Wings",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1e7733b6": [
+      "Mutant",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1f0805bf": [
+      "Ash Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1f3c29c6": [
+      "Sitting Mermaid",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "1fd12783": [
+      "Flat Top Mullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2001a770": [
+      "Wild Child Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2049fb9c": [
+      "Surgical Line Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "20eeff4c": [
+      "Fire-Breathing Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "211ec1b3": [
+      "Wavy Mullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "21219c0d": [
+      "Geometric Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "213e2d8d": [
+      "Demise of Venus",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "213ff7c6": [
+      "Flames",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2155045d": [
+      "Impaled Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "216ded8c": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "217152b4": [
+      "Skull & Crossbones",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2179cf81": [
+      "Romantic Lady",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "226e8a8f": [
+      "Palm Tree",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "229a0ef7": [
+      "Target This",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "22d3d80e": [
+      "Bright Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "22f3ec5e": [
+      "Cherries",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "230011e1": [
+      "Gorilla",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2348b0df": [
+      "Princess Robot Bubblegum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "24100908": [
+      "Line Design Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "245b35bb": [
+      "Winged Heart",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "24988d7d": [
+      "The Final Reveal",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "24d1f165": [
+      "Manhunt",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "24f54586": [
+      "Reaper & Raven",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "254bc70b": [
+      "High Bun & MyMy Clip",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "25c88d91": [
+      "Rainbow Kitsch Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "263707e6": [
+      "Pastel Peach Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "26738173": [
+      "Parrot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "26fbdecd": [
+      "Wings of Freedom",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2780d3fa": [
+      "Cobra",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "27aeeb44": [
+      "Queen of Thorns",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "27cfca85": [
+      "Stars",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2800ef5a": [
+      "Tousled Quiff",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "28191972": [
+      "Bulldog",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "282b1106": [
+      "Elongated Star Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "28318d32": [
+      "Hello, Old Friend",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "285ef9cc": [
+      "Feather",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "28636d7e": [
+      "Crime of Passion",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2883b2c5": [
+      "Flame Dagger Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "28b9713f": [
+      "Male",
+      "garment",
+      "",
+      "the item database gives it no character"
+    ],
+    "28d014d8": [
+      "Broken Line Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "29220527": [
+      "Mandala Blackout",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2937fa56": [
+      "In This Life",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2944b2bf": [
+      "Pale Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "29bd2a5f": [
+      "Taupe",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "29c6bda7": [
+      "Black-Blonde Ombré Web Skullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "29ea2812": [
+      "Skull & Crossbones",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2a2657a0": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "2a323994": [
+      "Tribal Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2a434c52": [
+      "Body Armor (Black)",
+      "garment",
+      "J",
+      "the item database gives it several slots (9fd13851, 63c4a54c, 1d9bc810, f4c2765e, c2cd9275)"
+    ],
+    "2aa95170": [
+      "Man's Ruin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2b05e43e": [
+      "Celestial",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2b0c88a7": [
+      "Death's Head",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2b57bba7": [
+      "Mother's Nature",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2b721dd4": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "2b753a33": [
+      "Flowering Skulls",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2b7910ff": [
+      "Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2b8c91bb": [
+      "Dual Hearts",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2b8f7245": [
+      "Against All Odds",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2bf2cd45": [
+      "Liberty Or Death",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2c5831d5": [
+      "Fighting Panthers",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2cb625ba": [
+      "Cherub",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2d1479a3": [
+      "Significant Other",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2d1e7d52": [
+      "Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2d6d4fcc": [
+      "Twin Tigers",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2dca0e79": [
+      "Tiger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2de69034": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "2de7915b": [
+      "Scorpion",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2e1280d4": [
+      "Pastel Pink",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2e594b0b": [
+      "Angel Wings",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2e85dbf0": [
+      "Heart Switchblade",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2ec820b7": [
+      "Tomorrow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2ee74408": [
+      "Cornrows Fade",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2eec8a83": [
+      "Four Suits",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2f55fe3e": [
+      "Deathly Weapons",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2f59d6c2": [
+      "Blonde Leopard Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2fd7bd5d": [
+      "Cyber Glyph Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2fdc6715": [
+      "Dotted Fan",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "2fdfe664": [
+      "Vice City Graphic",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "302259c5": [
+      "Intense Bleach Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "304fc071": [
+      "Leopard Print",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "30808f68": [
+      "Intense Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "30940296": [
+      "Blonde Balayage",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "30d31103": [
+      "Platinum Undercut Mullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "30e2175c": [
+      "Red Tiger Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "312ffbf3": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "317da28b": [
+      "Rose Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "318c5a7d": [
+      "Irezumi Waves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "321a31ce": [
+      "Pink-Blonde Ombré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "322d7907": [
+      "Aim and Fire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3233c81b": [
+      "Vivid Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3245c896": [
+      "Love Me Nots",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3253f479": [
+      "Skull & Crossbones",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "32bc030e": [
+      "Husky Girl",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "32e4d122": [
+      "Short Ponytail & Bangs",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "32efe17b": [
+      "Reaper & Raven",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "331e200d": [
+      "Wreath",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "338d8b6a": [
+      "Denim Blue",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "33a89ae9": [
+      "Kaleidoscope Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "33b35372": [
+      "Maneki-neko",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "33c163f6": [
+      "Black Paisley",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "34058d07": [
+      "Martini",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "34540d68": [
+      "Jackals Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "34e9bb0d": [
+      "Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "34f8bfde": [
+      "Do It Anyway",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "355feea5": [
+      "Dagger Through Hearts",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "35be83ca": [
+      "Samurai Sword",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "35e91cde": [
+      "Blossoming Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "35fd3442": [
+      "Crane",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3690f1f2": [
+      "Blood, Sweat, and Fears",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3697b067": [
+      "Surgical Line Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "36a492f0": [
+      "Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "36b094f3": [
+      "Dark Brown Balayage",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "36b1c3b5": [
+      "Ornate Symbol",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "36d983ed": [
+      "Scythe",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "36daeace": [
+      "Top Knot & Twist Framing",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "371a0c42": [
+      "Switchblade",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "37c7ec24": [
+      "Balayage Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "38379935": [
+      "One Last Kiss",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "384ff72e": [
+      "Panther Head",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "39612bbd": [
+      "Momentos de Suerte",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3967f6ca": [
+      "Demoness",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "39fc8baa": [
+      "Body Armor (Earthy Green)",
+      "garment",
+      "L",
+      "a PS5 showed it hiding a saved outfit (equip.HIDES)"
+    ],
+    "3a7a2f01": [
+      "Vivid Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3a811293": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "3a818339": [
+      "Celestial",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3a9d2ad2": [
+      "Neon Yellow Web Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3aef1ea1": [
+      "Blowing Smoke",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b03e6c3": [
+      "Cherub",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b162313": [
+      "Cowgirl",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b22eb37": [
+      "Twin Tigers",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b72c2f0": [
+      "Sailor Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b76e107": [
+      "Skullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b903c98": [
+      "Winged Demon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b95c06b": [
+      "Bulldog",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3b980bda": [
+      "Decorative Pistols",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3bfaceda": [
+      "Cedar",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3c18cb66": [
+      "Winged Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3c481c27": [
+      "Dark Brown Variegated",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3c67f4ed": [
+      "Man's Ruin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3c8df840": [
+      "Little Devil",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3cb1306e": [
+      "Gunner Girls Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3cbfd9b5": [
+      "Extra Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3cf07332": [
+      "Backswept Spiky",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3e49cb9b": [
+      "Swallow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3e7d1109": [
+      "Not Everything That Glitters",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3eafde3a": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "3ec75579": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "3f0a22d4": [
+      "Bleached Cobra Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3f335b1b": [
+      "Flaming 8-Ball",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "3f365c26": [
+      "Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4024532f": [
+      "Barbed Wire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "40883edd": [
+      "Death Not Today",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4096ef86": [
+      "Angel Wings",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "40cb2e40": [
+      "Four Suits",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "41236719": [
+      "Flowering Blackout",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "416aca84": [
+      "Ash Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4185261f": [
+      "Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "418a3d5d": [
+      "Skull Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "419ffb4e": [
+      "Two Hearts Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "41dbfd38": [
+      "Bleach Blonde Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "421fea33": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "42a59ae2": [
+      "Five-Flower Chain",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "42d1e071": [
+      "I'll Bleed After You",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "43376406": [
+      "Close Sides Tousled Quiff",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "43404776": [
+      "Shaggy Mullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "438b13dd": [
+      "Bunching Floral",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "440392ae": [
+      "Flaming Dice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4403b1d5": [
+      "Demoness",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "443cd0c1": [
+      "Crane",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "444bc268": [
+      "Wreath",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4471cc0f": [
+      "White Dotted Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "448d8e9b": [
+      "Intense Platinum Flat Top",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "44ad5a70": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "44fc2032": [
+      "Scythe",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "450d4aca": [
+      "Cobra Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "45557246": [
+      "Mythic Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4567fe18": [
+      "Leonida Gator",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "458f434e": [
+      "Intense Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "45d17a9b": [
+      "Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "45d359af": [
+      "Metamorphosis",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "468d2a45": [
+      "Deathlock Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "468ece47": [
+      "Winged Tiger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "46b9ddb4": [
+      "Ratface Salute",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "46d958d3": [
+      "Intense Platinum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "46d9a389": [
+      "Crying Jester",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "471b5c4c": [
+      "Bendecida",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "47216470": [
+      "Butterfly Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "474b29d9": [
+      "Off Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "47b76859": [
+      "Chained Beauty",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "47f299d2": [
+      "Eagle & Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "47f36638": [
+      "Ornate Symbol",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "480737a0": [
+      "Brown Balayage",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "481ccfc9": [
+      "Snakeskin Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "48631fe8": [
+      "Daddy",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "487e402d": [
+      "Bow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "48a1c06f": [
+      "Rose Gold Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "49424d94": [
+      "Scalp Web Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4971d02c": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "499917f1": [
+      "Siren",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "49a42592": [
+      "Cogwheel Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4a020d97": [
+      "Sin Miedo",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4a2ec742": [
+      "Tiger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4a6c9347": [
+      "Alligator",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4b104aac": [
+      "Parrot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4bccdd45": [
+      "Long Straightened",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4bdca910": [
+      "Papacito Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4bfee705": [
+      "Swallow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4c031fe1": [
+      "Skull Crescent Moon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4c110104": [
+      "Intense Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4c20a301": [
+      "Nefertiti",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4c22f5f4": [
+      "Lotus Pillar",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4c28756b": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "4c3b26b0": [
+      "Clasped Bun & Wavy Bangs",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4c5656c4": [
+      "Vice Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4c940760": [
+      "Straight High Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4cd67a87": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "4ce3bfe6": [
+      "Nautical Journey",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4d17a931": [
+      "Play It Koi",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4d2bed10": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "4d3a1317": [
+      "Reaper's Best Friend",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4d45ddc3": [
+      "Intersected Line Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4d7df343": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "4da591ec": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "4dc45c70": [
+      "Subtle Stripes Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4df17c18": [
+      "Brown-Blonde Ombré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4e39964c": [
+      "Chrysanthemum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4e50a4a8": [
+      "Parachute Bag (Stained Gray Melange)",
+      "garment",
+      "",
+      "the item database gives it no character"
+    ],
+    "4ef34235": [
+      "Light Blue",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4f94b655": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "4fb4048f": [
+      "Skinny Box Braids",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "4fdcecf8": [
+      "Wavy Center Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5042810f": [
+      "Textured Caesar Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5063c02a": [
+      "Choppy Mullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "50c622ca": [
+      "Yellow Fin Tuna",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "50d1a0cb": [
+      "Butterfly Portrait",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "50f1a066": [
+      "Winged Eyeball",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "51043721": [
+      "Leafy Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "515b6e97": [
+      "Gorilla",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "516a5860": [
+      "Scorpion",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "517fffb4": [
+      "Flaming 8-Ball",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "51825b06": [
+      "Sunburst Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "51bb49e0": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "5255f792": [
+      "Barbed Wire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "52aa6880": [
+      "Pink Beams Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "52d75c2e": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "52e0c3a4": [
+      "Dragonfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "53055ef5": [
+      "Battle Royale",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "535f0bed": [
+      "Tribal Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "539303b2": [
+      "Flaming 8-Ball",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5437de07": [
+      "Fluoro Web Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "555b89ff": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "55ea8b7b": [
+      "Red Braided Cornrows Top Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "55f6c1fa": [
+      "Skeletal Cowboy",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5632912e": [
+      "Nautical Star",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5645d187": [
+      "Martini",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "56583771": [
+      "Play It Koi",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "566d7928": [
+      "Cherub",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "56d3ee57": [
+      "Star Dazzle Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "573121bc": [
+      "Barbed Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "575131f5": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "57581772": [
+      "Amphiptere",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "57a81e4c": [
+      "Vivid Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "57dca7c7": [
+      "Pink Tiger Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "580efb3e": [
+      "Intense Platinum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "58af07f4": [
+      "Black-Blonde Ombré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "597b4e72": [
+      "Bleached Mid Length Slick Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "59a05b59": [
+      "Straight Middle Part Clipped",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "59a58b7f": [
+      "Long Wavy & Loose Bun",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5a3e1ae1": [
+      "Light Green",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5a59f5d0": [
+      "Strength and Courage",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5a9576b6": [
+      "Magenta & Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5a9a00a4": [
+      "Workout Wear",
+      "garment",
+      "",
+      "the item database gives it no character"
+    ],
+    "5a9f2a16": [
+      "Wishing Web",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5b0c7950": [
+      "Warm Platinum Mosaic Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5b204000": [
+      "Balayage Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5b2ab04d": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "5b2cbd63": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "5b396320": [
+      "Four Suits",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5b4b9771": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "5b6e6ff1": [
+      "Undercut Slick Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5c15b969": [
+      "Sprunk Head",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5c7532c3": [
+      "Chrysanthemum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5d2eadac": [
+      "Petal Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5d725405": [
+      "Ship & Anchor",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5d789e06": [
+      "Man's Ruin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5dc7f8d4": [
+      "Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5e207e49": [
+      "Vida Loca",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5e3fe0ce": [
+      "Lilac Blue",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5e9126df": [
+      "Winter Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5f0f2930": [
+      "Fire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5f17bca2": [
+      "Barbed Wire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5f9a46c5": [
+      "Tomás",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5fbf244f": [
+      "Spiked Heart",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "5fe874fe": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "5ff9f58b": [
+      "Green & Red Shards Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "601d0426": [
+      "Dangerous Love Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "60f85e8e": [
+      "Blonde Ash",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6104ee28": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "6147da6f": [
+      "Lucky Bird",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "61adddbe": [
+      "Rose High Twin Buns",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "62712d77": [
+      "Sunburst Pattern",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6273de8a": [
+      "Masked Portrait",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6291e9e3": [
+      "Red Angular Design Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "629ecf2a": [
+      "Eagle & Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "630f688d": [
+      "Webbed Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "635a4b4c": [
+      "Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "637514cf": [
+      "Vivid Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "638c9a59": [
+      "Patriot Beer",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "63b8fcfd": [
+      "Scorpion",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "63b962ee": [
+      "Mid Length Slick Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "63c5f467": [
+      "Ancient Statue",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "63d05de5": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "63d9c43e": [
+      "Family Web",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "643d2700": [
+      "Lollipop",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "645aa814": [
+      "Long Straight Ear Tuck",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "646dac8e": [
+      "Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6478eda0": [
+      "Dusty Pink & Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "64db3894": [
+      "Wounded Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "64e9ce3f": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "651074d4": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "655ef880": [
+      "Long Bangs Pixie Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "65750fb3": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "66ba7ca5": [
+      "Bow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "66c6c720": [
+      "Sin Miedo",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "67071aa5": [
+      "Ratface & Wokester",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "67215a51": [
+      "Dollar Sign",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "677c9aaf": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "67a18b64": [
+      "A Call To Adventure",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "684bd597": [
+      "Blonde-Brown Side Part Curtains",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "685f13e9": [
+      "Bleached Geo Diamond Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6895e868": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "68c6d000": [
+      "Barbed Wire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "68e9182d": [
+      "Boxer",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "68fbd901": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "6928e685": [
+      "Death Before Dishonor",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "698933ec": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "69a2f0d6": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "69ac77aa": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "69d7cbbd": [
+      "Black Ear Web Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "69e79daa": [
+      "Golden Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6a260e5d": [
+      "Embellished Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6a2b793f": [
+      "Fight Like a Girl",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6a8a0aab": [
+      "Rainbow Leopard Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6ad448ae": [
+      "Orca",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6ae0cfb9": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "6b322b61": [
+      "Golden Dark Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6b442b6a": [
+      "Voyager Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6c4b3bab": [
+      "Man's Ruin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6d0dc655": [
+      "Balayage Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6d1ee72f": [
+      "Braided Cornrows",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6d38d6eb": [
+      "Two Flowers",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6d7538a3": [
+      "Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6dece159": [
+      "Flat Top",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6def4e28": [
+      "Cowboy",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6e086a46": [
+      "Celestial",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6e12f920": [
+      "Pride & Protection",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6e2c5813": [
+      "Wanted",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6e3313db": [
+      "Love Cuts Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6e624bb7": [
+      "Platinum Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6eb6a199": [
+      "Light Brown Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6f408173": [
+      "Ceremonial Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6fce18c7": [
+      "Intense Red",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "6fe778ef": [
+      "Ship & Anchor",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "70120709": [
+      "Dolphin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7090a260": [
+      "Come Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "70c5acd5": [
+      "Vivid Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "71cab6d5": [
+      "Patriot Beer",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "71e06a98": [
+      "Female Soldier",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "71fdcf1b": [
+      "Hibiscus",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "72fa96f0": [
+      "Demon Biker",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7332ab2e": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "73981147": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "739e29a9": [
+      "Ni Permiso, Ni Perdón",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "73b05467": [
+      "Merman",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "73bf50cd": [
+      "Panther",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "73dc9fb7": [
+      "Mullet Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "743b7d7d": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "74470ec5": [
+      "Sword",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "745aa15b": [
+      "Ornate Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "74bfad8b": [
+      "Silver & Faint Blue",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "74ecfd11": [
+      "Two-Faced Heart",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7535b8e4": [
+      "Fast Life",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "755eaf1b": [
+      "High Fade Side Swept",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "756a3f01": [
+      "Celestial Flowers",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "75a2b66e": [
+      "Five-Flower Bunch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "75ad0958": [
+      "Don't Be Picky 'Thorns'",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "75e3010b": [
+      "High Loose Bun & Wavy Framing",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7605d5ae": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "763e5d73": [
+      "Reckless Crane",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "76561be0": [
+      "Bow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "76568a8f": [
+      "Dragonfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "76a70332": [
+      "Dark Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "76c3156a": [
+      "Flaming Torch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "76e451a0": [
+      "Bunny Girl",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "77043472": [
+      "Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7743f346": [
+      "Siren",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "774d4c53": [
+      "Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "77841355": [
+      "Occult Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "77971a2f": [
+      "Menpō & Katanas",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "77d07d9a": [
+      "Hungry Eye",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "77ec6679": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "7800e9da": [
+      "Chrysanthemum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7828990f": [
+      "Winged Leopard",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "78593818": [
+      "Rose & Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "78a8f1d5": [
+      "Undercut Side Part Quiff",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "78a96960": [
+      "Cheetah Hearts Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "78d27e7b": [
+      "Three-Eyed Dog Pinup",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "78d8abc2": [
+      "Embellished Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "791fe57e": [
+      "Kissing Bench",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "792e6562": [
+      "Orca",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7959dbfe": [
+      "Panther",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7973293d": [
+      "Machete Flower",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "79c707cf": [
+      "Loose Bun & Stray Curls",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7a742763": [
+      "Brothers",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7aa5cee6": [
+      "Gorilla King",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7b2abcb0": [
+      "Boxer",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7b31831f": [
+      "Tomorrow's Troubles",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7b5df603": [
+      "Don't Be Picky 'Pretty'",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7bb27b5b": [
+      "Anime Girl",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7bb74b14": [
+      "Cherub & Masks",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7c015d31": [
+      "Tribal Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7c124c61": [
+      "Skull & Crossbones",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7c24b4f3": [
+      "Liberty City",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7c3754ae": [
+      "Death To Innocence Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7c3bcebb": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "7c47ae26": [
+      "Bleached Flames Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7c6853b2": [
+      "Film Noir Beauty",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7cb638d3": [
+      "Rebellious Biker",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7cc9849d": [
+      "Embellished Design",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7cce4201": [
+      "Gentleman Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7d48d20f": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "7d4f9f5e": [
+      "Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7d551142": [
+      "Eastern Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7d5eaa53": [
+      "Sakura Branch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7d85fb29": [
+      "Skeleton Hand",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7dac9887": [
+      "Griffin Range Adept",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7de32023": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "7e3a4969": [
+      "Bubblegum Power",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7e4e6756": [
+      "Spider Web",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7e562568": [
+      "Hold Fast",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7e57313a": [
+      "Circles of Hell Demon Boss",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7e6631cb": [
+      "Family",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7ecf579f": [
+      "Trailing Reaper",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7ef9c3a4": [
+      "Palm Tree",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7f2549e1": [
+      "Balayage Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7f72b2a2": [
+      "Dicing with Death Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "7f7d4848": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "7fbee292": [
+      "Man's Ruin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "800aef08": [
+      "Faint Platinum Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "803dea88": [
+      "Wasted",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8092d98e": [
+      "Goddess Box Braids",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "80c18d95": [
+      "Dollar Sign",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "80d2dc0e": [
+      "Dragon's Sacrifice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8191ad9e": [
+      "Seraph",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8208f109": [
+      "Eye of the Beholder",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "82b54bd4": [
+      "Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "845c2242": [
+      "Dancing with Death",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8468e81d": [
+      "Cuts Like a Knife",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "84947373": [
+      "Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "84b421ff": [
+      "Rabid Wolf",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "84e32938": [
+      "Koi",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "84e508ba": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "84fbd745": [
+      "Corruption Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8501b4cc": [
+      "Military Knife Pinup",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8513909b": [
+      "Cream Paisley",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8531f3b2": [
+      "Panther",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "858c48d5": [
+      "Pool Reaper",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "85b1037c": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "85e73362": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "860afceb": [
+      "Seahorse",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "861082fa": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "8626443f": [
+      "Pastoral Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "862d8acd": [
+      "Barbed Wire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "862f3499": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "86488775": [
+      "Stars",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "864f729f": [
+      "The Commander",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "866e9471": [
+      "Sage Paisley",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "869c45de": [
+      "Ornate Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "86c2b547": [
+      "Mermaid",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "871d1c92": [
+      "Poison Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8726645b": [
+      "Leaves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "876b0142": [
+      "J Script",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "877ba630": [
+      "Dutch Braid Cornrows",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "886638b0": [
+      "Flaming Torch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "887b2913": [
+      "Unlucky in Love Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "88824bb6": [
+      "Flying Tiger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "888e462e": [
+      "Tribal Scythe",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "88926a60": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "88b22352": [
+      "Vivid Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "88eb8e49": [
+      "Adorn Print",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "88f3b695": [
+      "Bright Pink",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8919512d": [
+      "Flail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "894ec6f9": [
+      "Left Fire Swallow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "89963f0c": [
+      "Drama Masks & Dice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "89afc761": [
+      "Eastern Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "89d3bd7c": [
+      "Straight Side Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "89efd6a5": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "8a9290c3": [
+      "Reaper & Raven",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8ac4dcef": [
+      "Rose & Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8b1e5c97": [
+      "Boxer",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8b49eecc": [
+      "Light Blonde Wavy Spikes",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8b696d16": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "8b7fc647": [
+      "Till Death Do Us Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8baa1011": [
+      "Paradise",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8bb23c23": [
+      "Diamond Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8bef110e": [
+      "Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8bfe8fc2": [
+      "French Braid Updo",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8c19cf91": [
+      "Afortunada",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8c5c952b": [
+      "Drama Masks",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8c74f558": [
+      "Bejeweled Mace",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8cd09e38": [
+      "Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8cfed095": [
+      "Endless Anarchy",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8d2634f2": [
+      "Boxer & Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8da6a7f3": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "8ee7147f": [
+      "Live Fast Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8efb448a": [
+      "Backswept Mullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8f06dab7": [
+      "Liberty City",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8f1ea0da": [
+      "Spiky Twin Buns",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8f2d6608": [
+      "Muted Ash Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8f309024": [
+      "Tousled Caesar Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8f63638e": [
+      "Warm Platinum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8f9032d6": [
+      "Long Wavy Ponytail & Framing",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8fa094ef": [
+      "Spiky Bun",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8fd09fbe": [
+      "Skeleton Hand",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "8fedd572": [
+      "Platinum Flames Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90075cfa": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "905dcb44": [
+      "Death's Embrace",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9092f625": [
+      "Shaved Chest",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90ab2c00": [
+      "Flaming Dice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90b10c00": [
+      "Cloudy Eye",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90b4a3bf": [
+      "Female Warriors",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90bf6de5": [
+      "Skull Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90c24643": [
+      "Zig Zag Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90d5675b": [
+      "Palm Tree",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "90fb728b": [
+      "The Razor's Edge",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9121fb18": [
+      "Wavy Topknot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "914a067e": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "91600f0f": [
+      "Blooming Rifle",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "916416e4": [
+      "Parachute Bag (Ginger Pinstripe)",
+      "garment",
+      "",
+      "the item database gives it no character"
+    ],
+    "916cc9be": [
+      "Dolphin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "922b201d": [
+      "Intense Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "92501c6a": [
+      "Body Armor (Brown Camo)",
+      "garment",
+      "J",
+      "the item database gives it several slots (9fd13851, d7e2d44a)"
+    ],
+    "92534a3c": [
+      "Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9321322f": [
+      "Short Undercut High Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "932a3cec": [
+      "Eastern Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "933eb7b1": [
+      "Wolf",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "935c3e48": [
+      "Beachy Waves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "936684b4": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9379c715": [
+      "Rearing Cobra",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "941db31f": [
+      "Hand of Fate",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "944852e3": [
+      "Birds of a Feather Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "94586107": [
+      "Skulls & Web",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "947d308e": [
+      "Cream Paisley",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "94b1d0f7": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9511b635": [
+      "Dollar Sign",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "957580f5": [
+      "Leaves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "95ba96a9": [
+      "Bed of Roses",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "95caf4d4": [
+      "Bulldog",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "95d3204a": [
+      "Musical Mori",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "95e2f56a": [
+      "Gilded Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "95eef727": [
+      "Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "95fdd20a": [
+      "Trust Me",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "963f2722": [
+      "Flowing Off-Center Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "964e87c0": [
+      "Alligator",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "967e0dd5": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "96aa2f0d": [
+      "High Top Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "96d13416": [
+      "Blue Dotty",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9737c966": [
+      "Tarpin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9744fa41": [
+      "Love Me Nots",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "97aff64e": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "97baf5df": [
+      "Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "97fb82bd": [
+      "Let It Ride",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "980baafb": [
+      "Stars",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "984d8fe6": [
+      "Imperfect Match",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "986ac71d": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "98a6483a": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "98ac8891": [
+      "Vice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "990817b3": [
+      "Voluminous Curls",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9910906e": [
+      "Go To Hell Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "99b2e8fc": [
+      "Platinum Surgical Line Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "99f3dad5": [
+      "Shaggy Rock Star",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9a08ddde": [
+      "Crew Cut & Light Spikes",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9a1ff76a": [
+      "Black Parallel Bars Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9a27e503": [
+      "Loaded Dice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9a709b8d": [
+      "Quartet Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9b18de15": [
+      "Flaming Torch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9b415f3e": [
+      "Hold Steady",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9b42fc5f": [
+      "Budding Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9bb799ea": [
+      "Hannya Mask",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9be5ebcd": [
+      "Eastern Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9c22c26c": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9c3008dc": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9c36603a": [
+      "Flaming Tiger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9ceefe09": [
+      "Copper Brown Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9d3bdec8": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9de7b48c": [
+      "Paradise",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9e99b663": [
+      "Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9eb4ba41": [
+      "Macabre Portrait",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9eb901a1": [
+      "Intense Brown Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9ec0a5e8": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9ee734db": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9f14879f": [
+      "Charm Chain",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "9f890bf4": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "9ffa34c3": [
+      "Cherry Skulls",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a0803a27": [
+      "French Crop",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a0af7e08": [
+      "Liberty City",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a0f0d879": [
+      "Eastern Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a0fb660a": [
+      "Skin Fade Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a16f66bc": [
+      "Tied Box Braids",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a1a05ca2": [
+      "Brown with Blonde Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a20bacf8": [
+      "Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a215192a": [
+      "Dark Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a21a9b35": [
+      "Slick Back Ear Tuck",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a26fb44d": [
+      "Combat Knife",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a28fbbb7": [
+      "Sparkles",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a2a76c33": [
+      "Dolphin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a2b2adc3": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "a31bdf47": [
+      "Circling Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a38ee84f": [
+      "Light 'Em Up",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a3bf1460": [
+      "Ornamental",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a3f2cca3": [
+      "Siren",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a4058799": [
+      "Surgical Line Close Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a4541110": [
+      "Gentleman Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a490da55": [
+      "Wolf",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a49ecd22": [
+      "Mother's Nature",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a4a8f773": [
+      "Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a4ab9d36": [
+      "Hammerhead Shark",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a4c2048e": [
+      "Blue Snakeskin Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a4fdef91": [
+      "Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a516645a": [
+      "Together Forever",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a51741f8": [
+      "Body Armor (Brown)",
+      "garment",
+      "J",
+      "the item database gives it several slots (9fd13851, d7e2d44a)"
+    ],
+    "a518ab0a": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "a542e5e3": [
+      "Si Vis Pacem, Para Bellum",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a57bcf66": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "a5acb241": [
+      "Martha & Lyle",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a5b50d5c": [
+      "Zebra Stripes Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a5cb7a04": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "a5e30dc0": [
+      "Inverted Flames Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a66a80e2": [
+      "Eastern Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a67523e5": [
+      "Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a6a32fa2": [
+      "Deathly Duo",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a6b8af97": [
+      "Gambler Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a6beb8f3": [
+      "Wavy Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a7316c3c": [
+      "Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a7470e81": [
+      "Tiger Eating Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a7a72c36": [
+      "Baby Tomás",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a7bdc613": [
+      "Sparkles",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a82b6e38": [
+      "Dragonfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a8397fad": [
+      "Chrome Devil Heart",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a868059d": [
+      "Snow Leopard",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a88efffb": [
+      "Floral Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "a8ab46f2": [
+      "Dual Morality",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "aa25dc02": [
+      "Flaming Panther",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "aafb7a47": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "ab3501b2": [
+      "Reaper Head",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ab43d35a": [
+      "Skull Stars",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ab53b5d7": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "ab8f7bdd": [
+      "Black Web Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ab945cbe": [
+      "Undercut Top Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ab9ef338": [
+      "Two Cranes",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "abaab0c7": [
+      "Fairy Pinup",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "abbb2458": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "abf688fb": [
+      "J",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ac0e3a97": [
+      "Hannya Mask",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ac42753e": [
+      "Shackled Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "aca8d05e": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "acb2c476": [
+      "Fire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "acbf2958": [
+      "Pixie Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ad25f996": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "ada8e5b6": [
+      "Danse Macabre",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "addbd1ab": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "ae661bc6": [
+      "Flail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ae893a57": [
+      "Short Slick Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "aef8b93e": [
+      "Short Undercut Pompadour",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "af0fc2f3": [
+      "Nails",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "af20c631": [
+      "Horned Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "afc035f6": [
+      "Dark Strawberry Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b03cd2dd": [
+      "Hidden Sorrow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b096b24c": [
+      "Crying Eyes",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b0cebcc0": [
+      "Alligator",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b0d11d55": [
+      "Female Reaper",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b107985e": [
+      "Cheek to Cheek",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b15da55d": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "b18cfc9a": [
+      "Abstract Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b1d1228d": [
+      "Reaper's Finger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b201a774": [
+      "Leafy Flower",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b208ef1b": [
+      "Embellished Design",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b20ac4ee": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "b213371a": [
+      "Shoulder Length Wavy Side Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b232c401": [
+      "Tribal",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b247ea02": [
+      "Virtue & Vice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b28e41a5": [
+      "Diamond",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b316b30f": [
+      "Ornamental",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b36f0089": [
+      "Barracuda",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b371015e": [
+      "Blossoming Portrait",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b3d8a9a3": [
+      "Blonde Leopard Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b43b1d65": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "b459d2f3": [
+      "Sad Jester",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b52f4773": [
+      "Garden of Eden",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b54c9127": [
+      "90s Preppy",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b5617cb0": [
+      "Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b56ae761": [
+      "Say Sorry, Be Nice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b56b616e": [
+      "Sparkles",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b5c4cb2a": [
+      "Braided Cornrows Top Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b618dbd1": [
+      "Wild Ride Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b6cd7ece": [
+      "Wolf",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b7001402": [
+      "Vice Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b7134f13": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "b73c7141": [
+      "Death's Maiden",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b7795155": [
+      "Hannya Mask",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b796b8cc": [
+      "Lotus",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b82fe78d": [
+      "Curly High Bun & Center Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b85b7b98": [
+      "Long Curly Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b8e9c6d3": [
+      "Warm Dark Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b906f9f2": [
+      "Seafarer Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b9105150": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "b9c3fd77": [
+      "Eagle & Snake",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "b9d49cb9": [
+      "Feather",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ba4562e9": [
+      "Butterfly Lady",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ba599bd4": [
+      "Death's Gamble",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ba972a76": [
+      "Flames",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "babe3dba": [
+      "Crane",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bb83f027": [
+      "Flower Dragon",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bbf59fd3": [
+      "And The Next",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bc4aaff7": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "bc7563fb": [
+      "Fire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bd5de29f": [
+      "Spiky Bun & Framing",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bd7b1352": [
+      "Geometric Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bd83d07c": [
+      "Balayage Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bda7cd33": [
+      "Love At First Bite",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bedcd90f": [
+      "The Hand of Luck",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bee973c6": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "bf2b17c7": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "bf476e82": [
+      "Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bf6ff707": [
+      "Sleek Bun",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bf9d1d54": [
+      "Long Straight & Loose Bun",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "bfa01cb4": [
+      "Rose Garden",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c00b0b62": [
+      "Hey, Man",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c070c50c": [
+      "Brown Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c08754ed": [
+      "Hammerhead Shark",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c095a5d1": [
+      "Blue Shooting Star Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c0c178e0": [
+      "Long Braided Cornrows",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c0e7ad57": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "c117b038": [
+      "Bitch Goddess",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c128c443": [
+      "Blue Stars Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c1393f5d": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "c167de84": [
+      "Candled Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c176c4e7": [
+      "Flames Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c25487c9": [
+      "Straight Quiff",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c2580147": [
+      "La Elegancia",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c2c3ba76": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "c30edd03": [
+      "Circles of Hell Demon Boss",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c3226a49": [
+      "Cherub Soldier",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c324feba": [
+      "Happy Daze",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c3a5f4c2": [
+      null,
+      "garment",
+      "",
+      "no name in the game's text"
+    ],
+    "c3aec1fa": [
+      "Long Wavy Ear Tuck",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c3b55dbd": [
+      "Spiky Fringe Flick",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c4400756": [
+      "Rustic Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c45d63f4": [
+      "Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c498014d": [
+      "Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c4fc08bf": [
+      "Tommy",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c59e596a": [
+      "Cherry Blossoms & Clouds",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c62659dd": [
+      "Winged Skeletons",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c68cbd2b": [
+      "Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c6c596f5": [
+      "No Risk, No Reward",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c6cb47b6": [
+      "Embellished Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c803c0b1": [
+      "Long High-Volume Center Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c81a2fcb": [
+      "Long Slick Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c84d8134": [
+      "Skull with Boned Wings",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c8639692": [
+      "Peacock",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c89f26f9": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "c8a2dc68": [
+      "Platinum-Brown Ombré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c8c8b6d7": [
+      "Straight Rear Knot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c8d1e2aa": [
+      "Right Fire Swallow",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c8d4e969": [
+      "Hooked Fish",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c8dc5a8b": [
+      "Draconic Three-Eyed Dog",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c8f2381a": [
+      "Sword",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c96e3df0": [
+      "Demon Knight",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c973cdf1": [
+      "Single Heart Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "c993d742": [
+      "Feline Warriors",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ca300f9a": [
+      null,
+      "cosmetic",
+      "J",
+      "no name in the game's text"
+    ],
+    "ca82b5a5": [
+      "Dollar Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cab3fbd3": [
+      "Green",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cbb610ee": [
+      "Golden Bleach Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cbb7f24f": [
+      "Double Dollars",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cbbf8833": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "cc1648a1": [
+      "Winged Devil",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cc198669": [
+      "High Ponytail & Loose Strands",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cc33657f": [
+      "Flaming Hot Rod",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cc7416b3": [
+      "Beast",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cc7dbd8c": [
+      "Tough To Love",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ccf95e21": [
+      "Warm Brown Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cd6ea270": [
+      "Cherry Hearts",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cdb118a2": [
+      "Lilac-Brown 90s Beachy Waves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cdf66351": [
+      "Rose & Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ce36d9c4": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "cea0725e": [
+      "Blonde Balayage",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cf1cbbcf": [
+      "Vice City Narcos Couple",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cf1d6034": [
+      "Jackals Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cf36961f": [
+      "Layered Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cf4cfa33": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "cf536098": [
+      "Yellow Leopard Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cf57939e": [
+      "Twin Tigers",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cfaac22b": [
+      "Star Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "cfaef1ba": [
+      "Thick Cornrows & Low Bun",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d037834b": [
+      "Long Wavy & Choppy Bangs",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d04280bc": [
+      "Intense Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d085bcc8": [
+      "Intense Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d1e8e599": [
+      "Global Reaper",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d1fc1793": [
+      "Flower",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d244d2a1": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d34fa314": [
+      "Drama Masks",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d3800bd3": [
+      "Nails",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d3bbad42": [
+      "Peacock",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d3e475f6": [
+      "Cherry Blossoms & Clouds",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d3e4ce11": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d3ec9fe9": [
+      "Bleached Flames Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d443bae2": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d4444e29": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d4507fd8": [
+      "Vice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d456fdad": [
+      "Dark Blonde-Brown Ombré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d4d80399": [
+      "Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d4d9b2d2": [
+      "Mid Fade Mohawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d52e8e5e": [
+      "Mirrored Divine",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d53ea8f9": [
+      "Born To This",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d558e750": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d5bda4aa": [
+      "Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d5d5ef33": [
+      "Relentless",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d5dc5561": [
+      "Wavy Side Part & Gold Pin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d5e901f5": [
+      "Butterfly Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d60e4b04": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d6291c7b": [
+      "Good Girls & Bad Girls",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d682827d": [
+      "Dark Brown Variegated",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d6997a14": [
+      "Ornamental",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d6b0b4d1": [
+      "Mid Length Wavy Ear Tuck",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d6c55241": [
+      "Classic Foam Slides (Slate Blue)",
+      "garment",
+      "L",
+      "the item database gives it several slots (85fc2386, d7e2d44a)"
+    ],
+    "d710692a": [
+      "Hot Rod Flames Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d74b5511": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d7c5362a": [
+      "Surf Center Part",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d7d5e850": [
+      "Ornate Line",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d86ed7cb": [
+      "Textured Bed Head",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d874be51": [
+      "Eagle",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d8c4d7b9": [
+      "Shaved Close Mohawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d9093af3": [
+      "Small Spider",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d96b5023": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d9d2389e": [
+      "Cobra",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "d9eb8871": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "d9fa7d43": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "da04d90d": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "da111edc": [
+      "Tiger Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "da40d3d4": [
+      "Ad Astra Per Aspera",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "da90546a": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "daf5130d": [
+      "Vice Wreath",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "db0bffb6": [
+      "Lotus",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "db36e947": [
+      "Curly Pixie Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "db3f3ddc": [
+      "Dotted Fan",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "db488b59": [
+      "Textured Spiky",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dbbbc476": [
+      "Female Assassin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dbf7cd16": [
+      "Front Swept Textured Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dc474397": [
+      "Embellished Design",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dc6cd1fc": [
+      "Ship & Anchor",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dc982951": [
+      "This Too Shall Pass",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dcc5a958": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "dcd36259": [
+      "Scorpion & Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dcddcfee": [
+      "Duval",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dce7f460": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "dd56dbfa": [
+      "Tribal",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dd5b5249": [
+      "High Pinned Bun & Wavy Framing",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dddd591d": [
+      "Flyin' Brian",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "de12559e": [
+      "Copper Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "de15f555": [
+      "Medium Red",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "de67b66d": [
+      "Bleach Blonde Balayage",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "de8a62b5": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "debc90af": [
+      "Winged Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "df069d18": [
+      "Bat Woman",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "df486839": [
+      "Wavy Side Part & Black Pin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dfab263d": [
+      "Martha & Lyle",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "dfb9b30e": [
+      "Flower",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e05f6c06": [
+      "Reaper Head",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e0674b77": [
+      "Flaming Dice",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e1040419": [
+      "Green Scorpion Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e11a1061": [
+      "Cherry Blossoms & Clouds",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e11afee6": [
+      "Gothic Joyride",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e13b8318": [
+      "Neon Pink Brain Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e177ac06": [
+      "Shaggy Ear Tuck",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e18cd810": [
+      "Chrome Reaper",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e1a4dcb9": [
+      "Jet Black",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e1f7c868": [
+      "Cobra & Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e25d1c79": [
+      "Hooked Fish",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e2796878": [
+      "Wavy Pixie Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e293e674": [
+      "Tribal",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e35d71b3": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "e38a4011": [
+      "Exotic Orchids",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e40e9604": [
+      "Copper Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e428623e": [
+      "Chrome Charm Chain",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e49d6de7": [
+      "Pink",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e4aaae20": [
+      "Nautical Star",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e50e0de3": [
+      "True Until Death",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e54125f5": [
+      "Ankle Work Boots (Black Leather)",
+      "garment",
+      "L",
+      "a PS5 showed it hiding a saved outfit (equip.HIDES)"
+    ],
+    "e56ea1ae": [
+      "Mors Ab Alto",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e5713183": [
+      "Adventurer Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e58902fb": [
+      "New Beginnings Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e5ac8e82": [
+      "Quad Line Faux Hawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e610a955": [
+      "Three-Eyed Dog Witch",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e6789d36": [
+      "Gilded Dagger",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e69792b9": [
+      "Straight Side Ponytail & Clip",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e6a55669": [
+      "Black Web Fade & Mohawk",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e6b433d3": [
+      "Green",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e6cd04cd": [
+      "Trailing Ram Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e759d275": [
+      "Beach Pinup",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e77a393f": [
+      "Open Heart",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e77f53fc": [
+      "Side Part Curtains",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e7e644ec": [
+      "Vice City Outline",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e7efba04": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "e80d5518": [
+      "Cobra",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e8159104": [
+      "Sharp Line Design Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e82dc9f9": [
+      "Medium Bleach Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e8519fec": [
+      "Exploder",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e86dccee": [
+      "Barbed Wire Skull",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e8cb50f5": [
+      "Braided Cornrows",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e8e8ae61": [
+      "Diamond",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e9091b32": [
+      "Dancing with Death Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e9320a85": [
+      "Extra Light Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "e9a61f04": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "ea218cf3": [
+      "Liquor is Quicker",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ea34756c": [
+      "Life is My Enemy Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ea4dd1a5": [
+      "Tribal Metal",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "eaa1d92a": [
+      "Dagger Through Hearts",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "eac54d48": [
+      "Tousled Lob & Bangs",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "eae86823": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "eb4066b3": [
+      "Star Dance",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "eb8021cf": [
+      "Fatalitas",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "eba8fa2b": [
+      "Four-Flower Chain",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ebf192e4": [
+      "Ear Web Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ec17ada7": [
+      "Mousy Dark Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ec21f1bd": [
+      "Light Copper Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ec322cfe": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "ec4b2478": [
+      "Gorilla",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ec72ce08": [
+      "Grim Monkey",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ec8c860d": [
+      "Night Mandala",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ecad5f25": [
+      "Peacock",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ece9acbb": [
+      "Barbed Wire",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ed4842ea": [
+      "Mahi Mahi",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "edf796f8": [
+      "Geometric Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ee273028": [
+      "Hammerhead Shark",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f002201b": [
+      "Messy Mullet",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f045b84a": [
+      "Hooked Fish",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f07a91be": [
+      "Swan Song",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f15a973e": [
+      "Parrot",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f1739e53": [
+      "Pale Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f19bcdc8": [
+      "Scorpion",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f1ab0542": [
+      "Cannonball",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f1cc5e21": [
+      "Straight Lob",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f1e7bb75": [
+      "Wings",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f2cb395b": [
+      "Deathly Delights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f2dd4d8d": [
+      "Messy Ponytail & Bangs",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f2fb1fc8": [
+      "Wreath",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f3187c1c": [
+      "Mami",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f31883a7": [
+      "Female",
+      "garment",
+      "",
+      "the item database gives it no character"
+    ],
+    "f36c145d": [
+      "L Script",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f37f3a4b": [
+      "Short Straight Ponytail",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f420be98": [
+      "Ornate Symbol",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f4fb41e2": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "f53b04b7": [
+      "Pirate's Voyage",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f559ff05": [
+      "Winged Skeletons",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f627ee5c": [
+      "Shoulder Length Swept Back",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f64192fa": [
+      "Cherries",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f6d91d40": [
+      "Collared Dog",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f6e605b1": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "f71e3ea2": [
+      "Trapped by Grief",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f776a66c": [
+      "Together Forever",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f783db3c": [
+      "Pharaoh's Horses",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f79c593b": [
+      "Sad Jester",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f7a709f8": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "f8012577": [
+      "Pool / 8 Ball",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f80a9e94": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "f819595b": [
+      "Folklore Frog Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f82b5bf7": [
+      "Demon Knight",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f837bf7b": [
+      "Life's a Gamble",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f83d3604": [
+      "Straight Side Ponytail & Pin",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f854f529": [
+      "Sky Battle",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f8c949ec": [
+      "Lucky Horseshoe",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f9297892": [
+      "Vanity",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f9551eb8": [
+      "Every Sinner, Every Saint",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f95b8c2f": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "f95e0b23": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "f95f2035": [
+      "Curly Bun & Framing",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "f9eb6d74": [
+      "Bleach Blonde",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fa00b62e": [
+      "Bun & Forehead Curl",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "faf7ed59": [
+      "Irezumi Waves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fb564b9f": [
+      "Brown with Blonde Highlights",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fb5899c7": [
+      "Butterfly",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fb5fc5c0": [
+      "Floral Vine",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fb7850e1": [
+      "Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fbbf3287": [
+      "Angular Lines Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fbe074e4": [
+      "90s Beachy Waves",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fc48b3fd": [
+      "Light Brown",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fc49f8a5": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "fc4a2a23": [
+      "Stacked Skulls",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fc4fc011": [
+      "Crystal Pendant",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fc93c855": [
+      "Pastel Lilac",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fc9ebb2e": [
+      "Rainbow Sessanta Nove Buzz Cut",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fcefeebf": [
+      "Budding Rose",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fd092e82": [
+      "Love Will Be There",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fd639d5a": [
+      "Relentless Script",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fdb554f1": [
+      "Beauty",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fdc422d2": [
+      "Long Wavy & Side Braids",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fded40bf": [
+      "Flaming Patchwork",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fdfa2c18": [
+      "Smoking Floral",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fe17f8a4": [
+      "Drama Masks",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fe4ada00": [
+      "High Top Ponytail & Baby Hair",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fe4c15fc": [
+      "Dark Blonde Ombré",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fe87a162": [
+      null,
+      "cosmetic",
+      "",
+      "no name in the game's text"
+    ],
+    "fe99d855": [
+      "Alligator",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "fedc4781": [
+      "Life Sentence",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ff092f84": [
+      "Zigzag Cornrows",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ff32a24a": [
+      "Blonde Ash",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ff5b6947": [
+      "Scorpion",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ff9b207a": [
+      "Tribal",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ],
+    "ffc3f843": [
+      "Paradise",
+      "cosmetic",
+      "",
+      "the item database gives it no character"
+    ]
+  }
+}

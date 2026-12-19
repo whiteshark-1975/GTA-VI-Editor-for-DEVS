@@ -1,0 +1,10 @@
+{
+  "source": "engine/app.py OUTFIT_ART_EXTS",
+  "count": 4,
+  "data": {
+    ".webp": "image/webp",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg"
+  }
+}

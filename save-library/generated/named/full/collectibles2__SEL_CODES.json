@@ -1,0 +1,16 @@
+{
+  "source": "engine/collectibles2.py SEL_CODES",
+  "count": 10,
+  "data": {
+    "magazines": "unknown_magazine",
+    "bookswaps": "unknown_bookswap",
+    "cards": "unknown_card",
+    "watches": "unknown_watch",
+    "magazinestyles": "unknown_style",
+    "flamingos": "unknown_flamingo",
+    "scantargets": "unknown_scan",
+    "unidentified": "unknown_collectible",
+    "kenton": "unknown_kenton",
+    "extras": "unknown_extra"
+  }
+}

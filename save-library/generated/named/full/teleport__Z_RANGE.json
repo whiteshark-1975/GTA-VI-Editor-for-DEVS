@@ -1,0 +1,8 @@
+{
+  "source": "engine/teleport.py Z_RANGE",
+  "count": 2,
+  "data": [
+    -100.0,
+    1000.0
+  ]
+}

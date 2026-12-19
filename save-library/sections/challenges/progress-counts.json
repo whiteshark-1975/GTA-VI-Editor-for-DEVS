@@ -1,0 +1,7 @@
+{
+  "player": 10,
+  "combat": 11,
+  "spawn-vehicle": 21,
+  "environment": 3,
+  "screen-filter": 16
+}

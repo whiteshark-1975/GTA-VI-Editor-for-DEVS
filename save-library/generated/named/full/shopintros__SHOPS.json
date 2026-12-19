@@ -1,0 +1,19 @@
+{
+  "source": "engine/shopintros.py SHOPS",
+  "count": 13,
+  "data": {
+    "a50a3046": "bikemodshop_ss_68_sg16430",
+    "80ab3a7b": "bikemodshop_tw10_01_sg19210",
+    "43a5885a": "modshop_id_19_sg59150",
+    "4af2946e": "modshop_id_21_sg16439",
+    "fab575e7": "modshop_ky_24_sg23838",
+    "b141812b": "modshop_lo_rtrk_02_sg23884",
+    "22818a74": "modshop_nb_rnf_01_sg81681",
+    "f780caa4": "modshop_nm_03_sg23945",
+    "9acba35c": "modshop_nm_05b_sg16427",
+    "a18dfe8c": "modshop_sn_35_sg12665",
+    "7ccf6b5b": "modshop_ss_25_sg12394",
+    "668b6175": "modshop_tw10_07d_sg10573",
+    "a12c7e4e": "modshop_tw4_30_sg14917"
+  }
+}

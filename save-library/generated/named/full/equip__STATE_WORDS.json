@@ -1,0 +1,25 @@
+{
+  "source": "engine/equip.py STATE_WORDS",
+  "count": 19,
+  "data": [
+    "base",
+    "down",
+    "raised",
+    "open",
+    "hooddown",
+    "hatcapbackwards",
+    "var_001",
+    "var_003",
+    "tucked_short_tshirt",
+    "tucked_long_tshirt",
+    "holster_right_alt",
+    "no_belt",
+    "tucked_mid_tshirt",
+    "hoodup",
+    "gloves_alt",
+    "var_002",
+    "state_002",
+    "var_007",
+    "up_helmet"
+  ]
+}

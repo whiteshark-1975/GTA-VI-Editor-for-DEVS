@@ -1,0 +1,46 @@
+{
+  "module": "equip",
+  "feature": "equip",
+  "consts": {
+    "BASE": "44e21c90",
+    "EXTRA_NAMES": {
+      "count": 2
+    },
+    "EXTRA_SLOTS": {
+      "count": 1
+    },
+    "FEATURE": "equip",
+    "HIDES": {
+      "count": 2
+    },
+    "K_ACTIVE": "$0x6a7e136d",
+    "K_KIT": "$0x65121749",
+    "K_KITS": "$0xfb5bb20d",
+    "K_LABEL": "$0xce95106e",
+    "K_OUTFITS": "$0x32fe6867",
+    "K_SAVED": "$0x05d6ce7c",
+    "K_STATE": "$0x3eaddcd7",
+    "LOOKS": "9653b39d",
+    "NAMED_SLOT": {
+      "count": 2
+    },
+    "STATES": {
+      "count": 19
+    },
+    "STATES_SEEN": {
+      "count": 20
+    },
+    "STATES_SEEN_BY": {
+      "count": 2
+    },
+    "STATE_WORDS": {
+      "count": 19
+    },
+    "VERIFIED_SLOTS": {
+      "count": 1
+    },
+    "WHO": {
+      "count": 2
+    }
+  }
+}

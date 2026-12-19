@@ -1,0 +1,118 @@
+{
+  "source": "engine/challenges.py CHEAT_PAIRS",
+  "count": 7,
+  "data": {
+    "combat": [
+      [
+        3557558186,
+        3262348659
+      ],
+      [
+        [
+          "Spawns a Speeder 700 GT.",
+          "Complete 5 combat challenges."
+        ],
+        [
+          "Spawns a Bravado Banshee.",
+          "Complete all combat challenges."
+        ]
+      ]
+    ],
+    "criminal": [
+      [
+        3598483537,
+        2560020706
+      ],
+      [
+        [
+          "Spawns a Maibatsu Sanchez.",
+          "Complete 5 criminal challenges."
+        ],
+        [
+          "Spawns a Western Zombie Bobber.",
+          "Complete all criminal challenges."
+        ]
+      ]
+    ],
+    "exploration": [
+      [
+        1929681476,
+        1822615074
+      ],
+      [
+        [
+          "Spawns a Nagasaki Sea Sparrow.",
+          "Complete 5 exploration challenges."
+        ],
+        [
+          "Spawns a Nagasaki Carbon RS.",
+          "Complete all exploration challenges."
+        ]
+      ]
+    ],
+    "fitness": [
+      [
+        1775714114,
+        2514746058
+      ],
+      [
+        [
+          "Spawns a Tuff BMX.",
+          "Complete 5 fitness challenges."
+        ],
+        [
+          "Spawns a '65 Vapid Dominator.",
+          "Complete all fitness challenges."
+        ]
+      ]
+    ],
+    "shopping": [
+      [
+        4218190169,
+        3918539415
+      ],
+      [
+        [
+          "Spawns a Maibatsu Boomazoom.",
+          "Complete 5 shopping challenges."
+        ],
+        [
+          "Spawns a Truffade Thrax.",
+          "Complete all shopping challenges."
+        ]
+      ]
+    ],
+    "survival": [
+      [
+        4028061347,
+        4225153022
+      ],
+      [
+        [
+          "Spawns an Airboat 09.",
+          "Complete 5 survival challenges."
+        ],
+        [
+          "Spawns a Hauners Rhino Tank.",
+          "Complete all survival challenges."
+        ]
+      ]
+    ],
+    "vehicle": [
+      [
+        2176107032,
+        1909468711
+      ],
+      [
+        [
+          "Spawns a Lapwing Mallard.",
+          "Complete 5 vehicle challenges."
+        ],
+        [
+          "Spawns a Progen Emerus.",
+          "Complete all vehicle challenges."
+        ]
+      ]
+    ]
+  }
+}

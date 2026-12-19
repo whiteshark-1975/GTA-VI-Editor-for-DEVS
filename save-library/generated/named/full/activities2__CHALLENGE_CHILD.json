@@ -1,0 +1,10 @@
+{
+  "source": "engine/activities2.py CHALLENGE_CHILD",
+  "count": 4,
+  "data": [
+    "besttime",
+    "bestscore",
+    "timescompleted",
+    "timescancelled"
+  ]
+}

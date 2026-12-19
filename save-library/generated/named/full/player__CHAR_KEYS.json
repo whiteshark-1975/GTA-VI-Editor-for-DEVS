@@ -1,0 +1,14 @@
+{
+  "source": "engine/player.py CHAR_KEYS",
+  "count": 8,
+  "data": [
+    "meter",
+    "skills",
+    "profile",
+    "profileLevel",
+    "profileForce",
+    "vest",
+    "wearVest",
+    "removeVest"
+  ]
+}

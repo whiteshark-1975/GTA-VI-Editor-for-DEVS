@@ -1,0 +1,10 @@
+{
+  "title": "Ahol street art",
+  "entry": "sections/ahol/README.md",
+  "files": [
+    "sections/ahol/records.md",
+    "generated/ahol-hash-candidates.tsv",
+    "generated/ahol-map-markers.tsv",
+    "generated/ahol-tracker-r10.json"
+  ]
+}

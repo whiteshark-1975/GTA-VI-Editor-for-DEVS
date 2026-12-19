@@ -1,0 +1,11 @@
+{
+  "source": "engine/relayworker.py STATES",
+  "count": 5,
+  "data": [
+    "idle",
+    "queued",
+    "busy",
+    "down",
+    "off"
+  ]
+}

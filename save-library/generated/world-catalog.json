@@ -1,0 +1,43 @@
+{
+  "module": "world",
+  "consts": {
+    "ARMOUR": "$0x45b925e3",
+    "ARMOUR_PARTS": "$0x5e8a4ee1",
+    "CODE": "$0x7a47cb05",
+    "HEALTH": "$0x0834e1d0",
+    "HEALTH_MAX": 250.0,
+    "K": {
+      "hour": "$0xc8893d05",
+      "minute": "$0xfb8c5018",
+      "second": "$0xae65d6cb",
+      "day": "$0xdbcb068b",
+      "month": "$0xbb64a995",
+      "year": "$0x9ebbbabf"
+    },
+    "LAST_TIME": "$0x98775f68",
+    "LOOKS": 2522067869,
+    "MAX_ARMOUR": "$0x9f8e2fa0",
+    "MAX_HEALTH": "$0x4802abf7",
+    "OUTFITS": "$0x32fe6867",
+    "PED": 3844668977,
+    "PERSIST": 1402590196,
+    "SCRIPT": "$0x24d043f2",
+    "SIMPLE": 1985983715,
+    "SPAWN": 3962207465,
+    "SPAWN_DATA": "$0xdee94c27"
+  },
+  "sample_live": {
+    "clock": {
+      "hour": 12,
+      "minute": 34,
+      "second": 33,
+      "day": 1,
+      "month": 3,
+      "year": 2020
+    },
+    "health": 200.0,
+    "healthMax": 250.0,
+    "armour": 300.0,
+    "armourMax": 300.0
+  }
+}

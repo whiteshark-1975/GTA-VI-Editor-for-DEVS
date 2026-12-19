@@ -1,0 +1,24 @@
+{
+  "source": "engine/carddata.py TEAM_NAMES",
+  "count": 18,
+  "data": {
+    "amhero": "Am Hero",
+    "bywrestling": "BY Wrestling",
+    "clubfutbol": "Club Futbol",
+    "corkers": "Corkers",
+    "delights": "Delights",
+    "eduni": "Eduni",
+    "flamingos": "Flamingos",
+    "hooker": "Hooker",
+    "joh": "JOH",
+    "manatees": "Manatees",
+    "n1n": "N1N",
+    "narcos": "Narcos",
+    "panic": "Panic",
+    "penetrators": "Penetrators",
+    "pounders": "Pounders",
+    "ratface": "Ratface",
+    "swingers": "Swingers",
+    "wrath": "Wrath"
+  }
+}

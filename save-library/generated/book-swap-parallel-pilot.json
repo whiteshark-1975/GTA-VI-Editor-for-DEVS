@@ -1,0 +1,52 @@
+{
+  "instructions": "Test one key per load against a clean baseline. Stop if only an aggregate count changes. Match by observed location only. The order of the two lists carries no pairing information.",
+  "locations_by_marker": {
+    "n76oug": "Look outside the red house at SW 3rd Ave and SW 12th Ave.",
+    "nr5w8e": "On Reservoir St, find the boat-shaped bookcase between two trees.",
+    "o15hxd": "Find the lighthouse bookcase at Rialto Cswy and Neptune Cir.",
+    "ob53mc": "At Longship Dr and Beaumont Ave, check outside the white house with a flag.",
+    "ol4pbb": "Check the coffin-shaped bookcase outside the Halloween House in Capri.",
+    "ov4b0a": "Look for the turtle-shaped bookcase by the roadside in front of the house.",
+    "p53wp9": "Find the mushroom-shaped bookcase in front of the cream house on Mamey Cir."
+  },
+  "pairs": [],
+  "runs": [
+    {
+      "group": "G8",
+      "internal_name": "collectiblelibrarybook001",
+      "key": "0x574146e2"
+    },
+    {
+      "group": "G9",
+      "internal_name": "collectiblelibrarybook002",
+      "key": "0x9cf8524f"
+    },
+    {
+      "group": "G10",
+      "internal_name": "collectiblelibrarybook003",
+      "key": "0xb3c27fe3"
+    },
+    {
+      "group": "G11",
+      "internal_name": "collectiblelibrarybook004",
+      "key": "0x798b8b76"
+    },
+    {
+      "group": "G12",
+      "internal_name": "collectiblelibrarybook005",
+      "key": "0x8e1cb498"
+    },
+    {
+      "group": "G13",
+      "internal_name": "collectiblelibrarybook006",
+      "key": "0x58004870"
+    },
+    {
+      "group": "G14",
+      "internal_name": "collectiblelibrarybook007",
+      "key": "0x6f8f778e"
+    }
+  ],
+  "source": "Save Garage 1.63.1 ui/map/places.json and collectibles2.BOOKSWAPS",
+  "status": "Proposed only. No test save written."
+}

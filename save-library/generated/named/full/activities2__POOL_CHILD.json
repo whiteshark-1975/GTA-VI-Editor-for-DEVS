@@ -1,0 +1,10 @@
+{
+  "source": "engine/activities2.py POOL_CHILD",
+  "count": 4,
+  "data": [
+    "gameswon",
+    "gameslost",
+    "gamesstarted",
+    "gameswithpartner"
+  ]
+}

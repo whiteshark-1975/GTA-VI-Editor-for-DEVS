@@ -1,0 +1,41 @@
+{
+  "module": "tattoos",
+  "feature": "tattoos",
+  "consts": {
+    "BASE": "44e21c90",
+    "BASE_RECORD": "3db5f65a",
+    "EXTRA_RECORD": "a714bf1a",
+    "F": "$0x63b44f39",
+    "FEATURE": "tattoos",
+    "FOLLOW_RECORDS": {
+      "count": 4
+    },
+    "G": "$0xb4bfeab1",
+    "K_KIT": "$0x65121749",
+    "K_KITS": "$0xfb5bb20d",
+    "K_OUTFITS": "$0x32fe6867",
+    "K_SAVED": "$0x05d6ce7c",
+    "K_STATE": "$0x3eaddcd7",
+    "LOOKS": "9653b39d",
+    "LOOK_RECORDS": {
+      "count": 3
+    },
+    "NAME": {
+      "count": 2
+    },
+    "SLOT": "1e13e02c",
+    "WHO": {
+      "count": 2
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "risk",
+    "offer",
+    "characters",
+    "problem",
+    "detail",
+    "seenMost",
+    "kitsMost"
+  ]
+}

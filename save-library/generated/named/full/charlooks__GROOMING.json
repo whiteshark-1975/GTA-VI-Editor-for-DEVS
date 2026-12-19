@@ -1,0 +1,14 @@
+{
+  "source": "engine/charlooks.py GROOMING",
+  "count": 2,
+  "data": {
+    "jason": [
+      "brows",
+      "overlay"
+    ],
+    "lucia": [
+      "brows",
+      "lashes"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "spec_id": "meditations",
+  "group": "skills",
+  "stat": "totalmeditations",
+  "owner": "lucia|jason",
+  "cap_hint": 999,
+  "tested_ps5": true,
+  "risk": "tested"
+}

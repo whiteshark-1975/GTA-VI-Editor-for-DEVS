@@ -1,0 +1,56 @@
+{
+  "animals": {
+    "count": 255,
+    "named": 255,
+    "unnamed": 0,
+    "file": "ref-animals.json"
+  },
+  "base-jumps": {
+    "count": 25,
+    "named": 25,
+    "unnamed": 0,
+    "file": "ref-base-jumps.json"
+  },
+  "base-vehicles": {
+    "count": 285,
+    "named": 285,
+    "unnamed": 0,
+    "file": "ref-base-vehicles.json"
+  },
+  "collectibles": {
+    "count": 480,
+    "named": 480,
+    "unnamed": 0,
+    "file": "ref-collectibles.json"
+  },
+  "gangs": {
+    "count": 2,
+    "named": 2,
+    "unnamed": 0,
+    "file": "ref-gangs.json"
+  },
+  "stunt-jumps": {
+    "count": 65,
+    "named": 65,
+    "unnamed": 0,
+    "file": "ref-stunt-jumps.json"
+  },
+  "under-the-bridge": {
+    "count": 121,
+    "named": 121,
+    "unnamed": 0,
+    "file": "ref-under-the-bridge.json"
+  },
+  "unique-vehicles": {
+    "count": 281,
+    "named": 281,
+    "unnamed": 0,
+    "file": "ref-unique-vehicles.json"
+  },
+  "weapons": {
+    "count": 228,
+    "named": 228,
+    "unnamed": 0,
+    "file": "ref-weapons.json"
+  }
+}

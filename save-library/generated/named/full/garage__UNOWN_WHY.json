@@ -1,0 +1,13 @@
+{
+  "source": "engine/garage.py UNOWN_WHY",
+  "count": 7,
+  "data": {
+    "safehouse": "a story safehouse: the story gives it",
+    "story": "a story property: the story gives it",
+    "story_given": "the story gives this garage, Vice City Real Estate doesn’t sell it",
+    "edition": "an edition garage: it comes with the edition",
+    "impound": "an impound lot: every save has it",
+    "unavailable": "a garage the game never puts on sale",
+    "not_sold": "Vice City Real Estate doesn’t sell it"
+  }
+}

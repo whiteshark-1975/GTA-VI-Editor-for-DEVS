@@ -1,0 +1,19 @@
+{
+  "source": "engine/hashnames.py KIND_WORDS",
+  "count": 13,
+  "data": {
+    "item": "Item",
+    "slot": "Inventory slot",
+    "stat": "Stat",
+    "name": "Name",
+    "mission": "Mission or task",
+    "place": "Place",
+    "text": "Game text",
+    "post": "Social media post",
+    "article": "News article",
+    "account": "Social media account",
+    "collectible": "Collectible",
+    "key": "Save data key",
+    "section": "Section"
+  }
+}

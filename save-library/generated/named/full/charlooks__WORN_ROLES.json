@@ -1,0 +1,17 @@
+{
+  "source": "engine/charlooks.py WORN_ROLES",
+  "count": 11,
+  "data": [
+    "head",
+    "eyes",
+    "hands",
+    "feet",
+    "lashes",
+    "hair",
+    "eyecaps",
+    "teeth",
+    "overlay",
+    "decal",
+    "tattoo"
+  ]
+}

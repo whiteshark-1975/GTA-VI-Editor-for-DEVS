@@ -1,0 +1,17 @@
+{
+  "source": "engine/garments.py CATEGORIES",
+  "count": 11,
+  "data": [
+    "tops",
+    "bottoms",
+    "shoes",
+    "hats",
+    "glasses",
+    "jewellery",
+    "underwear",
+    "bags",
+    "other",
+    "piercings",
+    "costume"
+  ]
+}

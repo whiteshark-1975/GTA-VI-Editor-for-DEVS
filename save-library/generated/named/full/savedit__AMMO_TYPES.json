@@ -1,0 +1,27 @@
+{
+  "source": "engine/savedit.py AMMO_TYPES",
+  "count": 21,
+  "data": [
+    "pistol",
+    "revolver",
+    "smg",
+    "rifle",
+    "shotgun",
+    "sniper",
+    "marksman",
+    "mg",
+    "minigun",
+    "sporting",
+    "thrown_grenade",
+    "thrown_bomb",
+    "launched_rpg",
+    "launched_grenade",
+    "special_flare",
+    "special_stun",
+    "molotov",
+    "thrown_flashbang",
+    "pistol_rubber",
+    "rifle_rubber",
+    "sniper_non_lethal"
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "source": "engine/completiondata.py KNIFE_FLIGHTS",
+  "note": "All 40 knife-flight hashes. Place names are not in the engine.",
+  "fields": [
+    "found",
+    "completionstate",
+    "numtimescompleted",
+    "fastestspeed",
+    "farthestdist",
+    "maxairtime",
+    "mostheightgained"
+  ],
+  "fieldNotes": {
+    "completionstate": "Stays at 1. No save holds these at 3."
+  },
+  "count": 40,
+  "named": 0,
+  "unnamed": 40,
+  "items": [
+    {
+      "hash": "00f581fb",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "0344bfeb",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "0357a8e5",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "08d436c0",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "0a47b971",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "2665216d",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "2bd33b2f",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "39221922",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "41e70b9b",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "4b9c7fd5",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "4f1173e1",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "5116b582",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "551d3097",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "59d4ddb1",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "5f9821b1",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "69cfd0d0",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "7320d769",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "7495d600",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "7ac3dff0",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "7aef4d19",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "7b0242d6",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "7bdc57ca",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "7e808a37",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "81e91db5",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "82ba768a",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "83f4ec0b",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "8d977ebb",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "973cc978",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "a90176a3",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "aefb8ba2",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "b0bf6723",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "b4636c65",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "bce8b8d8",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "bec111cb",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "cd300831",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "cd74a2d4",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "d70a17ed",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "e7b926b1",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "fccf9242",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    },
+    {
+      "hash": "fe2bd295",
+      "label": null,
+      "gameLabel": "Stunt",
+      "grade": "unknown"
+    }
+  ]
+}

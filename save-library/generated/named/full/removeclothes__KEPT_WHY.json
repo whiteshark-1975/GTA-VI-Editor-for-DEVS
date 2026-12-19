@@ -1,0 +1,10 @@
+{
+  "source": "engine/removeclothes.py KEPT_WHY",
+  "count": 4,
+  "data": [
+    "story",
+    "worn",
+    "outfit",
+    "other"
+  ]
+}

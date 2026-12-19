@@ -1,0 +1,723 @@
+{
+  "source": "engine/vehiclenames.py NAMES",
+  "note": "Phone rename words. Two words make the car name. Order is the game's share-code index.",
+  "count": 119,
+  "named": 119,
+  "unnamed": 0,
+  "items": [
+    {
+      "id": "VEH_NAME_1",
+      "hash": "75c53988",
+      "label": "Betty",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_2",
+      "hash": "67b49d67",
+      "label": "Big",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_3",
+      "hash": "7a6bc2d5",
+      "label": "Boadicea",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_4",
+      "hash": "ae14aa26",
+      "label": "Bonito",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_5",
+      "hash": "2e2a2a4f",
+      "label": "Burner",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_6",
+      "hash": "1f9a8d30",
+      "label": "Busted",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_7",
+      "hash": "51ddf1b6",
+      "label": "Car Pool",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_8",
+      "hash": "4319542d",
+      "label": "Colonel",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_9",
+      "hash": "036054b4",
+      "label": "Cranky",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_10",
+      "hash": "ae2942ad",
+      "label": "Daily",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_11",
+      "hash": "3086c762",
+      "label": "Deadass",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_12",
+      "hash": "1e5122f7",
+      "label": "Demolition",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_13",
+      "hash": "11020859",
+      "label": "Dragway",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_14",
+      "hash": "82606b1c",
+      "label": "Everyday",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_15",
+      "hash": "05197088",
+      "label": "Flying",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_16",
+      "hash": "fad75c04",
+      "label": "Frosty",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_17",
+      "hash": "e99eb993",
+      "label": "Getaway",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_18",
+      "hash": "3f566501",
+      "label": "Gnarly",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_19",
+      "hash": "072774ac",
+      "label": "Greased-up",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_20",
+      "hash": "cc312a14",
+      "label": "Highway",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_21",
+      "hash": "fb2387f8",
+      "label": "Holy",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_22",
+      "hash": "e8dee36f",
+      "label": "Jolly",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_23",
+      "hash": "8a0ba5ce",
+      "label": "Juicy",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_24",
+      "hash": "77670085",
+      "label": "Jumbo",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_25",
+      "hash": "c64e9e4f",
+      "label": "Lil'",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_26",
+      "hash": "b400f9b8",
+      "label": "Love Fist",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_27",
+      "hash": "4ce1ab7b",
+      "label": "Meat",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_28",
+      "hash": "427996ab",
+      "label": "Menace",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_29",
+      "hash": "6d8aeccd",
+      "label": "Midnight",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_30",
+      "hash": "eb2a66e6",
+      "label": "Money",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_31",
+      "hash": "978fbfb6",
+      "label": "Mr.",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_32",
+      "hash": "841a18cb",
+      "label": "Ms.",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_33",
+      "hash": "b20974a9",
+      "label": "Mucho",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_34",
+      "hash": "a04ed134",
+      "label": "Nasty",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_35",
+      "hash": "4894a1c1",
+      "label": "OG",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_36",
+      "hash": "3cf28a7d",
+      "label": "Ol'",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_37",
+      "hash": "6b57e747",
+      "label": "Patrol",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_38",
+      "hash": "599943ca",
+      "label": "Pretty",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_39",
+      "hash": "4c36291c",
+      "label": "Road",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_40",
+      "hash": "3b0c0570",
+      "label": "Rocket",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_41",
+      "hash": "549c3890",
+      "label": "Screamin'",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_42",
+      "hash": "f603fb61",
+      "label": "Sleeper",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_43",
+      "hash": "083e9fd6",
+      "label": "Slick",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_44",
+      "hash": "1168b22a",
+      "label": "Slippery",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_45",
+      "hash": "23985689",
+      "label": "Stanky",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_46",
+      "hash": "af906e77",
+      "label": "Street",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_47",
+      "hash": "bf430de0",
+      "label": "Stunt",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_48",
+      "hash": "c881205c",
+      "label": "Swamp",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_49",
+      "hash": "da6ec437",
+      "label": "Sweaty",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_50",
+      "hash": "3989d4ec",
+      "label": "Sweet",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_51",
+      "hash": "2b47b868",
+      "label": "Swift",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_52",
+      "hash": "f2fbc7b9",
+      "label": "Thick",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_53",
+      "hash": "e4b5ab2d",
+      "label": "Tiny",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_54",
+      "hash": "2d49bc54",
+      "label": "Tricked-out",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_55",
+      "hash": "001a61f6",
+      "label": "Turbo",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_NAME_56",
+      "hash": "b81651ef",
+      "label": "Wet",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_1",
+      "hash": "d6ec9374",
+      "label": "4x4",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_2",
+      "hash": "e92237df",
+      "label": "Beast",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_3",
+      "hash": "3740541a",
+      "label": "Beater",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_4",
+      "hash": "418e68b6",
+      "label": "Bike",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_5",
+      "hash": "a213a9c7",
+      "label": "Brick",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_6",
+      "hash": "f476ce8c",
+      "label": "Car",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_7",
+      "hash": "feb0e300",
+      "label": "Champion",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_8",
+      "hash": "d12c07f7",
+      "label": "Chaser",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_9",
+      "hash": "6d003f99",
+      "label": "Chopper",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_10",
+      "hash": "bcafc855",
+      "label": "Commuter",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_11",
+      "hash": "96dbfcaa",
+      "label": "Convertible",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_12",
+      "hash": "a8499f89",
+      "label": "Coupe",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_13",
+      "hash": "748137f5",
+      "label": "Cowboy",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_14",
+      "hash": "85885a03",
+      "label": "Cruiser",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_15",
+      "hash": "3fd24e98",
+      "label": "Crusher",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_16",
+      "hash": "617091d4",
+      "label": "Dancer",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_17",
+      "hash": "3d5f49b6",
+      "label": "Dog",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_18",
+      "hash": "4ea0ec39",
+      "label": "Donk",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_19",
+      "hash": "18da80ad",
+      "label": "Dream",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_20",
+      "hash": "ad91a8f9",
+      "label": "Face",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_21",
+      "hash": "757eb8d0",
+      "label": "Granny",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_22",
+      "hash": "67451c5d",
+      "label": "Guzzler",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_23",
+      "hash": "5209f1e7",
+      "label": "Hatchback",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_24",
+      "hash": "43d3557a",
+      "label": "Hog",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_25",
+      "hash": "521ef215",
+      "label": "Hot Rod",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_26",
+      "hash": "44c85768",
+      "label": "Hustler",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_27",
+      "hash": "2e982b08",
+      "label": "Killer",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_28",
+      "hash": "1f5e8c95",
+      "label": "Lover",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_29",
+      "hash": "e73b9c4c",
+      "label": "Lowrider",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_30",
+      "hash": "53baf439",
+      "label": "Machine",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_31",
+      "hash": "10f16ea3",
+      "label": "Mami",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_32",
+      "hash": "334fb363",
+      "label": "Milker",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_33",
+      "hash": "eadba278",
+      "label": "Mobile",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_34",
+      "hash": "dcfd06bb",
+      "label": "Monster",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_35",
+      "hash": "d64df95d",
+      "label": "Mudder",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_36",
+      "hash": "c8885dd2",
+      "label": "Nightmare",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_37",
+      "hash": "d744fb4f",
+      "label": "Papi",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_38",
+      "hash": "c59f5804",
+      "label": "Pickup",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_39",
+      "hash": "b2f532b0",
+      "label": "Racer",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_40",
+      "hash": "f389b2b4",
+      "label": "Raider",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_41",
+      "hash": "009dccdc",
+      "label": "Rear-ender",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_42",
+      "hash": "0e506841",
+      "label": "Rider",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_43",
+      "hash": "9d0a85b7",
+      "label": "Rig",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_44",
+      "hash": "aad4214a",
+      "label": "Rizzler",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_45",
+      "hash": "d7447a2e",
+      "label": "Roller",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_46",
+      "hash": "ab0b21bc",
+      "label": "Runner",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_47",
+      "hash": "73e13365",
+      "label": "Rust Bucket",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_48",
+      "hash": "c97ddea1",
+      "label": "Scooter",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_49",
+      "hash": "8fb6eb10",
+      "label": "Scrambler",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_50",
+      "hash": "22a69965",
+      "label": "Sedan",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_51",
+      "hash": "50d4f5c1",
+      "label": "Slammer",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_52",
+      "hash": "3e4550a2",
+      "label": "Smuggler",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_53",
+      "hash": "ed77af04",
+      "label": "Streaker",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_54",
+      "hash": "dbcb0bab",
+      "label": "SUV",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_55",
+      "hash": "0925665f",
+      "label": "Tank",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_56",
+      "hash": "f76fc2f4",
+      "label": "Tin Can",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_57",
+      "hash": "22271856",
+      "label": "Truck",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_58",
+      "hash": "3498bd39",
+      "label": "Tuner",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_59",
+      "hash": "3ec2d18d",
+      "label": "Van",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_60",
+      "hash": "cbbc6a66",
+      "label": "Wagon",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_61",
+      "hash": "b9f546d8",
+      "label": "Wheels",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_62",
+      "hash": "817055c3",
+      "label": "Whip",
+      "grade": "named"
+    },
+    {
+      "id": "VEH_LAST_NAME_63",
+      "hash": "af5931a0",
+      "label": "Widowmaker",
+      "grade": "named"
+    }
+  ]
+}

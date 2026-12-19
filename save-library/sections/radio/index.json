@@ -1,0 +1,13 @@
+{
+  "title": "Radio and news",
+  "entry": "sections/radio/README.md",
+  "files": [
+    "sections/radio/records.md",
+    "generated/newsapp-catalog.json",
+    "generated/radio-catalog.json",
+    "generated/radio-stations.json",
+    "engine/radio.py",
+    "engine/newsapp.py",
+    "generated/named/full/radio__STATIONS.json"
+  ]
+}

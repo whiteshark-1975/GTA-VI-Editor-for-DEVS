@@ -1,0 +1,8 @@
+{
+  "source": "engine/activities.py PCT",
+  "count": 2,
+  "data": [
+    "totalprogressmade",
+    "uniquemeditations"
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "source": "engine/barberdata.py COLOURS",
+  "count": 2,
+  "data": {
+    "lucia": [
+      [
+        "02851771",
+        "Copper Brown"
+      ],
+      [
+        "09002d44",
+        "Jet Black"
+      ],
+      [
+        "1121b4aa",
+        "Vivid Copper Brown"
+      ],
+      [
+        "18661102",
+        "Light Blonde"
+      ],
+      [
+        "30940296",
+        "Blonde Balayage"
+      ],
+      [
+        "afa8b4c2",
+        "Intense Dark Brown"
+      ],
+      [
+        "02f45b60",
+        "Chestnut Brown"
+      ],
+      [
+        "36b094f3",
+        "Dark Brown Balayage"
+      ],
+      [
+        "41dbfd38",
+        "Bleach Blonde Highlights"
+      ],
+      [
+        "8f63638e",
+        "Warm Platinum"
+      ],
+      [
+        "c070c50c",
+        "Brown Highlights"
+      ],
+      [
+        "ccf95e21",
+        "Warm Brown Highlights"
+      ],
+      [
+        "e82dc9f9",
+        "Medium Bleach Blonde"
+      ],
+      [
+        "1184d696",
+        "Brown Ash"
+      ],
+      [
+        "3cbfd9b5",
+        "Extra Light Blonde"
+      ],
+      [
+        "42a9a6b5",
+        "Intense Blonde Balayage"
+      ],
+      [
+        "9eb901a1",
+        "Intense Brown Highlights"
+      ],
+      [
+        "de12559e",
+        "Copper Blonde"
+      ],
+      [
+        "fc48b3fd",
+        "Light Brown"
+      ],
+      [
+        "1f0805bf",
+        "Ash Blonde"
+      ],
+      [
+        "22d3d80e",
+        "Bright Copper Brown"
+      ],
+      [
+        "6b5d21de",
+        "Platinum Blonde"
+      ],
+      [
+        "afc035f6",
+        "Dark Strawberry Blonde"
+      ],
+      [
+        "cbb610ee",
+        "Golden Bleach Blonde"
+      ],
+      [
+        "480737a0",
+        "Brown Balayage"
+      ],
+      [
+        "6eb6a199",
+        "Light Brown Highlights"
+      ],
+      [
+        "d085bcc8",
+        "Intense Jet Black"
+      ],
+      [
+        "ec21f1bd",
+        "Light Copper Blonde"
+      ],
+      [
+        "de67b66d",
+        "Bleach Blonde Balayage"
+      ],
+      [
+        "416aca84",
+        "Ash Blonde"
+      ],
+      [
+        "4df17c18",
+        "Brown-Blonde Ombré"
+      ],
+      [
+        "a215192a",
+        "Dark Blonde"
+      ],
+      [
+        "d682827d",
+        "Dark Brown Variegated"
+      ],
+      [
+        "d04280bc",
+        "Intense Light Blonde"
+      ],
+      [
+        "f1739e53",
+        "Pale Brown"
+      ],
+      [
+        "9ceefe09",
+        "Copper Brown Highlights"
+      ],
+      [
+        "0106d882",
+        "Intense Orange"
+      ],
+      [
+        "5e3fe0ce",
+        "Lilac Blue"
+      ],
+      [
+        "6478eda0",
+        "Dusty Pink & Brown"
+      ],
+      [
+        "69e79daa",
+        "Golden Blonde"
+      ],
+      [
+        "6fce18c7",
+        "Intense Red"
+      ],
+      [
+        "00186f21",
+        "Muted Platinum Rose"
+      ],
+      [
+        "48a1c06f",
+        "Rose Gold Blonde"
+      ],
+      [
+        "c8a2dc68",
+        "Platinum-Brown Ombré"
+      ],
+      [
+        "f9eb6d74",
+        "Bleach Blonde"
+      ],
+      [
+        "46d958d3",
+        "Intense Platinum"
+      ],
+      [
+        "d456fdad",
+        "Dark Blonde-Brown Ombré"
+      ],
+      [
+        "263707e6",
+        "Pastel Peach Blonde"
+      ],
+      [
+        "0e566bda",
+        "Lilac"
+      ],
+      [
+        "321a31ce",
+        "Pink-Blonde Ombré"
+      ],
+      [
+        "2e1280d4",
+        "Pastel Pink"
+      ],
+      [
+        "fc93c855",
+        "Pastel Lilac"
+      ]
+    ],
+    "jason": [
+      [
+        "02851771",
+        "Copper Brown"
+      ],
+      [
+        "09002d44",
+        "Jet Black"
+      ],
+      [
+        "1121b4aa",
+        "Vivid Copper Brown"
+      ],
+      [
+        "18661102",
+        "Light Blonde"
+      ],
+      [
+        "30940296",
+        "Blonde Balayage"
+      ],
+      [
+        "ca00e972",
+        "Dark Brown"
+      ],
+      [
+        "1184d696",
+        "Brown Ash"
+      ],
+      [
+        "3cbfd9b5",
+        "Extra Light Blonde"
+      ],
+      [
+        "42a9a6b5",
+        "Intense Blonde Balayage"
+      ],
+      [
+        "8f2d6608",
+        "Muted Ash Blonde"
+      ],
+      [
+        "9eb901a1",
+        "Intense Brown Highlights"
+      ],
+      [
+        "ccf95e21",
+        "Warm Brown Highlights"
+      ],
+      [
+        "de12559e",
+        "Copper Blonde"
+      ],
+      [
+        "fc48b3fd",
+        "Light Brown"
+      ],
+      [
+        "41dbfd38",
+        "Bleach Blonde Highlights"
+      ],
+      [
+        "6b5d21de",
+        "Platinum Blonde"
+      ],
+      [
+        "9ceefe09",
+        "Copper Brown Highlights"
+      ],
+      [
+        "ec21f1bd",
+        "Light Copper Blonde"
+      ],
+      [
+        "12647b3d",
+        "Strawberry Blonde"
+      ],
+      [
+        "22d3d80e",
+        "Bright Copper Brown"
+      ],
+      [
+        "c070c50c",
+        "Brown Highlights"
+      ],
+      [
+        "cbb610ee",
+        "Golden Bleach Blonde"
+      ],
+      [
+        "d04280bc",
+        "Intense Light Blonde"
+      ],
+      [
+        "f1739e53",
+        "Pale Brown"
+      ],
+      [
+        "088f6611",
+        "Blonde-Brown Ombré"
+      ],
+      [
+        "69e79daa",
+        "Golden Blonde"
+      ],
+      [
+        "8f63638e",
+        "Warm Platinum"
+      ],
+      [
+        "d085bcc8",
+        "Intense Jet Black"
+      ],
+      [
+        "02f45b60",
+        "Chestnut Brown"
+      ],
+      [
+        "302259c5",
+        "Intense Bleach Blonde"
+      ],
+      [
+        "46d958d3",
+        "Intense Platinum"
+      ],
+      [
+        "e49d6de7",
+        "Pink"
+      ],
+      [
+        "e6b433d3",
+        "Green"
+      ],
+      [
+        "e82dc9f9",
+        "Medium Bleach Blonde"
+      ],
+      [
+        "1f0805bf",
+        "Ash Blonde"
+      ],
+      [
+        "480737a0",
+        "Brown Balayage"
+      ],
+      [
+        "6eb6a199",
+        "Light Brown Highlights"
+      ],
+      [
+        "fb564b9f",
+        "Brown with Blonde Highlights"
+      ],
+      [
+        "2944b2bf",
+        "Pale Light Blonde"
+      ],
+      [
+        "338d8b6a",
+        "Denim Blue"
+      ],
+      [
+        "58af07f4",
+        "Black-Blonde Ombré"
+      ],
+      [
+        "a215192a",
+        "Dark Blonde"
+      ],
+      [
+        "263707e6",
+        "Pastel Peach Blonde"
+      ],
+      [
+        "5a9576b6",
+        "Magenta & Black"
+      ],
+      [
+        "74bfad8b",
+        "Silver & Faint Blue"
+      ],
+      [
+        "d682827d",
+        "Dark Brown Variegated"
+      ],
+      [
+        "4ef34235",
+        "Light Blue"
+      ],
+      [
+        "580efb3e",
+        "Intense Platinum"
+      ],
+      [
+        "5a3e1ae1",
+        "Light Green"
+      ],
+      [
+        "6e624bb7",
+        "Platinum Rose"
+      ],
+      [
+        "88f3b695",
+        "Bright Pink"
+      ],
+      [
+        "de15f555",
+        "Medium Red"
+      ],
+      [
+        "f9eb6d74",
+        "Bleach Blonde"
+      ],
+      [
+        "4df17c18",
+        "Brown-Blonde Ombré"
+      ],
+      [
+        "b8e9c6d3",
+        "Warm Dark Blonde"
+      ],
+      [
+        "ec17ada7",
+        "Mousy Dark Brown"
+      ],
+      [
+        "c8a2dc68",
+        "Platinum-Brown Ombré"
+      ],
+      [
+        "de67b66d",
+        "Bleach Blonde Balayage"
+      ],
+      [
+        "800aef08",
+        "Faint Platinum Rose"
+      ],
+      [
+        "36b094f3",
+        "Dark Brown Balayage"
+      ],
+      [
+        "474b29d9",
+        "Off Black"
+      ],
+      [
+        "6b322b61",
+        "Golden Dark Blonde"
+      ]
+    ]
+  }
+}

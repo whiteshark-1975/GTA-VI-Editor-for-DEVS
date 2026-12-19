@@ -1,0 +1,11 @@
+{
+  "source": "engine/invrepair.py UNFIXED",
+  "count": 5,
+  "data": [
+    "guid_twice",
+    "parents_twice",
+    "items_missing",
+    "items_unknown",
+    "parent_unused"
+  ]
+}

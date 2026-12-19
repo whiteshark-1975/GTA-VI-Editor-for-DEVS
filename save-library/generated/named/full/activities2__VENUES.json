@@ -1,0 +1,14 @@
+{
+  "source": "engine/activities2.py VENUES",
+  "count": 2,
+  "data": [
+    [
+      "griffin",
+      "Griffin Shooting Range"
+    ],
+    [
+      "rodgers",
+      "Rodgers Ranch & Shooting Range"
+    ]
+  ]
+}

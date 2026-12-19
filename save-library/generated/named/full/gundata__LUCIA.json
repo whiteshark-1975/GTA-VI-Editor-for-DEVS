@@ -1,0 +1,23 @@
+{
+  "source": "engine/gundata.py LUCIA",
+  "count": 17,
+  "data": [
+    "weaponspec_melee_knife_default",
+    "weaponspec_melee_knife_diver",
+    "weaponspec_melee_knife_edc",
+    "weaponspec_melee_knife_fixed",
+    "weaponspec_pistol_service_default",
+    "weaponspec_pistol_tactical_default",
+    "weaponspec_revolver_compact_default",
+    "weaponspec_shotgun_combat_default",
+    "weaponspec_shotgun_double_default",
+    "weaponspec_shotgun_sbs_default",
+    "weaponspec_shotgun_semiauto_default",
+    "weaponspec_smg_combatpdw_default",
+    "weaponspec_smg_compact_default",
+    "weaponspec_smg_heavy_default",
+    "weaponspec_smg_machine_default",
+    "weaponspec_thrown_bomb_default",
+    "weaponspec_thrown_grenade_default"
+  ]
+}

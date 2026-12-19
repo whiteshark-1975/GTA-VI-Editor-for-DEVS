@@ -1,0 +1,137 @@
+{
+  "guns": {
+    "title": "Weapons, variants and ammo",
+    "entry": "sections/guns/README.md",
+    "manifest": "sections/guns/index.json"
+  },
+  "characters": {
+    "title": "Jason and Lucia",
+    "entry": "sections/characters/README.md",
+    "manifest": "sections/characters/index.json"
+  },
+  "vehicles": {
+    "title": "Vehicles and Standouts",
+    "entry": "sections/vehicles/README.md",
+    "manifest": "sections/vehicles/index.json"
+  },
+  "garage": {
+    "title": "Garage, parts and paint",
+    "entry": "sections/garage/README.md",
+    "manifest": "sections/garage/index.json"
+  },
+  "animals": {
+    "title": "Animals and hunting",
+    "entry": "sections/animals/README.md",
+    "manifest": "sections/animals/index.json"
+  },
+  "fishing": {
+    "title": "Fishing",
+    "entry": "sections/fishing/README.md",
+    "manifest": "sections/fishing/index.json"
+  },
+  "cards": {
+    "title": "Collectible cards",
+    "entry": "sections/cards/README.md",
+    "manifest": "sections/cards/index.json"
+  },
+  "collectibles": {
+    "title": "Collections and Kenton",
+    "entry": "sections/collectibles/README.md",
+    "manifest": "sections/collectibles/index.json"
+  },
+  "waink": {
+    "title": "WAiNK and underwater discoveries",
+    "entry": "sections/waink/README.md",
+    "manifest": "sections/waink/index.json"
+  },
+  "ahol": {
+    "title": "Ahol street art",
+    "entry": "sections/ahol/README.md",
+    "manifest": "sections/ahol/index.json"
+  },
+  "map": {
+    "title": "Map, discovery and fog",
+    "entry": "sections/map/README.md",
+    "manifest": "sections/map/index.json"
+  },
+  "racing": {
+    "title": "Racing and race challenges",
+    "entry": "sections/racing/README.md",
+    "manifest": "sections/racing/index.json"
+  },
+  "ranges": {
+    "title": "Shooting ranges",
+    "entry": "sections/ranges/README.md",
+    "manifest": "sections/ranges/index.json"
+  },
+  "stunts": {
+    "title": "BASE jumps, stunts and flights",
+    "entry": "sections/stunts/README.md",
+    "manifest": "sections/stunts/index.json"
+  },
+  "activities": {
+    "title": "Sports, games, drones and pools",
+    "entry": "sections/activities/README.md",
+    "manifest": "sections/activities/index.json"
+  },
+  "gangs": {
+    "title": "Gangs, hideouts and loot",
+    "entry": "sections/gangs/README.md",
+    "manifest": "sections/gangs/index.json"
+  },
+  "robberies": {
+    "title": "Robberies and stores",
+    "entry": "sections/robberies/README.md",
+    "manifest": "sections/robberies/index.json"
+  },
+  "contacts": {
+    "title": "Contacts and social events",
+    "entry": "sections/contacts/README.md",
+    "manifest": "sections/contacts/index.json"
+  },
+  "story": {
+    "title": "Story, missions and heists",
+    "entry": "sections/story/README.md",
+    "manifest": "sections/story/index.json"
+  },
+  "clothing": {
+    "title": "Wardrobe, appearance and tattoos",
+    "entry": "sections/clothing/README.md",
+    "manifest": "sections/clothing/index.json"
+  },
+  "inventory": {
+    "title": "Equipment, items and slots",
+    "entry": "sections/inventory/README.md",
+    "manifest": "sections/inventory/index.json"
+  },
+  "money": {
+    "title": "Cash and ledger",
+    "entry": "sections/money/README.md",
+    "manifest": "sections/money/index.json"
+  },
+  "challenges": {
+    "title": "Challenges, trophies and cheats",
+    "entry": "sections/challenges/README.md",
+    "manifest": "sections/challenges/index.json"
+  },
+  "stats": {
+    "title": "Stats and completion",
+    "entry": "sections/stats/README.md",
+    "manifest": "sections/stats/index.json"
+  },
+  "hashes": {
+    "title": "Hash lookup and pairing methods",
+    "entry": "sections/hashes/README.md",
+    "manifest": "sections/hashes/index.json"
+  },
+  "format": {
+    "title": "Save layout, safety and engine",
+    "entry": "sections/format/README.md",
+    "manifest": "sections/format/index.json"
+  },
+  "radio": {
+    "title": "Radio and news",
+    "entry": "sections/radio/README.md",
+    "manifest": "sections/radio/index.json"
+  }
+}

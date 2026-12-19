@@ -1,0 +1,174 @@
+{
+  "count": 28,
+  "note": "Subset of DiscoverableMemory animals with fish/shark/ray/eel in internal/label \u2014 not the fishing-log biggestcaught table",
+  "items": [
+    {
+      "hash": "d00869fd",
+      "internal": "discoverable_name_eel_american",
+      "label": "American Eel",
+      "grade": "named"
+    },
+    {
+      "hash": "6949e56c",
+      "internal": "discoverable_name_sailfish_atlantic",
+      "label": "Atlantic Sailfish",
+      "grade": "named"
+    },
+    {
+      "hash": "78c24538",
+      "internal": "discoverable_name_spadefish_atlantic",
+      "label": "Atlantic Spadefish",
+      "grade": "named"
+    },
+    {
+      "hash": "e4dc33ca",
+      "internal": "discoverable_name_stingray_atlantic",
+      "label": "Atlantic Stingray",
+      "grade": "named"
+    },
+    {
+      "hash": "c67a7afc",
+      "internal": "discoverable_name_shark_blacktip",
+      "label": "Blacktip Shark",
+      "grade": "named"
+    },
+    {
+      "hash": "1532cfac",
+      "internal": "discoverable_name_shark_bull",
+      "label": "Bull Shark",
+      "grade": "named"
+    },
+    {
+      "hash": "dbc7d34d",
+      "internal": "discoverable_name_sugarfish",
+      "label": "Candy Fish",
+      "grade": "named"
+    },
+    {
+      "hash": "4b6e5b0d",
+      "internal": "discoverable_name_catfish_channel",
+      "label": "Channel Catfish",
+      "grade": "named"
+    },
+    {
+      "hash": "420acb0e",
+      "internal": "discoverable_name_squirrel_easterngray",
+      "label": "Eastern Gray Squirrel",
+      "grade": "named"
+    },
+    {
+      "hash": "6db22e99",
+      "internal": "discoverable_name_frankenfish_standard",
+      "label": "Frankenfish",
+      "grade": "named"
+    },
+    {
+      "hash": "9c7fc79a",
+      "internal": "discoverable_name_ray_giantoceanicmanta",
+      "label": "Giant Oceanic Manta Ray",
+      "grade": "named"
+    },
+    {
+      "hash": "8431ef2c",
+      "internal": "discoverable_name_fox_gray",
+      "label": "Gray Fox",
+      "grade": "named"
+    },
+    {
+      "hash": "4f2851c2",
+      "internal": "discoverable_name_shark_hammerhead",
+      "label": "Great Hammerhead Shark",
+      "grade": "named"
+    },
+    {
+      "hash": "c58fba09",
+      "internal": "discoverable_name_eel_greenmoray",
+      "label": "Green Moray Eel",
+      "grade": "named"
+    },
+    {
+      "hash": "1dfc64a1",
+      "internal": "discoverable_name_hogfish",
+      "label": "Hogfish",
+      "grade": "named"
+    },
+    {
+      "hash": "b862bacb",
+      "internal": "discoverable_name_dolphinfish_common",
+      "label": "Mahi-Mahi",
+      "grade": "named"
+    },
+    {
+      "hash": "c8120fbc",
+      "internal": "discoverable_name_jellyfish_moon",
+      "label": "Moon Jellyfish",
+      "grade": "named"
+    },
+    {
+      "hash": "fed1b338",
+      "internal": "discoverable_name_swordfish_northatlantic",
+      "label": "North Atlantic Swordfish",
+      "grade": "named"
+    },
+    {
+      "hash": "26e9ec5b",
+      "internal": "discoverable_name_shark_nurse",
+      "label": "Nurse Shark",
+      "grade": "named"
+    },
+    {
+      "hash": "940b96f3",
+      "internal": "discoverable_name_jellyfish_manowar",
+      "label": "Portuguese Man O' War",
+      "grade": "named"
+    },
+    {
+      "hash": "baed459c",
+      "internal": "discoverable_name_lionfish_red",
+      "label": "Red Lionfish",
+      "grade": "named"
+    },
+    {
+      "hash": "a4f1cff2",
+      "internal": "discoverable_name_sunfish_redbreast",
+      "label": "Redbreast Sunfish",
+      "grade": "named"
+    },
+    {
+      "hash": "b07a757b",
+      "internal": "discoverable_name_salt_fish",
+      "label": "Salt Fish",
+      "grade": "named"
+    },
+    {
+      "hash": "cee70e5d",
+      "internal": "discoverable_name_ray_spottedeagle",
+      "label": "Spotted Eagle Ray",
+      "grade": "named"
+    },
+    {
+      "hash": "835084a5",
+      "internal": "discoverable_name_eel_spottedmoray",
+      "label": "Spotted Moray Eel",
+      "grade": "named"
+    },
+    {
+      "hash": "a241d267",
+      "internal": "discoverable_name_parrotfish_stoplight",
+      "label": "Stoplight Parrotfish",
+      "grade": "named"
+    },
+    {
+      "hash": "50e64db9",
+      "internal": "discoverable_name_shark_tiger",
+      "label": "Tiger Shark",
+      "grade": "named"
+    },
+    {
+      "hash": "46f4d7cf",
+      "internal": "discoverable_name_damselfish_yellowtail",
+      "label": "Yellowtail Damselfish",
+      "grade": "named"
+    }
+  ]
+}

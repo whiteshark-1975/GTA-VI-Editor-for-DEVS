@@ -1,0 +1,60 @@
+def contact_rows(editor):
+    """Progress cards in screen order. Each contact has its own set of stats."""
+    text = editor._save.text(featurelib.STATS)
+    stats = featurelib.Stats(text)
+    root = json.loads(text)["$0x7a47cb05"]["$0x0635cbd9"]
+
+    def fact(label, value="Unverified"):
+        return {"label": label, "type": "string", "readOnly": True, "value": value}
+
+    def counter(label, base, qualifier, owner="story000", unit=None):
+        saved = stats.row(base, qualifier, owner)
+        if saved is None:
+            return fact(label, "Unavailable")
+        return {"label": label, "type": "integer", "value": saved["value"], "unit": unit,
+                "section": "0635cbd9", "path": editor._stat_value_path(root, saved["group"], saved["row"])}
+
+    def jobs(owner, label):
+        return counter(label, "numcompleted", "fencemissions", owner)
+
+    def sales(owner, label="Cash earned", qualifier="soldfence"):
+        return counter(label, "lifetimemoneyearned", qualifier, owner, "money")
+
+    def breakdown(owner):
+        return [sales(owner, "Narcotics fenced", "solddrugs"),
+                sales(owner, "Jewelry fenced", "soldjewelry"),
+                sales(owner, "Marked bills fenced", "soldcash"), sales(owner)]
+
+    def vehicles(owner):
+        return [counter("Vehicles fenced", "fenced", "vehicle", owner), sales(owner)]
+
+    def card(name, *values):
+        return {"label": name, "sectionName": "Contacts", "values": list(values),
+                "description": " / ".join(v["label"] for v in values)}
+
+    cleared = kenton_cleared(kenton_rows(editor))
+    wrecks = fact("Shipwrecks cleared", f"{cleared if cleared is not None else 'Unverified'} / {len(KENTON)}")
+    if cleared is not None:
+        wrecks["tone"] = "good"
+    species = stats.value("huntingmostsoldanimalspecies", "animal")
+    return [
+        card("Bret Vogel",
+             counter("Target decks completed", activities2.B_DECKS, activities2.BRET, unit="/ 15"),
+             counter("Species sold", "uniquehuntinganimalssold", "animal"),
+             counter("Animals sold", "huntinganimalssold", activities2.BRET),
+             {**fact("Most sold species", gamelabels.QUALIFIER_LABELS.get(species, "Unknown")),
+              "tone": "good" if species in gamelabels.QUALIFIER_LABELS else None},
+             counter("Cash earned", "huntingcashcollected", activities2.BRET, unit="money")),
+        card("Brian Heder", jobs("brian", "Jobs completed"), sales("brian", "Cash from drop-offs")),
+        card("Donnie Carter", jobs("donnie", "Lost drug signals tracked"), sales("donnie", "Cash from drop-offs")),
+        card("Dunk Porter", jobs("dunk", "Tips completed"), *breakdown("dunk")),
+        card("Kenton Rees", wrecks,
+             counter("Meteorites sold", "fenced", "meteorites"),
+             counter("Doubloons sold", "fenced", "doubloons", unit="/ 99"),
+             sales("story000", qualifier="soldkentontreasures")),
+        card("Moses Watkins", *vehicles("moses")),
+        card("Pete Wozniak", jobs("pilotpete", "Drug drops completed")),
+        card("Randy Kozlov", fact("Export list completed"), *vehicles("randy")),
+        card("Tyrone Russo", fact("Kitty Litter operation shut down"), *breakdown("tyrone")),
+        card("Yasmani Cabrera", jobs("yasmani", "Robbery tips completed"), *breakdown("yasmani")),
+    ]

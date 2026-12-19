@@ -1,0 +1,35 @@
+{
+  "module": "storyfixes",
+  "feature": "storyFixes",
+  "consts": {
+    "BY_KEY": {
+      "count": 1
+    },
+    "CMD_KEYS": {
+      "count": 3
+    },
+    "FEATURE": "storyFixes",
+    "FIXES": {
+      "count": 1
+    },
+    "HEAVY_LIFTING": "c78679a8",
+    "INNER": "$0x45a134ec",
+    "K_ACT": "$0xfd24cf9c",
+    "K_CMDS": "$0xaabfe8db",
+    "K_FLOW": "$0xb1c573d9",
+    "K_ID": "$0xe30a73b2",
+    "K_NODES": "$0xe528edb8",
+    "K_STATE": "$0x34a340f1",
+    "K_TRIG": "$0x7c27f103",
+    "MAKING_GAINZ": "5184743f",
+    "PHOTO_SHOOT": "b8033a30",
+    "SCRIPT": "$0x24d043f2",
+    "SEC": "d9851844"
+  },
+  "sample_live_keys": [
+    "feature",
+    "fixes",
+    "risk",
+    "chapter"
+  ]
+}

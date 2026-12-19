@@ -1,0 +1,442 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+robberies/atm		Counters	Marked bills stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x01cebb0e	atmrobberylocations	int64	money	robbery	Control
+robberies/atm		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/atm	ATMs	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x01cebb0e	atmrobberylocations	u32		robbery	Control
+robberies/convenience		247 - Bayside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x59124834	convenience_nm_08_sg11118	u32		robbery	Control
+robberies/convenience		247 - Belville	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe60a0b3d	convenience_lo_spl_07_sg81513	u32		robbery	Control
+robberies/convenience		247 - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0bab32ce	convenience_dn_11_sg10842	u32		robbery	Control
+robberies/convenience		247 - Emerald Springs	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x45bb24f9	convenience_lo_orc_02_sg10713	u32		robbery	Control
+robberies/convenience		247 - Hamlet	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x31211e9a	convenience_tw2_10_sg10711	u32		robbery	Control
+robberies/convenience		247 - Key Lento	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xaee411c4	convenience_ky_28_sg10999	u32		robbery	Control
+robberies/convenience		247 - Millport	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x02ac6134	convenience_nb_tpk_05_sg70889	u32		robbery	Control
+robberies/convenience		247 - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6b1d9c99		u32		robbery	Control
+robberies/convenience		247 - Port Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xffb926cb	convenience_tw10_04_sg10553	u32		robbery	Control
+robberies/convenience		247 - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcb1a5297	convenience_nb_lel_01_sg81524	u32		robbery	Control
+robberies/convenience		247 - Washington Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb250c982	convenience_nb_02_sg11066	u32		robbery	Control
+robberies/convenience		247 - West Kalaga	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2b95adf0	convenience_fh_shl_05_sg84236	u32		robbery	Control
+robberies/convenience		247 - West Vice-Dale County	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfaec63b5	convenience_ma_cnw_02_sg10715	u32		robbery	Control
+robberies/convenience		Alpha Convenience Store - Belville	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x779f8d42	convenience_tw5_12b_sg81520	u32		robbery	Control
+robberies/convenience		Alpha Convenience Store - Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb1b87b00	convenience_lo_int1_02_sg13176	u32		robbery	Control
+robberies/convenience		Blessed Food Market	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf2f92fff	convenience_sn_20_sg11257	u32		robbery	Control
+robberies/convenience		Bunch Farms Country Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd62ec2ce		u32		robbery	Control
+robberies/convenience		Cane Grocery	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x22a6e5a1	convenience_tw3_12_sg10712	u32		robbery	Control
+robberies/convenience		Counters	Cash stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x19c84ad5	conveniencestorerobberylocations	int64	money	robbery	Control
+robberies/convenience		Counters	Locations fully hit / 72	0x5b5eeffe	Total	0x85209c63		0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience		Dale's Shopwell	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd146b65b		u32		robbery	Control
+robberies/convenience		Delgado & Sons	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd8e7cb0b	convenience_id_20_sg10959	u32		robbery	Control
+robberies/convenience		Eager Beaver Express	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x69fddb54		u32		robbery	Control
+robberies/convenience		Emerald Springs Country Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x90c3765c		u32		robbery	Control
+robberies/convenience		Emilio's Auto Center Food Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9adfda57	convenience_sn_44_sg11278	u32		robbery	Control
+robberies/convenience		Globe Oil Food Center - Crosstown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x975d27c5	convenience_nm_36_sg10719	u32		robbery	Control
+robberies/convenience		Globe Oil Food Center - Hamlet	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd55baccd	convenience_tw2_11_sg10726	u32		robbery	Control
+robberies/convenience		Huck's Pump N Go	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4ce53748	convenience_fh_shl_01_sg70901	u32		robbery	Control
+robberies/convenience		Hugo's Quick-Mart	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc79987f5	convenience_sn_35_sg11270	u32		robbery	Control
+robberies/convenience		Jim's Mini Mart	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x63149819	convenience_tw7_08_sg11479	u32		robbery	Control
+robberies/convenience		LTD Food Mart - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4647837b	convenience_tw4_14_sg10727	u32		robbery	Control
+robberies/convenience		LTD Food Mart - Hamlet	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9b4c698d	convenience_tw2_05_sg10725	u32		robbery	Control
+robberies/convenience		LTD Food Mart - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6f2e2636	convenience_sb_31_sg11198	u32		robbery	Control
+robberies/convenience		Leonida Key Lento Mini Mart	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5ff9fcd3	convenience_ky_46_sg11013	u32		robbery	Control
+robberies/convenience		Leonida Truck Stop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9d630954	convenience_tw2_03_sg10724	u32		robbery	Control
+robberies/convenience		Poppers Convenience Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7f6f79ad	convenience_tw7_18_sg11487	u32		robbery	Control
+robberies/convenience		Quick Picks Mini Mart	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x440c291e	convenience_dn_25_sg10870	u32		robbery	Control
+robberies/convenience		RON Stop'N'Snack - Balsero	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4b7f9792	convenience_id_25_sg10971	u32		robbery	Control
+robberies/convenience		RON Stop'N'Snack - Balsero	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa8f78a48	convenience_id_23e_sg10970	u32		robbery	Control
+robberies/convenience		RON Stop'N'Snack - Bayside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x59e19801	convenience_nm_06b_sg10717	u32		robbery	Control
+robberies/convenience		RON Stop'N'Snack - Little Cuba	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc7abe44a	convenience_ss_16_sg11293	u32		robbery	Control
+robberies/convenience		RON Stop'N'Snack - Salton	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdeaf37ba	convenience_ss_03_sg10722	u32		robbery	Control
+robberies/convenience		RON Stop'N'Snack - Southside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x79eca914	convenience_ss_56_sg10723	u32		robbery	Control
+robberies/convenience		RON Stop'N'Snack - Washington Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd9e40fe7	convenience_nb_25_sg11082	u32		robbery	Control
+robberies/convenience		Ramon's Groceries	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x590f5f17	convenience_tw2_06_sg11397	u32		robbery	Control
+robberies/convenience		Randy's Big Gas Mart	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xaa369fcc	convenience_tw7_19_sg11489	u32		robbery	Control
+robberies/convenience		Redshaw's General Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb4138891		u32		robbery	Control
+robberies/convenience		Rico's Convenience Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2e364eaa	convenience_sn_37_sg11274	u32		robbery	Control
+robberies/convenience		Righto Cash & Carry	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x863e76c7		u32		robbery	Control
+robberies/convenience		Sugar Shack	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xed282625		u32		robbery	Control
+robberies/convenience		Trotman's Supermarket	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xef5c3bd1	convenience_nb_nrb_01_sg70898	u32		robbery	Control
+robberies/convenience		Tucker's Citrus Farms	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x73d254b9	convenience_lo_orc_01_sg13770	u32		robbery	Control
+robberies/convenience		Vetiver Minimarket	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xaa24df40	convenience_sn_17_sg11250	u32		robbery	Control
+robberies/convenience		Wells Rosa	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x76e8aa7a	convenience_ds_27_sg10928	u32		robbery	Control
+robberies/convenience		XYZ Market	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x65689e79	convenience_nm_24_sg11137	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Ambrosia	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x59e0db98	convenience_tw3_14_sg11435	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Belville	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf3c726b7	convenience_lo_spl_07_sg81512	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Buckskin Swamp	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7563e914		u32		robbery	Control
+robberies/convenience		Xero Food Mart - Buckskin Swamp	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcf3fa435		u32		robbery	Control
+robberies/convenience		Xero Food Mart - Capri	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1bbcb6f3	convenience_tw4_31_sg11460	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Crosstown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xba991f38	convenience_nm_19_sg10718	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Grassrivers	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1d4eb308	convenience_ma_mar_05_sg11031	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Grassrivers	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb36c8845	convenience_ma_mar_04_sg10716	u32		robbery	Control
+robberies/convenience		Xero Food Mart - La Perle	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x16942e4a	convenience_sn_02_sg10720	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Millport	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd1c33c01	convenience_nb_nrb_01_sg80004	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Rockridge	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x242b298c	convenience_sn_28_sg10721	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Salton	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x83fed7a1	convenience_ss_18_sg11294	u32		robbery	Control
+robberies/convenience		Xero Food Mart - South Kelly County	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8c147a96	convenience_ma_cfm_02_sg10714	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Southside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd6034104		u32		robbery	Control
+robberies/convenience		Xero Food Mart - Southwind	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5dbc7382	convenience_tr_abi_02_sg94026	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xec919f83	convenience_ds_01_sg10888	u32		robbery	Control
+robberies/convenience		Xero Food Mart - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdfb782a4		u32		robbery	Control
+robberies/convenience		¡Superprecios! Market	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x16703b0b	convenience_sb_33_sg11200	u32		robbery	Control
+robberies/convenience	All robberies	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x00000000		u32		robbery	Control
+robberies/convenience	All robberies	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x00000000		u32		robbery	Control
+robberies/convenience	All robberies	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x00000000		u32		robbery	Control
+robberies/convenience	All robberies	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x00000000		u32		robbery	Control
+robberies/convenience	All robberies	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x00000000		u32		robbery	Control
+robberies/convenience	All robberies	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x00000000		u32		robbery	Control
+robberies/convenience	All robberies	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x00000000		int64	money	robbery	Control
+robberies/convenience	All robberies	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x00000000		u32		robbery	Control
+robberies/convenience	Bank jobs	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Bank jobs	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Bank jobs	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Bank jobs	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Bank jobs	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Bank jobs	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Bank jobs	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0xff8e60ab	bankrobbery	int64	money	robbery	Control
+robberies/convenience	Bank jobs	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Bank jobs	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0xff8e60ab	bankrobbery	u32		robbery	Control
+robberies/convenience	Barbers	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Robberies	Total robbed	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0xf83cc01e	barberrobberylocations	int64	money	robbery	Control
+robberies/convenience	Barbers	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Barbers	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0xf83cc01e	barberrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Robberies	Total robbed	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0xc4f9f1f5	barrobberylocations	int64	money	robbery	Control
+robberies/convenience	Bars	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Bars	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0xc4f9f1f5	barrobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Robberies	Total robbed	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x000b31de	clothingstorerobberylocations	int64	money	robbery	Control
+robberies/convenience	Clothing stores	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Clothing stores	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x000b31de	clothingstorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Convenience Stores	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x19c84ad5	conveniencestorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Robberies	Total robbed	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0xd1bbe3c5	delistorerobberylocations	int64	money	robbery	Control
+robberies/convenience	Delis	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Delis	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0xd1bbe3c5	delistorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Robberies	Total robbed	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x78a33ed7	electronicsstorerobberylocations	int64	money	robbery	Control
+robberies/convenience	Electronics stores	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Electronics stores	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x78a33ed7	electronicsstorerobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Robberies	Total robbed	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x746626b8	ammunationrobberylocations	int64	money	robbery	Control
+robberies/convenience	Gun shops	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Gun shops	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x746626b8	ammunationrobberylocations	u32		robbery	Control
+robberies/convenience	Hold-ups	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Hold-ups	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Hold-ups	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Hold-ups	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Hold-ups	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Hold-ups	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Hold-ups	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x9fd5c77f	holdupsrobbery	int64	money	robbery	Control
+robberies/convenience	Hold-ups	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Hold-ups	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x9fd5c77f	holdupsrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x394a10cc	paydayloanrobbery	int64	money	robbery	Control
+robberies/convenience	Payday loans	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Payday loans	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x394a10cc	paydayloanrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x03db1ca3	smashngrabsrobbery	int64	money	robbery	Control
+robberies/convenience	Smash and grabs	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Smash and grabs	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x03db1ca3	smashngrabsrobbery	u32		robbery	Control
+robberies/convenience	Tattoo shops	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Robberies	Total robbed	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Stolen value	Total robbed	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x7d7210c6	tattoorobberylocations	int64	money	robbery	Control
+robberies/convenience	Tattoo shops	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience	Tattoo shops	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x7d7210c6	tattoorobberylocations	u32		robbery	Control
+robberies/convenience | stats/completion	All robberies	Vaults | Vaults Hit	Unique robbed | Linked counter	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x00000000		u32	count	robbery | direct	Control
+robberies/fastfood		Burger Shot - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xfea7bb55	fastfood_sb_27_sg10617	u32		robbery	Control
+robberies/fastfood		Burger Shot - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xfea7bb55	fastfood_sb_27_sg10617	u32		robbery	Control
+robberies/fastfood		Chacey's - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xebde8fce	fastfood_sb_27_sg5508	u32		robbery	Control
+robberies/fastfood		Chacey's - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xebde8fce	fastfood_sb_27_sg5508	u32		robbery	Control
+robberies/fastfood		Chacey's - Salton	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd4764cc9	fastfooddrivethru_ss_01_sg24008	u32		robbery	Control
+robberies/fastfood		Chacey's - Salton	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd4764cc9	fastfooddrivethru_ss_01_sg24008	u32		robbery	Control
+robberies/fastfood		Chacey's - Southside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6376511e	fastfooddrivethru_ss_72_sg24054	u32		robbery	Control
+robberies/fastfood		Chacey's - Southside	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x6376511e	fastfooddrivethru_ss_72_sg24054	u32		robbery	Control
+robberies/fastfood		Counters	Cash stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x914a602b	fastfoodjointrobberylocations	int64	money	robbery	Control
+robberies/fastfood		Counters	Locations fully hit / 23	0x5b5eeffe	Total	0x85209c63		0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood		Frank's Waffles	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe94367ce	fastfood_ds_11_sg11640	u32		robbery	Control
+robberies/fastfood		Frank's Waffles	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe94367ce	fastfood_ds_11_sg11640	u32		robbery	Control
+robberies/fastfood		Hank's Waffles	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x04ceda3c		u32		robbery	Control
+robberies/fastfood		Hank's Waffles	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x04ceda3c		u32		robbery	Control
+robberies/fastfood		Marbles - Ambrosia	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3f25a897	fastfooddrivethru_tw3_06_sg11429	u32		robbery	Control
+robberies/fastfood		Marbles - Ambrosia	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3f25a897	fastfooddrivethru_tw3_06_sg11429	u32		robbery	Control
+robberies/fastfood		Marbles - Key Lento	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbc291d78	fastfood_ky_28_sg8563	u32		robbery	Control
+robberies/fastfood		Marbles - Key Lento	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xbc291d78	fastfood_ky_28_sg8563	u32		robbery	Control
+robberies/fastfood		Marbles - Salton	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x40133175	fastfooddrivethru_ss_43_sg11951	u32		robbery	Control
+robberies/fastfood		Marbles - Salton	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x40133175	fastfooddrivethru_ss_43_sg11951	u32		robbery	Control
+robberies/fastfood		Marbles - West Vice-Dale County	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1a6ee210	fastfooddrivethru_ma_cnw_02_sg11912	u32		robbery	Control
+robberies/fastfood		Marbles - West Vice-Dale County	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1a6ee210	fastfooddrivethru_ma_cnw_02_sg11912	u32		robbery	Control
+robberies/fastfood		Peewees - Belville	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x91475d35	fastfooddrivethru_tw5_05_sg24168	u32		robbery	Control
+robberies/fastfood		Peewees - Belville	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x91475d35	fastfooddrivethru_tw5_05_sg24168	u32		robbery	Control
+robberies/fastfood		Peewees - Rockridge	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x677722e1	fastfooddrivethru_sn_47_sg10621	u32		robbery	Control
+robberies/fastfood		Peewees - Rockridge	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x677722e1	fastfooddrivethru_sn_47_sg10621	u32		robbery	Control
+robberies/fastfood		Peewees - Southside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3ab1ff72	fastfooddrivethru_ss_72_sg24053	u32		robbery	Control
+robberies/fastfood		Peewees - Southside	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3ab1ff72	fastfooddrivethru_ss_72_sg24053	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Hamlet	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x69f05d99	fastfooddrivethru_tw2_08_sg11398	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Hamlet	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x69f05d99	fastfooddrivethru_tw2_08_sg11398	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Millport	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x09a89abc	fastfooddrivethru_nb_tpk_05_sg64454	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Millport	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x09a89abc	fastfooddrivethru_nb_tpk_05_sg64454	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb11f8471	fastfood_sb_27_sg5511	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Ocean Beach	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb11f8471	fastfood_sb_27_sg5511	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - VCIA	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc6160d96	fastfooddrivethru_ss_30_sg12395	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - VCIA	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xc6160d96	fastfooddrivethru_ss_30_sg12395	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x973c2c49	fastfooddrivethru_nb_lel01_sg81522	u32		robbery	Control
+robberies/fastfood		Pollo Diablo - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x973c2c49	fastfooddrivethru_nb_lel01_sg81522	u32		robbery	Control
+robberies/fastfood		Taco Bomb - Belville	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb2d46cfc	fastfooddrivethru_tw5_11_sg81020	u32		robbery	Control
+robberies/fastfood		Taco Bomb - Belville	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb2d46cfc	fastfooddrivethru_tw5_11_sg81020	u32		robbery	Control
+robberies/fastfood		Taco Bomb - Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4cb2501f	fastfooddrivethru_lo_int1_02_sg13191	u32		robbery	Control
+robberies/fastfood		Taco Bomb - Gellhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4cb2501f	fastfooddrivethru_lo_int1_02_sg13191	u32		robbery	Control
+robberies/fastfood		Taco Bomb - Waning Sands	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb6f080e3	fastfooddrivethru_nb_lel_01_sg94031	u32		robbery	Control
+robberies/fastfood		Taco Bomb - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb6f080e3	fastfooddrivethru_nb_lel_01_sg94031	u32		robbery	Control
+robberies/fastfood		Taco Bomb - West Kalaga	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd6237945	fastfooddrivethru_fh_shl_05_sg84234	u32		robbery	Control
+robberies/fastfood		Taco Bomb - West Kalaga	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xd6237945	fastfooddrivethru_fh_shl_05_sg84234	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fastfood	Fast Food Joints	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x914a602b	fastfoodjointrobberylocations	u32		robbery	Control
+robberies/fleeca		Counters	Cash drawers / 8	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca		Counters	Locations fully hit / 8	0x5b5eeffe	Total	0x85209c63		0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca		Counters	Marked bills stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x55392549	fleecabanklocations	int64	money	robbery	Control
+robberies/fleeca		Counters	Safes / 8	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca		Counters	Vaults hit (raw)	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca		Fleeca - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf11a988d	bank_dn_20_sg10608	u32		robbery	Control
+robberies/fleeca		Fleeca - Key Lento	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7766a407		u32		robbery	Control
+robberies/fleeca		Fleeca - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2b180578	bank_sb_17_sg8334	u32		robbery	Control
+robberies/fleeca		Fleeca - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6f955edd	bank_sb_32_sg8335	u32		robbery	Control
+robberies/fleeca		Fleeca - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0c2f516b	bank_ds_22_sg10610	u32		robbery	Control
+robberies/fleeca		Fleeca - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x22c7ce5a	bank_ds_09_sg8333	u32		robbery	Control
+robberies/fleeca		Fleeca - VCIA	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb23735cd	bank_ss_29_sg10611	u32		robbery	Control
+robberies/fleeca		Fleeca - Washington Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1566072a	bank_nb_23_sg10606	u32		robbery	Control
+robberies/fleeca	Fleeca Banks	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca	Fleeca Banks	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca	Fleeca Banks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca	Fleeca Banks	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca	Fleeca Banks	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/jewelry		All That Glitters	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbecb39d8	jewelry_dn_05b_sg10829	u32		robbery	Control
+robberies/jewelry		Ayoka Jewelers	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x58cf004b		u32		robbery	Control
+robberies/jewelry		Blanc & Giroux	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0179139d	jewelry_nm_01b_sg11097	u32		robbery	Control
+robberies/jewelry		Brilliant Cuts	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xffb6d4a4	jewelry_tw5_06_sg11463	u32		robbery	Control
+robberies/jewelry		Counters	Jewelry stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0xae993283	jewelrystorerobberylocations	int64	money	robbery	Control
+robberies/jewelry		Counters	Locations fully hit / 20	0x5b5eeffe	Total	0x85209c63		0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry		Covgari	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x89602855	jewelry_nm_02_sg11100	u32		robbery	Control
+robberies/jewelry		Crown Jewels	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x47cc4c94	jewelry_id_23c_sg79859	u32		robbery	Control
+robberies/jewelry		Donovan Banks & Co.	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcbac4a98	jewelry_ds_23_sg10926	u32		robbery	Control
+robberies/jewelry		ICEGEM Diamonds & Watches	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb349f375	jewelry_dn_21_sg10862	u32		robbery	Control
+robberies/jewelry		Kowalski	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x16ac21b3	jewelry_nb_lel_02_sg11049	u32		robbery	Control
+robberies/jewelry		Legendary Custom Jewelry	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x32ebec61	jewelry_sb_27_sg5515	u32		robbery	Control
+robberies/jewelry		Marshal's	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x66a032cd	jewelry_nb_57_sg11089	u32		robbery	Control
+robberies/jewelry		Peacock	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcaa6518e	jewelry_dn_05b_sg10828	u32		robbery	Control
+robberies/jewelry		Plush	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbc9492c2	jewelry_ds_09_sg10905	u32		robbery	Control
+robberies/jewelry		Richardson Jewelry & Diamonds	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6a9ef610	jewelry_dn_20_sg10855	u32		robbery	Control
+robberies/jewelry		Rococo Rich	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf9dbbf07	jewelry_sb_11_sg11168	u32		robbery	Control
+robberies/jewelry		Roval Jewelry	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x428c8127	jewelry_nm_02_sg11099	u32		robbery	Control
+robberies/jewelry		Skala	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x827f773c	jewelry_nb_lel_02_sg11063	u32		robbery	Control
+robberies/jewelry		The Jewelry Place	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdf2db5c7	jewelry_id_23c_sg79910	u32		robbery	Control
+robberies/jewelry		The Siren's Chest	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa392952e	jewelry_ky_24_sg10996	u32		robbery	Control
+robberies/jewelry		Victoria Lee Jeweler	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf96c2437	jewelry_tw4_21_sg11453	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/jewelry	Jewelry Stores	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0xae993283	jewelrystorerobberylocations	u32		robbery	Control
+robberies/liquor		Ambrosia Liquors	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe84c867e	liquor_tw3_06_sg10730	u32		robbery	Control
+robberies/liquor		Corked Wine Bank	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc36b9e22	liquor_sb_49_sg11220	u32		robbery	Control
+robberies/liquor		Counters	Cash stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x0063188d	liquorstorerobberylocations	int64	money	robbery	Control
+robberies/liquor		Counters	Locations fully hit / 14	0x5b5eeffe	Total	0x85209c63		0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor		Discount Liquors	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xada38d42	liquor_ss_68_sg11347	u32		robbery	Control
+robberies/liquor		Dutch Courage	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xcbcf59dd		u32		robbery	Control
+robberies/liquor		Liquor Store	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x66766cdb		u32		robbery	Control
+robberies/liquor		Ocean Beach Liquor	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7927fc97		u32		robbery	Control
+robberies/liquor		One Stop Liquor - Key Lento	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7ce0aade	liquor_ky_23_sg10994	u32		robbery	Control
+robberies/liquor		One Stop Liquor - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x03040242	liquor_sb_47_sg11217	u32		robbery	Control
+robberies/liquor		Palmis Liquor	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x74b5f13b		u32		robbery	Control
+robberies/liquor		Three Sheets Liquor	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa6bc8c2f		u32		robbery	Control
+robberies/liquor		Uncle Jack's Liquor - Bayside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd51cefaa		u32		robbery	Control
+robberies/liquor		Uncle Jack's Liquor - Port Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x6f11c9d9	liquor_tw10_05e_sg10601	u32		robbery	Control
+robberies/liquor		Uncle Jack's Liquor - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x75489175	liquor_ds_05_sg10896	u32		robbery	Control
+robberies/liquor		Zak's Liquor	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd8d1e843	liquor_sn_05_sg11236	u32		robbery	Control
+robberies/liquor	Liquor Stores	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor	Liquor Stores	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor	Liquor Stores	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor	Liquor Stores	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor	Liquor Stores	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor	Liquor Stores	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor	Liquor Stores	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/liquor	Liquor Stores	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x0063188d	liquorstorerobberylocations	u32		robbery	Control
+robberies/lombank		Counters	Cash drawers / 6	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank		Counters	Locations fully hit / 6	0x5b5eeffe	Total	0x85209c63		0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank		Counters	Marked bills stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0xe1640330	lombankbankrobberylocations	int64	money	robbery	Control
+robberies/lombank		Counters	Safes / 6	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank		Counters	Vaults hit (raw)	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank		Lombank - Bayside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x7e8e1a62		u32		robbery	Control
+robberies/lombank		Lombank - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc55cca6c	bank_dn_27_sg10875	u32		robbery	Control
+robberies/lombank		Lombank - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1dcac6d7	bank_sb_47_sg11215	u32		robbery	Control
+robberies/lombank		Lombank - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4e0ef11d	bank_sb_31_sg11197	u32		robbery	Control
+robberies/lombank		Lombank - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe9f95df9		u32		robbery	Control
+robberies/lombank		Lombank - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9daaa2f6	bank_ds_26_sg10927	u32		robbery	Control
+robberies/lombank	Lombanks	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank	Lombanks	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank	Lombanks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank	Lombanks	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/lombank	Lombanks	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
+robberies/otherbank		Counters	Cash drawers / 2	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank		Counters	Locations fully hit / 2	0x5b5eeffe	Total	0x85209c63		0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank		Counters	Marked bills stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x20eb8e5c	otherbankrobberylocations	int64	money	robbery	Control
+robberies/otherbank		Counters	Safes / 2	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank		Druthers State Bank	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa973392d		u32		robbery	Control
+robberies/otherbank		Gibson Brothers Bank	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9b0e2588		u32		robbery	Control
+robberies/otherbank	Independent Banks	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank	Independent Banks	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank	Independent Banks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank	Independent Banks	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank	Independent Banks	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/otherbank	Independent Banks	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
+robberies/pawn		Avery Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x623f0093	pawn_tw10_05e_sg10560	u32		robbery	Control
+robberies/pawn		Avery Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x623f0093	pawn_tw10_05e_sg10560	u32		robbery	Control
+robberies/pawn		Buck's Jewelry & Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb57115fe	pawn_tw10_02c_sg10564	u32		robbery	Control
+robberies/pawn		Buck's Jewelry & Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb57115fe	pawn_tw10_02c_sg10564	u32		robbery	Control
+robberies/pawn		Casa de Empeño	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x76ec4459	pawn_sb_03_sg11161	u32		robbery	Control
+robberies/pawn		Casa de Empeño	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x76ec4459	pawn_sb_03_sg11161	u32		robbery	Control
+robberies/pawn		Counters	Jewelry stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0xe91045e8	pawnstorerobberylocations	int64	money	robbery	Control
+robberies/pawn		Counters	Locations fully hit / 15	0x5b5eeffe	Total	0x85209c63		0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn		Dorado Pawn Shop	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x37e744ca	pawn_sn_44_sg11279	u32		robbery	Control
+robberies/pawn		Dorado Pawn Shop	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x37e744ca	pawn_sn_44_sg11279	u32		robbery	Control
+robberies/pawn		Down Town Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2d638f9a	pawn_nm_24_sg11138	u32		robbery	Control
+robberies/pawn		Down Town Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x2d638f9a	pawn_nm_24_sg11138	u32		robbery	Control
+robberies/pawn		Ernesto's Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe5454bee	pawn_ss_60_sg11341	u32		robbery	Control
+robberies/pawn		Ernesto's Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe5454bee	pawn_ss_60_sg11341	u32		robbery	Control
+robberies/pawn		Fast Cash	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd28cd5fa		u32		robbery	Control
+robberies/pawn		Florence & Co.	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb2660dd9		u32		robbery	Control
+robberies/pawn		Hamlet Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x21d99007	pawn_tw2_24_sg11420	u32		robbery	Control
+robberies/pawn		Hamlet Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x21d99007	pawn_tw2_24_sg11420	u32		robbery	Control
+robberies/pawn		Joyeria Empeños	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe88ce2b2	pawn_ss_67_sg11345	u32		robbery	Control
+robberies/pawn		Joyeria Empeños	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xe88ce2b2	pawn_ss_67_sg11345	u32		robbery	Control
+robberies/pawn		Pawn City	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x77f44c32	pawn_ss_31_sg11310	u32		robbery	Control
+robberies/pawn		Pawn City	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x77f44c32	pawn_ss_31_sg11310	u32		robbery	Control
+robberies/pawn		Pawn Stash	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3f25767f	pawn_sn_08_sg11240	u32		robbery	Control
+robberies/pawn		Pawn Stash	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3f25767f	pawn_sn_08_sg11240	u32		robbery	Control
+robberies/pawn		Timeless Peculiars	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x20d8b5db	pawn_tw7_19_sg11491	u32		robbery	Control
+robberies/pawn		Timeless Peculiars	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x20d8b5db	pawn_tw7_19_sg11491	u32		robbery	Control
+robberies/pawn		Vice City Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xffe1c6ce	pawn_nm_19_sg11134	u32		robbery	Control
+robberies/pawn		Vice City Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xffe1c6ce	pawn_nm_19_sg11134	u32		robbery	Control
+robberies/pawn		White Sand Jewelry Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4d08abbc	pawn_sn_27_sg11265	u32		robbery	Control
+robberies/pawn		White Sand Jewelry Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4d08abbc	pawn_sn_27_sg11265	u32		robbery	Control
+robberies/pawn	Pawn Shops	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn	Pawn Shops	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn	Pawn Shops	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn	Pawn Shops	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn	Pawn Shops	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn	Pawn Shops	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn	Pawn Shops	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/pawn	Pawn Shops	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0xe91045e8	pawnstorerobberylocations	u32		robbery	Control
+robberies/payday		Cash Flow	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb0246bc1	loan_tw10_05e_sg10566	u32		robbery	Control
+robberies/payday		Counters	Locations fully hit / 7	0x5b5eeffe	Total	0x85209c63		0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday		Counters	Marked bills stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x4499e846	paydayloanrobberylocations	int64	money	robbery	Control
+robberies/payday		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday		Payday Loans Store - Little Cuba	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xd5b94534	loan_ss_10_sg11289	u32		robbery	Control
+robberies/payday		Payday Loans Store - Rockridge	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xedde6d45	loan_sn_29_sg11266	u32		robbery	Control
+robberies/payday		Payday Loans Store - Southside	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbf67d280	loan_ss_60_sg11340	u32		robbery	Control
+robberies/payday		Payline Loans 247	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0f8eecb0		u32		robbery	Control
+robberies/payday		Quick Buck - Hamlet	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf81da5ed	loan_tw2_24_sg11419	u32		robbery	Control
+robberies/payday		Quick Buck - La Perle	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xc3119f9e	loan_sn_08_sg11241	u32		robbery	Control
+robberies/payday	Payday Loans	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday	Payday Loans	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday	Payday Loans	Cash drawers	Unique robbed	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday	Payday Loans	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday	Payday Loans	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday	Payday Loans	Safes	Unique robbed	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday	Payday Loans	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/payday	Payday Loans	Vaults	Unique robbed	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x4499e846	paydayloanrobberylocations	u32		robbery	Control
+robberies/shorefront		Counters	Cash drawers / 6	0x5b5eeffe	Total	0x891b81ed	robbedtillsunique	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront		Counters	Locations fully hit / 6	0x5b5eeffe	Total	0x85209c63		0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront		Counters	Marked bills stolen	0x5b5eeffe	Total	0x802e8e07	robbedcashvalue	0x82cb6d3b	shorefrontbankrobberylocations	int64	money	robbery	Control
+robberies/shorefront		Counters	Safes / 6	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesunique	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront		Counters	Vaults hit (raw)	0x5b5eeffe	Total	0x06907d0c	robbedvaultsunique	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront		ShoreFront - Ambrosia	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa1eac464	bank_tw3_12_sg10616	u32		robbery	Control
+robberies/shorefront		ShoreFront - Downtown	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x07b6e194	bank_dn_25_sg10867	u32		robbery	Control
+robberies/shorefront		ShoreFront - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x03aa7058	bank_sb_47_sg10615	u32		robbery	Control
+robberies/shorefront		ShoreFront - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe5ca5fc6	bank_sb_27_sg5522	u32		robbery	Control
+robberies/shorefront		ShoreFront - Rockridge	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x2b79e9b6	bank_sn_36_sg10609	u32		robbery	Control
+robberies/shorefront		ShoreFront - Watson Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xed362a35	bank_tw7_12_sg10607	u32		robbery	Control
+robberies/shorefront	ShoreFront Banks	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront	ShoreFront Banks	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront	ShoreFront Banks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront	ShoreFront Banks	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/shorefront	ShoreFront Banks	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control

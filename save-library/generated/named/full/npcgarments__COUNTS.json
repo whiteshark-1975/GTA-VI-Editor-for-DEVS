@@ -1,0 +1,9 @@
+{
+  "source": "engine/npcgarments.py COUNTS",
+  "count": 3,
+  "data": {
+    "exact": 48,
+    "model": 525,
+    "none": 1637
+  }
+}

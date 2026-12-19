@@ -1,0 +1,564 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+activities/shooting-ranges		3-Point Range	Accuracy	0x2da06564	griffin3pointrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		3-Point Range	Accuracy	0x2da06564	griffin3pointrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		3-Point Range	Accuracy	0x2da06564	griffin3pointrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		3-Point Range	Advanced	0x2da06564	griffin3pointrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		3-Point Range	Beginner	0x2da06564	griffin3pointrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		3-Point Range	Best time	0x2da06564	griffin3pointrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		3-Point Range	Best time	0x2da06564	griffin3pointrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		3-Point Range	Best time	0x2da06564	griffin3pointrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		3-Point Range	Bullseyes	0x2da06564	griffin3pointrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		3-Point Range	Bullseyes	0x2da06564	griffin3pointrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		3-Point Range	Bullseyes	0x2da06564	griffin3pointrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		3-Point Range	Difficulty 1	0x2da06564	griffin3pointrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		3-Point Range	Difficulty 2	0x2da06564	griffin3pointrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		3-Point Range	Difficulty 3	0x2da06564	griffin3pointrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		3-Point Range	Difficulty counter	0x2da06564	griffin3pointrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		3-Point Range	Hits	0x2da06564	griffin3pointrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Hits	0x2da06564	griffin3pointrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Hits	0x2da06564	griffin3pointrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Intermediate	0x2da06564	griffin3pointrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		3-Point Range	Range unlocked	0x2da06564	griffin3pointrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		3-Point Range	Recent time	0x2da06564	griffin3pointrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		3-Point Range	Recent time	0x2da06564	griffin3pointrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		3-Point Range	Recent time	0x2da06564	griffin3pointrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		3-Point Range	Shots	0x2da06564	griffin3pointrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Shots	0x2da06564	griffin3pointrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Shots	0x2da06564	griffin3pointrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Times cancelled	0x2da06564	griffin3pointrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Times cancelled	0x2da06564	griffin3pointrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Times cancelled	0x2da06564	griffin3pointrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		3-Point Range	Times completed	0x2da06564	griffin3pointrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		3-Point Range	Times completed	0x2da06564	griffin3pointrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		3-Point Range	Times completed	0x2da06564	griffin3pointrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Alien Range	Accuracy	0x646a68fc	rodgersalienrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Alien Range	Accuracy	0x646a68fc	rodgersalienrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Alien Range	Accuracy	0x646a68fc	rodgersalienrange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Alien Range	Accuracy	0x646a68fc	rodgersalienrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Alien Range	Advanced	0x646a68fc	rodgersalienrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Alien Range	Beginner	0x646a68fc	rodgersalienrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Alien Range	Best score	0x646a68fc	rodgersalienrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Alien Range	Best score	0x646a68fc	rodgersalienrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Alien Range	Best score	0x646a68fc	rodgersalienrange	0x28c2ae44	bestscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Alien Range	Best score	0x646a68fc	rodgersalienrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Alien Range	Bullseyes	0x646a68fc	rodgersalienrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Alien Range	Bullseyes	0x646a68fc	rodgersalienrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Alien Range	Bullseyes	0x646a68fc	rodgersalienrange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Alien Range	Bullseyes	0x646a68fc	rodgersalienrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Alien Range	Difficulty 1	0x646a68fc	rodgersalienrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Alien Range	Difficulty 2	0x646a68fc	rodgersalienrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Alien Range	Difficulty 3	0x646a68fc	rodgersalienrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Alien Range	Difficulty counter	0x646a68fc	rodgersalienrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Alien Range	Hits	0x646a68fc	rodgersalienrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Alien Range	Hits	0x646a68fc	rodgersalienrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Alien Range	Hits	0x646a68fc	rodgersalienrange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Alien Range	Hits	0x646a68fc	rodgersalienrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Alien Range	Intermediate	0x646a68fc	rodgersalienrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Alien Range	Master	0x646a68fc	rodgersalienrange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Alien Range	Master trophy	0x646a68fc	rodgersalienrange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Alien Range	Range unlocked	0x646a68fc	rodgersalienrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Alien Range	Recent score	0x646a68fc	rodgersalienrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Alien Range	Recent score	0x646a68fc	rodgersalienrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Alien Range	Recent score	0x646a68fc	rodgersalienrange	0xdbf11358	recentscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Alien Range	Recent score	0x646a68fc	rodgersalienrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Alien Range	Shots	0x646a68fc	rodgersalienrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Alien Range	Shots	0x646a68fc	rodgersalienrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Alien Range	Shots	0x646a68fc	rodgersalienrange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Alien Range	Shots	0x646a68fc	rodgersalienrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Alien Range	Times cancelled	0x646a68fc	rodgersalienrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Alien Range	Times cancelled	0x646a68fc	rodgersalienrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Alien Range	Times cancelled	0x646a68fc	rodgersalienrange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Alien Range	Times cancelled	0x646a68fc	rodgersalienrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Alien Range	Times completed	0x646a68fc	rodgersalienrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Alien Range	Times completed	0x646a68fc	rodgersalienrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Alien Range	Times completed	0x646a68fc	rodgersalienrange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Alien Range	Times completed	0x646a68fc	rodgersalienrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Compound Range	Accuracy	0x9d80e001	griffincompoundrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Compound Range	Accuracy	0x9d80e001	griffincompoundrange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Compound Range	Accuracy	0x9d80e001	griffincompoundrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Compound Range	Advanced	0x9d80e001	griffincompoundrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Compound Range	Best time	0x9d80e001	griffincompoundrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Compound Range	Best time	0x9d80e001	griffincompoundrange	0x28c2ae44	bestscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Compound Range	Best time	0x9d80e001	griffincompoundrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Compound Range	Bullseyes	0x9d80e001	griffincompoundrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Compound Range	Bullseyes	0x9d80e001	griffincompoundrange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Compound Range	Bullseyes	0x9d80e001	griffincompoundrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Compound Range	Difficulty 1	0x9d80e001	griffincompoundrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Compound Range	Difficulty 2	0x9d80e001	griffincompoundrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Compound Range	Difficulty 3	0x9d80e001	griffincompoundrange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Compound Range	Difficulty counter	0x9d80e001	griffincompoundrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Compound Range	Hits	0x9d80e001	griffincompoundrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Compound Range	Hits	0x9d80e001	griffincompoundrange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Compound Range	Hits	0x9d80e001	griffincompoundrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Compound Range	Intermediate	0x9d80e001	griffincompoundrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Compound Range	Master	0x9d80e001	griffincompoundrange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Compound Range	Range unlocked	0x9d80e001	griffincompoundrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Compound Range	Recent time	0x9d80e001	griffincompoundrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Compound Range	Recent time	0x9d80e001	griffincompoundrange	0xdbf11358	recentscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Compound Range	Recent time	0x9d80e001	griffincompoundrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Compound Range	Shots	0x9d80e001	griffincompoundrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Compound Range	Shots	0x9d80e001	griffincompoundrange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Compound Range	Shots	0x9d80e001	griffincompoundrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Compound Range	Times cancelled	0x9d80e001	griffincompoundrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Compound Range	Times cancelled	0x9d80e001	griffincompoundrange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Compound Range	Times cancelled	0x9d80e001	griffincompoundrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Compound Range	Times completed	0x9d80e001	griffincompoundrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Compound Range	Times completed	0x9d80e001	griffincompoundrange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Compound Range	Times completed	0x9d80e001	griffincompoundrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Cops & Robbers Range	Accuracy	0x4f07285c	rodgerscopsandrobbersrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Accuracy	0x4f07285c	rodgerscopsandrobbersrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Accuracy	0x4f07285c	rodgerscopsandrobbersrange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Accuracy	0x4f07285c	rodgerscopsandrobbersrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Advanced	0x4f07285c	rodgerscopsandrobbersrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Beginner	0x4f07285c	rodgerscopsandrobbersrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Best score	0x4f07285c	rodgerscopsandrobbersrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Best score	0x4f07285c	rodgerscopsandrobbersrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Best score	0x4f07285c	rodgerscopsandrobbersrange	0x28c2ae44	bestscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Best score	0x4f07285c	rodgerscopsandrobbersrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Bullseyes	0x4f07285c	rodgerscopsandrobbersrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Bullseyes	0x4f07285c	rodgerscopsandrobbersrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Bullseyes	0x4f07285c	rodgerscopsandrobbersrange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Bullseyes	0x4f07285c	rodgerscopsandrobbersrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Difficulty 1	0x4f07285c	rodgerscopsandrobbersrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Cops & Robbers Range	Difficulty 2	0x4f07285c	rodgerscopsandrobbersrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Cops & Robbers Range	Difficulty 3	0x4f07285c	rodgerscopsandrobbersrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Cops & Robbers Range	Difficulty counter	0x4f07285c	rodgerscopsandrobbersrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Hits	0x4f07285c	rodgerscopsandrobbersrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Hits	0x4f07285c	rodgerscopsandrobbersrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Hits	0x4f07285c	rodgerscopsandrobbersrange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Hits	0x4f07285c	rodgerscopsandrobbersrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Intermediate	0x4f07285c	rodgerscopsandrobbersrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Master	0x4f07285c	rodgerscopsandrobbersrange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Master trophy	0x4f07285c	rodgerscopsandrobbersrange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Cops & Robbers Range	Range unlocked	0x4f07285c	rodgerscopsandrobbersrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Recent score	0x4f07285c	rodgerscopsandrobbersrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Recent score	0x4f07285c	rodgerscopsandrobbersrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Recent score	0x4f07285c	rodgerscopsandrobbersrange	0xdbf11358	recentscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Recent score	0x4f07285c	rodgerscopsandrobbersrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Shots	0x4f07285c	rodgerscopsandrobbersrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Shots	0x4f07285c	rodgerscopsandrobbersrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Shots	0x4f07285c	rodgerscopsandrobbersrange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Shots	0x4f07285c	rodgerscopsandrobbersrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Times cancelled	0x4f07285c	rodgerscopsandrobbersrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Times cancelled	0x4f07285c	rodgerscopsandrobbersrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Times cancelled	0x4f07285c	rodgerscopsandrobbersrange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Times cancelled	0x4f07285c	rodgerscopsandrobbersrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Cops & Robbers Range	Times completed	0x4f07285c	rodgerscopsandrobbersrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Cops & Robbers Range	Times completed	0x4f07285c	rodgerscopsandrobbersrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Cops & Robbers Range	Times completed	0x4f07285c	rodgerscopsandrobbersrange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Cops & Robbers Range	Times completed	0x4f07285c	rodgerscopsandrobbersrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Griffin Shooting Range	Range counter	0x7267abb1	griffin	0xb39d03a1	shootingrangecoursesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Griffin Shooting Range	Shots fired	0x7267abb1	griffin	0xbac2b791	shots	0x00000000		int32		direct	Control
+activities/shooting-ranges		Griffin Shooting Range	Time at range	0x7267abb1	griffin	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	direct	Control
+activities/shooting-ranges		Hook Range	Accuracy	0x00167f88	griffinhookrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Hook Range	Accuracy	0x00167f88	griffinhookrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Hook Range	Accuracy	0x00167f88	griffinhookrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Hook Range	Advanced	0x00167f88	griffinhookrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Hook Range	Beginner	0x00167f88	griffinhookrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Hook Range	Best time	0x00167f88	griffinhookrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Hook Range	Best time	0x00167f88	griffinhookrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		Hook Range	Best time	0x00167f88	griffinhookrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Hook Range	Bullseyes	0x00167f88	griffinhookrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Hook Range	Bullseyes	0x00167f88	griffinhookrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Hook Range	Bullseyes	0x00167f88	griffinhookrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Hook Range	Difficulty 1	0x00167f88	griffinhookrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Hook Range	Difficulty 2	0x00167f88	griffinhookrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Hook Range	Difficulty 3	0x00167f88	griffinhookrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Hook Range	Difficulty counter	0x00167f88	griffinhookrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Hook Range	Hits	0x00167f88	griffinhookrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Hook Range	Hits	0x00167f88	griffinhookrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Hook Range	Hits	0x00167f88	griffinhookrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Hook Range	Intermediate	0x00167f88	griffinhookrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Hook Range	Range unlocked	0x00167f88	griffinhookrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Hook Range	Recent time	0x00167f88	griffinhookrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Hook Range	Recent time	0x00167f88	griffinhookrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		Hook Range	Recent time	0x00167f88	griffinhookrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Hook Range	Shots	0x00167f88	griffinhookrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Hook Range	Shots	0x00167f88	griffinhookrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Hook Range	Shots	0x00167f88	griffinhookrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Hook Range	Times cancelled	0x00167f88	griffinhookrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Hook Range	Times cancelled	0x00167f88	griffinhookrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Hook Range	Times cancelled	0x00167f88	griffinhookrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Hook Range	Times completed	0x00167f88	griffinhookrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Hook Range	Times completed	0x00167f88	griffinhookrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Hook Range	Times completed	0x00167f88	griffinhookrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Hunting Range	Accuracy	0x39c71eea	rodgershuntingrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Hunting Range	Accuracy	0x39c71eea	rodgershuntingrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Hunting Range	Accuracy	0x39c71eea	rodgershuntingrange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Hunting Range	Accuracy	0x39c71eea	rodgershuntingrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Hunting Range	Advanced	0x39c71eea	rodgershuntingrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Hunting Range	Beginner	0x39c71eea	rodgershuntingrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Hunting Range	Best score	0x39c71eea	rodgershuntingrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Best score	0x39c71eea	rodgershuntingrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Best score	0x39c71eea	rodgershuntingrange	0x28c2ae44	bestscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Best score	0x39c71eea	rodgershuntingrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Bullseyes	0x39c71eea	rodgershuntingrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Bullseyes	0x39c71eea	rodgershuntingrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Bullseyes	0x39c71eea	rodgershuntingrange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Bullseyes	0x39c71eea	rodgershuntingrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Difficulty 1	0x39c71eea	rodgershuntingrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Hunting Range	Difficulty 2	0x39c71eea	rodgershuntingrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Hunting Range	Difficulty 3	0x39c71eea	rodgershuntingrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Hunting Range	Difficulty counter	0x39c71eea	rodgershuntingrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Hunting Range	Hits	0x39c71eea	rodgershuntingrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Hits	0x39c71eea	rodgershuntingrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Hits	0x39c71eea	rodgershuntingrange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Hits	0x39c71eea	rodgershuntingrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Intermediate	0x39c71eea	rodgershuntingrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Hunting Range	Master	0x39c71eea	rodgershuntingrange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Hunting Range	Master trophy	0x39c71eea	rodgershuntingrange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Hunting Range	Range unlocked	0x39c71eea	rodgershuntingrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Hunting Range	Recent score	0x39c71eea	rodgershuntingrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Recent score	0x39c71eea	rodgershuntingrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Recent score	0x39c71eea	rodgershuntingrange	0xdbf11358	recentscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Recent score	0x39c71eea	rodgershuntingrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Hunting Range	Shots	0x39c71eea	rodgershuntingrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Shots	0x39c71eea	rodgershuntingrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Shots	0x39c71eea	rodgershuntingrange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Shots	0x39c71eea	rodgershuntingrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Times cancelled	0x39c71eea	rodgershuntingrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Times cancelled	0x39c71eea	rodgershuntingrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Times cancelled	0x39c71eea	rodgershuntingrange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Times cancelled	0x39c71eea	rodgershuntingrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Hunting Range	Times completed	0x39c71eea	rodgershuntingrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Hunting Range	Times completed	0x39c71eea	rodgershuntingrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Hunting Range	Times completed	0x39c71eea	rodgershuntingrange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Hunting Range	Times completed	0x39c71eea	rodgershuntingrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Loop Range	Accuracy	0xe93f1518	griffinlooprange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Loop Range	Accuracy	0xe93f1518	griffinlooprange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Loop Range	Accuracy	0xe93f1518	griffinlooprange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Loop Range	Advanced	0xe93f1518	griffinlooprange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Loop Range	Beginner	0xe93f1518	griffinlooprange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Loop Range	Best time	0xe93f1518	griffinlooprange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Loop Range	Best time	0xe93f1518	griffinlooprange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		Loop Range	Best time	0xe93f1518	griffinlooprange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Loop Range	Bullseyes	0xe93f1518	griffinlooprange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Loop Range	Bullseyes	0xe93f1518	griffinlooprange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Loop Range	Bullseyes	0xe93f1518	griffinlooprange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Loop Range	Difficulty 1	0xe93f1518	griffinlooprange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Loop Range	Difficulty 2	0xe93f1518	griffinlooprange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Loop Range	Difficulty 3	0xe93f1518	griffinlooprange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Loop Range	Difficulty counter	0xe93f1518	griffinlooprange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Loop Range	Hits	0xe93f1518	griffinlooprange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Loop Range	Hits	0xe93f1518	griffinlooprange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Loop Range	Hits	0xe93f1518	griffinlooprange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Loop Range	Intermediate	0xe93f1518	griffinlooprange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Loop Range	Range unlocked	0xe93f1518	griffinlooprange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Loop Range	Recent time	0xe93f1518	griffinlooprange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Loop Range	Recent time	0xe93f1518	griffinlooprange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		Loop Range	Recent time	0xe93f1518	griffinlooprange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Loop Range	Shots	0xe93f1518	griffinlooprange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Loop Range	Shots	0xe93f1518	griffinlooprange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Loop Range	Shots	0xe93f1518	griffinlooprange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Loop Range	Times cancelled	0xe93f1518	griffinlooprange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Loop Range	Times cancelled	0xe93f1518	griffinlooprange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Loop Range	Times cancelled	0xe93f1518	griffinlooprange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Loop Range	Times completed	0xe93f1518	griffinlooprange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Loop Range	Times completed	0xe93f1518	griffinlooprange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Loop Range	Times completed	0xe93f1518	griffinlooprange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Market Range	Accuracy	0xc74f6967	rodgersmarketrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Market Range	Accuracy	0xc74f6967	rodgersmarketrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Market Range	Accuracy	0xc74f6967	rodgersmarketrange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Market Range	Accuracy	0xc74f6967	rodgersmarketrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Market Range	Advanced	0xc74f6967	rodgersmarketrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Market Range	Beginner	0xc74f6967	rodgersmarketrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Market Range	Best time	0xc74f6967	rodgersmarketrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Best time	0xc74f6967	rodgersmarketrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Best time	0xc74f6967	rodgersmarketrange	0x28c2ae44	bestscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Best time	0xc74f6967	rodgersmarketrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Bullseyes	0xc74f6967	rodgersmarketrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Market Range	Bullseyes	0xc74f6967	rodgersmarketrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Market Range	Bullseyes	0xc74f6967	rodgersmarketrange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Market Range	Bullseyes	0xc74f6967	rodgersmarketrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Market Range	Difficulty 1	0xc74f6967	rodgersmarketrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Market Range	Difficulty 2	0xc74f6967	rodgersmarketrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Market Range	Difficulty 3	0xc74f6967	rodgersmarketrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Market Range	Difficulty counter	0xc74f6967	rodgersmarketrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Market Range	Hits	0xc74f6967	rodgersmarketrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Market Range	Hits	0xc74f6967	rodgersmarketrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Market Range	Hits	0xc74f6967	rodgersmarketrange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Market Range	Hits	0xc74f6967	rodgersmarketrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Market Range	Intermediate	0xc74f6967	rodgersmarketrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Market Range	Master	0xc74f6967	rodgersmarketrange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Market Range	Master trophy	0xc74f6967	rodgersmarketrange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Market Range	Range unlocked	0xc74f6967	rodgersmarketrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Market Range	Recent time	0xc74f6967	rodgersmarketrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Recent time	0xc74f6967	rodgersmarketrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Recent time	0xc74f6967	rodgersmarketrange	0xdbf11358	recentscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Recent time	0xc74f6967	rodgersmarketrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Market Range	Shots	0xc74f6967	rodgersmarketrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Market Range	Shots	0xc74f6967	rodgersmarketrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Market Range	Shots	0xc74f6967	rodgersmarketrange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Market Range	Shots	0xc74f6967	rodgersmarketrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Market Range	Times cancelled	0xc74f6967	rodgersmarketrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Market Range	Times cancelled	0xc74f6967	rodgersmarketrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Market Range	Times cancelled	0xc74f6967	rodgersmarketrange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Market Range	Times cancelled	0xc74f6967	rodgersmarketrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Market Range	Times completed	0xc74f6967	rodgersmarketrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Market Range	Times completed	0xc74f6967	rodgersmarketrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Market Range	Times completed	0xc74f6967	rodgersmarketrange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Market Range	Times completed	0xc74f6967	rodgersmarketrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Maze Range	Accuracy	0xd7e7a910	griffinmazerange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Maze Range	Accuracy	0xd7e7a910	griffinmazerange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Maze Range	Accuracy	0xd7e7a910	griffinmazerange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Maze Range	Advanced	0xd7e7a910	griffinmazerange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Maze Range	Best time	0xd7e7a910	griffinmazerange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Maze Range	Best time	0xd7e7a910	griffinmazerange	0x28c2ae44	bestscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Maze Range	Best time	0xd7e7a910	griffinmazerange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Maze Range	Bullseyes	0xd7e7a910	griffinmazerange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Maze Range	Bullseyes	0xd7e7a910	griffinmazerange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Maze Range	Bullseyes	0xd7e7a910	griffinmazerange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Maze Range	Difficulty 1	0xd7e7a910	griffinmazerange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Maze Range	Difficulty 2	0xd7e7a910	griffinmazerange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Maze Range	Difficulty 3	0xd7e7a910	griffinmazerange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Maze Range	Difficulty counter	0xd7e7a910	griffinmazerange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Maze Range	Hits	0xd7e7a910	griffinmazerange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Maze Range	Hits	0xd7e7a910	griffinmazerange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Maze Range	Hits	0xd7e7a910	griffinmazerange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Maze Range	Intermediate	0xd7e7a910	griffinmazerange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Maze Range	Master	0xd7e7a910	griffinmazerange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Maze Range	Range unlocked	0xd7e7a910	griffinmazerange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Maze Range	Recent time	0xd7e7a910	griffinmazerange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Maze Range	Recent time	0xd7e7a910	griffinmazerange	0xdbf11358	recentscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Maze Range	Recent time	0xd7e7a910	griffinmazerange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Maze Range	Shots	0xd7e7a910	griffinmazerange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Maze Range	Shots	0xd7e7a910	griffinmazerange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Maze Range	Shots	0xd7e7a910	griffinmazerange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Maze Range	Times cancelled	0xd7e7a910	griffinmazerange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Maze Range	Times cancelled	0xd7e7a910	griffinmazerange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Maze Range	Times cancelled	0xd7e7a910	griffinmazerange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Maze Range	Times completed	0xd7e7a910	griffinmazerange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Maze Range	Times completed	0xd7e7a910	griffinmazerange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Maze Range	Times completed	0xd7e7a910	griffinmazerange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Rodgers Ranch & Shooting Range	Range counter	0xa510dffc	rodgers	0xb39d03a1	shootingrangecoursesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Rodgers Ranch & Shooting Range	Shots fired	0xa510dffc	rodgers	0xbac2b791	shots	0x00000000		int32		direct	Control
+activities/shooting-ranges		Rodgers Ranch & Shooting Range	Time at range	0xa510dffc	rodgers	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	direct	Control
+activities/shooting-ranges		Saloon Range	Accuracy	0xab5f3da1	rodgerssaloonrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Saloon Range	Accuracy	0xab5f3da1	rodgerssaloonrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Saloon Range	Accuracy	0xab5f3da1	rodgerssaloonrange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Saloon Range	Accuracy	0xab5f3da1	rodgerssaloonrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Saloon Range	Advanced	0xab5f3da1	rodgerssaloonrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Saloon Range	Beginner	0xab5f3da1	rodgerssaloonrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Saloon Range	Best score	0xab5f3da1	rodgerssaloonrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Best score	0xab5f3da1	rodgerssaloonrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Best score	0xab5f3da1	rodgerssaloonrange	0x28c2ae44	bestscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Best score	0xab5f3da1	rodgerssaloonrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Bullseyes	0xab5f3da1	rodgerssaloonrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Bullseyes	0xab5f3da1	rodgerssaloonrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Bullseyes	0xab5f3da1	rodgerssaloonrange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Bullseyes	0xab5f3da1	rodgerssaloonrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Difficulty 1	0xab5f3da1	rodgerssaloonrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Saloon Range	Difficulty 2	0xab5f3da1	rodgerssaloonrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Saloon Range	Difficulty 3	0xab5f3da1	rodgerssaloonrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Saloon Range	Difficulty counter	0xab5f3da1	rodgerssaloonrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Saloon Range	Hits	0xab5f3da1	rodgerssaloonrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Hits	0xab5f3da1	rodgerssaloonrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Hits	0xab5f3da1	rodgerssaloonrange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Hits	0xab5f3da1	rodgerssaloonrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Intermediate	0xab5f3da1	rodgerssaloonrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Saloon Range	Master	0xab5f3da1	rodgerssaloonrange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Saloon Range	Master trophy	0xab5f3da1	rodgerssaloonrange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Saloon Range	Range unlocked	0xab5f3da1	rodgerssaloonrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Saloon Range	Recent score	0xab5f3da1	rodgerssaloonrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Recent score	0xab5f3da1	rodgerssaloonrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Recent score	0xab5f3da1	rodgerssaloonrange	0xdbf11358	recentscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Recent score	0xab5f3da1	rodgerssaloonrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Saloon Range	Shots	0xab5f3da1	rodgerssaloonrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Shots	0xab5f3da1	rodgerssaloonrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Shots	0xab5f3da1	rodgerssaloonrange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Shots	0xab5f3da1	rodgerssaloonrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Times cancelled	0xab5f3da1	rodgerssaloonrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Times cancelled	0xab5f3da1	rodgerssaloonrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Times cancelled	0xab5f3da1	rodgerssaloonrange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Times cancelled	0xab5f3da1	rodgerssaloonrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Saloon Range	Times completed	0xab5f3da1	rodgerssaloonrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Saloon Range	Times completed	0xab5f3da1	rodgerssaloonrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Saloon Range	Times completed	0xab5f3da1	rodgerssaloonrange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Saloon Range	Times completed	0xab5f3da1	rodgerssaloonrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Villa Range	Accuracy	0x29e41e4c	griffinvillarange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Villa Range	Accuracy	0x29e41e4c	griffinvillarange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Villa Range	Accuracy	0x29e41e4c	griffinvillarange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Villa Range	Advanced	0x29e41e4c	griffinvillarange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Villa Range	Best time	0x29e41e4c	griffinvillarange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Villa Range	Best time	0x29e41e4c	griffinvillarange	0x28c2ae44	bestscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Villa Range	Best time	0x29e41e4c	griffinvillarange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Villa Range	Bullseyes	0x29e41e4c	griffinvillarange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Villa Range	Bullseyes	0x29e41e4c	griffinvillarange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Villa Range	Bullseyes	0x29e41e4c	griffinvillarange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Villa Range	Difficulty 1	0x29e41e4c	griffinvillarange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Villa Range	Difficulty 2	0x29e41e4c	griffinvillarange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Villa Range	Difficulty 3	0x29e41e4c	griffinvillarange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Villa Range	Difficulty counter	0x29e41e4c	griffinvillarange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Villa Range	Hits	0x29e41e4c	griffinvillarange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Villa Range	Hits	0x29e41e4c	griffinvillarange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Villa Range	Hits	0x29e41e4c	griffinvillarange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Villa Range	Intermediate	0x29e41e4c	griffinvillarange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Villa Range	Master	0x29e41e4c	griffinvillarange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Villa Range	Range unlocked	0x29e41e4c	griffinvillarange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Villa Range	Recent time	0x29e41e4c	griffinvillarange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32	ms	direct	Control
+activities/shooting-ranges		Villa Range	Recent time	0x29e41e4c	griffinvillarange	0xdbf11358	recentscore	0xf21da8b2	master	int32	ms	direct	Control
+activities/shooting-ranges		Villa Range	Recent time	0x29e41e4c	griffinvillarange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32	ms	direct	Control
+activities/shooting-ranges		Villa Range	Shots	0x29e41e4c	griffinvillarange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Villa Range	Shots	0x29e41e4c	griffinvillarange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Villa Range	Shots	0x29e41e4c	griffinvillarange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Villa Range	Times cancelled	0x29e41e4c	griffinvillarange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Villa Range	Times cancelled	0x29e41e4c	griffinvillarange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Villa Range	Times cancelled	0x29e41e4c	griffinvillarange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Villa Range	Times completed	0x29e41e4c	griffinvillarange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Villa Range	Times completed	0x29e41e4c	griffinvillarange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Villa Range	Times completed	0x29e41e4c	griffinvillarange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges		Zombie Range	Accuracy	0x8e14fb43	rodgersundeadrange	0x9eee75df	accuracy	0x0b71a8a7	advanced	float	%	direct	Control
+activities/shooting-ranges		Zombie Range	Accuracy	0x8e14fb43	rodgersundeadrange	0x9eee75df	accuracy	0x51af2b7e	beginner	float	%	direct	Control
+activities/shooting-ranges		Zombie Range	Accuracy	0x8e14fb43	rodgersundeadrange	0x9eee75df	accuracy	0xf21da8b2	master	float	%	direct	Control
+activities/shooting-ranges		Zombie Range	Accuracy	0x8e14fb43	rodgersundeadrange	0x9eee75df	accuracy	0xf2be5437	intermediate	float	%	direct	Control
+activities/shooting-ranges		Zombie Range	Advanced	0x8e14fb43	rodgersundeadrange	0x19759604	unlocked	0x0b71a8a7	advanced	bool		direct	Control
+activities/shooting-ranges		Zombie Range	Beginner	0x8e14fb43	rodgersundeadrange	0x19759604	unlocked	0x51af2b7e	beginner	bool		direct	Control
+activities/shooting-ranges		Zombie Range	Best score	0x8e14fb43	rodgersundeadrange	0x28c2ae44	bestscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Best score	0x8e14fb43	rodgersundeadrange	0x28c2ae44	bestscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Best score	0x8e14fb43	rodgersundeadrange	0x28c2ae44	bestscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Best score	0x8e14fb43	rodgersundeadrange	0x28c2ae44	bestscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Bullseyes	0x8e14fb43	rodgersundeadrange	0xd47646d8	bullseyes	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Bullseyes	0x8e14fb43	rodgersundeadrange	0xd47646d8	bullseyes	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Bullseyes	0x8e14fb43	rodgersundeadrange	0xd47646d8	bullseyes	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Bullseyes	0x8e14fb43	rodgersundeadrange	0xd47646d8	bullseyes	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Difficulty 1	0x8e14fb43	rodgersundeadrange	0x88b7a27f	highestmedal	0x51af2b7e	beginner	u8		range_medal	Control
+activities/shooting-ranges		Zombie Range	Difficulty 2	0x8e14fb43	rodgersundeadrange	0x88b7a27f	highestmedal	0xf2be5437	intermediate	u8		range_medal	Control
+activities/shooting-ranges		Zombie Range	Difficulty 3	0x8e14fb43	rodgersundeadrange	0x88b7a27f	highestmedal	0x0b71a8a7	advanced	u8		range_medal	Control
+activities/shooting-ranges		Zombie Range	Difficulty counter	0x8e14fb43	rodgersundeadrange	0x10b73976	challengesunlocked	0x00000000		u32		direct	Control
+activities/shooting-ranges		Zombie Range	Hits	0x8e14fb43	rodgersundeadrange	0xbcb81c29	hits	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Hits	0x8e14fb43	rodgersundeadrange	0xbcb81c29	hits	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Hits	0x8e14fb43	rodgersundeadrange	0xbcb81c29	hits	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Hits	0x8e14fb43	rodgersundeadrange	0xbcb81c29	hits	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Intermediate	0x8e14fb43	rodgersundeadrange	0x19759604	unlocked	0xf2be5437	intermediate	bool		direct	Control
+activities/shooting-ranges		Zombie Range	Master	0x8e14fb43	rodgersundeadrange	0x19759604	unlocked	0xf21da8b2	master	bool		direct	Control
+activities/shooting-ranges		Zombie Range	Master trophy	0x8e14fb43	rodgersundeadrange	0x88b7a27f	highestmedal	0xf21da8b2	master	u8		range_medal	Control
+activities/shooting-ranges		Zombie Range	Range unlocked	0x8e14fb43	rodgersundeadrange	0x19759604	unlocked	0x00000000		bool		direct	Control
+activities/shooting-ranges		Zombie Range	Recent score	0x8e14fb43	rodgersundeadrange	0xdbf11358	recentscore	0x0b71a8a7	advanced	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Recent score	0x8e14fb43	rodgersundeadrange	0xdbf11358	recentscore	0x51af2b7e	beginner	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Recent score	0x8e14fb43	rodgersundeadrange	0xdbf11358	recentscore	0xf21da8b2	master	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Recent score	0x8e14fb43	rodgersundeadrange	0xdbf11358	recentscore	0xf2be5437	intermediate	int32		direct	Control
+activities/shooting-ranges		Zombie Range	Shots	0x8e14fb43	rodgersundeadrange	0xbac2b791	shots	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Shots	0x8e14fb43	rodgersundeadrange	0xbac2b791	shots	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Shots	0x8e14fb43	rodgersundeadrange	0xbac2b791	shots	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Shots	0x8e14fb43	rodgersundeadrange	0xbac2b791	shots	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Times cancelled	0x8e14fb43	rodgersundeadrange	0xd0a17c70	timescancelled	0x0b71a8a7	advanced	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Times cancelled	0x8e14fb43	rodgersundeadrange	0xd0a17c70	timescancelled	0x51af2b7e	beginner	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Times cancelled	0x8e14fb43	rodgersundeadrange	0xd0a17c70	timescancelled	0xf21da8b2	master	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Times cancelled	0x8e14fb43	rodgersundeadrange	0xd0a17c70	timescancelled	0xf2be5437	intermediate	u32		direct	Control
+activities/shooting-ranges		Zombie Range	Times completed	0x8e14fb43	rodgersundeadrange	0x6fb7dc51	timescompleted	0x0b71a8a7	advanced	u32		range_completed	Control
+activities/shooting-ranges		Zombie Range	Times completed	0x8e14fb43	rodgersundeadrange	0x6fb7dc51	timescompleted	0x51af2b7e	beginner	u32		range_completed	Control
+activities/shooting-ranges		Zombie Range	Times completed	0x8e14fb43	rodgersundeadrange	0x6fb7dc51	timescompleted	0xf21da8b2	master	u32		range_completed	Control
+activities/shooting-ranges		Zombie Range	Times completed	0x8e14fb43	rodgersundeadrange	0x6fb7dc51	timescompleted	0xf2be5437	intermediate	u32		range_completed	Control
+activities/shooting-ranges	Courses	3-Point Range	Bronze	0x2da06564	griffin3pointrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	3-Point Range	Difficulties completed	0x2da06564	griffin3pointrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	3-Point Range	Gold	0x2da06564	griffin3pointrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	3-Point Range	Silver	0x2da06564	griffin3pointrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	3-Point Range	Total medals	0x2da06564	griffin3pointrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Alien Range	Bronze	0x646a68fc	rodgersalienrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Alien Range	Difficulties completed	0x646a68fc	rodgersalienrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Alien Range	Gold	0x646a68fc	rodgersalienrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Alien Range	Silver	0x646a68fc	rodgersalienrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Alien Range	Total medals	0x646a68fc	rodgersalienrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Compound Range	Bronze	0x9d80e001	griffincompoundrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Compound Range	Difficulties completed	0x9d80e001	griffincompoundrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Compound Range	Gold	0x9d80e001	griffincompoundrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Compound Range	Silver	0x9d80e001	griffincompoundrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Compound Range	Total medals	0x9d80e001	griffincompoundrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Cops & Robbers Range	Bronze	0x4f07285c	rodgerscopsandrobbersrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Cops & Robbers Range	Difficulties completed	0x4f07285c	rodgerscopsandrobbersrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Cops & Robbers Range	Gold	0x4f07285c	rodgerscopsandrobbersrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Cops & Robbers Range	Silver	0x4f07285c	rodgerscopsandrobbersrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Cops & Robbers Range	Total medals	0x4f07285c	rodgerscopsandrobbersrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hook Range	Bronze	0x00167f88	griffinhookrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hook Range	Difficulties completed	0x00167f88	griffinhookrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hook Range	Gold	0x00167f88	griffinhookrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hook Range	Silver	0x00167f88	griffinhookrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hook Range	Total medals	0x00167f88	griffinhookrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hunting Range	Bronze	0x39c71eea	rodgershuntingrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hunting Range	Difficulties completed	0x39c71eea	rodgershuntingrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hunting Range	Gold	0x39c71eea	rodgershuntingrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hunting Range	Silver	0x39c71eea	rodgershuntingrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Hunting Range	Total medals	0x39c71eea	rodgershuntingrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Loop Range	Bronze	0xe93f1518	griffinlooprange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Loop Range	Difficulties completed	0xe93f1518	griffinlooprange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Loop Range	Gold	0xe93f1518	griffinlooprange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Loop Range	Silver	0xe93f1518	griffinlooprange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Loop Range	Total medals	0xe93f1518	griffinlooprange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Market Range	Bronze	0xc74f6967	rodgersmarketrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Market Range	Difficulties completed	0xc74f6967	rodgersmarketrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Market Range	Gold	0xc74f6967	rodgersmarketrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Market Range	Silver	0xc74f6967	rodgersmarketrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Market Range	Total medals	0xc74f6967	rodgersmarketrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Maze Range	Bronze	0xd7e7a910	griffinmazerange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Maze Range	Difficulties completed	0xd7e7a910	griffinmazerange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Maze Range	Gold	0xd7e7a910	griffinmazerange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Maze Range	Silver	0xd7e7a910	griffinmazerange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Maze Range	Total medals	0xd7e7a910	griffinmazerange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Saloon Range	Bronze	0xab5f3da1	rodgerssaloonrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Saloon Range	Difficulties completed	0xab5f3da1	rodgerssaloonrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Saloon Range	Gold	0xab5f3da1	rodgerssaloonrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Saloon Range	Silver	0xab5f3da1	rodgerssaloonrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Saloon Range	Total medals	0xab5f3da1	rodgerssaloonrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Villa Range	Bronze	0x29e41e4c	griffinvillarange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Villa Range	Difficulties completed	0x29e41e4c	griffinvillarange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Villa Range	Gold	0x29e41e4c	griffinvillarange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Villa Range	Silver	0x29e41e4c	griffinvillarange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Villa Range	Total medals	0x29e41e4c	griffinvillarange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Zombie Range	Bronze	0x8e14fb43	rodgersundeadrange	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Zombie Range	Difficulties completed	0x8e14fb43	rodgersundeadrange	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Zombie Range	Gold	0x8e14fb43	rodgersundeadrange	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Zombie Range	Silver	0x8e14fb43	rodgersundeadrange	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Courses	Zombie Range	Total medals	0x8e14fb43	rodgersundeadrange	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Bronze	0x7267abb1	griffin	0xa740f858	shootingrangebronzemedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Bronze	0xa510dffc	rodgers	0xa740f858	shootingrangebronzemedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Gold	0x7267abb1	griffin	0x3568f5fe	shootingrangegoldmedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Gold	0xa510dffc	rodgers	0x3568f5fe	shootingrangegoldmedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Silver	0x7267abb1	griffin	0x27f23e0f	shootingrangesilvermedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Silver	0xa510dffc	rodgers	0x27f23e0f	shootingrangesilvermedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Total medals	0x7267abb1	griffin	0xcc1c74f4	shootingrangetotalmedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Advanced	Total medals	0xa510dffc	rodgers	0xcc1c74f4	shootingrangetotalmedals	0x0b71a8a7	advanced	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Bronze	0x7267abb1	griffin	0xa740f858	shootingrangebronzemedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Bronze	0xa510dffc	rodgers	0xa740f858	shootingrangebronzemedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Gold	0x7267abb1	griffin	0x3568f5fe	shootingrangegoldmedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Gold	0xa510dffc	rodgers	0x3568f5fe	shootingrangegoldmedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Silver	0x7267abb1	griffin	0x27f23e0f	shootingrangesilvermedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Silver	0xa510dffc	rodgers	0x27f23e0f	shootingrangesilvermedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Total medals	0x7267abb1	griffin	0xcc1c74f4	shootingrangetotalmedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Beginner	Total medals	0xa510dffc	rodgers	0xcc1c74f4	shootingrangetotalmedals	0x51af2b7e	beginner	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Bronze	0x7267abb1	griffin	0xa740f858	shootingrangebronzemedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Bronze	0xa510dffc	rodgers	0xa740f858	shootingrangebronzemedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Gold	0x7267abb1	griffin	0x3568f5fe	shootingrangegoldmedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Gold	0xa510dffc	rodgers	0x3568f5fe	shootingrangegoldmedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Silver	0x7267abb1	griffin	0x27f23e0f	shootingrangesilvermedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Silver	0xa510dffc	rodgers	0x27f23e0f	shootingrangesilvermedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Total medals	0x7267abb1	griffin	0xcc1c74f4	shootingrangetotalmedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Intermediate	Total medals	0xa510dffc	rodgers	0xcc1c74f4	shootingrangetotalmedals	0xf2be5437	intermediate	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Bronze	0x7267abb1	griffin	0xa740f858	shootingrangebronzemedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Bronze	0xa510dffc	rodgers	0xa740f858	shootingrangebronzemedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Gold	0x7267abb1	griffin	0x3568f5fe	shootingrangegoldmedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Gold	0xa510dffc	rodgers	0x3568f5fe	shootingrangegoldmedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Silver	0x7267abb1	griffin	0x27f23e0f	shootingrangesilvermedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Silver	0xa510dffc	rodgers	0x27f23e0f	shootingrangesilvermedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Total medals	0x7267abb1	griffin	0xcc1c74f4	shootingrangetotalmedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Difficulty totals	Master	Total medals	0xa510dffc	rodgers	0xcc1c74f4	shootingrangetotalmedals	0xf21da8b2	master	u32		range_counter	Control
+activities/shooting-ranges	Overall access	Both venues	Courses unlocked	0x5b5eeffe	Total	0xb39d03a1	shootingrangecoursesunlocked	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Overall access	Both venues	Difficulties unlocked	0x5b5eeffe	Total	0x44e36b1d	shootingrangechallengesunlocked	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Overall access	Both venues	Venues unlocked	0x5b5eeffe	Total	0x5f717f1a	shootingrangelocationsunlocked	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Overall totals	Both venues	Bronze	0x5b5eeffe	Total	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Overall totals	Both venues	Silver	0x5b5eeffe	Total	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Overall totals	Both venues	Total medals	0x5b5eeffe	Total	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue access	Griffin Shooting Range	Difficulties unlocked	0x7267abb1	griffin	0x10b73976	challengesunlocked	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue access	Griffin Shooting Range	Venue unlocked	0x7267abb1	griffin	0x19759604	unlocked	0x00000000		bool		range_counter	Control
+activities/shooting-ranges	Venue access	Rodgers Ranch & Shooting Range	Difficulties unlocked	0xa510dffc	rodgers	0x10b73976	challengesunlocked	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue access	Rodgers Ranch & Shooting Range	Venue unlocked	0xa510dffc	rodgers	0x19759604	unlocked	0x00000000		bool		range_counter	Control
+activities/shooting-ranges	Venue totals	Griffin Shooting Range	Bronze	0x7267abb1	griffin	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Griffin Shooting Range	Difficulties completed	0x7267abb1	griffin	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Griffin Shooting Range	Gold	0x7267abb1	griffin	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Griffin Shooting Range	Silver	0x7267abb1	griffin	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Griffin Shooting Range	Total medals	0x7267abb1	griffin	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Rodgers Ranch & Shooting Range	Bronze	0xa510dffc	rodgers	0xa740f858	shootingrangebronzemedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Rodgers Ranch & Shooting Range	Difficulties completed	0xa510dffc	rodgers	0x5c2df7d1	uniquechallengescompleted	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Rodgers Ranch & Shooting Range	Gold	0xa510dffc	rodgers	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Rodgers Ranch & Shooting Range	Silver	0xa510dffc	rodgers	0x27f23e0f	shootingrangesilvermedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges	Venue totals	Rodgers Ranch & Shooting Range	Total medals	0xa510dffc	rodgers	0xcc1c74f4	shootingrangetotalmedals	0x00000000		u32		range_counter	Control
+activities/shooting-ranges | stats/completion	Overall totals	Both venues | Shooting Range Gold Medals	Gold | Linked counter	0x5b5eeffe	Total	0x3568f5fe	shootingrangegoldmedals	0x00000000		u32	count	range_counter | direct	Control

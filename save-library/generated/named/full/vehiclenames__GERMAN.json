@@ -1,0 +1,8 @@
+{
+  "source": "engine/vehiclenames.py GERMAN",
+  "count": 2,
+  "data": {
+    "VEH_NAME_31": "Mister",
+    "VEH_NAME_32": "Miss"
+  }
+}

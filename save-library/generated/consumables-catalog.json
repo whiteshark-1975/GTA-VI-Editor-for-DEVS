@@ -1,0 +1,554 @@
+{
+  "module": "consumables",
+  "consts": {
+    "ALL": [
+      [
+        "adrenaline",
+        297086725,
+        3
+      ],
+      [
+        "zombix",
+        755394094,
+        5
+      ],
+      [
+        "cigarettes",
+        1016870161,
+        40
+      ],
+      [
+        "cigar",
+        747910582,
+        3
+      ],
+      [
+        "vape",
+        3689720000,
+        2
+      ],
+      [
+        "joint",
+        2715703957,
+        1
+      ],
+      [
+        "manifestick",
+        102827891,
+        5
+      ],
+      [
+        "manifestick_pure",
+        945318881,
+        5
+      ],
+      [
+        "coke",
+        2261055101,
+        1
+      ],
+      [
+        "trauma_kit",
+        1563155246,
+        10
+      ],
+      [
+        "first_aid_kit",
+        3531611199,
+        10
+      ],
+      [
+        "energy_bar",
+        1899400655,
+        10
+      ],
+      [
+        "vet_pills",
+        2798925743,
+        2
+      ],
+      [
+        "pet_snacks",
+        2563311725,
+        10
+      ]
+    ],
+    "CHARACTERS": [
+      [
+        "lucia",
+        "Lucia",
+        0
+      ],
+      [
+        "jason",
+        "Jason",
+        1
+      ]
+    ],
+    "CONSUMABLES": [
+      [
+        "adrenaline",
+        297086725,
+        3
+      ],
+      [
+        "zombix",
+        755394094,
+        5
+      ],
+      [
+        "cigarettes",
+        1016870161,
+        40
+      ],
+      [
+        "cigar",
+        747910582,
+        3
+      ],
+      [
+        "vape",
+        3689720000,
+        2
+      ],
+      [
+        "joint",
+        2715703957,
+        1
+      ],
+      [
+        "manifestick",
+        102827891,
+        5
+      ],
+      [
+        "manifestick_pure",
+        945318881,
+        5
+      ],
+      [
+        "coke",
+        2261055101,
+        1
+      ]
+    ],
+    "EXP": "frozenset({2563311725, 1563155246, 2798925743, 1899400655, 3531611199})",
+    "EXPERIMENTAL": [
+      [
+        "trauma_kit",
+        1563155246,
+        10
+      ],
+      [
+        "first_aid_kit",
+        3531611199,
+        10
+      ],
+      [
+        "energy_bar",
+        1899400655,
+        10
+      ],
+      [
+        "vet_pills",
+        2798925743,
+        2
+      ],
+      [
+        "pet_snacks",
+        2563311725,
+        10
+      ]
+    ],
+    "FEATURE": "consumables",
+    "GAME_TEXT": {
+      "2261055101": "Coke Baggie",
+      "1563155246": "Trauma Kit",
+      "3531611199": "First Aid Kit",
+      "1899400655": "Energy Bar",
+      "2798925743": "Veterinary Pills",
+      "2563311725": "Pet Snacks x10"
+    },
+    "ITEM_HEADROOM": 300,
+    "ITEM_LIMIT": 4095,
+    "ITEM_MAX": 5492,
+    "LABEL": {
+      "297086725": "Adrenaline",
+      "755394094": "Zombix",
+      "1016870161": "Cigarettes",
+      "747910582": "Macizo Cigar",
+      "3689720000": "Driip Vape",
+      "2715703957": "Joint",
+      "102827891": "Vitality Manifestick",
+      "945318881": "Pure Manifestick",
+      "2261055101": "Coke Baggie",
+      "1563155246": "Trauma Kit",
+      "3531611199": "First Aid Kit",
+      "1899400655": "Energy Bar",
+      "2798925743": "Veterinary Pills",
+      "2563311725": "Pet Snacks x10"
+    },
+    "M32": 4294967295,
+    "MOST": {
+      "297086725": 3,
+      "755394094": 5,
+      "1016870161": 40,
+      "747910582": 3,
+      "3689720000": 2,
+      "2715703957": 1,
+      "102827891": 5,
+      "945318881": 5,
+      "2261055101": 1,
+      "1563155246": 10,
+      "3531611199": 10,
+      "1899400655": 10,
+      "2798925743": 2,
+      "2563311725": 10
+    },
+    "NAME": {
+      "lucia": "Lucia",
+      "jason": "Jason"
+    },
+    "NAMES": {
+      "297086725": "consumable_pocket_bullshark_001",
+      "755394094": "consumable_pocket_pills_001",
+      "1016870161": "consumable_pocket_cigarettes_001",
+      "747910582": "consumable_pocket_cigars_001",
+      "3689720000": "consumable_pocket_vape_001",
+      "2715703957": "consumable_pocket_weed_420",
+      "102827891": "consumable_pocket_manifestick_001",
+      "945318881": "consumable_pocket_manifestick_002",
+      "1563155246": "consumable_pocket_trauma_kit_001",
+      "3531611199": "consumable_pocket_first_aid_kit_001",
+      "1899400655": "consumable_pocket_health_bar_001",
+      "2798925743": "consumable_pocket_vet_pills_001",
+      "2563311725": "consumable_pocket_petsnack_001"
+    },
+    "NTH": {
+      "lucia": 0,
+      "jason": 1
+    },
+    "ORDER": [
+      297086725,
+      755394094,
+      1016870161,
+      747910582,
+      3689720000,
+      2715703957,
+      102827891,
+      945318881,
+      2261055101
+    ],
+    "POCKET": 3753073158,
+    "Q": "$0xe3fead7a",
+    "SEC": 3556088414
+  },
+  "sample_live": {
+    "feature": "consumables",
+    "characters": [
+      {
+        "key": "lucia",
+        "name": "Lucia",
+        "problem": null,
+        "items": 4642,
+        "itemsFree": 1150,
+        "consumables": [
+          {
+            "id": "11b52f05",
+            "key": "adrenaline",
+            "name": "consumable_pocket_bullshark_001",
+            "label": "Adrenaline",
+            "value": 1,
+            "max": 3,
+            "state": "raise",
+            "experimental": false
+          },
+          {
+            "id": "2d06662e",
+            "key": "zombix",
+            "name": "consumable_pocket_pills_001",
+            "label": "Zombix",
+            "value": 2,
+            "max": 5,
+            "state": "raise",
+            "experimental": false
+          },
+          {
+            "id": "3c9c3511",
+            "key": "cigarettes",
+            "name": "consumable_pocket_cigarettes_001",
+            "label": "Cigarettes",
+            "value": 40,
+            "max": 40,
+            "state": "full",
+            "experimental": false
+          },
+          {
+            "id": "2c9435b6",
+            "key": "cigar",
+            "name": "consumable_pocket_cigars_001",
+            "label": "Macizo Cigar",
+            "value": 3,
+            "max": 3,
+            "state": "full",
+            "experimental": false
+          },
+          {
+            "id": "dbeca8c0",
+            "key": "vape",
+            "name": "consumable_pocket_vape_001",
+            "label": "Driip Vape",
+            "value": 1,
+            "max": 2,
+            "state": "raise",
+            "experimental": false
+          },
+          {
+            "id": "a1de5a95",
+            "key": "joint",
+            "name": "consumable_pocket_weed_420",
+            "label": "Joint",
+            "value": 2,
+            "max": 1,
+            "state": "over",
+            "experimental": false
+          },
+          {
+            "id": "06210773",
+            "key": "manifestick",
+            "name": "consumable_pocket_manifestick_001",
+            "label": "Vitality Manifestick",
+            "value": 0,
+            "max": 5,
+            "state": "add",
+            "experimental": false
+          },
+          {
+            "id": "38586be1",
+            "key": "manifestick_pure",
+            "name": "consumable_pocket_manifestick_002",
+            "label": "Pure Manifestick",
+            "value": 0,
+            "max": 5,
+            "state": "add",
+            "experimental": false
+          },
+          {
+            "id": "86c4f67d",
+            "key": "coke",
+            "name": null,
+            "label": "Coke Baggie",
+            "value": 2,
+            "max": 1,
+            "state": "over",
+            "experimental": false
+          },
+          {
+            "id": "5d2bdb2e",
+            "key": "trauma_kit",
+            "name": "consumable_pocket_trauma_kit_001",
+            "label": "Trauma Kit",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "d2801c3f",
+            "key": "first_aid_kit",
+            "name": "consumable_pocket_first_aid_kit_001",
+            "label": "First Aid Kit",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "71368dcf",
+            "key": "energy_bar",
+            "name": "consumable_pocket_health_bar_001",
+            "label": "Energy Bar",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "a6d437af",
+            "key": "vet_pills",
+            "name": "consumable_pocket_vet_pills_001",
+            "label": "Veterinary Pills",
+            "value": 0,
+            "max": 2,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "98c9086d",
+            "key": "pet_snacks",
+            "name": "consumable_pocket_petsnack_001",
+            "label": "Pet Snacks x10",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          }
+        ]
+      },
+      {
+        "key": "jason",
+        "name": "Jason",
+        "problem": null,
+        "items": 3871,
+        "itemsFree": 1921,
+        "consumables": [
+          {
+            "id": "11b52f05",
+            "key": "adrenaline",
+            "name": "consumable_pocket_bullshark_001",
+            "label": "Adrenaline",
+            "value": 1,
+            "max": 3,
+            "state": "raise",
+            "experimental": false
+          },
+          {
+            "id": "2d06662e",
+            "key": "zombix",
+            "name": "consumable_pocket_pills_001",
+            "label": "Zombix",
+            "value": 0,
+            "max": 5,
+            "state": "add",
+            "experimental": false
+          },
+          {
+            "id": "3c9c3511",
+            "key": "cigarettes",
+            "name": "consumable_pocket_cigarettes_001",
+            "label": "Cigarettes",
+            "value": 40,
+            "max": 40,
+            "state": "full",
+            "experimental": false
+          },
+          {
+            "id": "2c9435b6",
+            "key": "cigar",
+            "name": "consumable_pocket_cigars_001",
+            "label": "Macizo Cigar",
+            "value": 3,
+            "max": 3,
+            "state": "full",
+            "experimental": false
+          },
+          {
+            "id": "dbeca8c0",
+            "key": "vape",
+            "name": "consumable_pocket_vape_001",
+            "label": "Driip Vape",
+            "value": 2,
+            "max": 2,
+            "state": "full",
+            "experimental": false
+          },
+          {
+            "id": "a1de5a95",
+            "key": "joint",
+            "name": "consumable_pocket_weed_420",
+            "label": "Joint",
+            "value": 0,
+            "max": 1,
+            "state": "add",
+            "experimental": false
+          },
+          {
+            "id": "06210773",
+            "key": "manifestick",
+            "name": "consumable_pocket_manifestick_001",
+            "label": "Vitality Manifestick",
+            "value": 0,
+            "max": 5,
+            "state": "add",
+            "experimental": false
+          },
+          {
+            "id": "38586be1",
+            "key": "manifestick_pure",
+            "name": "consumable_pocket_manifestick_002",
+            "label": "Pure Manifestick",
+            "value": 0,
+            "max": 5,
+            "state": "add",
+            "experimental": false
+          },
+          {
+            "id": "86c4f67d",
+            "key": "coke",
+            "name": null,
+            "label": "Coke Baggie",
+            "value": 0,
+            "max": 1,
+            "state": "add",
+            "experimental": false
+          },
+          {
+            "id": "5d2bdb2e",
+            "key": "trauma_kit",
+            "name": "consumable_pocket_trauma_kit_001",
+            "label": "Trauma Kit",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "d2801c3f",
+            "key": "first_aid_kit",
+            "name": "consumable_pocket_first_aid_kit_001",
+            "label": "First Aid Kit",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "71368dcf",
+            "key": "energy_bar",
+            "name": "consumable_pocket_health_bar_001",
+            "label": "Energy Bar",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "a6d437af",
+            "key": "vet_pills",
+            "name": "consumable_pocket_vet_pills_001",
+            "label": "Veterinary Pills",
+            "value": 0,
+            "max": 2,
+            "state": "add",
+            "experimental": true
+          },
+          {
+            "id": "98c9086d",
+            "key": "pet_snacks",
+            "name": "consumable_pocket_petsnack_001",
+            "label": "Pet Snacks x10",
+            "value": 0,
+            "max": 10,
+            "state": "add",
+            "experimental": true
+          }
+        ]
+      }
+    ],
+    "itemLimit": 4095,
+    "itemMax": 5492,
+    "itemSeen": 5492,
+    "itemHeadroom": 300,
+    "risk": "experimental"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source": "engine/itemcode.py GEAR",
+  "count": 5,
+  "data": [
+    "weapon",
+    "weapon_kit",
+    "attachment",
+    "camo",
+    "finish"
+  ]
+}

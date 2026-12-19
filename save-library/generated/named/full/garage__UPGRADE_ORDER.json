@@ -1,0 +1,9 @@
+{
+  "source": "engine/garage.py UPGRADE_ORDER",
+  "count": 3,
+  "data": [
+    "turbo",
+    "transmission",
+    "nitrous"
+  ]
+}

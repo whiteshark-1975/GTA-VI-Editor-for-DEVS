@@ -1,0 +1,65 @@
+{
+  "module": "vehicles_compendium",
+  "feature": "vehicles_compendium",
+  "consts": {
+    "CAPS": {
+      "count": 17
+    },
+    "C_BASE": "2b12592f",
+    "C_VEHICLES": "vehicles",
+    "EXTRA_MODELS": {
+      "count": 40
+    },
+    "EXTRA_PAGES": {
+      "count": 5
+    },
+    "FEATURE": "vehicles_compendium",
+    "FLAGS": {
+      "count": 2
+    },
+    "GAME_NAMES": {
+      "count": 10
+    },
+    "HELD_ORDER": {
+      "count": 8
+    },
+    "NOT_OFFERED": {
+      "count": 8
+    },
+    "OTHER_PAGES": {
+      "count": 7
+    },
+    "PAGES": {
+      "count": 12
+    },
+    "PCT": {
+      "count": 2
+    },
+    "SEC": "dbf71c51",
+    "STUDIED": "studied",
+    "UNCOUNTED_KEYS": {
+      "count": 1
+    },
+    "UNCOUNTED_PAGES": {
+      "count": 1
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "checklist",
+    "percent",
+    "studiedVehicles",
+    "listed",
+    "pages",
+    "extraPages",
+    "candidates",
+    "needed",
+    "all",
+    "min",
+    "pageSum",
+    "pagesConsistent",
+    "possible",
+    "risk",
+    "notes"
+  ]
+}

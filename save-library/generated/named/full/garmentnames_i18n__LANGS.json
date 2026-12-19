@@ -1,0 +1,19 @@
+{
+  "source": "engine/garmentnames_i18n.py LANGS",
+  "count": 13,
+  "data": {
+    "de": "german",
+    "nl": null,
+    "fr": "french",
+    "es": "spanish",
+    "pt-BR": "brazilian",
+    "it": "italian",
+    "pl": "polish",
+    "ru": "russian",
+    "ar": null,
+    "ja": "japanese",
+    "ko": "korean",
+    "zh-CN": "chinesesimp",
+    "tr": null
+  }
+}

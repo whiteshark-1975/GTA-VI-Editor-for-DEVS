@@ -1,0 +1,40 @@
+{
+  "module": "garagelooks",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "Game configuration looks (garage.py GAME CONFIGURATION LOOKS; 1.52.0, EXPERIMENTAL, NOT TESTED ON A PS5): the",
+  "tables": {
+    "BODY_KIT": {
+      "count": 3,
+      "sample": {
+        "(3247039025, 2006831855)": 1,
+        "(3247039025, 2379677537)": 1,
+        "(3247039025, 2166482427)": 1
+      }
+    },
+    "CONFIG": {
+      "count": 3,
+      "sample": {
+        "(3247039025, 2006831855)": 7,
+        "(3247039025, 2379677537)": 6,
+        "(3247039025, 2166482427)": 5
+      }
+    },
+    "LOOKS": {
+      "count": 3,
+      "sample": {
+        "(3247039025, 2006831855)": 8,
+        "(3247039025, 2379677537)": 8,
+        "(3247039025, 2166482427)": 8
+      }
+    },
+    "NOTE": {
+      "count": 3,
+      "sample": {
+        "(3247039025, 2006831855)": "wide arches and the whale-tail wing; the blue one, closest to the street racer's Comet",
+        "(3247039025, 2379677537)": "wide arches and the whale-tail wing",
+        "(3247039025, 2166482427)": "wide arches, the whale-tail wing with its hood and intake"
+      }
+    }
+  }
+}

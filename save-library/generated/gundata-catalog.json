@@ -1,0 +1,58 @@
+{
+  "module": "gundata",
+  "consts": {
+    "ALL_RECIPES": {
+      "count": 43
+    },
+    "EVIDENCE": {
+      "count": 18
+    },
+    "EXPERIMENTAL": {
+      "count": 2
+    },
+    "EXPERIMENTAL_RECIPES": {
+      "count": 23
+    },
+    "JASON": {
+      "count": 16,
+      "sample": [
+        "weaponspec_melee_knife_default",
+        "weaponspec_melee_knife_diver",
+        "weaponspec_melee_knife_edc",
+        "weaponspec_melee_knife_fixed",
+        "weaponspec_pistol_civilian_default",
+        "weaponspec_pistol_service_default",
+        "weaponspec_pistol_tactical_default",
+        "weaponspec_revolver_compact_default"
+      ]
+    },
+    "LUCIA": {
+      "count": 17,
+      "sample": [
+        "weaponspec_melee_knife_default",
+        "weaponspec_melee_knife_diver",
+        "weaponspec_melee_knife_edc",
+        "weaponspec_melee_knife_fixed",
+        "weaponspec_pistol_service_default",
+        "weaponspec_pistol_tactical_default",
+        "weaponspec_revolver_compact_default",
+        "weaponspec_shotgun_combat_default"
+      ]
+    },
+    "NOT_OFFERED": {
+      "count": 2
+    },
+    "RECIPES": {
+      "count": 18
+    },
+    "THROWN": {
+      "count": 4
+    },
+    "THROWN_155": {
+      "count": 2
+    },
+    "THROWN_COLUMNS": {
+      "count": 2
+    }
+  }
+}

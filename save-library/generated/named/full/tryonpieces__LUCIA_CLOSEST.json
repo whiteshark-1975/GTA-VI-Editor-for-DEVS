@@ -1,0 +1,16 @@
+{
+  "source": "engine/tryonpieces.py LUCIA_CLOSEST",
+  "count": 3,
+  "data": {
+    "onesie": "ad37e894",
+    "masks": [
+      "bbf65c54",
+      "d1ce4b4d",
+      "7f442986"
+    ],
+    "looks": [
+      "l-co-bunny",
+      "l-co-party-animal"
+    ]
+  }
+}

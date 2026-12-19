@@ -1,0 +1,10 @@
+{
+  "module": "invslots",
+  "feature": "slotsCleanup",
+  "consts": {
+    "FEATURE": "slotsCleanup",
+    "GROUPS": {
+      "count": 6
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "SEC_INV": "d3f59a5e",
+  "SEC_STAT": "0635cbd9",
+  "SEC_LEDGER": "6296c122",
+  "ACCOUNTS": {
+    "bank": [
+      869874572,
+      [
+        [
+          642088078,
+          6837455,
+          15000
+        ],
+        [
+          864635288,
+          2177639769,
+          85000
+        ],
+        [
+          16515606,
+          2657057649,
+          400000
+        ],
+        [
+          3678672908,
+          867169743,
+          1500000
+        ]
+      ]
+    ],
+    "savings": [
+      1019291102,
+      [
+        [
+          3488603377,
+          2474250864,
+          5000
+        ],
+        [
+          3091869094,
+          2022508071,
+          95000
+        ],
+        [
+          2786822473,
+          2755084099,
+          400000
+        ],
+        [
+          1790448259,
+          2368969319,
+          500000
+        ],
+        [
+          2296794847,
+          989608312,
+          1000000
+        ]
+      ]
+    ]
+  },
+  "BANKS_SLOT": "c83ae766",
+  "BANK_CEILING": "3b9ac9ff",
+  "BIG_BOXES": [
+    [
+      2786822473,
+      2755084099,
+      400000
+    ],
+    [
+      1790448259,
+      2368969319,
+      500000
+    ],
+    [
+      2296794847,
+      989608312,
+      1000000
+    ]
+  ],
+  "BOX_SLOT": "58dd14da",
+  "CASH_MAX": "00004e20",
+  "CASH_SLOT": "f8248dc6",
+  "CHECKING_BOXES": [
+    [
+      642088078,
+      6837455,
+      15000
+    ],
+    [
+      864635288,
+      2177639769,
+      85000
+    ],
+    [
+      16515606,
+      2657057649,
+      400000
+    ],
+    [
+      3678672908,
+      867169743,
+      1500000
+    ]
+  ],
+  "ITEM_HEADROOM": "0000012c",
+  "ITEM_LIMIT": "00000fff",
+  "ITEM_MAX": "00001574",
+  "ITEM_RESERVE": "0000012c",
+  "ITEM_SEEN": "00001574",
+  "K_BALANCE": "$0x818f6f6d",
+  "K_DELTA": "$0xa662d8be",
+  "K_ENTRY": "$0x9d8e7980",
+  "K_FLAG": "$0x63b44f39",
+  "K_GUID": "$0xb4bfeab1",
+  "K_ITEM": "$0xbe8e255c",
+  "K_ITEMS": "$0xabb1e011",
+  "K_MAIN": "$0xfc8f2620",
+  "K_OWNER": "$0x6d0bd92f",
+  "K_PARENT": "$0xc5730137",
+  "K_PARENTS": "$0xd558e4da",
+  "K_PENDING_UUID": "$0x1d8ea5ae",
+  "K_QTY": "$0xe3fead7a",
+  "K_SLOT": "$0x12ae4287",
+  "K_STAT_NAMES": "$0x50983a95",
+  "K_SUBLISTS": [
+    "$0x6ebbccb1",
+    "$0xc500ddf4",
+    "$0x9098d12e",
+    "$0x1085013f"
+  ],
+  "LEDGER_CHECKING": "$0x1e1e8a08",
+  "LEDGER_PENDING": "$0x92a8e532",
+  "LEDGER_SAVINGS": "$0xf4a14422",
+  "MONEY_CAT": "7c407083",
+  "MONEY_STATS": {
+    "cash": [
+      "moneyownednowpocket",
+      265
+    ],
+    "checking": [
+      "moneyownednowbank",
+      262
+    ],
+    "combined": [
+      "moneyownednow",
+      274
+    ],
+    "savings": [
+      "moneyownednowsavings",
+      275
+    ]
+  },
+  "PARSED_MAX": "04000000",
+  "PENDING_ACCOUNT": "72151ac3",
+  "PENDING_MAX_ENTRIES": 100,
+  "PENDING_SLOT": "ce548cf5",
+  "PROPERTY_STORAGE": "bad2e902",
+  "STACK_BOX": "33894998",
+  "STACK_CAP": 100,
+  "STACK_MAX": "00014c08",
+  "STACK_SLOT": "81cc2559",
+  "STASH_PREFERRED_BOX": "f03af3b9",
+  "STASH_STAT": [
+    "moneyownednowstash",
+    "0000010a"
+  ],
+  "STAT_CASH": "00000109",
+  "STAT_CASH_PLUS_CHECKING": "00000112",
+  "STAT_CHECKING": "00000106",
+  "STAT_SAVINGS": "00000113",
+  "STAT_STASH": "0000010a",
+  "TIERS": [
+    "standard",
+    "silver",
+    "gold",
+    "black"
+  ],
+  "ledger_bytes": 32158,
+  "ledger_top": [
+    {
+      "key": "$0x24d043f2",
+      "type": "dict",
+      "n": 1
+    }
+  ]
+}

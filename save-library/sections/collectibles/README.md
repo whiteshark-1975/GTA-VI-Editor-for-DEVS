@@ -1,0 +1,65 @@
+# Collections and Kenton
+
+[All topics](../README.md) · [AI file list](index.json)
+
+Keep pickup, sale, site and search task IDs distinct. The Book Swap pilot is a test plan.
+
+## Guides and data
+
+- [KENTON-PAIRINGS.md](../../sections/collectibles/KENTON-PAIRINGS.md)
+- [10-collectibles.md](../../10-collectibles.md)
+- [10b-magazines-watches-flamingos.md](../../10b-magazines-watches-flamingos.md)
+- [19-unique-unidentified-pool.md](../../19-unique-unidentified-pool.md)
+- [exploration-fields.tsv](../../sections/collectibles/exploration-fields.tsv)
+
+## Catalogs
+
+- [kenton-treasures.json](../../generated/kenton-treasures.json)
+- [progress-counts.json](../../sections/collectibles/progress-counts.json)
+- [1010-murals-world.json](../../generated/1010-murals-world.json)
+- [book-swap-parallel-pilot.json](../../generated/book-swap-parallel-pilot.json)
+- [collectible-cards.json](../../generated/collectible-cards.json)
+- [collectibles2-catalog.json](../../generated/collectibles2-catalog.json)
+- [collectibles2-meta.json](../../generated/collectibles2-meta.json)
+- [collectibles2-named-sets.json](../../generated/collectibles2-named-sets.json)
+- [collectibles2-sets.json](../../generated/collectibles2-sets.json)
+- [ref-collectibles.json](../../generated/ref-collectibles.json)
+- [unique-unidentified-pool.json](../../generated/unique-unidentified-pool.json)
+
+## Reference logic
+
+- [collectibles2.py](../../engine/collectibles2.py)
+- [kentondata.py](../../engine/kentondata.py)
+
+## Constants
+
+- [collectibles2__ALL_SETS.json](../../generated/named/full/collectibles2__ALL_SETS.json)
+- [collectibles2__CARD_CHARACTERS.json](../../generated/named/full/collectibles2__CARD_CHARACTERS.json)
+- [collectibles2__CARD_SETS_DONE.json](../../generated/named/full/collectibles2__CARD_SETS_DONE.json)
+- [collectibles2__CATEGORIES.json](../../generated/named/full/collectibles2__CATEGORIES.json)
+- [collectibles2__EXPERIMENTAL.json](../../generated/named/full/collectibles2__EXPERIMENTAL.json)
+- [collectibles2__GATE_NEEDS.json](../../generated/named/full/collectibles2__GATE_NEEDS.json)
+- [collectibles2__GATED.json](../../generated/named/full/collectibles2__GATED.json)
+- [collectibles2__HIDEOUT_WATCHES.json](../../generated/named/full/collectibles2__HIDEOUT_WATCHES.json)
+- [collectibles2__KENTON_SETS.json](../../generated/named/full/collectibles2__KENTON_SETS.json)
+- [collectibles2__KENTON_TREASURES.json](../../generated/named/full/collectibles2__KENTON_TREASURES.json)
+- [collectibles2__LINE_LABELS.json](../../generated/named/full/collectibles2__LINE_LABELS.json)
+- [collectibles2__LINE_SETS.json](../../generated/named/full/collectibles2__LINE_SETS.json)
+- [collectibles2__MAGAZINE_TOPICS.json](../../generated/named/full/collectibles2__MAGAZINE_TOPICS.json)
+- [collectibles2__MAGAZINE_UNNAMED.json](../../generated/named/full/collectibles2__MAGAZINE_UNNAMED.json)
+- [collectibles2__MAGSTYLE_BACK_DEFAULT.json](../../generated/named/full/collectibles2__MAGSTYLE_BACK_DEFAULT.json)
+- [collectibles2__MAGSTYLE_GROUPS.json](../../generated/named/full/collectibles2__MAGSTYLE_GROUPS.json)
+- [collectibles2__MURALS_1010.json](../../generated/named/full/collectibles2__MURALS_1010.json)
+- [collectibles2__N_ENTRIES.json](../../generated/named/full/collectibles2__N_ENTRIES.json)
+- [collectibles2__NO_SELECT.json](../../generated/named/full/collectibles2__NO_SELECT.json)
+- [collectibles2__OCIO_COUNTS.json](../../generated/named/full/collectibles2__OCIO_COUNTS.json)
+- [collectibles2__REASONS.json](../../generated/named/full/collectibles2__REASONS.json)
+- [collectibles2__REPAIR_EXP.json](../../generated/named/full/collectibles2__REPAIR_EXP.json)
+- [collectibles2__REPAIRS.json](../../generated/named/full/collectibles2__REPAIRS.json)
+- [collectibles2__SEL_CODES.json](../../generated/named/full/collectibles2__SEL_CODES.json)
+- [collectibles2__SHAPES.json](../../generated/named/full/collectibles2__SHAPES.json)
+- [collectibles2__UNDERWATER_KNOWN.json](../../generated/named/full/collectibles2__UNDERWATER_KNOWN.json)
+- [collectibles2__WATCH_BRANDS.json](../../generated/named/full/collectibles2__WATCH_BRANDS.json)
+- [collectibles2__WRITABLE.json](../../generated/named/full/collectibles2__WRITABLE.json)
+- [collectibles2__WYMAN_SHELLS.json](../../generated/named/full/collectibles2__WYMAN_SHELLS.json)
+- [collectibles2__WYMAN_SHELLS_ALL.json](../../generated/named/full/collectibles2__WYMAN_SHELLS_ALL.json)

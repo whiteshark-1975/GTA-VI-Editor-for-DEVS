@@ -1,0 +1,2731 @@
+{
+  "SEC": "3000010d",
+  "CATEGORIES": [
+    [
+      4124050639,
+      "combat",
+      "Combat"
+    ],
+    [
+      121447424,
+      "criminal",
+      "Criminal"
+    ],
+    [
+      2369969727,
+      "exploration",
+      "Exploration"
+    ],
+    [
+      2990968971,
+      "fitness",
+      "Fitness"
+    ],
+    [
+      284040998,
+      "shopping",
+      "Shopping"
+    ],
+    [
+      3352102128,
+      "sports",
+      "Sports"
+    ],
+    [
+      2947229416,
+      "survival",
+      "Survival"
+    ],
+    [
+      4198313943,
+      "vehicle",
+      "Vehicle"
+    ]
+  ],
+  "CHEATS": [
+    {
+      "key": "a976680f",
+      "values": [
+        null,
+        "Spawns a Hauners P-996 LAZER.",
+        "Complete all challenges."
+      ]
+    },
+    {
+      "key": "0c7d4ae2",
+      "values": [
+        "Super Jump",
+        "Increases the height of your jump by 10x with no fall damage.",
+        "Jump a vehicle 15 meters or more over a drawbridge 50 times."
+      ]
+    },
+    {
+      "key": "91a70a6b",
+      "values": [
+        "No Fall Damage",
+        "You are immune to fall damage.",
+        "Survive a freefall from 12 meters 20 times."
+      ]
+    },
+    {
+      "key": "1c461386",
+      "values": [
+        "Unlimited Focus",
+        "Focus never runs out.",
+        "Get 100 headshot kills on enemies."
+      ]
+    },
+    {
+      "key": "33ac72c7",
+      "values": [
+        "Body Armor",
+        "Adds body armor to your loadout.",
+        "Complete 100 workouts."
+      ]
+    },
+    {
+      "key": "731194da",
+      "values": [
+        "Drunk",
+        "Instantly makes you and your partner drunk.",
+        "Spend $2,500 on alcohol."
+      ]
+    },
+    {
+      "key": "93c167e8",
+      "values": [
+        "$250,000",
+        "Instantly gives you $250,000.",
+        "Make $250,000 from fenced goods."
+      ]
+    },
+    {
+      "key": "b47e7a74",
+      "values": [
+        "Incendiary Ammo",
+        "All ammo is incendiary.",
+        "Burn 100 enemies with fire damage."
+      ]
+    },
+    {
+      "key": "4d256389",
+      "values": [
+        "Explosive Shotgun",
+        "Adds a Mason & Keen Shortstraw to your loadout that fires explosive shells.",
+        "Hit 100 enemies with explosive damage."
+      ]
+    },
+    {
+      "key": "2185857e",
+      "values": [
+        "Hauners H-AT",
+        "Adds a Hauners H-AT to your loadout.",
+        "Blow up 100 vehicles."
+      ]
+    },
+    {
+      "key": "7251a43b",
+      "values": [
+        "Attack Force",
+        "Bullets and melee attacks launch targets on impact.",
+        "Kill or knock out 100 enemies with melee attacks."
+      ]
+    },
+    {
+      "key": "9b29a915",
+      "values": [
+        "Vehicle Force",
+        "Vehicle collisions launch targets.",
+        "Kill 25 enemies with a vehicle."
+      ]
+    },
+    {
+      "key": "357874b7",
+      "values": [
+        "Exploding Balls",
+        "Sports balls explode on impact.",
+        "Hit 20 enemies with explosive damage."
+      ]
+    },
+    {
+      "key": "25f5ca4f",
+      "values": [
+        "Unlimited Nitrous",
+        "Nitrous and fuel never runs out on vehicles.",
+        "Complete 50 stunt jumps."
+      ]
+    },
+    {
+      "key": "eb403ceb",
+      "values": [
+        "Raise Heat Level",
+        "Raises your level of heat across the map.",
+        "Lose a 3-star wanted level 25 times."
+      ]
+    },
+    {
+      "key": "6ea8045f",
+      "values": [
+        "Raise Wanted Level",
+        "Raises your wanted level across the map.",
+        "Lose a 3-star wanted level 50 times."
+      ]
+    },
+    {
+      "key": "95f34935",
+      "values": [
+        "Golden Hour",
+        "Applies a golden filter with a widescreen aspect ratio.",
+        "Spend 4 hours holding hands."
+      ]
+    },
+    {
+      "key": "38d30eda",
+      "values": [
+        "Dollhouse",
+        "Applies a vivid filter with a narrow aspect ratio.",
+        "Spend 8 hours with your partner."
+      ]
+    },
+    {
+      "key": "b0f97f25",
+      "values": [
+        "Pinhole",
+        "Applies a pinhole camera filter.",
+        "Clear 25 gang operations with your partner."
+      ]
+    },
+    {
+      "key": "6683ea3b",
+      "values": [
+        "Videotape",
+        "Applies a videotape-style filter.",
+        "Complete 50 activities with your partner."
+      ]
+    },
+    {
+      "key": "4664be1b",
+      "values": [
+        "Faded Glory",
+        "Applies a color CRT TV filter.",
+        "Rob 50 stores with your partner."
+      ]
+    },
+    {
+      "key": "303291b7",
+      "values": [
+        "Fisheye",
+        "Applies a fisheye filter.",
+        "Catch 100 fish."
+      ]
+    },
+    {
+      "key": "5ae6671e",
+      "values": [
+        "Fast Forward",
+        "Applies a motion blur and accelerates cloud movements.",
+        "Complete 50 meditations."
+      ]
+    },
+    {
+      "key": "0bfc4957",
+      "values": [
+        "Hellscape",
+        "Turns the world red and orange with a heat haze.",
+        "Steal 100 cop vehicles."
+      ]
+    },
+    {
+      "key": "5428c585",
+      "values": [
+        "Dark Mirror",
+        "Flips the world upside down and turns it black.",
+        "Make $500,000 selling vehicles."
+      ]
+    }
+  ],
+  "CHEATS_UNMATCHED": [
+    [
+      null,
+      "Spawns a Vapid Stanier G2 Taxi.",
+      "Complete 5 sports challenges."
+    ],
+    [
+      null,
+      "Spawns a Brimstone Golfer.",
+      "Complete all sports challenges."
+    ],
+    [
+      null,
+      "Spawns an Interstate Ambulance.",
+      "Discover the Interstate Ambulance in the Progress menu."
+    ],
+    [
+      null,
+      "Spawns an MTL Pumper.",
+      "Discover the MTL Pumper in the Progress menu."
+    ],
+    [
+      null,
+      "Spawns an HVY Bulldozer.",
+      "Discover the HVY Bulldozer in the Progress menu."
+    ],
+    [
+      null,
+      "Spawns an Inflatable Flamingo.",
+      "Destroy 50 cocaine flamingos."
+    ],
+    [
+      "Parachute",
+      "Adds a parachute to your loadout.",
+      "Complete 50 skydives or base jumps from 91.5 meters or higher."
+    ],
+    [
+      "All Explosive Weapons",
+      "Adds all explosive weapons to your loadout with full ammo.",
+      "Throw 100 grenades."
+    ],
+    [
+      "Exploding Bottles",
+      "All bottles explode when damaged.",
+      "Throw 100 molotovs."
+    ],
+    [
+      "Max Ammo",
+      "Fills all ammo to maximum.",
+      "Win 25 bronze medals or higher at shooting ranges."
+    ],
+    [
+      "Infinite Ammo",
+      "Ammo never runs out.",
+      "Win 25 silver medals or higher at shooting ranges."
+    ],
+    [
+      "No Reload",
+      "Ammo never runs out with no need to reload.",
+      "Win 25 gold medals at shooting ranges."
+    ],
+    [
+      "Repair Vehicle",
+      "Fully repairs your current vehicle.",
+      "Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club, and Boone Speedway."
+    ],
+    [
+      "Move Time Forward",
+      "Moves the time of day forward.",
+      "Find 10 collectible watches."
+    ],
+    [
+      "Pause Time of Day",
+      "Pauses the current time of day.",
+      "Find 20 collectible watches."
+    ],
+    [
+      "Cycle Weather",
+      "Adjusts the weather conditions.",
+      "Reveal the entire map."
+    ],
+    [
+      "Pixel Art",
+      "Applies a pixelated filter.",
+      "Make $250,000 selling collectibles."
+    ],
+    [
+      "Neon Jungle",
+      "Applies neon highlights to the world.",
+      "Discover all 16 Girlypop Vehicles."
+    ],
+    [
+      "Yesteryear",
+      "Applies a black & white CRT TV filter.",
+      "Discover the Ridgway."
+    ],
+    [
+      "Migraine",
+      "Applies a blurred, distorted filter.",
+      "Survive 6 minutes with a 6-star wanted level."
+    ],
+    [
+      "Bubblegum",
+      "Turns the world purple and yellow with sparkling highlights.",
+      "Find all 24 collectible cards for the Vice City Flamingos."
+    ],
+    [
+      "Powdered Sugar",
+      "Turns the world white with sparkling highlights.",
+      "Scan all space debris with WAiNK."
+    ],
+    [
+      "Cataclysm",
+      "Fills the world with murky smoke.",
+      "Discover Martha's Vamos in the Progress menu."
+    ]
+  ],
+  "CHEATS_UNMATCHED_IDS": [
+    "45114a22",
+    "ab40ebc9",
+    "69ea7515",
+    "e7fb8d9d",
+    "03ace5ed",
+    "ce2b3393",
+    "cc6427bc",
+    "869e9aa8",
+    "5d5dc42e",
+    "ccda9645",
+    "3ad12871",
+    "e29bc6d2",
+    "9a79a2b4",
+    "676be3fa",
+    "d7c77713",
+    "6ae016a0",
+    "c77c2c46",
+    "9f3bdbaa",
+    "8194a05c",
+    "7f9c9c6c",
+    "1bb8d4be",
+    "54a75aa0",
+    "fe29adb2"
+  ],
+  "BY_TRACKER": [
+    {
+      "key": "93c167e8",
+      "values": [
+        "$250,000",
+        "7f287fc1",
+        "93c167e8",
+        [
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "LEFT",
+          "DOWN",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "731194da",
+      "values": [
+        "Drunk",
+        "1dbf68a3",
+        "731194da",
+        [
+          "UP",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "UP",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "eb403ceb",
+      "values": [
+        "Raise Heat Level",
+        "008ed056",
+        "eb403ceb",
+        [
+          "LEFT",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "6ea8045f",
+      "values": [
+        "Raise Wanted Level",
+        "b4d6e48e",
+        "6ea8045f",
+        [
+          "LEFT",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "0c7d4ae2",
+      "values": [
+        "Super Jump",
+        "5469bc9c",
+        "0c7d4ae2",
+        [
+          "DOWN",
+          "UP",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "1c461386",
+      "values": [
+        "Unlimited Focus",
+        "c8ebd173",
+        "1c461386",
+        [
+          "DOWN",
+          "UP",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "91a70a6b",
+      "values": [
+        "No Fall Damage",
+        "19129ec4",
+        "91a70a6b",
+        [
+          "DOWN",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "e29bc6d2",
+      "values": [
+        "Parachute",
+        "469e81ec",
+        "e29bc6d2",
+        [
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "33ac72c7",
+      "values": [
+        "Body Armor",
+        "aa4633e9",
+        "33ac72c7",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "9a79a2b4",
+      "values": [
+        "Repair Vehicle",
+        "d0a22d4c",
+        "9a79a2b4",
+        [
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "RIGHT",
+          "RIGHT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "25f5ca4f",
+      "values": [
+        "Unlimited Nitrous",
+        "fde0f9ee",
+        "25f5ca4f",
+        [
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "RIGHT",
+          "RIGHT",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "69ea7515",
+      "values": [
+        "Max Ammo",
+        "9dee5781",
+        "69ea7515",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "UP",
+          "DOWN",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "ab40ebc9",
+      "values": [
+        "Infinite Ammo",
+        "3adb11e6",
+        "ab40ebc9",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "45114a22",
+      "values": [
+        "No Reload",
+        "813bb5b8",
+        "45114a22",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN",
+          "DOWN",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "e7fb8d9d",
+      "values": [
+        "All Explosive Weapons",
+        "6f326b08",
+        "e7fb8d9d",
+        [
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "b47e7a74",
+      "values": [
+        "Incendiary Ammo",
+        "65f55e03",
+        "b47e7a74",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "3ad12871",
+      "values": [
+        "Exploding Bottles",
+        "92817186",
+        "3ad12871",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "4d256389",
+      "values": [
+        "Explosive Shotgun",
+        "64957d65",
+        "4d256389",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "2185857e",
+      "values": [
+        "Hauners H-AT",
+        "f57f51bf",
+        "2185857e",
+        [
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "7251a43b",
+      "values": [
+        "Attack Force",
+        "6c8e9cd4",
+        "7251a43b",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "357874b7",
+      "values": [
+        "Exploding Balls",
+        "56bb6e7c",
+        "357874b7",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "9b29a915",
+      "values": [
+        "Vehicle Force",
+        "1e0527b4",
+        "9b29a915",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "03ace5ed",
+      "values": [
+        "Interstate Ambulance",
+        "8d026b8a",
+        "03ace5ed",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "f01756a3",
+      "values": [
+        "Airboat 09",
+        "139e9b12",
+        "f01756a3",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "d40c07aa",
+      "values": [
+        "Bravado Banshee",
+        "b92c5887",
+        "d40c07aa",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "69d73f42",
+      "values": [
+        "Tuff BMX",
+        "f0623e2a",
+        "69d73f42",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "fb6c7959",
+      "values": [
+        "Maibatsu Boomazoom",
+        "2891bfcc",
+        "fb6c7959",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "73049a44",
+      "values": [
+        "Nagasaki Carbon RS",
+        "afbb1143",
+        "73049a44",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "95e3faca",
+      "values": [
+        "'65 Vapid Dominator",
+        "17f89863",
+        "95e3faca",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "LEFT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "81b4c218",
+      "values": [
+        "Progen Emerus",
+        "d6b40416",
+        "81b4c218",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "cc6427bc",
+      "values": [
+        "Inflatable Flamingo",
+        "298f1645",
+        "cc6427bc",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "ce2b3393",
+      "values": [
+        "MTL Pumper",
+        "04d370a8",
+        "ce2b3393",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "ccda9645",
+      "values": [
+        "Vapid Stanier G2 Taxi",
+        "2429a411",
+        "ccda9645",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "a976680f",
+      "values": [
+        "Hauners P-996 LAZER",
+        "9cd9ebef",
+        "a976680f",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "869e9aa8",
+      "values": [
+        "HVY Bulldozer",
+        "474db6d9",
+        "869e9aa8",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "71d02e27",
+      "values": [
+        "Lapwing Mallard",
+        "26404ec9",
+        "71d02e27",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "5d5dc42e",
+      "values": [
+        "Brimstone Golfer",
+        "e13de1d8",
+        "5d5dc42e",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "fbd6b7fe",
+      "values": [
+        "Hauners Rhino Tank",
+        "6a5de5c5",
+        "fbd6b7fe",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "LEFT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "d67c8051",
+      "values": [
+        "Maibatsu Sanchez",
+        "a7ad0fda",
+        "d67c8051",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "6ca2e622",
+      "values": [
+        "Nagasaki Sea Sparrow",
+        "c6d9590b",
+        "6ca2e622",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "c2737d73",
+      "values": [
+        "Speeder 700 GT",
+        "bb1b89c4",
+        "c2737d73",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "e9902a97",
+      "values": [
+        "Truffade Thrax",
+        "0e0ac767",
+        "e9902a97",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "9896d0e2",
+      "values": [
+        "Western Zombie Bobber",
+        "2f1e4968",
+        "9896d0e2",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "d7c77713",
+      "values": [
+        "Move Time Forward",
+        "e117791c",
+        "d7c77713",
+        [
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "6ae016a0",
+      "values": [
+        "Pause Time of Day",
+        "d5998d92",
+        "6ae016a0",
+        [
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "676be3fa",
+      "values": [
+        "Cycle Weather",
+        "9b194b6f",
+        "676be3fa",
+        [
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "95f34935",
+      "values": [
+        "Golden Hour",
+        "d32171b5",
+        "95f34935",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "c77c2c46",
+      "values": [
+        "Powdered Sugar",
+        "a43f93f2",
+        "c77c2c46",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "b0f97f25",
+      "values": [
+        "Pinhole",
+        "b5fe376f",
+        "b0f97f25",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "9f3bdbaa",
+      "values": [
+        "Neon Jungle",
+        "7ec5c8ff",
+        "9f3bdbaa",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "8194a05c",
+      "values": [
+        "Yesteryear",
+        "90676c42",
+        "8194a05c",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "7f9c9c6c",
+      "values": [
+        "Cataclysm",
+        "5b080184",
+        "7f9c9c6c",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "6683ea3b",
+      "values": [
+        "Videotape",
+        "6cd2a519",
+        "6683ea3b",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "5428c585",
+      "values": [
+        "Dark Mirror",
+        "8053cbf3",
+        "5428c585",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "1bb8d4be",
+      "values": [
+        "Migraine",
+        "91e96f1e",
+        "1bb8d4be",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "38d30eda",
+      "values": [
+        "Dollhouse",
+        "5b9e0288",
+        "38d30eda",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "54a75aa0",
+      "values": [
+        "Bubblegum",
+        "bb75eddf",
+        "54a75aa0",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "5ae6671e",
+      "values": [
+        "Fast Forward",
+        "a8d04890",
+        "5ae6671e",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "303291b7",
+      "values": [
+        "Fisheye",
+        "bb7eeded",
+        "303291b7",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "4664be1b",
+      "values": [
+        "Faded Glory",
+        "853f816f",
+        "4664be1b",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "fe29adb2",
+      "values": [
+        "Pixel Art",
+        "980126f2",
+        "fe29adb2",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "0bfc4957",
+      "values": [
+        "Hellscape",
+        "f1bbda66",
+        "0bfc4957",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "LEFT"
+        ]
+      ]
+    }
+  ],
+  "BY_UNLOCK": [
+    {
+      "key": "7f287fc1",
+      "values": [
+        "$250,000",
+        "7f287fc1",
+        "93c167e8",
+        [
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "LEFT",
+          "DOWN",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "1dbf68a3",
+      "values": [
+        "Drunk",
+        "1dbf68a3",
+        "731194da",
+        [
+          "UP",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "UP",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "008ed056",
+      "values": [
+        "Raise Heat Level",
+        "008ed056",
+        "eb403ceb",
+        [
+          "LEFT",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "b4d6e48e",
+      "values": [
+        "Raise Wanted Level",
+        "b4d6e48e",
+        "6ea8045f",
+        [
+          "LEFT",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "5469bc9c",
+      "values": [
+        "Super Jump",
+        "5469bc9c",
+        "0c7d4ae2",
+        [
+          "DOWN",
+          "UP",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "c8ebd173",
+      "values": [
+        "Unlimited Focus",
+        "c8ebd173",
+        "1c461386",
+        [
+          "DOWN",
+          "UP",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "DOWN",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "19129ec4",
+      "values": [
+        "No Fall Damage",
+        "19129ec4",
+        "91a70a6b",
+        [
+          "DOWN",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "469e81ec",
+      "values": [
+        "Parachute",
+        "469e81ec",
+        "e29bc6d2",
+        [
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "aa4633e9",
+      "values": [
+        "Body Armor",
+        "aa4633e9",
+        "33ac72c7",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "UP",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "d0a22d4c",
+      "values": [
+        "Repair Vehicle",
+        "d0a22d4c",
+        "9a79a2b4",
+        [
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "RIGHT",
+          "RIGHT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "fde0f9ee",
+      "values": [
+        "Unlimited Nitrous",
+        "fde0f9ee",
+        "25f5ca4f",
+        [
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "RIGHT",
+          "DOWN",
+          "RIGHT",
+          "RIGHT",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "9dee5781",
+      "values": [
+        "Max Ammo",
+        "9dee5781",
+        "69ea7515",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "UP",
+          "DOWN",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "3adb11e6",
+      "values": [
+        "Infinite Ammo",
+        "3adb11e6",
+        "ab40ebc9",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "813bb5b8",
+      "values": [
+        "No Reload",
+        "813bb5b8",
+        "45114a22",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN",
+          "DOWN",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "6f326b08",
+      "values": [
+        "All Explosive Weapons",
+        "6f326b08",
+        "e7fb8d9d",
+        [
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "65f55e03",
+      "values": [
+        "Incendiary Ammo",
+        "65f55e03",
+        "b47e7a74",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "92817186",
+      "values": [
+        "Exploding Bottles",
+        "92817186",
+        "3ad12871",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "64957d65",
+      "values": [
+        "Explosive Shotgun",
+        "64957d65",
+        "4d256389",
+        [
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "f57f51bf",
+      "values": [
+        "Hauners H-AT",
+        "f57f51bf",
+        "2185857e",
+        [
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "6c8e9cd4",
+      "values": [
+        "Attack Force",
+        "6c8e9cd4",
+        "7251a43b",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "56bb6e7c",
+      "values": [
+        "Exploding Balls",
+        "56bb6e7c",
+        "357874b7",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "1e0527b4",
+      "values": [
+        "Vehicle Force",
+        "1e0527b4",
+        "9b29a915",
+        [
+          "DOWN",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "8d026b8a",
+      "values": [
+        "Interstate Ambulance",
+        "8d026b8a",
+        "03ace5ed",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "139e9b12",
+      "values": [
+        "Airboat 09",
+        "139e9b12",
+        "f01756a3",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "b92c5887",
+      "values": [
+        "Bravado Banshee",
+        "b92c5887",
+        "d40c07aa",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "f0623e2a",
+      "values": [
+        "Tuff BMX",
+        "f0623e2a",
+        "69d73f42",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "2891bfcc",
+      "values": [
+        "Maibatsu Boomazoom",
+        "2891bfcc",
+        "fb6c7959",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "afbb1143",
+      "values": [
+        "Nagasaki Carbon RS",
+        "afbb1143",
+        "73049a44",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "17f89863",
+      "values": [
+        "'65 Vapid Dominator",
+        "17f89863",
+        "95e3faca",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "LEFT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "d6b40416",
+      "values": [
+        "Progen Emerus",
+        "d6b40416",
+        "81b4c218",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "298f1645",
+      "values": [
+        "Inflatable Flamingo",
+        "298f1645",
+        "cc6427bc",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "04d370a8",
+      "values": [
+        "MTL Pumper",
+        "04d370a8",
+        "ce2b3393",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "2429a411",
+      "values": [
+        "Vapid Stanier G2 Taxi",
+        "2429a411",
+        "ccda9645",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "9cd9ebef",
+      "values": [
+        "Hauners P-996 LAZER",
+        "9cd9ebef",
+        "a976680f",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "474db6d9",
+      "values": [
+        "HVY Bulldozer",
+        "474db6d9",
+        "869e9aa8",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "RIGHT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "26404ec9",
+      "values": [
+        "Lapwing Mallard",
+        "26404ec9",
+        "71d02e27",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "e13de1d8",
+      "values": [
+        "Brimstone Golfer",
+        "e13de1d8",
+        "5d5dc42e",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "6a5de5c5",
+      "values": [
+        "Hauners Rhino Tank",
+        "6a5de5c5",
+        "fbd6b7fe",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "LEFT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "a7ad0fda",
+      "values": [
+        "Maibatsu Sanchez",
+        "a7ad0fda",
+        "d67c8051",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "c6d9590b",
+      "values": [
+        "Nagasaki Sea Sparrow",
+        "c6d9590b",
+        "6ca2e622",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "UP",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "bb1b89c4",
+      "values": [
+        "Speeder 700 GT",
+        "bb1b89c4",
+        "c2737d73",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "DOWN",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "0e0ac767",
+      "values": [
+        "Truffade Thrax",
+        "0e0ac767",
+        "e9902a97",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "2f1e4968",
+      "values": [
+        "Western Zombie Bobber",
+        "2f1e4968",
+        "9896d0e2",
+        [
+          "LEFT",
+          "UP",
+          "RIGHT",
+          "DOWN",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "e117791c",
+      "values": [
+        "Move Time Forward",
+        "e117791c",
+        "d7c77713",
+        [
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "d5998d92",
+      "values": [
+        "Pause Time of Day",
+        "d5998d92",
+        "6ae016a0",
+        [
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "9b194b6f",
+      "values": [
+        "Cycle Weather",
+        "9b194b6f",
+        "676be3fa",
+        [
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "DOWN",
+          "RIGHT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "d32171b5",
+      "values": [
+        "Golden Hour",
+        "d32171b5",
+        "95f34935",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "a43f93f2",
+      "values": [
+        "Powdered Sugar",
+        "a43f93f2",
+        "c77c2c46",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "b5fe376f",
+      "values": [
+        "Pinhole",
+        "b5fe376f",
+        "b0f97f25",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "7ec5c8ff",
+      "values": [
+        "Neon Jungle",
+        "7ec5c8ff",
+        "9f3bdbaa",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "UP",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "90676c42",
+      "values": [
+        "Yesteryear",
+        "90676c42",
+        "8194a05c",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "5b080184",
+      "values": [
+        "Cataclysm",
+        "5b080184",
+        "7f9c9c6c",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "6cd2a519",
+      "values": [
+        "Videotape",
+        "6cd2a519",
+        "6683ea3b",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "8053cbf3",
+      "values": [
+        "Dark Mirror",
+        "8053cbf3",
+        "5428c585",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "RIGHT",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "91e96f1e",
+      "values": [
+        "Migraine",
+        "91e96f1e",
+        "1bb8d4be",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "5b9e0288",
+      "values": [
+        "Dollhouse",
+        "5b9e0288",
+        "38d30eda",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "bb75eddf",
+      "values": [
+        "Bubblegum",
+        "bb75eddf",
+        "54a75aa0",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "a8d04890",
+      "values": [
+        "Fast Forward",
+        "a8d04890",
+        "5ae6671e",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "DOWN",
+          "LEFT"
+        ]
+      ]
+    },
+    {
+      "key": "bb7eeded",
+      "values": [
+        "Fisheye",
+        "bb7eeded",
+        "303291b7",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "UP"
+        ]
+      ]
+    },
+    {
+      "key": "853f816f",
+      "values": [
+        "Faded Glory",
+        "853f816f",
+        "4664be1b",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "RIGHT"
+        ]
+      ]
+    },
+    {
+      "key": "980126f2",
+      "values": [
+        "Pixel Art",
+        "980126f2",
+        "fe29adb2",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "DOWN"
+        ]
+      ]
+    },
+    {
+      "key": "f1bbda66",
+      "values": [
+        "Hellscape",
+        "f1bbda66",
+        "0bfc4957",
+        [
+          "DOWN",
+          "DOWN",
+          "UP",
+          "RIGHT",
+          "RIGHT",
+          "UP",
+          "LEFT",
+          "LEFT",
+          "LEFT",
+          "LEFT"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "engine/storyhair.py REASONS",
+  "count": 7,
+  "data": [
+    "entry_missing",
+    "entry_twice",
+    "records_layout",
+    "record_layout",
+    "kit_layout",
+    "two_styles",
+    "two_colours"
+  ]
+}

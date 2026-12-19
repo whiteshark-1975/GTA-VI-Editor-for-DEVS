@@ -1,0 +1,26 @@
+{
+  "source": "engine/savedit.py STUNT_COUNTIES",
+  "count": 2,
+  "data": {
+    "stuntjumps": [
+      "stuntjump",
+      {
+        "vicedale": 55,
+        "mariana": 17,
+        "leonard": 13,
+        "lummox": 16,
+        "kelly": 29
+      }
+    ],
+    "underthebridge": [
+      "underthebridge",
+      {
+        "vicedale": 67,
+        "mariana": 35,
+        "leonard": 32,
+        "lummox": 17,
+        "kelly": 51
+      }
+    ]
+  }
+}

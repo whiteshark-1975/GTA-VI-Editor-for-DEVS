@@ -1,0 +1,37 @@
+{
+  "run": "R2",
+  "test_sha256": "a165b2485731062a941a52fca4a959d6767b821d94dcecdf7478c2062f3bddcd",
+  "scan_ids_by_group": {
+    "1": "0xb7397fd6",
+    "2": "0xe2559381",
+    "3": "0x41a0d346",
+    "4": "0x30e5b788",
+    "5": "0x991588d6",
+    "6": "0x90557d4a",
+    "7": "0xb2f543a5",
+    "8": "0x1e988e3e",
+    "9": "0xece5abf9",
+    "10": "0x553284be",
+    "11": "0x01a63ff1",
+    "12": "0x0edbe920",
+    "13": "0x5de48844",
+    "14": "0x02a2c542"
+  },
+  "tracker_matches": {
+    "0xe2559381": "Unidentified Building",
+    "0xece5abf9": "Kalaga Lookout",
+    "0x02a2c542": "Wild Hog Point Radar Base",
+    "0xb7397fd6": "Hovercraft Crash",
+    "0x41a0d346": "Camp Moonflower",
+    "0x991588d6": "Christmas House",
+    "0x553284be": "C0-B8 Engine",
+    "0x01a63ff1": "Vibrant Pond",
+    "0x0edbe920": "Selkie Hole",
+    "0x30e5b788": "Vice Museum of Art Sculpture"
+  },
+  "review": [
+    "Deserted Home"
+  ],
+  "underwater_count": 2,
+  "no_flusher_count": 1
+}

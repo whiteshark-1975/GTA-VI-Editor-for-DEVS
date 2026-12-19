@@ -1,0 +1,10 @@
+{
+  "module": "removeclothes",
+  "feature": "removeClothing",
+  "consts": {
+    "FEATURE": "removeClothing",
+    "KEPT_WHY": {
+      "count": 4
+    }
+  }
+}

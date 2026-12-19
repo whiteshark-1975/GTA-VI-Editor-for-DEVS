@@ -1,0 +1,66 @@
+{
+  "source": "engine/moddedlooks.py COMBOS",
+  "count": 12,
+  "data": {
+    "gloves_jason": {
+      "evidence": "ps5",
+      "blocked": true,
+      "note": "Gloves on Jason: his wardrobe has no gloves page, but a PS5 kept these gloves in a saved outfit."
+    },
+    "costume_mask": {
+      "evidence": "ps5",
+      "blocked": true,
+      "note": "The black surgical mask is a costume piece the wardrobe never offers. A PS5 showed it in a saved outfit."
+    },
+    "tucked": {
+      "evidence": "ps5",
+      "blocked": true,
+      "note": "The top is tucked in, a way of wearing it a PS5 showed in a saved outfit."
+    },
+    "costume_mix": {
+      "evidence": "ps5",
+      "blocked": true,
+      "note": "Costume pieces from different game outfits. A mix like this worked on Jason on a PS5, and a Lucia mix was hidden once."
+    },
+    "costume_plus": {
+      "evidence": "ps5",
+      "blocked": true,
+      "note": "A whole game outfit with pieces added. A player wore one like this on a PS5 (pyjamas with a belt and gloves)."
+    },
+    "costume_piece": {
+      "evidence": "untested",
+      "blocked": true,
+      "note": "A costume piece away from its game outfit. The game may hide the whole outfit or drop the piece."
+    },
+    "mask_helmet": {
+      "evidence": "untested",
+      "blocked": true,
+      "note": "A mask under a helmet. Not tested on a PS5 yet: the game may hide the outfit."
+    },
+    "mask_hat": {
+      "evidence": "untested",
+      "blocked": true,
+      "note": "A mask with a hat. Not tested on a PS5 yet: the game may hide the outfit."
+    },
+    "hood_hat": {
+      "evidence": "game",
+      "blocked": true,
+      "note": "Hood up with a hat. One of the game’s own looks does this; not tested on a PS5 yet."
+    },
+    "try_on": {
+      "evidence": "untested",
+      "blocked": true,
+      "note": "Pieces only other characters wear in the game, tried on. The game may drop them or hide the outfit."
+    },
+    "mascot_head": {
+      "evidence": "ps5",
+      "blocked": true,
+      "note": "A mascot head came off for a player even when the outfit was worn from a car trunk."
+    },
+    "orange_head": {
+      "evidence": "untested",
+      "blocked": true,
+      "note": "Jason’s Mascot outfit with the orange head. The head showed on an Xbox; this mix is not tested yet."
+    }
+  }
+}

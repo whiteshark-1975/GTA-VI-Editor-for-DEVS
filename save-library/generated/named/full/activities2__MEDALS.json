@@ -1,0 +1,11 @@
+{
+  "source": "engine/activities2.py MEDALS",
+  "count": 5,
+  "data": [
+    "none",
+    "passed",
+    "bronze",
+    "silver",
+    "gold"
+  ]
+}

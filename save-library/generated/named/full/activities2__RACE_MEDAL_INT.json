@@ -1,0 +1,14 @@
+{
+  "source": "engine/activities2.py RACE_MEDAL_INT",
+  "count": 8,
+  "data": {
+    "5f1c728d": 3895704122,
+    "9caae678": 3777629490,
+    "gellhornracewayambienttimetrial": 2092512611,
+    "gellhornracewaydragstrip": 3276196313,
+    "mudclubairtime": 3278611526,
+    "mudclubhillclimb": 2953331813,
+    "mudclubswamprun": 326430643,
+    "mudclubdragstrip": 1798081957
+  }
+}

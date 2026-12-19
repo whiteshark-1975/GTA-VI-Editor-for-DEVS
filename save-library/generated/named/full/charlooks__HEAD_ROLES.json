@@ -1,0 +1,8 @@
+{
+  "source": "engine/charlooks.py HEAD_ROLES",
+  "count": 2,
+  "data": [
+    "head",
+    "eyes"
+  ]
+}

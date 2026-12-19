@@ -1,0 +1,914 @@
+{
+  "source": "engine/barberdata.py STYLES",
+  "count": 2,
+  "data": {
+    "lucia": [
+      [
+        "04978c49",
+        "Long Straight Ponytail"
+      ],
+      [
+        "254bc70b",
+        "High Bun & MyMy Clip"
+      ],
+      [
+        "27cb6724",
+        "Floral Bun & Wavy Framing"
+      ],
+      [
+        "4c940760",
+        "Straight High Ponytail"
+      ],
+      [
+        "61adddbe",
+        "Rose High Twin Buns"
+      ],
+      [
+        "69d7cbbd",
+        "Black Ear Web Buzz Cut"
+      ],
+      [
+        "89a8d826",
+        "Voluminous Curly Lob"
+      ],
+      [
+        "9121fb18",
+        "Wavy Topknot"
+      ],
+      [
+        "a6beb8f3",
+        "Wavy Ponytail"
+      ],
+      [
+        "acbf2958",
+        "Pixie Cut"
+      ],
+      [
+        "bd5de29f",
+        "Spiky Bun & Framing"
+      ],
+      [
+        "bf6ff707",
+        "Sleek Bun"
+      ],
+      [
+        "cdb118a2",
+        "Lilac-Brown 90s Beachy Waves"
+      ],
+      [
+        "deea2f5c",
+        "Straight Bob"
+      ],
+      [
+        "e5b081a3",
+        "Straight Classic"
+      ],
+      [
+        "e8cb50f5",
+        "Braided Cornrows"
+      ],
+      [
+        "f37f3a4b",
+        "Short Straight Ponytail"
+      ],
+      [
+        "0532d9d4",
+        "Wavy High Ponytail & Braids"
+      ],
+      [
+        "29bd2a5f",
+        "Taupe"
+      ],
+      [
+        "3bfaceda",
+        "Cedar"
+      ],
+      [
+        "75e3010b",
+        "High Loose Bun & Wavy Framing"
+      ],
+      [
+        "79c707cf",
+        "Loose Bun & Stray Curls"
+      ],
+      [
+        "a67523e5",
+        "Black"
+      ],
+      [
+        "b213371a",
+        "Shoulder Length Wavy Side Part"
+      ],
+      [
+        "b82fe78d",
+        "Curly High Bun & Center Part"
+      ],
+      [
+        "c803c0b1",
+        "Long High-Volume Center Part"
+      ],
+      [
+        "e69792b9",
+        "Straight Side Ponytail & Clip"
+      ],
+      [
+        "4c3b26b0",
+        "Clasped Bun & Wavy Bangs"
+      ],
+      [
+        "59a05b59",
+        "Straight Middle Part Clipped"
+      ],
+      [
+        "ae3555cf",
+        "Cecilia Chop"
+      ],
+      [
+        "cad7df59",
+        "Side Part Curly Bob"
+      ],
+      [
+        "e2fdc745",
+        "High Top Knot & Bangs"
+      ],
+      [
+        "f1cc5e21",
+        "Straight Lob"
+      ],
+      [
+        "f83d3604",
+        "Straight Side Ponytail & Pin"
+      ],
+      [
+        "08fe0e70",
+        "Leopard Print"
+      ],
+      [
+        "1e259c1d",
+        "Black Paisley"
+      ],
+      [
+        "304fc071",
+        "Leopard Print"
+      ],
+      [
+        "33c163f6",
+        "Black Paisley"
+      ],
+      [
+        "41dd638c",
+        "Adorn Print"
+      ],
+      [
+        "8092d98e",
+        "Goddess Box Braids"
+      ],
+      [
+        "88eb8e49",
+        "Adorn Print"
+      ],
+      [
+        "b85b7b98",
+        "Long Curly Ponytail"
+      ],
+      [
+        "c0c178e0",
+        "Long Braided Cornrows"
+      ],
+      [
+        "cfaef1ba",
+        "Thick Cornrows & Low Bun"
+      ],
+      [
+        "fe4ada00",
+        "High Top Ponytail & Baby Hair"
+      ],
+      [
+        "32e4d122",
+        "Short Ponytail & Bangs"
+      ],
+      [
+        "655ef880",
+        "Long Bangs Pixie Cut"
+      ],
+      [
+        "e2796878",
+        "Wavy Pixie Cut"
+      ],
+      [
+        "f627ee5c",
+        "Shoulder Length Swept Back"
+      ],
+      [
+        "0a04cd26",
+        "Flicked Bob & Top Braids"
+      ],
+      [
+        "1b4dbfc8",
+        "Long Wavy Side Part"
+      ],
+      [
+        "8bfe8fc2",
+        "French Braid Updo"
+      ],
+      [
+        "cc198669",
+        "High Ponytail & Loose Strands"
+      ],
+      [
+        "eac54d48",
+        "Tousled Lob & Bangs"
+      ],
+      [
+        "f2dd4d8d",
+        "Messy Ponytail & Bangs"
+      ],
+      [
+        "36daeace",
+        "Top Knot & Twist Framing"
+      ],
+      [
+        "8513909b",
+        "Cream Paisley"
+      ],
+      [
+        "866e9471",
+        "Sage Paisley"
+      ],
+      [
+        "935c3e48",
+        "Beachy Waves"
+      ],
+      [
+        "96d13416",
+        "Blue Dotty"
+      ],
+      [
+        "fbe074e4",
+        "90s Beachy Waves"
+      ],
+      [
+        "fdc422d2",
+        "Long Wavy & Side Braids"
+      ],
+      [
+        "db36e947",
+        "Curly Pixie Cut"
+      ],
+      [
+        "df486839",
+        "Wavy Side Part & Black Pin"
+      ],
+      [
+        "59a58b7f",
+        "Long Wavy & Loose Bun"
+      ],
+      [
+        "1435edb4",
+        "Undercut Pixie Cut"
+      ],
+      [
+        "5063c02a",
+        "Choppy Mullet"
+      ],
+      [
+        "9321322f",
+        "Short Undercut High Ponytail"
+      ],
+      [
+        "e177ac06",
+        "Shaggy Ear Tuck"
+      ],
+      [
+        "fc0bf729",
+        "Shoulder Length Textured Bob"
+      ],
+      [
+        "8f1ea0da",
+        "Spiky Twin Buns"
+      ],
+      [
+        "8fa094ef",
+        "Spiky Bun"
+      ],
+      [
+        "bf9d1d54",
+        "Long Straight & Loose Bun"
+      ],
+      [
+        "0c517518",
+        "Wavy High Ponytail"
+      ],
+      [
+        "990817b3",
+        "Voluminous Curls"
+      ],
+      [
+        "d037834b",
+        "Long Wavy & Choppy Bangs"
+      ],
+      [
+        "d5dc5561",
+        "Wavy Side Part & Gold Pin"
+      ],
+      [
+        "07f3877b",
+        "Bun & Asymmetrical Side Fringe"
+      ],
+      [
+        "dd5b5249",
+        "High Pinned Bun & Wavy Framing"
+      ],
+      [
+        "fa00b62e",
+        "Bun & Forehead Curl"
+      ],
+      [
+        "bd0ee48c",
+        "Dutch Braids"
+      ],
+      [
+        "090ccd62",
+        "Sleek Braided Cornrows"
+      ],
+      [
+        "1d013211",
+        "Buzz Cut"
+      ],
+      [
+        "2f59d6c2",
+        "Blonde Leopard Buzz Cut"
+      ],
+      [
+        "419ffb4e",
+        "Two Hearts Buzz Cut"
+      ],
+      [
+        "57dca7c7",
+        "Pink Tiger Buzz Cut"
+      ],
+      [
+        "78a96960",
+        "Cheetah Hearts Buzz Cut"
+      ],
+      [
+        "877ba630",
+        "Dutch Braid Cornrows"
+      ],
+      [
+        "947d308e",
+        "Cream Paisley"
+      ],
+      [
+        "9ab945d0",
+        "Undercut Curly Bob"
+      ],
+      [
+        "c03607ff",
+        "Leopard Print"
+      ],
+      [
+        "cd6ea270",
+        "Cherry Hearts"
+      ],
+      [
+        "d3ec9fe9",
+        "Bleached Flames Buzz Cut"
+      ],
+      [
+        "d5ce1398",
+        "Short Slick Back"
+      ],
+      [
+        "0099fbbc",
+        "Platinum-Pink Ombré Straight Lob"
+      ],
+      [
+        "96aa2f0d",
+        "High Top Knot"
+      ]
+    ],
+    "jason": [
+      [
+        "1a89f2ea",
+        "Wavy Slick Back"
+      ],
+      [
+        "1db87671",
+        "Buzz Cut"
+      ],
+      [
+        "30d31103",
+        "Platinum Undercut Mullet"
+      ],
+      [
+        "317da28b",
+        "Rose Buzz Cut"
+      ],
+      [
+        "4c4ecae2",
+        "Layered Flow"
+      ],
+      [
+        "55ea8b7b",
+        "Red Braided Cornrows Top Knot"
+      ],
+      [
+        "5ff9f58b",
+        "Green & Red Shards Buzz Cut"
+      ],
+      [
+        "6324c736",
+        "Caesar Cut"
+      ],
+      [
+        "684bd597",
+        "Blonde-Brown Side Part Curtains"
+      ],
+      [
+        "6a8a0aab",
+        "Rainbow Leopard Buzz Cut"
+      ],
+      [
+        "89d3bd7c",
+        "Straight Side Part"
+      ],
+      [
+        "8b49eecc",
+        "Light Blonde Wavy Spikes"
+      ],
+      [
+        "ae3d0233",
+        "Messy Fringe Side Swept"
+      ],
+      [
+        "c25487c9",
+        "Straight Quiff"
+      ],
+      [
+        "c81a2fcb",
+        "Long Slick Back"
+      ],
+      [
+        "cc9f8ab2",
+        "Crew Cut"
+      ],
+      [
+        "e2e1e38b",
+        "Shaggy Side Fringe"
+      ],
+      [
+        "3cf07332",
+        "Backswept Spiky"
+      ],
+      [
+        "5042810f",
+        "Textured Caesar Cut"
+      ],
+      [
+        "963f2722",
+        "Flowing Off-Center Part"
+      ],
+      [
+        "9a08ddde",
+        "Crew Cut & Light Spikes"
+      ],
+      [
+        "ab945cbe",
+        "Undercut Top Knot"
+      ],
+      [
+        "ae893a57",
+        "Short Slick Back"
+      ],
+      [
+        "c8c8b6d7",
+        "Straight Rear Knot"
+      ],
+      [
+        "dbf7cd16",
+        "Front Swept Textured Faux Hawk"
+      ],
+      [
+        "2800ef5a",
+        "Tousled Quiff"
+      ],
+      [
+        "43376406",
+        "Close Sides Tousled Quiff"
+      ],
+      [
+        "4bccdd45",
+        "Long Straightened"
+      ],
+      [
+        "755eaf1b",
+        "High Fade Side Swept"
+      ],
+      [
+        "d6b0b4d1",
+        "Mid Length Wavy Ear Tuck"
+      ],
+      [
+        "6dece159",
+        "Flat Top"
+      ],
+      [
+        "7d4f9f5e",
+        "Faux Hawk"
+      ],
+      [
+        "a0fb660a",
+        "Skin Fade Buzz Cut"
+      ],
+      [
+        "d4d9b2d2",
+        "Mid Fade Mohawk"
+      ],
+      [
+        "43404776",
+        "Shaggy Mullet"
+      ],
+      [
+        "73dc9fb7",
+        "Mullet Faux Hawk"
+      ],
+      [
+        "8efb448a",
+        "Backswept Mullet"
+      ],
+      [
+        "99f3dad5",
+        "Shaggy Rock Star"
+      ],
+      [
+        "b54c9127",
+        "90s Preppy"
+      ],
+      [
+        "db488b59",
+        "Textured Spiky"
+      ],
+      [
+        "e77f53fc",
+        "Side Part Curtains"
+      ],
+      [
+        "211ec1b3",
+        "Wavy Mullet"
+      ],
+      [
+        "448d8e9b",
+        "Intense Platinum Flat Top"
+      ],
+      [
+        "49424d94",
+        "Scalp Web Buzz Cut"
+      ],
+      [
+        "5b6e6ff1",
+        "Undercut Slick Back"
+      ],
+      [
+        "7c47ae26",
+        "Bleached Flames Buzz Cut"
+      ],
+      [
+        "99b2e8fc",
+        "Platinum Surgical Line Buzz Cut"
+      ],
+      [
+        "cce8414e",
+        "Induction Cut"
+      ],
+      [
+        "e6a55669",
+        "Black Web Fade & Mohawk"
+      ],
+      [
+        "ebf192e4",
+        "Ear Web Buzz Cut"
+      ],
+      [
+        "4fdcecf8",
+        "Wavy Center Part"
+      ],
+      [
+        "6d1ee72f",
+        "Braided Cornrows"
+      ],
+      [
+        "8f309024",
+        "Tousled Caesar Cut"
+      ],
+      [
+        "b5c4cb2a",
+        "Braided Cornrows Top Knot"
+      ],
+      [
+        "c3b55dbd",
+        "Spiky Fringe Flick"
+      ],
+      [
+        "d86ed7cb",
+        "Textured Bed Head"
+      ],
+      [
+        "07ac3411",
+        "Platinum Twin Line Faux Hawk"
+      ],
+      [
+        "19d15847",
+        "Pink & Blonde Mosaic Faux Hawk"
+      ],
+      [
+        "1fd12783",
+        "Flat Top Mullet"
+      ],
+      [
+        "29c6bda7",
+        "Black-Blonde Ombré Web Skullet"
+      ],
+      [
+        "34540d68",
+        "Jackals Faux Hawk"
+      ],
+      [
+        "3b76e107",
+        "Skullet"
+      ],
+      [
+        "3f0a22d4",
+        "Bleached Cobra Faux Hawk"
+      ],
+      [
+        "597b4e72",
+        "Bleached Mid Length Slick Back"
+      ],
+      [
+        "6291e9e3",
+        "Red Angular Design Faux Hawk"
+      ],
+      [
+        "63b962ee",
+        "Mid Length Slick Back"
+      ],
+      [
+        "685f13e9",
+        "Bleached Geo Diamond Faux Hawk"
+      ],
+      [
+        "90c24643",
+        "Zig Zag Faux Hawk"
+      ],
+      [
+        "9a1ff76a",
+        "Black Parallel Bars Faux Hawk"
+      ],
+      [
+        "ab8f7bdd",
+        "Black Web Faux Hawk"
+      ],
+      [
+        "c095a5d1",
+        "Blue Shooting Star Faux Hawk"
+      ],
+      [
+        "d7c5362a",
+        "Surf Center Part"
+      ],
+      [
+        "0666cda6",
+        "Graffiti Buzz Cut"
+      ],
+      [
+        "16c26e5d",
+        "X Design Buzz Cut"
+      ],
+      [
+        "1df8fc92",
+        "Sessanta Nove Buzz Cut"
+      ],
+      [
+        "2ee74408",
+        "Cornrows Fade"
+      ],
+      [
+        "450d4aca",
+        "Cobra Buzz Cut"
+      ],
+      [
+        "4fb4048f",
+        "Skinny Box Braids"
+      ],
+      [
+        "e8159104",
+        "Sharp Line Design Buzz Cut"
+      ],
+      [
+        "a21a9b35",
+        "Slick Back Ear Tuck"
+      ],
+      [
+        "aef8b93e",
+        "Short Undercut Pompadour"
+      ],
+      [
+        "0776d216",
+        "Two-Tone Faux Hawk"
+      ],
+      [
+        "0ad3d798",
+        "Aqua Blue Twinkle Buzz Cut"
+      ],
+      [
+        "25c88d91",
+        "Rainbow Kitsch Buzz Cut"
+      ],
+      [
+        "30e2175c",
+        "Red Tiger Buzz Cut"
+      ],
+      [
+        "4471cc0f",
+        "White Dotted Faux Hawk"
+      ],
+      [
+        "4dc45c70",
+        "Subtle Stripes Buzz Cut"
+      ],
+      [
+        "52aa6880",
+        "Pink Beams Faux Hawk"
+      ],
+      [
+        "5437de07",
+        "Fluoro Web Buzz Cut"
+      ],
+      [
+        "5b0c7950",
+        "Warm Platinum Mosaic Faux Hawk"
+      ],
+      [
+        "8bb23c23",
+        "Diamond Faux Hawk"
+      ],
+      [
+        "8fedd572",
+        "Platinum Flames Buzz Cut"
+      ],
+      [
+        "a4c2048e",
+        "Blue Snakeskin Buzz Cut"
+      ],
+      [
+        "a5b50d5c",
+        "Zebra Stripes Buzz Cut"
+      ],
+      [
+        "a5e30dc0",
+        "Inverted Flames Buzz Cut"
+      ],
+      [
+        "c128c443",
+        "Blue Stars Buzz Cut"
+      ],
+      [
+        "cf1d6034",
+        "Jackals Buzz Cut"
+      ],
+      [
+        "cf536098",
+        "Yellow Leopard Buzz Cut"
+      ],
+      [
+        "d710692a",
+        "Hot Rod Flames Buzz Cut"
+      ],
+      [
+        "d8c4d7b9",
+        "Shaved Close Mohawk"
+      ],
+      [
+        "edf796f8",
+        "Geometric Buzz Cut"
+      ],
+      [
+        "fc9ebb2e",
+        "Rainbow Sessanta Nove Buzz Cut"
+      ],
+      [
+        "02a9c05c",
+        "Small Nick Buzz Cut"
+      ],
+      [
+        "2049fb9c",
+        "Surgical Line Buzz Cut"
+      ],
+      [
+        "481ccfc9",
+        "Snakeskin Buzz Cut"
+      ],
+      [
+        "a0803a27",
+        "French Crop"
+      ],
+      [
+        "c973cdf1",
+        "Single Heart Buzz Cut"
+      ],
+      [
+        "fbbf3287",
+        "Angular Lines Buzz Cut"
+      ],
+      [
+        "08b64701",
+        "Orange & Yellow Tiger Buzz Cut"
+      ],
+      [
+        "3a9d2ad2",
+        "Neon Yellow Web Buzz Cut"
+      ],
+      [
+        "98834a42",
+        "Beachy Waves"
+      ],
+      [
+        "b3d8a9a3",
+        "Blonde Leopard Buzz Cut"
+      ],
+      [
+        "e1040419",
+        "Green Scorpion Faux Hawk"
+      ],
+      [
+        "e13b8318",
+        "Neon Pink Brain Buzz Cut"
+      ],
+      [
+        "f002201b",
+        "Messy Mullet"
+      ],
+      [
+        "1037c777",
+        "Beaded Cornrows Fade"
+      ],
+      [
+        "a16f66bc",
+        "Tied Box Braids"
+      ],
+      [
+        "ff092f84",
+        "Zigzag Cornrows"
+      ],
+      [
+        "24100908",
+        "Line Design Buzz Cut"
+      ],
+      [
+        "282b1106",
+        "Elongated Star Buzz Cut"
+      ],
+      [
+        "28d014d8",
+        "Broken Line Faux Hawk"
+      ],
+      [
+        "3697b067",
+        "Surgical Line Faux Hawk"
+      ],
+      [
+        "4d45ddc3",
+        "Intersected Line Faux Hawk"
+      ],
+      [
+        "56d3ee57",
+        "Star Dazzle Buzz Cut"
+      ],
+      [
+        "a4058799",
+        "Surgical Line Close Buzz Cut"
+      ],
+      [
+        "e5ac8e82",
+        "Quad Line Faux Hawk"
+      ],
+      [
+        "645aa814",
+        "Long Straight Ear Tuck"
+      ],
+      [
+        "78a8f1d5",
+        "Undercut Side Part Quiff"
+      ],
+      [
+        "c176c4e7",
+        "Flames Buzz Cut"
+      ],
+      [
+        "c3aec1fa",
+        "Long Wavy Ear Tuck"
+      ]
+    ]
+  }
+}

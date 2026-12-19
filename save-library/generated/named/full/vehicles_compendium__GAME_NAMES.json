@@ -1,0 +1,16 @@
+{
+  "source": "engine/vehicles_compendium.py GAME_NAMES",
+  "count": 10,
+  "data": {
+    "airgator": "airboat",
+    "bombora": "s23",
+    "willard": "transient",
+    "digger": "excavator",
+    "mobilityscooter": "mobility",
+    "lurepredator": "l35p",
+    "seashark": "hydroblast",
+    "seaenchantress": "seaenchantr",
+    "dominatorbuggy": "dominatorbu",
+    "supervolito": "svolito"
+  }
+}

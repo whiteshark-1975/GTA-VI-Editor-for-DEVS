@@ -1,0 +1,10 @@
+{
+  "source": "engine/activities2.py ARCADE_UNLOCKS",
+  "count": 4,
+  "data": [
+    "bang_for_your_buck",
+    "survivor",
+    "tenebrae",
+    "time_jackers_rewind"
+  ]
+}

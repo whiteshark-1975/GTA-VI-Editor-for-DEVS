@@ -1,0 +1,8 @@
+{
+  "source": "engine/activities2.py LEVELS",
+  "count": 2,
+  "data": [
+    "full",
+    "counter"
+  ]
+}

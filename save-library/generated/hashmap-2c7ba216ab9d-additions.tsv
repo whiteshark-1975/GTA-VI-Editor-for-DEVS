@@ -1,0 +1,78 @@
+﻿ID	Type	Name	Change
+0x007b0d05	JOAAT32.Scoped.Discovery	basketball_kellycounty	Existing ID
+0x0491d072	Opaque32Candidate.WorldEvents.EventName	pool - tiki touchdown	New ID
+0x0853170d	SlotId32	slotid_vmod_zombieb_base_bike_handlebars	New ID
+0x08957af2	JOAAT32.Scoped.Discovery	basketball_lummoxcounty	Existing ID
+0x0c0fe698	Opaque32Candidate.WorldEvents.EventName	gym - venus beach	New ID
+0x0fa2d7de	SlotId32	slotid_vmod_manchez_base_bike_windshield	New ID
+0x12e8a828	Opaque32Candidate.WorldEvents.EventName	gym - dynamix fitness	New ID
+0x13a6bef2	SlotId32	slotid_vmod_transgressor_base_stickers_windscreen_sunstrip	New ID
+0x243c7ec0	SlotId32	slotid_vmod_manchez_base_bike_handlebars	New ID
+0x2585905d	Opaque32Candidate.WorldEvents.EventName	pool - skeeter's bar	New ID
+0x274d8951	Opaque32Candidate.WorldEvents.EventName	gym - aichi hotel	New ID
+0x2e048d01	SlotId32	slotid_vmod_zombieb_base_bike_mudguard_r	New ID
+0x2e3ebdfe	SlotId32	slotid_vmod_manchez_base_bike_sumpguard	New ID
+0x300c798e	SlotId32	slotid_vmod_sandkingxt_base_stickers_windscreen_sunstrip	New ID
+0x335abc54	Opaque32Candidate.WorldEvents.EventName	pool - zotico's	New ID
+0x3a29ea42	Opaque32Candidate.WorldEvents.EventName	pool - jacob's tavern bar	New ID
+0x3c70b2c1	SlotId32	slotid_vmod_thrax_base_lightmod_neonlight_side	Existing ID
+0x3eeefc1a	Opaque32Candidate.WorldEvents.EventName	gym - zenith at the y hotel	New ID
+0x435f1adb	SlotId32	slotid_vmod_zombieb_base_bike_forks	New ID
+0x452512e7	SlotId32	slotid_vmod_cheetah2_base_lightmod_neonlight_side	New ID
+0x56e40cc9	Opaque32Candidate.WorldEvents.EventName	pool - billionaire penthouse	New ID
+0x5a2590fc	SlotId32	slotid_vmod_manchez_base_bike_handguards	New ID
+0x5de70931	Opaque32Candidate.WorldEvents.EventName	pool - sumerian hotel	New ID
+0x6383cc14	Opaque32Candidate.WorldEvents.EventName	y hotel	New ID
+0x6430cd3d	Opaque32Candidate.WorldEvents.EventName	gym - ajax	New ID
+0x7b5a99b9	SlotId32	slotid_vmod_manchez_base_bike_mudguard_f	New ID
+0x7ef4f73d	SlotId32	slotid_vmod_zombieb_base_wing_mirrors	New ID
+0x85dbe142	Opaque32Candidate.WorldEvents.EventName	gym - penthouse	New ID
+0x863a28d2	Opaque32Candidate.WorldEvents.EventName	pool - sands of time	New ID
+0x8eef40ee	SlotId32	slotid_vmod_manchez_base_bike_mudguard_r	New ID
+0x94500051	Opaque32Candidate.WorldEvents.EventName	pool - kowaachobee	New ID
+0x961ec0d2	SlotId32	slotid_vmod_sandkingxt_base_lightmod_neonlight_front	New ID
+0x99378b14	Opaque32Candidate.WorldEvents.EventName	pool - rusty anchor	New ID
+0x99e6d736	Opaque32Candidate.WorldEvents.EventName	pool - the thirsty wolf	New ID
+0x9ad9072b	Opaque32Candidate.WorldEvents.EventName	pool - delights	New ID
+0x9b26b896	Opaque32Candidate.WorldEvents.EventName	pool - flea market	New ID
+0xa99a4ebb	SlotId32	slotid_vmod_manchez_base_wing_mirrors	New ID
+0xb4aa54ea	SlotId32	slotid_vmod_cheetah2_base_lightmod_neonlight_front	New ID
+0xba2c7be8	Opaque32Candidate.WorldEvents.EventName	pool - isla tropical	New ID
+0xbfa0f220	Opaque32Candidate.WorldEvents.EventName	pool - fleming key	New ID
+0xc4a2ace4	Opaque32Candidate.WorldEvents.EventName	pool - dalton island	New ID
+0xcb0b8318	Opaque32Candidate.WorldEvents.EventName	gym - zenith	New ID
+0xd2405958	SlotId32	slotid_vmod_cheetah2_base_lightmod_neonlight_back	New ID
+0xd5e4d4ae	Opaque32Candidate.WorldEvents.EventName	pool - the white clam	New ID
+0xd6327067	JOAAT32.Scoped.Discovery	basketball_leonardcounty	Existing ID
+0xdcad02df	SlotId32	slotid_vmod_sultan_base_manufacturer_interior_layout_full_mat	New ID
+0xe4278b65	SlotId32	slotid_vmod_sandkingxt_base_lightmod_neonlight_back	New ID
+0xe4546307	SlotId32	slotid_vmod_sandkingxt_base_lightmod_neonlight_side	New ID
+0xe4933b6d	Opaque32Candidate.WorldEvents.EventName	gym - the grand majestic hotel	New ID
+0xea37b664	Opaque32Candidate.WorldEvents.EventName	gym - vice seven condominiums	New ID
+0xfabe383c	SlotId32	slotid_vmod_manchez_base_bike_forks	New ID
+0x274a16e006ecf8b9	Opaque64Candidate.WorldEventContentId	gym - dynamix fitness	New ID
+0x425aba7c89712af6	Opaque64Candidate.WorldEventContentId	pool - sands of time	New ID
+0x5032dd0c1e576d4a	Opaque64Candidate.WorldEventContentId	pool - fleming key	New ID
+0x5a2eefe71a0ba83e	Opaque64Candidate.WorldEventContentId	gym - zenith	New ID
+0x5ca3219c97bc0cf8	Opaque64Candidate.WorldEventContentId	gym - vice seven condominiums	New ID
+0x62bc545b065173c7	Opaque64Candidate.WorldEventContentId	pool - isla tropical	New ID
+0x6522f408e7f46b3f	Opaque64Candidate.WorldEventContentId	pool - skeeter's bar	New ID
+0x6637ccf4f5fa1d28	Opaque64Candidate.WorldEventContentId	pool - flea market	New ID
+0x6c73a1ad4483ca79	Opaque64Candidate.WorldEventContentId	pool - kowaachobee	New ID
+0x6eb0a058cec3fd4b	Opaque64Candidate.WorldEventContentId	gym - penthouse	New ID
+0x730cf04c3c42ef75	Opaque64Candidate.WorldEventContentId	pool - jacob's tavern bar	New ID
+0x763d3765a595eb95	Opaque64Candidate.WorldEventContentId	y hotel	New ID
+0x798c5996267ce4a1	Opaque64Candidate.WorldEventContentId	pool - dalton island	New ID
+0x854e56f8211cc97f	Opaque64Candidate.WorldEventContentId	pool - tiki touchdown	New ID
+0xad5cb9f31cac068c	Opaque64Candidate.WorldEventContentId	pool - sumerian hotel	New ID
+0xb3713dff63264d70	Opaque64Candidate.WorldEventContentId	gym - aichi hotel	New ID
+0xc958c628a32caf3c	Opaque64Candidate.WorldEventContentId	pool - rusty anchor	New ID
+0xcd4530d3cbfdba47	Opaque64Candidate.WorldEventContentId	gym - zenith at the y hotel	New ID
+0xcef376508863a018	Opaque64Candidate.WorldEventContentId	gym - venus beach	New ID
+0xcf9f14f21fca565d	Opaque64Candidate.WorldEventContentId	pool - zotico's	New ID
+0xd27fdfd6803507a3	Opaque64Candidate.WorldEventContentId	pool - billionaire penthouse	New ID
+0xe145800b9887f70d	Opaque64Candidate.WorldEventContentId	pool - the thirsty wolf	New ID
+0xec42366e816a62cf	Opaque64Candidate.WorldEventContentId	gym - the grand majestic hotel	New ID
+0xf2ed1d4c8215523d	Opaque64Candidate.WorldEventContentId	pool - the white clam	New ID
+0xf4a726f06e5ad3ec	Opaque64Candidate.WorldEventContentId	pool - delights	New ID
+0xf5e7003a76c625bb	Opaque64Candidate.WorldEventContentId	gym - ajax	New ID

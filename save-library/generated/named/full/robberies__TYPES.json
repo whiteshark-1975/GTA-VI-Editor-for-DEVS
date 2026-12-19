@@ -1,0 +1,51 @@
+{
+  "source": "engine/robberies.py TYPES",
+  "count": 9,
+  "data": {
+    "fleeca": [
+      "fleecabanklocations",
+      "bankrobbery",
+      "Fleeca banks"
+    ],
+    "lombank": [
+      "lombankbankrobberylocations",
+      "bankrobbery",
+      "Lombanks"
+    ],
+    "shorefront": [
+      "shorefrontbankrobberylocations",
+      "bankrobbery",
+      "ShoreFront banks"
+    ],
+    "otherbank": [
+      "otherbankrobberylocations",
+      "bankrobbery",
+      "Other banks"
+    ],
+    "payday": [
+      "paydayloanrobberylocations",
+      "paydayloanrobbery",
+      "Payday loan stores"
+    ],
+    "jewelry": [
+      "jewelrystorerobberylocations",
+      "smashngrabsrobbery",
+      "Jewelry stores"
+    ],
+    "pawn": [
+      "pawnstorerobberylocations",
+      "smashngrabsrobbery",
+      "Pawn shops"
+    ],
+    "convenience": [
+      "conveniencestorerobberylocations",
+      "holdupsrobbery",
+      "Convenience stores"
+    ],
+    "liquor": [
+      "liquorstorerobberylocations",
+      "holdupsrobbery",
+      "Liquor stores"
+    ]
+  }
+}

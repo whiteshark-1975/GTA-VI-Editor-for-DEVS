@@ -1,0 +1,13 @@
+{
+  "source": "engine/collectibles2.py EXPERIMENTAL",
+  "count": 7,
+  "data": [
+    "bookswaps",
+    "magazinestyles",
+    "flamingos",
+    "scantargets",
+    "unidentified",
+    "kenton",
+    "extras"
+  ]
+}

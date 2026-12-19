@@ -1,0 +1,14 @@
+{
+  "source": "engine/player.py CHARACTERS",
+  "count": 2,
+  "data": [
+    [
+      "lucia",
+      "Lucia"
+    ],
+    [
+      "jason",
+      "Jason"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "group": 1,
+  "phase": 1,
+  "status": "observed group only",
+  "source": "Gone Fishing SARC0003, 2026-12-16 04:40:42, zero active scans",
+  "baseline_sha256": "1ed7bf7bba2ef0d6b4136f278349a31a74c6d75c4e5f02320cebefa90a70fdb4",
+  "test_sha256": "4f79023653b0aa82b7d2f5a8853adda1c99b0c23f3d66a7b06e30f9c766eea8e",
+  "scan_hashes_in_round_order": [
+    "0xb74f8002",
+    "0xb7397fd6",
+    "0xa173544a",
+    "0x92aeb6c1",
+    "0x6cf96b53",
+    "0x5856420d",
+    "0x4ac3a6e8",
+    "0x43d79910",
+    "0x3641fde5",
+    "0x7441b757"
+  ],
+  "observed_locations_by_checklist_id": {
+    "011": "Hoffman Observatory",
+    "012": "Farmer Scrumpy's Apple Orchard",
+    "024": "Badger R&D Tower",
+    "026": "Belpoint Lighthouse",
+    "028": "Gellhorn Fun Fair",
+    "029": "Old Goliath",
+    "030": "Aqua Stadium",
+    "033": "Wreck of the Meerwunder",
+    "044": "Hovercraft Crash",
+    "083": "Large Lure"
+  },
+  "individual_pairs": []
+}

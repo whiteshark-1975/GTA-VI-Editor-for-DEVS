@@ -1,0 +1,9 @@
+{
+  "source": "engine/app.py ECHO_LINES",
+  "count": 3,
+  "data": [
+    "[data] echo request:",
+    "[data] echo stopped:",
+    "[data] echo done:"
+  ]
+}

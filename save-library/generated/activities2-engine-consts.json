@@ -1,0 +1,1425 @@
+{
+  "ARCADE": [
+    [
+      "arcadegamesurvivor",
+      "Street Trash III Dezombifier (survivor)"
+    ],
+    [
+      "arcadegametenebrae",
+      "Tenebrae Lux"
+    ],
+    [
+      "arcadegamebangforyourbuck",
+      "Bang for Your Buck"
+    ],
+    [
+      "arcadegametimejackersrewind",
+      "Time Jackers Rewind"
+    ]
+  ],
+  "ARCADE_ANY": "arcadegameany",
+  "ARCADE_UNLOCKS": [
+    "bang_for_your_buck",
+    "survivor",
+    "tenebrae",
+    "time_jackers_rewind"
+  ],
+  "BRET": "cs_bret_vogel",
+  "BRONZE": 2,
+  "B_DECKS": "0xa49f352b",
+  "B_GAMES_PLAYED": "0x40af8eca",
+  "B_POOL_FLAG": "0x68ea5b9f",
+  "DRONE_CONTENT": [
+    "0x10259cc77462089b",
+    "0x17d322f7fb3f19d3",
+    "0x219ccb552344ead1",
+    "0x22b99cfcf895ad70",
+    "0x29752b9f719590b5",
+    "0x2d0ac5254a4099fa",
+    "0x2d7b661700afebb2",
+    "0x31e445790950ac18",
+    "0x37a39ebdb379ce54",
+    "0x3f90d85ec447f737",
+    "0x41c03081ddf0e754",
+    "0x4df4bf644e81d418",
+    "0x54f8a9455d6f0fae",
+    "0x5c66a8ab2892e14f",
+    "0x6587f01c3f518cab",
+    "0x6a27449f29f48d05",
+    "0x6af3b5480cfdfe08",
+    "0x6b5e01506c9befff",
+    "0x6ce07ad086e8462a",
+    "0x7b7254d99050c67a",
+    "0x89d54a907125c1f4",
+    "0x8bef5d10f494ac7a",
+    "0x8e703a10e2756b2c",
+    "0x8f90f1d13ce0eead",
+    "0x90c543b8a37bf978",
+    "0xa4f425b045b62187",
+    "0xaec9001350b5f1b5",
+    "0xb49647524ab1aa54",
+    "0xc18c236a99e5eab5",
+    "0xc9c06b9ee463c274",
+    "0xc9c406846684b8c4",
+    "0xca2293c3ed6ebaae",
+    "0xd6d2fe88816427c8",
+    "0xdb88802fa9843c8f",
+    "0xdf63783146e5a2f5",
+    "0xe2ff94c5634ef707",
+    "0xe3cb7d5eaa190e8f",
+    "0xeadf6136a07a926c",
+    "0xec91909335afe082",
+    "0xf3d093a3034f502d",
+    "0xf714bb657b2a29e6",
+    "0xf7a591af3a6fe8f8"
+  ],
+  "DRONE_DONE": 3,
+  "DRONE_FEES": [
+    "ambrosia",
+    "balsero",
+    "buckskin_swamp",
+    "capri",
+    "dalton_island",
+    "downtown",
+    "draper_island",
+    "hamlet",
+    "millport",
+    "moreau",
+    "port_gellhorn",
+    "vice_beach",
+    "waning_sands",
+    "watson_bay"
+  ],
+  "DRONE_FLOWN": 1,
+  "DRONE_PLACES": [
+    "0x5bf7f75e",
+    "0x9d6d8fb4"
+  ],
+  "DRONE_POOL_ID": "0x49400941",
+  "DRONE_RECORDS": [
+    "0x49400941",
+    "droneracing",
+    "Top Fun Drones",
+    [
+      1163508459210147995,
+      1716754331425774035,
+      2422034266142862033,
+      2502203678297271664,
+      2987341891635613877,
+      3245623245424073210,
+      3277325402823977906,
+      3595074788698139672,
+      4009222630886985300,
+      4580398722567370551,
+      4737840142326228820,
+      5617325072772617240,
+      6122829808795586478,
+      6658194552187445583,
+      7316080123798719659,
+      7649157942506458373,
+      7706702708421295624,
+      7736622654800261119,
+      7845405586914559530,
+      8895265507416000122,
+      9931926537469542900,
+      10083380418110073978,
+      10263767394970594092,
+      10345034225041862317,
+      10431818572169476472,
+      11886166755551617415,
+      12594597915876782517,
+      13012666592099674708,
+      13946561086815070901,
+      14537737927332708980,
+      14538752662784227524,
+      14565366614580968110,
+      15479714731465648072,
+      15819034633334701199,
+      16096841646190469877,
+      16356955947128518407,
+      16414351112416071311,
+      16924352811930129004,
+      17046565026509348994,
+      17568704474716786733,
+      17804061271434865126,
+      17844829280311175416
+    ]
+  ],
+  "DRONE_ROUTES": [
+    "routea",
+    "routeb",
+    "routec"
+  ],
+  "DRONE_VENUES": [
+    "ambrosia",
+    "balsero",
+    "buckskinswamp",
+    "capri",
+    "daltonisland",
+    "downtown",
+    "draperisland",
+    "hamlet",
+    "millport",
+    "moreausawmill",
+    "portgellhorn",
+    "vicebeach",
+    "waningsands",
+    "watsonbay"
+  ],
+  "EXTRA": {
+    "unlocks": [
+      "unlocks",
+      "Activity menus unlocked",
+      null,
+      "verified"
+    ]
+  },
+  "EXTRAS": [
+    [
+      "unlocks",
+      "Activity menus unlocked",
+      null,
+      "verified"
+    ]
+  ],
+  "FEATURE": "activities2",
+  "FINISHED": "0x5bf7f75e",
+  "FIRST": "0x6d65fff1",
+  "FULL_NEEDS_OK": [
+    "inferred",
+    "experimental"
+  ],
+  "GELLHORN_CONTENT": [
+    "0x6a50773435580a1d",
+    "0x8a31792fa24d4e35",
+    "0xef8e8a5216b7aca7",
+    "0xfbd7277e06c18012"
+  ],
+  "GELLHORN_POOL_ID": "0xbfaffcf7",
+  "GOLD": 4,
+  "HOLES18": "holes18",
+  "KNOWN_RACE_GROUP": {
+    "0xc85c8052": "vcgroup",
+    "0xba1e9b50": "vcgroup",
+    "0xff7f818a": "thrillbillymudclubgroup"
+  },
+  "K_CONTENT_ID": "0x7ba4461c",
+  "K_CONTENT_UNLOCKS": "0xee18971a",
+  "K_POOL_STATES": "0x86ed7191",
+  "K_UNLOCK": "0x98bab591",
+  "LC_CONTENT": [
+    "0xf311728cc4e80de",
+    "0x42aa5f80c795f7c9",
+    "0x57e7704e44318f9c",
+    "0x790f56c6058fb3c5",
+    "0xb241d81adfe1a18a",
+    "0xcf1a0f73c5216ccf",
+    "0xe6a5a4706c022c07",
+    "0xf7660d04087362c2"
+  ],
+  "LC_POOL_ID": "0xbaa70621",
+  "LEVELS": [
+    "full",
+    "counter"
+  ],
+  "LINE": {
+    "videogames": [
+      "videogames",
+      "VIDEO GAMES PLAYED",
+      [
+        1085247178,
+        0,
+        "arcadegameany"
+      ],
+      "arcadegameany",
+      4,
+      "verified"
+    ],
+    "races": [
+      "races",
+      "UNIQUE RACES WON",
+      [
+        "uniqueraceswon",
+        0,
+        "story000"
+      ],
+      "uniqueraceswon",
+      30,
+      "tested"
+    ],
+    "racechallenges": [
+      "racechallenges",
+      "RACE CHALLENGE GOLD MEDALS",
+      [
+        "numgoldmedals",
+        "racechallenges",
+        "story000"
+      ],
+      "racechallenges",
+      10,
+      "inferred"
+    ],
+    "shootingranges": [
+      "shootingranges",
+      "SHOOTING RANGE GOLD MEDALS",
+      [
+        "shootingrangegoldmedals",
+        0,
+        "story000"
+      ],
+      "shootingrangegoldmedals",
+      42,
+      "verified"
+    ],
+    "pool": [
+      "pool",
+      "POOL OPPONENTS DEFEATED",
+      [
+        "opponentsdefeated",
+        "pool",
+        "story000"
+      ],
+      "pool",
+      5,
+      "inferred"
+    ],
+    "minigolf": [
+      "minigolf",
+      "MINI GOLF LOCATIONS PLAYED",
+      [
+        "golfcoursescompleted",
+        0,
+        "story000"
+      ],
+      "golfcoursescompleted",
+      2,
+      "inferred"
+    ],
+    "drones": [
+      "drones",
+      "DRONE TIME TRIALS COMPLETED",
+      [
+        "droneracesroutescompleted",
+        0,
+        "story000"
+      ],
+      "droneracesroutescompleted",
+      42,
+      "tested"
+    ],
+    "bret": [
+      "bret",
+      "BRET'S TARGET DECKS",
+      [
+        2761897259,
+        0,
+        "story000"
+      ],
+      2761897259,
+      15,
+      "counter_only"
+    ]
+  },
+  "LINES": [
+    [
+      "videogames",
+      "VIDEO GAMES PLAYED",
+      [
+        1085247178,
+        0,
+        "arcadegameany"
+      ],
+      "arcadegameany",
+      4,
+      "verified"
+    ],
+    [
+      "races",
+      "UNIQUE RACES WON",
+      [
+        "uniqueraceswon",
+        0,
+        "story000"
+      ],
+      "uniqueraceswon",
+      30,
+      "tested"
+    ],
+    [
+      "racechallenges",
+      "RACE CHALLENGE GOLD MEDALS",
+      [
+        "numgoldmedals",
+        "racechallenges",
+        "story000"
+      ],
+      "racechallenges",
+      10,
+      "inferred"
+    ],
+    [
+      "shootingranges",
+      "SHOOTING RANGE GOLD MEDALS",
+      [
+        "shootingrangegoldmedals",
+        0,
+        "story000"
+      ],
+      "shootingrangegoldmedals",
+      42,
+      "verified"
+    ],
+    [
+      "pool",
+      "POOL OPPONENTS DEFEATED",
+      [
+        "opponentsdefeated",
+        "pool",
+        "story000"
+      ],
+      "pool",
+      5,
+      "inferred"
+    ],
+    [
+      "minigolf",
+      "MINI GOLF LOCATIONS PLAYED",
+      [
+        "golfcoursescompleted",
+        0,
+        "story000"
+      ],
+      "golfcoursescompleted",
+      2,
+      "inferred"
+    ],
+    [
+      "drones",
+      "DRONE TIME TRIALS COMPLETED",
+      [
+        "droneracesroutescompleted",
+        0,
+        "story000"
+      ],
+      "droneracesroutescompleted",
+      42,
+      "tested"
+    ],
+    [
+      "bret",
+      "BRET'S TARGET DECKS",
+      [
+        2761897259,
+        0,
+        "story000"
+      ],
+      2761897259,
+      15,
+      "counter_only"
+    ]
+  ],
+  "MEDALS": [
+    "none",
+    "passed",
+    "bronze",
+    "silver",
+    "gold"
+  ],
+  "MEDAL_BASES": [
+    [
+      "shootingrangebronzemedals",
+      2
+    ],
+    [
+      "shootingrangesilvermedals",
+      3
+    ],
+    [
+      "shootingrangegoldmedals",
+      4
+    ]
+  ],
+  "MEDAL_INT_GOLD": 3,
+  "MINIGOLF": [
+    [
+      "frontieradventuregolf",
+      "Frontier Adventure Golf"
+    ],
+    [
+      "kinggatoradventuregolf",
+      "King Gator Adventure Golf"
+    ]
+  ],
+  "MUD_CONTENT": [
+    "0x1c4e31dfbc898905",
+    "0xd0ffb3435aaaa3de",
+    "0xf43f3021e0dbc8bf"
+  ],
+  "OFFROAD_POOL_ID": "0x9ec1083f",
+  "PASSED_BRONZE": "0x9d6d8fb4",
+  "PASSED_GOLD": "0x8e75a817",
+  "PASSED_SILVER": "0xc9640383",
+  "PLACES": [
+    "0x5bf7f75e",
+    "0x6d65fff1",
+    "0x7437b693",
+    "0xafe8c284"
+  ],
+  "POOLS": "0xba7a26ca",
+  "POOL_NAME": {
+    "0x84f50707": "streetracingvicecity",
+    "0x9ec1083f": "offroadracing",
+    "0x5817eb3f": "ambrosiaracing",
+    "0x1db1d389": "hamletracing",
+    "0x49400941": "droneracing",
+    "0xbaa70621": "0xbaa70621",
+    "0xbfaffcf7": "0xbfaffcf7",
+    "0x4568609": "0x04568609",
+    "0x221f58b9": "0x221f58b9",
+    "0x29599ac6": "0x29599ac6",
+    "0x497a0275": "0x497a0275",
+    "0x63acff42": "0x63acff42",
+    "0x757835cd": "0x757835cd",
+    "0x7dd2739b": "0x7dd2739b",
+    "0xb3583c6e": "0xb3583c6e",
+    "0xb4f50292": "0xb4f50292",
+    "0xd18158f7": "0xd18158f7",
+    "0xe4621753": "0xe4621753",
+    "0xeafc3832": "0xeafc3832"
+  },
+  "POOL_PLACES": {
+    "0x49400941": [
+      1542977374,
+      2641203124
+    ],
+    "0x4568609": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0x221f58b9": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0x29599ac6": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0x497a0275": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0x63acff42": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0x757835cd": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0x7dd2739b": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0xb3583c6e": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0xb4f50292": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0xd18158f7": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0xe4621753": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ],
+    "0xeafc3832": [
+      1542977374,
+      2641203124,
+      3378774915,
+      2390075415
+    ]
+  },
+  "POOL_VENUES": [
+    "pooldelights",
+    "poolkowaachobee",
+    "poolrustyanchor",
+    "poolskeetersbar",
+    "poolthethirstywolf",
+    "poolzoticos",
+    "0x2ee1e5a"
+  ],
+  "RACES": [
+    "0x63f3aef",
+    "0x138ed13e",
+    "0x1545ad16",
+    "0x1759b54c",
+    "0x1cd960c4",
+    "0x2c40df1a",
+    "0x2df90ee6",
+    "0x35dfe3cc",
+    "0x3998e6ec",
+    "0x39ef7a77",
+    "0x3a97b294",
+    "0x3bc1fa0e",
+    "0x3cb1207f",
+    "0x40500734",
+    "0x45ed32eb",
+    "0x4849131c",
+    "0x520f3da1",
+    "0x62fc6d09",
+    "0x7a88f79b",
+    "0x8a528867",
+    "0x933828f9",
+    "0x959544ac",
+    "0x968b33a9",
+    "0xa9710164",
+    "0xaad55c3d",
+    "0xb9dffa52",
+    "0xba1e9b50",
+    "0xbc6ebba5",
+    "0xbf54853b",
+    "0xc84cb7ac",
+    "0xc85c8052",
+    "0xcd8a21a6",
+    "0xd88ca927",
+    "0xdc4de70d",
+    "0xe2b74c00",
+    "0xe9bf7da0",
+    "0xecd5c9f9",
+    "0xf2f6f630",
+    "0xf600aec8",
+    "0xfc237a04",
+    "0xff7f818a"
+  ],
+  "RACE_CHALLENGES": [
+    [
+      1595699853,
+      "Thrillbilly Mud Club - Oval Trial"
+    ],
+    [
+      1964819856,
+      "Boone Speedway - Speedway Trial"
+    ],
+    [
+      2210173774,
+      "Ambrosia Raceway - Raceway Trial"
+    ],
+    [
+      2628445816,
+      "Thrillbilly Mud Club - Dirt Track Trial"
+    ],
+    [
+      "gellhornracewayambienttimetrial",
+      "Gellhorn Raceway - Raceway Trial"
+    ],
+    [
+      "gellhornracewaydragstrip",
+      "Gellhorn Raceway - Dragway Trial"
+    ],
+    [
+      "mountkalagadownhillmtb",
+      "Mount Kalaga - Cycling Trial"
+    ],
+    [
+      "hamletbackyardbmx",
+      "Hamlet - BMX Stunt Run"
+    ],
+    [
+      1561784979,
+      "Waning Sands - Motocross Stunt Run"
+    ],
+    [
+      "mudclubairtime",
+      "Thrillbilly Mud Club - Air Time Stunt Run"
+    ],
+    [
+      "mudclubhillclimb",
+      "Thrillbilly Mud Club - Hill Climb Trial"
+    ],
+    [
+      "mudclubswamprun",
+      "Thrillbilly Mud Club - Swamp Run Trial"
+    ],
+    [
+      "mudclubdragstrip",
+      "Thrillbilly Mud Club - Drag Trial"
+    ]
+  ],
+  "RACE_CHALLENGE_UNLOCKS": [
+    "gir_drag_strip",
+    "gir_time_trial",
+    "kalaga_cycling_trial",
+    "tmc_air_time",
+    "tmc_drag_strip",
+    "tmc_hillclimb_trial",
+    "tmc_mx_time_trials",
+    "tmc_oval_trials",
+    "tmc_swamp_run"
+  ],
+  "RACE_CONTENT": [
+    [
+      2230650631,
+      "streetracingvicecity",
+      "Hit 'n' Run VC",
+      [
+        6334385001094751131,
+        521774534752102351,
+        3380810845478347079,
+        373054022393986083,
+        3450806930772571095,
+        2413104552787650522,
+        5902656830207047447,
+        566092368577751366,
+        5011198388505251623,
+        6317117338289436623
+      ]
+    ],
+    [
+      2663450687,
+      "offroadracing",
+      "Thrillbilly Mud Club",
+      [
+        2039622518256011525,
+        15059952780815541214,
+        17599838790851741887
+      ]
+    ],
+    [
+      3131508257,
+      "0xbaa70621",
+      "Animal Crackers",
+      [
+        1094681648421568734,
+        4803756959253002185,
+        6334154882373750684,
+        8723286411736757189,
+        12844785222174220682,
+        14923257305148517583,
+        16619870802636057607,
+        17826950485965497026
+      ]
+    ],
+    [
+      3215981815,
+      "0xbfaffcf7",
+      "Gellhorn Raceway",
+      [
+        7660754032274180637,
+        9957873496586276405,
+        17261886506930777255,
+        18147016645745410066
+      ]
+    ]
+  ],
+  "RACE_GROUPS": [
+    [
+      "vcgroup",
+      "Hit 'n' Run VC",
+      9,
+      "stats screen"
+    ],
+    [
+      "thrillbillymudclubgroup",
+      "Thrillbilly Mud Club",
+      8,
+      "guides"
+    ],
+    [
+      "gellhornracewaygroup",
+      "Gellhorn Raceway",
+      11,
+      "guides"
+    ],
+    [
+      "hamletboonespeedwaygroup",
+      "Boone Speedway",
+      2,
+      "guides"
+    ],
+    [
+      "ambrosiagroup",
+      "Ambrosia Raceway",
+      2,
+      "guides"
+    ],
+    [
+      "lcgroup",
+      "Animal Crackers (by elimination)",
+      8,
+      "guides"
+    ]
+  ],
+  "RACE_MEDAL_INT": {
+    "0x5f1c728d": "0xe833ba3a",
+    "0x9caae678": "0xe12a0d32",
+    "gellhornracewayambienttimetrial": "0x7cb93563",
+    "gellhornracewaydragstrip": "0xc346c9d9",
+    "mudclubairtime": "0xc36ba446",
+    "mudclubhillclimb": "0xb0084465",
+    "mudclubswamprun": "0x1374efb3",
+    "mudclubdragstrip": "0x6b2c8da5"
+  },
+  "RACE_POOL": {
+    "0x84f50707": [
+      2230650631,
+      "streetracingvicecity",
+      "Hit 'n' Run VC",
+      [
+        6334385001094751131,
+        521774534752102351,
+        3380810845478347079,
+        373054022393986083,
+        3450806930772571095,
+        2413104552787650522,
+        5902656830207047447,
+        566092368577751366,
+        5011198388505251623,
+        6317117338289436623
+      ]
+    ],
+    "0x9ec1083f": [
+      2663450687,
+      "offroadracing",
+      "Thrillbilly Mud Club",
+      [
+        2039622518256011525,
+        15059952780815541214,
+        17599838790851741887
+      ]
+    ],
+    "0xbaa70621": [
+      3131508257,
+      "0xbaa70621",
+      "Animal Crackers",
+      [
+        1094681648421568734,
+        4803756959253002185,
+        6334154882373750684,
+        8723286411736757189,
+        12844785222174220682,
+        14923257305148517583,
+        16619870802636057607,
+        17826950485965497026
+      ]
+    ],
+    "0xbfaffcf7": [
+      3215981815,
+      "0xbfaffcf7",
+      "Gellhorn Raceway",
+      [
+        7660754032274180637,
+        9957873496586276405,
+        17261886506930777255,
+        18147016645745410066
+      ]
+    ]
+  },
+  "RACE_SERIES": [
+    "boone_speedway",
+    "gellhorn_raceyway",
+    "illegal_offroad_racing",
+    "illegal_street_racing",
+    "thrillbilly"
+  ],
+  "RANGES": [
+    [
+      "griffin",
+      "3point",
+      [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    ],
+    [
+      "griffin",
+      "hook",
+      [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    ],
+    [
+      "griffin",
+      "loop",
+      [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    ],
+    [
+      "griffin",
+      "compound",
+      [
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "griffin",
+      "maze",
+      [
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "griffin",
+      "villa",
+      [
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "rodgers",
+      "alien",
+      [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "rodgers",
+      "copsandrobbers",
+      [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "rodgers",
+      "hunting",
+      [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "rodgers",
+      "market",
+      [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "rodgers",
+      "saloon",
+      [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ],
+    [
+      "rodgers",
+      "undead",
+      [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ]
+    ]
+  ],
+  "RANGE_CONTENT": {
+    "0x4568609": [
+      1266998497607000677,
+      6342875203752408810,
+      7112492926169769459,
+      17755525892020059654
+    ],
+    "0x221f58b9": [
+      2908334972579631325,
+      4286371680943094641,
+      16522880508720091561
+    ],
+    "0x29599ac6": [
+      6850977082086619714,
+      9192273206800276847,
+      13058373672855897417,
+      18234754049824416322
+    ],
+    "0x497a0275": [
+      383217073626607894,
+      4093830732807198962,
+      9592705838641115843,
+      12518284252023920304
+    ],
+    "0x63acff42": [
+      10557320226159751714,
+      16150325733209210039,
+      16602979514217345571,
+      16888870782849082784
+    ],
+    "0x757835cd": [
+      1269590257762147020,
+      2399550262736985747,
+      10345690698236803592
+    ],
+    "0x7dd2739b": [
+      3955991114221052024,
+      10223261383821064265,
+      14598885440337317649
+    ],
+    "0xb3583c6e": [
+      3909298865207905063,
+      9245209368774687383,
+      10900087899059952685,
+      12599801405407404151
+    ],
+    "0xb4f50292": [
+      1541248851683874159,
+      4988272920934956961,
+      5947786715749315982
+    ],
+    "0xd18158f7": [
+      8229224806223751813,
+      10443663353677035379,
+      12798492895183194883
+    ],
+    "0xe4621753": [
+      12372877472561642149,
+      12717927685298038575,
+      15480239481353023918
+    ],
+    "0xeafc3832": [
+      2885215567372060597,
+      3255546525470252280,
+      8243069277582074320,
+      11545445617655797326
+    ]
+  },
+  "RANGE_LABELS": {
+    "3point": "3-Point Range",
+    "hook": "Hook Range",
+    "loop": "Loop Range",
+    "compound": "Compound Range",
+    "maze": "Maze Range",
+    "villa": "Villa Range",
+    "alien": "Alien Range",
+    "copsandrobbers": "Cops & Robbers Range",
+    "hunting": "Hunting Range",
+    "market": "Market Range",
+    "saloon": "Saloon Range",
+    "undead": "Zombie Range"
+  },
+  "RANGE_PLACES": [
+    "0x5bf7f75e",
+    "0x9d6d8fb4",
+    "0xc9640383",
+    "0x8e75a817"
+  ],
+  "RANGE_RECORDS": [
+    [
+      72779273,
+      "0x04568609",
+      "Shooting range",
+      [
+        1266998497607000677,
+        6342875203752408810,
+        7112492926169769459,
+        17755525892020059654
+      ]
+    ],
+    [
+      572479673,
+      "0x221f58b9",
+      "Shooting range",
+      [
+        2908334972579631325,
+        4286371680943094641,
+        16522880508720091561
+      ]
+    ],
+    [
+      693738182,
+      "0x29599ac6",
+      "Shooting range",
+      [
+        6850977082086619714,
+        9192273206800276847,
+        13058373672855897417,
+        18234754049824416322
+      ]
+    ],
+    [
+      1232732789,
+      "0x497a0275",
+      "Shooting range",
+      [
+        383217073626607894,
+        4093830732807198962,
+        9592705838641115843,
+        12518284252023920304
+      ]
+    ],
+    [
+      1672281922,
+      "0x63acff42",
+      "Shooting range",
+      [
+        10557320226159751714,
+        16150325733209210039,
+        16602979514217345571,
+        16888870782849082784
+      ]
+    ],
+    [
+      1970812365,
+      "0x757835cd",
+      "Shooting range",
+      [
+        1269590257762147020,
+        2399550262736985747,
+        10345690698236803592
+      ]
+    ],
+    [
+      2110944155,
+      "0x7dd2739b",
+      "Shooting range",
+      [
+        3955991114221052024,
+        10223261383821064265,
+        14598885440337317649
+      ]
+    ],
+    [
+      3008904302,
+      "0xb3583c6e",
+      "Shooting range",
+      [
+        3909298865207905063,
+        9245209368774687383,
+        10900087899059952685,
+        12599801405407404151
+      ]
+    ],
+    [
+      3035955858,
+      "0xb4f50292",
+      "Shooting range",
+      [
+        1541248851683874159,
+        4988272920934956961,
+        5947786715749315982
+      ]
+    ],
+    [
+      3514915063,
+      "0xd18158f7",
+      "Shooting range",
+      [
+        8229224806223751813,
+        10443663353677035379,
+        12798492895183194883
+      ]
+    ],
+    [
+      3831633747,
+      "0xe4621753",
+      "Shooting range",
+      [
+        12372877472561642149,
+        12717927685298038575,
+        15480239481353023918
+      ]
+    ],
+    [
+      3942398002,
+      "0xeafc3832",
+      "Shooting range",
+      [
+        2885215567372060597,
+        3255546525470252280,
+        8243069277582074320,
+        11545445617655797326
+      ]
+    ]
+  ],
+  "RANGE_TIERS": [
+    "beginner",
+    "intermediate",
+    "advanced",
+    "master"
+  ],
+  "READERS": {
+    "videogames": "<function _read_videogames at 0x000001D564CCBF60>",
+    "races": "<function _read_races at 0x000001D564CE4040>",
+    "racechallenges": "<function _read_racechallenges at 0x000001D564CE4220>",
+    "shootingranges": "<function _read_shootingranges at 0x000001D564CE4540>",
+    "pool": "<function _read_pool at 0x000001D564CE45E0>",
+    "minigolf": "<function _read_minigolf at 0x000001D564CE4680>",
+    "drones": "<function _read_drones at 0x000001D564CE4720>",
+    "bret": "<function _read_bret at 0x000001D564CE47C0>"
+  },
+  "SCRIPT_PERSISTENT": "0xc5c89169",
+  "SECOND": "0x7437b693",
+  "SILVER": 3,
+  "ST": "story000",
+  "THIRD": "0xafe8c284",
+  "TOTAL_MEDALS": "shootingrangetotalmedals",
+  "TP": "totalprogressmade",
+  "UNLOCKED": 2,
+  "UNLOCKS": [
+    [
+      "unlock_arcade_bang_for_your_buck_unlocked",
+      "videogames"
+    ],
+    [
+      "unlock_arcade_survivor_unlocked",
+      "videogames"
+    ],
+    [
+      "unlock_arcade_tenebrae_unlocked",
+      "videogames"
+    ],
+    [
+      "unlock_arcade_time_jackers_rewind_unlocked",
+      "videogames"
+    ],
+    [
+      "unlock_racing_boone_speedway",
+      "races"
+    ],
+    [
+      "unlock_racing_gellhorn_raceyway",
+      "races"
+    ],
+    [
+      "unlock_racing_illegal_offroad_racing",
+      "races"
+    ],
+    [
+      "unlock_racing_illegal_street_racing",
+      "races"
+    ],
+    [
+      "unlock_racing_thrillbilly",
+      "races"
+    ],
+    [
+      "unlock_race_challenge_gir_drag_strip",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_gir_time_trial",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_kalaga_cycling_trial",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_tmc_air_time",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_tmc_drag_strip",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_tmc_hillclimb_trial",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_tmc_mx_time_trials",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_tmc_oval_trials",
+      "racechallenges"
+    ],
+    [
+      "unlock_race_challenge_tmc_swamp_run",
+      "racechallenges"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_ambrosia_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_balsero_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_buckskin_swamp_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_capri_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_dalton_island_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_downtown_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_draper_island_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_hamlet_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_millport_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_moreau_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_port_gellhorn_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_vice_beach_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_waning_sands_paid",
+      "drones"
+    ],
+    [
+      "unlock_story000_drone_racing_payment_watson_bay_paid",
+      "drones"
+    ]
+  ],
+  "UNLOCK_NAME": {
+    "0x16d229f": "unlock_arcade_bang_for_your_buck_unlocked",
+    "0x2e3041c2": "unlock_arcade_survivor_unlocked",
+    "0xcc1652c7": "unlock_arcade_tenebrae_unlocked",
+    "0xee48ebc0": "unlock_arcade_time_jackers_rewind_unlocked",
+    "0x7efb3c56": "unlock_racing_boone_speedway",
+    "0xfd99bf": "unlock_racing_gellhorn_raceyway",
+    "0xf02a9431": "unlock_racing_illegal_offroad_racing",
+    "0xeedfadaf": "unlock_racing_illegal_street_racing",
+    "0x11158c72": "unlock_racing_thrillbilly",
+    "0xf11c2f33": "unlock_race_challenge_gir_drag_strip",
+    "0xa6fc9164": "unlock_race_challenge_gir_time_trial",
+    "0xc74be3e7": "unlock_race_challenge_kalaga_cycling_trial",
+    "0xc52e4fbe": "unlock_race_challenge_tmc_air_time",
+    "0xc1c5ae31": "unlock_race_challenge_tmc_drag_strip",
+    "0xce7d6d3e": "unlock_race_challenge_tmc_hillclimb_trial",
+    "0x7a771ecc": "unlock_race_challenge_tmc_mx_time_trials",
+    "0x7877ad26": "unlock_race_challenge_tmc_oval_trials",
+    "0x9a77ad5e": "unlock_race_challenge_tmc_swamp_run",
+    "0x47094af7": "unlock_story000_drone_racing_payment_ambrosia_paid",
+    "0xfc2edb2c": "unlock_story000_drone_racing_payment_balsero_paid",
+    "0xa16902b2": "unlock_story000_drone_racing_payment_buckskin_swamp_paid",
+    "0xc24a963e": "unlock_story000_drone_racing_payment_capri_paid",
+    "0x31da7953": "unlock_story000_drone_racing_payment_dalton_island_paid",
+    "0x490134e2": "unlock_story000_drone_racing_payment_downtown_paid",
+    "0xf27f1787": "unlock_story000_drone_racing_payment_draper_island_paid",
+    "0xe70c60ac": "unlock_story000_drone_racing_payment_hamlet_paid",
+    "0xdac773b8": "unlock_story000_drone_racing_payment_millport_paid",
+    "0x644a2f68": "unlock_story000_drone_racing_payment_moreau_paid",
+    "0x62ff891": "unlock_story000_drone_racing_payment_port_gellhorn_paid",
+    "0x42cf9475": "unlock_story000_drone_racing_payment_vice_beach_paid",
+    "0xd92ca95e": "unlock_story000_drone_racing_payment_waning_sands_paid",
+    "0xc6558264": "unlock_story000_drone_racing_payment_watson_bay_paid"
+  },
+  "VC_BEST": [
+    "0x7a5097fc",
+    "0x46c130e2",
+    "0xa798728b",
+    "0x6ad2f905",
+    "0x6fcc02f7",
+    "0xb4c441aa",
+    "0x13977f4f"
+  ],
+  "VC_CONTENT": [
+    "0x57e84198f4d0a39b",
+    "0x73db72cc4be67cf",
+    "0x2eeb0d8d39866147",
+    "0x52d5aa826d2fc23",
+    "0x2fe3ba9ed127b3d7",
+    "0x217d11ce3ac927da",
+    "0x51ea731d0b863717"
+  ],
+  "VC_POOL_ID": "0x84f50707",
+  "VC_RACES": [
+    "0x3cb1207f",
+    "0xba1e9b50",
+    "0xc85c8052",
+    "0x62fc6d09",
+    "0xc84cb7ac",
+    "0x45ed32eb",
+    "0xd88ca927",
+    "0x1cd960c4",
+    "0x35dfe3cc"
+  ],
+  "VC_SEEN": [
+    "0x7db2a028b22e946",
+    "0x458b5a6245dd8f27",
+    "0x57aae8bfe933f7cf"
+  ],
+  "VENUES": [
+    [
+      "griffin",
+      "Griffin Shooting Range"
+    ],
+    [
+      "rodgers",
+      "Rodgers Ranch & Shooting Range"
+    ]
+  ],
+  "WRITERS": {
+    "videogames": "<function _apply_videogames at 0x000001D564CE4AE0>",
+    "races": "<function _apply_races at 0x000001D564CE4B80>",
+    "racechallenges": "<function _apply_racechallenges at 0x000001D564CE56C0>",
+    "shootingranges": "<function _apply_shootingranges at 0x000001D564CE5760>",
+    "pool": "<function _apply_pool at 0x000001D564CE5800>",
+    "minigolf": "<function _apply_minigolf at 0x000001D564CE58A0>",
+    "drones": "<function _apply_drones at 0x000001D564CE5940>",
+    "bret": "<function _apply_bret at 0x000001D564CE59E0>"
+  }
+}

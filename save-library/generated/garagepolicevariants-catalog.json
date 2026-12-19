@@ -1,0 +1,35 @@
+{
+  "module": "garagepolicevariants",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "Police looks for the Garage (garage.py POLICE VARIANTS): the game's own police standouts (its \"Law & Order\" set)",
+  "tables": {
+    "BY_KEY": {
+      "count": 40,
+      "sample": {
+        "2f56bea2": 20,
+        "a5088879": 20,
+        "1f500350": 20,
+        "5ba69094": 20,
+        "a5c7ced3": 20,
+        "0846075e": 20,
+        "f6f6c993": 20,
+        "854b47c9": 20
+      }
+    },
+    "BY_PRESET": {
+      "count": 3,
+      "sample": {
+        "2f56bea2": 20,
+        "a5088879": 20,
+        "1f500350": 20
+      }
+    },
+    "TRACKER_ITEMS": {
+      "count": 2
+    },
+    "VARIANTS": {
+      "count": 40
+    }
+  }
+}

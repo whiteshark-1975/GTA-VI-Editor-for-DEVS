@@ -1,0 +1,9 @@
+{
+  "source": "engine/localworker.py OPERATIONS",
+  "count": 3,
+  "data": [
+    "decrypt",
+    "encrypt",
+    "resign"
+  ]
+}

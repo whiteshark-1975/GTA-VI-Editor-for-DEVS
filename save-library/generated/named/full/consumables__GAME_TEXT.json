@@ -1,0 +1,12 @@
+{
+  "source": "engine/consumables.py GAME_TEXT",
+  "count": 6,
+  "data": {
+    "86c4f67d": "Coke Baggie",
+    "5d2bdb2e": "Trauma Kit",
+    "d2801c3f": "First Aid Kit",
+    "71368dcf": "Energy Bar",
+    "a6d437af": "Veterinary Pills",
+    "98c9086d": "Pet Snacks x10"
+  }
+}

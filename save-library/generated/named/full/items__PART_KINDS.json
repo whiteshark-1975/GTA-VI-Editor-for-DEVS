@@ -1,0 +1,9 @@
+{
+  "source": "engine/items.py PART_KINDS",
+  "count": 3,
+  "data": [
+    "attachment",
+    "camo",
+    "finish"
+  ]
+}

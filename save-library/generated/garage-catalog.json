@@ -1,0 +1,391 @@
+{
+  "module": "garage",
+  "has_read": true,
+  "has_apply": true,
+  "doc_first_line": "Add vehicles to garages and give garages and properties, written the way the game writes them (community runtime feature",
+  "tables": {
+    "ADVANCED_TRACKER": "bcd8a25f",
+    "AUTOSAVE_MAX": "001fbd00",
+    "CALLED_TRACKER_WORDS": {
+      "count": 2,
+      "sample": {
+        "499debec": "aircraft",
+        "6cfddd3e": "military"
+      }
+    },
+    "CALL_CLASSES_EXP": {
+      "count": 10
+    },
+    "CRASH_WARN_CALL": {
+      "count": 6,
+      "sample": {
+        "ddc0337e": "community (Discord, 10 Dec 2026): crashed on the ScooterBrothers white transition screen, at 30/40",
+        "cb84df29": "community (Discord, 10 Dec 2026), as the Sandking XL. Also the only record community runtime has for it is Jason's story Ganado's, and every Ganado in the 165 saves read (the story car, 17 distinct rows) has its story kit row (b4afce1f at slotid_vmod_ganado_base_kits, equipped), which an added one lacks: a likely cause, not proven",
+        "067bc037": "community (Discord, 10 Dec 2026), as the Sandking XL",
+        "36f2d2cf": "hearts4icecoffee (Discord): the '19 Buffalo crashed when called",
+        "edd516c6": "vzfg (Discord): the police '07 Buffalo crashed when ordered from ScooterBrothers",
+        "8777ee43": "vzfg (Discord): crashed when ordered from ScooterBrothers"
+      }
+    },
+    "EDITIONS": {
+      "count": 3,
+      "sample": {
+        "fe6d9e0b": 13,
+        "0bba2261": 13,
+        "2bd3b846": 13
+      }
+    },
+    "EXCLUSIVE": "ab5bbf65",
+    "EXPERIMENTAL_KINDS": {
+      "count": 4
+    },
+    "GARAGES": {
+      "count": 3,
+      "sample": {
+        "b614395b": 1,
+        "87d55cde": 2,
+        "fb904456": 3
+      }
+    },
+    "GD_TRUNK": {
+      "count": 334,
+      "sample": {
+        "48434af0": null,
+        "6e7590fc": null,
+        "7fc98542": null,
+        "9d45fc69": null,
+        "b18b6fb0": null,
+        "8316534f": null,
+        "4c80eb0e": null,
+        "32e37f93": null
+      }
+    },
+    "GUID_GAP": "000003e8",
+    "HELD_BACK": {
+      "count": 1,
+      "sample": {
+        "5e2e6cb6": "crashed the game when called on a PS5 (1.48.0)"
+      }
+    },
+    "IMPOUND_STORAGE": "f773fc77",
+    "INSTALLED_PART_SLOTS": {
+      "count": 28
+    },
+    "INTEGRATED_TRACKER": "3a402c7e",
+    "ITEM_BUDGET": "00001574",
+    "ITEM_HEADROOM": "0000012c",
+    "ITEM_LIMIT": "00000fff",
+    "ITEM_MAX": "00001574",
+    "ITEM_RESERVE": "0000012c",
+    "K_LEDGER_LISTS": {
+      "count": 3
+    },
+    "LISTS": {
+      "count": 5
+    },
+    "LUCIA": "c0000002",
+    "M32": "ffffffff",
+    "M64": "ffffffff",
+    "MAIN_COLUMNS": {
+      "count": 6
+    },
+    "MODELS": {
+      "count": 334,
+      "sample": {
+        "48434af0": 11,
+        "6e7590fc": 11,
+        "7fc98542": 11,
+        "9d45fc69": 11,
+        "b18b6fb0": 11,
+        "8316534f": 11,
+        "4c80eb0e": 11,
+        "32e37f93": 11
+      }
+    },
+    "MOVE_OUT_BITS": "00001c00",
+    "OWNER_JASON": "072b3ff4",
+    "OWNER_LABEL": {
+      "count": 3,
+      "sample": {
+        "00000000": "Shared",
+        "072b3ff4": "Jason",
+        "d058819f": "Lucia"
+      }
+    },
+    "OWNER_LUCIA": "d058819f",
+    "OWNER_MAP": {
+      "count": 2,
+      "sample": {
+        "jason": "072b3ff4",
+        "lucia": "d058819f"
+      }
+    },
+    "PLATE_EDIT": {
+      "count": 3
+    },
+    "POLICE_GROUPS": {
+      "count": 6
+    },
+    "POLICE_SPEC": {
+      "count": 24,
+      "sample": {
+        "fdaebf27": "186742c0",
+        "d09e6bcd": "780f5bbd",
+        "2189d250": "f8dbaf0a",
+        "17b17bf8": "70612be3",
+        "ab092c04": "d64503b7",
+        "194c4397": "4990d39e",
+        "edd516c6": "f2ecaa9d",
+        "36f2d2cf": "d5b0c1fb"
+      }
+    },
+    "PROPERTIES": {
+      "count": 39,
+      "sample": {
+        "72254fb4": 12,
+        "82398b06": 12,
+        "bb1c2bf6": 12,
+        "3ce76600": 12,
+        "d11302f8": 12,
+        "4035403b": 12,
+        "846ae545": 12,
+        "7223969a": 12
+      }
+    },
+    "PROPERTY_STORAGE": "bad2e902",
+    "PSPEC_CLASH": {
+      "count": 4,
+      "sample": {
+        "edition": "an edition car",
+        "standout": "a standout",
+        "call": "a ScooterBrothers call",
+        "norecord": "no car record"
+      }
+    },
+    "REAL_ESTATE": "bde010d8",
+    "REAL_ESTATE_X706": "d56f4a89",
+    "REGISTRATION_ITEM": "1b0f3a0e",
+    "SEC_INV": "d3f59a5e",
+    "SEC_LEDGER": "6296c122",
+    "SEC_TRACK": "39f9d084",
+    "SEC_VEH": "7e56d644",
+    "SIREN_KEYS": {
+      "count": 4
+    },
+    "SLOT_DEFAULT": "c1e908d2",
+    "SPECIAL_VEHICLES": {
+      "count": 8
+    },
+    "SPOT": {
+      "count": 3
+    },
+    "SPOT_INDEX": {
+      "count": 3,
+      "sample": {
+        "2255fa35": 0,
+        "1142580e": 1,
+        "a772847c": 2
+      }
+    },
+    "SPOT_ORDER": {
+      "count": 6,
+      "sample": {
+        "(1, False)": 1,
+        "(2, False)": 2,
+        "(3, False)": 3,
+        "(1, True)": 1,
+        "(2, True)": 2,
+        "(3, True)": 3
+      }
+    },
+    "STANDOUT_SPOT_WHY": {
+      "count": 4,
+      "sample": {
+        "edition": "it's an edition garage",
+        "safehouse": "it's a story safehouse",
+        "unavailable": "it's a garage the game never sells",
+        "story": "it's a story property"
+      }
+    },
+    "SWAP_MAX": "00000190",
+    "SWAP_ROW_SLOTS": {
+      "count": 2
+    },
+    "S_AMBIENT": "bbaa729f",
+    "S_GARAGE": "48c26615",
+    "S_PROPERTY": "e99f1e83",
+    "S_REGISTRATION": "7c8b37cc",
+    "S_STASH_CONTENT": "e2f17c38",
+    "S_TRUNK": "23c538be",
+    "TRACKER_ITEMS": {
+      "count": 2,
+      "sample": {
+        "2650b00f": "advanced",
+        "24532939": "integrated"
+      }
+    },
+    "TRACKER_WORDS": {
+      "count": 2,
+      "sample": {
+        "bcd8a25f": "advanced",
+        "3a402c7e": "integrated"
+      }
+    },
+    "TRUNK_BAGS": {
+      "count": 3
+    },
+    "TRUNK_CATALOG": {
+      "count": 5,
+      "sample": {
+        "sizes": 5,
+        "qtyMax": 99,
+        "bags": 3,
+        "commodities": 16,
+        "presets": 6
+      }
+    },
+    "TRUNK_COMMODITIES": {
+      "count": 16
+    },
+    "TRUNK_FROM": {
+      "count": 157,
+      "sample": {
+        "8777ee43": "game",
+        "fdaebf27": "game",
+        "e8ee6ce3": "garagedata",
+        "b98738f8": "saves",
+        "32f45821": "game",
+        "d3d366b1": "saves",
+        "258c9364": "game",
+        "08852855": "saves"
+      }
+    },
+    "TRUNK_ITEM": {
+      "count": 4,
+      "sample": {
+        "00000002": "37055c7c",
+        "00000004": "53511513",
+        "00000006": "d9f82267",
+        "0000000a": "c6986959"
+      }
+    },
+    "TRUNK_PRESETS": {
+      "count": 6
+    },
+    "TRUNK_SIZES": {
+      "count": 4,
+      "sample": {
+        "00000002": "37055c7c",
+        "00000004": "53511513",
+        "00000006": "d9f82267",
+        "0000000a": "c6986959"
+      }
+    },
+    "TRUNK_SIZE_BY_ITEM": {
+      "count": 4,
+      "sample": {
+        "37055c7c": 2,
+        "53511513": 4,
+        "d9f82267": 6,
+        "c6986959": 10
+      }
+    },
+    "TRUNK_SLOTS": {
+      "count": 10
+    },
+    "TRUNK_SLOT_INDEX": {
+      "count": 10,
+      "sample": {
+        "4161789e": 0,
+        "334bdc73": 1,
+        "56fc23d3": 2,
+        "487186be": 3,
+        "7a26ea28": 4,
+        "69d54985": 5,
+        "0082f6e2": 6,
+        "f2b8db4e": 7
+      }
+    },
+    "UNOWN_ORIGIN_WHY": {
+      "count": 2,
+      "sample": {
+        "bought": "bought in the game: the price isn\u2019t refunded and it isn\u2019t tested that the website sells it again",
+        "unknown": "the save doesn\u2019t show who gave it, so it may have been bought in the game"
+      }
+    },
+    "UNOWN_WHY": {
+      "count": 7,
+      "sample": {
+        "safehouse": "a story safehouse: the story gives it",
+        "story": "a story property: the story gives it",
+        "story_given": "the story gives this garage, Vice City Real Estate doesn\u2019t sell it",
+        "edition": "an edition garage: it comes with the edition",
+        "impound": "an impound lot: every save has it",
+        "unavailable": "a garage the game never puts on sale",
+        "not_sold": "Vice City Real Estate doesn\u2019t sell it"
+      }
+    },
+    "UPGRADES": {
+      "count": 3,
+      "sample": {
+        "turbo": 6,
+        "transmission": 6,
+        "nitrous": 6
+      }
+    },
+    "UPGRADE_ORDER": {
+      "count": 3
+    },
+    "VEHICLE_STORAGE_PERSONAL": "9d966c16",
+    "VEHICLE_STORAGE_POOL": "d74179c5",
+    "VEH_COLUMNS": {
+      "count": 19
+    },
+    "WEAR_ROWS": {
+      "count": 5
+    }
+  },
+  "live_keys": [
+    "feature",
+    "problem",
+    "risk",
+    "size",
+    "autosaveMax",
+    "itemLimit",
+    "itemReserve",
+    "itemMax",
+    "itemHeadroom",
+    "itemSeen",
+    "maxVehicles",
+    "upgrades",
+    "trunkCatalog",
+    "trunks",
+    "plates",
+    "appNames",
+    "share",
+    "crashWarnText",
+    "crashWarnCallText",
+    "perfWords",
+    "condition",
+    "paintFinishes",
+    "standouts",
+    "items",
+    "itemsFree",
+    "vehicles",
+    "untag",
+    "numberClashes",
+    "spots",
+    "freeSpots",
+    "propertiesOwned",
+    "garageRemoval",
+    "properties",
+    "catalogue",
+    "slotDefault",
+    "mods",
+    "sirens",
+    "policeLooks",
+    "special",
+    "editionCars"
+  ],
+  "live_vehicle_count": 27
+}

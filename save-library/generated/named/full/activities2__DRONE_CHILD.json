@@ -1,0 +1,8 @@
+{
+  "source": "engine/activities2.py DRONE_CHILD",
+  "count": 2,
+  "data": [
+    "besttime",
+    "attempts"
+  ]
+}

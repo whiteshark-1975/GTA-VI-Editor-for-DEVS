@@ -1,0 +1,103 @@
+{
+  "module": "savedit",
+  "feature": null,
+  "consts": {
+    "AMMO_FULL": {
+      "count": 10
+    },
+    "AMMO_HASH": {
+      "count": 22
+    },
+    "AMMO_ITEMS": {
+      "count": 22
+    },
+    "AMMO_LABELS": {
+      "count": 22
+    },
+    "AMMO_MAX": "0000270f",
+    "AMMO_NONLETHAL": {
+      "count": 3
+    },
+    "AMMO_TYPES": {
+      "count": 21
+    },
+    "AUTOSAVE_FILE": "sdimg_sce_sdmemory",
+    "AUTOSAVE_MAX": "001fbd00",
+    "BAD": "bad_request",
+    "BUFFS": "53f5b035",
+    "COMPLETION_KEYS": {
+      "count": 25
+    },
+    "COMPLETION_PARTS": {
+      "count": 14
+    },
+    "DEFAULT_MAX": {
+      "count": 5
+    },
+    "EXTRA_HELP": {
+      "count": 4
+    },
+    "FEATURED": {
+      "count": 91
+    },
+    "GROUP_TYPES": {
+      "count": 9
+    },
+    "HOUR": "0036ee80",
+    "KM": "000003e8",
+    "K_BASE": "$0x92f37a48",
+    "K_OWNER": "$0x46be9d78",
+    "K_QUAL": "$0x4d20ff5b",
+    "K_VAL": "$0x450ce2f0",
+    "LIFETIME_EARNED": "d5188146",
+    "LUCIA_JASON": {
+      "count": 3
+    },
+    "M32": "ffffffff",
+    "MONEY_BASES": {
+      "count": 5
+    },
+    "MONEY_GROUP": "$0x97232209",
+    "OVERPOWERS": "def0d42f",
+    "SLOT_AMMO": "b0117842",
+    "SPEC_MAX": {
+      "count": 34
+    },
+    "STAT_PATH": {
+      "count": 2
+    },
+    "STUNTS_FOR_100": "0000012c",
+    "STUNT_COUNTIES": {
+      "count": 2
+    },
+    "STUNT_DISCOVERY": {
+      "count": 4
+    },
+    "STUNT_DISCOVERY_IDS": {
+      "count": 3
+    },
+    "STUNT_EXTRA_OPTION": {
+      "count": 2
+    },
+    "STUNT_GROUPS": {
+      "count": 3
+    },
+    "STUNT_KINDS": {
+      "count": 4
+    },
+    "STUNT_OPTIONS": {
+      "count": 2
+    },
+    "STUNT_RUN_BASES": {
+      "count": 4
+    },
+    "TELEPORT": true,
+    "TROPHY_NOTE": "",
+    "TYPE_RANGE": {
+      "count": 6
+    },
+    "T_BASE": "$0x50983a95",
+    "T_OWNER": "$0xe93457ea",
+    "T_QUAL": "$0x592f1d24"
+  }
+}

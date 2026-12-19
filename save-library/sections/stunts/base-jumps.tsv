@@ -1,0 +1,26 @@
+Menu position	Location	Par ms	Best ms	Hash	Catalog pin	MaxBestMs	Type	Marker ID	Game label	Air time (ms)	Distance (m)	Speed (raw)
+1	Vice Civic Center	42000	7398	0x74ca74bc	12	41999	TextLabel32.StatItem.BaseJump	base-jump-012	Stunt: Par Time Beaten	1088	28.946171	20.888819
+2	Valdemar on the River	32000	6026	0xa5b8dcbf	13	31999	TextLabel32.StatItem.BaseJump	base-jump-013	Stunt: Par Time Beaten	1258	25.298868	42.742992
+3	Arcadia Towers South	34000	7379	0x33660bdf	11	33999	TextLabel32.StatItem.BaseJump	base-jump-011	Stunt: Par Time Beaten	990	17.690672	12.425041
+4	Maven Residences	41000	36661	0x5fbc2528	9	40999	TextLabel32.StatItem.BaseJump	base-jump-009	Stunt: Par Time Beaten	2872	16.219576	26.410545
+5	Arcadia Towers East	37000	7327	0xf8008cf3	10	36999	TextLabel32.StatItem.BaseJump	base-jump-010	Stunt: Par Time Beaten	2218	17.82933	29.079536
+6	Archipelago Apartments North	42000	6697	0xfec8e89f	6	41999	TextLabel32.StatItem.BaseJump	base-jump-006	Stunt: Par Time Beaten	1368	11.073187	32.622787
+7	Heath Bank	42000	7215	0xcd240fa5	15	41999	TextLabel32.StatItem.BaseJump	base-jump-015	Stunt: Par Time Beaten	997	17.199957	39.836502
+8	One Stracathro Tower	36000	7187	0x9edfcc01	7	35999	TextLabel32.StatItem.BaseJump	base-jump-007	Stunt: Par Time Beaten	1302	37.13224	33.398548
+9	The Sumerian	36000	6177	0x4b1f92f9	8	35999	TextLabel32.StatItem.BaseJump	base-jump-008	Stunt: Par Time Beaten	1642	25.423054	22.906691
+10	Rico Huxley Hotels	37000	7084	0xc68b69bd	17	36999	TextLabel32.StatItem.BaseJump	base-jump-017	Stunt: Par Time Beaten	1330	24.327414	45.312599
+11	Piker Financial Center	56000	6188	0xed5a8256	16	55999	TextLabel32.StatItem.BaseJump	base-jump-016	Stunt: Par Time Beaten	1915	18.660528	48.935814
+12	Tequesta Tides Hotel & Spa West	47000	6847	0x82a9d80c	19	46999	TextLabel32.StatItem.BaseJump	base-jump-019	Timed stunt	711	33.28146	27.048653
+13	Fenestra Plaza	41000	6960	0x00d37f7e	21	40999	TextLabel32.StatItem.BaseJump	base-jump-021	Timed stunt	1663	21.898926	14.375657
+14	Tequesta Tides Hotel & Spa North	44000	7311	0x9fcfcdb7	18	43999	TextLabel32.StatItem.BaseJump	base-jump-018	Timed stunt	1265	24.047192	15.365117
+15	Tequesta Tides Hotel & Spa South	45000	7978	0xc3e3f933	20	44999	TextLabel32.StatItem.BaseJump	base-jump-020	Timed stunt	1799	27.663612	40.502029
+16	Sahara Tower	34000	6872	0x787ad1e0	22	33999	TextLabel32.StatItem.BaseJump	base-jump-022	Stunt: Par Time Beaten	302	18.627302	34.868004
+17	Eternity Apartments	40000	7050	0x678823fa	23	39999	TextLabel32.StatItem.BaseJump	base-jump-023	Stunt: Par Time Beaten	1089	18.717972	28.618921
+18	The Borough Condominiums	30000	6038	0x83b4e4c6	24	29999	TextLabel32.StatItem.BaseJump	base-jump-024	Stunt: Par Time Beaten	1332	19.509302	27.288864
+19	Bluegrass Antenna Mast	70000	7565	0xd2cade3c	25	69999	TextLabel32.StatItem.BaseJump	base-jump-025	Stunt: Par Time Beaten	1435	25.38158	16.406763
+20	High Life Hotel	41000	7096	0xf5f2dfe7	14	40999	TextLabel32.StatItem.BaseJump	base-jump-014	Timed stunt	1316	11.774535	16.228062
+21	La Villette	35000	6251	0xf07b85e8	5	34999	TextLabel32.StatItem.BaseJump	base-jump-005	Timed stunt	960	24.178003	25.240734
+22	Crimson Palms	46000	6354	0x2e659782	4	45999	TextLabel32.StatItem.BaseJump	base-jump-004	Timed stunt	506	22.076105	21.998592
+23	Providence Canyon Antenna Mast	59000	6199	0x6529959d	3	58999	TextLabel32.StatItem.BaseJump	base-jump-003	Timed stunt	1090	17.730356	24.405031
+24	Mount Kalaga	67000	6551	0x80bedf2f	2	66999	TextLabel32.StatItem.BaseJump	base-jump-002	Stunt: Par Time Beaten	859	35.289722	29.795609
+25	Kalaga Outcrop	33000	7563	0x9dd99902	1	32999	TextLabel32.StatItem.BaseJump	base-jump-001	Stunt: Par Time Beaten	1023	31.776297	18.794241

@@ -1,0 +1,91 @@
+{
+  "module": "items",
+  "feature": "items",
+  "consts": {
+    "AMMO_SLOT": "b0117842",
+    "CHARACTERS": {
+      "count": 2
+    },
+    "F": "$0x63b44f39",
+    "FAMILIES_PAGE": {
+      "count": 3
+    },
+    "FEATURE": "items",
+    "G": "$0xb4bfeab1",
+    "GEAR_KINDS": {
+      "count": 5
+    },
+    "GUNS": {
+      "count": 96
+    },
+    "I": "$0xbe8e255c",
+    "INVENTORY_ID": {
+      "count": 2
+    },
+    "ITEM_HEADROOM": "0000012c",
+    "ITEM_LIMIT": "00000fff",
+    "ITEM_MAX": "00001574",
+    "K_HISTORY": "$0x62edb0ef",
+    "K_INVS": "$0x789bdd41",
+    "K_WARDROBE": "$0x9098d12e",
+    "K_WEAPONS": "$0xc500ddf4",
+    "K_WEAR": "$0x9dac6294",
+    "LISTS": {
+      "count": 5
+    },
+    "LOCKER": "2e49ab82",
+    "M32": "ffffffff",
+    "NAME": {
+      "count": 2
+    },
+    "NTH": {
+      "count": 2
+    },
+    "ORDER": {
+      "count": 5
+    },
+    "OWNED": "7a78c04d",
+    "P": "$0xc5730137",
+    "PART_KINDS": {
+      "count": 3
+    },
+    "PHONE": "a211d786",
+    "PHONE_KINDS": {
+      "count": 4
+    },
+    "PHONE_SLOT": "4eb83e68",
+    "POCKET": "dfb35a06",
+    "Q": "$0xe3fead7a",
+    "S": "$0x12ae4287",
+    "SEC": "d3f59a5e",
+    "SHOP_SLOTS": {
+      "count": 9
+    },
+    "SLOT_NAMES": {
+      "count": 10
+    },
+    "TATTOO_SLOT": "1e13e02c",
+    "U64": "ffffffff",
+    "UNOWNED": "1d2757a5",
+    "VEST_WORN_SLOT": "9fd13851",
+    "WARDROBE": "350bcc77",
+    "WARDROBE_COLUMNS": {
+      "count": 7
+    },
+    "WARDROBE_SLOT": "3dabbfa7",
+    "WHO_CODE": {
+      "count": 2
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "characters",
+    "guidDigits",
+    "itemLimit",
+    "itemMax",
+    "itemSeen",
+    "itemHeadroom",
+    "size",
+    "risk"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "engine/savedit.py COMPLETION_PARTS",
+  "count": 14,
+  "data": [
+    "compendium",
+    "discovery",
+    "challenges",
+    "gyms",
+    "activities",
+    "robberies",
+    "fencing",
+    "activities2",
+    "hoops",
+    "vehicles",
+    "collectibles",
+    "tasks",
+    "gangs",
+    "sidemissions"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "module": "fog",
+  "feature": "fog",
+  "consts": {
+    "AVOID": {
+      "count": 3
+    },
+    "CLEAR": {
+      "count": 52
+    },
+    "FEATURE": "fog",
+    "K_ID": "$0xbf2c8a79",
+    "K_LIST": "$0x31bfd061",
+    "K_TYPE": "$0x9e96c714",
+    "K_VERSION": "$0x3521b964",
+    "LEAVE_PREFER": {
+      "count": 10
+    },
+    "MAP_TOTAL": "00000379",
+    "NAMED_IDS": {
+      "count": 52
+    },
+    "PLACE": {
+      "count": 52
+    },
+    "REGION_ID": {
+      "count": 52
+    },
+    "SEC": "6ac593ca",
+    "VISITED": "0f4a0603"
+  },
+  "sample_live_keys": [
+    "feature",
+    "regions",
+    "named",
+    "cells",
+    "unknown",
+    "known",
+    "knownNamed",
+    "knownCells",
+    "mapTotal",
+    "missing",
+    "visited",
+    "visitedMissing",
+    "namedRegions",
+    "leaveDefault",
+    "problem",
+    "risk"
+  ]
+}

@@ -1,0 +1,43 @@
+# Hash lookup and pairing methods
+
+[All topics](../README.md) · [AI file list](index.json)
+
+Start with hashes-and-pairings.tsv. Use ID and namespace together. Preserve leading zeros. Exact hash reproduction proves spelling only. Keep candidate labels separate.
+
+## Guides and data
+
+- [hashes-and-pairings.tsv](../../generated/hashes-and-pairings.zip)
+- [lookup.md](../../sections/hashes/lookup.md)
+- [PAIRED-HASHES.md](../../sections/hashes/PAIRED-HASHES.md)
+- [04-hash-identification.md](../../04-hash-identification.md)
+- [33-every-hash.md](../../33-every-hash.md)
+- [34-hash-resolving-methods.md](../../34-hash-resolving-methods.md)
+- [open-pairings-20261217.tsv](../../generated/open-pairings-20261217.tsv)
+
+## Catalogs
+
+- [NEEDS-BY-DOMAIN.json](../../generated/NEEDS-BY-DOMAIN.json)
+- [NEEDS-TRANSLATION.json](../../generated/NEEDS-TRANSLATION.json)
+
+## Reference logic
+
+- [hashnames.py](../../engine/hashnames.py)
+- [gamelabels.py](../../engine/gamelabels.py)
+- [gamenames.py](../../engine/gamenames.py)
+- [meanings.py](../../engine/meanings.py)
+- [textlabels.py](../../engine/textlabels.py)
+
+## Constants
+
+- [gamelabels__GAME_LABELS.json](../../generated/named/full/gamelabels__GAME_LABELS.json)
+- [gamelabels__OWNER_LABELS.json](../../generated/named/full/gamelabels__OWNER_LABELS.json)
+- [gamelabels__QUALIFIER_LABELS.json](../../generated/named/full/gamelabels__QUALIFIER_LABELS.json)
+- [gamenames__COLOURWAYS.json](../../generated/named/full/gamenames__COLOURWAYS.json)
+- [gamenames__ITEMS.json](../../generated/named/full/gamenames__ITEMS.json)
+- [gamenames__VEHICLES.json](../../generated/named/full/gamenames__VEHICLES.json)
+- [hashnames__KIND_WORDS.json](../../generated/named/full/hashnames__KIND_WORDS.json)
+- [meanings__BASE.json](../../generated/named/full/meanings__BASE.json)
+- [meanings__OWNER.json](../../generated/named/full/meanings__OWNER.json)
+- [meanings__QUALIFIER.json](../../generated/named/full/meanings__QUALIFIER.json)
+- [textlabels__SUFFIX_TEXT.json](../../generated/named/full/textlabels__SUFFIX_TEXT.json)
+- [textlabels__TEXT.json](../../generated/named/full/textlabels__TEXT.json)

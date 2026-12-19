@@ -1,0 +1,10 @@
+{
+  "source": "engine/robberies.py BANK_TYPES",
+  "count": 4,
+  "data": [
+    "fleeca",
+    "lombank",
+    "shorefront",
+    "otherbank"
+  ]
+}

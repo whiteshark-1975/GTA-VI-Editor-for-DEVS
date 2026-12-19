@@ -1,0 +1,645 @@
+{
+  "GANGS": [
+    [
+      "kingfishers",
+      2139425988,
+      "Kingfishers",
+      2139425988
+    ],
+    [
+      "koltandassociates",
+      367788409,
+      "Kolt & Associates",
+      367788409
+    ],
+    [
+      "finalchapter",
+      980109259,
+      "Final Chapter",
+      980109259
+    ],
+    [
+      "san4san",
+      1270367005,
+      "San4San",
+      1270367005
+    ],
+    [
+      "guardiabrothers",
+      1878736920,
+      "Guardia Brothers",
+      1878736920
+    ],
+    [
+      "lapolillanegra",
+      141159300,
+      "La Polilla Negra",
+      141159300
+    ],
+    [
+      "m7",
+      2475092556,
+      "M7",
+      2475092556
+    ],
+    [
+      "ptty",
+      261899731,
+      "PTT Youngin$",
+      261899731
+    ],
+    [
+      "criminal",
+      3109012280,
+      "Other criminals",
+      275842611
+    ]
+  ],
+  "LOCATIONS": [
+    [
+      "compoundkingfishersbreedingcamp",
+      "kingfishers",
+      "compound",
+      "Breeding Camp",
+      "lakeside RV park (Sunrise RV Park) on Cottonmouth Lake"
+    ],
+    [
+      "compoundkingfishersfishingshacks",
+      "kingfishers",
+      "compound",
+      "Fishing Shacks",
+      "island shacks receiving cocaine by seaplane"
+    ],
+    [
+      "compoundkingfishersseedymotel",
+      "kingfishers",
+      "compound",
+      "Seedy Motel",
+      "dilapidated motel on the edge of the wildlife preserve (Pelican Valley)"
+    ],
+    [
+      "compoundkingfishersstilthouse",
+      "kingfishers",
+      "compound",
+      "Stilt House",
+      null
+    ],
+    [
+      "compoundkoltabandonedhotel",
+      "koltandassociates",
+      "compound",
+      "Abandoned Hotel",
+      "derelict hotel in Port Gellhorn"
+    ],
+    [
+      "compoundkoltandassociatesdocks",
+      "koltandassociates",
+      "compound",
+      "Docks",
+      "docks in Port Gellhorn"
+    ],
+    [
+      "compoundkoltbowlingalley",
+      "koltandassociates",
+      "compound",
+      "Bowling Alley",
+      "abandoned Kingpin Bowling alley"
+    ],
+    [
+      "compoundkoltstashhouse",
+      "koltandassociates",
+      "compound",
+      "Stash House",
+      "small house in Port Gellhorn"
+    ],
+    [
+      "compoundkoltworkvangarage",
+      "koltandassociates",
+      "compound",
+      "Work Van Garage",
+      "June Warehouse, where the pill vans are kept (Port Gellhorn)"
+    ],
+    [
+      3868206848,
+      null,
+      "compound",
+      "Unnamed location",
+      null
+    ],
+    [
+      "compoundfinalchaptercarwash",
+      "finalchapter",
+      "compound",
+      "Car Wash",
+      "Hog Stars garage behind Big Joe's Car Wash, Ambrosia"
+    ],
+    [
+      "compoundfinalchapterclubhouse",
+      "finalchapter",
+      "compound",
+      "Clubhouse",
+      "large compound beyond a vehicle graveyard"
+    ],
+    [
+      "compoundfinalchaptermethfacility",
+      "finalchapter",
+      "compound",
+      "Meth Facility",
+      "rural meth facility near Bellville"
+    ],
+    [
+      "frontfinalchapterbikerbar",
+      "finalchapter",
+      "front",
+      "Biker Bar (front)",
+      "biker bar near Ambrosia / Lake Leonida"
+    ],
+    [
+      "compoundsan4sandrughouse",
+      "san4san",
+      "compound",
+      "Drug House",
+      "house in La Perle"
+    ],
+    [
+      "compoundsan4sanimportgarage",
+      "san4san",
+      "compound",
+      "Import Garage",
+      "old auto body shop in La Perle"
+    ],
+    [
+      "compoundsan4sanrecordingstudio",
+      "san4san",
+      "compound",
+      "Recording Studio",
+      "run-down recording studio in Stockyard"
+    ],
+    [
+      "compoundsan4santowerblock",
+      "san4san",
+      "compound",
+      "Tower Block",
+      "apartment complex in Rockridge"
+    ],
+    [
+      "frontsan4sanrareshoes",
+      "san4san",
+      "front",
+      "Rare Shoes (front)",
+      null
+    ],
+    [
+      "compoundguardiabrothersboatyard",
+      "guardiabrothers",
+      "compound",
+      "Boatyard",
+      "boatyard on Northbrook Drive, Little Cuba"
+    ],
+    [
+      "compoundguardiabrothersdistributioncenter",
+      "guardiabrothers",
+      "compound",
+      "Distribution Center",
+      "Saber Shipping yard / industrial facility in Balsero"
+    ],
+    [
+      "compoundguardiabrothersstagingpoint",
+      "guardiabrothers",
+      "compound",
+      "Staging Point",
+      "run-down building in Little Cuba"
+    ],
+    [
+      "compoundlapolillanegrafishwarehouse",
+      "lapolillanegra",
+      "compound",
+      "Fish Warehouse",
+      null
+    ],
+    [
+      "compoundlapolillanegrasafehouse",
+      "lapolillanegra",
+      "compound",
+      "Safe House",
+      "secluded, heavily fortified compound"
+    ],
+    [
+      "compoundm7junkyard",
+      "m7",
+      "compound",
+      "Junkyard",
+      "Nova Auto junkyard on the edge of Hamlet"
+    ],
+    [
+      "compoundm7weedgrow",
+      "m7",
+      "compound",
+      "Weed Grow",
+      "hydroponic tents in the woods outside Millport"
+    ],
+    [
+      "compoundpttyabandonedcommunitycenter",
+      "ptty",
+      "compound",
+      "Abandoned Community Center",
+      "Kamar Devon community center, Southside"
+    ],
+    [
+      "compoundpttyhouselockup",
+      "ptty",
+      "compound",
+      "House Lockup",
+      null
+    ],
+    [
+      "compoundpttyillegalgoodsstore",
+      "ptty",
+      "compound",
+      "Illegal Goods Store",
+      null
+    ],
+    [
+      "compoundcriminalcartheftring",
+      "criminal",
+      "compound",
+      "Car Theft Ring",
+      null
+    ],
+    [
+      "compoundcriminaldrugkingpin",
+      "criminal",
+      "compound",
+      "Drug Kingpin",
+      null
+    ],
+    [
+      "compoundcriminalecstasygarage",
+      "criminal",
+      "compound",
+      "Ecstasy Garage",
+      "ecstasy lab behind a garage door in Ocean Beach"
+    ],
+    [
+      "compoundcriminalgraffitilab",
+      "criminal",
+      "compound",
+      "Graffiti Lab",
+      null
+    ],
+    [
+      "compoundcriminalindustrialweedgrow",
+      "criminal",
+      "compound",
+      "Industrial Weed Grow",
+      "factory in North Mariana County"
+    ],
+    [
+      "compoundcriminalmushroomgrow",
+      "criminal",
+      "compound",
+      "Mushroom Grow",
+      "remote farm in Frogswater"
+    ],
+    [
+      "compoundcriminalnarcoboatrunner",
+      "criminal",
+      "compound",
+      "Narco Boat Runner",
+      null
+    ],
+    [
+      "compoundcriminalvehiclechopshop",
+      "criminal",
+      "compound",
+      "Vehicle Chop Shop",
+      "chop shop in a towing lot in Salton"
+    ],
+    [
+      "compoundcriminalweaponsexport",
+      "criminal",
+      "compound",
+      "Weapons Export",
+      "secure storage compound in Balsero"
+    ],
+    [
+      "frontcriminalcigarimport",
+      "criminal",
+      "front",
+      "Cigar Import (front)",
+      "back room of a liquor store in La Perle"
+    ],
+    [
+      "frontcriminalexoticanimals",
+      "criminal",
+      "front",
+      "Exotic Animals (front)",
+      "liquor store in Key Lento"
+    ],
+    [
+      "frontcriminalgasstationmeth",
+      "criminal",
+      "front",
+      "Gas Station Meth (front)",
+      "gas station in Emerald Springs"
+    ],
+    [
+      2143330220,
+      "criminal",
+      "front",
+      "Barbershop Drugs (front)",
+      "the game text has a \"Barbershop Weed Front\""
+    ],
+    [
+      "bankdruthers",
+      null,
+      "bank",
+      "Bank (Druthers)",
+      null
+    ],
+    [
+      "bankfleecavcia",
+      null,
+      "bank",
+      "Bank (Fleeca VCIA)",
+      null
+    ]
+  ],
+  "PER_GANG": [
+    [
+      "discovered",
+      "ganglocationsdiscovered"
+    ],
+    [
+      "cleared",
+      "ganglocationscleared"
+    ],
+    [
+      "goodsStolen",
+      "valuestolen"
+    ],
+    [
+      "encounters",
+      "uniqueencounters"
+    ],
+    [
+      "membersKilled",
+      "kills"
+    ],
+    [
+      "hits",
+      "successfulhits"
+    ],
+    [
+      "uniqueHits",
+      "uniquehits"
+    ],
+    [
+      "itemsFound",
+      "uniqueitemsfound"
+    ]
+  ],
+  "TOTALS": {
+    "kingfishers": "00000003",
+    "koltandassociates": "00000005",
+    "m7": "00000002",
+    "lapolillanegra": "00000002",
+    "finalchapter": "00000004",
+    "san4san": "00000005",
+    "ptty": "00000002",
+    "guardiabrothers": "00000003",
+    "criminal": "0000000d"
+  },
+  "ITEM_LABELS": {
+    "6a3946ae": "Crowex Watch",
+    "0368ccbe": "Crowex Watch",
+    "15c91700": "Custom weapon",
+    "06986915": "Custom vehicle",
+    "e5b9646b": "Unique Variant",
+    "c8134591": "Office Safe",
+    "3825210a": "Safe",
+    "15475845": "Safe",
+    "4397cd0d": "Safe",
+    "83e256d7": "Locked Safe",
+    "5a21ff87": "Closet Safe",
+    "128d726e": "Upstairs Safe",
+    "b0f0574a": "Crowex Watch",
+    "9654ebf3": "Crowex Watch",
+    "cf04c5b9": "Blanc & Giroux Watch",
+    "b92fdddb": "Novak Watch",
+    "39929752": "Office Safe",
+    "691bceb2": "Office Safe",
+    "81ea3213": "Office Safe",
+    "f01ba75c": "Office Safe",
+    "14992ded": "Office Safe",
+    "6cec4ead": "Office Safe",
+    "af92fd7c": "Dock Warehouse Safe",
+    "a39646d3": "Lieutenant Room Safe",
+    "03e1b604": "Warehouse Safe",
+    "b394172f": "Garage Safe",
+    "4f219949": "Locked Safe",
+    "216552c8": "Locked Safe",
+    "214f74f7": "Unique Truck",
+    "f9b9ccb4": "Custom vehicle",
+    "883fe265": "Unique Variant",
+    "415c4713": "Blanc & Giroux Watch",
+    "ee789964": "Blanc & Giroux Watch",
+    "f68c21a0": "Crowex Watch",
+    "7966aa6a": "Novak Watch",
+    "07f7d07a": "Safe",
+    "207afff4": "Steal the collectible vehicle",
+    "2ac63ae1": "Safe",
+    "3486022e": "Locked Safe",
+    "35c2bad6": "Unique Variant",
+    "37704fa0": "Supercar",
+    "55ae97e0": "Locked Safe",
+    "62594b3e": "Rob the safe",
+    "709d847a": "Rob the safe",
+    "71611173": "Safe",
+    "75bdc074": "Motel Room Safe",
+    "7655311f": "Office Safe",
+    "8081672c": "Unique Variant",
+    "9ba583f2": "Locked safe",
+    "9ca9a3d6": "Office Safe",
+    "9d77d30c": "Locked Safe",
+    "9e0d9d1c": "Garage Safe",
+    "a0cc8099": "Rob the safe",
+    "a19135fb": "Closet Safe",
+    "b28b2416": "Steal the collectible weapon",
+    "c0e4c7ba": "Armory Safe",
+    "c7887cc1": "Locked Safe",
+    "daeefb4e": "Custom Shotgun",
+    "dd720568": "Custom Motorcycle",
+    "f86189e0": "Custom Shotgun"
+  },
+  "MAP_NAMES": {
+    "compoundkingfishersfishingshacks": [
+      1,
+      "Fishing Shacks"
+    ],
+    "compoundkingfishersbreedingcamp": [
+      2,
+      "Sunrise RV Park"
+    ],
+    "compoundkingfishersseedymotel": [
+      3,
+      "Manatee Motel"
+    ],
+    "compoundkoltbowlingalley": [
+      4,
+      "Kingpin Bowling"
+    ],
+    "compoundkoltworkvangarage": [
+      5,
+      "June Warehouse"
+    ],
+    "compoundkoltabandonedhotel": [
+      6,
+      "La Cascara Motel"
+    ],
+    "compoundkoltandassociatesdocks": [
+      7,
+      "Brooks Boatworks"
+    ],
+    "compoundkoltstashhouse": [
+      8,
+      "Stash House"
+    ],
+    "compoundm7junkyard": [
+      9,
+      "M7 Compound"
+    ],
+    "compoundm7weedgrow": [
+      10,
+      "Weed Grow"
+    ],
+    "compoundlapolillanegrafishwarehouse": [
+      11,
+      "Palmer Fishing Warehouse"
+    ],
+    "compoundlapolillanegrasafehouse": [
+      12,
+      "Watson Bay Safehouse"
+    ],
+    "compoundfinalchaptermethfacility": [
+      13,
+      "Farm Fix Meth Lab"
+    ],
+    "frontfinalchapterbikerbar": [
+      14,
+      "Biker Hideout"
+    ],
+    "compoundfinalchaptercarwash": [
+      15,
+      "Hog Stars Garage"
+    ],
+    "compoundfinalchapterclubhouse": [
+      16,
+      "Irons Building Supply"
+    ],
+    "compoundsan4sanrecordingstudio": [
+      17,
+      "Sound4Sound Studio"
+    ],
+    "compoundsan4sandrughouse": [
+      18,
+      "La Perle Trap House"
+    ],
+    "frontsan4sanrareshoes": [
+      19,
+      "Illegal Sneaker Trade"
+    ],
+    "compoundsan4sanimportgarage": [
+      20,
+      "JanJak's Garage"
+    ],
+    "compoundsan4santowerblock": [
+      21,
+      "Parlor Apartments"
+    ],
+    "compoundpttyhouselockup": [
+      22,
+      "Southside Trap House"
+    ],
+    "compoundpttyabandonedcommunitycenter": [
+      23,
+      "Kamar Devon Community Center"
+    ],
+    "compoundguardiabrothersboatyard": [
+      24,
+      "Saber Shipping Yard"
+    ],
+    "compoundguardiabrothersstagingpoint": [
+      25,
+      "Casa Guardia"
+    ],
+    "compoundguardiabrothersdistributioncenter": [
+      26,
+      "Saber Shipping Facility"
+    ],
+    "frontcriminalexoticanimals": [
+      27,
+      "Exotic Animals Front"
+    ],
+    "compoundcriminalgraffitilab": [
+      28,
+      "Mill Station Radar Base"
+    ],
+    "compoundcriminalindustrialweedgrow": [
+      29,
+      "Industrial Weed Grow"
+    ],
+    "compoundcriminalvehiclechopshop": [
+      30,
+      "Slator Towing Inc"
+    ],
+    "compoundcriminalweaponsexport": [
+      31,
+      "Leonida Carrier Warehouse"
+    ],
+    "frontcriminalcigarimport": [
+      32,
+      "Cigar Import Front"
+    ],
+    "compoundcriminalcartheftring": [
+      33,
+      "Chatfield Storage & Logistics"
+    ],
+    "compoundcriminalecstasygarage": [
+      34,
+      "Ocean Beach Lab"
+    ],
+    "compoundcriminaldrugkingpin": [
+      35,
+      "Vespucci Mansion"
+    ],
+    "frontcriminalgasstationmeth": [
+      36,
+      "Gas Station Meth Front"
+    ],
+    "compoundcriminalmushroomgrow": [
+      37,
+      "Walker Farm"
+    ],
+    "7fc09fac": [
+      38,
+      "Backroom Weed Front"
+    ],
+    "compoundcriminalnarcoboatrunner": [
+      39,
+      "Carter Mining Boathouse"
+    ]
+  },
+  "CATEGORY_SIZES": {
+    "7f850cc4": "00000003",
+    "15ec0179": "00000005",
+    "3a6b47cb": "00000004",
+    "4bb8431d": "00000004",
+    "6ffb4018": "00000003",
+    "0869eb84": "00000002",
+    "9386ea4c": "00000002",
+    "0f9c45d3": "00000003",
+    "10710633": "0000000a",
+    "d3044985": "00000005"
+  }
+}

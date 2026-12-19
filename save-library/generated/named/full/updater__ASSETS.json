@@ -1,0 +1,9 @@
+{
+  "source": "engine/updater.py ASSETS",
+  "count": 3,
+  "data": {
+    "windows": "SaveGarage-{v}-windows-x64.zip",
+    "macos": "SaveGarage-{v}-macos.zip",
+    "linux": "SaveGarage-{v}-linux-x64.tar.gz"
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "source": "engine/weapontypes.py WEAPONS",
+  "count": 99,
+  "data": {
+    "01b42dd9": [
+      "assault_rifle",
+      "Compact Assault Rifle",
+      "Kozlov Hind Assault Rifle"
+    ],
+    "0208ac5f": [
+      "melee",
+      "",
+      "Driver"
+    ],
+    "027df103": [
+      "melee",
+      "",
+      ""
+    ],
+    "13a8dc79": [
+      "sniper_rifle",
+      "Sporting Sniper Rifle",
+      "Laird 350 Sniper"
+    ],
+    "1cdd313e": [
+      "assault_rifle",
+      "Bullpup Rifle",
+      "Heathen Assault Rifle"
+    ],
+    "1d1eabbb": [
+      "melee",
+      "",
+      "Putter"
+    ],
+    "1f1a340c": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "1fef3cbd": [
+      "launcher",
+      "Rocket Launcher",
+      "H-AT Launcher"
+    ],
+    "218cbd7d": [
+      "shotgun",
+      "Semi-Auto Stubby Shotgun",
+      "Girardi Verro Shotgun"
+    ],
+    "241c85a2": [
+      "smg",
+      "Micro SMG",
+      "W-10 SMG"
+    ],
+    "25dcbacc": [
+      "melee",
+      "",
+      ""
+    ],
+    "25eae03c": [
+      "thrown",
+      "",
+      ""
+    ],
+    "298d4e30": [
+      "assault_rifle",
+      "Carbine Rifle",
+      "Duke 556 Assault Rifle"
+    ],
+    "29e48687": [
+      "melee",
+      "",
+      "Baseball Bat"
+    ],
+    "29eb8ae0": [
+      "pistol",
+      ".50 Cal Pistol",
+      "Kalinga .50 Pistol"
+    ],
+    "2ada4ba0": [
+      "melee",
+      "",
+      "Wrench"
+    ],
+    "2b14d923": [
+      "melee",
+      "",
+      "Iron"
+    ],
+    "2e40179c": [
+      "shotgun",
+      "Semi-Auto Shotgun",
+      "Girardi AZ1200 Shotgun"
+    ],
+    "2edafb4b": [
+      "melee",
+      "",
+      ""
+    ],
+    "2f824957": [
+      "sniper_rifle",
+      "Combat Sniper Rifle",
+      "FF-SR Sniper"
+    ],
+    "304358ed": [
+      "melee",
+      "",
+      ""
+    ],
+    "362c337e": [
+      "pistol",
+      "Military Pistol",
+      "Girardi ES9 Pistol"
+    ],
+    "3a7f4de1": [
+      "shotgun",
+      "Double Barrel Shotgun",
+      "Shrewsbury Drifter Shotgun"
+    ],
+    "3b209582": [
+      "smg",
+      "Tactical SMG",
+      "Deever Tech DSG SMG"
+    ],
+    "3bb4edf6": [
+      "melee",
+      "",
+      "Hammer"
+    ],
+    "3db03763": [
+      "sniper_rifle",
+      "Hunting Sniper Rifle",
+      "SM-69 Sniper"
+    ],
+    "3def9f33": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "40c2bfb8": [
+      "revolver",
+      "Compact Revolver",
+      "WCR1 Compact Revolver"
+    ],
+    "42a2194a": [
+      "smg",
+      "Combat SMG",
+      "Schlamm DW-9 SMG"
+    ],
+    "44b3e022": [
+      "melee",
+      "",
+      ""
+    ],
+    "4969611c": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "517ab3f0": [
+      "thrown",
+      "",
+      ""
+    ],
+    "535741a4": [
+      "melee",
+      "",
+      "Wrench"
+    ],
+    "5694b416": [
+      "small_game_rifle",
+      "Small Game Rifle",
+      "W-22 Small Game Rifle"
+    ],
+    "573fe73a": [
+      "melee",
+      "",
+      "Hammer"
+    ],
+    "57df654f": [
+      "melee",
+      "",
+      ""
+    ],
+    "5875b5dc": [
+      "pistol",
+      "Service Pistol",
+      "Klose K17 Pistol"
+    ],
+    "58a6daa2": [
+      "pistol",
+      "Automatic Pistol",
+      "Klose K17 MCD Pistol"
+    ],
+    "5dd5e66d": [
+      "assault_rifle",
+      "Assault Rifle",
+      "KZ-59 Assault Rifle"
+    ],
+    "5ddf8e20": [
+      "launcher",
+      "Rocket Launcher",
+      "H-AT Launcher"
+    ],
+    "5ea6e528": [
+      "smg",
+      "Heavy SMG",
+      "Vatra SMG"
+    ],
+    "62315124": [
+      "shotgun",
+      "Auto Shotgun",
+      "KVGA-12 Shotgun"
+    ],
+    "63701876": [
+      "pistol",
+      "Heavy Pistol",
+      "Duke 1922 Pistol"
+    ],
+    "63900e61": [
+      "revolver",
+      "Magnum Revolver",
+      "Duke Mustang .357 Revolver"
+    ],
+    "6531e559": [
+      "melee",
+      "",
+      "Wrench"
+    ],
+    "6b992eee": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "6d3c24f6": [
+      "melee",
+      "",
+      "Wedge"
+    ],
+    "6ee185ac": [
+      "shotgun",
+      "Sporting Shotgun",
+      "MK Longshot Shotgun"
+    ],
+    "7115d13a": [
+      "launcher",
+      "Rotary Grenade Launcher",
+      "GLR40 Launcher"
+    ],
+    "72e7b75c": [
+      "melee",
+      "",
+      "Hammer"
+    ],
+    "73c0e6bd": [
+      "shotgun",
+      "Stubby Shotgun",
+      "Gorse 425 Shotgun"
+    ],
+    "74fbf8d2": [
+      "melee",
+      "",
+      "Mini Putter"
+    ],
+    "77080f3e": [
+      "tactical_rifle",
+      "Combat Rifle",
+      "W-14 Rifle"
+    ],
+    "78f78bad": [
+      "smg",
+      "Assault SMG",
+      "PD-90 SMG"
+    ],
+    "796a1f2a": [
+      "revolver",
+      "Special Revolver",
+      "H&L Morgan Revolver"
+    ],
+    "817f229b": [
+      "smg",
+      "Machine Pistol",
+      "Type 9 SMG"
+    ],
+    "82ace2d4": [
+      "thrown",
+      "",
+      ""
+    ],
+    "8a47693c": [
+      "shotgun",
+      "Combat Shotgun",
+      "Comshot 12 Shotgun"
+    ],
+    "8a545ec9": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "8d6185fc": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "92b24a47": [
+      "melee",
+      "",
+      "Hammer"
+    ],
+    "98e79c22": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "9a605b86": [
+      "launcher",
+      "Compact Grenade Launcher",
+      "Boomer Launcher"
+    ],
+    "9b877501": [
+      "smg",
+      "Military SMG",
+      "VF5 SMG"
+    ],
+    "9c7767fe": [
+      "special",
+      "",
+      "Bullhead Speargun"
+    ],
+    "9fcad864": [
+      "pistol",
+      "Tactical Pistol",
+      "Schlamm DRX Pistol"
+    ],
+    "a0f6d6a7": [
+      "pistol",
+      "Compact Pistol",
+      "Nipper .38 Pistol"
+    ],
+    "a17b7528": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "a4c51aae": [
+      "shotgun",
+      "Heavy Shotgun",
+      "Girardi Super400 Shotgun"
+    ],
+    "a856495a": [
+      "melee",
+      "",
+      "Baseball Bat"
+    ],
+    "a96d4140": [
+      "revolver",
+      "Heavy Revolver",
+      "Scorpio Akulus Revolver"
+    ],
+    "acbf3e81": [
+      "tactical_rifle",
+      "Marksman Rifle",
+      "M306 Rifle"
+    ],
+    "b0942fb7": [
+      "revolver",
+      "Double Action Revolver",
+      "H&L .38 Revolver"
+    ],
+    "b371b958": [
+      "assault_rifle",
+      "Special Carbine",
+      "VF-G1 Assault Rifle"
+    ],
+    "b46f4efe": [
+      "pistol",
+      "Burst Pistol",
+      "Girardi ES18 Pistol"
+    ],
+    "bb98e9a9": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "c24e18bf": [
+      "thrown",
+      "",
+      ""
+    ],
+    "c4e9d4ed": [
+      "sniper_rifle",
+      "Advanced Sniper Rifle",
+      "SMS-01 Sniper"
+    ],
+    "c64cc482": [
+      "melee",
+      "",
+      "Wrench"
+    ],
+    "cd41efd4": [
+      "melee",
+      "",
+      ""
+    ],
+    "cecd88ab": [
+      "special",
+      "",
+      "Flasher Flare Gun"
+    ],
+    "cf339c0d": [
+      "tactical_rifle",
+      "Marksman Elite Rifle",
+      "M306 TMR Rifle"
+    ],
+    "d1882243": [
+      "machine_gun",
+      "Combat Machine Gun",
+      "M350 LMG"
+    ],
+    "d20c3144": [
+      "assault_rifle",
+      "Battle Rifle",
+      "FRA Assault Rifle"
+    ],
+    "d39bacd9": [
+      "melee",
+      "",
+      ""
+    ],
+    "d5b28de0": [
+      "melee",
+      "",
+      ""
+    ],
+    "dc972f17": [
+      "melee",
+      "",
+      "Wrench"
+    ],
+    "dd26fa33": [
+      "shotgun",
+      "Sporting Sawed-Off",
+      "MK Shortstraw Shotgun"
+    ],
+    "e685e32f": [
+      "tactical_rifle",
+      "Tactical Rifle",
+      "H&L Mediator Rifle"
+    ],
+    "e9578d10": [
+      "melee",
+      "",
+      ""
+    ],
+    "ec26da4a": [
+      "melee",
+      "",
+      "Knife"
+    ],
+    "ed6e6008": [
+      "melee",
+      "",
+      ""
+    ],
+    "edda1bf8": [
+      "smg",
+      "Compact Military SMG",
+      "VF5C SMG"
+    ],
+    "f238661c": [
+      "shotgun",
+      "Pump Action Shotgun",
+      "Moreland 850 Shotgun"
+    ],
+    "f2fb85f4": [
+      "machine_gun",
+      "Assault Machine Gun",
+      "LMG 6 Machine Gun"
+    ],
+    "f591e1d5": [
+      "special",
+      "",
+      "Shocker Stun Gun"
+    ],
+    "f6a49c8c": [
+      "shotgun",
+      "Double Barrel Sawed-Off",
+      "Shrewsbury Hobo Shotgun"
+    ],
+    "f6f083a9": [
+      "sniper_rifle",
+      "Heavy Sniper Rifle",
+      "FF-50 Sniper"
+    ],
+    "fb1f3128": [
+      "melee",
+      "",
+      ""
+    ]
+  }
+}

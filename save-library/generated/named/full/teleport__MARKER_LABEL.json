@@ -1,0 +1,11 @@
+{
+  "source": "engine/teleport.py MARKER_LABEL",
+  "count": 5,
+  "data": {
+    "ground": "Map marker at street level",
+    "shore": "Map marker at the water's edge",
+    "lower": "Map marker on the lowest level",
+    "upper": "Map marker on an upper floor or roof",
+    "deck": "Map marker on a road deck (bridge or overpass)"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "note": "Race suggestions are random. R5 billboard county inferred by elimination. See generated/waink-r10-crosswalk.tsv.",
+  "base": {},
+  "racing": {
+    "e9bf7da0": "Thrillbilly Mud Club",
+    "cd8a21a6": "Thrillbilly Mud Club",
+    "968b33a9": "Thrillbilly Mud Club",
+    "138ed13e": "Thrillbilly Mud Club",
+    "933828f9": "Thrillbilly Mud Club",
+    "063f3aef": "Thrillbilly Mud Club",
+    "a9710164": "Thrillbilly Mud Club",
+    "3bc1fa0e": "Gellhorn Raceway",
+    "dc4de70d": "Gellhorn Raceway",
+    "1545ad16": "Gellhorn Raceway",
+    "3998e6ec": "Gellhorn Raceway",
+    "b9dffa52": "Gellhorn Raceway",
+    "fc237a04": "Gellhorn Raceway",
+    "520f3da1": "Gellhorn Raceway",
+    "2df90ee6": "Gellhorn Raceway",
+    "4849131c": "Gellhorn Raceway",
+    "ecd5c9f9": "Gellhorn Raceway",
+    "bf54853b": "Gellhorn Raceway",
+    "7a88f79b": "Boone Speedway",
+    "3a97b294": "Boone Speedway",
+    "aad55c3d": "Ambrosia Raceway",
+    "959544ac": "Ambrosia Raceway",
+    "39ef7a77": "Animal Crackers (by elimination)",
+    "2c40df1a": "Animal Crackers (by elimination)",
+    "40500734": "Animal Crackers (by elimination)",
+    "8a528867": "Animal Crackers (by elimination)",
+    "e2b74c00": "Animal Crackers (by elimination)",
+    "1759b54c": "Animal Crackers (by elimination)",
+    "f600aec8": "Animal Crackers (by elimination)",
+    "bc6ebba5": "Animal Crackers (by elimination)"
+  },
+  "waink": {
+    "998181d6": {
+      "name": "Peewees Billboard - Vice-Dale County",
+      "group": "Peewees Billboards",
+      "method": "Elimination"
+    }
+  }
+}

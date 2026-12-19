@@ -1,0 +1,58 @@
+# Story, missions and heists
+
+[All topics](../README.md) · [AI file list](index.json)
+
+Check prerequisites before writing progression or rewards.
+
+## Guides and data
+
+- [field-guide.md](../../sections/story/field-guide.md)
+- [06-completion-dead-angles.md](../../06-completion-dead-angles.md)
+- [story-recap-fields.tsv](../../sections/story/story-recap-fields.tsv)
+
+## Catalogs
+
+- [story-order.json](../../sections/story/story-order.json)
+- [heistprep-catalog.json](../../generated/heistprep-catalog.json)
+- [sidemissions-catalog.json](../../generated/sidemissions-catalog.json)
+- [storyblock-catalog.json](../../generated/storyblock-catalog.json)
+- [storyfixes-catalog.json](../../generated/storyfixes-catalog.json)
+- [storyhair-catalog.json](../../generated/storyhair-catalog.json)
+- [tasks-catalog.json](../../generated/tasks-catalog.json)
+
+## Reference logic
+
+- [heistprep.py](../../engine/heistprep.py)
+- [sidemissions.py](../../engine/sidemissions.py)
+- [sidemissionsdata.py](../../engine/sidemissionsdata.py)
+- [storyblock.py](../../engine/storyblock.py)
+- [storyfixes.py](../../engine/storyfixes.py)
+- [storyhair.py](../../engine/storyhair.py)
+- [tasks.py](../../engine/tasks.py)
+
+## Constants
+
+- [heistprep__CHARGES.json](../../generated/named/full/heistprep__CHARGES.json)
+- [heistprep__TOWERS.json](../../generated/named/full/heistprep__TOWERS.json)
+- [sidemissions__OFFERED_STATES.json](../../generated/named/full/sidemissions__OFFERED_STATES.json)
+- [sidemissions__OPTIONAL_TYPES.json](../../generated/named/full/sidemissions__OPTIONAL_TYPES.json)
+- [sidemissionsdata__REFUSED.json](../../generated/named/full/sidemissionsdata__REFUSED.json)
+- [sidemissionsdata__TASKS.json](../../generated/named/full/sidemissionsdata__TASKS.json)
+- [storyblock__CHARACTERS.json](../../generated/named/full/storyblock__CHARACTERS.json)
+- [storyblock__GEARUP_GUNS.json](../../generated/named/full/storyblock__GEARUP_GUNS.json)
+- [storyhair__BEARDS.json](../../generated/named/full/storyhair__BEARDS.json)
+- [storyhair__BROWS.json](../../generated/named/full/storyhair__BROWS.json)
+- [storyhair__COLOURS.json](../../generated/named/full/storyhair__COLOURS.json)
+- [storyhair__JASON_STYLES.json](../../generated/named/full/storyhair__JASON_STYLES.json)
+- [storyhair__LASHES.json](../../generated/named/full/storyhair__LASHES.json)
+- [storyhair__NPC_STYLES.json](../../generated/named/full/storyhair__NPC_STYLES.json)
+- [storyhair__REASONS.json](../../generated/named/full/storyhair__REASONS.json)
+- [storyhair__STYLES.json](../../generated/named/full/storyhair__STYLES.json)
+- [storyhair__WHO.json](../../generated/named/full/storyhair__WHO.json)
+- [tasks__COUNTER.json](../../generated/named/full/tasks__COUNTER.json)
+- [tasks__KNOWN_OPTIONAL.json](../../generated/named/full/tasks__KNOWN_OPTIONAL.json)
+- [tasks__PCT.json](../../generated/named/full/tasks__PCT.json)
+- [tasks__SEEN_IN.json](../../generated/named/full/tasks__SEEN_IN.json)
+- [tasks__SIDE_MISSIONS.json](../../generated/named/full/tasks__SIDE_MISSIONS.json)
+- [tasks__STORY_TITLES.json](../../generated/named/full/tasks__STORY_TITLES.json)
+- [tasks__TYPES.json](../../generated/named/full/tasks__TYPES.json)

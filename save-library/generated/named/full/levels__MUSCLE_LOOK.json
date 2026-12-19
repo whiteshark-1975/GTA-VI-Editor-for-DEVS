@@ -1,0 +1,19 @@
+{
+  "source": "engine/levels.py MUSCLE_LOOK",
+  "count": 2,
+  "data": {
+    "lucia": [
+      40,
+      60,
+      80,
+      90,
+      100
+    ],
+    "jason": [
+      40,
+      60,
+      80,
+      100
+    ]
+  }
+}

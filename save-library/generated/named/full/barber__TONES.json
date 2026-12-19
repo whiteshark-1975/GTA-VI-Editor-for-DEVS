@@ -1,0 +1,122 @@
+{
+  "source": "engine/barber.py TONES",
+  "count": 29,
+  "data": {
+    "Black Jet": [
+      "1c1714",
+      null
+    ],
+    "Black Ombre": [
+      "1a1512",
+      "d8bf8c"
+    ],
+    "Blonde Ash": [
+      "b7a687",
+      null
+    ],
+    "Blonde Balayage": [
+      "6b4f36",
+      "dcc293"
+    ],
+    "Blonde Bleach": [
+      "e6d8b8",
+      null
+    ],
+    "Blonde Copper": [
+      "c88a54",
+      null
+    ],
+    "Blonde Dark": [
+      "8d6b44",
+      null
+    ],
+    "Blonde Light": [
+      "d6bd8a",
+      null
+    ],
+    "Blonde Ombre": [
+      "d6bd8a",
+      "e2a2b6"
+    ],
+    "Blonde Peach": [
+      "e7b79c",
+      null
+    ],
+    "Blue": [
+      "6f9bd6",
+      null
+    ],
+    "Brown Ash": [
+      "5a4a3e",
+      null
+    ],
+    "Brown Balayage": [
+      "3b2a1e",
+      "9a7650"
+    ],
+    "Brown Copper": [
+      "7d3f22",
+      null
+    ],
+    "Brown Dark": [
+      "3a2a20",
+      null
+    ],
+    "Brown Highlights": [
+      "3e2b20",
+      "8c6642"
+    ],
+    "Brown Light": [
+      "6b4a33",
+      null
+    ],
+    "Green": [
+      "5fae6a",
+      null
+    ],
+    "Lilac": [
+      "b49bd6",
+      null
+    ],
+    "Magenta": [
+      "171214",
+      "c2307a"
+    ],
+    "Orange": [
+      "c8703f",
+      null
+    ],
+    "Pastel Blue": [
+      "c9d3dc",
+      "9fb9d8"
+    ],
+    "Pink": [
+      "e06a9c",
+      null
+    ],
+    "Platinum": [
+      "e8e3d8",
+      null
+    ],
+    "Platinum Rose": [
+      "e5c8c4",
+      null
+    ],
+    "Platinum Warm": [
+      "e7dbc2",
+      null
+    ],
+    "Red": [
+      "a42c22",
+      null
+    ],
+    "Rose": [
+      "d8a08a",
+      null
+    ],
+    "Yellow": [
+      "d6b25a",
+      null
+    ]
+  }
+}

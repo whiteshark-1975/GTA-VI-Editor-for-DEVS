@@ -1,0 +1,40 @@
+{
+  "module": "garagepolice",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "Police looks for the Garage: the game's own patrol-car parts on a normal car (community runtime feature data, engine only;",
+  "tables": {
+    "POLICE_ITEMS": {
+      "count": 30,
+      "sample": {
+        "e5dd19fe": "airgator",
+        "4231b522": "aleutian",
+        "3ca9a91a": "ambulance2",
+        "37073fb9": "apc",
+        "77ef9c79": "bison1800",
+        "3b6b5f28": "bison900",
+        "514f90bc": "blast",
+        "b5a818d2": "buffalo"
+      }
+    },
+    "POLICE_MARKERS": {
+      "count": 2
+    },
+    "POLICE_MODELS": {
+      "count": 30
+    },
+    "ROOF_BARS": {
+      "count": 5
+    },
+    "ROOF_BAR_BY_HASH": {
+      "count": 5,
+      "sample": {
+        "5d95d924": "cmn_siren_roofbar1_01",
+        "b7ec0dd7": "cmn_siren_roofbar1_02",
+        "60199928": "cmn_siren_roofbar1_02_tinted_rb",
+        "e858eeb0": "cmn_siren_roofbar1_03",
+        "2d16f82b": "cmn_siren_roofbar1_05"
+      }
+    }
+  }
+}

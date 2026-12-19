@@ -1,0 +1,34 @@
+{
+  "module": "rangerewards",
+  "feature": "rangeRewards",
+  "consts": {
+    "AWARDS": {
+      "count": 12
+    },
+    "BLOCK0_MAX": "000088cf",
+    "BLOCK1_MIN": "000088fb",
+    "FEATURE": "rangeRewards",
+    "K_BLOCK": "$0x56585b94",
+    "K_IDS": "$0xc17a88eb",
+    "K_STATES": "$0xd681b464",
+    "PICK": {
+      "count": 2
+    },
+    "REWARDS": {
+      "count": 12
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "risk",
+    "total",
+    "courses",
+    "gold",
+    "given",
+    "missing",
+    "rewards",
+    "eligible",
+    "canGive",
+    "problem"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "module": "storyblock",
+  "feature": "storyBlock",
+  "consts": {
+    "BY_ID": {
+      "count": 7
+    },
+    "CHARACTERS": {
+      "count": 2
+    },
+    "FEATURE": "storyBlock",
+    "GEARUP_GUNS": {
+      "count": 32
+    },
+    "ITEMS": {
+      "count": 7
+    },
+    "MISSIONS": {
+      "count": 7
+    },
+    "ROOM": "0000012c"
+  },
+  "sample_live_keys": [
+    "feature",
+    "known",
+    "missions",
+    "pending",
+    "room",
+    "roomCap",
+    "risk"
+  ]
+}

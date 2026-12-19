@@ -1,0 +1,216 @@
+{
+  "source": "engine/storyhair.py STYLES",
+  "count": 35,
+  "data": [
+    [
+      "a187dec1",
+      "Chapter 2 waves",
+      "hairlob_fr1_016_wavy_l07",
+      true
+    ],
+    [
+      "6680f06e",
+      "Long braid",
+      "long French braid",
+      true
+    ],
+    [
+      "15a16cb0",
+      "Curly side ponytail",
+      "hairponytail_fr1_014_wavy_l08",
+      true
+    ],
+    [
+      "45cbd48b",
+      "Sleek high ponytail",
+      "hairponytail_fr1_012_straight_l08",
+      true
+    ],
+    [
+      "f7d5f3de",
+      "Mid-length wavy ponytail",
+      "hairponytail_fr1_013_wavy_l08",
+      false
+    ],
+    [
+      "a1d959d6",
+      "Curly low ponytail",
+      "player_story000_00_hairponytail_fr1_001_wavy_l08",
+      false
+    ],
+    [
+      "afbc682d",
+      "Messy curly loose bun",
+      "hairbun_fr1_006_wavy_l06",
+      false
+    ],
+    [
+      "1b4a8b04",
+      "Braided high bun",
+      "hairtopknot_fr1_008_wavy_l06",
+      false
+    ],
+    [
+      "c3705dc9",
+      "Default ponytail",
+      "her default story ponytail",
+      false
+    ],
+    [
+      "09ceab10",
+      "Disguise bob wig 1",
+      "wigsbob_fr1_000_straight_l05 (Tourist Trap)",
+      false
+    ],
+    [
+      "44cb5cfa",
+      "Disguise bob wig 2",
+      "wigsbob_fr1_001_straight_l05 (Tourist Trap)",
+      false
+    ],
+    [
+      "050c999f",
+      "Story bob",
+      "player_story000_00_hairbob_fr1_000_straight_l06",
+      false
+    ],
+    [
+      "a5b42fb1",
+      "Straight bob",
+      "hairbob_fr1_002_straight_l05",
+      false
+    ],
+    [
+      "4d8422af",
+      "Buzz cut",
+      "player_story000_00_hairbuzzcut_fr1_000_straight_l01",
+      false
+    ],
+    [
+      "02b84ee7",
+      "Wavy story ponytail",
+      "player_story000_00_hairponytail_fr1_002_wavy_l08",
+      false
+    ],
+    [
+      "ffcbd49f",
+      "Wavy story ponytail, pulled back",
+      "player_story000_00_hairponytail_fr1_002_wavy_l08 (p)",
+      false
+    ],
+    [
+      "c7b76657",
+      "Default ponytail, loose",
+      "player_story000_00_hairponytail_fr1_000_wavy_l08",
+      false
+    ],
+    [
+      "8833040c",
+      "Long straight ponytail",
+      "hairponytail_fr1_033_straight_l08",
+      false
+    ],
+    [
+      "9ee358b2",
+      "Long wavy ponytail",
+      "hairponytail_fr1_041_wavy_l08",
+      false
+    ],
+    [
+      "9bd7726a",
+      "Wavy top knot",
+      "hairtopknot_fr1_000_wavy_l08 (Dealer's Choice)",
+      false
+    ],
+    [
+      "df8014a3",
+      "Wavy top knot, tight",
+      "hairtopknot_fr1_000_wavy_l08",
+      false
+    ],
+    [
+      "979f39ea",
+      "Straight top knot",
+      "hairtopknot_fr1_005_straight_l07",
+      false
+    ],
+    [
+      "291da2db",
+      "Sleek low bun",
+      "hairbun_fr1_015_straight_l08",
+      false
+    ],
+    [
+      "c1795585",
+      "Sleek bun",
+      "hairbun_fr1_016_straight_l08 (VCIA Takedown)",
+      false
+    ],
+    [
+      "6e3c12fe",
+      "Wavy half bun",
+      "hairhalfbun_fr1_004_wavy_l05",
+      false
+    ],
+    [
+      "c9a9a5c6",
+      "Long Dutch braids",
+      "hairdutchbraid_fr1_000_wavy_l09",
+      false
+    ],
+    [
+      "07bac6e5",
+      "Dutch braid",
+      "hairdutchbraid_fr1_001_wavy_l08 (Bird in the Hand)",
+      false
+    ],
+    [
+      "b28999cf",
+      "Braided Dutch braids",
+      "hairdutchbraid_fr1_002_braided_l08",
+      false
+    ],
+    [
+      "c1b05a8b",
+      "Short Dutch braids",
+      "hairdutchbraid_fr1_003_wavy_l06",
+      false
+    ],
+    [
+      "d3f83be7",
+      "Mid-length Dutch braids",
+      "hairdutchbraid_fr1_004_wavy_l07",
+      false
+    ],
+    [
+      "334ba74a",
+      "Wavy Dutch braids",
+      "hairdutchbraid_fr1_005_wavy_l08",
+      false
+    ],
+    [
+      "79c71a69",
+      "Braided cornrows",
+      "haircornrows_fr1_004_braided_l07 (Cooties)",
+      false
+    ],
+    [
+      "1fb2996c",
+      "Long wavy lob",
+      "hairlob_fr1_035_wavy_l08",
+      false
+    ],
+    [
+      "b8ac9d96",
+      "Straight lob",
+      "hairlob_fr1_020_straight_l07",
+      false
+    ],
+    [
+      "50c92797",
+      "Wavy shoulder lob",
+      "cs_lori_heder_hairlob_fr1_000_wavy_l07",
+      false
+    ]
+  ]
+}

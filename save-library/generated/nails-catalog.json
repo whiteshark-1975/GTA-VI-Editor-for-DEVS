@@ -1,0 +1,68 @@
+{
+  "module": "nails",
+  "consts": {
+    "FEATURE": "nails",
+    "KINDS": {
+      "manicure": 2425152053,
+      "pedicure": 1837192706
+    },
+    "LABEL": {
+      "manicure": "Fingernails",
+      "pedicure": "Toenails"
+    },
+    "WHO": [
+      "lucia",
+      "jason"
+    ]
+  },
+  "sample_live": {
+    "feature": "nails",
+    "risk": "experimental",
+    "characters": {
+      "lucia": {
+        "key": "lucia",
+        "name": "Lucia",
+        "problem": null,
+        "kinds": {
+          "manicure": {
+            "slot": "908ce235",
+            "applied": "e73f6963",
+            "count": 1,
+            "rows": [
+              {
+                "id": "e73f6963",
+                "name": "Sky Ombr\u00e9 & Gold Flecks",
+                "applied": true
+              }
+            ]
+          },
+          "pedicure": {
+            "slot": "6d815602",
+            "applied": null,
+            "count": 0,
+            "rows": []
+          }
+        }
+      },
+      "jason": {
+        "key": "jason",
+        "name": "Jason",
+        "problem": null,
+        "kinds": {
+          "manicure": {
+            "slot": "908ce235",
+            "applied": null,
+            "count": 0,
+            "rows": []
+          },
+          "pedicure": {
+            "slot": "6d815602",
+            "applied": null,
+            "count": 0,
+            "rows": []
+          }
+        }
+      }
+    }
+  }
+}

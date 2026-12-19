@@ -1,0 +1,21 @@
+{
+  "module": "garagestock",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "Stock vehicle build parts for garage.py (generated; do not edit by hand).",
+  "tables": {
+    "STOCK": {
+      "count": 238,
+      "sample": {
+        "8316534f": 11,
+        "4c80eb0e": 11,
+        "5d0aac8f": 11,
+        "8777ee43": 11,
+        "fdaebf27": 11,
+        "2d6d913b": 11,
+        "45d56ada": 11,
+        "b98738f8": 11
+      }
+    }
+  }
+}

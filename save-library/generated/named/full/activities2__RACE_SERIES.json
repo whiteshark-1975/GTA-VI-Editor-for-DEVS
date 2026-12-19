@@ -1,0 +1,11 @@
+{
+  "source": "engine/activities2.py RACE_SERIES",
+  "count": 5,
+  "data": [
+    "boone_speedway",
+    "gellhorn_raceyway",
+    "illegal_offroad_racing",
+    "illegal_street_racing",
+    "thrillbilly"
+  ]
+}

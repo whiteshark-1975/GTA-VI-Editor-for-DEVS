@@ -1,0 +1,22 @@
+{
+  "source": "engine/curlshim.py ALIASES",
+  "count": 16,
+  "data": {
+    "-m": "--max-time",
+    "-D": "--dump-header",
+    "-w": "--write-out",
+    "-K": "--config",
+    "-A": "--user-agent",
+    "-Y": "--speed-limit",
+    "-y": "--speed-time",
+    "-x": "--proxy",
+    "-X": "--request",
+    "-H": "--header",
+    "-F": "--form",
+    "-o": "--output",
+    "-d": "--data",
+    "-f": "--fail",
+    "-L": "--location",
+    "-V": "--version"
+  }
+}

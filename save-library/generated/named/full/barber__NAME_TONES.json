@@ -1,0 +1,46 @@
+{
+  "source": "engine/barber.py NAME_TONES",
+  "count": 10,
+  "data": {
+    "Black-Blonde": [
+      "1a1512",
+      "d8bf8c"
+    ],
+    "Blonde-Brown": [
+      "d6bd8a",
+      "6b4a33"
+    ],
+    "Brown-Blonde": [
+      "6b4a33",
+      "d6bd8a"
+    ],
+    "Platinum-Brown": [
+      "e8e3d8",
+      "4a3426"
+    ],
+    "Pink-Blonde": [
+      "e2a2b6",
+      "d6bd8a"
+    ],
+    "Dark Blonde-Brown": [
+      "8d6b44",
+      "3a2a20"
+    ],
+    "Dusty Pink & Brown": [
+      "c88f99",
+      "5a3e30"
+    ],
+    "Magenta & Black": [
+      "c2307a",
+      "171214"
+    ],
+    "Brown with Blonde Highlights": [
+      "5a3e2a",
+      "d6bd8a"
+    ],
+    "Dark Blonde Ombré": [
+      "8d6b44",
+      "d6bd8a"
+    ]
+  }
+}

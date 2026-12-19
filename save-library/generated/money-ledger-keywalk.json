@@ -1,0 +1,167 @@
+{
+  "path_count": 34,
+  "paths": [
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532",
+      "type": "array",
+      "n": 2
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0x9d8e7980",
+      "type": "int",
+      "name": "EntryId"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0x6d0bd92f",
+      "type": "int",
+      "name": "OwnerInventoryId"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0xf0e40798/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0x37f7ebed/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0xd876c338/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0xcfcdc72c",
+      "type": "int",
+      "name": "ShopType"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0x706a1287",
+      "type": "int",
+      "name": "IconTexture"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0xa662d8be",
+      "type": "int",
+      "name": "Delta"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0x818f6f6d",
+      "type": "int",
+      "name": "Balance"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x92a8e532[]/$0x1d8ea5ae/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08",
+      "type": "array",
+      "n": 100,
+      "name": "BankLedgerHistoryEntrySaveData"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0x9d8e7980",
+      "type": "int",
+      "name": "EntryId"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0x6d0bd92f",
+      "type": "int",
+      "name": "OwnerInventoryId"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0xf0e40798/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0x37f7ebed/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0xd876c338/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0xcfcdc72c",
+      "type": "int",
+      "name": "ShopType"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0x706a1287",
+      "type": "int",
+      "name": "IconTexture"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0xa662d8be",
+      "type": "int",
+      "name": "Delta"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x1e1e8a08[]/$0x818f6f6d",
+      "type": "int",
+      "name": "Balance"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422",
+      "type": "array",
+      "n": 30,
+      "name": "BankLedgerSavingsHistoryEntrySaveData"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0x9d8e7980",
+      "type": "int",
+      "name": "EntryId"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0x6d0bd92f",
+      "type": "int",
+      "name": "OwnerInventoryId"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0xf0e40798/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0x37f7ebed/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0xd876c338/$data",
+      "type": "str"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0xcfcdc72c",
+      "type": "int",
+      "name": "ShopType"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0x706a1287",
+      "type": "int",
+      "name": "IconTexture"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0xa662d8be",
+      "type": "int",
+      "name": "Delta"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0xf4a14422[]/$0x818f6f6d",
+      "type": "int",
+      "name": "Balance"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x61b52c47",
+      "type": "array",
+      "n": 1
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x61b52c47[]/$0xef3665c9",
+      "type": "int",
+      "name": "Type"
+    },
+    {
+      "path": "$0x24d043f2/$0x6296c122/$0x45a134ec/$0x61b52c47[]/$0x432b921c",
+      "type": "float",
+      "name": "FaceValue"
+    }
+  ]
+}

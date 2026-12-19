@@ -1,0 +1,13 @@
+{
+  "source": "engine/collectibles2.py GATE_NEEDS",
+  "count": 2,
+  "data": {
+    "scantargets": [
+      "story"
+    ],
+    "unidentified": [
+      "story",
+      "wyman"
+    ]
+  }
+}

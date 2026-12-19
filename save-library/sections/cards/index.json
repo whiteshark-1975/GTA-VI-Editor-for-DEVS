@@ -1,0 +1,16 @@
+{
+  "title": "Collectible cards",
+  "entry": "sections/cards/README.md",
+  "files": [
+    "11-collectible-cards.md",
+    "generated/card-world.tsv",
+    "generated/carddata-catalog.json",
+    "generated/collectible-cards.json",
+    "generated/named/cards.json",
+    "sections/cards/card_inventory.py.txt",
+    "sections/cards/card_world.py.txt",
+    "engine/carddata.py",
+    "generated/named/full/carddata__CARDS.json",
+    "generated/named/full/carddata__TEAM_NAMES.json"
+  ]
+}

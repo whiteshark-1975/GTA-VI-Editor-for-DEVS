@@ -1,0 +1,26 @@
+{
+  "source": "engine/barberdata.py BEARD_COLOURS",
+  "count": 5,
+  "data": [
+    [
+      "0a583c2e",
+      "Light Brown"
+    ],
+    [
+      "0f893530",
+      "Dark Chestnut Brown"
+    ],
+    [
+      "30808f68",
+      "Intense Light Blonde"
+    ],
+    [
+      "4c110104",
+      "Intense Jet Black"
+    ],
+    [
+      "ff32a24a",
+      "Blonde Ash"
+    ]
+  ]
+}

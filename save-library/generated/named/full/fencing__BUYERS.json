@@ -1,0 +1,30 @@
+{
+  "source": "engine/fencing.py BUYERS",
+  "count": 4,
+  "data": {
+    "narcotics": [
+      "tyrone",
+      "yasmani",
+      "dunk",
+      "brian",
+      "donnie"
+    ],
+    "jewelry": [
+      "yasmani",
+      "dunk",
+      "brian",
+      "donnie",
+      "tyrone"
+    ],
+    "markedbills": [
+      "yasmani",
+      "tyrone",
+      "brian",
+      "donnie"
+    ],
+    "vehicles": [
+      "randy",
+      "moses"
+    ]
+  }
+}

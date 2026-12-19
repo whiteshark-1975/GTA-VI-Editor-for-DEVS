@@ -1,0 +1,908 @@
+{
+  "meta": {
+    "TYPES": [
+      "fleeca",
+      "lombank",
+      "shorefront",
+      "otherbank",
+      "payday",
+      "jewelry",
+      "pawn",
+      "convenience",
+      "liquor"
+    ],
+    "ALL_TYPES": [
+      "fleeca",
+      "lombank",
+      "shorefront",
+      "otherbank",
+      "payday",
+      "jewelry",
+      "pawn",
+      "convenience",
+      "liquor",
+      "deli",
+      "ammunation",
+      "kiosk",
+      "fastfood"
+    ],
+    "BANK_IDS_count": 22,
+    "LOCATIONS_count": 175,
+    "WRITABLE_IDS_count": 149,
+    "WRITABLE_IDS": [
+      "f11a988d",
+      "7766a407",
+      "2b180578",
+      "6f955edd",
+      "0c2f516b",
+      "22c7ce5a",
+      "b23735cd",
+      "1566072a",
+      "7e8e1a62",
+      "c55cca6c",
+      "1dcac6d7",
+      "4e0ef11d",
+      "e9f95df9",
+      "9daaa2f6",
+      "a1eac464",
+      "07b6e194",
+      "03aa7058",
+      "e5ca5fc6",
+      "2b79e9b6",
+      "ed362a35",
+      "a973392d",
+      "9b0e2588",
+      "b0246bc1",
+      "d5b94534",
+      "edde6d45",
+      "bf67d280",
+      "0f8eecb0",
+      "f81da5ed",
+      "c3119f9e",
+      "becb39d8",
+      "58cf004b",
+      "0179139d",
+      "ffb6d4a4",
+      "89602855",
+      "47cc4c94",
+      "cbac4a98",
+      "b349f375",
+      "16ac21b3",
+      "32ebec61",
+      "66a032cd",
+      "caa6518e",
+      "bc9492c2",
+      "6a9ef610",
+      "f9dbbf07",
+      "428c8127",
+      "827f773c",
+      "df2db5c7",
+      "a392952e",
+      "f96c2437",
+      "623f0093",
+      "b57115fe",
+      "76ec4459",
+      "37e744ca",
+      "2d638f9a",
+      "e5454bee",
+      "d28cd5fa",
+      "b2660dd9",
+      "21d99007",
+      "e88ce2b2",
+      "77f44c32",
+      "3f25767f",
+      "20d8b5db",
+      "ffe1c6ce",
+      "4d08abbc",
+      "59124834",
+      "e60a0b3d",
+      "0bab32ce",
+      "45bb24f9",
+      "31211e9a",
+      "aee411c4",
+      "02ac6134",
+      "6b1d9c99",
+      "ffb926cb",
+      "cb1a5297",
+      "b250c982",
+      "2b95adf0",
+      "faec63b5",
+      "779f8d42",
+      "b1b87b00",
+      "f2f92fff",
+      "d62ec2ce",
+      "22a6e5a1",
+      "d146b65b",
+      "d8e7cb0b",
+      "69fddb54",
+      "90c3765c",
+      "9adfda57",
+      "975d27c5",
+      "d55baccd",
+      "4ce53748",
+      "c79987f5",
+      "63149819",
+      "4647837b",
+      "9b4c698d",
+      "6f2e2636",
+      "5ff9fcd3",
+      "9d630954",
+      "7f6f79ad",
+      "440c291e",
+      "4b7f9792",
+      "a8f78a48",
+      "59e19801",
+      "c7abe44a",
+      "deaf37ba",
+      "79eca914",
+      "d9e40fe7",
+      "590f5f17",
+      "aa369fcc",
+      "b4138891",
+      "2e364eaa",
+      "863e76c7",
+      "ef5c3bd1",
+      "73d254b9",
+      "aa24df40",
+      "76e8aa7a",
+      "65689e79",
+      "59e0db98",
+      "f3c726b7",
+      "7563e914",
+      "cf3fa435",
+      "1bbcb6f3",
+      "ba991f38",
+      "1d4eb308",
+      "b36c8845",
+      "16942e4a",
+      "d1c33c01",
+      "242b298c",
+      "83fed7a1",
+      "8c147a96",
+      "d6034104",
+      "5dbc7382",
+      "ec919f83",
+      "dfb782a4",
+      "16703b0b",
+      "ed282625",
+      "e84c867e",
+      "c36b9e22",
+      "ada38d42",
+      "cbcf59dd",
+      "66766cdb",
+      "7927fc97",
+      "7ce0aade",
+      "03040242",
+      "74b5f13b",
+      "a6bc8c2f",
+      "d51cefaa",
+      "6f11c9d9",
+      "75489175",
+      "d8d1e843"
+    ],
+    "BY_ID_sample": [
+      {
+        "id": "f11a988d",
+        "val": "(4045052045, 'fleeca', 'Fleeca - Downtown', 'bank_dn_20_sg10608', ('large',))"
+      },
+      {
+        "id": "7766a407",
+        "val": "(2003215367, 'fleeca', 'Fleeca - Key Lento', None, ('small',))"
+      },
+      {
+        "id": "2b180578",
+        "val": "(722994552, 'fleeca', 'Fleeca - Ocean Beach', 'bank_sb_17_sg8334', ('small',))"
+      },
+      {
+        "id": "6f955edd",
+        "val": "(1872060125, 'fleeca', 'Fleeca - Ocean Beach', 'bank_sb_32_sg8335', ('large',))"
+      },
+      {
+        "id": "0c2f516b",
+        "val": "(204427627, 'fleeca', 'Fleeca - Peacock Bay', 'bank_ds_22_sg10610', ('large',))"
+      }
+    ]
+  },
+  "locations": [
+    {
+      "hash": "f11a988d",
+      "raw": "(4045052045, 'fleeca', 'Fleeca - Downtown', 'bank_dn_20_sg10608', ('large',))"
+    },
+    {
+      "hash": "7766a407",
+      "raw": "(2003215367, 'fleeca', 'Fleeca - Key Lento', None, ('small',))"
+    },
+    {
+      "hash": "2b180578",
+      "raw": "(722994552, 'fleeca', 'Fleeca - Ocean Beach', 'bank_sb_17_sg8334', ('small',))"
+    },
+    {
+      "hash": "6f955edd",
+      "raw": "(1872060125, 'fleeca', 'Fleeca - Ocean Beach', 'bank_sb_32_sg8335', ('large',))"
+    },
+    {
+      "hash": "0c2f516b",
+      "raw": "(204427627, 'fleeca', 'Fleeca - Peacock Bay', 'bank_ds_22_sg10610', ('large',))"
+    },
+    {
+      "hash": "22c7ce5a",
+      "raw": "(583519834, 'fleeca', 'Fleeca - Tequesta', 'bank_ds_09_sg8333', ('small',))"
+    },
+    {
+      "hash": "b23735cd",
+      "raw": "(2989962701, 'fleeca', 'Fleeca - VCIA', 'bank_ss_29_sg10611', ('large',))"
+    },
+    {
+      "hash": "1566072a",
+      "raw": "(359008042, 'fleeca', 'Fleeca - Washington Beach', 'bank_nb_23_sg10606', ('large"
+    },
+    {
+      "hash": "7e8e1a62",
+      "raw": "(2123242082, 'lombank', 'Lombank - Bayside', None, ('large',))"
+    },
+    {
+      "hash": "c55cca6c",
+      "raw": "(3311192684, 'lombank', 'Lombank - Downtown', 'bank_dn_27_sg10875', ('large',))"
+    },
+    {
+      "hash": "1dcac6d7",
+      "raw": "(499828439, 'lombank', 'Lombank - Ocean Beach', 'bank_sb_47_sg11215', ('small',)"
+    },
+    {
+      "hash": "4e0ef11d",
+      "raw": "(1309602077, 'lombank', 'Lombank - Ocean Beach', 'bank_sb_31_sg11197', ('large',"
+    },
+    {
+      "hash": "e9f95df9",
+      "raw": "(3925433849, 'lombank', 'Lombank - Ocean Beach', None, ('large',))"
+    },
+    {
+      "hash": "9daaa2f6",
+      "raw": "(2645205750, 'lombank', 'Lombank - Peacock Bay', 'bank_ds_26_sg10927', ('small',"
+    },
+    {
+      "hash": "a1eac464",
+      "raw": "(2716517476, 'shorefront', 'ShoreFront - Ambrosia', 'bank_tw3_12_sg10616', ('sma"
+    },
+    {
+      "hash": "07b6e194",
+      "raw": "(129425812, 'shorefront', 'ShoreFront - Downtown', 'bank_dn_25_sg10867', ('small"
+    },
+    {
+      "hash": "03aa7058",
+      "raw": "(61501528, 'shorefront', 'ShoreFront - Ocean Beach', 'bank_sb_47_sg10615', ('lar"
+    },
+    {
+      "hash": "e5ca5fc6",
+      "raw": "(3855245254, 'shorefront', 'ShoreFront - Ocean Beach', 'bank_sb_27_sg5522', ('sm"
+    },
+    {
+      "hash": "2b79e9b6",
+      "raw": "(729409974, 'shorefront', 'ShoreFront - Rockridge', 'bank_sn_36_sg10609', ('smal"
+    },
+    {
+      "hash": "ed362a35",
+      "raw": "(3979749941, 'shorefront', 'ShoreFront - Watson Bay', 'bank_tw7_12_sg10607', ('s"
+    },
+    {
+      "hash": "a973392d",
+      "raw": "(2842900781, 'otherbank', 'Druthers State Bank', None, ('large',))"
+    },
+    {
+      "hash": "9b0e2588",
+      "raw": "(2601395592, 'otherbank', 'Gibson Brothers Bank', None, ('large',))"
+    },
+    {
+      "hash": "b0246bc1",
+      "raw": "(2955176897, 'payday', 'Cash Flow', 'loan_tw10_05e_sg10566', ())"
+    },
+    {
+      "hash": "d5b94534",
+      "raw": "(3585688884, 'payday', 'Payday Loans Store - Little Cuba', 'loan_ss_10_sg11289',"
+    },
+    {
+      "hash": "edde6d45",
+      "raw": "(3990777157, 'payday', 'Payday Loans Store - Rockridge', 'loan_sn_29_sg11266', ("
+    },
+    {
+      "hash": "bf67d280",
+      "raw": "(3211252352, 'payday', 'Payday Loans Store - Southside', 'loan_ss_60_sg11340', ("
+    },
+    {
+      "hash": "0f8eecb0",
+      "raw": "(261024944, 'payday', 'Payline Loans 247', None, ())"
+    },
+    {
+      "hash": "f81da5ed",
+      "raw": "(4162692589, 'payday', 'Quick Buck - Hamlet', 'loan_tw2_24_sg11419', ())"
+    },
+    {
+      "hash": "c3119f9e",
+      "raw": "(3272712094, 'payday', 'Quick Buck - La Perle', 'loan_sn_08_sg11241', ())"
+    },
+    {
+      "hash": "becb39d8",
+      "raw": "(3200989656, 'jewelry', 'All That Glitters', 'jewelry_dn_05b_sg10829', ())"
+    },
+    {
+      "hash": "58cf004b",
+      "raw": "(1489961035, 'jewelry', 'Ayoka Jewelers', None, ())"
+    },
+    {
+      "hash": "0179139d",
+      "raw": "(24712093, 'jewelry', 'Blanc & Giroux', 'jewelry_nm_01b_sg11097', ())"
+    },
+    {
+      "hash": "ffb6d4a4",
+      "raw": "(4290172068, 'jewelry', 'Brilliant Cuts', 'jewelry_tw5_06_sg11463', ())"
+    },
+    {
+      "hash": "89602855",
+      "raw": "(2304780373, 'jewelry', 'Covgari', 'jewelry_nm_02_sg11100', ())"
+    },
+    {
+      "hash": "47cc4c94",
+      "raw": "(1204571284, 'jewelry', 'Crown Jewels', 'jewelry_id_23c_sg79859', ())"
+    },
+    {
+      "hash": "cbac4a98",
+      "raw": "(3417066136, 'jewelry', 'Donovan Banks & Co.', 'jewelry_ds_23_sg10926', ())"
+    },
+    {
+      "hash": "b349f375",
+      "raw": "(3007968117, 'jewelry', 'ICEGEM Diamonds & Watches', 'jewelry_dn_21_sg10862', ()"
+    },
+    {
+      "hash": "16ac21b3",
+      "raw": "(380379571, 'jewelry', 'Kowalski', 'jewelry_nb_lel_02_sg11049', ())"
+    },
+    {
+      "hash": "32ebec61",
+      "raw": "(854322273, 'jewelry', 'Legendary Custom Jewelry', 'jewelry_sb_27_sg5515', ())"
+    },
+    {
+      "hash": "66a032cd",
+      "raw": "(1721774797, 'jewelry', \"Marshal's\", 'jewelry_nb_57_sg11089', ())"
+    },
+    {
+      "hash": "caa6518e",
+      "raw": "(3399897486, 'jewelry', 'Peacock', 'jewelry_dn_05b_sg10828', ())"
+    },
+    {
+      "hash": "bc9492c2",
+      "raw": "(3163853506, 'jewelry', 'Plush', 'jewelry_ds_09_sg10905', ())"
+    },
+    {
+      "hash": "6a9ef610",
+      "raw": "(1788802576, 'jewelry', 'Richardson Jewelry & Diamonds', 'jewelry_dn_20_sg10855'"
+    },
+    {
+      "hash": "f9dbbf07",
+      "raw": "(4191928071, 'jewelry', 'Rococo Rich', 'jewelry_sb_11_sg11168', ())"
+    },
+    {
+      "hash": "428c8127",
+      "raw": "(1116504359, 'jewelry', 'Roval Jewelry', 'jewelry_nm_02_sg11099', ())"
+    },
+    {
+      "hash": "827f773c",
+      "raw": "(2189391676, 'jewelry', 'Skala', 'jewelry_nb_lel_02_sg11063', ())"
+    },
+    {
+      "hash": "df2db5c7",
+      "raw": "(3744314823, 'jewelry', 'The Jewelry Place', 'jewelry_id_23c_sg79910', ())"
+    },
+    {
+      "hash": "a392952e",
+      "raw": "(2744292654, 'jewelry', \"The Siren's Chest\", 'jewelry_ky_24_sg10996', ())"
+    },
+    {
+      "hash": "f96c2437",
+      "raw": "(4184613943, 'jewelry', 'Victoria Lee Jeweler', 'jewelry_tw4_21_sg11453', ())"
+    },
+    {
+      "hash": "623f0093",
+      "raw": "(1648296083, 'pawn', 'Avery Pawn', 'pawn_tw10_05e_sg10560', ())"
+    },
+    {
+      "hash": "b57115fe",
+      "raw": "(3044087294, 'pawn', \"Buck's Jewelry & Pawn\", 'pawn_tw10_02c_sg10564', ())"
+    },
+    {
+      "hash": "76ec4459",
+      "raw": "(1995195481, 'pawn', 'Casa de Empe\u00f1o', 'pawn_sb_03_sg11161', ())"
+    },
+    {
+      "hash": "37e744ca",
+      "raw": "(937903306, 'pawn', 'Dorado Pawn Shop', 'pawn_sn_44_sg11279', ())"
+    },
+    {
+      "hash": "2d638f9a",
+      "raw": "(761499546, 'pawn', 'Down Town Pawn', 'pawn_nm_24_sg11138', ())"
+    },
+    {
+      "hash": "e5454bee",
+      "raw": "(3846523886, 'pawn', \"Ernesto's Pawn\", 'pawn_ss_60_sg11341', ())"
+    },
+    {
+      "hash": "d28cd5fa",
+      "raw": "(3532445178, 'pawn', 'Fast Cash', None, ())"
+    },
+    {
+      "hash": "b2660dd9",
+      "raw": "(2993032665, 'pawn', 'Florence & Co.', None, ())"
+    },
+    {
+      "hash": "21d99007",
+      "raw": "(567906311, 'pawn', 'Hamlet Pawn', 'pawn_tw2_24_sg11420', ())"
+    },
+    {
+      "hash": "e88ce2b2",
+      "raw": "(3901547186, 'pawn', 'Joyeria Empe\u00f1os', 'pawn_ss_67_sg11345', ())"
+    },
+    {
+      "hash": "77f44c32",
+      "raw": "(2012498994, 'pawn', 'Pawn City', 'pawn_ss_31_sg11310', ())"
+    },
+    {
+      "hash": "3f25767f",
+      "raw": "(1059419775, 'pawn', 'Pawn Stash', 'pawn_sn_08_sg11240', ())"
+    },
+    {
+      "hash": "20d8b5db",
+      "raw": "(551073243, 'pawn', 'Timeless Peculiars', 'pawn_tw7_19_sg11491', ())"
+    },
+    {
+      "hash": "ffe1c6ce",
+      "raw": "(4292986574, 'pawn', 'Vice City Pawn', 'pawn_nm_19_sg11134', ())"
+    },
+    {
+      "hash": "4d08abbc",
+      "raw": "(1292413884, 'pawn', 'White Sand Jewelry Pawn', 'pawn_sn_27_sg11265', ())"
+    },
+    {
+      "hash": "59124834",
+      "raw": "(1494370356, 'convenience', '247 - Bayside', 'convenience_nm_08_sg11118', ())"
+    },
+    {
+      "hash": "e60a0b3d",
+      "raw": "(3859417917, 'convenience', '247 - Belville', 'convenience_lo_spl_07_sg81513', ("
+    },
+    {
+      "hash": "0bab32ce",
+      "raw": "(195769038, 'convenience', '247 - Downtown', 'convenience_dn_11_sg10842', ())"
+    },
+    {
+      "hash": "45bb24f9",
+      "raw": "(1169892601, 'convenience', '247 - Emerald Springs', 'convenience_lo_orc_02_sg10"
+    },
+    {
+      "hash": "31211e9a",
+      "raw": "(824254106, 'convenience', '247 - Hamlet', 'convenience_tw2_10_sg10711', ())"
+    },
+    {
+      "hash": "aee411c4",
+      "raw": "(2934182340, 'convenience', '247 - Key Lento', 'convenience_ky_28_sg10999', ())"
+    },
+    {
+      "hash": "02ac6134",
+      "raw": "(44851508, 'convenience', '247 - Millport', 'convenience_nb_tpk_05_sg70889', ())"
+    },
+    {
+      "hash": "6b1d9c99",
+      "raw": "(1797102745, 'convenience', '247 - Ocean Beach', None, ())"
+    },
+    {
+      "hash": "ffb926cb",
+      "raw": "(4290324171, 'convenience', '247 - Port Gellhorn', 'convenience_tw10_04_sg10553'"
+    },
+    {
+      "hash": "cb1a5297",
+      "raw": "(3407499927, 'convenience', '247 - Waning Sands', 'convenience_nb_lel_01_sg81524"
+    },
+    {
+      "hash": "b250c982",
+      "raw": "(2991638914, 'convenience', '247 - Washington Beach', 'convenience_nb_02_sg11066"
+    },
+    {
+      "hash": "2b95adf0",
+      "raw": "(731229680, 'convenience', '247 - West Kalaga', 'convenience_fh_shl_05_sg84236',"
+    },
+    {
+      "hash": "faec63b5",
+      "raw": "(4209796021, 'convenience', '247 - West Vice-Dale County', 'convenience_ma_cnw_0"
+    },
+    {
+      "hash": "779f8d42",
+      "raw": "(2006945090, 'convenience', 'Alpha Convenience Store - Belville', 'convenience_t"
+    },
+    {
+      "hash": "b1b87b00",
+      "raw": "(2981657344, 'convenience', 'Alpha Convenience Store - Gellhorn', 'convenience_l"
+    },
+    {
+      "hash": "f2f92fff",
+      "raw": "(4076417023, 'convenience', 'Blessed Food Market', 'convenience_sn_20_sg11257', "
+    },
+    {
+      "hash": "d62ec2ce",
+      "raw": "(3593388750, 'convenience', 'Bunch Farms Country Store', None, ())"
+    },
+    {
+      "hash": "22a6e5a1",
+      "raw": "(581363105, 'convenience', 'Cane Grocery', 'convenience_tw3_12_sg10712', ())"
+    },
+    {
+      "hash": "d146b65b",
+      "raw": "(3511072347, 'convenience', \"Dale's Shopwell\", None, ())"
+    },
+    {
+      "hash": "d8e7cb0b",
+      "raw": "(3639069451, 'convenience', 'Delgado & Sons', 'convenience_id_20_sg10959', ())"
+    },
+    {
+      "hash": "69fddb54",
+      "raw": "(1778244436, 'convenience', 'Eager Beaver Express', None, ())"
+    },
+    {
+      "hash": "90c3765c",
+      "raw": "(2428728924, 'convenience', 'Emerald Springs Country Store', None, ())"
+    },
+    {
+      "hash": "9adfda57",
+      "raw": "(2598361687, 'convenience', \"Emilio's Auto Center Food Store\", 'convenience_sn_4"
+    },
+    {
+      "hash": "975d27c5",
+      "raw": "(2539464645, 'convenience', 'Globe Oil Food Center - Crosstown', 'convenience_nm"
+    },
+    {
+      "hash": "d55baccd",
+      "raw": "(3579555021, 'convenience', 'Globe Oil Food Center - Hamlet', 'convenience_tw2_1"
+    },
+    {
+      "hash": "4ce53748",
+      "raw": "(1290090312, 'convenience', \"Huck's Pump N Go\", 'convenience_fh_shl_01_sg70901',"
+    },
+    {
+      "hash": "c79987f5",
+      "raw": "(3348727797, 'convenience', \"Hugo's Quick-Mart\", 'convenience_sn_35_sg11270', ()"
+    },
+    {
+      "hash": "63149819",
+      "raw": "(1662294041, 'convenience', \"Jim's Mini Mart\", 'convenience_tw7_08_sg11479', ())"
+    },
+    {
+      "hash": "4647837b",
+      "raw": "(1179091835, 'convenience', 'LTD Food Mart - Capri', 'convenience_tw4_14_sg10727"
+    },
+    {
+      "hash": "9b4c698d",
+      "raw": "(2605476237, 'convenience', 'LTD Food Mart - Hamlet', 'convenience_tw2_05_sg1072"
+    },
+    {
+      "hash": "6f2e2636",
+      "raw": "(1865295414, 'convenience', 'LTD Food Mart - Ocean Beach', 'convenience_sb_31_sg"
+    },
+    {
+      "hash": "5ff9fcd3",
+      "raw": "(1610218707, 'convenience', 'Leonida Key Lento Mini Mart', 'convenience_ky_46_sg"
+    },
+    {
+      "hash": "9d630954",
+      "raw": "(2640513364, 'convenience', 'Leonida Truck Stop', 'convenience_tw2_03_sg10724', "
+    },
+    {
+      "hash": "7f6f79ad",
+      "raw": "(2138012077, 'convenience', 'Poppers Convenience Store', 'convenience_tw7_18_sg1"
+    },
+    {
+      "hash": "440c291e",
+      "raw": "(1141647646, 'convenience', 'Quick Picks Mini Mart', 'convenience_dn_25_sg10870'"
+    },
+    {
+      "hash": "4b7f9792",
+      "raw": "(1266653074, 'convenience', \"RON Stop'N'Snack - Balsero\", 'convenience_id_25_sg1"
+    },
+    {
+      "hash": "a8f78a48",
+      "raw": "(2834795080, 'convenience', \"RON Stop'N'Snack - Balsero\", 'convenience_id_23e_sg"
+    },
+    {
+      "hash": "59e19801",
+      "raw": "(1507956737, 'convenience', \"RON Stop'N'Snack - Bayside\", 'convenience_nm_06b_sg"
+    },
+    {
+      "hash": "c7abe44a",
+      "raw": "(3349931082, 'convenience', \"RON Stop'N'Snack - Little Cuba\", 'convenience_ss_16"
+    },
+    {
+      "hash": "deaf37ba",
+      "raw": "(3736025018, 'convenience', \"RON Stop'N'Snack - Salton\", 'convenience_ss_03_sg10"
+    },
+    {
+      "hash": "79eca914",
+      "raw": "(2045552916, 'convenience', \"RON Stop'N'Snack - Southside\", 'convenience_ss_56_s"
+    },
+    {
+      "hash": "d9e40fe7",
+      "raw": "(3655602151, 'convenience', \"RON Stop'N'Snack - Washington Beach\", 'convenience_"
+    },
+    {
+      "hash": "590f5f17",
+      "raw": "(1494179607, 'convenience', \"Ramon's Groceries\", 'convenience_tw2_06_sg11397', ("
+    },
+    {
+      "hash": "aa369fcc",
+      "raw": "(2855706572, 'convenience', \"Randy's Big Gas Mart\", 'convenience_tw7_19_sg11489'"
+    },
+    {
+      "hash": "b4138891",
+      "raw": "(3021179025, 'convenience', \"Redshaw's General Store\", None, ())"
+    },
+    {
+      "hash": "2e364eaa",
+      "raw": "(775311018, 'convenience', \"Rico's Convenience Store\", 'convenience_sn_37_sg1127"
+    },
+    {
+      "hash": "863e76c7",
+      "raw": "(2252240583, 'convenience', 'Righto Cash & Carry', None, ())"
+    },
+    {
+      "hash": "ef5c3bd1",
+      "raw": "(4015799249, 'convenience', \"Trotman's Supermarket\", 'convenience_nb_nrb_01_sg70"
+    },
+    {
+      "hash": "73d254b9",
+      "raw": "(1943164089, 'convenience', \"Tucker's Citrus Farms\", 'convenience_lo_orc_01_sg13"
+    },
+    {
+      "hash": "aa24df40",
+      "raw": "(2854543168, 'convenience', 'Vetiver Minimarket', 'convenience_sn_17_sg11250', ("
+    },
+    {
+      "hash": "76e8aa7a",
+      "raw": "(1994959482, 'convenience', 'Wells Rosa', 'convenience_ds_27_sg10928', ())"
+    },
+    {
+      "hash": "65689e79",
+      "raw": "(1701355129, 'convenience', 'XYZ Market', 'convenience_nm_24_sg11137', ())"
+    },
+    {
+      "hash": "59e0db98",
+      "raw": "(1507908504, 'convenience', 'Xero Food Mart - Ambrosia', 'convenience_tw3_14_sg1"
+    },
+    {
+      "hash": "f3c726b7",
+      "raw": "(4089915063, 'convenience', 'Xero Food Mart - Belville', 'convenience_lo_spl_07_"
+    },
+    {
+      "hash": "7563e914",
+      "raw": "(1969482004, 'convenience', 'Xero Food Mart - Buckskin Swamp', None, ())"
+    },
+    {
+      "hash": "cf3fa435",
+      "raw": "(3477054517, 'convenience', 'Xero Food Mart - Buckskin Swamp', None, ())"
+    },
+    {
+      "hash": "1bbcb6f3",
+      "raw": "(465352435, 'convenience', 'Xero Food Mart - Capri', 'convenience_tw4_31_sg11460"
+    },
+    {
+      "hash": "ba991f38",
+      "raw": "(3130597176, 'convenience', 'Xero Food Mart - Crosstown', 'convenience_nm_19_sg1"
+    },
+    {
+      "hash": "1d4eb308",
+      "raw": "(491696904, 'convenience', 'Xero Food Mart - Grassrivers', 'convenience_ma_mar_0"
+    },
+    {
+      "hash": "b36c8845",
+      "raw": "(3010234437, 'convenience', 'Xero Food Mart - Grassrivers', 'convenience_ma_mar_"
+    },
+    {
+      "hash": "16942e4a",
+      "raw": "(378809930, 'convenience', 'Xero Food Mart - La Perle', 'convenience_sn_02_sg107"
+    },
+    {
+      "hash": "d1c33c01",
+      "raw": "(3519233025, 'convenience', 'Xero Food Mart - Millport', 'convenience_nb_nrb_01_"
+    },
+    {
+      "hash": "242b298c",
+      "raw": "(606808460, 'convenience', 'Xero Food Mart - Rockridge', 'convenience_sn_28_sg10"
+    },
+    {
+      "hash": "83fed7a1",
+      "raw": "(2214516641, 'convenience', 'Xero Food Mart - Salton', 'convenience_ss_18_sg1129"
+    },
+    {
+      "hash": "8c147a96",
+      "raw": "(2350152342, 'convenience', 'Xero Food Mart - South Kelly County', 'convenience_"
+    },
+    {
+      "hash": "d6034104",
+      "raw": "(3590537476, 'convenience', 'Xero Food Mart - Southside', None, ())"
+    },
+    {
+      "hash": "5dbc7382",
+      "raw": "(1572631426, 'convenience', 'Xero Food Mart - Southwind', 'convenience_tr_abi_02"
+    },
+    {
+      "hash": "ec919f83",
+      "raw": "(3968966531, 'convenience', 'Xero Food Mart - Tequesta', 'convenience_ds_01_sg10"
+    },
+    {
+      "hash": "dfb782a4",
+      "raw": "(3753345700, 'convenience', 'Xero Food Mart - Waning Sands', None, ())"
+    },
+    {
+      "hash": "16703b0b",
+      "raw": "(376453899, 'convenience', '\u00a1Superprecios! Market', 'convenience_sb_33_sg11200',"
+    },
+    {
+      "hash": "ed282625",
+      "raw": "(3978831397, 'convenience', 'Sugar Shack', None, ('inferred',))"
+    },
+    {
+      "hash": "e84c867e",
+      "raw": "(3897329278, 'liquor', 'Ambrosia Liquors', 'liquor_tw3_06_sg10730', ())"
+    },
+    {
+      "hash": "c36b9e22",
+      "raw": "(3278609954, 'liquor', 'Corked Wine Bank', 'liquor_sb_49_sg11220', ())"
+    },
+    {
+      "hash": "ada38d42",
+      "raw": "(2913176898, 'liquor', 'Discount Liquors', 'liquor_ss_68_sg11347', ())"
+    },
+    {
+      "hash": "cbcf59dd",
+      "raw": "(3419363805, 'liquor', 'Dutch Courage', None, ())"
+    },
+    {
+      "hash": "66766cdb",
+      "raw": "(1719037147, 'liquor', 'Liquor Store', None, ())"
+    },
+    {
+      "hash": "7927fc97",
+      "raw": "(2032663703, 'liquor', 'Ocean Beach Liquor', None, ())"
+    },
+    {
+      "hash": "7ce0aade",
+      "raw": "(2095098590, 'liquor', 'One Stop Liquor - Key Lento', 'liquor_ky_23_sg10994', ()"
+    },
+    {
+      "hash": "03040242",
+      "raw": "(50594370, 'liquor', 'One Stop Liquor - Ocean Beach', 'liquor_sb_47_sg11217', ()"
+    },
+    {
+      "hash": "74b5f13b",
+      "raw": "(1958080827, 'liquor', 'Palmis Liquor', None, ())"
+    },
+    {
+      "hash": "a6bc8c2f",
+      "raw": "(2797374511, 'liquor', 'Three Sheets Liquor', None, ())"
+    },
+    {
+      "hash": "d51cefaa",
+      "raw": "(3575443370, 'liquor', \"Uncle Jack's Liquor - Bayside\", None, ())"
+    },
+    {
+      "hash": "6f11c9d9",
+      "raw": "(1863436761, 'liquor', \"Uncle Jack's Liquor - Port Gellhorn\", 'liquor_tw10_05e_s"
+    },
+    {
+      "hash": "75489175",
+      "raw": "(1967690101, 'liquor', \"Uncle Jack's Liquor - Tequesta\", 'liquor_ds_05_sg10896',"
+    },
+    {
+      "hash": "d8d1e843",
+      "raw": "(3637635139, 'liquor', \"Zak's Liquor\", 'liquor_sn_05_sg11236', ())"
+    },
+    {
+      "hash": "e94367ce",
+      "raw": "(3913508814, 'fastfood', \"Frank's Waffles\", 'fastfood_ds_11_sg11640', ())"
+    },
+    {
+      "hash": "bc291d78",
+      "raw": "(3156811128, 'fastfood', 'Marbles - Key Lento', 'fastfood_ky_28_sg8563', ())"
+    },
+    {
+      "hash": "fea7bb55",
+      "raw": "(4272405333, 'fastfood', 'Burger Shot - Ocean Beach', 'fastfood_sb_27_sg10617', "
+    },
+    {
+      "hash": "ebde8fce",
+      "raw": "(3957231566, 'fastfood', \"Chacey's - Ocean Beach\", 'fastfood_sb_27_sg5508', ())"
+    },
+    {
+      "hash": "b11f8471",
+      "raw": "(2971632753, 'fastfood', 'Pollo Diablo - Ocean Beach', 'fastfood_sb_27_sg5511', "
+    },
+    {
+      "hash": "d6237945",
+      "raw": "(3592649029, 'fastfood', 'Taco Bomb - West Kalaga', 'fastfooddrivethru_fh_shl_05"
+    },
+    {
+      "hash": "4cb2501f",
+      "raw": "(1286754335, 'fastfood', 'Taco Bomb - Gellhorn', 'fastfooddrivethru_lo_int1_02_s"
+    },
+    {
+      "hash": "1a6ee210",
+      "raw": "(443474448, 'fastfood', 'Marbles - West Vice-Dale County', 'fastfooddrivethru_ma"
+    },
+    {
+      "hash": "973c2c49",
+      "raw": "(2537303113, 'fastfood', 'Pollo Diablo - Waning Sands', 'fastfooddrivethru_nb_le"
+    },
+    {
+      "hash": "b6f080e3",
+      "raw": "(3069214947, 'fastfood', 'Taco Bomb - Waning Sands', 'fastfooddrivethru_nb_lel_0"
+    },
+    {
+      "hash": "09a89abc",
+      "raw": "(162044604, 'fastfood', 'Pollo Diablo - Millport', 'fastfooddrivethru_nb_tpk_05_"
+    },
+    {
+      "hash": "677722e1",
+      "raw": "(1735860961, 'fastfood', 'Peewees - Rockridge', 'fastfooddrivethru_sn_47_sg10621"
+    },
+    {
+      "hash": "d4764cc9",
+      "raw": "(3564522697, 'fastfood', \"Chacey's - Salton\", 'fastfooddrivethru_ss_01_sg24008',"
+    },
+    {
+      "hash": "c6160d96",
+      "raw": "(3323334038, 'fastfood', 'Pollo Diablo - VCIA', 'fastfooddrivethru_ss_30_sg12395"
+    },
+    {
+      "hash": "40133175",
+      "raw": "(1074999669, 'fastfood', 'Marbles - Salton', 'fastfooddrivethru_ss_43_sg11951', "
+    },
+    {
+      "hash": "3ab1ff72",
+      "raw": "(984743794, 'fastfood', 'Peewees - Southside', 'fastfooddrivethru_ss_72_sg24053'"
+    },
+    {
+      "hash": "6376511e",
+      "raw": "(1668698398, 'fastfood', \"Chacey's - Southside\", 'fastfooddrivethru_ss_72_sg2405"
+    },
+    {
+      "hash": "69f05d99",
+      "raw": "(1777360281, 'fastfood', 'Pollo Diablo - Hamlet', 'fastfooddrivethru_tw2_08_sg11"
+    },
+    {
+      "hash": "3f25a897",
+      "raw": "(1059432599, 'fastfood', 'Marbles - Ambrosia', 'fastfooddrivethru_tw3_06_sg11429"
+    },
+    {
+      "hash": "91475d35",
+      "raw": "(2437373237, 'fastfood', 'Peewees - Belville', 'fastfooddrivethru_tw5_05_sg24168"
+    },
+    {
+      "hash": "b2d46cfc",
+      "raw": "(3000265980, 'fastfood', 'Taco Bomb - Belville', 'fastfooddrivethru_tw5_11_sg810"
+    },
+    {
+      "hash": "b489bb73",
+      "raw": "(3028925299, 'ammunation', 'Vice City Gun & Pawn', 'ammunation_sn_45_sg11284', ("
+    },
+    {
+      "hash": "685c3489",
+      "raw": "(1750873225, 'ammunation', 'Pawn & Gun - Port Gellhorn', 'ammunation_tw10_04b_sg"
+    },
+    {
+      "hash": "9da91dea",
+      "raw": "(2645106154, 'deli', 'Asian Fusion', 'deli_tw10_03_sg10597', ())"
+    },
+    {
+      "hash": "155acc78",
+      "raw": "(358272120, 'deli', 'La Madre Cafeteria', 'deli_sn_44_sg71492', ())"
+    },
+    {
+      "hash": "4694facc",
+      "raw": "(1184168652, 'kiosk', 'Brodies Snack Bar - Waning Sands', 'kiosk_nb_lel_02_sg977"
+    }
+  ]
+}

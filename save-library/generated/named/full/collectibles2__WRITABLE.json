@@ -1,0 +1,9 @@
+{
+  "source": "engine/collectibles2.py WRITABLE",
+  "count": 3,
+  "data": [
+    "magazines",
+    "cards",
+    "watches"
+  ]
+}

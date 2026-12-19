@@ -1,0 +1,15 @@
+{
+  "source": "engine/activities2.py RACE_CHALLENGE_UNLOCKS",
+  "count": 9,
+  "data": [
+    "gir_drag_strip",
+    "gir_time_trial",
+    "kalaga_cycling_trial",
+    "tmc_air_time",
+    "tmc_drag_strip",
+    "tmc_hillclimb_trial",
+    "tmc_mx_time_trials",
+    "tmc_oval_trials",
+    "tmc_swamp_run"
+  ]
+}

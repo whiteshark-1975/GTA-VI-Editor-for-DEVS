@@ -1,0 +1,430 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+story-recap/chapter-1		Buck Me	Best time	0x07560abe	int_bank	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Buck Me	Challenge bits	0x07560abe	int_bank	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Buck Me	Medal code	0x07560abe	int_bank	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Building a Life	Best time	0x69342474	com_sfh_fltpk	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Building a Life	Challenge bits	0x69342474	com_sfh_fltpk	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Building a Life	Medal code	0x69342474	com_sfh_fltpk	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Clear Skies	Best time	0xfe5bfe97	int_plnsh	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Clear Skies	Challenge bits	0xfe5bfe97	int_plnsh	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Clear Skies	Medal code	0xfe5bfe97	int_plnsh	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Day Release	Best time	0xa4f1724d	bil_fun	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Day Release	Challenge bits	0xa4f1724d	bil_fun	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Day Release	Medal code	0xa4f1724d	bil_fun	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Discharge Time	Best time	0xf59bc26a	bil_wheel	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Discharge Time	Challenge bits	0xf59bc26a	bil_wheel	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Discharge Time	Medal code	0xf59bc26a	bil_wheel	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Don Gone	Best time	0x10be4c94	com_kbos_clean	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Don Gone	Challenge bits	0x10be4c94	com_kbos_clean	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Don Gone	Medal code	0x10be4c94	com_kbos_clean	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Feng Shui	Best time	0x2f494854	com_sfh_mvfn	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Feng Shui	Challenge bits	0x2f494854	com_sfh_mvfn	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Feng Shui	Medal code	0x2f494854	com_sfh_mvfn	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Gone Fishing	Best time	0x03da4607	int_chase	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Gone Fishing	Challenge bits	0x03da4607	int_chase	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Gone Fishing	Medal code	0x03da4607	int_chase	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Hey Arnold!	Best time	0x21d03e4f	com_kbos_radr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Hey Arnold!	Challenge bits	0x21d03e4f	com_kbos_radr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Hey Arnold!	Medal code	0x21d03e4f	com_kbos_radr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Home Sweet Home	Best time	0x1a05c1ab	bil_house	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Home Sweet Home	Challenge bits	0x1a05c1ab	bil_house	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Home Sweet Home	Medal code	0x1a05c1ab	bil_house	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Island Dreams	Best time	0x617a1865	csc_trh_chart	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Island Dreams	Challenge bits	0x617a1865	csc_trh_chart	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Island Dreams	Medal code	0x617a1865	csc_trh_chart	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Lab Fees	Best time	0x2d7d2164	com_kbos_shop	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Lab Fees	Challenge bits	0x2d7d2164	com_kbos_shop	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Lab Fees	Medal code	0x2d7d2164	com_kbos_shop	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Pipework	Best time	0xc8513199	com_kbos_neighb	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Pipework	Challenge bits	0xc8513199	com_kbos_neighb	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Pipework	Medal code	0xc8513199	com_kbos_neighb	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Recalibration	Best time	0x420623af	ho_par_keyco	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Recalibration	Challenge bits	0x420623af	ho_par_keyco	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Recalibration	Medal code	0x420623af	ho_par_keyco	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Swamped	Best time	0x30f17e42	int_air	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Swamped	Challenge bits	0x30f17e42	int_air	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Swamped	Medal code	0x30f17e42	int_air	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Treasure Hunter - Rivals	Best time	0x8286bde8	csc_trh_rival	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Treasure Hunter - Rivals	Challenge bits	0x8286bde8	csc_trh_rival	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Treasure Hunter - Rivals	Medal code	0x8286bde8	csc_trh_rival	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Unwanted Attention	Best time	0x5ae70594	com_kbos_colat	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-1		Unwanted Attention	Challenge bits	0x5ae70594	com_kbos_colat	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-1		Unwanted Attention	Medal code	0x5ae70594	com_kbos_colat	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Afternoon Delight	Best time	0xf7fabd00	mtl_cont	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Afternoon Delight	Challenge bits	0xf7fabd00	mtl_cont	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Afternoon Delight	Medal code	0xf7fabd00	mtl_cont	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Breakfast Run	Best time	0x9b42c930	mtl_mont	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Breakfast Run	Challenge bits	0x9b42c930	mtl_mont	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Breakfast Run	Medal code	0x9b42c930	mtl_mont	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Coffee Break	Best time	0x2c9251ad	ho_par_frint	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Coffee Break	Challenge bits	0x2c9251ad	ho_par_frint	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Coffee Break	Medal code	0x2c9251ad	ho_par_frint	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Girls' Trip	Best time	0x80c53aad	mtl_drive	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Girls' Trip	Challenge bits	0x80c53aad	mtl_drive	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Girls' Trip	Medal code	0x80c53aad	mtl_drive	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Just Moved In	Best time	0x145c5b23	ft_motel_shop	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Just Moved In	Challenge bits	0x145c5b23	ft_motel_shop	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Just Moved In	Medal code	0x145c5b23	ft_motel_shop	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Moses	Best time	0x6b92d0ba	com_mech_intr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Moses	Challenge bits	0x6b92d0ba	com_mech_intr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Moses	Medal code	0x6b92d0ba	com_mech_intr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Overnight Charges	Best time	0xe5de4b4d	up_mlspm	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Overnight Charges	Challenge bits	0xe5de4b4d	up_mlspm	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Overnight Charges	Medal code	0xe5de4b4d	up_mlspm	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Slam Dunk	Best time	0x91e56ead	mtl_pain	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		Slam Dunk	Challenge bits	0x91e56ead	mtl_pain	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		Slam Dunk	Medal code	0x91e56ead	mtl_pain	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		What's in the Bag?	Best time	0x3c9b93b4	mtl_wake	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-2		What's in the Bag?	Challenge bits	0x3c9b93b4	mtl_wake	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-2		What's in the Bag?	Medal code	0x3c9b93b4	mtl_wake	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Boobie Time	Best time	0xce6ef82c	com_cbo_cbint	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Boobie Time	Challenge bits	0xce6ef82c	com_cbo_cbint	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Boobie Time	Medal code	0xce6ef82c	com_cbo_cbint	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Bricked Up	Best time	0xef2899ea	clb_tower	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Bricked Up	Challenge bits	0xef2899ea	clb_tower	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Bricked Up	Medal code	0xef2899ea	clb_tower	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Buddy...?	Best time	0xd1d619dd	css_farmtr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Buddy...?	Challenge bits	0xd1d619dd	css_farmtr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Buddy...?	Medal code	0xd1d619dd	css_farmtr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Bumper to Bumper	Best time	0x3d8b5d44	csc_srs_ropes	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Bumper to Bumper	Challenge bits	0x3d8b5d44	csc_srs_ropes	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Bumper to Bumper	Medal code	0x3d8b5d44	csc_srs_ropes	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Car Service	Best time	0x2be94893	com_rob_driveprep	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Car Service	Challenge bits	0x2be94893	com_rob_driveprep	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Car Service	Medal code	0x2be94893	com_rob_driveprep	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Caught Slipping	Best time	0x5c5386eb	bil_red	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Caught Slipping	Challenge bits	0x5c5386eb	bil_red	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Caught Slipping	Medal code	0x5c5386eb	bil_red	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Company Property	Best time	0xee41dcf6	ban_explo	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Company Property	Challenge bits	0xee41dcf6	ban_explo	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Company Property	Medal code	0xee41dcf6	ban_explo	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Cooties	Best time	0xb5c5cbea	clb_video	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Cooties	Challenge bits	0xb5c5cbea	clb_video	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Cooties	Medal code	0xb5c5cbea	clb_video	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Credit Check	Best time	0x75c603d9	rob_bank	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Credit Check	Challenge bits	0x75c603d9	rob_bank	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Credit Check	Medal code	0x75c603d9	rob_bank	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Dealer's Choice	Best time	0xd1e3e73e	clb_deal	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Dealer's Choice	Challenge bits	0xd1e3e73e	clb_deal	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Dealer's Choice	Medal code	0xd1e3e73e	clb_deal	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Dubious Provenance	Best time 1	0xae78970f	ant_chase	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Dubious Provenance	Best time 3	0xf17f1279	ant_srch	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Dubious Provenance	Challenge bits	0xae78970f	ant_chase	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Dubious Provenance	Challenge bits	0xf17f1279	ant_srch	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Dubious Provenance	Medal code	0xae78970f	ant_chase	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Dubious Provenance	Medal code	0xf17f1279	ant_srch	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		First Impressions	Best time	0xe0b68a56	rob_drive	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		First Impressions	Challenge bits	0xe0b68a56	rob_drive	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		First Impressions	Medal code	0xe0b68a56	rob_drive	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Hazardous Materials	Best time	0x8037df2a	css_farmcw	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Hazardous Materials	Challenge bits	0x8037df2a	css_farmcw	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Hazardous Materials	Medal code	0x8037df2a	css_farmcw	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Here, Kitty Kitty	Best time	0x04914e8d	com_dlr_miss	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Here, Kitty Kitty	Challenge bits	0x04914e8d	com_dlr_miss	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Here, Kitty Kitty	Medal code	0x04914e8d	com_dlr_miss	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Hidden Charges	Best time	0x6bf5fc36	ban_pkbmb	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Hidden Charges	Challenge bits	0x6bf5fc36	ban_pkbmb	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Hidden Charges	Medal code	0x6bf5fc36	ban_pkbmb	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Mall Rats	Best time	0x845ad609	csc_drt_mall	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Mall Rats	Challenge bits	0x845ad609	csc_drt_mall	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Mall Rats	Medal code	0x845ad609	csc_drt_mall	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Mami Knows Best	Best time	0x07134551	csc_mom_flip	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Mami Knows Best	Challenge bits	0x07134551	csc_mom_flip	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Mami Knows Best	Medal code	0x07134551	csc_mom_flip	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Meet the Heders	Best time	0xb68ccbec	rob_veh	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Meet the Heders	Challenge bits	0xb68ccbec	rob_veh	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Meet the Heders	Medal code	0xb68ccbec	rob_veh	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Ride or Die	Best time	0x73bfc775	clb_steal	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Ride or Die	Challenge bits	0x73bfc775	clb_steal	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Ride or Die	Medal code	0x73bfc775	clb_steal	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Safe Word	Best time	0x2b2ca2c9	ban_safe	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Safe Word	Challenge bits	0x2b2ca2c9	ban_safe	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Safe Word	Medal code	0x2b2ca2c9	ban_safe	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Security Expert	Best time	0x5288aa0f	ban_rescu	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Security Expert	Challenge bits	0x5288aa0f	ban_rescu	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Security Expert	Medal code	0x5288aa0f	ban_rescu	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Sinfrontera National Bank	Best time	0x1fb50a82	ban_setup	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Sinfrontera National Bank	Challenge bits	0x1fb50a82	ban_setup	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Sinfrontera National Bank	Medal code	0x1fb50a82	ban_setup	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		South Leonida Real Estate	Best time	0x02a29f45	csc_mom_msevn	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		South Leonida Real Estate	Challenge bits	0x02a29f45	csc_mom_msevn	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		South Leonida Real Estate	Medal code	0x02a29f45	csc_mom_msevn	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Spin on This	Best time	0x11609837	com_dlr_cook	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Spin on This	Challenge bits	0x11609837	com_dlr_cook	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Spin on This	Medal code	0x11609837	com_dlr_cook	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		The Cartel Heist	Best time	0xe9816d77	ban_final	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		The Cartel Heist	Challenge bits	0xe9816d77	ban_final	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		The Cartel Heist	Medal code	0xe9816d77	ban_final	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		The Missing Link	Best time	0xb9f57af0	ban_carte	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		The Missing Link	Challenge bits	0xb9f57af0	ban_carte	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		The Missing Link	Medal code	0xb9f57af0	ban_carte	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Thrillbillies	Best time	0x03cdad54	mtl_mud	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Thrillbillies	Challenge bits	0x03cdad54	mtl_mud	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Thrillbillies	Medal code	0x03cdad54	mtl_mud	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Top Billing	Best time	0xff79e6ec	clb_scuff	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Top Billing	Challenge bits	0xff79e6ec	clb_scuff	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Top Billing	Medal code	0xff79e6ec	clb_scuff	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Twist Wrist, Smash, Grab	Best time	0x94e786df	csc_drt_cnvy	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Twist Wrist, Smash, Grab	Challenge bits	0x94e786df	csc_drt_cnvy	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Twist Wrist, Smash, Grab	Medal code	0x94e786df	csc_drt_cnvy	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Veteran Hunted	Best time	0xa3bc7019	collehunttut	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Veteran Hunted	Challenge bits	0xa3bc7019	collehunttut	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Veteran Hunted	Medal code	0xa3bc7019	collehunttut	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Welcome to Vice City	Best time	0x44457a80	clb_meet	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-3		Welcome to Vice City	Challenge bits	0x44457a80	clb_meet	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-3		Welcome to Vice City	Medal code	0x44457a80	clb_meet	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Adventures in Babysitting	Best time	0x87ea06e1	mny_escrt	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Adventures in Babysitting	Challenge bits	0x87ea06e1	mny_escrt	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Adventures in Babysitting	Medal code	0x87ea06e1	mny_escrt	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Amateur Hour	Best time	0x6fb30a0f	air_bus	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Amateur Hour	Challenge bits	0x6fb30a0f	air_bus	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Amateur Hour	Medal code	0x6fb30a0f	air_bus	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Another Life	Best time	0x0044803f	sfh_taxi	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Another Life	Challenge bits	0x0044803f	sfh_taxi	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Another Life	Medal code	0x0044803f	sfh_taxi	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Brother to Brother	Best time	0x028f9e1c	csc_srs_bybst	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Brother to Brother	Challenge bits	0x028f9e1c	csc_srs_bybst	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Brother to Brother	Medal code	0x028f9e1c	csc_srs_bybst	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Cash Injections	Best time	0x1b5b1c56	air_beach	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Cash Injections	Challenge bits	0x1b5b1c56	air_beach	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Cash Injections	Medal code	0x1b5b1c56	air_beach	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Child's Play	Best time	0x766ee092	mny_kidnp	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Child's Play	Challenge bits	0x766ee092	mny_kidnp	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Child's Play	Medal code	0x766ee092	mny_kidnp	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Close Surveillance	Best time	0x0a980553	air_drone	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Close Surveillance	Challenge bits	0x0a980553	air_drone	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Close Surveillance	Medal code	0x0a980553	air_drone	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Company Cars	Best time	0x641c4974	mny_car	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Company Cars	Challenge bits	0x641c4974	mny_car	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Company Cars	Medal code	0x641c4974	mny_car	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Delivery Method	Best time	0x3d819159	air_hack	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Delivery Method	Challenge bits	0x3d819159	air_hack	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Delivery Method	Medal code	0x3d819159	air_hack	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Dirty Work	Best time	0x6f300b0f	air_gang	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Dirty Work	Challenge bits	0x6f300b0f	air_gang	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Dirty Work	Medal code	0x6f300b0f	air_gang	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Fresh Evidence	Best time	0x71431e6f	clb_evi	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Fresh Evidence	Challenge bits	0x71431e6f	clb_evi	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Fresh Evidence	Medal code	0x71431e6f	clb_evi	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Headliners	Best time	0x125aa80e	clb_party	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Headliners	Challenge bits	0x125aa80e	clb_party	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Headliners	Medal code	0x125aa80e	clb_party	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Heavy Lifting	Best time	0xc78679a8	air_tail	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Heavy Lifting	Challenge bits	0xc78679a8	air_tail	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Heavy Lifting	Medal code	0xc78679a8	air_tail	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Hometown Heroes	Best time	0x5efd1f79	csc_drt_final	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Hometown Heroes	Challenge bits	0x5efd1f79	csc_drt_final	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Hometown Heroes	Medal code	0x5efd1f79	csc_drt_final	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Lawyer Up	Best time	0x41183694	csc_dig_data	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Lawyer Up	Challenge bits	0x41183694	csc_dig_data	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Lawyer Up	Medal code	0x41183694	csc_dig_data	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Making Gainz	Best time	0x5184743f	air_train	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Making Gainz	Challenge bits	0x5184743f	air_train	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Making Gainz	Medal code	0x5184743f	air_train	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		PEACH!	Best time	0xd06a1205	csc_mlm_initi	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		PEACH!	Challenge bits	0xd06a1205	csc_mlm_initi	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		PEACH!	Medal code	0xd06a1205	csc_mlm_initi	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Party Hard	Best time	0xf8869e20	mny_party	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Party Hard	Challenge bits	0xf8869e20	mny_party	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Party Hard	Medal code	0xf8869e20	mny_party	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Photo/Shoot	Best time	0xb8033a30	clb_heli	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Photo/Shoot	Challenge bits	0xb8033a30	clb_heli	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Photo/Shoot	Medal code	0xb8033a30	clb_heli	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Power Play	Best time	0x404ec96f	air_truck	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Power Play	Challenge bits	0x404ec96f	air_truck	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Power Play	Medal code	0x404ec96f	air_truck	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Puff Puff Pass	Best time	0xb16a68e5	csc_mlm_wrhs	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Puff Puff Pass	Challenge bits	0xb16a68e5	csc_mlm_wrhs	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Puff Puff Pass	Medal code	0xb16a68e5	csc_mlm_wrhs	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Starting From Zero	Best time	0x34a82283	bil_confr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Starting From Zero	Challenge bits	0x34a82283	bil_confr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Starting From Zero	Medal code	0x34a82283	bil_confr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Sunset	Best time	0x10a6af1b	rob_death	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Sunset	Challenge bits	0x10a6af1b	rob_death	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Sunset	Medal code	0x10a6af1b	rob_death	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Team Building	Best time	0xe3b184f3	air_recru	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Team Building	Challenge bits	0xe3b184f3	air_recru	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Team Building	Medal code	0xe3b184f3	air_recru	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		The Last Mile: Passing the Torch	Best time	0x4ac3eb03	com_smglr_rp	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		The Last Mile: Passing the Torch	Challenge bits	0x4ac3eb03	com_smglr_rp	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		The Last Mile: Passing the Torch	Medal code	0x4ac3eb03	com_smglr_rp	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Too Much Baggage	Best time	0xc9bb6db9	air_scope	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Too Much Baggage	Challenge bits	0xc9bb6db9	air_scope	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Too Much Baggage	Medal code	0xc9bb6db9	air_scope	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Watch It	Best time	0xd39f75a7	clb_promo	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-4		Watch It	Challenge bits	0xd39f75a7	clb_promo	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-4		Watch It	Medal code	0xd39f75a7	clb_promo	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Bird in the Hand	Best time	0x5f04e6e1	coa_helis	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Bird in the Hand	Challenge bits	0x5f04e6e1	coa_helis	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Bird in the Hand	Medal code	0x5f04e6e1	coa_helis	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Catching a Whale	Best time	0x612225c1	csc_stu_plane	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Catching a Whale	Challenge bits	0x612225c1	csc_stu_plane	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Catching a Whale	Medal code	0x612225c1	csc_stu_plane	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Delivery Day	Best time	0x69804b7d	com_show_trailer	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Delivery Day	Challenge bits	0x69804b7d	com_show_trailer	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Delivery Day	Medal code	0x69804b7d	com_show_trailer	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Doggie Bag	Best time	0x58ca4532	coa_dog	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Doggie Bag	Challenge bits	0x58ca4532	coa_dog	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Doggie Bag	Medal code	0x58ca4532	coa_dog	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Honest Abe	Best time	0xb55619a6	bil_law	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Honest Abe	Challenge bits	0xb55619a6	bil_law	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Honest Abe	Medal code	0xb55619a6	bil_law	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Mansion Thrax	Best time	0xe8e69f02	com_show_ferry	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Mansion Thrax	Challenge bits	0xe8e69f02	com_show_ferry	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Mansion Thrax	Medal code	0xe8e69f02	com_show_ferry	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Maritime Disputes	Best time	0x8acced29	csc_trh_plane	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Maritime Disputes	Challenge bits	0x8acced29	csc_trh_plane	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Maritime Disputes	Medal code	0x8acced29	csc_trh_plane	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Operation Savage Glory	Best time	0x050f6e37	coa_ship	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Operation Savage Glory	Challenge bits	0x050f6e37	coa_ship	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Operation Savage Glory	Medal code	0x050f6e37	coa_ship	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Protective Custody	Best time	0x7acf21d1	bil_preci	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Protective Custody	Challenge bits	0x7acf21d1	bil_preci	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Protective Custody	Medal code	0x7acf21d1	bil_preci	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Sisters of the Sea	Best time	0xdfdfe85f	csc_eco_whale	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Sisters of the Sea	Challenge bits	0xdfdfe85f	csc_eco_whale	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Sisters of the Sea	Medal code	0xdfdfe85f	csc_eco_whale	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Taking Liberties	Best time	0x74367573	bil_boss	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		Taking Liberties	Challenge bits	0x74367573	bil_boss	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		Taking Liberties	Medal code	0x74367573	bil_boss	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		The AudaCity	Best time	0x45a85dea	csc_stu_party	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		The AudaCity	Challenge bits	0x45a85dea	csc_stu_party	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		The AudaCity	Medal code	0x45a85dea	csc_stu_party	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		VC Baby	Best time	0xdd0de1f0	bil_preg	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/chapter-5		VC Baby	Challenge bits	0xdd0de1f0	bil_preg	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/chapter-5		VC Baby	Medal code	0xdd0de1f0	bil_preg	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/prologue		Prologue	Best time 2	0x62131f35	int_prolo	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/prologue		Prologue	Challenge bits	0x62131f35	int_prolo	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/prologue		Prologue	Medal code	0x62131f35	int_prolo	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Advanced Skunk Apeonomics	Best time	0xcb69e1a3	css_mmghh	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Advanced Skunk Apeonomics	Challenge bits	0xcb69e1a3	css_mmghh	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Advanced Skunk Apeonomics	Medal code	0xcb69e1a3	css_mmghh	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Aerial Application	Best time	0x82c3e446	css_farmcd	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Aerial Application	Challenge bits	0x82c3e446	css_farmcd	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Aerial Application	Medal code	0x82c3e446	css_farmcd	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Airport Heist - Training Setup	Best time	0x5e85ced6	air_trstp	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Airport Heist - Training Setup	Challenge bits	0x5e85ced6	air_trstp	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Airport Heist - Training Setup	Medal code	0x5e85ced6	air_trstp	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Ambulance Chaser	Best time	0x43449fd5	mtl_ambul	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Ambulance Chaser	Challenge bits	0x43449fd5	mtl_ambul	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Ambulance Chaser	Medal code	0x43449fd5	mtl_ambul	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Behind on Payments	Best time	0x0bda9996	ft_up_mmrent	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Behind on Payments	Challenge bits	0x0bda9996	ft_up_mmrent	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Behind on Payments	Medal code	0x0bda9996	ft_up_mmrent	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Bring Out the Chimp	Best time	0xc14e510a	csc_eco_monk	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Bring Out the Chimp	Challenge bits	0xc14e510a	csc_eco_monk	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Bring Out the Chimp	Medal code	0xc14e510a	csc_eco_monk	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Checking Out	Best time	0x0a2f20f8	bil_motel	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Checking Out	Challenge bits	0x0a2f20f8	bil_motel	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Checking Out	Medal code	0x0a2f20f8	bil_motel	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Climbing the Cellerichain	Best time	0x5f4ae7b9	csc_mlm_dlvr1	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Climbing the Cellerichain	Challenge bits	0x5f4ae7b9	csc_mlm_dlvr1	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Climbing the Cellerichain	Medal code	0x5f4ae7b9	csc_mlm_dlvr1	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Clonin' Keys, Makin' Gs	Best time	0xdcf9647d	cti_show_hath	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Clonin' Keys, Makin' Gs	Challenge bits	0xdcf9647d	cti_show_hath	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Clonin' Keys, Makin' Gs	Medal code	0xdcf9647d	cti_show_hath	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Coming Home	Best time	0x97628e9f	int_priso	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Coming Home	Challenge bits	0x97628e9f	int_priso	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Coming Home	Medal code	0x97628e9f	int_priso	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Crosstown Traffic	Best time	0x8c6fadd2	rob_boat_j	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Crosstown Traffic	Challenge bits	0x8c6fadd2	rob_boat_j	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Crosstown Traffic	Medal code	0x8c6fadd2	rob_boat_j	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Daily Driver	Best time	0xbcb712d0	cti_mech_stfc	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Daily Driver	Challenge bits	0xbcb712d0	cti_mech_stfc	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Daily Driver	Medal code	0xbcb712d0	cti_mech_stfc	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Dodo, Rise!	Best time	0x42c1fe07	csc_eco_finale	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Dodo, Rise!	Challenge bits	0x42c1fe07	csc_eco_finale	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Dodo, Rise!	Medal code	0x42c1fe07	csc_eco_finale	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Down to Earth	Best time	0x4cb8cc47	com_kbos_plndate	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Down to Earth	Challenge bits	0x4cb8cc47	com_kbos_plndate	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Down to Earth	Medal code	0x4cb8cc47	com_kbos_plndate	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Dubious Provenance	Best time	0x5c00d590	ant_intro	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Dubious Provenance	Challenge bits	0x5c00d590	ant_intro	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Dubious Provenance	Medal code	0x5c00d590	ant_intro	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Find Donnie's Package	Best time	0xec68edb2	cti_pil_rd_sh	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Find Donnie's Package	Challenge bits	0xec68edb2	cti_pil_rd_sh	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Find Donnie's Package	Medal code	0xec68edb2	cti_pil_rd_sh	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Fully Catered	Best time	0x58fb9d4b	air_cater	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Fully Catered	Challenge bits	0x58fb9d4b	air_cater	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Fully Catered	Medal code	0x58fb9d4b	air_cater	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Gear Up	Best time	0xcc31ef42	ft_amuco	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Gear Up	Challenge bits	0xcc31ef42	ft_amuco	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Gear Up	Medal code	0xcc31ef42	ft_amuco	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Hidden Charges	Best time	0x373641d7	ft_ban_distr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Hidden Charges	Challenge bits	0x373641d7	ft_ban_distr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Hidden Charges	Medal code	0x373641d7	ft_ban_distr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Just a Scratch	Best time	0x349c946f	ft_kmodshp	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Just a Scratch	Challenge bits	0x349c946f	ft_kmodshp	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Just a Scratch	Medal code	0x349c946f	ft_kmodshp	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Ocean Beach	Best time	0x2625203a	mny_hotel	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Ocean Beach	Challenge bits	0x2625203a	mny_hotel	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Ocean Beach	Medal code	0x2625203a	mny_hotel	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Operation Savage Glory	Best time	0x3e56d9e3	coa_raid	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Operation Savage Glory	Challenge bits	0x3e56d9e3	coa_raid	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Operation Savage Glory	Medal code	0x3e56d9e3	coa_raid	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Play Nurse	Best time	0xa3e62b5f	mtl_check	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Play Nurse	Challenge bits	0xa3e62b5f	mtl_check	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Play Nurse	Medal code	0xa3e62b5f	mtl_check	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Quit Your Job, Sell Your House	Best time	0x512baeb5	csc_stu_stadm	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Quit Your Job, Sell Your House	Challenge bits	0x512baeb5	csc_stu_stadm	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Quit Your Job, Sell Your House	Medal code	0x512baeb5	csc_stu_stadm	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Randy's Wish List	Best time	0x17a0e182	ao_show_l_exp	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Randy's Wish List	Challenge bits	0x17a0e182	ao_show_l_exp	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Randy's Wish List	Medal code	0x17a0e182	ao_show_l_exp	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		See You Again	Best time	0x1ad63200	csc_srs_meet	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		See You Again	Challenge bits	0x1ad63200	csc_srs_meet	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		See You Again	Medal code	0x1ad63200	csc_srs_meet	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Skunk Apeology 101	Best time	0xcc35fe30	css_mmgmp	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Skunk Apeology 101	Challenge bits	0xcc35fe30	css_mmgmp	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Skunk Apeology 101	Medal code	0xcc35fe30	css_mmgmp	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Take Out Kitty Litter	Best time	0x4fcfbeed	ao_deal_t_synth	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Take Out Kitty Litter	Challenge bits	0x4fcfbeed	ao_deal_t_synth	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Take Out Kitty Litter	Medal code	0x4fcfbeed	ao_deal_t_synth	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		The End of the Road	Best time	0x070c0c9b	bil_pent	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		The End of the Road	Best time	0x2ce5451c	bil_final	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		The End of the Road	Challenge bits	0x070c0c9b	bil_pent	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		The End of the Road	Challenge bits	0x2ce5451c	bil_final	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		The End of the Road	Medal code	0x070c0c9b	bil_pent	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		The End of the Road	Medal code	0x2ce5451c	bil_final	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		The Final Flush	Best time	0xd4f31cf4	css_skymr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		The Final Flush	Challenge bits	0xd4f31cf4	css_skymr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		The Final Flush	Medal code	0xd4f31cf4	css_skymr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Tourist Trap	Best time	0x8b35b6cc	bil_pick	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Tourist Trap	Challenge bits	0x8b35b6cc	bil_pick	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Tourist Trap	Medal code	0x8b35b6cc	bil_pick	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Twin Flames	Best time	0x143ade4f	csc_eco_frack	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Twin Flames	Challenge bits	0x143ade4f	csc_eco_frack	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Twin Flames	Medal code	0x143ade4f	csc_eco_frack	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Tyrone	Best time	0x4f235ee9	com_deal_intr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Tyrone	Challenge bits	0x4f235ee9	com_deal_intr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Tyrone	Medal code	0x4f235ee9	com_deal_intr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 25	Best time	0x88230f98	com_cubn_intr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 25	Challenge bits	0x88230f98	com_cubn_intr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 25	Medal code	0x88230f98	com_cubn_intr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 29	Best time	0x9a55e5d9	com_add_rival	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 29	Challenge bits	0x9a55e5d9	com_add_rival	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 29	Medal code	0x9a55e5d9	com_add_rival	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 31	Best time	0xa9331381	clb_setup	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 31	Challenge bits	0xa9331381	clb_setup	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 31	Medal code	0xa9331381	clb_setup	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 32	Best time	0xb01fe699		0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 32	Challenge bits	0xb01fe699		0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 32	Medal code	0xb01fe699		0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 34	Best time	0xc06325ae	com_up_hcintr	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 34	Challenge bits	0xc06325ae	com_up_hcintr	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 34	Medal code	0xc06325ae	com_up_hcintr	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 41	Best time	0xe8c384c1		0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 41	Challenge bits	0xe8c384c1		0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 41	Medal code	0xe8c384c1		0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 43	Best time	0xfcc50018	clb_catch	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 43	Challenge bits	0xfcc50018	clb_catch	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 43	Medal code	0xfcc50018	clb_catch	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 5	Best time	0x16bd7fc3		0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 5	Challenge bits	0x16bd7fc3		0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 5	Medal code	0x16bd7fc3		0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 7	Best time	0x17f3bb95	com_kmodshp	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		Unnamed task 7	Challenge bits	0x17f3bb95	com_kmodshp	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		Unnamed task 7	Medal code	0x17f3bb95	com_kmodshp	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/unassigned		VCIA Takedown	Best time	0x37108ffc	air_final	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
+story-recap/unassigned		VCIA Takedown	Challenge bits	0x37108ffc	air_final	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
+story-recap/unassigned		VCIA Takedown	Medal code	0x37108ffc	air_final	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control

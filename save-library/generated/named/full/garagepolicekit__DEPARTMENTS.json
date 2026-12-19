@@ -1,0 +1,25 @@
+{
+  "source": "engine/garagepolicekit.py DEPARTMENTS",
+  "count": 19,
+  "data": {
+    "vcpd": "Vice City Police",
+    "vbpd": "Vice Beach Police",
+    "vdpd": "Vice-Dale Police",
+    "belville": "Belville Police",
+    "capri": "City of Capri Police",
+    "waning": "Waning Sands Police",
+    "ambrosia": "Ambrosia Police",
+    "watson": "Watson Bay Police",
+    "keylento": "Key Lento Police",
+    "gellhorn": "Port Gellhorn Police",
+    "hamlet": "Hamlet Police",
+    "lhp": "Leonida Highway Patrol",
+    "leonard": "Leonard County Sheriff",
+    "lummox": "Lummox County Sheriff",
+    "mariana": "Mariana County Sheriff",
+    "kelly": "Kelly County Sheriff",
+    "wildlife": "Wildlife Conservation",
+    "coastguard": "National Coast Guard",
+    "noose": "N.O.O.S.E."
+  }
+}

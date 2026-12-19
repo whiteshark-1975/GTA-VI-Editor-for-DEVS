@@ -1,0 +1,847 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+activities/sports	Basketball	Basketball hoop 1	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x4bb47669	basketballhoop0	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 1	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x4bb47669	basketballhoop0	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 10	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xebb63672	basketballhoop9	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 10	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xebb63672	basketballhoop9	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 100	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xbc771cc8	basketballhoop99	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 100	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xbc771cc8	basketballhoop99	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 11	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x05ad382b	basketballhoop10	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 11	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x05ad382b	basketballhoop10	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 12	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xf8419d54	basketballhoop11	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 12	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xf8419d54	basketballhoop11	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 13	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x1b20e312	basketballhoop12	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 13	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x1b20e312	basketballhoop12	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 14	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x0d604791	basketballhoop13	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 14	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x0d604791	basketballhoop13	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 15	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xceffcad9	basketballhoop14	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 15	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xceffcad9	basketballhoop14	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 16	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x00baae4e	basketballhoop15	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 16	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x00baae4e	basketballhoop15	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 17	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xefad0c33	basketballhoop16	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 17	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xefad0c33	basketballhoop16	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 18	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x126f51b7	basketballhoop17	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 18	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x126f51b7	basketballhoop17	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 19	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x9517d70e	basketballhoop18	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 19	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x9517d70e	basketballhoop18	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 2	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x5a4b139e	basketballhoop1	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 2	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x5a4b139e	basketballhoop1	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 20	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xc60f38f8	basketballhoop19	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 20	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xc60f38f8	basketballhoop19	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 21	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x4c5d472a	basketballhoop20	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 21	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x4c5d472a	basketballhoop20	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 22	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x74f49858	basketballhoop21	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 22	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x74f49858	basketballhoop21	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 23	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x2f308cd1	basketballhoop22	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 23	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x2f308cd1	basketballhoop22	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 24	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x3986a17d	basketballhoop23	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 24	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x3986a17d	basketballhoop23	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 25	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x2191f180	basketballhoop24	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 25	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x2191f180	basketballhoop24	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 26	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x16dfdc1c	basketballhoop25	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 26	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x16dfdc1c	basketballhoop25	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 27	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x051f389b	basketballhoop26	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 27	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x051f389b	basketballhoop26	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 28	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xdccde7f9	basketballhoop27	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 28	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xdccde7f9	basketballhoop27	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 29	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x59db6216	basketballhoop28	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 29	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x59db6216	basketballhoop28	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 3	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x6a4db3a3	basketballhoop2	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 3	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x6a4db3a3	basketballhoop2	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 30	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x50154e8a	basketballhoop29	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 30	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x50154e8a	basketballhoop29	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 31	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x0f36c966	basketballhoop30	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 31	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x0f36c966	basketballhoop30	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 32	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xbdf526e4	basketballhoop31	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 32	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xbdf526e4	basketballhoop31	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 33	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xab878209	basketballhoop32	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 33	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xab878209	basketballhoop32	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 34	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xea81fffd	basketballhoop33	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 34	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xea81fffd	basketballhoop33	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 35	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x448ab3fd	basketballhoop34	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 35	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x448ab3fd	basketballhoop34	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 36	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x61bcee61	basketballhoop35	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 36	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x61bcee61	basketballhoop35	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 37	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x500a4afc	basketballhoop36	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 37	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x500a4afc	basketballhoop36	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 38	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xff33294b	basketballhoop37	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 38	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xff33294b	basketballhoop37	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 39	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x7d7625d3	basketballhoop38	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 39	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x7d7625d3	basketballhoop38	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 4	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x880fef27	basketballhoop3	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 4	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x880fef27	basketballhoop3	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 40	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x6ab88058	basketballhoop39	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 40	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x6ab88058	basketballhoop39	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 41	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x01eaafee	basketballhoop40	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 41	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x01eaafee	basketballhoop40	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 42	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xd32f5278	basketballhoop41	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 42	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xd32f5278	basketballhoop41	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 43	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xe434f483	basketballhoop42	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 43	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xe434f483	basketballhoop42	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 44	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xb7769b07	basketballhoop43	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 44	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xb7769b07	basketballhoop43	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 45	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x1c5364c3	basketballhoop44	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 45	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x1c5364c3	basketballhoop44	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 46	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xef950b47	basketballhoop45	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 46	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xef950b47	basketballhoop45	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 47	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x00ebadf4	basketballhoop46	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 47	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x00ebadf4	basketballhoop46	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 48	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xd21a5052	basketballhoop47	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 48	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xd21a5052	basketballhoop47	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 49	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x535cd2d9	basketballhoop48	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 49	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x535cd2d9	basketballhoop48	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 5	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x94cd88a2	basketballhoop4	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 5	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x94cd88a2	basketballhoop4	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 50	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x6692f945	basketballhoop49	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 50	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x6692f945	basketballhoop49	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 51	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xa943fb56	basketballhoop50	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 51	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xa943fb56	basketballhoop50	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 52	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x371016f0	basketballhoop51	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 52	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x371016f0	basketballhoop51	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 53	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x51a14c12	basketballhoop52	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 53	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x51a14c12	basketballhoop52	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 54	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x635cef89	basketballhoop53	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 54	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x635cef89	basketballhoop53	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 55	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xbea9a609	basketballhoop54	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 55	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xbea9a609	basketballhoop54	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 56	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xd8e3da7d	basketballhoop55	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 56	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xd8e3da7d	basketballhoop55	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 57	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xea0d7cd0	basketballhoop56	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 57	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xea0d7cd0	basketballhoop56	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 58	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x76f796ba	basketballhoop57	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 58	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x76f796ba	basketballhoop57	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 59	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xf3a71003	basketballhoop58	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 59	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xf3a71003	basketballhoop58	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 6	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xa292a42c	basketballhoop5	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 6	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xa292a42c	basketballhoop5	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 60	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x05ebb48c	basketballhoop59	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 60	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x05ebb48c	basketballhoop59	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 61	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x5ab7df3b	basketballhoop60	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 61	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x5ab7df3b	basketballhoop60	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 62	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x68f57bb6	basketballhoop61	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 62	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x68f57bb6	basketballhoop61	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 63	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x9b39e03e	basketballhoop62	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 63	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x9b39e03e	basketballhoop62	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 64	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x49703cac	basketballhoop63	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 64	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x49703cac	basketballhoop63	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 65	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xfe41a660	basketballhoop64	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 65	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xfe41a660	basketballhoop64	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 66	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xf0878aec	basketballhoop65	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 66	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xf0878aec	basketballhoop65	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 67	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xb7c39965	basketballhoop66	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 67	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xb7c39965	basketballhoop66	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 68	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x2a09fdf0	basketballhoop67	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 68	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x2a09fdf0	basketballhoop67	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 69	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x45ef35be	basketballhoop68	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 69	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x45ef35be	basketballhoop68	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 7	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xb36945d9	basketballhoop6	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 7	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xb36945d9	basketballhoop6	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 70	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x37211822	basketballhoop69	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 70	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x37211822	basketballhoop69	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 71	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x1e65e344	basketballhoop70	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 71	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x1e65e344	basketballhoop70	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 72	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xaeee0456	basketballhoop71	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 72	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xaeee0456	basketballhoop71	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 73	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x01a8a9ca	basketballhoop72	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 73	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x01a8a9ca	basketballhoop72	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 74	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x13824d7d	basketballhoop73	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 74	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x13824d7d	basketballhoop73	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 75	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x7f992599	basketballhoop74	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 75	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x7f992599	basketballhoop74	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 76	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xa8d3780d	basketballhoop75	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 76	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xa8d3780d	basketballhoop75	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 77	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xe3286cb6	basketballhoop76	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 77	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xe3286cb6	basketballhoop76	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 78	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x6e848370	basketballhoop77	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 78	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x6e848370	basketballhoop77	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 79	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x567dd363	basketballhoop78	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 79	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x567dd363	basketballhoop78	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 8	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xc129e15a	basketballhoop7	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 8	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xc129e15a	basketballhoop7	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 80	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x688c7780	basketballhoop79	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 80	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x688c7780	basketballhoop79	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 81	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x59f45b80	basketballhoop80	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 81	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x59f45b80	basketballhoop80	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 82	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xee388402	basketballhoop81	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 82	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xee388402	basketballhoop81	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 83	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x360f93b7	basketballhoop82	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 83	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x360f93b7	basketballhoop82	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 84	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x4ba1bedb	basketballhoop83	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 84	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x4ba1bedb	basketballhoop83	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 85	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x22f2ed7a	basketballhoop84	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 85	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x22f2ed7a	basketballhoop84	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 86	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x0ca0c0d6	basketballhoop85	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 86	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x0ca0c0d6	basketballhoop85	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 87	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xfe482425	basketballhoop86	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 87	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xfe482425	basketballhoop86	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 88	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x6865f877	basketballhoop87	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 88	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x6865f877	basketballhoop87	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 89	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xebbb7f0c	basketballhoop88	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 89	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xebbb7f0c	basketballhoop88	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 9	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xde631bcc	basketballhoop8	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 9	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xde631bcc	basketballhoop8	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 90	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xd5655260	basketballhoop89	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 90	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xd5655260	basketballhoop89	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 91	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x8054a47c	basketballhoop90	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 91	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x8054a47c	basketballhoop90	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 92	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x540b4bea	basketballhoop91	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 92	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x540b4bea	basketballhoop91	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 93	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x9ca75d21	basketballhoop92	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 93	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x9ca75d21	basketballhoop92	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 94	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x6e8d00ed	basketballhoop93	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 94	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x6e8d00ed	basketballhoop93	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 95	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x22986909	basketballhoop94	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 95	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x22986909	basketballhoop94	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 96	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xf77212bd	basketballhoop95	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 96	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xf77212bd	basketballhoop95	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 97	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x3e112002	basketballhoop96	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 97	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x3e112002	basketballhoop96	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 98	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x110445e1	basketballhoop97	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 98	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x110445e1	basketballhoop97	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 99	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xebf2fbbf	basketballhoop98	bool		game_stat	Control
+activities/sports	Basketball	Basketball hoop 99	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xebf2fbbf	basketballhoop98	bool		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x00000000		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Completed	0xdb75c0b2	dinogolf	0x1a10279d	coursecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Full challenge	0xdb75c0b2	dinogolf	0x81ec0283	fullchallengecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 1 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 1 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 1 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 10 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 10 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 10 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 11 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 11 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 11 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 12 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 12 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 12 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 13 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 13 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 13 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 14 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 14 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 14 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 15 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 15 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 15 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 16 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 16 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 16 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 17 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 17 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 17 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 18 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 18 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 18 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 2 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 2 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 2 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 3 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 3 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 3 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 4 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 4 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 4 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 5 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 5 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 5 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 6 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 6 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 6 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 7 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 7 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 7 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 8 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 8 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 8 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 9 · Best score	0xdb75c0b2	dinogolf	0x28c2ae44	bestscore	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 9 · Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Hole 9 · Raw best time	0xdb75c0b2	dinogolf	0x8a04ad88	besttime	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Holes in one	0xdb75c0b2	dinogolf	0x57ad27a5	holesinone	0x00000000		int32		game_stat	Control
+activities/sports	Golf challenges	Dino Golf Challenge	Longest drive	0xdb75c0b2	dinogolf	0xae030ec6	longestdrive	0x00000000		float		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x00000000		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Completed	0x26456fd0	leaflinksgolf	0x1a10279d	coursecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Full challenge	0x26456fd0	leaflinksgolf	0x81ec0283	fullchallengecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 1 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 1 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 1 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 10 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 10 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 10 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 11 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 11 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 11 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 12 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 12 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 12 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 13 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 13 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 13 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 14 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 14 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 14 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 15 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 15 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 15 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 16 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 16 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 16 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 17 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 17 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 17 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 18 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 18 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 18 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 2 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 2 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 2 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 3 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 3 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 3 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 4 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 4 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 4 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 5 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 5 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 5 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 6 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 6 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 6 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 7 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 7 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 7 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 8 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 8 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 8 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 9 · Best score	0x26456fd0	leaflinksgolf	0x28c2ae44	bestscore	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 9 · Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Hole 9 · Raw best time	0x26456fd0	leaflinksgolf	0x8a04ad88	besttime	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Holes in one	0x26456fd0	leaflinksgolf	0x57ad27a5	holesinone	0x00000000		int32		game_stat	Control
+activities/sports	Golf challenges	Leaf Links Golf Challenge	Longest drive	0x26456fd0	leaflinksgolf	0xae030ec6	longestdrive	0x00000000		float		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x00000000		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Completed	0xfa872b31	mounthailesgolf	0x1a10279d	coursecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Full challenge	0xfa872b31	mounthailesgolf	0x81ec0283	fullchallengecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 1 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 1 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 1 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x951f3006		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 10 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 10 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 10 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x39bc793e		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 11 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 11 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 11 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x5e5310d8		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 12 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 12 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 12 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x8b356a9c		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 13 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 13 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 13 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x79774720		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 14 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 14 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 14 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x96c501bf		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 15 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 15 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 15 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0xc5045e3d		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 16 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 16 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 16 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x7222387a		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 17 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 17 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 17 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x606014f6		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 18 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 18 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 18 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0xdd990f6a		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 2 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 2 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 2 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0xabd55d72		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 3 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 3 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 3 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0xba18f9f9		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 4 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 4 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 4 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0xabb05d24		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 5 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 5 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 5 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 6 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 6 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 6 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x724dea60		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 7 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 7 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 7 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x408a86da		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 8 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 8 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 8 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x151fb005		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 9 · Best score	0xfa872b31	mounthailesgolf	0x28c2ae44	bestscore	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 9 · Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Hole 9 · Raw best time	0xfa872b31	mounthailesgolf	0x8a04ad88	besttime	0x650e4fe1		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Holes in one	0xfa872b31	mounthailesgolf	0x57ad27a5	holesinone	0x00000000		int32		game_stat	Control
+activities/sports	Golf challenges	Mount Hailes Golf Challenge	Longest drive	0xfa872b31	mounthailesgolf	0xae030ec6	longestdrive	0x00000000		float		game_stat	Control
+activities/sports	Gyms	Aichi	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0x5773646b	aichi	bool		direct	Control
+activities/sports	Gyms	Ajax Gym	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0x8af1c0b8	ajax	bool		direct	Control
+activities/sports	Gyms	At the gym	Jason	0x25350e5c	Jason	0x51871bc9	totaltime	0x661b857d	atgym	int64	ms	game_stat	Control
+activities/sports	Gyms	At the gym	Lucia	0xb3634b85	Lucia	0x51871bc9	totaltime	0x661b857d	atgym	int64	ms	game_stat	Control
+activities/sports	Gyms	At the gym	Total	0x5b5eeffe	Total	0x51871bc9	totaltime	0x661b857d	atgym	int64	ms	game_stat	Control
+activities/sports	Gyms	Bench press	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xf1e57a28	benchpress	u32		game_stat	Control
+activities/sports	Gyms	Bench press	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xf1e57a28	benchpress	u32		game_stat	Control
+activities/sports	Gyms	Bench press	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xf1e57a28	benchpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Bench press	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xf1e57a28	benchpress	u32		game_stat	Control
+activities/sports	Gyms	Bench press	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xf1e57a28	benchpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Bench press	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xf1e57a28	benchpress	u32		game_stat	Control
+activities/sports	Gyms	Bench press	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xf1e57a28	benchpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Bike	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xe77840dc	bike	u32		game_stat	Control
+activities/sports	Gyms	Bike	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xe77840dc	bike	u32		game_stat	Control
+activities/sports	Gyms	Bike	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xe77840dc	bike	int64	ms	game_stat	Control
+activities/sports	Gyms	Bike	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xe77840dc	bike	u32		game_stat	Control
+activities/sports	Gyms	Bike	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xe77840dc	bike	int64	ms	game_stat	Control
+activities/sports	Gyms	Bike	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xe77840dc	bike	u32		game_stat	Control
+activities/sports	Gyms	Bike	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xe77840dc	bike	int64	ms	game_stat	Control
+activities/sports	Gyms	Cable crossover	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xec1d0845	cablecrossover	u32		game_stat	Control
+activities/sports	Gyms	Cable crossover	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xec1d0845	cablecrossover	u32		game_stat	Control
+activities/sports	Gyms	Cable crossover	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xec1d0845	cablecrossover	int64	ms	game_stat	Control
+activities/sports	Gyms	Cable crossover	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xec1d0845	cablecrossover	u32		game_stat	Control
+activities/sports	Gyms	Cable crossover	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xec1d0845	cablecrossover	int64	ms	game_stat	Control
+activities/sports	Gyms	Cable crossover	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xec1d0845	cablecrossover	u32		game_stat	Control
+activities/sports	Gyms	Cable crossover	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xec1d0845	cablecrossover	int64	ms	game_stat	Control
+activities/sports	Gyms	Chest fly	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x7fb3ca87	chestfly	u32		game_stat	Control
+activities/sports	Gyms	Chest fly	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x7fb3ca87	chestfly	u32		game_stat	Control
+activities/sports	Gyms	Chest fly	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x7fb3ca87	chestfly	int64	ms	game_stat	Control
+activities/sports	Gyms	Chest fly	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x7fb3ca87	chestfly	u32		game_stat	Control
+activities/sports	Gyms	Chest fly	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x7fb3ca87	chestfly	int64	ms	game_stat	Control
+activities/sports	Gyms	Chest fly	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x7fb3ca87	chestfly	u32		game_stat	Control
+activities/sports	Gyms	Chest fly	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x7fb3ca87	chestfly	int64	ms	game_stat	Control
+activities/sports	Gyms	Deadlift	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xafc64135	deadlift	u32		game_stat	Control
+activities/sports	Gyms	Deadlift	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xafc64135	deadlift	u32		game_stat	Control
+activities/sports	Gyms	Deadlift	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xafc64135	deadlift	int64	ms	game_stat	Control
+activities/sports	Gyms	Deadlift	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xafc64135	deadlift	u32		game_stat	Control
+activities/sports	Gyms	Deadlift	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xafc64135	deadlift	int64	ms	game_stat	Control
+activities/sports	Gyms	Deadlift	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xafc64135	deadlift	u32		game_stat	Control
+activities/sports	Gyms	Deadlift	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xafc64135	deadlift	int64	ms	game_stat	Control
+activities/sports	Gyms	Dips	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xc7980f7c	dips	u32		game_stat	Control
+activities/sports	Gyms	Dips	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xc7980f7c	dips	u32		game_stat	Control
+activities/sports	Gyms	Dips	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xc7980f7c	dips	int64	ms	game_stat	Control
+activities/sports	Gyms	Dips	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xc7980f7c	dips	u32		game_stat	Control
+activities/sports	Gyms	Dips	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xc7980f7c	dips	int64	ms	game_stat	Control
+activities/sports	Gyms	Dips	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xc7980f7c	dips	u32		game_stat	Control
+activities/sports	Gyms	Dips	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xc7980f7c	dips	int64	ms	game_stat	Control
+activities/sports	Gyms	Dumbbell curls	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x5724d9d3	dumbbellcurls	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell curls	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x5724d9d3	dumbbellcurls	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell curls	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x5724d9d3	dumbbellcurls	int64	ms	game_stat	Control
+activities/sports	Gyms	Dumbbell curls	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x5724d9d3	dumbbellcurls	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell curls	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x5724d9d3	dumbbellcurls	int64	ms	game_stat	Control
+activities/sports	Gyms	Dumbbell curls	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x5724d9d3	dumbbellcurls	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell curls	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x5724d9d3	dumbbellcurls	int64	ms	game_stat	Control
+activities/sports	Gyms	Dumbbell shoulder press	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x376e79da	dumbbellshoulderpress	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell shoulder press	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x376e79da	dumbbellshoulderpress	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell shoulder press	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x376e79da	dumbbellshoulderpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Dumbbell shoulder press	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x376e79da	dumbbellshoulderpress	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell shoulder press	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x376e79da	dumbbellshoulderpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Dumbbell shoulder press	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x376e79da	dumbbellshoulderpress	u32		game_stat	Control
+activities/sports	Gyms	Dumbbell shoulder press	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x376e79da	dumbbellshoulderpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Dynamix Fitness	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0xd21f902e	dynamix	bool		direct	Control
+activities/sports	Gyms	Exercising	Jason	0x25350e5c	Jason	0x51871bc9	totaltime	0xb9225c23	exercising	int64	ms	game_stat	Control
+activities/sports	Gyms	Exercising	Lucia	0xb3634b85	Lucia	0x51871bc9	totaltime	0xb9225c23	exercising	int64	ms	game_stat	Control
+activities/sports	Gyms	Exercising	Total	0x5b5eeffe	Total	0x51871bc9	totaltime	0xb9225c23	exercising	int64	ms	game_stat	Control
+activities/sports	Gyms	Grand Majestic Gym (Majestic Hotel)	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0x133da692	grandmajestic	bool		direct	Control
+activities/sports	Gyms	Gym exercises completed	Jason	0x25350e5c	Jason	0x0a5c48b6	numworkoutscompleted	0x00000000		u32		game_stat	Control
+activities/sports	Gyms	Gym exercises completed	Lucia	0xb3634b85	Lucia	0x0a5c48b6	numworkoutscompleted	0x00000000		u32		game_stat	Control
+activities/sports	Gyms	Gym exercises completed	Total	0x5b5eeffe	Total	0x0a5c48b6	numworkoutscompleted	0x00000000		u32		game_stat	Control
+activities/sports	Gyms	Hip thrust	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xfc2a0b6f	hipthrust	u32		game_stat	Control
+activities/sports	Gyms	Hip thrust	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xfc2a0b6f	hipthrust	u32		game_stat	Control
+activities/sports	Gyms	Hip thrust	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xfc2a0b6f	hipthrust	int64	ms	game_stat	Control
+activities/sports	Gyms	Hip thrust	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xfc2a0b6f	hipthrust	u32		game_stat	Control
+activities/sports	Gyms	Hip thrust	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xfc2a0b6f	hipthrust	int64	ms	game_stat	Control
+activities/sports	Gyms	Hip thrust	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xfc2a0b6f	hipthrust	u32		game_stat	Control
+activities/sports	Gyms	Hip thrust	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xfc2a0b6f	hipthrust	int64	ms	game_stat	Control
+activities/sports	Gyms	Kettlebell	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x30b86c1c	kettlebell	u32		game_stat	Control
+activities/sports	Gyms	Kettlebell	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x30b86c1c	kettlebell	u32		game_stat	Control
+activities/sports	Gyms	Kettlebell	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x30b86c1c	kettlebell	int64	ms	game_stat	Control
+activities/sports	Gyms	Kettlebell	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x30b86c1c	kettlebell	u32		game_stat	Control
+activities/sports	Gyms	Kettlebell	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x30b86c1c	kettlebell	int64	ms	game_stat	Control
+activities/sports	Gyms	Kettlebell	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x30b86c1c	kettlebell	u32		game_stat	Control
+activities/sports	Gyms	Kettlebell	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x30b86c1c	kettlebell	int64	ms	game_stat	Control
+activities/sports	Gyms	Lat pulldown	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x41206045	latpulldown	u32		game_stat	Control
+activities/sports	Gyms	Lat pulldown	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x41206045	latpulldown	u32		game_stat	Control
+activities/sports	Gyms	Lat pulldown	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x41206045	latpulldown	int64	ms	game_stat	Control
+activities/sports	Gyms	Lat pulldown	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x41206045	latpulldown	u32		game_stat	Control
+activities/sports	Gyms	Lat pulldown	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x41206045	latpulldown	int64	ms	game_stat	Control
+activities/sports	Gyms	Lat pulldown	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x41206045	latpulldown	u32		game_stat	Control
+activities/sports	Gyms	Lat pulldown	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x41206045	latpulldown	int64	ms	game_stat	Control
+activities/sports	Gyms	Leg extension	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x83713c1a	legextension	u32		game_stat	Control
+activities/sports	Gyms	Leg extension	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x83713c1a	legextension	u32		game_stat	Control
+activities/sports	Gyms	Leg extension	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x83713c1a	legextension	int64	ms	game_stat	Control
+activities/sports	Gyms	Leg extension	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x83713c1a	legextension	u32		game_stat	Control
+activities/sports	Gyms	Leg extension	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x83713c1a	legextension	int64	ms	game_stat	Control
+activities/sports	Gyms	Leg extension	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x83713c1a	legextension	u32		game_stat	Control
+activities/sports	Gyms	Leg extension	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x83713c1a	legextension	int64	ms	game_stat	Control
+activities/sports	Gyms	Leg press	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x51a13309	legpress	u32		game_stat	Control
+activities/sports	Gyms	Leg press	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x51a13309	legpress	u32		game_stat	Control
+activities/sports	Gyms	Leg press	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x51a13309	legpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Leg press	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x51a13309	legpress	u32		game_stat	Control
+activities/sports	Gyms	Leg press	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x51a13309	legpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Leg press	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x51a13309	legpress	u32		game_stat	Control
+activities/sports	Gyms	Leg press	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x51a13309	legpress	int64	ms	game_stat	Control
+activities/sports	Gyms	Muscle Sands	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0xa5fe2a08	musclesands	bool		direct	Control
+activities/sports	Gyms	Pull-up	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xe5998417	pullup	u32		game_stat	Control
+activities/sports	Gyms	Pull-up	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xe5998417	pullup	u32		game_stat	Control
+activities/sports	Gyms	Pull-up	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xe5998417	pullup	int64	ms	game_stat	Control
+activities/sports	Gyms	Pull-up	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xe5998417	pullup	u32		game_stat	Control
+activities/sports	Gyms	Pull-up	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xe5998417	pullup	int64	ms	game_stat	Control
+activities/sports	Gyms	Pull-up	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xe5998417	pullup	u32		game_stat	Control
+activities/sports	Gyms	Pull-up	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xe5998417	pullup	int64	ms	game_stat	Control
+activities/sports	Gyms	Punching bag	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xa58725c5	punchingbag	u32		game_stat	Control
+activities/sports	Gyms	Punching bag	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xa58725c5	punchingbag	int64	ms	game_stat	Control
+activities/sports	Gyms	Punching bag	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xa58725c5	punchingbag	u32		game_stat	Control
+activities/sports	Gyms	Punching bag	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xa58725c5	punchingbag	int64	ms	game_stat	Control
+activities/sports	Gyms	Punching bag	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xa58725c5	punchingbag	u32		game_stat	Control
+activities/sports	Gyms	Punching bag	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xa58725c5	punchingbag	int64	ms	game_stat	Control
+activities/sports	Gyms	Squat	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xae295a5d	squat	u32		game_stat	Control
+activities/sports	Gyms	Squat	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xae295a5d	squat	u32		game_stat	Control
+activities/sports	Gyms	Squat	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xae295a5d	squat	int64	ms	game_stat	Control
+activities/sports	Gyms	Squat	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xae295a5d	squat	u32		game_stat	Control
+activities/sports	Gyms	Squat	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xae295a5d	squat	int64	ms	game_stat	Control
+activities/sports	Gyms	Squat	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xae295a5d	squat	u32		game_stat	Control
+activities/sports	Gyms	Squat	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xae295a5d	squat	int64	ms	game_stat	Control
+activities/sports	Gyms	Tire flip	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x707e39e9	tireflip	u32		game_stat	Control
+activities/sports	Gyms	Tire flip	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x707e39e9	tireflip	u32		game_stat	Control
+activities/sports	Gyms	Tire flip	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x707e39e9	tireflip	int64	ms	game_stat	Control
+activities/sports	Gyms	Tire flip	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x707e39e9	tireflip	u32		game_stat	Control
+activities/sports	Gyms	Tire flip	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x707e39e9	tireflip	int64	ms	game_stat	Control
+activities/sports	Gyms	Tire flip	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x707e39e9	tireflip	u32		game_stat	Control
+activities/sports	Gyms	Tire flip	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x707e39e9	tireflip	int64	ms	game_stat	Control
+activities/sports	Gyms	Treadmill	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xc98031bf	treadmill	u32		game_stat	Control
+activities/sports	Gyms	Treadmill	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xc98031bf	treadmill	u32		game_stat	Control
+activities/sports	Gyms	Treadmill	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xc98031bf	treadmill	int64	ms	game_stat	Control
+activities/sports	Gyms	Treadmill	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0xc98031bf	treadmill	u32		game_stat	Control
+activities/sports	Gyms	Treadmill	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0xc98031bf	treadmill	int64	ms	game_stat	Control
+activities/sports	Gyms	Treadmill	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0xc98031bf	treadmill	u32		game_stat	Control
+activities/sports	Gyms	Treadmill	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0xc98031bf	treadmill	int64	ms	game_stat	Control
+activities/sports	Gyms	Unidentified exercise	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0x08c198c4		u32		game_stat	Control
+activities/sports	Gyms	Unidentified exercise	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0x08c198c4		u32		game_stat	Control
+activities/sports	Gyms	Unidentified exercise	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0x08c198c4		int64	ms	game_stat	Control
+activities/sports	Gyms	Unidentified exercise	Lucia best	0xb3634b85	Lucia	0x5c9db8d7	gympersonalbest	0x08c198c4		u32		game_stat	Control
+activities/sports	Gyms	Unidentified exercise	Lucia time	0xb3634b85	Lucia	0x51871bc9	totaltime	0x08c198c4		int64	ms	game_stat	Control
+activities/sports	Gyms	Unidentified exercise	Total best	0x5b5eeffe	Total	0x5c9db8d7	gympersonalbest	0x08c198c4		u32		game_stat	Control
+activities/sports	Gyms	Unidentified exercise	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x08c198c4		int64	ms	game_stat	Control
+activities/sports	Gyms	Unique workouts	Total	0x5b5eeffe	Total	0xe584afb2	uniqueworkouts	0x00000000		u8		game_stat	Control
+activities/sports	Gyms	Venus Fitness	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0xd634a96c	venus	bool		direct	Control
+activities/sports	Gyms	Vice Seven Gym	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0xe5229ccb	viceseven	bool		direct	Control
+activities/sports	Gyms	Workouts	Jason	0x25350e5c	Jason	0x166bbb86	numworkouts	0x00000000		u32		game_stat	Control
+activities/sports	Gyms	Workouts	Lucia	0xb3634b85	Lucia	0x166bbb86	numworkouts	0x00000000		u32		game_stat	Control
+activities/sports	Gyms	Zenith	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0x4c2f1836	zenith	bool		direct	Control
+activities/sports	Gyms	Zenith at the Y Hotel	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0xd543a21a	yhotel	bool		direct	Control
+activities/sports	Hoop totals	All locations	Found counter	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x57682bab	basketballhoopalllocations	u32		game_stat	Control
+activities/sports	Hoop totals	Kelly	Found counter	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x178a2d97	basketballhoopskellycounty	u32		game_stat	Control
+activities/sports	Hoop totals	Kelly	Scored counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x178a2d97	basketballhoopskellycounty	u32		game_stat	Control
+activities/sports	Hoop totals	Leonard	Found counter	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xf6401a74	basketballhoopsleonardcounty	u32		game_stat	Control
+activities/sports	Hoop totals	Leonard	Scored counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xf6401a74	basketballhoopsleonardcounty	u32		game_stat	Control
+activities/sports	Hoop totals	Lummox	Found counter	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xb5d2f29d	basketballhoopslummoxcounty	u32		game_stat	Control
+activities/sports	Hoop totals	Lummox	Scored counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0xb5d2f29d	basketballhoopslummoxcounty	u32		game_stat	Control
+activities/sports	Hoop totals	Mariana	Found counter	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x2395a6b5	basketballhoopsmarianacounty	u32		game_stat	Control
+activities/sports	Hoop totals	Mariana	Scored counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x2395a6b5	basketballhoopsmarianacounty	u32		game_stat	Control
+activities/sports	Hoop totals	Vice-Dale	Found counter	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x187d9139	basketballhoopsvicedalecounty	u32		game_stat	Control
+activities/sports	Hoop totals	Vice-Dale	Scored counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x187d9139	basketballhoopsvicedalecounty	u32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	18 holes · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	18 holes · Rounds	0x0dfcae47	frontieradventuregolf	0x52927b07	gamescompleted	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	18 holes · With partner	0x0dfcae47	frontieradventuregolf	0x2c56ce8d	gameswithpartner	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	9 holes · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	9 holes · Rounds	0x0dfcae47	frontieradventuregolf	0x52927b07	gamescompleted	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	9 holes · With partner	0x0dfcae47	frontieradventuregolf	0x2c56ce8d	gameswithpartner	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Completed	0x0dfcae47	frontieradventuregolf	0x1a10279d	coursecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 1 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x951f3006		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 1 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x951f3006		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 10 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x39bc793e		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 10 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x39bc793e		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 11 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x5e5310d8		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 11 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x5e5310d8		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 12 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x8b356a9c		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 12 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x8b356a9c		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 13 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x79774720		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 13 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x79774720		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 14 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x96c501bf		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 14 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x96c501bf		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 15 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0xc5045e3d		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 15 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0xc5045e3d		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 16 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x7222387a		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 16 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x7222387a		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 17 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x606014f6		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 17 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x606014f6		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 18 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0xdd990f6a		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 18 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0xdd990f6a		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 2 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0xabd55d72		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 2 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0xabd55d72		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 3 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0xba18f9f9		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 3 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0xba18f9f9		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 4 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0xabb05d24		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 4 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0xabb05d24		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 5 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 5 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 6 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x724dea60		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 6 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x724dea60		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 7 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x408a86da		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 7 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x408a86da		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 8 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x151fb005		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 8 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x151fb005		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 9 · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x650e4fe1		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Hole 9 · Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x650e4fe1		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Holes in one	0x0dfcae47	frontieradventuregolf	0x57ad27a5	holesinone	0x00000000		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Losses	0x0dfcae47	frontieradventuregolf	0x7d58eafe	gameslost	0x00000000		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Play time	0x0dfcae47	frontieradventuregolf	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Wins	0x0dfcae47	frontieradventuregolf	0x232260d0	gameswon	0x00000000		int32		game_stat	Control
+activities/sports	Mini golf	Frontier Adventure Golf	Within par	0x0dfcae47	frontieradventuregolf	0x6bb7be88	gameswithinpar	0x00000000		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	18 holes · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	18 holes · Rounds	0xd4ccf765	kinggatoradventuregolf	0x52927b07	gamescompleted	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	18 holes · With partner	0xd4ccf765	kinggatoradventuregolf	0x2c56ce8d	gameswithpartner	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	9 holes · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	9 holes · Rounds	0xd4ccf765	kinggatoradventuregolf	0x52927b07	gamescompleted	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	9 holes · With partner	0xd4ccf765	kinggatoradventuregolf	0x2c56ce8d	gameswithpartner	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Completed	0xd4ccf765	kinggatoradventuregolf	0x1a10279d	coursecompleted	0x00000000		bool		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 1 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x951f3006		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 1 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x951f3006		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 10 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x39bc793e		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 10 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x39bc793e		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 11 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x5e5310d8		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 11 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x5e5310d8		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 12 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x8b356a9c		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 12 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x8b356a9c		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 13 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x79774720		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 13 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x79774720		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 14 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x96c501bf		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 14 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x96c501bf		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 15 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0xc5045e3d		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 15 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0xc5045e3d		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 16 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x7222387a		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 16 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x7222387a		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 17 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x606014f6		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 17 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x606014f6		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 18 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0xdd990f6a		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 18 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0xdd990f6a		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 2 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0xabd55d72		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 2 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0xabd55d72		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 3 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0xba18f9f9		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 3 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0xba18f9f9		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 4 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0xabb05d24		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 4 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0xabb05d24		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 5 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 5 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0xb9f3f9ab		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 6 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x724dea60		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 6 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x724dea60		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 7 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x408a86da		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 7 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x408a86da		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 8 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x151fb005		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 8 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x151fb005		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 9 · Best score	0xd4ccf765	kinggatoradventuregolf	0x28c2ae44	bestscore	0x650e4fe1		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Hole 9 · Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x650e4fe1		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Holes in one	0xd4ccf765	kinggatoradventuregolf	0x57ad27a5	holesinone	0x00000000		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Losses	0xd4ccf765	kinggatoradventuregolf	0x7d58eafe	gameslost	0x00000000		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Play time	0xd4ccf765	kinggatoradventuregolf	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Wins	0xd4ccf765	kinggatoradventuregolf	0x232260d0	gameswon	0x00000000		int32		game_stat	Control
+activities/sports	Mini golf	King Gator Adventure Golf	Within par	0xd4ccf765	kinggatoradventuregolf	0x6bb7be88	gameswithinpar	0x00000000		int32		game_stat	Control
+activities/sports	Pool	Delights Cabaret	Opponent flag	0x5b5eeffe	Total	0x68ea5b9f		0xb7b737ec	pooldelights	bool		game_stat	Control
+activities/sports	Pool	Delights Cabaret	Wins	0x5b5eeffe	Total	0x232260d0	gameswon	0xb7b737ec	pooldelights	int32		game_stat	Control
+activities/sports	Pool	Jacob's Tavern	Opponent flag	0x5b5eeffe	Total	0x68ea5b9f		0x02ee1e5a	pooljacobstavernbar	bool		game_stat	Control
+activities/sports	Pool	Jacob's Tavern	Wins	0x5b5eeffe	Total	0x232260d0	gameswon	0x02ee1e5a	pooljacobstavernbar	int32		game_stat	Control
+activities/sports	Pool	Kowaachobee Cafe & Bar	Opponent flag	0x5b5eeffe	Total	0x68ea5b9f		0xd1fa6148	poolkowaachobee	bool		game_stat	Control
+activities/sports	Pool	Kowaachobee Cafe & Bar	Wins	0x5b5eeffe	Total	0x232260d0	gameswon	0xd1fa6148	poolkowaachobee	int32		game_stat	Control
+activities/sports	Pool	Skeeter's	Opponent flag	0x5b5eeffe	Total	0x68ea5b9f		0xc2f6715e	poolskeetersbar	bool		game_stat	Control
+activities/sports	Pool	Skeeter's	Wins	0x5b5eeffe	Total	0x232260d0	gameswon	0xc2f6715e	poolskeetersbar	int32		game_stat	Control
+activities/sports	Pool	The Rusty Anchor	Opponent flag	0x5b5eeffe	Total	0x68ea5b9f		0x0e97d8b9	poolrustyanchor	bool		game_stat	Control
+activities/sports	Pool	The Rusty Anchor	Wins	0x5b5eeffe	Total	0x232260d0	gameswon	0x0e97d8b9	poolrustyanchor	int32		game_stat	Control
+activities/sports	Pool	The Thirsty Wolf	Opponent flag	0x5b5eeffe	Total	0x68ea5b9f		0xebaf2acb	poolthethirstywolf	bool		game_stat	Control
+activities/sports	Pool	The Thirsty Wolf	Wins	0x5b5eeffe	Total	0x232260d0	gameswon	0xebaf2acb	poolthethirstywolf	int32		game_stat	Control
+activities/sports	Pool	Zotico's	Opponent flag	0x5b5eeffe	Total	0x68ea5b9f		0x2219eac0	poolzoticos	bool		game_stat	Control
+activities/sports	Pool	Zotico's	Wins	0x5b5eeffe	Total	0x232260d0	gameswon	0x2219eac0	poolzoticos	int32		game_stat	Control
+activities/sports	Pool tables	Dalton Island	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x51dc3621	pooldaltonisland	bool		game_stat	Control
+activities/sports	Pool tables	Delights Cabaret	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xb7b737ec	pooldelights	bool		game_stat	Control
+activities/sports	Pool tables	Flea Market	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x20a5ca2b	poolfleamarket	bool		game_stat	Control
+activities/sports	Pool tables	Fleming Key	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xb37b3942	poolflemingkey	bool		game_stat	Control
+activities/sports	Pool tables	Grand Majestic	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xab2b87af	poolgrandmajestic	bool		game_stat	Control
+activities/sports	Pool tables	Isla Tropical	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xc882a7f7	poolislatropical	bool		game_stat	Control
+activities/sports	Pool tables	Jacob's Tavern	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x02ee1e5a	pooljacobstavernbar	bool		game_stat	Control
+activities/sports	Pool tables	Kowaachobee Cafe & Bar	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xd1fa6148	poolkowaachobee	bool		game_stat	Control
+activities/sports	Pool tables	Penthouse	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x3ccdd7c7	poolbillionairepenthouse	bool		game_stat	Control
+activities/sports	Pool tables	Sands of Time	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x49087618	poolsandsoftime	bool		game_stat	Control
+activities/sports	Pool tables	Skeeter's	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xc2f6715e	poolskeetersbar	bool		game_stat	Control
+activities/sports	Pool tables	The Rusty Anchor	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x0e97d8b9	poolrustyanchor	bool		game_stat	Control
+activities/sports	Pool tables	The Thirsty Wolf	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xebaf2acb	poolthethirstywolf	bool		game_stat	Control
+activities/sports	Pool tables	Tiki Touchdown	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x6a0a7d57	pooltikitouchdownbar	bool		game_stat	Control
+activities/sports	Pool tables	Unidentified table	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xc99909b7		bool		game_stat	Control
+activities/sports	Pool tables	White Clam	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0xe8aa7b62	poolwhiteclam	bool		game_stat	Control
+activities/sports	Pool tables	Zotico's	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x2219eac0	poolzoticos	bool		game_stat	Control
+activities/sports	Pool totals	Pool	Lost	0x5b5eeffe	Total	0x7d58eafe	gameslost	0xda956bab	pool	int32		game_stat	Control
+activities/sports	Pool totals	Pool	Started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0xda956bab	pool	int32		game_stat	Control
+activities/sports	Pool totals	Pool	Won	0x5b5eeffe	Total	0x232260d0	gameswon	0xda956bab	pool	int32		game_stat	Control
+activities/sports	Shots	Basketball	Best streak	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x7fe3deb8	basketballscore	int32		game_stat	Control
+activities/sports	Shots	Basketball	Jump shots	0x5b5eeffe	Total	0x42528a8e	timesscored	0xfb900d49	basketballshot	u32		game_stat	Control
+activities/sports	Shots	Basketball	Layups	0x5b5eeffe	Total	0x42528a8e	timesscored	0x30085b3f	basketballlayup	u32		game_stat	Control
+activities/sports	Shots	Basketball	Shots	0x5b5eeffe	Total	0x42528a8e	timesscored	0x602f31ab	basketball	u32		game_stat	Control
+activities/sports	Sports gear	American football	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x300aea9f	weaponspec_sports_american_football_default	float	percent	weapon_stat	Control
+activities/sports	Sports gear	American football	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x300aea9f	weaponspec_sports_american_football_default	float		weapon_stat	Control
+activities/sports	Sports gear	American football	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x300aea9f	weaponspec_sports_american_football_default	float		weapon_stat	Control
+activities/sports	Sports gear	American football	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x300aea9f	weaponspec_sports_american_football_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	American football	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x300aea9f	weaponspec_sports_american_football_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	American football	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x300aea9f	weaponspec_sports_american_football_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	American football	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x300aea9f	weaponspec_sports_american_football_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	American football	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x300aea9f	weaponspec_sports_american_football_default	int64		weapon_stat	Control
+activities/sports	Sports gear	American football	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x300aea9f	weaponspec_sports_american_football_default	u32		weapon_stat	Control
+activities/sports	Sports gear	American football	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x300aea9f	weaponspec_sports_american_football_default	u32		weapon_stat	Control
+activities/sports	Sports gear	American football	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x300aea9f	weaponspec_sports_american_football_default	u8		weapon_stat	Control
+activities/sports	Sports gear	American football	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x300aea9f	weaponspec_sports_american_football_default	float		weapon_stat	Control
+activities/sports	Sports gear	American football	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x300aea9f	weaponspec_sports_american_football_default	bool		weapon_stat	Control
+activities/sports	Sports gear	American football	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x300aea9f	weaponspec_sports_american_football_default	int32		weapon_stat	Control
+activities/sports	Sports gear	American football	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x300aea9f	weaponspec_sports_american_football_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x665a20b5	weaponspec_sports_basketball_default	float	percent	weapon_stat	Control
+activities/sports	Sports gear	Basketball	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x665a20b5	weaponspec_sports_basketball_default	float		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x665a20b5	weaponspec_sports_basketball_default	float		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x665a20b5	weaponspec_sports_basketball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Basketball	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x665a20b5	weaponspec_sports_basketball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Basketball	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x665a20b5	weaponspec_sports_basketball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Basketball	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x665a20b5	weaponspec_sports_basketball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Basketball	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x665a20b5	weaponspec_sports_basketball_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x665a20b5	weaponspec_sports_basketball_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x665a20b5	weaponspec_sports_basketball_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x665a20b5	weaponspec_sports_basketball_default	u8		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x665a20b5	weaponspec_sports_basketball_default	float		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x665a20b5	weaponspec_sports_basketball_default	bool		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x665a20b5	weaponspec_sports_basketball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Basketball	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x665a20b5	weaponspec_sports_basketball_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x48281305	weaponspec_sports_flying_disc_default	float	percent	weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x48281305	weaponspec_sports_flying_disc_default	float		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x48281305	weaponspec_sports_flying_disc_default	float		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x48281305	weaponspec_sports_flying_disc_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x48281305	weaponspec_sports_flying_disc_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x48281305	weaponspec_sports_flying_disc_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x48281305	weaponspec_sports_flying_disc_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x48281305	weaponspec_sports_flying_disc_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x48281305	weaponspec_sports_flying_disc_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x48281305	weaponspec_sports_flying_disc_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x48281305	weaponspec_sports_flying_disc_default	u8		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x48281305	weaponspec_sports_flying_disc_default	float		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x48281305	weaponspec_sports_flying_disc_default	bool		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x48281305	weaponspec_sports_flying_disc_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Flying disc	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x48281305	weaponspec_sports_flying_disc_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0xb77a8708	weaponspec_sports_american_football_egg	float	percent	weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0xb77a8708	weaponspec_sports_american_football_egg	float		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0xb77a8708	weaponspec_sports_american_football_egg	float		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0xb77a8708	weaponspec_sports_american_football_egg	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0xb77a8708	weaponspec_sports_american_football_egg	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Kills	0x5b5eeffe	Total	0x9752184e	kills	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xb77a8708	weaponspec_sports_american_football_egg	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0xb77a8708	weaponspec_sports_american_football_egg	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xb77a8708	weaponspec_sports_american_football_egg	int64		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0xb77a8708	weaponspec_sports_american_football_egg	u32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0xb77a8708	weaponspec_sports_american_football_egg	u32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xb77a8708	weaponspec_sports_american_football_egg	u8		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xb77a8708	weaponspec_sports_american_football_egg	float		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0xb77a8708	weaponspec_sports_american_football_egg	bool		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0xb77a8708	weaponspec_sports_american_football_egg	int32		weapon_stat	Control
+activities/sports	Sports gear	Football · Egg	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xb77a8708	weaponspec_sports_american_football_egg	int64		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x9bfbea47	weaponspec_sports_american_football_mini	float	percent	weapon_stat	Control
+activities/sports	Sports gear	Mini football	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x9bfbea47	weaponspec_sports_american_football_mini	float		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x9bfbea47	weaponspec_sports_american_football_mini	float		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x9bfbea47	weaponspec_sports_american_football_mini	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Mini football	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x9bfbea47	weaponspec_sports_american_football_mini	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Mini football	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x9bfbea47	weaponspec_sports_american_football_mini	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Mini football	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x9bfbea47	weaponspec_sports_american_football_mini	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Mini football	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x9bfbea47	weaponspec_sports_american_football_mini	int64		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x9bfbea47	weaponspec_sports_american_football_mini	u32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x9bfbea47	weaponspec_sports_american_football_mini	u32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x9bfbea47	weaponspec_sports_american_football_mini	u8		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x9bfbea47	weaponspec_sports_american_football_mini	float		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x9bfbea47	weaponspec_sports_american_football_mini	bool		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x9bfbea47	weaponspec_sports_american_football_mini	int32		weapon_stat	Control
+activities/sports	Sports gear	Mini football	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x9bfbea47	weaponspec_sports_american_football_mini	int64		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x7b806ace	weaponspec_sports_tennis_racket_default	float	percent	weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x7b806ace	weaponspec_sports_tennis_racket_default	float		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x7b806ace	weaponspec_sports_tennis_racket_default	float		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x7b806ace	weaponspec_sports_tennis_racket_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x7b806ace	weaponspec_sports_tennis_racket_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x7b806ace	weaponspec_sports_tennis_racket_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x7b806ace	weaponspec_sports_tennis_racket_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x7b806ace	weaponspec_sports_tennis_racket_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x7b806ace	weaponspec_sports_tennis_racket_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x7b806ace	weaponspec_sports_tennis_racket_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x7b806ace	weaponspec_sports_tennis_racket_default	u8		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x7b806ace	weaponspec_sports_tennis_racket_default	float		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x7b806ace	weaponspec_sports_tennis_racket_default	bool		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x7b806ace	weaponspec_sports_tennis_racket_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Tennis racket	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x7b806ace	weaponspec_sports_tennis_racket_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0xc35c9bf1	weaponspec_sports_volleyball_default	float	percent	weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0xc35c9bf1	weaponspec_sports_volleyball_default	float		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0xc35c9bf1	weaponspec_sports_volleyball_default	float		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0xc35c9bf1	weaponspec_sports_volleyball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0xc35c9bf1	weaponspec_sports_volleyball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Kills	0x5b5eeffe	Total	0x9752184e	kills	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xc35c9bf1	weaponspec_sports_volleyball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0xc35c9bf1	weaponspec_sports_volleyball_default	int64	ms	weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xc35c9bf1	weaponspec_sports_volleyball_default	int64		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0xc35c9bf1	weaponspec_sports_volleyball_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0xc35c9bf1	weaponspec_sports_volleyball_default	u32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xc35c9bf1	weaponspec_sports_volleyball_default	u8		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xc35c9bf1	weaponspec_sports_volleyball_default	float		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0xc35c9bf1	weaponspec_sports_volleyball_default	bool		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
+activities/sports	Sports gear	Volleyball	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xc35c9bf1	weaponspec_sports_volleyball_default	int64		weapon_stat	Control
+activities/sports | stats/completion		Mini golf | Mini Golf Locations Played	Course counter | Linked counter	0x5b5eeffe	Total	0xef2d00a2	golfcoursescompleted	0x00000000		int32	count	game_stat | direct	Control
+activities/sports | stats/completion	Hoop totals	All locations | Basketball Hoops	Scored counter | Linked counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x57682bab	basketballhoopalllocations	u32	count	game_stat | direct	Control
+activities/sports | stats/completion	Pool totals	Pool | Pool Opponents Defeated	Opponents defeated | Linked counter	0x5b5eeffe	Total	0xe63546fd	opponentsdefeated	0xda956bab	pool	int32	count	game_stat | direct	Control

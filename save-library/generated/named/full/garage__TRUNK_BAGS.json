@@ -1,0 +1,21 @@
+{
+  "source": "engine/garage.py TRUNK_BAGS",
+  "count": 3,
+  "data": [
+    {
+      "id": "8c703474",
+      "label": "Narcotics Stash Bag",
+      "kind": "narcotics"
+    },
+    {
+      "id": "970d49ae",
+      "label": "Jewelry Stash Bag (A)",
+      "kind": "jewelry"
+    },
+    {
+      "id": "0f8b3aa4",
+      "label": "Jewelry Stash Bag (B)",
+      "kind": "jewelry"
+    }
+  ]
+}

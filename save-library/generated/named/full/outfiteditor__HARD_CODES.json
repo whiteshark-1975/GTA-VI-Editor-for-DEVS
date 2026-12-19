@@ -1,0 +1,13 @@
+{
+  "source": "engine/outfiteditor.py HARD_CODES",
+  "count": 7,
+  "data": [
+    "not_compatible",
+    "hides_outfit",
+    "bad_state",
+    "unverified_garment",
+    "garment_dropped",
+    "unowned_garment",
+    "not_shown"
+  ]
+}

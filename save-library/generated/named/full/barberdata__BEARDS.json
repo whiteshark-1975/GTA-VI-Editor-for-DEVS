@@ -1,0 +1,174 @@
+{
+  "source": "engine/barberdata.py BEARDS",
+  "count": 42,
+  "data": [
+    [
+      "195a26f5",
+      "Heavy Growth"
+    ],
+    [
+      "35c8dfd6",
+      "Short Stubble"
+    ],
+    [
+      "43987b75",
+      "Heavy Stubble"
+    ],
+    [
+      "4f7220bc",
+      "Mutton Chops"
+    ],
+    [
+      "673142a6",
+      "Chevron Mustache"
+    ],
+    [
+      "699ad875",
+      "Lumberjack"
+    ],
+    [
+      "7da27d1c",
+      "Square Goatee"
+    ],
+    [
+      "8806044f",
+      "5 O'Clock Shadow"
+    ],
+    [
+      "8bf319bd",
+      "Hipster Mustache"
+    ],
+    [
+      "96d6a1f0",
+      "Smart Stubble"
+    ],
+    [
+      "9c1fba16",
+      "Van Dyke"
+    ],
+    [
+      "aa57d686",
+      "Shaped Stubble"
+    ],
+    [
+      "b90973e9",
+      "Untrimmed Growth"
+    ],
+    [
+      "d1259691",
+      "Light Growth"
+    ],
+    [
+      "df1c327e",
+      "Medium Growth"
+    ],
+    [
+      "013d77f8",
+      "Pencil Mustache"
+    ],
+    [
+      "24cdc4d4",
+      "Boxed Beard"
+    ],
+    [
+      "33f2e31e",
+      "Royale"
+    ],
+    [
+      "96ca28cb",
+      "Half Horseshoe & Chin Patch"
+    ],
+    [
+      "b5a160bd",
+      "Patchy Chevron & Goatee"
+    ],
+    [
+      "d09f1c74",
+      "Pencil Mustache & Chin Apron"
+    ],
+    [
+      "6ee5e30b",
+      "Tapered Beard"
+    ],
+    [
+      "8b570c29",
+      "Wispy Horseshoe & Growth"
+    ],
+    [
+      "e4ebc50d",
+      "Woolly Full Beard"
+    ],
+    [
+      "078c943a",
+      "Half Horseshoe Mustache"
+    ],
+    [
+      "11399dac",
+      "Chevron Woodsprite"
+    ],
+    [
+      "8c5b9dda",
+      "Friendly Mutton Chops"
+    ],
+    [
+      "0cb68ee6",
+      "Full Beard & Chin Puff"
+    ],
+    [
+      "413607ac",
+      "Unkempt Circle Beard"
+    ],
+    [
+      "d76daa15",
+      "Yeard"
+    ],
+    [
+      "e219b9ad",
+      "Circle Beard & Growth"
+    ],
+    [
+      "34af6b37",
+      "Unkempt Full Beard"
+    ],
+    [
+      "6f655a02",
+      "Garibaldi"
+    ],
+    [
+      "d34b1c10",
+      "Horseshoe & Growth"
+    ],
+    [
+      "effad56f",
+      "Patchy Horseshoe & Goatee"
+    ],
+    [
+      "52459a07",
+      "Chevron Beardstache"
+    ],
+    [
+      "04bcfef3",
+      "Circle Beard & Goatee"
+    ],
+    [
+      "b0af6339",
+      "Designer Stubble"
+    ],
+    [
+      "55b83094",
+      "Horseshoe Woodsprite"
+    ],
+    [
+      "52782a30",
+      "Shaped Full Beard"
+    ],
+    [
+      "7b4871c8",
+      "Woolly Boxed Beard"
+    ],
+    [
+      "ba1e795f",
+      "Door Knocker"
+    ]
+  ]
+}

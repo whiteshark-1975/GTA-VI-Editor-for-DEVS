@@ -1,0 +1,2520 @@
+{
+  "feature": "gangs",
+  "checklist": {
+    "label": "GANG OPERATIONS CLEARED",
+    "value": 40,
+    "of": 39,
+    "shown": 39,
+    "percent": 100.0,
+    "percentExpected": 100.0,
+    "percentConsistent": true,
+    "weight": 3
+  },
+  "allGangs": {
+    "discovered": 40,
+    "cleared": 40,
+    "goodsStolen": 776516,
+    "encounters": 166,
+    "membersKilled": 696,
+    "hits": 61,
+    "uniqueHits": 40,
+    "itemsFound": 99,
+    "hitTogether": 50,
+    "countersMatchLocations": true
+  },
+  "gangs": [
+    {
+      "key": "kingfishers",
+      "name": "Kingfishers",
+      "qualifier": "7f850cc4",
+      "known": true,
+      "counters": {
+        "discovered": 3,
+        "cleared": 3,
+        "goodsStolen": 56859,
+        "encounters": 19,
+        "membersKilled": 127,
+        "hits": 6,
+        "uniqueHits": 3,
+        "itemsFound": 6
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 3
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 3,
+        "OPERATIONS CLEARED": 3,
+        "of": 3,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 56859,
+        "ENCOUNTERS": 19,
+        "MEMBERS KILLED": 127
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundkingfishersbreedingcamp",
+        "compoundkingfishersfishingshacks",
+        "compoundkingfishersseedymotel"
+      ],
+      "notCounted": [
+        "compoundkingfishersstilthouse"
+      ],
+      "left": []
+    },
+    {
+      "key": "koltandassociates",
+      "name": "Kolt & Associates",
+      "qualifier": "15ec0179",
+      "known": true,
+      "counters": {
+        "discovered": 5,
+        "cleared": 5,
+        "goodsStolen": 82697,
+        "encounters": 22,
+        "membersKilled": 99,
+        "hits": 11,
+        "uniqueHits": 5,
+        "itemsFound": 15
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 5
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 5,
+        "OPERATIONS CLEARED": 5,
+        "of": 5,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 82697,
+        "ENCOUNTERS": 22,
+        "MEMBERS KILLED": 99
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundkoltabandonedhotel",
+        "compoundkoltandassociatesdocks",
+        "compoundkoltbowlingalley",
+        "compoundkoltstashhouse",
+        "compoundkoltworkvangarage"
+      ],
+      "notCounted": [],
+      "left": []
+    },
+    {
+      "key": "finalchapter",
+      "name": "Final Chapter",
+      "qualifier": "3a6b47cb",
+      "known": true,
+      "counters": {
+        "discovered": 4,
+        "cleared": 4,
+        "goodsStolen": 95486,
+        "encounters": 13,
+        "membersKilled": 84,
+        "hits": 5,
+        "uniqueHits": 4,
+        "itemsFound": 11
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 4
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 4,
+        "OPERATIONS CLEARED": 4,
+        "of": 4,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 95486,
+        "ENCOUNTERS": 13,
+        "MEMBERS KILLED": 84
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundfinalchaptercarwash",
+        "compoundfinalchapterclubhouse",
+        "compoundfinalchaptermethfacility",
+        "frontfinalchapterbikerbar"
+      ],
+      "notCounted": [],
+      "left": []
+    },
+    {
+      "key": "san4san",
+      "name": "San4San",
+      "qualifier": "4bb8431d",
+      "known": true,
+      "counters": {
+        "discovered": 5,
+        "cleared": 5,
+        "goodsStolen": 96637,
+        "encounters": 18,
+        "membersKilled": 53,
+        "hits": 8,
+        "uniqueHits": 5,
+        "itemsFound": 11
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 4
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 5,
+        "OPERATIONS CLEARED": 5,
+        "of": 5,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 96637,
+        "ENCOUNTERS": 18,
+        "MEMBERS KILLED": 53
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundsan4sandrughouse",
+        "compoundsan4sanimportgarage",
+        "compoundsan4sanrecordingstudio",
+        "compoundsan4santowerblock",
+        "frontsan4sanrareshoes"
+      ],
+      "notCounted": [],
+      "left": []
+    },
+    {
+      "key": "guardiabrothers",
+      "name": "Guardia Brothers",
+      "qualifier": "6ffb4018",
+      "known": true,
+      "counters": {
+        "discovered": 3,
+        "cleared": 3,
+        "goodsStolen": 100695,
+        "encounters": 14,
+        "membersKilled": 65,
+        "hits": 5,
+        "uniqueHits": 3,
+        "itemsFound": 10
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 3
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 3,
+        "OPERATIONS CLEARED": 3,
+        "of": 3,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 100695,
+        "ENCOUNTERS": 14,
+        "MEMBERS KILLED": 65
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundguardiabrothersboatyard",
+        "compoundguardiabrothersdistributioncenter",
+        "compoundguardiabrothersstagingpoint"
+      ],
+      "notCounted": [],
+      "left": []
+    },
+    {
+      "key": "lapolillanegra",
+      "name": "La Polilla Negra",
+      "qualifier": "0869eb84",
+      "known": true,
+      "counters": {
+        "discovered": 2,
+        "cleared": 2,
+        "goodsStolen": 34293,
+        "encounters": 7,
+        "membersKilled": 92,
+        "hits": 2,
+        "uniqueHits": 2,
+        "itemsFound": 7
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 2
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 2,
+        "OPERATIONS CLEARED": 2,
+        "of": 2,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 34293,
+        "ENCOUNTERS": 7,
+        "MEMBERS KILLED": 92
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundlapolillanegrafishwarehouse",
+        "compoundlapolillanegrasafehouse"
+      ],
+      "notCounted": [],
+      "left": []
+    },
+    {
+      "key": "m7",
+      "name": "M7",
+      "qualifier": "9386ea4c",
+      "known": true,
+      "counters": {
+        "discovered": 2,
+        "cleared": 2,
+        "goodsStolen": 65124,
+        "encounters": 8,
+        "membersKilled": 44,
+        "hits": 4,
+        "uniqueHits": 2,
+        "itemsFound": 7
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 2
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 2,
+        "OPERATIONS CLEARED": 2,
+        "of": 2,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 65124,
+        "ENCOUNTERS": 8,
+        "MEMBERS KILLED": 44
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundm7junkyard",
+        "compoundm7weedgrow"
+      ],
+      "notCounted": [],
+      "left": []
+    },
+    {
+      "key": "ptty",
+      "name": "PTT Youngin$",
+      "qualifier": "0f9c45d3",
+      "known": true,
+      "counters": {
+        "discovered": 3,
+        "cleared": 3,
+        "goodsStolen": 10228,
+        "encounters": 9,
+        "membersKilled": 24,
+        "hits": 3,
+        "uniqueHits": 3,
+        "itemsFound": 6
+      },
+      "mapCategory": {
+        "known": null,
+        "size": null,
+        "complete": true,
+        "sizeSeenElsewhere": 3
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 3,
+        "OPERATIONS CLEARED": 3,
+        "of": 2,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 10228,
+        "ENCOUNTERS": 9,
+        "MEMBERS KILLED": 24
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundpttyabandonedcommunitycenter",
+        "compoundpttyhouselockup"
+      ],
+      "notCounted": [
+        "compoundpttyillegalgoodsstore"
+      ],
+      "left": []
+    },
+    {
+      "key": "criminal",
+      "name": "Other criminals",
+      "qualifier": "b94fc338",
+      "known": true,
+      "counters": {
+        "discovered": 13,
+        "cleared": 13,
+        "goodsStolen": 234497,
+        "encounters": 56,
+        "membersKilled": 108,
+        "hits": 17,
+        "uniqueHits": 13,
+        "itemsFound": 26
+      },
+      "mapCategory": {
+        "known": 9,
+        "size": 10,
+        "complete": false
+      },
+      "page": {
+        "OPERATIONS DISCOVERED": 13,
+        "OPERATIONS CLEARED": 13,
+        "of": 13,
+        "ofSource": "the guide's 39 (PowerPyx; Kingfishers 3 seen on screen)",
+        "OPERATION GOODS STOLEN": 234497,
+        "ENCOUNTERS": 56,
+        "MEMBERS KILLED": 108
+      },
+      "countersMatchLocations": true,
+      "locations": [
+        "compoundcriminalcartheftring",
+        "compoundcriminaldrugkingpin",
+        "compoundcriminalecstasygarage",
+        "compoundcriminalgraffitilab",
+        "compoundcriminalindustrialweedgrow",
+        "compoundcriminalmushroomgrow",
+        "compoundcriminalnarcoboatrunner",
+        "compoundcriminalvehiclechopshop",
+        "compoundcriminalweaponsexport",
+        "frontcriminalcigarimport",
+        "frontcriminalexoticanimals",
+        "frontcriminalgasstationmeth",
+        "frontcriminalbarbershopdrugs"
+      ],
+      "notCounted": [],
+      "left": []
+    }
+  ],
+  "frontsCategory": {
+    "known": 0,
+    "size": 5,
+    "complete": true
+  },
+  "locations": [
+    {
+      "id": "2e7a0f25",
+      "owner": "compoundkingfishersfishingshacks",
+      "nameConfidence": "known",
+      "gang": "kingfishers",
+      "kind": "compound",
+      "label": "Fishing Shacks",
+      "mapName": "Fishing Shacks",
+      "operation": "Fishing Shacks",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 1,
+      "hint": "island shacks receiving cocaine by seaplane",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "111243ee",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "96c8a5c5",
+      "owner": "compoundkingfishersbreedingcamp",
+      "nameConfidence": "known",
+      "gang": "kingfishers",
+      "kind": "compound",
+      "label": "Sunrise RV Park",
+      "mapName": "Sunrise RV Park",
+      "operation": "Breeding Camp",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 2,
+      "hint": "lakeside RV park (Sunrise RV Park) on Cottonmouth Lake",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Office Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Dock Warehouse Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2234,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": false,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x280",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "0043448f",
+      "owner": "compoundkingfishersseedymotel",
+      "nameConfidence": "known",
+      "gang": "kingfishers",
+      "kind": "compound",
+      "label": "Manatee Motel",
+      "mapName": "Manatee Motel",
+      "operation": "Seedy Motel",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 3,
+      "hint": "dilapidated motel on the edge of the wildlife preserve (Pelican Valley)",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Motel Room Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "ab25ee93",
+      "owner": "compoundkoltbowlingalley",
+      "nameConfidence": "known",
+      "gang": "koltandassociates",
+      "kind": "compound",
+      "label": "Kingpin Bowling",
+      "mapName": "Kingpin Bowling",
+      "operation": "Bowling Alley",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 4,
+      "hint": "abandoned Kingpin Bowling alley",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 3,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Crowex Watch",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Office Safe",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "3953cce8",
+      "owner": "compoundkoltworkvangarage",
+      "nameConfidence": "known",
+      "gang": "koltandassociates",
+      "kind": "compound",
+      "label": "June Warehouse",
+      "mapName": "June Warehouse",
+      "operation": "Work Van Garage",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 5,
+      "hint": "June Warehouse, where the pill vans are kept (Port Gellhorn)",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "b6fb4e0f",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom vehicle",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "d07a0139",
+      "owner": "compoundkoltabandonedhotel",
+      "nameConfidence": "known",
+      "gang": "koltandassociates",
+      "kind": "compound",
+      "label": "La Cascara Motel",
+      "mapName": "La Cascara Motel",
+      "operation": "Abandoned Hotel",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 6,
+      "hint": "derelict hotel in Port Gellhorn",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 3,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Lieutenant Room Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "56e1500e",
+      "owner": "compoundkoltandassociatesdocks",
+      "nameConfidence": "known",
+      "gang": "koltandassociates",
+      "kind": "compound",
+      "label": "Brooks Boatworks",
+      "mapName": "Brooks Boatworks",
+      "operation": "Docks",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 7,
+      "hint": "docks in Port Gellhorn",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 3,
+      "itemsFound": 4,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Warehouse Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Unique Truck",
+          "taken": true
+        },
+        {
+          "slot": "76fb5767",
+          "item": "Office Safe",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2234,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": false,
+        "recovering": true,
+        "tasks": {
+          "resolved": 4,
+          "of": 4
+        }
+      },
+      "mapFlags": "0x280",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "4a01380e",
+      "owner": "compoundkoltstashhouse",
+      "nameConfidence": "known",
+      "gang": "koltandassociates",
+      "kind": "compound",
+      "label": "Stash House",
+      "mapName": "Stash House",
+      "operation": "Stash House",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 8,
+      "hint": "small house in Port Gellhorn",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Closet Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "8e304ce4",
+      "owner": "compoundm7junkyard",
+      "nameConfidence": "known",
+      "gang": "m7",
+      "kind": "compound",
+      "label": "M7 Compound",
+      "mapName": "M7 Compound",
+      "operation": "Junkyard",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 9,
+      "hint": "Nova Auto junkyard on the edge of Hamlet",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 3,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Garage Safe",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "2c2805fa",
+      "owner": "compoundm7weedgrow",
+      "nameConfidence": "known",
+      "gang": "m7",
+      "kind": "compound",
+      "label": "Weed Grow",
+      "mapName": "Weed Grow",
+      "operation": "Weed Grow",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 10,
+      "hint": "hydroponic tents in the woods outside Millport",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 4,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Steal the collectible vehicle",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Rob the safe",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Steal the collectible weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2234,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": false,
+        "recovering": true,
+        "tasks": {
+          "resolved": 4,
+          "of": 4
+        }
+      },
+      "mapFlags": "0x280",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "dfbba237",
+      "owner": "compoundlapolillanegrafishwarehouse",
+      "nameConfidence": "known",
+      "gang": "lapolillanegra",
+      "kind": "compound",
+      "label": "Palmer Fishing Warehouse",
+      "mapName": "Palmer Fishing Warehouse",
+      "operation": "Fish Warehouse",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 11,
+      "hint": null,
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Crowex Watch",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "70e97b95",
+      "owner": "compoundlapolillanegrasafehouse",
+      "nameConfidence": "known",
+      "gang": "lapolillanegra",
+      "kind": "compound",
+      "label": "Watson Bay Safehouse",
+      "mapName": "Watson Bay Safehouse",
+      "operation": "Safe House",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 12,
+      "hint": "secluded, heavily fortified compound",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 4,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Blanc & Giroux Watch",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "76fb5767",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 4,
+          "of": 4
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "43cbea22",
+      "owner": "compoundfinalchaptermethfacility",
+      "nameConfidence": "known",
+      "gang": "finalchapter",
+      "kind": "compound",
+      "label": "Farm Fix Meth Lab",
+      "mapName": "Farm Fix Meth Lab",
+      "operation": "Meth Facility",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 13,
+      "hint": "rural meth facility near Bellville",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Office Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "06f093e8",
+      "owner": "frontfinalchapterbikerbar",
+      "nameConfidence": "known",
+      "gang": "finalchapter",
+      "kind": "front",
+      "label": "Biker Hideout",
+      "mapName": "Biker Hideout",
+      "operation": "Biker Bar (front)",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 14,
+      "hint": "biker bar near Ambrosia / Lake Leonida",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Rob the safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "9571600d",
+      "owner": "compoundfinalchaptercarwash",
+      "nameConfidence": "known",
+      "gang": "finalchapter",
+      "kind": "compound",
+      "label": "Hog Stars Garage",
+      "mapName": "Hog Stars Garage",
+      "operation": "Car Wash",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 15,
+      "hint": "Hog Stars garage behind Big Joe's Car Wash, Ambrosia",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom Motorcycle",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom Shotgun",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Office Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "7bdf2ca6",
+      "owner": "compoundfinalchapterclubhouse",
+      "nameConfidence": "known",
+      "gang": "finalchapter",
+      "kind": "compound",
+      "label": "Irons Building Supply",
+      "mapName": "Irons Building Supply",
+      "operation": "Clubhouse",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 16,
+      "hint": "large compound beyond a vehicle graveyard",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Unique Variant",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": false,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "ae66d898",
+      "owner": "compoundsan4sanrecordingstudio",
+      "nameConfidence": "known",
+      "gang": "san4san",
+      "kind": "compound",
+      "label": "Sound4Sound Studio",
+      "mapName": "Sound4Sound Studio",
+      "operation": "Recording Studio",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 17,
+      "hint": "run-down recording studio in Stockyard",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 3,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Unique Variant",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "67370147",
+      "owner": "compoundsan4sandrughouse",
+      "nameConfidence": "known",
+      "gang": "san4san",
+      "kind": "compound",
+      "label": "La Perle Trap House",
+      "mapName": "La Perle Trap House",
+      "operation": "Drug House",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 18,
+      "hint": "house in La Perle",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "8d415898",
+      "owner": "frontsan4sanrareshoes",
+      "nameConfidence": "known",
+      "gang": "san4san",
+      "kind": "front",
+      "label": "Illegal Sneaker Trade",
+      "mapName": "Illegal Sneaker Trade",
+      "operation": "Rare Shoes (front)",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 19,
+      "hint": null,
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Locked Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "0199cf00",
+      "owner": "compoundsan4sanimportgarage",
+      "nameConfidence": "known",
+      "gang": "san4san",
+      "kind": "compound",
+      "label": "JanJak's Garage",
+      "mapName": "JanJak's Garage",
+      "operation": "Import Garage",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 20,
+      "hint": "old auto body shop in La Perle",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Garage Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2234,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": false,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x280",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "0c5eab74",
+      "owner": "compoundsan4santowerblock",
+      "nameConfidence": "known",
+      "gang": "san4san",
+      "kind": "compound",
+      "label": "Parlor Apartments",
+      "mapName": "Parlor Apartments",
+      "operation": "Tower Block",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 21,
+      "hint": "apartment complex in Rockridge",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Closet Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "889f3695",
+      "owner": "compoundpttyhouselockup",
+      "nameConfidence": "known",
+      "gang": "ptty",
+      "kind": "compound",
+      "label": "Southside Trap House",
+      "mapName": "Southside Trap House",
+      "operation": "House Lockup",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 22,
+      "hint": null,
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Blanc & Giroux Watch",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "cbc14f15",
+      "owner": "compoundpttyabandonedcommunitycenter",
+      "nameConfidence": "known",
+      "gang": "ptty",
+      "kind": "compound",
+      "label": "Kamar Devon Community Center",
+      "mapName": "Kamar Devon Community Center",
+      "operation": "Abandoned Community Center",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 23,
+      "hint": "Kamar Devon community center, Southside",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Novak Watch",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "f7cab3c1",
+      "owner": "compoundguardiabrothersboatyard",
+      "nameConfidence": "known",
+      "gang": "guardiabrothers",
+      "kind": "compound",
+      "label": "Saber Shipping Yard",
+      "mapName": "Saber Shipping Yard",
+      "operation": "Boatyard",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 24,
+      "hint": "boatyard on Northbrook Drive, Little Cuba",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Unique Variant",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Office Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "2163727e",
+      "owner": "compoundguardiabrothersstagingpoint",
+      "nameConfidence": "known",
+      "gang": "guardiabrothers",
+      "kind": "compound",
+      "label": "Casa Guardia",
+      "mapName": "Casa Guardia",
+      "operation": "Staging Point",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 25,
+      "hint": "run-down building in Little Cuba",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 4,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Upstairs Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Crowex Watch",
+          "taken": true
+        },
+        {
+          "slot": "76fb5767",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom vehicle",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 4,
+          "of": 4
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "ae6567c4",
+      "owner": "compoundguardiabrothersdistributioncenter",
+      "nameConfidence": "known",
+      "gang": "guardiabrothers",
+      "kind": "compound",
+      "label": "Saber Shipping Facility",
+      "mapName": "Saber Shipping Facility",
+      "operation": "Distribution Center",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 26,
+      "hint": "Saber Shipping yard / industrial facility in Balsero",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Blanc & Giroux Watch",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Office Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "ca5c31e9",
+      "owner": "frontcriminalexoticanimals",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "front",
+      "label": "Exotic Animals Front",
+      "mapName": "Exotic Animals Front",
+      "operation": "Exotic Animals (front)",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 27,
+      "hint": "liquor store in Key Lento",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Locked Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "c6168629",
+      "owner": "compoundcriminalgraffitilab",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Mill Station Radar Base",
+      "mapName": "Mill Station Radar Base",
+      "operation": "Graffiti Lab",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 28,
+      "hint": null,
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom Shotgun",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Locked Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2234,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": false,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x280",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "4b3cabc3",
+      "owner": "compoundcriminalindustrialweedgrow",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Industrial Weed Grow",
+      "mapName": "Industrial Weed Grow",
+      "operation": "Industrial Weed Grow",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 29,
+      "hint": "factory in North Mariana County",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom vehicle",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "28173bc2",
+      "owner": "compoundcriminalvehiclechopshop",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Slator Towing Inc",
+      "mapName": "Slator Towing Inc",
+      "operation": "Vehicle Chop Shop",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 30,
+      "hint": "chop shop in a towing lot in Salton",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Office Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "5fe3c3ea",
+      "owner": "compoundcriminalweaponsexport",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Leonida Carrier Warehouse",
+      "mapName": "Leonida Carrier Warehouse",
+      "operation": "Weapons Export",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 31,
+      "hint": "secure storage compound in Balsero",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 4,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Crowex Watch",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Rob the safe",
+          "taken": true
+        },
+        {
+          "slot": "76fb5767",
+          "item": "39a9bae8",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "fd6b9053",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 4,
+          "of": 4
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "fb08eb6e",
+      "owner": "frontcriminalcigarimport",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "front",
+      "label": "Cigar Import Front",
+      "mapName": "Cigar Import Front",
+      "operation": "Cigar Import (front)",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 32,
+      "hint": "back room of a liquor store in La Perle",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Locked Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2234,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": false,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x280",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "c41c3def",
+      "owner": "compoundcriminalcartheftring",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Chatfield Storage & Logistics",
+      "mapName": "Chatfield Storage & Logistics",
+      "operation": "Car Theft Ring",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 33,
+      "hint": null,
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 2,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom vehicle",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Office Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 3,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "865ff13b",
+      "owner": "compoundcriminalecstasygarage",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Ocean Beach Lab",
+      "mapName": "Ocean Beach Lab",
+      "operation": "Ecstasy Garage",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 34,
+      "hint": "ecstasy lab behind a garage door in Ocean Beach",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 2,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Locked safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Custom weapon",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 2
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "4058221e",
+      "owner": "compoundcriminaldrugkingpin",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Vespucci Mansion",
+      "mapName": "Vespucci Mansion",
+      "operation": "Drug Kingpin",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 35,
+      "hint": null,
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 3,
+      "itemsFound": 4,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Armory Safe",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "Supercar",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Unique Variant",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 4,
+          "of": 4
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "aac2bafb",
+      "owner": "frontcriminalgasstationmeth",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "front",
+      "label": "Gas Station Meth Front",
+      "mapName": "Gas Station Meth Front",
+      "operation": "Gas Station Meth (front)",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 36,
+      "hint": "gas station in Emerald Springs",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "e1be0096",
+      "owner": "compoundcriminalmushroomgrow",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Walker Farm",
+      "mapName": "Walker Farm",
+      "operation": "Mushroom Grow",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 37,
+      "hint": "remote farm in Frogswater",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Locked Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "7fc09fac",
+      "owner": "frontcriminalbarbershopdrugs",
+      "nameConfidence": "confirmed",
+      "gang": "criminal",
+      "kind": "front",
+      "label": "Backroom Weed Front",
+      "mapName": "Backroom Weed Front",
+      "operation": "Barbershop Drugs (front)",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 38,
+      "hint": "the game text has a \"Barbershop Weed Front\"",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Locked Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": false,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "d8e66f3b",
+      "owner": "compoundcriminalnarcoboatrunner",
+      "nameConfidence": "known",
+      "gang": "criminal",
+      "kind": "compound",
+      "label": "Carter Mining Boathouse",
+      "mapName": "Carter Mining Boathouse",
+      "operation": "Narco Boat Runner",
+      "counted": true,
+      "countedWhy": null,
+      "menuOrder": 39,
+      "hint": null,
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 1,
+      "items": [
+        {
+          "slot": "28c1baf5",
+          "item": "Locked Safe",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 1,
+          "of": 1
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "0cd52291",
+      "owner": "compoundkingfishersstilthouse",
+      "nameConfidence": "known",
+      "gang": "kingfishers",
+      "kind": "compound",
+      "label": "Kingfishers Stilt House",
+      "mapName": null,
+      "operation": "Stilt House",
+      "counted": false,
+      "countedWhy": "Not one of the 39: no description in the game text, probably cut.",
+      "menuOrder": null,
+      "hint": "Not one of the 39: no description in the game text, probably cut.",
+      "state": "not found yet",
+      "discovered": false,
+      "cleared": false,
+      "hits": 0,
+      "itemsFound": 0,
+      "items": [],
+      "enterprise": null,
+      "mapFlags": null,
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "not_counted"
+    },
+    {
+      "id": "e6902700",
+      "owner": "e6902700",
+      "nameConfidence": "unknown",
+      "gang": null,
+      "kind": "compound",
+      "label": "Unnamed location",
+      "mapName": null,
+      "operation": "Unnamed location",
+      "counted": false,
+      "countedWhy": "Not one of the 39: no name in the game text.",
+      "menuOrder": null,
+      "hint": "Not one of the 39: no name in the game text.",
+      "state": "not found yet",
+      "discovered": false,
+      "cleared": false,
+      "hits": 0,
+      "itemsFound": 0,
+      "items": [],
+      "enterprise": null,
+      "mapFlags": null,
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "not_counted"
+    },
+    {
+      "id": "4f0275f5",
+      "owner": "compoundpttyillegalgoodsstore",
+      "nameConfidence": "known",
+      "gang": "ptty",
+      "kind": "compound",
+      "label": "Illegal Goods Store",
+      "mapName": null,
+      "operation": "Illegal Goods Store",
+      "counted": false,
+      "countedWhy": "Not one of the 39: Ultimate Edition bonus, not needed for 100%.",
+      "menuOrder": null,
+      "hint": "Not one of the 39: Ultimate Edition bonus, not needed for 100%.",
+      "state": "cleared",
+      "discovered": true,
+      "cleared": true,
+      "hits": 1,
+      "itemsFound": 3,
+      "items": [
+        {
+          "slot": "1a4b1e08",
+          "item": "Custom weapon",
+          "taken": true
+        },
+        {
+          "slot": "28c1baf5",
+          "item": "154f6315",
+          "taken": true
+        },
+        {
+          "slot": "8544f3fa",
+          "item": "Custom vehicle",
+          "taken": true
+        }
+      ],
+      "enterprise": {
+        "status": 2238,
+        "discovered": true,
+        "hit": true,
+        "cleared": true,
+        "tip": true,
+        "recovering": true,
+        "tasks": {
+          "resolved": 2,
+          "of": 3
+        }
+      },
+      "mapFlags": "0x380",
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "cleared"
+    },
+    {
+      "id": "4162581a",
+      "owner": "bankdruthers",
+      "nameConfidence": "known",
+      "gang": null,
+      "kind": "bank",
+      "label": "Bank (Druthers)",
+      "mapName": null,
+      "operation": "Bank (Druthers)",
+      "counted": false,
+      "countedWhy": "Not a gang operation.",
+      "menuOrder": null,
+      "hint": "Not a gang operation.",
+      "state": "not found yet",
+      "discovered": false,
+      "cleared": false,
+      "hits": 0,
+      "itemsFound": 0,
+      "items": [],
+      "enterprise": null,
+      "mapFlags": null,
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "not_counted"
+    },
+    {
+      "id": "56cfd6e2",
+      "owner": "bankfleecavcia",
+      "nameConfidence": "known",
+      "gang": null,
+      "kind": "bank",
+      "label": "Bank (Fleeca VCIA)",
+      "mapName": null,
+      "operation": "Bank (Fleeca VCIA)",
+      "counted": false,
+      "countedWhy": "Not a gang operation.",
+      "menuOrder": null,
+      "hint": "Not a gang operation.",
+      "state": "not found yet",
+      "discovered": false,
+      "cleared": false,
+      "hits": 0,
+      "itemsFound": 0,
+      "items": [],
+      "enterprise": null,
+      "mapFlags": null,
+      "inSync": true,
+      "canClear": false,
+      "clearWhy": "not_counted"
+    }
+  ],
+  "counted": {
+    "operations": 39,
+    "cleared": 39,
+    "notCounted": [
+      {
+        "id": "0cd52291",
+        "label": "Kingfishers Stilt House",
+        "why": "Not one of the 39: no description in the game text, probably cut.",
+        "cleared": false
+      },
+      {
+        "id": "e6902700",
+        "label": "Unnamed location",
+        "why": "Not one of the 39: no name in the game text.",
+        "cleared": false
+      },
+      {
+        "id": "4f0275f5",
+        "label": "Illegal Goods Store",
+        "why": "Not one of the 39: Ultimate Edition bonus, not needed for 100%.",
+        "cleared": true
+      },
+      {
+        "id": "4162581a",
+        "label": "Bank (Druthers)",
+        "why": "Not a gang operation.",
+        "cleared": false
+      },
+      {
+        "id": "56cfd6e2",
+        "label": "Bank (Fleeca VCIA)",
+        "why": "Not a gang operation.",
+        "cleared": false
+      }
+    ]
+  },
+  "sectionsInSync": true,
+  "left": 0,
+  "editable": false,
+  "risk": "not offered",
+  "clearFound": {
+    "risk": "experimental",
+    "tested": "NexusRisen, PS5, Dec 2026 (pull request #128): the save loads, the three places stay in step, and a second write changes nothing. Not tested: the map icons, rewards and trophies.",
+    "offered": []
+  },
+  "why": [
+    "A clear is written in three places (stats, Enterprises, the map), and they agree in every game-written save.",
+    "23 of 44 locations have no Enterprises record; their tip, tasks and unique items are not in the save.",
+    "The unique items (custom weapons, vehicles, watches, safe cash) would never be given, and a later real clear would count the location again."
+  ],
+  "notes": [
+    "Each gang page reads its stats counters; the \"of\" total is the gang's number of operations among the 39 (PowerPyx: Kingfishers 3, Kolt 5, M7 2, La Polilla Negra 2, Final Chapter 4, San4San 5, PTT 2, Guardia 3, Other criminals 13). Kingfishers 3 is on screen at 67.5%.",
+    "Locations are listed in the game's menu order under their map names; the five stats owners that are not among the 39 come last, with the reason in their hint.",
+    "Hints are from the game's own descriptions, matched by place words; check them in game."
+  ]
+}

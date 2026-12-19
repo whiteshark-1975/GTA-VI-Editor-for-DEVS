@@ -1,0 +1,41 @@
+{
+  "source": "engine/challenges.py REWARDS",
+  "count": 9,
+  "data": {
+    "combat": [
+      "Speeder 700 GT",
+      "Bravado Banshee"
+    ],
+    "criminal": [
+      "Maibatsu Sanchez",
+      "Western Zombie Bobber"
+    ],
+    "exploration": [
+      "Nagasaki Sea Sparrow",
+      "Nagasaki Carbon RS"
+    ],
+    "fitness": [
+      "Tuff BMX",
+      "'65 Vapid Dominator"
+    ],
+    "shopping": [
+      "Maibatsu Boomazoom",
+      "Truffade Thrax"
+    ],
+    "sports": [
+      "Vapid Stanier G2 Taxi",
+      "Brimstone Golfer"
+    ],
+    "survival": [
+      "Airboat 09",
+      "Hauners Rhino Tank"
+    ],
+    "vehicle": [
+      "Lapwing Mallard",
+      "Progen Emerus"
+    ],
+    "all": [
+      "Hauners P-996 LAZER"
+    ]
+  }
+}

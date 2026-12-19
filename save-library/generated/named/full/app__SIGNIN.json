@@ -1,0 +1,15 @@
+{
+  "source": "engine/app.py SIGNIN",
+  "count": 9,
+  "data": {
+    "run": 0,
+    "status": "idle",
+    "code": null,
+    "link": null,
+    "until": null,
+    "error": null,
+    "http": null,
+    "detail": null,
+    "stop": null
+  }
+}

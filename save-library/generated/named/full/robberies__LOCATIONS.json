@@ -1,0 +1,1277 @@
+{
+  "source": "engine/robberies.py LOCATIONS",
+  "count": 175,
+  "data": [
+    [
+      4045052045,
+      "fleeca",
+      "Fleeca - Downtown",
+      "bank_dn_20_sg10608",
+      [
+        "large"
+      ]
+    ],
+    [
+      2003215367,
+      "fleeca",
+      "Fleeca - Key Lento",
+      null,
+      [
+        "small"
+      ]
+    ],
+    [
+      722994552,
+      "fleeca",
+      "Fleeca - Ocean Beach",
+      "bank_sb_17_sg8334",
+      [
+        "small"
+      ]
+    ],
+    [
+      1872060125,
+      "fleeca",
+      "Fleeca - Ocean Beach",
+      "bank_sb_32_sg8335",
+      [
+        "large"
+      ]
+    ],
+    [
+      204427627,
+      "fleeca",
+      "Fleeca - Peacock Bay",
+      "bank_ds_22_sg10610",
+      [
+        "large"
+      ]
+    ],
+    [
+      583519834,
+      "fleeca",
+      "Fleeca - Tequesta",
+      "bank_ds_09_sg8333",
+      [
+        "small"
+      ]
+    ],
+    [
+      2989962701,
+      "fleeca",
+      "Fleeca - VCIA",
+      "bank_ss_29_sg10611",
+      [
+        "large"
+      ]
+    ],
+    [
+      359008042,
+      "fleeca",
+      "Fleeca - Washington Beach",
+      "bank_nb_23_sg10606",
+      [
+        "large"
+      ]
+    ],
+    [
+      2123242082,
+      "lombank",
+      "Lombank - Bayside",
+      null,
+      [
+        "large"
+      ]
+    ],
+    [
+      3311192684,
+      "lombank",
+      "Lombank - Downtown",
+      "bank_dn_27_sg10875",
+      [
+        "large"
+      ]
+    ],
+    [
+      499828439,
+      "lombank",
+      "Lombank - Ocean Beach",
+      "bank_sb_47_sg11215",
+      [
+        "small"
+      ]
+    ],
+    [
+      1309602077,
+      "lombank",
+      "Lombank - Ocean Beach",
+      "bank_sb_31_sg11197",
+      [
+        "large"
+      ]
+    ],
+    [
+      3925433849,
+      "lombank",
+      "Lombank - Ocean Beach",
+      null,
+      [
+        "large"
+      ]
+    ],
+    [
+      2645205750,
+      "lombank",
+      "Lombank - Peacock Bay",
+      "bank_ds_26_sg10927",
+      [
+        "small"
+      ]
+    ],
+    [
+      2716517476,
+      "shorefront",
+      "ShoreFront - Ambrosia",
+      "bank_tw3_12_sg10616",
+      [
+        "small"
+      ]
+    ],
+    [
+      129425812,
+      "shorefront",
+      "ShoreFront - Downtown",
+      "bank_dn_25_sg10867",
+      [
+        "small"
+      ]
+    ],
+    [
+      61501528,
+      "shorefront",
+      "ShoreFront - Ocean Beach",
+      "bank_sb_47_sg10615",
+      [
+        "large"
+      ]
+    ],
+    [
+      3855245254,
+      "shorefront",
+      "ShoreFront - Ocean Beach",
+      "bank_sb_27_sg5522",
+      [
+        "small"
+      ]
+    ],
+    [
+      729409974,
+      "shorefront",
+      "ShoreFront - Rockridge",
+      "bank_sn_36_sg10609",
+      [
+        "small"
+      ]
+    ],
+    [
+      3979749941,
+      "shorefront",
+      "ShoreFront - Watson Bay",
+      "bank_tw7_12_sg10607",
+      [
+        "small"
+      ]
+    ],
+    [
+      2842900781,
+      "otherbank",
+      "Druthers State Bank",
+      null,
+      [
+        "large"
+      ]
+    ],
+    [
+      2601395592,
+      "otherbank",
+      "Gibson Brothers Bank",
+      null,
+      [
+        "large"
+      ]
+    ],
+    [
+      2955176897,
+      "payday",
+      "Cash Flow",
+      "loan_tw10_05e_sg10566",
+      []
+    ],
+    [
+      3585688884,
+      "payday",
+      "Payday Loans Store - Little Cuba",
+      "loan_ss_10_sg11289",
+      []
+    ],
+    [
+      3990777157,
+      "payday",
+      "Payday Loans Store - Rockridge",
+      "loan_sn_29_sg11266",
+      []
+    ],
+    [
+      3211252352,
+      "payday",
+      "Payday Loans Store - Southside",
+      "loan_ss_60_sg11340",
+      []
+    ],
+    [
+      261024944,
+      "payday",
+      "Payline Loans 247",
+      null,
+      []
+    ],
+    [
+      4162692589,
+      "payday",
+      "Quick Buck - Hamlet",
+      "loan_tw2_24_sg11419",
+      []
+    ],
+    [
+      3272712094,
+      "payday",
+      "Quick Buck - La Perle",
+      "loan_sn_08_sg11241",
+      []
+    ],
+    [
+      3200989656,
+      "jewelry",
+      "All That Glitters",
+      "jewelry_dn_05b_sg10829",
+      []
+    ],
+    [
+      1489961035,
+      "jewelry",
+      "Ayoka Jewelers",
+      null,
+      []
+    ],
+    [
+      24712093,
+      "jewelry",
+      "Blanc & Giroux",
+      "jewelry_nm_01b_sg11097",
+      []
+    ],
+    [
+      4290172068,
+      "jewelry",
+      "Brilliant Cuts",
+      "jewelry_tw5_06_sg11463",
+      []
+    ],
+    [
+      2304780373,
+      "jewelry",
+      "Covgari",
+      "jewelry_nm_02_sg11100",
+      []
+    ],
+    [
+      1204571284,
+      "jewelry",
+      "Crown Jewels",
+      "jewelry_id_23c_sg79859",
+      []
+    ],
+    [
+      3417066136,
+      "jewelry",
+      "Donovan Banks & Co.",
+      "jewelry_ds_23_sg10926",
+      []
+    ],
+    [
+      3007968117,
+      "jewelry",
+      "ICEGEM Diamonds & Watches",
+      "jewelry_dn_21_sg10862",
+      []
+    ],
+    [
+      380379571,
+      "jewelry",
+      "Kowalski",
+      "jewelry_nb_lel_02_sg11049",
+      []
+    ],
+    [
+      854322273,
+      "jewelry",
+      "Legendary Custom Jewelry",
+      "jewelry_sb_27_sg5515",
+      []
+    ],
+    [
+      1721774797,
+      "jewelry",
+      "Marshal's",
+      "jewelry_nb_57_sg11089",
+      []
+    ],
+    [
+      3399897486,
+      "jewelry",
+      "Peacock",
+      "jewelry_dn_05b_sg10828",
+      []
+    ],
+    [
+      3163853506,
+      "jewelry",
+      "Plush",
+      "jewelry_ds_09_sg10905",
+      []
+    ],
+    [
+      1788802576,
+      "jewelry",
+      "Richardson Jewelry & Diamonds",
+      "jewelry_dn_20_sg10855",
+      []
+    ],
+    [
+      4191928071,
+      "jewelry",
+      "Rococo Rich",
+      "jewelry_sb_11_sg11168",
+      []
+    ],
+    [
+      1116504359,
+      "jewelry",
+      "Roval Jewelry",
+      "jewelry_nm_02_sg11099",
+      []
+    ],
+    [
+      2189391676,
+      "jewelry",
+      "Skala",
+      "jewelry_nb_lel_02_sg11063",
+      []
+    ],
+    [
+      3744314823,
+      "jewelry",
+      "The Jewelry Place",
+      "jewelry_id_23c_sg79910",
+      []
+    ],
+    [
+      2744292654,
+      "jewelry",
+      "The Siren's Chest",
+      "jewelry_ky_24_sg10996",
+      []
+    ],
+    [
+      4184613943,
+      "jewelry",
+      "Victoria Lee Jeweler",
+      "jewelry_tw4_21_sg11453",
+      []
+    ],
+    [
+      1648296083,
+      "pawn",
+      "Avery Pawn",
+      "pawn_tw10_05e_sg10560",
+      []
+    ],
+    [
+      3044087294,
+      "pawn",
+      "Buck's Jewelry & Pawn",
+      "pawn_tw10_02c_sg10564",
+      []
+    ],
+    [
+      1995195481,
+      "pawn",
+      "Casa de Empeño",
+      "pawn_sb_03_sg11161",
+      []
+    ],
+    [
+      937903306,
+      "pawn",
+      "Dorado Pawn Shop",
+      "pawn_sn_44_sg11279",
+      []
+    ],
+    [
+      761499546,
+      "pawn",
+      "Down Town Pawn",
+      "pawn_nm_24_sg11138",
+      []
+    ],
+    [
+      3846523886,
+      "pawn",
+      "Ernesto's Pawn",
+      "pawn_ss_60_sg11341",
+      []
+    ],
+    [
+      3532445178,
+      "pawn",
+      "Fast Cash",
+      null,
+      []
+    ],
+    [
+      2993032665,
+      "pawn",
+      "Florence & Co.",
+      null,
+      []
+    ],
+    [
+      567906311,
+      "pawn",
+      "Hamlet Pawn",
+      "pawn_tw2_24_sg11420",
+      []
+    ],
+    [
+      3901547186,
+      "pawn",
+      "Joyeria Empeños",
+      "pawn_ss_67_sg11345",
+      []
+    ],
+    [
+      2012498994,
+      "pawn",
+      "Pawn City",
+      "pawn_ss_31_sg11310",
+      []
+    ],
+    [
+      1059419775,
+      "pawn",
+      "Pawn Stash",
+      "pawn_sn_08_sg11240",
+      []
+    ],
+    [
+      551073243,
+      "pawn",
+      "Timeless Peculiars",
+      "pawn_tw7_19_sg11491",
+      []
+    ],
+    [
+      4292986574,
+      "pawn",
+      "Vice City Pawn",
+      "pawn_nm_19_sg11134",
+      []
+    ],
+    [
+      1292413884,
+      "pawn",
+      "White Sand Jewelry Pawn",
+      "pawn_sn_27_sg11265",
+      []
+    ],
+    [
+      1494370356,
+      "convenience",
+      "247 - Bayside",
+      "convenience_nm_08_sg11118",
+      []
+    ],
+    [
+      3859417917,
+      "convenience",
+      "247 - Belville",
+      "convenience_lo_spl_07_sg81513",
+      []
+    ],
+    [
+      195769038,
+      "convenience",
+      "247 - Downtown",
+      "convenience_dn_11_sg10842",
+      []
+    ],
+    [
+      1169892601,
+      "convenience",
+      "247 - Emerald Springs",
+      "convenience_lo_orc_02_sg10713",
+      []
+    ],
+    [
+      824254106,
+      "convenience",
+      "247 - Hamlet",
+      "convenience_tw2_10_sg10711",
+      []
+    ],
+    [
+      2934182340,
+      "convenience",
+      "247 - Key Lento",
+      "convenience_ky_28_sg10999",
+      []
+    ],
+    [
+      44851508,
+      "convenience",
+      "247 - Millport",
+      "convenience_nb_tpk_05_sg70889",
+      []
+    ],
+    [
+      1797102745,
+      "convenience",
+      "247 - Ocean Beach",
+      null,
+      []
+    ],
+    [
+      4290324171,
+      "convenience",
+      "247 - Port Gellhorn",
+      "convenience_tw10_04_sg10553",
+      []
+    ],
+    [
+      3407499927,
+      "convenience",
+      "247 - Waning Sands",
+      "convenience_nb_lel_01_sg81524",
+      []
+    ],
+    [
+      2991638914,
+      "convenience",
+      "247 - Washington Beach",
+      "convenience_nb_02_sg11066",
+      []
+    ],
+    [
+      731229680,
+      "convenience",
+      "247 - West Kalaga",
+      "convenience_fh_shl_05_sg84236",
+      []
+    ],
+    [
+      4209796021,
+      "convenience",
+      "247 - West Vice-Dale County",
+      "convenience_ma_cnw_02_sg10715",
+      []
+    ],
+    [
+      2006945090,
+      "convenience",
+      "Alpha Convenience Store - Belville",
+      "convenience_tw5_12b_sg81520",
+      []
+    ],
+    [
+      2981657344,
+      "convenience",
+      "Alpha Convenience Store - Gellhorn",
+      "convenience_lo_int1_02_sg13176",
+      []
+    ],
+    [
+      4076417023,
+      "convenience",
+      "Blessed Food Market",
+      "convenience_sn_20_sg11257",
+      []
+    ],
+    [
+      3593388750,
+      "convenience",
+      "Bunch Farms Country Store",
+      null,
+      []
+    ],
+    [
+      581363105,
+      "convenience",
+      "Cane Grocery",
+      "convenience_tw3_12_sg10712",
+      []
+    ],
+    [
+      3511072347,
+      "convenience",
+      "Dale's Shopwell",
+      null,
+      []
+    ],
+    [
+      3639069451,
+      "convenience",
+      "Delgado & Sons",
+      "convenience_id_20_sg10959",
+      []
+    ],
+    [
+      1778244436,
+      "convenience",
+      "Eager Beaver Express",
+      null,
+      []
+    ],
+    [
+      2428728924,
+      "convenience",
+      "Emerald Springs Country Store",
+      null,
+      []
+    ],
+    [
+      2598361687,
+      "convenience",
+      "Emilio's Auto Center Food Store",
+      "convenience_sn_44_sg11278",
+      []
+    ],
+    [
+      2539464645,
+      "convenience",
+      "Globe Oil Food Center - Crosstown",
+      "convenience_nm_36_sg10719",
+      []
+    ],
+    [
+      3579555021,
+      "convenience",
+      "Globe Oil Food Center - Hamlet",
+      "convenience_tw2_11_sg10726",
+      []
+    ],
+    [
+      1290090312,
+      "convenience",
+      "Huck's Pump N Go",
+      "convenience_fh_shl_01_sg70901",
+      []
+    ],
+    [
+      3348727797,
+      "convenience",
+      "Hugo's Quick-Mart",
+      "convenience_sn_35_sg11270",
+      []
+    ],
+    [
+      1662294041,
+      "convenience",
+      "Jim's Mini Mart",
+      "convenience_tw7_08_sg11479",
+      []
+    ],
+    [
+      1179091835,
+      "convenience",
+      "LTD Food Mart - Capri",
+      "convenience_tw4_14_sg10727",
+      []
+    ],
+    [
+      2605476237,
+      "convenience",
+      "LTD Food Mart - Hamlet",
+      "convenience_tw2_05_sg10725",
+      []
+    ],
+    [
+      1865295414,
+      "convenience",
+      "LTD Food Mart - Ocean Beach",
+      "convenience_sb_31_sg11198",
+      []
+    ],
+    [
+      1610218707,
+      "convenience",
+      "Leonida Key Lento Mini Mart",
+      "convenience_ky_46_sg11013",
+      []
+    ],
+    [
+      2640513364,
+      "convenience",
+      "Leonida Truck Stop",
+      "convenience_tw2_03_sg10724",
+      []
+    ],
+    [
+      2138012077,
+      "convenience",
+      "Poppers Convenience Store",
+      "convenience_tw7_18_sg11487",
+      []
+    ],
+    [
+      1141647646,
+      "convenience",
+      "Quick Picks Mini Mart",
+      "convenience_dn_25_sg10870",
+      []
+    ],
+    [
+      1266653074,
+      "convenience",
+      "RON Stop'N'Snack - Balsero",
+      "convenience_id_25_sg10971",
+      []
+    ],
+    [
+      2834795080,
+      "convenience",
+      "RON Stop'N'Snack - Balsero",
+      "convenience_id_23e_sg10970",
+      []
+    ],
+    [
+      1507956737,
+      "convenience",
+      "RON Stop'N'Snack - Bayside",
+      "convenience_nm_06b_sg10717",
+      []
+    ],
+    [
+      3349931082,
+      "convenience",
+      "RON Stop'N'Snack - Little Cuba",
+      "convenience_ss_16_sg11293",
+      []
+    ],
+    [
+      3736025018,
+      "convenience",
+      "RON Stop'N'Snack - Salton",
+      "convenience_ss_03_sg10722",
+      []
+    ],
+    [
+      2045552916,
+      "convenience",
+      "RON Stop'N'Snack - Southside",
+      "convenience_ss_56_sg10723",
+      []
+    ],
+    [
+      3655602151,
+      "convenience",
+      "RON Stop'N'Snack - Washington Beach",
+      "convenience_nb_25_sg11082",
+      []
+    ],
+    [
+      1494179607,
+      "convenience",
+      "Ramon's Groceries",
+      "convenience_tw2_06_sg11397",
+      []
+    ],
+    [
+      2855706572,
+      "convenience",
+      "Randy's Big Gas Mart",
+      "convenience_tw7_19_sg11489",
+      []
+    ],
+    [
+      3021179025,
+      "convenience",
+      "Redshaw's General Store",
+      null,
+      []
+    ],
+    [
+      775311018,
+      "convenience",
+      "Rico's Convenience Store",
+      "convenience_sn_37_sg11274",
+      []
+    ],
+    [
+      2252240583,
+      "convenience",
+      "Righto Cash & Carry",
+      null,
+      []
+    ],
+    [
+      4015799249,
+      "convenience",
+      "Trotman's Supermarket",
+      "convenience_nb_nrb_01_sg70898",
+      []
+    ],
+    [
+      1943164089,
+      "convenience",
+      "Tucker's Citrus Farms",
+      "convenience_lo_orc_01_sg13770",
+      []
+    ],
+    [
+      2854543168,
+      "convenience",
+      "Vetiver Minimarket",
+      "convenience_sn_17_sg11250",
+      []
+    ],
+    [
+      1994959482,
+      "convenience",
+      "Wells Rosa",
+      "convenience_ds_27_sg10928",
+      []
+    ],
+    [
+      1701355129,
+      "convenience",
+      "XYZ Market",
+      "convenience_nm_24_sg11137",
+      []
+    ],
+    [
+      1507908504,
+      "convenience",
+      "Xero Food Mart - Ambrosia",
+      "convenience_tw3_14_sg11435",
+      []
+    ],
+    [
+      4089915063,
+      "convenience",
+      "Xero Food Mart - Belville",
+      "convenience_lo_spl_07_sg81512",
+      []
+    ],
+    [
+      1969482004,
+      "convenience",
+      "Xero Food Mart - Buckskin Swamp",
+      null,
+      []
+    ],
+    [
+      3477054517,
+      "convenience",
+      "Xero Food Mart - Buckskin Swamp",
+      null,
+      []
+    ],
+    [
+      465352435,
+      "convenience",
+      "Xero Food Mart - Capri",
+      "convenience_tw4_31_sg11460",
+      []
+    ],
+    [
+      3130597176,
+      "convenience",
+      "Xero Food Mart - Crosstown",
+      "convenience_nm_19_sg10718",
+      []
+    ],
+    [
+      491696904,
+      "convenience",
+      "Xero Food Mart - Grassrivers",
+      "convenience_ma_mar_05_sg11031",
+      []
+    ],
+    [
+      3010234437,
+      "convenience",
+      "Xero Food Mart - Grassrivers",
+      "convenience_ma_mar_04_sg10716",
+      []
+    ],
+    [
+      378809930,
+      "convenience",
+      "Xero Food Mart - La Perle",
+      "convenience_sn_02_sg10720",
+      []
+    ],
+    [
+      3519233025,
+      "convenience",
+      "Xero Food Mart - Millport",
+      "convenience_nb_nrb_01_sg80004",
+      []
+    ],
+    [
+      606808460,
+      "convenience",
+      "Xero Food Mart - Rockridge",
+      "convenience_sn_28_sg10721",
+      []
+    ],
+    [
+      2214516641,
+      "convenience",
+      "Xero Food Mart - Salton",
+      "convenience_ss_18_sg11294",
+      []
+    ],
+    [
+      2350152342,
+      "convenience",
+      "Xero Food Mart - South Kelly County",
+      "convenience_ma_cfm_02_sg10714",
+      []
+    ],
+    [
+      3590537476,
+      "convenience",
+      "Xero Food Mart - Southside",
+      null,
+      []
+    ],
+    [
+      1572631426,
+      "convenience",
+      "Xero Food Mart - Southwind",
+      "convenience_tr_abi_02_sg94026",
+      []
+    ],
+    [
+      3968966531,
+      "convenience",
+      "Xero Food Mart - Tequesta",
+      "convenience_ds_01_sg10888",
+      []
+    ],
+    [
+      3753345700,
+      "convenience",
+      "Xero Food Mart - Waning Sands",
+      null,
+      []
+    ],
+    [
+      376453899,
+      "convenience",
+      "¡Superprecios! Market",
+      "convenience_sb_33_sg11200",
+      []
+    ],
+    [
+      3978831397,
+      "convenience",
+      "Sugar Shack",
+      null,
+      [
+        "inferred"
+      ]
+    ],
+    [
+      3897329278,
+      "liquor",
+      "Ambrosia Liquors",
+      "liquor_tw3_06_sg10730",
+      []
+    ],
+    [
+      3278609954,
+      "liquor",
+      "Corked Wine Bank",
+      "liquor_sb_49_sg11220",
+      []
+    ],
+    [
+      2913176898,
+      "liquor",
+      "Discount Liquors",
+      "liquor_ss_68_sg11347",
+      []
+    ],
+    [
+      3419363805,
+      "liquor",
+      "Dutch Courage",
+      null,
+      []
+    ],
+    [
+      1719037147,
+      "liquor",
+      "Liquor Store",
+      null,
+      []
+    ],
+    [
+      2032663703,
+      "liquor",
+      "Ocean Beach Liquor",
+      null,
+      []
+    ],
+    [
+      2095098590,
+      "liquor",
+      "One Stop Liquor - Key Lento",
+      "liquor_ky_23_sg10994",
+      []
+    ],
+    [
+      50594370,
+      "liquor",
+      "One Stop Liquor - Ocean Beach",
+      "liquor_sb_47_sg11217",
+      []
+    ],
+    [
+      1958080827,
+      "liquor",
+      "Palmis Liquor",
+      null,
+      []
+    ],
+    [
+      2797374511,
+      "liquor",
+      "Three Sheets Liquor",
+      null,
+      []
+    ],
+    [
+      3575443370,
+      "liquor",
+      "Uncle Jack's Liquor - Bayside",
+      null,
+      []
+    ],
+    [
+      1863436761,
+      "liquor",
+      "Uncle Jack's Liquor - Port Gellhorn",
+      "liquor_tw10_05e_sg10601",
+      []
+    ],
+    [
+      1967690101,
+      "liquor",
+      "Uncle Jack's Liquor - Tequesta",
+      "liquor_ds_05_sg10896",
+      []
+    ],
+    [
+      3637635139,
+      "liquor",
+      "Zak's Liquor",
+      "liquor_sn_05_sg11236",
+      []
+    ],
+    [
+      3913508814,
+      "fastfood",
+      "Frank's Waffles",
+      "fastfood_ds_11_sg11640",
+      []
+    ],
+    [
+      3156811128,
+      "fastfood",
+      "Marbles - Key Lento",
+      "fastfood_ky_28_sg8563",
+      []
+    ],
+    [
+      4272405333,
+      "fastfood",
+      "Burger Shot - Ocean Beach",
+      "fastfood_sb_27_sg10617",
+      []
+    ],
+    [
+      3957231566,
+      "fastfood",
+      "Chacey's - Ocean Beach",
+      "fastfood_sb_27_sg5508",
+      []
+    ],
+    [
+      2971632753,
+      "fastfood",
+      "Pollo Diablo - Ocean Beach",
+      "fastfood_sb_27_sg5511",
+      []
+    ],
+    [
+      3592649029,
+      "fastfood",
+      "Taco Bomb - West Kalaga",
+      "fastfooddrivethru_fh_shl_05_sg84234",
+      []
+    ],
+    [
+      1286754335,
+      "fastfood",
+      "Taco Bomb - Gellhorn",
+      "fastfooddrivethru_lo_int1_02_sg13191",
+      []
+    ],
+    [
+      443474448,
+      "fastfood",
+      "Marbles - West Vice-Dale County",
+      "fastfooddrivethru_ma_cnw_02_sg11912",
+      []
+    ],
+    [
+      2537303113,
+      "fastfood",
+      "Pollo Diablo - Waning Sands",
+      "fastfooddrivethru_nb_lel01_sg81522",
+      []
+    ],
+    [
+      3069214947,
+      "fastfood",
+      "Taco Bomb - Waning Sands",
+      "fastfooddrivethru_nb_lel_01_sg94031",
+      []
+    ],
+    [
+      162044604,
+      "fastfood",
+      "Pollo Diablo - Millport",
+      "fastfooddrivethru_nb_tpk_05_sg64454",
+      []
+    ],
+    [
+      1735860961,
+      "fastfood",
+      "Peewees - Rockridge",
+      "fastfooddrivethru_sn_47_sg10621",
+      []
+    ],
+    [
+      3564522697,
+      "fastfood",
+      "Chacey's - Salton",
+      "fastfooddrivethru_ss_01_sg24008",
+      []
+    ],
+    [
+      3323334038,
+      "fastfood",
+      "Pollo Diablo - VCIA",
+      "fastfooddrivethru_ss_30_sg12395",
+      []
+    ],
+    [
+      1074999669,
+      "fastfood",
+      "Marbles - Salton",
+      "fastfooddrivethru_ss_43_sg11951",
+      []
+    ],
+    [
+      984743794,
+      "fastfood",
+      "Peewees - Southside",
+      "fastfooddrivethru_ss_72_sg24053",
+      []
+    ],
+    [
+      1668698398,
+      "fastfood",
+      "Chacey's - Southside",
+      "fastfooddrivethru_ss_72_sg24054",
+      []
+    ],
+    [
+      1777360281,
+      "fastfood",
+      "Pollo Diablo - Hamlet",
+      "fastfooddrivethru_tw2_08_sg11398",
+      []
+    ],
+    [
+      1059432599,
+      "fastfood",
+      "Marbles - Ambrosia",
+      "fastfooddrivethru_tw3_06_sg11429",
+      []
+    ],
+    [
+      2437373237,
+      "fastfood",
+      "Peewees - Belville",
+      "fastfooddrivethru_tw5_05_sg24168",
+      []
+    ],
+    [
+      3000265980,
+      "fastfood",
+      "Taco Bomb - Belville",
+      "fastfooddrivethru_tw5_11_sg81020",
+      []
+    ],
+    [
+      3028925299,
+      "ammunation",
+      "Vice City Gun & Pawn",
+      "ammunation_sn_45_sg11284",
+      []
+    ],
+    [
+      1750873225,
+      "ammunation",
+      "Pawn & Gun - Port Gellhorn",
+      "ammunation_tw10_04b_sg8692",
+      []
+    ],
+    [
+      2645106154,
+      "deli",
+      "Asian Fusion",
+      "deli_tw10_03_sg10597",
+      []
+    ],
+    [
+      358272120,
+      "deli",
+      "La Madre Cafeteria",
+      "deli_sn_44_sg71492",
+      []
+    ],
+    [
+      1184168652,
+      "kiosk",
+      "Brodies Snack Bar - Waning Sands",
+      "kiosk_nb_lel_02_sg97716",
+      []
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "source": "engine/money.py TIERS",
+  "count": 4,
+  "data": [
+    "standard",
+    "silver",
+    "gold",
+    "black"
+  ]
+}

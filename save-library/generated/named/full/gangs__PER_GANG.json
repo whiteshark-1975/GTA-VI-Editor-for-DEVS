@@ -1,0 +1,38 @@
+{
+  "source": "engine/gangs.py PER_GANG",
+  "count": 8,
+  "data": [
+    [
+      "discovered",
+      "ganglocationsdiscovered"
+    ],
+    [
+      "cleared",
+      "ganglocationscleared"
+    ],
+    [
+      "goodsStolen",
+      "valuestolen"
+    ],
+    [
+      "encounters",
+      "uniqueencounters"
+    ],
+    [
+      "membersKilled",
+      "kills"
+    ],
+    [
+      "hits",
+      "successfulhits"
+    ],
+    [
+      "uniqueHits",
+      "uniquehits"
+    ],
+    [
+      "itemsFound",
+      "uniqueitemsfound"
+    ]
+  ]
+}

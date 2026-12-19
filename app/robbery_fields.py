@@ -1,0 +1,414 @@
+"""Independent robbery counters and location bits. Never infer a flag from a counter."""
+import featurelib as fl
+import category_views
+import robberies as r
+from collections import Counter, defaultdict
+from hashlib import sha256
+import zlib
+
+PAGES = {
+    "convenience": ("Convenience Stores", 72), "liquor": ("Liquor Stores", 14),
+    "fastfood": ("Fast Food Joints", 23), "jewelry": ("Jewelry Stores", 20),
+    "pawn": ("Pawn Shops", 15), "atm": ("ATMs", None), "payday": ("Payday Loans", 7),
+    "fleeca": ("Fleeca Banks", 8), "shorefront": ("ShoreFront Banks", 6),
+    "lombank": ("Lombanks", 6), "otherbank": ("Independent Banks", 2),
+}
+VAULTS = {"fleeca": 4, "shorefront": 1, "lombank": 3}
+BITS = {"Hit": r.HIT, "Fully hit": r.FULL, "Register": r.TILLS, "Safe": r.SAFE, "Vault": r.VAULT}
+DETAIL_TYPES = (
+    ("Vaults", "robbedvaults", "robbedvaultsunique"),
+    ("Cash drawers", "robbedtills", "robbedtillsunique"),
+    ("Safes", "robbedsafes", "robbedsafesunique"),
+    ("Lockboxes", "robbedlockboxes", None),
+    ("Cabinets", "robbedcabinets", None),
+)
+DETAIL_HOME = "convenience"
+STORE_DETAILS = {
+    "barber": ("Barbers", "barberrobberylocations"),
+    "bar": ("Bars", "barrobberylocations"),
+    "clothing": ("Clothing stores", "clothingstorerobberylocations"),
+    "deli": ("Delis", "delistorerobberylocations"),
+    "electronics": ("Electronics stores", "electronicsstorerobberylocations"),
+    "gun": ("Gun shops", "ammunationrobberylocations"),
+    "tattoo": ("Tattoo shops", "tattoorobberylocations"),
+}
+COMBINED_DETAILS = {
+    "all": ("All robberies", 0),
+    "bank-jobs": ("Bank jobs", "bankrobbery"),
+    "payday-loans": ("Payday loans", "paydayloanrobbery"),
+    "hold-ups": ("Hold-ups", "holdupsrobbery"),
+    "smash-and-grabs": ("Smash and grabs", "smashngrabsrobbery"),
+}
+
+
+def location_details():
+    """Keep repeated names distinct even when a save has no flag for one branch."""
+    counts=Counter((tab,name) for _,tab,name,_,_ in r.LOCATIONS)
+    seen=Counter()
+    details={}
+    for key,tab,name,_,tags in r.LOCATIONS:
+        seen[tab,name]+=1
+        parts=[]
+        if counts[tab,name]>1:
+            parts.append(f"Record {seen[tab,name]} of {counts[tab,name]}")
+        if "large" in tags or "small" in tags:
+            parts.append("Large branch" if "large" in tags else "Small branch")
+        if "inferred" in tags:
+            parts.append("Unverified name")
+        details[key]=" · ".join(parts)
+    return details
+
+
+DETAILS=location_details()
+LOCATION_TABS={key:tab for key,tab,*_ in r.LOCATIONS if tab in PAGES}
+LOCATION_TABS.update({key:tab for tab,(key,_) in r.MONTAGE.items() if tab in PAGES})
+
+
+def counters(tab):
+    total = PAGES[tab][1]
+    if tab in VAULTS:
+        yield "robbedvaultsunique", "Vaults hit (raw)"
+    if tab in r.BANK_TYPES:
+        yield "robbedtillsunique", f"Cash drawers / {total}"
+        yield "robbedsafesunique", f"Safes / {total}"
+    money = ("Cash" if tab in ("convenience", "liquor", "fastfood") else
+             "Jewelry" if tab in ("jewelry", "pawn") else "Marked bills")
+    yield "robbedcashvalue", money + " stolen"
+    if total:
+        yield r.FULLYHIT, f"Locations fully hit / {total}"
+    yield "robbed", "Total robberies"
+
+
+def counter_type(base):
+    return "int64" if base == "robbedcashvalue" else "u32"
+
+
+def verified_counter(stats, repeated, base, qualifier):
+    row = stats.row(base, qualifier)
+    if not row or (fl.h(base), fl.h(qualifier), fl.h("story000")) in repeated:
+        return None
+    expected = counter_type(base)
+    low, high = fl.savedit.TYPE_RANGE[expected]
+    if row["type"] != expected or type(row["value"]) is not int or not low <= row["value"] <= high:
+        return None
+    return row["value"]
+
+
+def qualifier(tab):
+    return "atmrobberylocations" if tab == "atm" else r.ALL_TYPES[tab][0]
+
+
+def detail_groups(tab):
+    yield "category", PAGES[tab][0], qualifier(tab), ""
+    if tab == DETAIL_HOME:
+        for key, (title, qual) in STORE_DETAILS.items():
+            yield key, title, qual, "Additional store types"
+        for key, (title, qual) in COMBINED_DETAILS.items():
+            yield key, title, qual, "Combined categories"
+
+
+def detail_counters(tab, group):
+    existing = {base for base, _ in counters(tab)} if group == "category" else set()
+    for label, total, unique in DETAIL_TYPES:
+        yield label, tuple((base, column) for base, column in ((total, "Total robbed"), (unique, "Unique robbed"))
+                           if base is not None and base not in existing)
+    if group in STORE_DETAILS:
+        yield "Robberies", (("robbed", "Total robbed"),)
+    if group in STORE_DETAILS or group in COMBINED_DETAILS:
+        yield "Stolen value", (("robbedcashvalue", "Total robbed"),)
+
+
+def detail_target(tab, group, base):
+    return f"/robbery/{tab}/details/{group}/{base}"
+
+
+def review_counts(raw, stats):
+    """Keep the verified stats, saved location flags, and story rows independent."""
+    flags = None
+    try:
+        save = fl.Save(raw)
+        if sum(entry[0] == r.SEC_DISC for entry in save.ents) == 1:
+            _, _, flags = r._flagstate(save.text(r.SEC_DISC))
+    except (fl.money.SaveError, ValueError, TypeError, KeyError, IndexError):
+        pass
+
+    repeated = category_views.duplicate_stat_keys(stats)
+    counts = {}
+    for tab, (label, total) in PAGES.items():
+        qual = qualifier(tab)
+        counts[tab] = dict(tab=tab, label=label, total=total,
+                           counter=verified_counter(stats, repeated, r.FULLYHIT, qual) if total is not None else None,
+                           robbed=verified_counter(stats, repeated, "robbed", qual), mapped=0,
+                           recorded=0 if flags is not None else None, full=0 if flags is not None else None,
+                           story=int(tab in r.MONTAGE))
+    for key, tab, *_ in r.LOCATIONS:
+        if tab not in counts:
+            continue
+        row = counts[tab]
+        row["mapped"] += 1
+        if flags is not None and key in flags:
+            row["recorded"] += 1
+            row["full"] += bool(flags[key][2] & r.FULL)
+    return list(counts.values())
+
+
+def fields(save, tab):
+    """Build the UI and the write allowlist from the same save."""
+    title, total = PAGES[tab]
+    stats = fl.Stats(save.text(fl.STATS))
+    repeated = category_views.duplicate_stat_keys(stats)
+    def amount(base, key):
+        return verified_counter(stats, repeated, base, key)
+    qual = qualifier(tab)
+    _, _, flags = r._flagstate(save.text(r.SEC_DISC))
+    targets = {}
+
+    def cell(key, label, value, target, unit=""):
+        path = f"/robbery/{tab}/{key}"
+        if value is None:
+            return dict(label=label, value="—", type="string", readOnly=True)
+        targets[path] = (target, value, label)
+        field = dict(label=label, value=value, type="boolean" if type(value) is bool else "integer",
+                     mode="robbery", section="940e954d", path=path, unit=unit)
+        if type(value) is int:
+            field["gameType"] = counter_type(target[0])
+        return field
+
+    menu = [dict(label="Counters", description=title, values=[
+        cell(str(base), label, amount(base, qual), (base, qual), "money" if base == "robbedcashvalue" else "")
+        for base, label in counters(tab)])]
+    root = fl.payload(stats.txt, fl.STATS)
+    details = []
+    if sum(entry[0] == fl.STATS for entry in save.ents) == 1:
+        for group, group_name, group_qual, scope in detail_groups(tab):
+            detail_rows = []
+            for name, specs in detail_counters(tab, group):
+                values = []
+                for base, column in specs:
+                    value = amount(base, group_qual)
+                    if value is None:
+                        continue
+                    item = cell(f"details/{group}/{base}", column, value, (base, group_qual),
+                                "money" if base == "robbedcashvalue" else "")
+                    source = stats.row(base, group_qual)
+                    storage = source["group"]
+                    nested = "$data/" if isinstance(root[storage][fl.savedit.K_VAL], dict) else ""
+                    item["sourcePath"] = f"/{fl.CODE}/{fl.key(fl.STATS)}/{storage}/{fl.savedit.K_VAL}/{nested}{source['row']}"
+                    item["robberyDetail"] = True
+                    values.append(item)
+                if values:
+                    detail_rows.append(dict(label=name, description=group_name, sectionName=title, values=values,
+                                            robberyDetail=True))
+            if detail_rows:
+                details.append(dict(id=group, label=group_name, scope=scope, rows=detail_rows))
+    menu[0]["robberyDetails"] = details
+    def branch_counts(h):
+        values = [cell(f"{h:08x}/count", "Robberies", amount("robbed", h), ("robbed", h))]
+        visits = amount("numvisits", h)
+        if visits is not None:
+            values.append(cell(f"{h:08x}/visits", "Visits", visits, ("numvisits", h)))
+        return values
+
+    rows = []
+    full = missing = 0
+    for h, kind, name, _, tags in r.LOCATIONS:
+        if kind != tab:
+            continue
+        entry = flags.get(h)
+        bits = entry[2] if entry else 0
+        full += bool(bits & r.FULL)
+        desc = DETAILS[h]
+        if not entry:
+            missing += 1
+            desc = " · ".join(filter(None,[desc,"No location flag"]))
+        values = []
+        for label, mask in BITS.items():
+            if mask == r.VAULT and tab not in r.BANK_TYPES:
+                continue
+            # The game dropped synthetic fast-food entries on reload. Only patch existing ones.
+            value = bool(bits & mask) if entry or tab in r.TYPES else None
+            values.append(cell(f"{h:08x}/{mask}", label, value, (None, h, mask)))
+        values.extend(branch_counts(h))
+        rows.append(dict(label=name, description=desc, sectionName=title, values=values, inferred="inferred" in tags))
+    mapped = len(rows)
+    story = int(tab in r.MONTAGE)
+    if story:
+        h, name = r.MONTAGE[tab]
+        rows.append(dict(label=name, description="Story event", sectionName=title, values=branch_counts(h)))
+    summary = ""
+    if total:
+        counter = amount(r.FULLYHIT, qual)
+        summary = (f"Fully hit counter · {counter if counter is not None else '—'} / {total}"
+                   f" · {mapped} locations mapped · {full} fully hit flags")
+        if total > mapped + story:
+            summary += f" · {total - mapped - story} unmapped"
+        if missing:
+            summary += f" · {missing} without a saved location flag"
+        if story:
+            summary += " · 1 story location (counters only)"
+    if tab in VAULTS:
+        summary += f" · In-game vault target {VAULTS[tab]}"
+    return rows, menu, summary, targets
+
+
+def update(editor, section, path, value, expected, error):
+    parts = path.split("/")
+    if section != "940e954d" or len(parts) < 4 or parts[2] not in PAGES:
+        raise error("bad_value", "Invalid robbery field")
+    tab = parts[2]
+    save = fl.Save(editor.working_path.read_bytes())
+    rows, menu, _, targets = fields(save, tab)
+    if path not in targets:
+        raise error("not_editable", "Missing robbery record")
+    target, current, label = targets[path]
+    detail_rows = [row for group in menu[0]["robberyDetails"] for row in group["rows"]]
+    row = next(row for row in rows + menu + detail_rows if any(v.get("path") == path for v in row["values"]))
+    owner = f'{row["description"]} · {row["label"]}' if row.get("robberyDetail") else row["label"]
+    label = f"{PAGES[tab][0]} · {owner} · {label}"
+    if type(current) is bool:
+        if type(value) is not bool or type(expected) is not bool:
+            raise error("bad_value", "Use the location checkbox")
+    else:
+        if type(value) not in (str, int) or type(expected) not in (str, int):
+            raise error("bad_value", "Use a whole number")
+        value = editor._coerce(value, current)
+        expected = editor._coerce(expected, current)
+        low, high = fl.savedit.TYPE_RANGE[counter_type(target[0])]
+        if not low <= value <= high:
+            raise error("bad_value", f"Enter a counter from {low} to {high}")
+    if current != expected:
+        raise error("stale_field", "Reload the robbery table before editing")
+    if current == value:
+        return {"changed": False, "value": value}
+    if target[0] is None:
+        _, h, mask = target
+        text = save.text(r.SEC_DISC)
+        _, end, flags = r._flagstate(text)
+        if h in flags:
+            a, z, bits = flags[h]
+            replacement = str(bits | mask if value else bits & ~mask).encode()
+        else:
+            a = z = end - 1
+            replacement = (b"," if flags else b"") + r._entry(h, mask)
+        save.set_text(r.SEC_DISC, text[:a] + replacement + text[z:])
+    else:
+        stats = fl.Stats(save.text(fl.STATS))
+        if not stats.set(*target, value, label):
+            raise error("not_editable", "Missing robbery counter")
+        save.set_text(fl.STATS, stats.apply()[0])
+    built = save.build()
+    if fields(fl.Save(built), tab)[3][path][1] != value:
+        raise error("write_failed", "Robbery verification failed")
+    editor._commit(built, section, path, label, current, value)
+    return {"changed": True, "value": value, "history": editor._history[-1]}
+
+
+def _standalone_edit(event):
+    if event.get("section") == "batch":
+        review, children = event.get("review", {}), event.get("to")
+        if (review.get("standaloneRobbery") is not True or review.get("preset") != [] or review.get("rewards") != []
+                or not isinstance(children, list) or len(children) != 1):
+            return None
+        event = children[0]
+    if (event.get("section") == "940e954d" and type(event.get("from")) is int
+            and type(event.get("to")) is int):
+        return event
+
+
+def _replayed_counter(before, after, target, edit):
+    replay = fl.Save(before.orig)
+    stats = fl.Stats(replay.text(fl.STATS))
+    if not stats.set(*target, edit["to"], edit["label"]):
+        return False
+    text, log = stats.apply()
+    if len(log) != 1:
+        return False
+    replay.set_text(fl.STATS, text)
+    return replay.build() == after.orig
+
+
+def _revert_metadata(editor, before, after, rows):
+    """Prove a single counter edit against the active session's committed checkpoints."""
+    paths = {row["target"]: row["tab"] for row in rows
+             if row.get("group") in ("Robbery totals", "Robbery counts") and row.get("tab") in PAGES}
+    if not paths or getattr(editor, "_staging", False) or after != editor._save.orig:
+        return {}
+    history, checkpoints = tuple(editor._history), tuple(editor._undo_stack)
+    if not history or len(history) != len(checkpoints) or zlib.decompress(checkpoints[0]) != before:
+        return {}
+
+    standalone = defaultdict(list)
+    for i, event in enumerate(history):
+        edit = _standalone_edit(event)
+        if edit and edit["path"] in paths:
+            standalone[edit["path"]].append((i, edit))
+    if not standalone:
+        return {}
+
+    left, right = fl.Save(before), fl.Save(after)
+    metadata, candidates = {}, {}
+    montage = {location for location, _ in r.MONTAGE.values()}
+    for tab in {paths[path] for path in standalone}:
+        _, _, _, original = fields(left, tab)
+        locations, menu, _, current = fields(right, tab)
+        for owner in locations + menu:
+            for item in owner["values"]:
+                path = item.get("path")
+                if path not in standalone or item["type"] != "integer" or path not in original:
+                    continue
+                target, now, _ = current[path]
+                old_target, prior, _ = original[path]
+                if (target != old_target or type(prior) is not int or target[1] in montage or prior == now):
+                    continue
+                edits = standalone[path]
+                if len(edits) > 1:
+                    metadata[path] = dict(revertBlocked="This field was edited more than once.")
+                    continue
+                i, edit = edits[0]
+                if (edit["from"], edit["to"]) == (prior, now):
+                    candidates[path] = (target, item, prior, i, edit)
+
+    previous = left
+    previous_text = left.text(fl.STATS)
+    stats = fl.Stats(previous_text)
+    repeated = category_views.duplicate_stat_keys(stats)
+    for i, event in enumerate(history):
+        if not candidates:
+            break
+        checkpoint = fl.Save(zlib.decompress(checkpoints[i + 1])) if i + 1 < len(checkpoints) else right
+        if sum(entry[0] == fl.STATS for entry in checkpoint.ents) != 1:
+            return metadata
+        text = checkpoint.text(fl.STATS)
+        if event.get("section") == "batch" and not _standalone_edit(event):
+            children = event.get("to")
+            if (text != previous_text or not isinstance(children, list)
+                    or any(child.get("section") in ("0635cbd9", "batch") or child.get("path") in candidates
+                           for child in children)):
+                return metadata
+        if text != previous_text:
+            stats = fl.Stats(text)
+            repeated = category_views.duplicate_stat_keys(stats)
+        for path, (target, item, prior, index, edit) in list(candidates.items()):
+            wanted = prior if i < index else item["value"]
+            if verified_counter(stats, repeated, *target) != wanted:
+                del candidates[path]
+            elif i == index and (
+                    (event.get("section") == "batch" and event.get("from") != sha256(previous.orig).hexdigest())
+                    or not _replayed_counter(previous, checkpoint, target, edit)):
+                del candidates[path]
+        previous, previous_text = checkpoint, text
+
+    metadata.update({path: dict(revert=dict(item=item, value=str(prior)))
+                     for path, (_, item, prior, _, _) in candidates.items()})
+    return metadata
+
+
+def with_revert_metadata(editor, before, after, progress):
+    try:
+        metadata = _revert_metadata(editor, before, after, progress["rows"])
+    except (zlib.error, fl.money.SaveError, ValueError, TypeError, KeyError, IndexError, AttributeError):
+        return progress
+    if not metadata:
+        return progress
+    return dict(progress, rows=[dict(row, **metadata[row["target"]]) if row.get("target") in metadata else row
+                                for row in progress["rows"]])

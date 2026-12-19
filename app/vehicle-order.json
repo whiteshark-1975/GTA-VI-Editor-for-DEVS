@@ -1,0 +1,20 @@
+{
+    "Coupes": ["akane","zion2","arcturus","blista2","cypher","drafter","elegy","fr36","futo","hustler","lasso","paragon","penumbra","penumbraff","ruiner","schutzen","vectre","windsor2"],
+    "Muscle": ["buccaneer","declasse500","tulip","chino","coquette2","dominator","dominator7","dominator9","dominatorclassic","devanity","ganado","gauntlet4","gauntlet5","hermes","manana","phoenix","picador","slamvan","stallion","tulip2","vamos","vigero3","yosemite","stanier55","deviant","transgressor"],
+    "Off-road": ["bandito","dominatorbuggy","blast","bfinjection4","marshall","outlaw","swamp","wastelander"],
+    "Pickups": ["bison","bison1800","bison3800","bison900","bobcatxl","caracara4x4","contender","montagnepu","rancher","rebel","reclaimer","reclaimerclassic","riata","sandking_4dr","sandkingxt","walton","yosemite1500"],
+    "Sedans": ["animus","asterope2","bogan","buffalo","buffalo6","chavosxs","emperor","feroci","greta","grouse","impaler6","meritlx","impaler5","intruder","jugular","lowline","parkland","pmp700","primo","raiden","schafters","stanier","stanierg2","sugoi","sungrazer","tailgater2","willard","vstr","woodland"],
+    "Sports": ["banshee","carbonizzare","comet7","cometretro","coquette","coquette4","growler","mambagt","neon","schafter3","sentinelclassic2","sultan","wymankitcar"],
+    "Supercars": ["cheetah2","emerus","furia","infernus2","italirsx","tempesta","thrax","vitello","zorrusso"],
+    "SUVs": ["aleutian","allander","astron","baller2","baller8","cavalcade3","crawler","dorado","dubsta","granger","granger3600lx","gresleyxt","hellion","jubilee","kamacho","landstalker2","mesa","montagne","montagnexl","reblagts","toros","xls","riataclassic"],
+    "Vans": ["boxville","burrito","journey","moocher","rumpo","shifter","shuttle","minivan","speedo","spritz","trotter","vivanite","youga2","yougaxl"],
+    "Bikes": ["tribike","alvinov1","zombieb","mobilityscooter","aphid","avarus","bmx","carbonrs","cliffhanger","cruiser","crusher","double","eboost","enduro","erode","esskey","fcr","lectro","lombike","manchez","nightblade2","nimbe","ragno","sanchez","scorcher","sfb1000","sovereign107","blazer4","verus"],
+    "Watercraft": ["airgator","azure","blade500","calder","clarion","dinghy","cretacean","dibnah","flatdeck","fortune","hemming","seashark","kayak","marquis","nepa","pontoon","skivvy","lurepredator","rhode","bombora","seaenchantress","sedna","shasa","speeder700gt","squalo","tao","torlan","yakuruna"],
+    "Aircraft": ["jet2","jet","duster2","crake","dodo","duster","mallard","mammatus","maverick","nimbus","seasparrow","shamal","216cstreamer","supervolito","swift","volatus"],
+    "Trucks": ["benson","biff","tiptruck","guardiantx2","hauler","iota","mb210","mule","packer","phantom3","rubble"],
+    "Utility": ["airtug","caddy","caddy2","golfcarthotrod","forklift","ripley","taco","telehandler","towtruck"],
+    "Emergency": ["ambulance","ambulance2","brigade","firetruk2","coastguard","riot","stockade"],
+    "Military": ["apc","buzzard","cargobob","lazer","patriot3","rhino","ridgway","valkyrie"],
+    "Industrial": ["bulldozer","crane","dump","digger","furrowtc2350","tractor2"],
+    "Transport": ["airbus","bus2","coach","rentalbus","seacab","taxi"]
+}

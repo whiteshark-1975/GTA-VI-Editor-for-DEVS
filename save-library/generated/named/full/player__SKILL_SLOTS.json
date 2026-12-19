@@ -1,0 +1,13 @@
+{
+  "source": "engine/player.py SKILL_SLOTS",
+  "count": 7,
+  "data": [
+    9,
+    10,
+    13,
+    15,
+    19,
+    20,
+    35
+  ]
+}

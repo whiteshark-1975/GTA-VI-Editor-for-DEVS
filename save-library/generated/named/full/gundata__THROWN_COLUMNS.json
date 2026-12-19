@@ -1,0 +1,14 @@
+{
+  "source": "engine/gundata.py THROWN_COLUMNS",
+  "count": 2,
+  "data": {
+    "weaponspec_thrown_flashbang_default": [
+      4152629528,
+      0
+    ],
+    "weaponspec_thrown_molotov_default": [
+      804149064,
+      255
+    ]
+  }
+}

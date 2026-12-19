@@ -1,0 +1,26 @@
+{
+  "source": "engine/garage.py WEAR_ROWS",
+  "count": 5,
+  "data": [
+    [
+      "bodywork",
+      1965160466
+    ],
+    [
+      "engine",
+      4185301560
+    ],
+    [
+      "interior",
+      3560624649
+    ],
+    [
+      "wheels",
+      2601762027
+    ],
+    [
+      "tires",
+      2118220924
+    ]
+  ]
+}

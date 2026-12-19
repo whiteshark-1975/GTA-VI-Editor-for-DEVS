@@ -1,0 +1,12 @@
+{
+  "source": "engine/app.py TURN_OUTCOMES",
+  "count": 6,
+  "data": {
+    "key_timeout": "timeout",
+    "key_queue_cap": "timeout",
+    "key_rate_limited": "rate_limited",
+    "garlic_unreachable": "down",
+    "garlic_unavailable": "down",
+    "cancelled": "cancelled"
+  }
+}

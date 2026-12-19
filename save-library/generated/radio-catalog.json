@@ -1,0 +1,29 @@
+{
+  "module": "radio",
+  "feature": "radio",
+  "consts": {
+    "FEATURE": "radio",
+    "INNER": "$0x45a134ec",
+    "K_ON": "$0xfc48fc80",
+    "K_STATION": "$0x3a1b32bb",
+    "K_STATIONS": "$0x9628c93b",
+    "K_TRACK": "$0x30712217",
+    "K_TRACKS": "$0xbc15b440",
+    "SCRIPT": "$0x24d043f2",
+    "SEC": "1ed95b5e",
+    "STATIONS": {
+      "count": 18
+    },
+    "VAULT": "914c61b6",
+    "VCRR": "a7e557a1"
+  },
+  "sample_live_keys": [
+    "feature",
+    "stations",
+    "rows",
+    "lockedMusic",
+    "lockedTalk",
+    "vault",
+    "risk"
+  ]
+}

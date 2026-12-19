@@ -1,0 +1,11 @@
+{
+  "source": "engine/gtatitles.py REGIONS",
+  "count": 5,
+  "data": {
+    "U": "americas",
+    "E": "europe",
+    "J": "japan",
+    "H": "asia",
+    "K": "korea"
+  }
+}

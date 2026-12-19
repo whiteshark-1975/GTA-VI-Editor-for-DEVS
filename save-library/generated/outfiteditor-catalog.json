@@ -1,0 +1,64 @@
+{
+  "module": "outfiteditor",
+  "feature": "outfit_editor",
+  "consts": {
+    "ACK_CODES": {
+      "count": 2
+    },
+    "ALLOWED_CODES": {
+      "count": 2
+    },
+    "BARE": {
+      "count": 2
+    },
+    "BARE_PIECES": {
+      "count": 4
+    },
+    "BASE": "44e21c90",
+    "BUNDLED": {
+      "count": 2
+    },
+    "BUNDLED_LABELS": {
+      "count": 69
+    },
+    "ENTRY": {
+      "count": 2
+    },
+    "EXPORT_FORMAT": "save-garage-outfit",
+    "FEATURE": "outfit_editor",
+    "GENERIC": "cbe62f7c",
+    "HARD_CODES": {
+      "count": 7
+    },
+    "LAYERS": {
+      "count": 2
+    },
+    "PS5_SEEN": {
+      "count": 2
+    },
+    "SEC": "9653b39d",
+    "SLOT_LOWER": "7b3af719",
+    "SLOT_SOCKS": "74b680fb",
+    "SLOT_UNDER_LOWER": "75eb6957",
+    "STORY": {
+      "count": 2
+    },
+    "WHO": {
+      "count": 2
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "characters",
+    "maxKits",
+    "generic",
+    "trunkPieces",
+    "maskPieces",
+    "armourPieces",
+    "barePieces",
+    "notShown",
+    "layers",
+    "pieceLayers",
+    "risk"
+  ]
+}

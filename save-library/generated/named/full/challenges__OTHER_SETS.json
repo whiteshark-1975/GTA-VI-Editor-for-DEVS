@@ -1,0 +1,18 @@
+{
+  "source": "engine/challenges.py OTHER_SETS",
+  "count": 3,
+  "data": {
+    "348d4be2": [
+      "profile_awards",
+      "Profile-wide awards (carried into new playthroughs; likely the trophy mirror)"
+    ],
+    "e7c89bfd": [
+      "goals",
+      "Per-save goals with per-character progress"
+    ],
+    "d6d53427": [
+      "reward_trackers",
+      "Per-save cheat unlock trackers (completed on their own: read_cheats, apply_cheats)"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Contacts and social events",
+  "entry": "sections/contacts/README.md",
+  "files": [
+    "26-social-missed-events.md",
+    "sections/contacts/contacts-fields.tsv",
+    "generated/encounters-catalog.json",
+    "generated/phonecontacts-catalog.json",
+    "generated/socialposts-catalog.json",
+    "generated/socialposts-engine.json",
+    "sections/contacts/progress-contacts.py.txt",
+    "engine/phonecontacts.py",
+    "engine/socialposts.py",
+    "engine/encounters.py",
+    "generated/named/full/encounters__FAMILIES.json",
+    "generated/named/full/phonecontacts__CONTACTS.json",
+    "generated/named/full/phonecontacts__PHONE.json",
+    "generated/named/full/phonecontacts__SIMS.json",
+    "generated/named/full/socialposts__CHAPTER_DONE_TAGS.json",
+    "generated/named/full/socialposts__CHAPTER_TAGS.json",
+    "generated/named/full/socialposts__EVENTS.json",
+    "generated/named/full/socialposts__MODES.json",
+    "generated/named/full/socialposts__NP_BOOLS.json",
+    "generated/named/full/socialposts__NP_EMPTY.json",
+    "generated/named/full/socialposts__NP_FLOW_DONE.json"
+  ]
+}

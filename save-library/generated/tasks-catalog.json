@@ -1,0 +1,2936 @@
+{
+  "module": "tasks",
+  "consts": {
+    "B_MEDAL": 2293736063,
+    "COUNTER": [
+      "sidetaskscompleted",
+      0
+    ],
+    "FEATURE": "tasks",
+    "FOR_100": 100,
+    "KNOWN_OPTIONAL": {
+      "2184075170": [
+        null,
+        null
+      ],
+      "2203684198": [
+        null,
+        null
+      ],
+      "2220545545": [
+        "Mall Rats",
+        "csc_drt_mall"
+      ],
+      "2267617645": [
+        null,
+        null
+      ],
+      "2268280317": [
+        null,
+        null
+      ],
+      "2299765211": [
+        null,
+        null
+      ],
+      "2306766224": [
+        null,
+        null
+      ],
+      "2341421869": [
+        null,
+        null
+      ],
+      "2344948539": [
+        null,
+        null
+      ],
+      "2358475252": [
+        "Collect your Venturas BLVD Elegy",
+        null
+      ],
+      "2365195637": [
+        "Explore Capri Together",
+        null
+      ],
+      "2366951396": [
+        "The Last Mile: Stormy Weather",
+        null
+      ],
+      "2375585036": [
+        null,
+        null
+      ],
+      "2376093663": [
+        null,
+        null
+      ],
+      "2416703058": [
+        null,
+        null
+      ],
+      "2498201311": [
+        "Twist Wrist, Smash, Grab",
+        "csc_drt_cnvy"
+      ],
+      "2641607919": [
+        "Save for the Future",
+        null
+      ],
+      "2674320499": [
+        null,
+        null
+      ],
+      "2747035673": [
+        "Veteran Hunted",
+        "collehunttut"
+      ],
+      "2883166799": [
+        null,
+        null
+      ],
+      "2911668770": [
+        null,
+        null
+      ],
+      "2976540901": [
+        "Puff Puff Pass",
+        "csc_mlm_wrhs"
+      ],
+      "2997714486": [
+        "Recover Stashed Cocaine",
+        null
+      ],
+      "3116827826": [
+        null,
+        null
+      ],
+      "3246414418": [
+        null,
+        null
+      ],
+      "3272836909": [
+        null,
+        null
+      ],
+      "3327521207": [
+        null,
+        null
+      ],
+      "3332667483": [
+        null,
+        null
+      ],
+      "3349457092": [
+        null,
+        null
+      ],
+      "3428125036": [
+        null,
+        null
+      ],
+      "3441497433": [
+        null,
+        null
+      ],
+      "3472124745": [
+        "Read the Label",
+        null
+      ],
+      "3496612357": [
+        "PEACH!",
+        "csc_mlm_initi"
+      ],
+      "3602265003": [
+        null,
+        null
+      ],
+      "3666944999": [
+        null,
+        null
+      ],
+      "3711743569": [
+        "Go Home and Sleep",
+        null
+      ],
+      "3751967603": [
+        null,
+        null
+      ],
+      "3822122981": [
+        "\u00a1Dale Mamba!",
+        null
+      ],
+      "3883782165": [
+        "If the Clothes Fit",
+        null
+      ],
+      "3922646436": [
+        "Save for the Future",
+        null
+      ],
+      "3999263076": [
+        "The Last Mile: Hostile Takeover",
+        null
+      ],
+      "4044120548": [
+        null,
+        null
+      ],
+      "4112445758": [
+        "Flowers For a Lady",
+        null
+      ],
+      "4128828984": [
+        "Save for the Future",
+        null
+      ],
+      "4152388243": [
+        null,
+        null
+      ],
+      "4266760875": [
+        null,
+        null
+      ],
+      "4288508167": [
+        "It's a Date!",
+        null
+      ],
+      "42966556": [
+        "Brother to Brother",
+        "csc_srs_bybst"
+      ],
+      "63810900": [
+        "Thrillbillies",
+        "mtl_mud"
+      ],
+      "99109875": [
+        null,
+        null
+      ],
+      "131192934": [
+        null,
+        null
+      ],
+      "179027811": [
+        "Bad Driver!",
+        null
+      ],
+      "220150706": [
+        null,
+        null
+      ],
+      "267810088": [
+        null,
+        null
+      ],
+      "391027500": [
+        null,
+        null
+      ],
+      "437464326": [
+        null,
+        null
+      ],
+      "444789645": [
+        null,
+        null
+      ],
+      "464861552": [
+        "Save for the Future",
+        null
+      ],
+      "512894234": [
+        null,
+        null
+      ],
+      "537346715": [
+        "Collect your '55 Vapid Stanier",
+        null
+      ],
+      "554081670": [
+        null,
+        null
+      ],
+      "630255592": [
+        "Collect your Dominator Buggy",
+        null
+      ],
+      "819270633": [
+        "Pick Up Groceries",
+        null
+      ],
+      "855940678": [
+        null,
+        null
+      ],
+      "941248207": [
+        null,
+        null
+      ],
+      "984981878": [
+        null,
+        null
+      ],
+      "1032543556": [
+        "Bumper to Bumper",
+        "csc_srs_ropes"
+      ],
+      "1082339816": [
+        "The Impaler",
+        null
+      ],
+      "1150756286": [
+        null,
+        null
+      ],
+      "1205625866": [
+        "Join a Street Race",
+        null
+      ],
+      "1208693003": [
+        null,
+        null
+      ],
+      "1246575363": [
+        null,
+        null
+      ],
+      "1254353667": [
+        "The Last Mile: Passing the Torch",
+        "com_smglr_rp"
+      ],
+      "1296157183": [
+        "Collect Felipe's Gift",
+        null
+      ],
+      "1355280316": [
+        null,
+        null
+      ],
+      "1428311214": [
+        "Get the Chop",
+        null
+      ],
+      "1459251066": [
+        "That's Where The Money Is...",
+        null
+      ],
+      "1460116910": [
+        null,
+        null
+      ],
+      "1471469590": [
+        null,
+        null
+      ],
+      "1573731539": [
+        "Dre'Quan's Gift",
+        null
+      ],
+      "1578237677": [
+        null,
+        null
+      ],
+      "1578430813": [
+        null,
+        null
+      ],
+      "1593646969": [
+        "Hometown Heroes",
+        "csc_drt_final"
+      ],
+      "1677450144": [
+        null,
+        null
+      ],
+      "1687518954": [
+        "Keepsake",
+        null
+      ],
+      "1699942981": [
+        null,
+        null
+      ],
+      "1718051011": [
+        null,
+        null
+      ],
+      "1813804281": [
+        null,
+        null
+      ],
+      "1867824948": [
+        null,
+        null
+      ],
+      "1923934789": [
+        null,
+        null
+      ],
+      "1961701349": [
+        "The Last Mile: Over and Out",
+        null
+      ],
+      "2006833051": [
+        null,
+        null
+      ],
+      "2025570209": [
+        null,
+        null
+      ],
+      "2035962611": [
+        null,
+        null
+      ],
+      "2045003620": [
+        "Find the Lost Drugs",
+        null
+      ]
+    },
+    "K_AO": "$0xaf556d70",
+    "K_AO_FLAGS": "$0x4b621302",
+    "K_AO_ID": "$0xe30a73b2",
+    "K_AO_STATE": "$0x53261866",
+    "K_FLAGSTATE": "$0xe7c7e525",
+    "K_ID": "$0xea0ddfb4",
+    "K_NAME": "$0xacec22be",
+    "K_RECORDS": "$0x7ed0c5af",
+    "K_STATEFLAGS": "$0x56df0684",
+    "K_TYPE": "$0x56a4ee91",
+    "PCT": [
+      "totalprogressmade",
+      "optionaltasks"
+    ],
+    "PER_TASK": 0.99,
+    "PROFILE_OWNERS": [
+      2735062785,
+      3009629061,
+      2578888412,
+      1532948478,
+      624234076
+    ],
+    "SCRIPT": "$0x24d043f2",
+    "SCRIPT_INNER": "$0x45a134ec",
+    "SEC_AMBIENT": 2253857143,
+    "SEC_COMPLETION": 1385817205,
+    "SEC_DISCOVERY": 2483983693,
+    "SEEN_IN": {
+      "3602265003": "playthrough B (B7as_b, B7b): type-2 record, ambient objective State 3, counted in the counter"
+    },
+    "SIDE_MISSIONS": {
+      "291543095": [
+        "Spin on This",
+        "com_dlr_cook",
+        "Tyrone"
+      ],
+      "3907428098": [
+        "Mansion Thrax",
+        "com_show_ferry",
+        "Randy"
+      ],
+      "1770015613": [
+        "Delivery Day",
+        "com_show_trailer",
+        "Randy"
+      ],
+      "1120009735": [
+        "Dodo, Rise!",
+        "csc_eco_finale",
+        "Dodos Rising"
+      ],
+      "339402319": [
+        "Twin Flames",
+        "csc_eco_frack",
+        "Dodos Rising"
+      ],
+      "3243135242": [
+        "Bring Out the Chimp",
+        "csc_eco_monk",
+        "Dodos Rising"
+      ],
+      "3755993183": [
+        "Sisters of the Sea",
+        "csc_eco_whale",
+        "Dodos Rising"
+      ],
+      "1598744505": [
+        "Climbing the Cellerichain (part 1)",
+        "csc_mlm_dlvr1",
+        "Andy (Cellerica)"
+      ],
+      "1292387124": [
+        "Climbing the Cellerichain (part 2)",
+        "csc_mlm_dlvr2",
+        "Andy (Cellerica)"
+      ],
+      "1616210": [
+        "Climbing the Cellerichain (part 3)",
+        "csc_mlm_dlvr3",
+        "Andy (Cellerica)"
+      ],
+      "450245120": [
+        "See You Again",
+        "csc_srs_meet",
+        "Yago"
+      ],
+      "1168661994": [
+        "The AudaCity",
+        "csc_stu_party",
+        "Papa Audacity"
+      ],
+      "1629627841": [
+        "Catching a Whale",
+        "csc_stu_plane",
+        "Papa Audacity"
+      ],
+      "1361817269": [
+        "Quit Your Job, Sell Your House",
+        "csc_stu_stadm",
+        "Papa Audacity"
+      ],
+      "2328685865": [
+        "Maritime Disputes",
+        "csc_trh_plane",
+        "Kenton (treasure hunting)"
+      ],
+      "2189868520": [
+        "Treasure Hunter - Rivals",
+        "csc_trh_rival",
+        "Kenton (treasure hunting)"
+      ],
+      "2193876038": [
+        "Aerial Application",
+        "css_farmcd",
+        "Kyle"
+      ],
+      "2151145258": [
+        "Hazardous Materials",
+        "css_farmcw",
+        "Kyle"
+      ],
+      "3520469469": [
+        "Buddy...?",
+        "css_farmtr",
+        "Kyle"
+      ],
+      "3412713891": [
+        "Advanced Skunk Apeonomics",
+        "css_mmghh",
+        "Kirk"
+      ],
+      "3426090544": [
+        "Skunk Apeology 101",
+        "css_mmgmp",
+        "Kirk"
+      ],
+      "3572702452": [
+        "The Final Flush",
+        "css_skymr",
+        "Dr. Merle (No Flushers)"
+      ]
+    },
+    "STORY_MISSION_OWNERS": [
+      1287179335,
+      1492884811,
+      3166114512,
+      3966299570,
+      1585827542,
+      923832316,
+      3707331709
+    ],
+    "STORY_TITLES": {
+      "3432781250": "Behind on Payments",
+      "1217418678": "Blood Sweat and Gear",
+      "599754616": "Checking Out",
+      "3852997374": "Coming Home",
+      "3540841646": "Crosstown Traffic",
+      "9749882": "Donnie's Drop",
+      "3937944236": "Donnie's Drop",
+      "984180265": "Down to Earth",
+      "986732076": "Dubious Provenance",
+      "3373139125": "Dubious Provenance",
+      "2940664006": "Fully Catered",
+      "1555553116": "Gear Up",
+      "3527723888": "Just a Scratch",
+      "3834417994": "Just a Scratch",
+      "2563268394": "Prologue",
+      "2502994833": "The End of the Road",
+      "2532942146": "The End of the Road",
+      "2681228133": "The End of the Road",
+      "3149655030": "Tourist Trap",
+      "906665767": "VCIA Takedown"
+    },
+    "THRESHOLD": 102,
+    "TYPES": {
+      "1": "story",
+      "2": "optional",
+      "3": "story and optional"
+    },
+    "WEAK_IDS": "frozenset({1598744505, 1616210, 1292387124})"
+  },
+  "sample_live": {
+    "feature": "tasks",
+    "checklist": {
+      "label": "OPTIONAL TASKS COMPLETED",
+      "value": 267,
+      "of": 100,
+      "shown": 100,
+      "percent": 100.0,
+      "percentExpected": 100.0,
+      "percentConsistent": true,
+      "weight": 6
+    },
+    "counter": {
+      "row": "sidetaskscompleted/story000",
+      "value": 267,
+      "records": 267,
+      "consistent": true
+    },
+    "records": {
+      "story": 102,
+      "optional": 263,
+      "story and optional": 4
+    },
+    "done": [
+      {
+        "id": "8037df2a",
+        "title": "Hazardous Materials",
+        "mission": "css_farmcw",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "822e57a2",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8286bde8",
+        "title": "Treasure Hunter - Rivals",
+        "mission": "csc_trh_rival",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "82fb8c18",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "836a10e6",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "845ad609",
+        "title": "Mall Rats",
+        "mission": "csc_drt_mall",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "8565561c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "86e4d4e8",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8729196d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "873335fd",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "88632bb4",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "88ad3c46",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8913a1db",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "897e7590",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8acced29",
+        "title": "Maritime Disputes",
+        "mission": "csc_trh_plane",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "8b8f432d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "8bc5133b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8c9379f4",
+        "title": "Collect your Venturas BLVD Elegy",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "8d124c2a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8d14cfe4",
+        "title": "The Last Mile: Stormy Weather",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "8d2bbaa3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8d988d0c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8da04fdf",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "8eac8c4d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "8ee40b3d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8f059c6c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "8f5d7f92",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "900bf652",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "9112e319",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "916b0d74",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "91c2cad4",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "92cecf8d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "94e786df",
+        "title": "Twist Wrist, Smash, Grab",
+        "mission": "csc_drt_cnvy",
+        "type": "story and optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "95463fc5",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "9549652c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "99028af8",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "9d73bcef",
+        "title": "Save for the Future",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "9f66e473",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "a1eb7c68",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "a21f22b2",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "a3bc7019",
+        "title": "Veteran Hunted",
+        "mission": "collehunttut",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "a486f097",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "a730a754",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "a840adcc",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "a9ada678",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "a9bedeed",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "ab1b9db3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "ac68011a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "ad8c8a22",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "ae396d9d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "aeb2b8db",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "aeea021d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "b032b1ad",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "b16a68e5",
+        "title": "Puff Puff Pass",
+        "mission": "csc_mlm_wrhs",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "b2ad7e36",
+        "title": "Recover Stashed Cocaine",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "b341c48b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "b3b6405f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "b71da82f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "b83fa23d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "b85c52a4",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "b8ac868a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "b9c704b2",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "ba09494d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "ba85d260",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "bb0ffb33",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "beee5b27",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c1805a52",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c2343101",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c313872d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c638c4cf",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "c655f1b7",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c6a4785b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "c7a4a8c4",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c7f145b7",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c8ba9f48",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c91f1802",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c947d8fb",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "c9b60901",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "caa30a1e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "cb5f0cbb",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "cbc12cb3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "cc05398b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "cc55096c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "cd211559",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "cef46b49",
+        "title": "Read the Label",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "cefc4c5f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "cf994383",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "d06a1205",
+        "title": "PEACH!",
+        "mission": "csc_mlm_initi",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "d0873ca0",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "d1d619dd",
+        "title": "Buddy...?",
+        "mission": "css_farmtr",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "d271b609",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "d313bfa1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "d5836920",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "d5dace3b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "d6626766",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "d6b633ab",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "d6fcdb62",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "d96bef2a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "da49a21c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "da52f942",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "da61120c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "da9123e7",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "daf120c1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "de1eb4e1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "df26986d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "dfa27b73",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "dfdfe85f",
+        "title": "Sisters of the Sea",
+        "mission": "csc_eco_whale",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "e01768b1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e144e151",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e2665bed",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e295b9c3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e33d3464",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e344a48c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e39be3a9",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e3a0dd4c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e3d0f7e5",
+        "title": "\u00a1Dale Mamba!",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "e43aa821",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "e48d057c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e4ef6e2f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e6a95b8d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e6f825a6",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e77dd015",
+        "title": "If the Clothes Fit",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "e7cb8e2f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "e80be548",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "e88f1c14",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "e8e69f02",
+        "title": "Mansion Thrax",
+        "mission": "com_show_ferry",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "e9ced5a4",
+        "title": "Save for the Future",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "ea2ff965",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "ec6ad8fd",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "ee5fe964",
+        "title": "The Last Mile: Hostile Takeover",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "f0399f7a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "f10c61e4",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "f2045e41",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "f2476212",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "f518f032",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "f51ef13e",
+        "title": "Flowers For a Lady",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "f618ee38",
+        "title": "Save for the Future",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "f71397dc",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "f77b801c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "f7806a93",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "fc713ce7",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "ff9d7107",
+        "title": "It's a Date!",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "ffc7f852",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0255e860",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "028f9e1c",
+        "title": "Brother to Brother",
+        "mission": "csc_srs_bybst",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "02905077",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "03254783",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "03cdad54",
+        "title": "Thrillbillies",
+        "mission": "mtl_mud",
+        "type": "story and optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "03e164e7",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "05e84bf3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "07acfa38",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "07d1d866",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "091ae05f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "097c1c6b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "098d243f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0a37f1b9",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0a446cf9",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0aabbf63",
+        "title": "Bad Driver!",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "0ac6ee7f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0ad0eaab",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0ae48390",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0d1f3bb2",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0eefd7ab",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0fec2270",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "0ff67528",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "1138ca67",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "11609837",
+        "title": "Spin on This",
+        "mission": "com_dlr_cook",
+        "type": "story and optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "174e9b2c",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "19a16c3e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "1a132d06",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "1a82f38d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "1b31baae",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "1b32e06f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "1c4349ab",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "1e386bf3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "1e7cf2cd",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "1e92251a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "2007429b",
+        "title": "Collect your '55 Vapid Stanier",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "209c39e5",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "21069d86",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "217ef147",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "2590efe8",
+        "title": "Collect your Dominator Buggy",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "2a08cd77",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "2c636350",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "2de8911e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "2e0fed44",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "2e23d67a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "2e5ff1f3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "2f3e2b40",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "30d513e9",
+        "title": "Pick Up Groceries",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "31263507",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "33049e46",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "33ff3889",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "35d2b794",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "3ab5a176",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "3b109e57",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "3b156235",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "3d8b5d44",
+        "title": "Bumper to Bumper",
+        "mission": "csc_srs_ropes",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "40253df7",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "408331e8",
+        "title": "The Impaler",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "44531107",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "449725be",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "45a85dea",
+        "title": "The AudaCity",
+        "mission": "csc_stu_party",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "45d4c7e1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "4705fc2b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "47dc640a",
+        "title": "Join a Street Race",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "480b310b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "490f4e0d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "4929db58",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "4a4d3b03",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "4ac3eb03",
+        "title": "The Last Mile: Passing the Torch",
+        "mission": "com_smglr_rp",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "4af76bca",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "4c7df6fd",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "4e937275",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "50c7efbc",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "50f6730a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "52c636b8",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5388ced9",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "55224cae",
+        "title": "Get the Chop",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "56b7e1ba",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "56fa677a",
+        "title": "That's Where The Money Is...",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "570aea4d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "57b4d816",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "58ccf915",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "599547a1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5a2b9258",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5a4f945e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5b0fb82f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "5bcc93ee",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5c964afd",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5dcd3cd3",
+        "title": "Dre'Quan's Gift",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "5e11feed",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5e14f15d",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5e20ff85",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "5efd1f79",
+        "title": "Hometown Heroes",
+        "mission": "csc_drt_final",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "5f2ef18a",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "60a1ba5e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "610ac10e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "612225c1",
+        "title": "Catching a Whale",
+        "mission": "csc_stu_plane",
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "64048fc1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "64715a0e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "64957eea",
+        "title": "Keepsake",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "64c2deb8",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "65531245",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "6599a934",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "666760c3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "67ea0c41",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "69804b7d",
+        "title": "Delivery Day",
+        "mission": "com_show_trailer",
+        "type": "story and optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "6f54bf34",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "6fd436c1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "6fe4e474",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "71fc5129",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "72acea45",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "72e6111f",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "73179d99",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "74ed2fe5",
+        "title": "The Last Mile: Over and Out",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "7606c959",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "779dd79b",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "78221f81",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "78acbaf5",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "78bbbfa1",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "795a52f3",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "79e44764",
+        "title": "Find the Lost Drugs",
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "7ad3b9c8",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": false
+      },
+      {
+        "id": "7ae26cea",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "7b152b0e",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      },
+      {
+        "id": "7e622a74",
+        "title": null,
+        "mission": null,
+        "type": "optional",
+        "ambientObjective": true
+      }
+    ],
+    "missing": 0,
+    "threshold": {
+      "shownOf": 100,
+      "fullPercent": 102,
+      "perTask": 0.99,
+      "percentAt": {
+        "100": 99.0,
+        "101": 99.98999786376953,
+        "102": 100.0
+      },
+      "formula": "min(100, f32(f32(f32(n / 100) * 0.99) * 100))",
+      "note": "100 tasks show 100 / 100 but give 99%; 102 give the full 6 points of the 100% figure."
+    },
+    "left": 0,
+    "leftToShow100": 0,
+    "pool": "a few hundred optional tasks (guides: 200-300); any of them count, so the tasks still needed are not specific ones",
+    "knownMissing": [
+      {
+        "id": "83598d66",
+        "title": null,
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": null,
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "8cfa0575",
+        "title": "Explore Capri Together",
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": null,
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "abd9a24f",
+        "title": null,
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": null,
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "dd3cb651",
+        "title": "Go Home and Sleep",
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": null,
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "fe519aab",
+        "title": null,
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": {
+          "state": 0,
+          "flags": 0
+        },
+        "mapFlags": "0x40",
+        "recordedAs": null
+      },
+      {
+        "id": "1bb53970",
+        "title": "Save for the Future",
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": null,
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "381a4ecf",
+        "title": null,
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": {
+          "state": 0,
+          "flags": 0
+        },
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "4d41c9ff",
+        "title": "Collect Felipe's Gift",
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": null,
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "57079dae",
+        "title": null,
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": null,
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "63fbdba0",
+        "title": null,
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": {
+          "state": 0,
+          "flags": 0
+        },
+        "mapFlags": null,
+        "recordedAs": null
+      },
+      {
+        "id": "6c1c74f9",
+        "title": null,
+        "mission": null,
+        "seenIn": "playthrough A of this console",
+        "ambientObjective": {
+          "state": 0,
+          "flags": 0
+        },
+        "mapFlags": null,
+        "recordedAs": null
+      }
+    ],
+    "unidentified": 0,
+    "sideMissions": [
+      {
+        "id": "11609837",
+        "title": "Spin on This",
+        "mission": "com_dlr_cook",
+        "contact": "Tyrone",
+        "grade": "likely",
+        "state": "done (story and optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "e8e69f02",
+        "title": "Mansion Thrax",
+        "mission": "com_show_ferry",
+        "contact": "Randy",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 0,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "69804b7d",
+        "title": "Delivery Day",
+        "mission": "com_show_trailer",
+        "contact": "Randy",
+        "grade": "likely",
+        "state": "done (story and optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "42c1fe07",
+        "title": "Dodo, Rise!",
+        "mission": "csc_eco_finale",
+        "contact": "Dodos Rising",
+        "grade": "likely",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": null
+      },
+      {
+        "id": "143ade4f",
+        "title": "Twin Flames",
+        "mission": "csc_eco_frack",
+        "contact": "Dodos Rising",
+        "grade": "likely",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": null
+      },
+      {
+        "id": "c14e510a",
+        "title": "Bring Out the Chimp",
+        "mission": "csc_eco_monk",
+        "contact": "Dodos Rising",
+        "grade": "likely",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": null
+      },
+      {
+        "id": "dfdfe85f",
+        "title": "Sisters of the Sea",
+        "mission": "csc_eco_whale",
+        "contact": "Dodos Rising",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "5f4ae7b9",
+        "title": "Climbing the Cellerichain (part 1)",
+        "mission": "csc_mlm_dlvr1",
+        "contact": "Andy (Cellerica)",
+        "grade": "weak",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": null
+      },
+      {
+        "id": "4d084334",
+        "title": "Climbing the Cellerichain (part 2)",
+        "mission": "csc_mlm_dlvr2",
+        "contact": "Andy (Cellerica)",
+        "grade": "weak",
+        "state": "not done",
+        "medal": null,
+        "mapFlags": null
+      },
+      {
+        "id": "0018a952",
+        "title": "Climbing the Cellerichain (part 3)",
+        "mission": "csc_mlm_dlvr3",
+        "contact": "Andy (Cellerica)",
+        "grade": "weak",
+        "state": "not done",
+        "medal": null,
+        "mapFlags": null
+      },
+      {
+        "id": "1ad63200",
+        "title": "See You Again",
+        "mission": "csc_srs_meet",
+        "contact": "Yago",
+        "grade": "likely",
+        "state": "not done",
+        "medal": 0,
+        "mapFlags": null
+      },
+      {
+        "id": "45a85dea",
+        "title": "The AudaCity",
+        "mission": "csc_stu_party",
+        "contact": "Papa Audacity",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 1,
+        "mapFlags": "0xc0"
+      },
+      {
+        "id": "612225c1",
+        "title": "Catching a Whale",
+        "mission": "csc_stu_plane",
+        "contact": "Papa Audacity",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "512baeb5",
+        "title": "Quit Your Job, Sell Your House",
+        "mission": "csc_stu_stadm",
+        "contact": "Papa Audacity",
+        "grade": "likely",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": null
+      },
+      {
+        "id": "8acced29",
+        "title": "Maritime Disputes",
+        "mission": "csc_trh_plane",
+        "contact": "Kenton (treasure hunting)",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "8286bde8",
+        "title": "Treasure Hunter - Rivals",
+        "mission": "csc_trh_rival",
+        "contact": "Kenton (treasure hunting)",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "82c3e446",
+        "title": "Aerial Application",
+        "mission": "css_farmcd",
+        "contact": "Kyle",
+        "grade": "likely",
+        "state": "not done",
+        "medal": 0,
+        "mapFlags": "0x40"
+      },
+      {
+        "id": "8037df2a",
+        "title": "Hazardous Materials",
+        "mission": "css_farmcw",
+        "contact": "Kyle",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "d1d619dd",
+        "title": "Buddy...?",
+        "mission": "css_farmtr",
+        "contact": "Kyle",
+        "grade": "likely",
+        "state": "done (optional)",
+        "medal": 1,
+        "mapFlags": "0x80"
+      },
+      {
+        "id": "cb69e1a3",
+        "title": "Advanced Skunk Apeonomics",
+        "mission": "css_mmghh",
+        "contact": "Kirk",
+        "grade": "likely",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": null
+      },
+      {
+        "id": "cc35fe30",
+        "title": "Skunk Apeology 101",
+        "mission": "css_mmgmp",
+        "contact": "Kirk",
+        "grade": "likely",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": "0x40"
+      },
+      {
+        "id": "d4f31cf4",
+        "title": "The Final Flush",
+        "mission": "css_skymr",
+        "contact": "Dr. Merle (No Flushers)",
+        "grade": "likely",
+        "state": "passed (medal 1), no record under this id",
+        "medal": 1,
+        "mapFlags": null
+      }
+    ],
+    "notPassed": [
+      {
+        "id": "5e85ced6",
+        "mission": "air_trstp",
+        "title": "Airport Heist - Training Setup",
+        "strandDone": [],
+        "contact": null,
+        "countsAs": "story mission"
+      },
+      {
+        "id": "fcc50018",
+        "mission": "clb_catch",
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "a9331381",
+        "mission": "clb_setup",
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "9a55e5d9",
+        "mission": "com_add_rival",
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "88230f98",
+        "mission": "com_cubn_intr",
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "17f3bb95",
+        "mission": "com_kmodshp",
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "c06325ae",
+        "mission": "com_up_hcintr",
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "1ad63200",
+        "mission": "csc_srs_meet",
+        "title": "See You Again",
+        "strandDone": [
+          "optional",
+          "optional"
+        ],
+        "contact": "Yago",
+        "countsAs": "optional task (likely: the guides count every side mission)"
+      },
+      {
+        "id": "82c3e446",
+        "mission": "css_farmcd",
+        "title": "Aerial Application",
+        "strandDone": [],
+        "contact": "Kyle",
+        "countsAs": "optional task (likely: the guides count every side mission)"
+      },
+      {
+        "id": "16bd7fc3",
+        "mission": null,
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "b01fe699",
+        "mission": null,
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      },
+      {
+        "id": "e8c384c1",
+        "mission": null,
+        "title": null,
+        "strandDone": [],
+        "contact": null,
+        "countsAs": null
+      }
+    ],
+    "editable": false,
+    "risk": "not offered",
+    "why": [
+      "Unplayed tasks have no record, and most of their ids are not in the save: tasks are recorded only once done.",
+      "Recording a task that was not played leaves its own state behind (the ambient objective is still offered, mission flow and rewards are not given).",
+      "The game resets sidetaskscompleted to the number of records when the next task completes, so a counter-only edit would not last."
+    ],
+    "notes": [
+      "The screen reads sidetaskscompleted; the percentage (0.99 per task, capped at 100) is rebuilt from it when the game saves.",
+      "left: tasks still needed for the full 6 points (102 in all); leftToShow100 (= missing): for the line to read 100 / 100. Any optional tasks count.",
+      "knownMissing: tasks recorded as optional in another save of this console but not done here.",
+      "sideMissions: side missions whose content id is known before they are played (likely).",
+      "notPassed: missions with stats rows that were never passed; countsAs says what the guides make of them. strandDone gives the types of the missions already done in the same strand."
+    ]
+  }
+}

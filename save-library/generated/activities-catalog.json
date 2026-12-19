@@ -1,0 +1,34 @@
+{
+  "module": "activities",
+  "feature": "activities",
+  "consts": {
+    "CHARACTERS": {
+      "count": 2
+    },
+    "FEATURE": "activities",
+    "MIRRORED": {
+      "count": 2
+    },
+    "PCT": {
+      "count": 2
+    },
+    "SPOTS": {
+      "count": 18
+    },
+    "SPOT_BASE": "a74bee3d",
+    "ST": "5b5eeffe",
+    "TOTAL": "totalmeditations",
+    "UNIQUE": {
+      "count": 2
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "meditation",
+    "checklist",
+    "overall",
+    "possible",
+    "risk",
+    "notes"
+  ]
+}

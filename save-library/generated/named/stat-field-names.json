@@ -1,0 +1,2049 @@
+{
+  "source": "engine/statnames.py BASE_NAMES",
+  "note": "Child field names on a stat hash: found, completionstate, fastesttime, and the rest.",
+  "count": 340,
+  "named": 340,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "0076aebf",
+      "internal": "knockouts",
+      "label": "knockouts",
+      "grade": "named"
+    },
+    {
+      "hash": "0213173c",
+      "internal": "numused",
+      "label": "numused",
+      "grade": "named"
+    },
+    {
+      "hash": "03708456",
+      "internal": "uniqueequipmentacquired",
+      "label": "uniqueequipmentacquired",
+      "grade": "named"
+    },
+    {
+      "hash": "03b84cfa",
+      "internal": "discoverablesfound",
+      "label": "discoverablesfound",
+      "grade": "named"
+    },
+    {
+      "hash": "051410db",
+      "internal": "biggestcaughtid",
+      "label": "biggestcaughtid",
+      "grade": "named"
+    },
+    {
+      "hash": "055577d5",
+      "internal": "lifetimemoneyrecovered",
+      "label": "lifetimemoneyrecovered",
+      "grade": "named"
+    },
+    {
+      "hash": "0583da02",
+      "internal": "furthestkill",
+      "label": "furthestkill",
+      "grade": "named"
+    },
+    {
+      "hash": "05a6c39d",
+      "internal": "purchased",
+      "label": "purchased",
+      "grade": "named"
+    },
+    {
+      "hash": "06907d0c",
+      "internal": "robbedvaultsunique",
+      "label": "robbedvaultsunique",
+      "grade": "named"
+    },
+    {
+      "hash": "077da106",
+      "internal": "explosivedamagehits",
+      "label": "explosivedamagehits",
+      "grade": "named"
+    },
+    {
+      "hash": "07ad549e",
+      "internal": "gamesstarted",
+      "label": "gamesstarted",
+      "grade": "named"
+    },
+    {
+      "hash": "08027dc6",
+      "internal": "numpositivetemperamentevents",
+      "label": "numpositivetemperamentevents",
+      "grade": "named"
+    },
+    {
+      "hash": "09198816",
+      "internal": "brokefourthwall",
+      "label": "brokefourthwall",
+      "grade": "named"
+    },
+    {
+      "hash": "0921ad3c",
+      "internal": "numpartneractivities",
+      "label": "numpartneractivities",
+      "grade": "named"
+    },
+    {
+      "hash": "095d24e4",
+      "internal": "owneddrivedistance",
+      "label": "owneddrivedistance",
+      "grade": "named"
+    },
+    {
+      "hash": "0a5c48b6",
+      "internal": "numworkoutscompleted",
+      "label": "numworkoutscompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "0b2d2f78",
+      "internal": "corecardsunlocked",
+      "label": "corecardsunlocked",
+      "grade": "named"
+    },
+    {
+      "hash": "0d80c549",
+      "internal": "notebookpagediscovered",
+      "label": "notebookpagediscovered",
+      "grade": "named"
+    },
+    {
+      "hash": "0ecb9857",
+      "internal": "stagescompleted",
+      "label": "stagescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "0ef7b377",
+      "internal": "uniquephotographed",
+      "label": "uniquephotographed",
+      "grade": "named"
+    },
+    {
+      "hash": "0f4a0603",
+      "internal": "discoveredmapregion",
+      "label": "discoveredmapregion",
+      "grade": "named"
+    },
+    {
+      "hash": "0f678e23",
+      "internal": "time",
+      "label": "time",
+      "grade": "named"
+    },
+    {
+      "hash": "10b73976",
+      "internal": "challengesunlocked",
+      "label": "challengesunlocked",
+      "grade": "named"
+    },
+    {
+      "hash": "10d74e3f",
+      "internal": "photographed",
+      "label": "photographed",
+      "grade": "named"
+    },
+    {
+      "hash": "1235c045",
+      "internal": "firstplacereached",
+      "label": "firstplacereached",
+      "grade": "named"
+    },
+    {
+      "hash": "1415a172",
+      "internal": "mostrolls",
+      "label": "mostrolls",
+      "grade": "named"
+    },
+    {
+      "hash": "14f8e067",
+      "internal": "puzzlesolved",
+      "label": "puzzlesolved",
+      "grade": "named"
+    },
+    {
+      "hash": "151386ec",
+      "internal": "hitspeds",
+      "label": "hitspeds",
+      "grade": "named"
+    },
+    {
+      "hash": "166bbb86",
+      "internal": "numworkouts",
+      "label": "numworkouts",
+      "grade": "named"
+    },
+    {
+      "hash": "17ae107f",
+      "internal": "numtimesused",
+      "label": "numtimesused",
+      "grade": "named"
+    },
+    {
+      "hash": "18a68431",
+      "internal": "stolen",
+      "label": "stolen",
+      "grade": "named"
+    },
+    {
+      "hash": "18de1a0f",
+      "internal": "favoritetime",
+      "label": "favoritetime",
+      "grade": "named"
+    },
+    {
+      "hash": "19759604",
+      "internal": "unlocked",
+      "label": "unlocked",
+      "grade": "named"
+    },
+    {
+      "hash": "19b3058b",
+      "internal": "lastconsumed",
+      "label": "lastconsumed",
+      "grade": "named"
+    },
+    {
+      "hash": "1a10279d",
+      "internal": "coursecompleted",
+      "label": "coursecompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "1ac5ed92",
+      "internal": "lifetimemoneylost",
+      "label": "lifetimemoneylost",
+      "grade": "named"
+    },
+    {
+      "hash": "1b53d367",
+      "internal": "numnegativetemperamentevents",
+      "label": "numnegativetemperamentevents",
+      "grade": "named"
+    },
+    {
+      "hash": "1bddb906",
+      "internal": "averagespeed",
+      "label": "averagespeed",
+      "grade": "named"
+    },
+    {
+      "hash": "1d053f1f",
+      "internal": "firstpersoncamtimems",
+      "label": "firstpersoncamtimems",
+      "grade": "named"
+    },
+    {
+      "hash": "1e0053aa",
+      "internal": "creditseen",
+      "label": "creditseen",
+      "grade": "named"
+    },
+    {
+      "hash": "1f53c8ef",
+      "internal": "damagereceived",
+      "label": "damagereceived",
+      "grade": "named"
+    },
+    {
+      "hash": "1f82b353",
+      "internal": "completestagewith100percentaccuracy",
+      "label": "completestagewith100percentaccuracy",
+      "grade": "named"
+    },
+    {
+      "hash": "2223a326",
+      "internal": "screenheight",
+      "label": "screenheight",
+      "grade": "named"
+    },
+    {
+      "hash": "2315af12",
+      "internal": "distdriving",
+      "label": "distdriving",
+      "grade": "named"
+    },
+    {
+      "hash": "232260d0",
+      "internal": "gameswon",
+      "label": "gameswon",
+      "grade": "named"
+    },
+    {
+      "hash": "2387f7c1",
+      "internal": "shotscombat",
+      "label": "shotscombat",
+      "grade": "named"
+    },
+    {
+      "hash": "23ef963e",
+      "internal": "repickedup",
+      "label": "repickedup",
+      "grade": "named"
+    },
+    {
+      "hash": "2494118a",
+      "internal": "sidetaskscompleted",
+      "label": "sidetaskscompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "24b5dd5e",
+      "internal": "longestplayingtimems",
+      "label": "longestplayingtimems",
+      "grade": "named"
+    },
+    {
+      "hash": "24f4b38d",
+      "internal": "stolenvehiclesbymethod",
+      "label": "stolenvehiclesbymethod",
+      "grade": "named"
+    },
+    {
+      "hash": "24fee321",
+      "internal": "pat",
+      "label": "pat",
+      "grade": "named"
+    },
+    {
+      "hash": "25515669",
+      "internal": "hitsmission",
+      "label": "hitsmission",
+      "grade": "named"
+    },
+    {
+      "hash": "257db572",
+      "internal": "diedinmission",
+      "label": "diedinmission",
+      "grade": "named"
+    },
+    {
+      "hash": "25bbb486",
+      "internal": "spendvehiclemods",
+      "label": "spendvehiclemods",
+      "grade": "named"
+    },
+    {
+      "hash": "278c5cfb",
+      "internal": "stuntscompleted",
+      "label": "stuntscompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "27b68360",
+      "internal": "completeinonelifenooptionaltuc",
+      "label": "completeinonelifenooptionaltuc",
+      "grade": "named"
+    },
+    {
+      "hash": "27f23e0f",
+      "internal": "shootingrangesilvermedals",
+      "label": "shootingrangesilvermedals",
+      "grade": "named"
+    },
+    {
+      "hash": "28c2ae44",
+      "internal": "bestscore",
+      "label": "bestscore",
+      "grade": "named"
+    },
+    {
+      "hash": "2946182e",
+      "internal": "screenwidth",
+      "label": "screenwidth",
+      "grade": "named"
+    },
+    {
+      "hash": "294bde17",
+      "internal": "robbedtills",
+      "label": "robbedtills",
+      "grade": "named"
+    },
+    {
+      "hash": "2984a514",
+      "internal": "raceswon",
+      "label": "raceswon",
+      "grade": "named"
+    },
+    {
+      "hash": "29bf0dee",
+      "internal": "currentlevel",
+      "label": "currentlevel",
+      "grade": "named"
+    },
+    {
+      "hash": "2a038a8b",
+      "internal": "hotwired",
+      "label": "hotwired",
+      "grade": "named"
+    },
+    {
+      "hash": "2afc18c0",
+      "internal": "partimecompleted",
+      "label": "partimecompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "2b48c234",
+      "internal": "lastdrivendate",
+      "label": "lastdrivendate",
+      "grade": "named"
+    },
+    {
+      "hash": "2b5d6907",
+      "internal": "timeused",
+      "label": "timeused",
+      "grade": "named"
+    },
+    {
+      "hash": "2bacc26b",
+      "internal": "heldduration",
+      "label": "heldduration",
+      "grade": "named"
+    },
+    {
+      "hash": "2bd4360b",
+      "internal": "numownedpurchased",
+      "label": "numownedpurchased",
+      "grade": "named"
+    },
+    {
+      "hash": "2be39f79",
+      "internal": "cosmetics",
+      "label": "cosmetics",
+      "grade": "named"
+    },
+    {
+      "hash": "2becc89c",
+      "internal": "gymmembershipowned",
+      "label": "gymmembershipowned",
+      "grade": "named"
+    },
+    {
+      "hash": "2c56ce8d",
+      "internal": "gameswithpartner",
+      "label": "gameswithpartner",
+      "grade": "named"
+    },
+    {
+      "hash": "2c89e9c5",
+      "internal": "numcompleted",
+      "label": "numcompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "2ca26a52",
+      "internal": "stolenvehicletype",
+      "label": "stolenvehicletype",
+      "grade": "named"
+    },
+    {
+      "hash": "2dba991c",
+      "internal": "uniqueracescompleted",
+      "label": "uniqueracescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "2e2b4701",
+      "internal": "huntinganimalssold",
+      "label": "huntinganimalssold",
+      "grade": "named"
+    },
+    {
+      "hash": "31c0cec0",
+      "internal": "totaldamage",
+      "label": "totaldamage",
+      "grade": "named"
+    },
+    {
+      "hash": "348d8fa4",
+      "internal": "numpurchased",
+      "label": "numpurchased",
+      "grade": "named"
+    },
+    {
+      "hash": "3568f5fe",
+      "internal": "shootingrangegoldmedals",
+      "label": "shootingrangegoldmedals",
+      "grade": "named"
+    },
+    {
+      "hash": "35818f7b",
+      "internal": "completestagedespitekillingalldoes",
+      "label": "completestagedespitekillingalldoes",
+      "grade": "named"
+    },
+    {
+      "hash": "358351b9",
+      "internal": "numconsumed",
+      "label": "numconsumed",
+      "grade": "named"
+    },
+    {
+      "hash": "362e5b2f",
+      "internal": "completed",
+      "label": "completed",
+      "grade": "named"
+    },
+    {
+      "hash": "39e665be",
+      "internal": "uniqueencounters",
+      "label": "uniqueencounters",
+      "grade": "named"
+    },
+    {
+      "hash": "3a59f353",
+      "internal": "challengecompletedbits",
+      "label": "challengecompletedbits",
+      "grade": "named"
+    },
+    {
+      "hash": "3a9437fc",
+      "internal": "fenced",
+      "label": "fenced",
+      "grade": "named"
+    },
+    {
+      "hash": "3bf7aa25",
+      "internal": "scold",
+      "label": "scold",
+      "grade": "named"
+    },
+    {
+      "hash": "3cc7fbb1",
+      "internal": "robbed",
+      "label": "robbed",
+      "grade": "named"
+    },
+    {
+      "hash": "3d2e9e77",
+      "internal": "numrampages",
+      "label": "numrampages",
+      "grade": "named"
+    },
+    {
+      "hash": "3d76f5fa",
+      "internal": "manualsaved",
+      "label": "manualsaved",
+      "grade": "named"
+    },
+    {
+      "hash": "3e05e88b",
+      "internal": "spendweaponmods",
+      "label": "spendweaponmods",
+      "grade": "named"
+    },
+    {
+      "hash": "3e766b34",
+      "internal": "attemptedholdups",
+      "label": "attemptedholdups",
+      "grade": "named"
+    },
+    {
+      "hash": "403de8e8",
+      "internal": "survivedfreefalls",
+      "label": "survivedfreefalls",
+      "grade": "named"
+    },
+    {
+      "hash": "40af8eca",
+      "internal": "numarcadegametypesstarted",
+      "label": "numarcadegametypesstarted",
+      "grade": "named"
+    },
+    {
+      "hash": "41f14d28",
+      "internal": "hoopscored",
+      "label": "hoopscored",
+      "grade": "named"
+    },
+    {
+      "hash": "42528a8e",
+      "internal": "timesscored",
+      "label": "timesscored",
+      "grade": "named"
+    },
+    {
+      "hash": "42c73302",
+      "internal": "stagecompletewithhighestgrade",
+      "label": "stagecompletewithhighestgrade",
+      "grade": "named"
+    },
+    {
+      "hash": "42cf676b",
+      "internal": "timeincombat",
+      "label": "timeincombat",
+      "grade": "named"
+    },
+    {
+      "hash": "44c9b543",
+      "internal": "uniquestuntscompleted",
+      "label": "uniquestuntscompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "44e36b1d",
+      "internal": "shootingrangechallengesunlocked",
+      "label": "shootingrangechallengesunlocked",
+      "grade": "named"
+    },
+    {
+      "hash": "46a44d9d",
+      "internal": "numitemsrecovered",
+      "label": "numitemsrecovered",
+      "grade": "named"
+    },
+    {
+      "hash": "4771a1ee",
+      "internal": "timeinwantedlevel",
+      "label": "timeinwantedlevel",
+      "grade": "named"
+    },
+    {
+      "hash": "48757301",
+      "internal": "damagedealt",
+      "label": "damagedealt",
+      "grade": "named"
+    },
+    {
+      "hash": "4c54d4c8",
+      "internal": "lifetimeheatareaduration",
+      "label": "lifetimeheatareaduration",
+      "grade": "named"
+    },
+    {
+      "hash": "4e653980",
+      "internal": "raceslost",
+      "label": "raceslost",
+      "grade": "named"
+    },
+    {
+      "hash": "4f49a400",
+      "internal": "drawbridgejump",
+      "label": "drawbridgejump",
+      "grade": "named"
+    },
+    {
+      "hash": "50cc08d9",
+      "internal": "timesreloaded",
+      "label": "timesreloaded",
+      "grade": "named"
+    },
+    {
+      "hash": "51871bc9",
+      "internal": "totaltime",
+      "label": "totaltime",
+      "grade": "named"
+    },
+    {
+      "hash": "523f038c",
+      "internal": "numgoldmedals",
+      "label": "numgoldmedals",
+      "grade": "named"
+    },
+    {
+      "hash": "526c347a",
+      "internal": "mostspinsinonejump",
+      "label": "mostspinsinonejump",
+      "grade": "named"
+    },
+    {
+      "hash": "52927b07",
+      "internal": "gamescompleted",
+      "label": "gamescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "52bc41fa",
+      "internal": "headshots",
+      "label": "headshots",
+      "grade": "named"
+    },
+    {
+      "hash": "52e54a72",
+      "internal": "cabinetswithtopscore",
+      "label": "cabinetswithtopscore",
+      "grade": "named"
+    },
+    {
+      "hash": "55060a7a",
+      "internal": "longestdist",
+      "label": "longestdist",
+      "grade": "named"
+    },
+    {
+      "hash": "5534050d",
+      "internal": "destroyed",
+      "label": "destroyed",
+      "grade": "named"
+    },
+    {
+      "hash": "555be214",
+      "internal": "robbedsafes",
+      "label": "robbedsafes",
+      "grade": "named"
+    },
+    {
+      "hash": "561cf308",
+      "internal": "stagescompletedwithhighestgrade",
+      "label": "stagescompletedwithhighestgrade",
+      "grade": "named"
+    },
+    {
+      "hash": "570a5bd9",
+      "internal": "stolendriveduration",
+      "label": "stolendriveduration",
+      "grade": "named"
+    },
+    {
+      "hash": "5762a638",
+      "internal": "favoritekills",
+      "label": "favoritekills",
+      "grade": "named"
+    },
+    {
+      "hash": "57ad27a5",
+      "internal": "holesinone",
+      "label": "holesinone",
+      "grade": "named"
+    },
+    {
+      "hash": "57e18f3a",
+      "internal": "numarcadegametypescompleted",
+      "label": "numarcadegametypescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "58418031",
+      "internal": "vehiclesimpounded",
+      "label": "vehiclesimpounded",
+      "grade": "named"
+    },
+    {
+      "hash": "5a13ac35",
+      "internal": "attempts",
+      "label": "attempts",
+      "grade": "named"
+    },
+    {
+      "hash": "5c287245",
+      "internal": "distpass",
+      "label": "distpass",
+      "grade": "named"
+    },
+    {
+      "hash": "5c2df7d1",
+      "internal": "uniquechallengescompleted",
+      "label": "uniquechallengescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "5c9db8d7",
+      "internal": "gympersonalbest",
+      "label": "gympersonalbest",
+      "grade": "named"
+    },
+    {
+      "hash": "5cc85cb8",
+      "internal": "gymequipmentused",
+      "label": "gymequipmentused",
+      "grade": "named"
+    },
+    {
+      "hash": "5e5558db",
+      "internal": "timeinwater",
+      "label": "timeinwater",
+      "grade": "named"
+    },
+    {
+      "hash": "5ebb4b3c",
+      "internal": "paynsprayed",
+      "label": "paynsprayed",
+      "grade": "named"
+    },
+    {
+      "hash": "5ed90554",
+      "internal": "successfulhits",
+      "label": "successfulhits",
+      "grade": "named"
+    },
+    {
+      "hash": "5f1c67fb",
+      "internal": "challengecompleted",
+      "label": "challengecompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "5f3b331d",
+      "internal": "stagecompleted",
+      "label": "stagecompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "5f717f1a",
+      "internal": "shootingrangelocationsunlocked",
+      "label": "shootingrangelocationsunlocked",
+      "grade": "named"
+    },
+    {
+      "hash": "5fd486e5",
+      "internal": "hoopfound",
+      "label": "hoopfound",
+      "grade": "named"
+    },
+    {
+      "hash": "60d17e5d",
+      "internal": "evadedwantedlevel",
+      "label": "evadedwantedlevel",
+      "grade": "named"
+    },
+    {
+      "hash": "60fbb0e3",
+      "internal": "timeincarjacked",
+      "label": "timeincarjacked",
+      "grade": "named"
+    },
+    {
+      "hash": "61f97681",
+      "internal": "nummessagesinabottlefound",
+      "label": "nummessagesinabottlefound",
+      "grade": "named"
+    },
+    {
+      "hash": "623eb74a",
+      "internal": "totalearnings",
+      "label": "totalearnings",
+      "grade": "named"
+    },
+    {
+      "hash": "62f052c0",
+      "internal": "selfdamagereceived",
+      "label": "selfdamagereceived",
+      "grade": "named"
+    },
+    {
+      "hash": "63090322",
+      "internal": "longestsurvivedfreefall",
+      "label": "longestsurvivedfreefall",
+      "grade": "named"
+    },
+    {
+      "hash": "6464101c",
+      "internal": "heatcleared",
+      "label": "heatcleared",
+      "grade": "named"
+    },
+    {
+      "hash": "647a7788",
+      "internal": "cashwon",
+      "label": "cashwon",
+      "grade": "named"
+    },
+    {
+      "hash": "656f82ea",
+      "internal": "stuntsfailed",
+      "label": "stuntsfailed",
+      "grade": "named"
+    },
+    {
+      "hash": "66593d26",
+      "internal": "found",
+      "label": "found",
+      "grade": "named"
+    },
+    {
+      "hash": "66c83505",
+      "internal": "ganglocationscleared",
+      "label": "ganglocationscleared",
+      "grade": "named"
+    },
+    {
+      "hash": "66d53921",
+      "internal": "lifetimeheatduration",
+      "label": "lifetimeheatduration",
+      "grade": "named"
+    },
+    {
+      "hash": "679f192c",
+      "internal": "litonfire",
+      "label": "litonfire",
+      "grade": "named"
+    },
+    {
+      "hash": "685d701a",
+      "internal": "farthestdist",
+      "label": "farthestdist",
+      "grade": "named"
+    },
+    {
+      "hash": "68cd5281",
+      "internal": "numitemslost",
+      "label": "numitemslost",
+      "grade": "named"
+    },
+    {
+      "hash": "692ff164",
+      "internal": "totallost",
+      "label": "totallost",
+      "grade": "named"
+    },
+    {
+      "hash": "699a156c",
+      "internal": "favoriteheldduration",
+      "label": "favoriteheldduration",
+      "grade": "named"
+    },
+    {
+      "hash": "69eea188",
+      "internal": "caloriesconsumed",
+      "label": "caloriesconsumed",
+      "grade": "named"
+    },
+    {
+      "hash": "6a2101ee",
+      "internal": "numlevelups",
+      "label": "numlevelups",
+      "grade": "named"
+    },
+    {
+      "hash": "6a3259ea",
+      "internal": "completewithoutfailingpuzzle",
+      "label": "completewithoutfailingpuzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "6a749120",
+      "internal": "explosivedamageshots",
+      "label": "explosivedamageshots",
+      "grade": "named"
+    },
+    {
+      "hash": "6b8c17a2",
+      "internal": "uniquecaught",
+      "label": "uniquecaught",
+      "grade": "named"
+    },
+    {
+      "hash": "6bad79f2",
+      "internal": "feed",
+      "label": "feed",
+      "grade": "named"
+    },
+    {
+      "hash": "6bb7be88",
+      "internal": "gameswithinpar",
+      "label": "gameswithinpar",
+      "grade": "named"
+    },
+    {
+      "hash": "6c7628d0",
+      "internal": "bestcompletiontime",
+      "label": "bestcompletiontime",
+      "grade": "named"
+    },
+    {
+      "hash": "6cd9e9f2",
+      "internal": "moneyownednowpocket",
+      "label": "moneyownednowpocket",
+      "grade": "named"
+    },
+    {
+      "hash": "6d78e0a1",
+      "internal": "gymused",
+      "label": "gymused",
+      "grade": "named"
+    },
+    {
+      "hash": "6df10691",
+      "internal": "uniqueracesplayed",
+      "label": "uniqueracesplayed",
+      "grade": "named"
+    },
+    {
+      "hash": "6f7f6305",
+      "internal": "numtimescompleted",
+      "label": "numtimescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "6fb7dc51",
+      "internal": "timescompleted",
+      "label": "timescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "7023075a",
+      "internal": "weaponswitches",
+      "label": "weaponswitches",
+      "grade": "named"
+    },
+    {
+      "hash": "702d5a0c",
+      "internal": "lastmissionname",
+      "label": "lastmissionname",
+      "grade": "named"
+    },
+    {
+      "hash": "70e5cd16",
+      "internal": "favoritelabel",
+      "label": "favoritelabel",
+      "grade": "named"
+    },
+    {
+      "hash": "712fecd6",
+      "internal": "totaldist",
+      "label": "totaldist",
+      "grade": "named"
+    },
+    {
+      "hash": "725ce4e1",
+      "internal": "numfound",
+      "label": "numfound",
+      "grade": "named"
+    },
+    {
+      "hash": "74c692bb",
+      "internal": "hitsreceived",
+      "label": "hitsreceived",
+      "grade": "named"
+    },
+    {
+      "hash": "75e82aea",
+      "internal": "totalmeditations",
+      "label": "totalmeditations",
+      "grade": "named"
+    },
+    {
+      "hash": "76e7fda9",
+      "internal": "uniqueitemsfound",
+      "label": "uniqueitemsfound",
+      "grade": "named"
+    },
+    {
+      "hash": "76ec53b8",
+      "internal": "moneyownednowsavings",
+      "label": "moneyownednowsavings",
+      "grade": "named"
+    },
+    {
+      "hash": "77c40f64",
+      "internal": "ownednow",
+      "label": "ownednow",
+      "grade": "named"
+    },
+    {
+      "hash": "787d7bee",
+      "internal": "specialabilitydeactivenum",
+      "label": "specialabilitydeactivenum",
+      "grade": "named"
+    },
+    {
+      "hash": "793dfa4a",
+      "internal": "racesplayed",
+      "label": "racesplayed",
+      "grade": "named"
+    },
+    {
+      "hash": "79f58149",
+      "internal": "robbedlockboxes",
+      "label": "robbedlockboxes",
+      "grade": "named"
+    },
+    {
+      "hash": "7aee1fa5",
+      "internal": "bankvaultrobbed",
+      "label": "bankvaultrobbed",
+      "grade": "named"
+    },
+    {
+      "hash": "7afe7032",
+      "internal": "studied",
+      "label": "studied",
+      "grade": "named"
+    },
+    {
+      "hash": "7b383fb1",
+      "internal": "chronoscollected",
+      "label": "chronoscollected",
+      "grade": "named"
+    },
+    {
+      "hash": "7b4b28be",
+      "internal": "bankmoneymax",
+      "label": "bankmoneymax",
+      "grade": "named"
+    },
+    {
+      "hash": "7b9f9321",
+      "internal": "ganglocationcleared",
+      "label": "ganglocationcleared",
+      "grade": "named"
+    },
+    {
+      "hash": "7d03fcf4",
+      "internal": "shadowcreaturesighting",
+      "label": "shadowcreaturesighting",
+      "grade": "named"
+    },
+    {
+      "hash": "7d58eafe",
+      "internal": "gameslost",
+      "label": "gameslost",
+      "grade": "named"
+    },
+    {
+      "hash": "802e8e07",
+      "internal": "robbedcashvalue",
+      "label": "robbedcashvalue",
+      "grade": "named"
+    },
+    {
+      "hash": "81ec0283",
+      "internal": "fullchallengecompleted",
+      "label": "fullchallengecompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "8239ea99",
+      "internal": "mostflipsinonejump",
+      "label": "mostflipsinonejump",
+      "grade": "named"
+    },
+    {
+      "hash": "8278f5c3",
+      "internal": "cratesdiscovered",
+      "label": "cratesdiscovered",
+      "grade": "named"
+    },
+    {
+      "hash": "8366e723",
+      "internal": "meleecounters",
+      "label": "meleecounters",
+      "grade": "named"
+    },
+    {
+      "hash": "84362ca7",
+      "internal": "longestsurvivedfreefallfromejection",
+      "label": "longestsurvivedfreefallfromejection",
+      "grade": "named"
+    },
+    {
+      "hash": "845acae3",
+      "internal": "numcollected",
+      "label": "numcollected",
+      "grade": "named"
+    },
+    {
+      "hash": "84bc7e6c",
+      "internal": "huntingmostsoldanimalspecies",
+      "label": "huntingmostsoldanimalspecies",
+      "grade": "named"
+    },
+    {
+      "hash": "84c98ecb",
+      "internal": "owneddestroyed",
+      "label": "owneddestroyed",
+      "grade": "named"
+    },
+    {
+      "hash": "85715126",
+      "internal": "totalcaught",
+      "label": "totalcaught",
+      "grade": "named"
+    },
+    {
+      "hash": "86022ec8",
+      "internal": "driveduration",
+      "label": "driveduration",
+      "grade": "named"
+    },
+    {
+      "hash": "86c74bd6",
+      "internal": "timescheated",
+      "label": "timescheated",
+      "grade": "named"
+    },
+    {
+      "hash": "875b5e28",
+      "internal": "favoriteid",
+      "label": "favoriteid",
+      "grade": "named"
+    },
+    {
+      "hash": "87f41b44",
+      "internal": "points",
+      "label": "points",
+      "grade": "named"
+    },
+    {
+      "hash": "889ddb3d",
+      "internal": "averageaccuracy",
+      "label": "averageaccuracy",
+      "grade": "named"
+    },
+    {
+      "hash": "88b7a27f",
+      "internal": "highestmedal",
+      "label": "highestmedal",
+      "grade": "named"
+    },
+    {
+      "hash": "891b81ed",
+      "internal": "robbedtillsunique",
+      "label": "robbedtillsunique",
+      "grade": "named"
+    },
+    {
+      "hash": "89230bdc",
+      "internal": "exitedvehicles",
+      "label": "exitedvehicles",
+      "grade": "named"
+    },
+    {
+      "hash": "8939ab04",
+      "internal": "recognitionlost",
+      "label": "recognitionlost",
+      "grade": "named"
+    },
+    {
+      "hash": "89ed7597",
+      "internal": "timetraveling",
+      "label": "timetraveling",
+      "grade": "named"
+    },
+    {
+      "hash": "8a04ad88",
+      "internal": "besttime",
+      "label": "besttime",
+      "grade": "named"
+    },
+    {
+      "hash": "8b09c198",
+      "internal": "robbedcabinets",
+      "label": "robbedcabinets",
+      "grade": "named"
+    },
+    {
+      "hash": "8b6a3776",
+      "internal": "reachdatavaultandreturntoslums",
+      "label": "reachdatavaultandreturntoslums",
+      "grade": "named"
+    },
+    {
+      "hash": "8c509200",
+      "internal": "windowsbroken",
+      "label": "windowsbroken",
+      "grade": "named"
+    },
+    {
+      "hash": "8c7af024",
+      "internal": "nearmisses",
+      "label": "nearmisses",
+      "grade": "named"
+    },
+    {
+      "hash": "8cca7ddb",
+      "internal": "ownedpurchased",
+      "label": "ownedpurchased",
+      "grade": "named"
+    },
+    {
+      "hash": "8f831c79",
+      "internal": "timesentered",
+      "label": "timesentered",
+      "grade": "named"
+    },
+    {
+      "hash": "8f8b4b2d",
+      "internal": "streakbest",
+      "label": "streakbest",
+      "grade": "named"
+    },
+    {
+      "hash": "90739940",
+      "internal": "totalplayinggametimesec",
+      "label": "totalplayinggametimesec",
+      "grade": "named"
+    },
+    {
+      "hash": "9164bfef",
+      "internal": "completionstate",
+      "label": "completionstate",
+      "grade": "named"
+    },
+    {
+      "hash": "91f9a755",
+      "internal": "busted",
+      "label": "busted",
+      "grade": "named"
+    },
+    {
+      "hash": "92ddc340",
+      "internal": "timeaimingdownsights",
+      "label": "timeaimingdownsights",
+      "grade": "named"
+    },
+    {
+      "hash": "93df68c5",
+      "internal": "mostfavoritestation",
+      "label": "mostfavoritestation",
+      "grade": "named"
+    },
+    {
+      "hash": "952dd64d",
+      "internal": "obsidiancardsunlocked",
+      "label": "obsidiancardsunlocked",
+      "grade": "named"
+    },
+    {
+      "hash": "953e94d3",
+      "internal": "mostheightgained",
+      "label": "mostheightgained",
+      "grade": "named"
+    },
+    {
+      "hash": "95e6fabe",
+      "internal": "zonecompleted",
+      "label": "zonecompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "9752184e",
+      "internal": "kills",
+      "label": "kills",
+      "grade": "named"
+    },
+    {
+      "hash": "9859ee21",
+      "internal": "timespentinslow",
+      "label": "timespentinslow",
+      "grade": "named"
+    },
+    {
+      "hash": "993c7b64",
+      "internal": "incapacitations",
+      "label": "incapacitations",
+      "grade": "named"
+    },
+    {
+      "hash": "99a5dc9c",
+      "internal": "stolendrivedistance",
+      "label": "stolendrivedistance",
+      "grade": "named"
+    },
+    {
+      "hash": "9a32aa0a",
+      "internal": "uniquehits",
+      "label": "uniquehits",
+      "grade": "named"
+    },
+    {
+      "hash": "9a78dc10",
+      "internal": "timepass",
+      "label": "timepass",
+      "grade": "named"
+    },
+    {
+      "hash": "9abc6075",
+      "internal": "mostflips",
+      "label": "mostflips",
+      "grade": "named"
+    },
+    {
+      "hash": "9afe26cc",
+      "internal": "kitscollected",
+      "label": "kitscollected",
+      "grade": "named"
+    },
+    {
+      "hash": "9b521a7c",
+      "internal": "leastfavoritestation",
+      "label": "leastfavoritestation",
+      "grade": "named"
+    },
+    {
+      "hash": "9be60922",
+      "internal": "drivebykills",
+      "label": "drivebykills",
+      "grade": "named"
+    },
+    {
+      "hash": "9bf9d562",
+      "internal": "endseen",
+      "label": "endseen",
+      "grade": "named"
+    },
+    {
+      "hash": "9eee75df",
+      "internal": "accuracy",
+      "label": "accuracy",
+      "grade": "named"
+    },
+    {
+      "hash": "a10a1181",
+      "internal": "nummods",
+      "label": "nummods",
+      "grade": "named"
+    },
+    {
+      "hash": "a1a4b648",
+      "internal": "challengescompleted",
+      "label": "challengescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "a1f0627e",
+      "internal": "puzzlescompleted",
+      "label": "puzzlescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "a2038445",
+      "internal": "tirespoppedbygunshot",
+      "label": "tirespoppedbygunshot",
+      "grade": "named"
+    },
+    {
+      "hash": "a34c03a5",
+      "internal": "longesttimeinwantedlevel",
+      "label": "longesttimeinwantedlevel",
+      "grade": "named"
+    },
+    {
+      "hash": "a3a357a4",
+      "internal": "longestskydive",
+      "label": "longestskydive",
+      "grade": "named"
+    },
+    {
+      "hash": "a3fcc411",
+      "internal": "robbedvaults",
+      "label": "robbedvaults",
+      "grade": "named"
+    },
+    {
+      "hash": "a49f352b",
+      "internal": "huntingsetscompleted",
+      "label": "huntingsetscompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "a4c912f9",
+      "internal": "holdupcash",
+      "label": "holdupcash",
+      "grade": "named"
+    },
+    {
+      "hash": "a5efe1c5",
+      "internal": "maxairtime",
+      "label": "maxairtime",
+      "grade": "named"
+    },
+    {
+      "hash": "a628b460",
+      "internal": "droneracesfound",
+      "label": "droneracesfound",
+      "grade": "named"
+    },
+    {
+      "hash": "a6528e58",
+      "internal": "stolendestroyed",
+      "label": "stolendestroyed",
+      "grade": "named"
+    },
+    {
+      "hash": "a740f858",
+      "internal": "shootingrangebronzemedals",
+      "label": "shootingrangebronzemedals",
+      "grade": "named"
+    },
+    {
+      "hash": "a74bee3d",
+      "internal": "meditatedatspot",
+      "label": "meditatedatspot",
+      "grade": "named"
+    },
+    {
+      "hash": "a7f4ef5e",
+      "internal": "spendweapons",
+      "label": "spendweapons",
+      "grade": "named"
+    },
+    {
+      "hash": "a98728ea",
+      "internal": "highestcharacterlevel",
+      "label": "highestcharacterlevel",
+      "grade": "named"
+    },
+    {
+      "hash": "aaac6cc5",
+      "internal": "exploded",
+      "label": "exploded",
+      "grade": "named"
+    },
+    {
+      "hash": "abaacd47",
+      "internal": "completepastusingonlypistol",
+      "label": "completepastusingonlypistol",
+      "grade": "named"
+    },
+    {
+      "hash": "aca35019",
+      "internal": "weaponaccuracy",
+      "label": "weaponaccuracy",
+      "grade": "named"
+    },
+    {
+      "hash": "ad7c68e4",
+      "internal": "numitemsimpounded",
+      "label": "numitemsimpounded",
+      "grade": "named"
+    },
+    {
+      "hash": "ae030ec6",
+      "internal": "longestdrive",
+      "label": "longestdrive",
+      "grade": "named"
+    },
+    {
+      "hash": "b06021eb",
+      "internal": "holdups",
+      "label": "holdups",
+      "grade": "named"
+    },
+    {
+      "hash": "b10e5aad",
+      "internal": "destroyedvehiclesrepaired",
+      "label": "destroyedvehiclesrepaired",
+      "grade": "named"
+    },
+    {
+      "hash": "b1779a3c",
+      "internal": "loadoutduration",
+      "label": "loadoutduration",
+      "grade": "named"
+    },
+    {
+      "hash": "b1deec32",
+      "internal": "highestjump",
+      "label": "highestjump",
+      "grade": "named"
+    },
+    {
+      "hash": "b2b08393",
+      "internal": "moneyownednowstash",
+      "label": "moneyownednowstash",
+      "grade": "named"
+    },
+    {
+      "hash": "b39d03a1",
+      "internal": "shootingrangecoursesunlocked",
+      "label": "shootingrangecoursesunlocked",
+      "grade": "named"
+    },
+    {
+      "hash": "b47f2eae",
+      "internal": "entereddoortobeyond",
+      "label": "entereddoortobeyond",
+      "grade": "named"
+    },
+    {
+      "hash": "b4b91f82",
+      "internal": "praised",
+      "label": "praised",
+      "grade": "named"
+    },
+    {
+      "hash": "b6cff7dd",
+      "internal": "numbercrashes",
+      "label": "numbercrashes",
+      "grade": "named"
+    },
+    {
+      "hash": "b72095e7",
+      "internal": "killsknockoutsorincapacitations",
+      "label": "killsknockoutsorincapacitations",
+      "grade": "named"
+    },
+    {
+      "hash": "b842cfe7",
+      "internal": "uniquehuntinganimalssold",
+      "label": "uniquehuntinganimalssold",
+      "grade": "named"
+    },
+    {
+      "hash": "b8c33c74",
+      "internal": "vehiclesincapacitated",
+      "label": "vehiclesincapacitated",
+      "grade": "named"
+    },
+    {
+      "hash": "b9fe008a",
+      "internal": "timeinstolen",
+      "label": "timeinstolen",
+      "grade": "named"
+    },
+    {
+      "hash": "bac2b791",
+      "internal": "shots",
+      "label": "shots",
+      "grade": "named"
+    },
+    {
+      "hash": "bb210f95",
+      "internal": "owneddriveduration",
+      "label": "owneddriveduration",
+      "grade": "named"
+    },
+    {
+      "hash": "bb21d69f",
+      "internal": "attackedby",
+      "label": "attackedby",
+      "grade": "named"
+    },
+    {
+      "hash": "bb8d6a51",
+      "internal": "kitcollected",
+      "label": "kitcollected",
+      "grade": "named"
+    },
+    {
+      "hash": "bc0e1529",
+      "internal": "extractions",
+      "label": "extractions",
+      "grade": "named"
+    },
+    {
+      "hash": "bc49b00d",
+      "internal": "stuntsattempted",
+      "label": "stuntsattempted",
+      "grade": "named"
+    },
+    {
+      "hash": "bc5bfe69",
+      "internal": "numleveldowns",
+      "label": "numleveldowns",
+      "grade": "named"
+    },
+    {
+      "hash": "bcb81c29",
+      "internal": "hits",
+      "label": "hits",
+      "grade": "named"
+    },
+    {
+      "hash": "be779349",
+      "internal": "spendvehicles",
+      "label": "spendvehicles",
+      "grade": "named"
+    },
+    {
+      "hash": "c0e2f2f6",
+      "internal": "ganglocationdiscovered",
+      "label": "ganglocationdiscovered",
+      "grade": "named"
+    },
+    {
+      "hash": "c11dbddf",
+      "internal": "propertiesowned",
+      "label": "propertiesowned",
+      "grade": "named"
+    },
+    {
+      "hash": "c17af4b3",
+      "internal": "deaths",
+      "label": "deaths",
+      "grade": "named"
+    },
+    {
+      "hash": "c278b779",
+      "internal": "hitspedsvehicles",
+      "label": "hitspedsvehicles",
+      "grade": "named"
+    },
+    {
+      "hash": "c535bad5",
+      "internal": "racescompleted",
+      "label": "racescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "c53cd33b",
+      "internal": "looted",
+      "label": "looted",
+      "grade": "named"
+    },
+    {
+      "hash": "c55381f8",
+      "internal": "misses",
+      "label": "misses",
+      "grade": "named"
+    },
+    {
+      "hash": "c68d9b9d",
+      "internal": "robbedsafesunique",
+      "label": "robbedsafesunique",
+      "grade": "named"
+    },
+    {
+      "hash": "c6f6a787",
+      "internal": "killsorknockouts",
+      "label": "killsorknockouts",
+      "grade": "named"
+    },
+    {
+      "hash": "c748608f",
+      "internal": "ambientdestroyed",
+      "label": "ambientdestroyed",
+      "grade": "named"
+    },
+    {
+      "hash": "c8a5dae3",
+      "internal": "planelandings",
+      "label": "planelandings",
+      "grade": "named"
+    },
+    {
+      "hash": "ca453a52",
+      "internal": "partimescompleted",
+      "label": "partimescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "cc1c74f4",
+      "internal": "shootingrangetotalmedals",
+      "label": "shootingrangetotalmedals",
+      "grade": "named"
+    },
+    {
+      "hash": "ccede0ac",
+      "internal": "earngradebusingonlyrifle",
+      "label": "earngradebusingonlyrifle",
+      "grade": "named"
+    },
+    {
+      "hash": "cee93e37",
+      "internal": "longesttime",
+      "label": "longesttime",
+      "grade": "named"
+    },
+    {
+      "hash": "cf5bf2fa",
+      "internal": "parachutedeployed",
+      "label": "parachutedeployed",
+      "grade": "named"
+    },
+    {
+      "hash": "cfd9cb65",
+      "internal": "timeinhealthstate",
+      "label": "timeinhealthstate",
+      "grade": "named"
+    },
+    {
+      "hash": "d0a17c70",
+      "internal": "timescancelled",
+      "label": "timescancelled",
+      "grade": "named"
+    },
+    {
+      "hash": "d27ac355",
+      "internal": "dist",
+      "label": "dist",
+      "grade": "named"
+    },
+    {
+      "hash": "d283bea7",
+      "internal": "numvisits",
+      "label": "numvisits",
+      "grade": "named"
+    },
+    {
+      "hash": "d3526971",
+      "internal": "totalprogressmade",
+      "label": "totalprogressmade",
+      "grade": "named"
+    },
+    {
+      "hash": "d358a521",
+      "internal": "suicides",
+      "label": "suicides",
+      "grade": "named"
+    },
+    {
+      "hash": "d47646d8",
+      "internal": "bullseyes",
+      "label": "bullseyes",
+      "grade": "named"
+    },
+    {
+      "hash": "d5188146",
+      "internal": "lifetimemoneyearned",
+      "label": "lifetimemoneyearned",
+      "grade": "named"
+    },
+    {
+      "hash": "d70bb3fc",
+      "internal": "uniqueraceswon",
+      "label": "uniqueraceswon",
+      "grade": "named"
+    },
+    {
+      "hash": "d7a1767d",
+      "internal": "started",
+      "label": "started",
+      "grade": "named"
+    },
+    {
+      "hash": "d971ee40",
+      "internal": "thirdpersoncamtimems",
+      "label": "thirdpersoncamtimems",
+      "grade": "named"
+    },
+    {
+      "hash": "da2d2c14",
+      "internal": "ganglocationsdiscovered",
+      "label": "ganglocationsdiscovered",
+      "grade": "named"
+    },
+    {
+      "hash": "da887430",
+      "internal": "pickedup",
+      "label": "pickedup",
+      "grade": "named"
+    },
+    {
+      "hash": "dbf11358",
+      "internal": "recentscore",
+      "label": "recentscore",
+      "grade": "named"
+    },
+    {
+      "hash": "dc68e96e",
+      "internal": "minorityreport",
+      "label": "minorityreport",
+      "grade": "named"
+    },
+    {
+      "hash": "dc6cb343",
+      "internal": "valuestolen",
+      "label": "valuestolen",
+      "grade": "named"
+    },
+    {
+      "hash": "e0555cdd",
+      "internal": "timedriving",
+      "label": "timedriving",
+      "grade": "named"
+    },
+    {
+      "hash": "e07dddc2",
+      "internal": "uniquemeditations",
+      "label": "uniquemeditations",
+      "grade": "named"
+    },
+    {
+      "hash": "e118b47e",
+      "internal": "rank",
+      "label": "rank",
+      "grade": "named"
+    },
+    {
+      "hash": "e3d3278c",
+      "internal": "acquired",
+      "label": "acquired",
+      "grade": "named"
+    },
+    {
+      "hash": "e562f0fa",
+      "internal": "taskscompleted",
+      "label": "taskscompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "e584afb2",
+      "internal": "uniqueworkouts",
+      "label": "uniqueworkouts",
+      "grade": "named"
+    },
+    {
+      "hash": "e5cfc0c8",
+      "internal": "biggestcaught",
+      "label": "biggestcaught",
+      "grade": "named"
+    },
+    {
+      "hash": "e63546fd",
+      "internal": "opponentsdefeated",
+      "label": "opponentsdefeated",
+      "grade": "named"
+    },
+    {
+      "hash": "ea5d9ff6",
+      "internal": "fastestspeed",
+      "label": "fastestspeed",
+      "grade": "named"
+    },
+    {
+      "hash": "ed95c41d",
+      "internal": "droneracesroutescompleted",
+      "label": "droneracesroutescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "eda60da2",
+      "internal": "ownedstolen",
+      "label": "ownedstolen",
+      "grade": "named"
+    },
+    {
+      "hash": "ee121c54",
+      "internal": "numpickedup",
+      "label": "numpickedup",
+      "grade": "named"
+    },
+    {
+      "hash": "ef2d00a2",
+      "internal": "golfcoursescompleted",
+      "label": "golfcoursescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "eff35cf2",
+      "internal": "carjackings",
+      "label": "carjackings",
+      "grade": "named"
+    },
+    {
+      "hash": "f0be0038",
+      "internal": "reachedwantedlevel",
+      "label": "reachedwantedlevel",
+      "grade": "named"
+    },
+    {
+      "hash": "f11e63c6",
+      "internal": "huntingcashcollected",
+      "label": "huntingcashcollected",
+      "grade": "named"
+    },
+    {
+      "hash": "f26b06ba",
+      "internal": "largeaccidents",
+      "label": "largeaccidents",
+      "grade": "named"
+    },
+    {
+      "hash": "f3c2e93b",
+      "internal": "stuntjumpchallengescompleted",
+      "label": "stuntjumpchallengescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "f4950d43",
+      "internal": "completewithin20minutes",
+      "label": "completewithin20minutes",
+      "grade": "named"
+    },
+    {
+      "hash": "f5766408",
+      "internal": "specialabilityactivenum",
+      "label": "specialabilityactivenum",
+      "grade": "named"
+    },
+    {
+      "hash": "f5f071e8",
+      "internal": "lifetimemoneyspent",
+      "label": "lifetimemoneyspent",
+      "grade": "named"
+    },
+    {
+      "hash": "f65ba7ad",
+      "internal": "numsold",
+      "label": "numsold",
+      "grade": "named"
+    },
+    {
+      "hash": "f70a8f87",
+      "internal": "routescompleted",
+      "label": "routescompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "f72929bf",
+      "internal": "throws",
+      "label": "throws",
+      "grade": "named"
+    },
+    {
+      "hash": "f797cfa7",
+      "internal": "activity_distance_in",
+      "label": "activity_distance_in",
+      "grade": "named"
+    },
+    {
+      "hash": "f7ad2a83",
+      "internal": "timeinstolenorcarjacked",
+      "label": "timeinstolenorcarjacked",
+      "grade": "named"
+    },
+    {
+      "hash": "f7ad66c4",
+      "internal": "secretscompleted",
+      "label": "secretscompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "f910bc27",
+      "internal": "moneyownednowbank",
+      "label": "moneyownednowbank",
+      "grade": "named"
+    },
+    {
+      "hash": "f917e217",
+      "internal": "dismembered",
+      "label": "dismembered",
+      "grade": "named"
+    },
+    {
+      "hash": "fac57990",
+      "internal": "moneyownednow",
+      "label": "moneyownednow",
+      "grade": "named"
+    },
+    {
+      "hash": "fb3e1dae",
+      "internal": "killspree",
+      "label": "killspree",
+      "grade": "named"
+    },
+    {
+      "hash": "fcc85334",
+      "internal": "tablecompleted",
+      "label": "tablecompleted",
+      "grade": "named"
+    },
+    {
+      "hash": "fcca8b27",
+      "internal": "autosaved",
+      "label": "autosaved",
+      "grade": "named"
+    },
+    {
+      "hash": "fcf37417",
+      "internal": "totalplayingtimems",
+      "label": "totalplayingtimems",
+      "grade": "named"
+    },
+    {
+      "hash": "fdb62852",
+      "internal": "specialabilityactivetime",
+      "label": "specialabilityactivetime",
+      "grade": "named"
+    }
+  ]
+}

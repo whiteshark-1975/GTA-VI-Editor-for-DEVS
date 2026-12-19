@@ -1,0 +1,16 @@
+{
+  "source": "engine/guns.py CHARACTERS",
+  "count": 2,
+  "data": [
+    [
+      "lucia",
+      "Lucia",
+      0
+    ],
+    [
+      "jason",
+      "Jason",
+      1
+    ]
+  ]
+}

@@ -1,0 +1,3 @@
+# Save Garage 1.65.0 garage reference
+
+The [1.64.0 changes](https://github.com/NotHGM/save-garage/releases/tag/v1.64.0) include garage edits, plates, bulletproof tyres and Police labels. In the installed 1.65.0 garage.py, _protection_tyres_dropped checks for both glass and body protection with tyre protection absent. Upstream describes this as a possible result of changing wheels in game. That pattern alone cannot prove why a particular car lost its tyres. Inspect all three protection layers on the actual vehicle instance. Do not repair by changing a driving-history counter. The local workshop has separate code and catalogues.

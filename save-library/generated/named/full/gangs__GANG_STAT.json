@@ -1,0 +1,18 @@
+{
+  "source": "engine/gangs.py GANG_STAT",
+  "count": 3,
+  "data": [
+    [
+      "goodsStolen",
+      "valuestolen"
+    ],
+    [
+      "encounters",
+      "uniqueencounters"
+    ],
+    [
+      "membersKilled",
+      "kills"
+    ]
+  ]
+}

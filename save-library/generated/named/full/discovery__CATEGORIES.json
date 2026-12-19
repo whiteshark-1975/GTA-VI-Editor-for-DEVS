@@ -1,0 +1,444 @@
+{
+  "source": "engine/discovery.py CATEGORIES",
+  "count": 73,
+  "data": {
+    "2cddda1c": [
+      null,
+      287,
+      null,
+      "unknown"
+    ],
+    "0f25b442": [
+      null,
+      202,
+      "Under the bridge",
+      "stunt"
+    ],
+    "c5c374dc": [
+      null,
+      188,
+      null,
+      "unknown"
+    ],
+    "fab2dbe2": [
+      null,
+      168,
+      null,
+      "unknown"
+    ],
+    "07b59c95": [
+      null,
+      130,
+      "Stunt jumps",
+      "stunt"
+    ],
+    "5a5d0eac": [
+      null,
+      127,
+      null,
+      "unknown"
+    ],
+    "a452f0bf": [
+      null,
+      122,
+      "WAiNK scans and underwater discoveries? (likely, unconfirmed)",
+      "unknown"
+    ],
+    "570bff9c": [
+      "streetartahol",
+      112,
+      "Ahol street art",
+      "collectible"
+    ],
+    "200384af": [
+      null,
+      99,
+      null,
+      "unknown"
+    ],
+    "359a0e32": [
+      "deli",
+      79,
+      "Delis",
+      "place"
+    ],
+    "fcc7049b": [
+      "kiosk",
+      78,
+      "Kiosks",
+      "place"
+    ],
+    "e4c5d48d": [
+      null,
+      75,
+      "Ambient bars? (barambient, unconfirmed)",
+      "unknown"
+    ],
+    "0a1d2e2d": [
+      "convenience",
+      70,
+      "Convenience stores",
+      "place"
+    ],
+    "6a0bf12f": [
+      "gasstation",
+      57,
+      "Gas stations",
+      "place"
+    ],
+    "7cb6fc16": [
+      "basketball_vicedalecounty",
+      49,
+      "Basketball hoops: Vice-Dale County",
+      "collectible"
+    ],
+    "71e580f6": [
+      null,
+      48,
+      null,
+      "unknown"
+    ],
+    "96ea6837": [
+      null,
+      46,
+      null,
+      "unknown"
+    ],
+    "aa91f7c1": [
+      "foodtruck",
+      45,
+      "Food trucks",
+      "place"
+    ],
+    "c8c1866f": [
+      null,
+      40,
+      "Knife flights",
+      "stunt"
+    ],
+    "19b39fbd": [
+      "counter",
+      37,
+      "Food counters",
+      "place"
+    ],
+    "80409109": [
+      "bar",
+      37,
+      "Bars",
+      "place"
+    ],
+    "55862f48": [
+      null,
+      35,
+      null,
+      "unknown"
+    ],
+    "453c1e7c": [
+      null,
+      25,
+      null,
+      "unknown"
+    ],
+    "ec841e35": [
+      null,
+      25,
+      "Base jumps",
+      "stunt"
+    ],
+    "3a15db98": [
+      "bank",
+      22,
+      "Banks",
+      "place"
+    ],
+    "d85c6e4d": [
+      "jewelry",
+      20,
+      "Jewelry stores",
+      "place"
+    ],
+    "3da6786c": [
+      "payandspray",
+      19,
+      "Pay 'n' Spray",
+      "place"
+    ],
+    "3b81b871": [
+      "basketball_marianacounty",
+      18,
+      "Basketball hoops: Mariana County",
+      "collectible"
+    ],
+    "b68e74bd": [
+      "shoe",
+      17,
+      "Shoe stores",
+      "place"
+    ],
+    "c2286f01": [
+      "clothing",
+      17,
+      "Clothing stores",
+      "place"
+    ],
+    "8c1a765c": [
+      "drivethru",
+      16,
+      "Drive-thrus",
+      "place"
+    ],
+    "e69efb52": [
+      "fastfooddrivethru",
+      16,
+      "Fast food drive-thrus",
+      "place"
+    ],
+    "007b0d05": [
+      "basketball_kellycounty",
+      14,
+      "Basketball hoops: Kelly County",
+      "collectible"
+    ],
+    "049177fe": [
+      "electronics",
+      14,
+      "Electronics stores",
+      "place"
+    ],
+    "d6327067": [
+      "basketball_leonardcounty",
+      14,
+      "Basketball hoops: Leonard County",
+      "collectible"
+    ],
+    "f2d189b2": [
+      "liquor",
+      14,
+      "Liquor stores",
+      "place"
+    ],
+    "6ddc7642": [
+      "souvenir",
+      13,
+      "Souvenir shops",
+      "place"
+    ],
+    "ae8a0040": [
+      "pawn",
+      13,
+      "Pawn shops",
+      "place"
+    ],
+    "43d760cb": [
+      "tattoo",
+      11,
+      "Tattoo parlors",
+      "place"
+    ],
+    "10710633": [
+      "othercriminals",
+      10,
+      "Other criminals",
+      "gang"
+    ],
+    "286fa610": [
+      null,
+      10,
+      null,
+      "unknown"
+    ],
+    "047430ea": [
+      "gym",
+      9,
+      "Gyms",
+      "place"
+    ],
+    "be77c0fd": [
+      null,
+      9,
+      null,
+      "unknown"
+    ],
+    "49729722": [
+      null,
+      8,
+      null,
+      "unknown"
+    ],
+    "b8650d01": [
+      "loan",
+      7,
+      "Loan stores",
+      "place"
+    ],
+    "48d6f312": [
+      null,
+      6,
+      null,
+      "unknown"
+    ],
+    "51029d88": [
+      "pawnweapon",
+      6,
+      "Pawn shops (weapons)",
+      "place"
+    ],
+    "78f795d4": [
+      null,
+      6,
+      null,
+      "unknown"
+    ],
+    "83444fce": [
+      null,
+      6,
+      null,
+      "unknown"
+    ],
+    "9978380b": [
+      "carwash",
+      6,
+      "Car washes",
+      "place"
+    ],
+    "08957af2": [
+      "basketball_lummoxcounty",
+      5,
+      "Basketball hoops: Lummox County",
+      "collectible"
+    ],
+    "15ec0179": [
+      "koltandassociates",
+      5,
+      "Kolt & Associates",
+      "gang"
+    ],
+    "908033a2": [
+      null,
+      5,
+      "Barbers and makeup? (barbermakeup, unconfirmed)",
+      "unknown"
+    ],
+    "973f529a": [
+      "barber",
+      5,
+      "Barbers",
+      "place"
+    ],
+    "a3855b81": [
+      "fastfood",
+      5,
+      "Fast food restaurants",
+      "place"
+    ],
+    "d3044985": [
+      "fronts",
+      5,
+      "Fronts",
+      "gang"
+    ],
+    "dd94c23e": [
+      null,
+      5,
+      null,
+      "unknown"
+    ],
+    "018c64b6": [
+      null,
+      4,
+      null,
+      "unknown"
+    ],
+    "20cee0c9": [
+      null,
+      4,
+      "Faux shops? (fauxshops, unconfirmed)",
+      "unknown"
+    ],
+    "3a6b47cb": [
+      "finalchapter",
+      4,
+      "Final Chapter",
+      "gang"
+    ],
+    "4bb8431d": [
+      "san4san",
+      4,
+      "San4San",
+      "gang"
+    ],
+    "809630e3": [
+      null,
+      4,
+      null,
+      "unknown"
+    ],
+    "f2011a8f": [
+      null,
+      4,
+      null,
+      "unknown"
+    ],
+    "0f9c45d3": [
+      null,
+      3,
+      "Gang 0f9c45d3",
+      "gang"
+    ],
+    "7f850cc4": [
+      "kingfishers",
+      3,
+      "Kingfishers",
+      "gang"
+    ],
+    "0869eb84": [
+      "lapolillanegra",
+      2,
+      "La Polilla Negra",
+      "gang"
+    ],
+    "741cf5a0": [
+      null,
+      2,
+      null,
+      "unknown"
+    ],
+    "8515596a": [
+      "nightclub",
+      2,
+      "Nightclubs",
+      "place"
+    ],
+    "9386ea4c": [
+      null,
+      2,
+      "Gang 9386ea4c",
+      "gang"
+    ],
+    "96da0717": [
+      null,
+      2,
+      null,
+      "unknown"
+    ],
+    "c5a7de66": [
+      null,
+      2,
+      null,
+      "unknown"
+    ],
+    "ce2c423e": [
+      "bargainstore",
+      2,
+      "Bargain stores",
+      "place"
+    ],
+    "ff992f08": [
+      "shootingrange",
+      2,
+      "Shooting ranges",
+      "place"
+    ]
+  }
+}

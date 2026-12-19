@@ -1,0 +1,49 @@
+# Gangs, hideouts and loot
+
+[All topics](../README.md) · [AI file list](index.json)
+
+Identify loot by hideout and label. Taken, task progress, Resolved, map disclosure and inventory are separate. Never join tasks by array order.
+
+## Guides and data
+
+- [records.md](../../sections/gangs/records.md)
+- [GANG-LOOT.md](../../sections/gangs/GANG-LOOT.md)
+- [GANG-HIDEOUTS.md](../../sections/gangs/GANG-HIDEOUTS.md)
+- [GANG-BITFLIPS.md](../../sections/gangs/GANG-BITFLIPS.md)
+- [gang-loot-pairings.tsv](../../generated/gang-loot-pairings.tsv)
+- [gangs-fields.tsv](../../sections/gangs/gangs-fields.tsv)
+
+## Catalogs
+
+- [gang-loot-tasks.json](../../generated/gang-loot-tasks.json)
+- [progress-counts.json](../../sections/gangs/progress-counts.json)
+- [gangs-catalog.json](../../generated/gangs-catalog.json)
+- [gangs-engine.json](../../generated/gangs-engine.json)
+- [hideoutwatches-catalog.json](../../generated/hideoutwatches-catalog.json)
+- [leonida-loot.json](../../generated/leonida-loot.json)
+
+## Reference logic
+
+- [gang_fields.py.txt](../../sections/gangs/gang_fields.py.txt)
+- [gang_task_names.py.txt](../../sections/gangs/gang_task_names.py.txt)
+- [gang_rewards.py.txt](../../sections/gangs/gang_rewards.py.txt)
+- [gangs.py](../../engine/gangs.py)
+- [gangloot.py](../../engine/gangloot.py)
+- [hideoutwatches.py](../../engine/hideoutwatches.py)
+
+## Constants
+
+- [gangs__CRACKED.json](../../generated/named/full/gangs__CRACKED.json)
+- [gangs__GANG_STAT.json](../../generated/named/full/gangs__GANG_STAT.json)
+- [gangs__ITEM_LABELS.json](../../generated/named/full/gangs__ITEM_LABELS.json)
+- [gangs__LOCATIONS.json](../../generated/named/full/gangs__LOCATIONS.json)
+- [gangs__MAP_NAMES.json](../../generated/named/full/gangs__MAP_NAMES.json)
+- [gangs__NOT_COUNTED.json](../../generated/named/full/gangs__NOT_COUNTED.json)
+- [gangs__PER_GANG.json](../../generated/named/full/gangs__PER_GANG.json)
+- [gangs__SLOTS.json](../../generated/named/full/gangs__SLOTS.json)
+- [gangs__WATCH_LABELS.json](../../generated/named/full/gangs__WATCH_LABELS.json)
+- [hideoutwatches__BRANDS.json](../../generated/named/full/hideoutwatches__BRANDS.json)
+- [hideoutwatches__COLLECTIBLE_GARMENT.json](../../generated/named/full/hideoutwatches__COLLECTIBLE_GARMENT.json)
+- [hideoutwatches__LOCATION_GARMENT.json](../../generated/named/full/hideoutwatches__LOCATION_GARMENT.json)
+- [hideoutwatches__STORY_WATCHES.json](../../generated/named/full/hideoutwatches__STORY_WATCHES.json)
+- [items__WHO_CODE.json](../../generated/named/full/items__WHO_CODE.json)

@@ -1,0 +1,10 @@
+{
+  "source": "engine/growth.py CAPACITY",
+  "count": 4,
+  "data": {
+    "healthmax": 0,
+    "staminamax": 1,
+    "meleestaminamax": 2,
+    "specialabilitymax": 3
+  }
+}

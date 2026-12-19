@@ -1,0 +1,10 @@
+{
+  "source": "engine/collectibles2.py OCIO_COUNTS",
+  "count": 4,
+  "data": [
+    3,
+    3,
+    3,
+    1
+  ]
+}

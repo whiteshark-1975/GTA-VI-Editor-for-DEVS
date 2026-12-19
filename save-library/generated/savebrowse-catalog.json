@@ -1,0 +1,13 @@
+{
+  "module": "savebrowse",
+  "feature": null,
+  "consts": {
+    "FIELD_RULES": {
+      "count": 12
+    },
+    "PED": "e528fe31",
+    "READ_ONLY": {
+      "count": 10
+    }
+  }
+}

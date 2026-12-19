@@ -1,0 +1,4 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+cheats/screen-filter		Faded Glory	Stores robbed with partner	0xa305bf01	withpartner	0x3cc7fbb1	robbed	0xdbe4bf79	shop	u32		direct	Control
+cheats/screen-filter		Pinhole	Gang operations with partner	0xa305bf01	withpartner	0x5ed90554	successfulhits	0x336165a1	allgangs	int32		direct	Control
+cheats/screen-filter		Videotape	Activities with partner	0x5b5eeffe	Total	0x0921ad3c	numpartneractivities	0x00000000		int32		direct	Control

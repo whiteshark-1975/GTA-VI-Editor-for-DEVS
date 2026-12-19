@@ -1,0 +1,1160 @@
+{
+  "count": 91,
+  "stats": [
+    {
+      "id": "overall_pct",
+      "group": null,
+      "label": "100% completion",
+      "unit": "percent",
+      "base": "totalprogressmade",
+      "qual": 0,
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "story_pct",
+      "group": null,
+      "label": "Story completion",
+      "unit": "percent",
+      "base": "totalprogressmade",
+      "qual": "story",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "styles_pct",
+      "group": null,
+      "label": "Styles completion",
+      "unit": "percent",
+      "base": "totalprogressmade",
+      "qual": "styles",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "side_tasks",
+      "group": null,
+      "label": "Side tasks completed",
+      "unit": "count",
+      "base": "sidetaskscompleted",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "overpowers_health",
+      "group": null,
+      "label": "Health overpowers",
+      "unit": "count",
+      "base": 3740324911,
+      "qual": "health",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "overpowers_stamina",
+      "group": null,
+      "label": "Stamina overpowers",
+      "unit": "count",
+      "base": 3740324911,
+      "qual": "stamina",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "overpowers_focus",
+      "group": null,
+      "label": "Focus overpowers",
+      "unit": "count",
+      "base": 3740324911,
+      "qual": "focus",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "buffs_health",
+      "group": null,
+      "label": "Health buffs",
+      "unit": "count",
+      "base": 1408610357,
+      "qual": "health",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "buffs_stamina",
+      "group": null,
+      "label": "Stamina buffs",
+      "unit": "count",
+      "base": 1408610357,
+      "qual": "stamina",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "buffs_focus",
+      "group": null,
+      "label": "Focus buffs",
+      "unit": "count",
+      "base": 1408610357,
+      "qual": "focus",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "workouts",
+      "group": null,
+      "label": "Workouts completed",
+      "unit": "count",
+      "base": "numworkoutscompleted",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "meditations",
+      "group": null,
+      "label": "Meditations",
+      "unit": "count",
+      "base": "totalmeditations",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_played",
+      "group": null,
+      "label": "Time played",
+      "unit": "ms",
+      "base": "totalplayingtimems",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_onfoot",
+      "group": null,
+      "label": "Time on foot",
+      "unit": "ms",
+      "base": "time",
+      "qual": "travelledfoot",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_invehicle",
+      "group": null,
+      "label": "Time in vehicles",
+      "unit": "ms",
+      "base": "time",
+      "qual": "invehicle",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "dist_total",
+      "group": null,
+      "label": "Distance travelled",
+      "unit": "distance",
+      "base": "dist",
+      "qual": "travelled",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "dist_onfoot",
+      "group": null,
+      "label": "Distance on foot",
+      "unit": "distance",
+      "base": "dist",
+      "qual": "travelledfoot",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "dist_invehicle",
+      "group": null,
+      "label": "Distance in vehicles",
+      "unit": "distance",
+      "base": "dist",
+      "qual": "invehicle",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_walking",
+      "group": null,
+      "label": "Time spent walking",
+      "unit": "ms",
+      "base": "time",
+      "qual": "walking",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_jogging",
+      "group": null,
+      "label": "Time spent jogging",
+      "unit": "ms",
+      "base": "time",
+      "qual": "jogging",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_running",
+      "group": null,
+      "label": "Time spent running",
+      "unit": "ms",
+      "base": "time",
+      "qual": "running",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_sprinting",
+      "group": null,
+      "label": "Time spent sprinting",
+      "unit": "ms",
+      "base": "time",
+      "qual": "sprinting",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_swimming",
+      "group": null,
+      "label": "Time spent swimming",
+      "unit": "ms",
+      "base": "time",
+      "qual": "swimming",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_underwater",
+      "group": null,
+      "label": "Time spent underwater",
+      "unit": "ms",
+      "base": "time",
+      "qual": "underwater",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_aircraft",
+      "group": null,
+      "label": "Time spent flying",
+      "unit": "ms",
+      "base": "time",
+      "qual": "aircraft",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_watercraft",
+      "group": null,
+      "label": "Time spent on boats",
+      "unit": "ms",
+      "base": "time",
+      "qual": "watercraft",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_stealth",
+      "group": null,
+      "label": "Time spent in stealth",
+      "unit": "ms",
+      "base": "time",
+      "qual": "stealth",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_cover",
+      "group": null,
+      "label": "Time spent in cover",
+      "unit": "ms",
+      "base": "time",
+      "qual": "cover",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_parachute",
+      "group": null,
+      "label": "Time spent parachuting",
+      "unit": "ms",
+      "base": "time",
+      "qual": "parachute",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "time_dancing",
+      "group": null,
+      "label": "Time spent dancing",
+      "unit": "ms",
+      "base": "time",
+      "qual": "dancing",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "earned_buckme",
+      "group": null,
+      "label": "Earned through BuckMe",
+      "unit": "money",
+      "base": 3575152966,
+      "qual": "buckme",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "earned_tasks",
+      "group": null,
+      "label": "Earned from tasks",
+      "unit": "money",
+      "base": 3575152966,
+      "qual": "tasks",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "earned_robberies",
+      "group": null,
+      "label": "Earned from robberies",
+      "unit": "money",
+      "base": 3575152966,
+      "qual": "robberies",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "earned_safe",
+      "group": null,
+      "label": "Taken from safes",
+      "unit": "money",
+      "base": 3575152966,
+      "qual": "safe",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "earned_till",
+      "group": null,
+      "label": "Taken from tills",
+      "unit": "money",
+      "base": 3575152966,
+      "qual": "till",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "earned_pickups",
+      "group": null,
+      "label": "Picked up",
+      "unit": "money",
+      "base": 3575152966,
+      "qual": "pickups",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "times_wanted",
+      "group": null,
+      "label": "Times wanted",
+      "unit": "count",
+      "base": "reachedwantedlevel",
+      "qual": "level1",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stars_gained",
+      "group": null,
+      "label": "Wanted stars gained",
+      "unit": "count",
+      "base": "reachedwantedlevel",
+      "qual": "any",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stars_lost",
+      "group": null,
+      "label": "Wanted stars lost",
+      "unit": "count",
+      "base": "evadedwantedlevel",
+      "qual": "any",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "evaded_l1",
+      "group": null,
+      "label": "1-star wanted levels evaded",
+      "unit": "count",
+      "base": "evadedwantedlevel",
+      "qual": "level1",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "evaded_l2",
+      "group": null,
+      "label": "2-star wanted levels evaded",
+      "unit": "count",
+      "base": "evadedwantedlevel",
+      "qual": "level2",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "evaded_l3",
+      "group": null,
+      "label": "3-star wanted levels evaded",
+      "unit": "count",
+      "base": "evadedwantedlevel",
+      "qual": "level3",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "evaded_l4",
+      "group": null,
+      "label": "4-star wanted levels evaded",
+      "unit": "count",
+      "base": "evadedwantedlevel",
+      "qual": "level4",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "evaded_l5",
+      "group": null,
+      "label": "5-star wanted levels evaded",
+      "unit": "count",
+      "base": "evadedwantedlevel",
+      "qual": "level5",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "evaded_l6",
+      "group": null,
+      "label": "6-star wanted levels evaded",
+      "unit": "count",
+      "base": "evadedwantedlevel",
+      "qual": "level6",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "wanted_time_any",
+      "group": null,
+      "label": "Time wanted",
+      "unit": "ms",
+      "base": "timeinwantedlevel",
+      "qual": "any",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "wanted_time_l1",
+      "group": null,
+      "label": "Time at 1 star",
+      "unit": "ms",
+      "base": "timeinwantedlevel",
+      "qual": "level1",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "wanted_time_l2",
+      "group": null,
+      "label": "Time at 2 stars",
+      "unit": "ms",
+      "base": "timeinwantedlevel",
+      "qual": "level2",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "wanted_time_l3",
+      "group": null,
+      "label": "Time at 3 stars",
+      "unit": "ms",
+      "base": "timeinwantedlevel",
+      "qual": "level3",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "wanted_time_l4",
+      "group": null,
+      "label": "Time at 4 stars",
+      "unit": "ms",
+      "base": "timeinwantedlevel",
+      "qual": "level4",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "wanted_time_l5",
+      "group": null,
+      "label": "Time at 5 stars",
+      "unit": "ms",
+      "base": "timeinwantedlevel",
+      "qual": "level5",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "wanted_time_l6",
+      "group": null,
+      "label": "Time at 6 stars",
+      "unit": "ms",
+      "base": "timeinwantedlevel",
+      "qual": "level6",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "weapon_kills",
+      "group": null,
+      "label": "Weapon kills",
+      "unit": "count",
+      "base": "kills",
+      "qual": "armed",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "runover_kills",
+      "group": null,
+      "label": "Hit and run kills",
+      "unit": "count",
+      "base": "kills",
+      "qual": "runover",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "driveby_kills",
+      "group": null,
+      "label": "Drive-by kills",
+      "unit": "count",
+      "base": "kills",
+      "qual": "driveby",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "vehicleweapon_kills",
+      "group": null,
+      "label": "Weaponized vehicle kills",
+      "unit": "count",
+      "base": "kills",
+      "qual": "vehicleweapon",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "kills",
+      "group": null,
+      "label": "Kills, all kinds",
+      "unit": "count",
+      "base": "kills",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "headshots",
+      "group": null,
+      "label": "Headshots",
+      "unit": "count",
+      "base": "headshots",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "shots",
+      "group": null,
+      "label": "Shots fired",
+      "unit": "count",
+      "base": "numused",
+      "qual": "ammo",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "deaths",
+      "group": null,
+      "label": "Deaths",
+      "unit": "count",
+      "base": "deaths",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "busted",
+      "group": null,
+      "label": "Times busted",
+      "unit": "count",
+      "base": "busted",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stolen",
+      "group": null,
+      "label": "Vehicles stolen",
+      "unit": "count",
+      "base": "stolen",
+      "qual": "vehicle",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stolen_slimjim",
+      "group": null,
+      "label": "Vehicles stolen with a slim jim",
+      "unit": "count",
+      "base": "stolenvehiclesbymethod",
+      "qual": "slimjim",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stolen_window",
+      "group": null,
+      "label": "Vehicles stolen by breaking in",
+      "unit": "count",
+      "base": "stolenvehiclesbymethod",
+      "qual": "smashedwindow",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "carjackings",
+      "group": null,
+      "label": "Carjackings",
+      "unit": "count",
+      "base": "carjackings",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "holdups",
+      "group": null,
+      "label": "Holdups",
+      "unit": "count",
+      "base": "holdups",
+      "qual": 0,
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fish",
+      "group": null,
+      "label": "Fish caught",
+      "unit": "count",
+      "base": "totalcaught",
+      "qual": "fish",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "photo_animal",
+      "group": null,
+      "label": "Animals photographed",
+      "unit": "count",
+      "base": "photographed",
+      "qual": "animal",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rentals",
+      "group": null,
+      "label": "Vehicles rented",
+      "unit": "count",
+      "base": "numpurchased",
+      "qual": "rentals",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "taxis",
+      "group": null,
+      "label": "Taxi rides",
+      "unit": "count",
+      "base": "numpurchased",
+      "qual": "taxis",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "masks",
+      "group": null,
+      "label": "Masks equipped",
+      "unit": "count",
+      "base": "numtimesused",
+      "qual": "masks",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "armor",
+      "group": null,
+      "label": "Armor equipped",
+      "unit": "count",
+      "base": "numtimesused",
+      "qual": "armor",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fenced_packages",
+      "group": null,
+      "label": "Packages fenced",
+      "unit": "count",
+      "base": "fenced",
+      "qual": "packages",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fenced_doubloons",
+      "group": null,
+      "label": "Doubloons fenced",
+      "unit": "count",
+      "base": "fenced",
+      "qual": "doubloons",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fenced_meteorites",
+      "group": null,
+      "label": "Meteorites fenced",
+      "unit": "count",
+      "base": "fenced",
+      "qual": "meteorites",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stunts_total",
+      "group": null,
+      "label": "Stunt completions, repeats included",
+      "unit": "count",
+      "base": "stuntscompleted",
+      "qual": "totalstunts",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "stunt_jumps",
+      "group": null,
+      "label": "Stunt jumps",
+      "unit": "count",
+      "base": "stuntscompleted",
+      "qual": "stuntjumps",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "base_jumps",
+      "group": null,
+      "label": "Base jumps",
+      "unit": "count",
+      "base": "stuntscompleted",
+      "qual": "basejumps",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "knife_flights",
+      "group": null,
+      "label": "Knife flights",
+      "unit": "count",
+      "base": "stuntscompleted",
+      "qual": "knifeflights",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "under_bridges",
+      "group": null,
+      "label": "Under the bridge",
+      "unit": "count",
+      "base": "stuntscompleted",
+      "qual": "underthebridge",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "challenges",
+      "group": null,
+      "label": "Challenges completed",
+      "unit": "count",
+      "base": "challengescompleted",
+      "qual": 0,
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "discoverables",
+      "group": null,
+      "label": "Discoverables found",
+      "unit": "count",
+      "base": "discoverablesfound",
+      "qual": 0,
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "collectibles",
+      "group": null,
+      "label": "Collectibles collected",
+      "unit": "count",
+      "base": "numcollected",
+      "qual": "collectibles",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "collectible_cards",
+      "group": null,
+      "label": "Collectible cards",
+      "unit": "count",
+      "base": "numcollected",
+      "qual": "collectiblecards",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "collectible_sets",
+      "group": null,
+      "label": "Complete collectible sets",
+      "unit": "count",
+      "base": "numcollected",
+      "qual": "allsets",
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "vaults",
+      "group": null,
+      "label": "Vaults robbed",
+      "unit": "count",
+      "base": "robbedvaults",
+      "qual": 0,
+      "owners": [
+        0
+      ]
+    },
+    {
+      "id": "gadget_metaldetector",
+      "group": null,
+      "label": "Metal detector",
+      "unit": "flag",
+      "base": "acquired",
+      "qual": "metaldetector",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gadget_binoculars",
+      "group": null,
+      "label": "Binoculars",
+      "unit": "flag",
+      "base": "acquired",
+      "qual": "binoculars",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gadget_flashlight",
+      "group": null,
+      "label": "Flashlight",
+      "unit": "flag",
+      "base": "acquired",
+      "qual": "flashlight",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gadget_masks",
+      "group": null,
+      "label": "Masks",
+      "unit": "flag",
+      "base": "acquired",
+      "qual": "masks",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gadget_headphones",
+      "group": null,
+      "label": "Headphones",
+      "unit": "flag",
+      "base": "acquired",
+      "qual": "headphones",
+      "owners": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "source": "engine/robberies.py OTHER_TYPES",
+  "count": 4,
+  "data": {
+    "deli": [
+      "delistorerobberylocations",
+      null,
+      "Delis"
+    ],
+    "ammunation": [
+      "ammunationrobberylocations",
+      null,
+      "Gun shops"
+    ],
+    "kiosk": [
+      "conveniencestorerobberylocations",
+      null,
+      "Kiosks"
+    ],
+    "fastfood": [
+      "fastfoodjointrobberylocations",
+      "holdupsrobbery",
+      "Fast food joints"
+    ]
+  }
+}

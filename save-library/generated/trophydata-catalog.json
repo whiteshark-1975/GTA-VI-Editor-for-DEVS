@@ -1,0 +1,1681 @@
+{
+  "module": "trophydata",
+  "consts": {
+    "BRONZE": "bronze",
+    "GOLD": "gold",
+    "GRADE_ORDER": {
+      "count": 4
+    },
+    "PLATINUM": "platinum",
+    "REASONS": {
+      "count": 10,
+      "sample": [
+        "story",
+        "platinum",
+        "hundred",
+        "oneoff",
+        "money",
+        "waink",
+        "gangs",
+        "mirror"
+      ]
+    },
+    "SILVER": "silver",
+    "TROPHIES": {
+      "count": 55,
+      "sample": [
+        "Trophy(id='vice_got_a_price', name='Vice Got a Price!', grade='platinum', hidden",
+        "Trophy(id='just_like_paradise', name='Just Like Paradise', grade='bronze', hidde",
+        "Trophy(id='paradise_lost', name='Paradise Lost', grade='bronze', hidden=True, re",
+        "Trophy(id='tits_ass_drug_money', name='T**s Ass Drug Money', grade='bronze', hid",
+        "Trophy(id='vice_city_baby', name='Vice City, Baby!', grade='bronze', hidden=True",
+        "Trophy(id='top_of_the_world_ma', name='Top Of The World, Ma', grade='bronze', hi",
+        "Trophy(id='you_gotta_know', name='You Gotta Know When to Get Off', grade='gold',",
+        "Trophy(id='trust', name='Trust', grade='bronze', hidden=True, req='Finish the mi"
+      ]
+    }
+  },
+  "sample_live": {
+    "trophies": [
+      {
+        "id": "vice_got_a_price",
+        "name": "Vice Got a Price!",
+        "grade": "platinum",
+        "hidden": false,
+        "req": "Earn every other trophy in the game.",
+        "settable": false,
+        "plan": null,
+        "reason": "platinum",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "just_like_paradise",
+        "name": "Just Like Paradise",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish the opening mission, Gone Fishing.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "paradise_lost",
+        "name": "Paradise Lost",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Chapter 1 of the story.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "tits_ass_drug_money",
+        "name": "T**s Ass Drug Money",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Chapter 2 of the story.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "vice_city_baby",
+        "name": "Vice City, Baby!",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Chapter 3 of the story.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "top_of_the_world_ma",
+        "name": "Top Of The World, Ma",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Chapter 4 of the story.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "you_gotta_know",
+        "name": "You Gotta Know When to Get Off",
+        "grade": "gold",
+        "hidden": true,
+        "req": "Finish the final story mission.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "trust",
+        "name": "Trust",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish the mission Breakfast Run.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "break_the_bank",
+        "name": "Break the Bank",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish The Cartel Heist.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "family_matters",
+        "name": "Family Matters",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish the mission Child's Play.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "dwnfall",
+        "name": "DWNFALL",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish the mission Headliners.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "hi_jacked",
+        "name": "Hi-Jacked",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish the mission VCIA Takedown.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "snow_storm",
+        "name": "Snow Storm",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish the mission Operation Savage Glory.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "a_long_road",
+        "name": "A Long Road",
+        "grade": "gold",
+        "hidden": false,
+        "req": "Reach 100% completion.",
+        "settable": false,
+        "plan": null,
+        "reason": "hundred",
+        "state": "done",
+        "detail": {
+          "value": 100.0,
+          "of": 100,
+          "unit": "percent"
+        },
+        "tested": false
+      },
+      {
+        "id": "cunning_stunts",
+        "name": "Cunning Stunts",
+        "grade": "silver",
+        "hidden": false,
+        "req": "Complete 250 unique stunts across Leonida.",
+        "settable": true,
+        "plan": {
+          "lines": [],
+          "stunts": true,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 397,
+          "of": 250,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "master_of_none",
+        "name": "Master of None",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Play one round of every activity type on the map.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "the_shootist",
+        "name": "The Shootist",
+        "grade": "silver",
+        "hidden": false,
+        "req": "Earn a gold medal at every shooting-range challenge.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "shootingranges"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 42,
+          "of": 42,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "top_fun",
+        "name": "Top Fun",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Win a drone race at each Top Fun venue.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "drones"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 42,
+          "of": 42,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "earn_cash_not_kudos",
+        "name": "Earn Cash, Not Kudos",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Win 20 different races.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "races"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 41,
+          "of": 20,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "baited_my_tackle",
+        "name": "Baited My Tackle",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Beat Cal in his fishing challenge.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "stick_fiddler",
+        "name": "Stick Fiddler",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Finish any one arcade game.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "videogames"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 4,
+          "of": 1,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "road_to_rehabilitation",
+        "name": "Road to Rehabilitation",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Andy's last mission.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "this_was_no_boat_accident",
+        "name": "This Was No Boat Accident",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Kenton's last mission.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "the_lone_rider",
+        "name": "The Lone Rider",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Billy's last mission.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "strangers_and_freaks",
+        "name": "Strangers & Freaks",
+        "grade": "silver",
+        "hidden": false,
+        "req": "Finish eight stranger mission strands.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "supply_and_demand",
+        "name": "Supply & Demand",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Randy's last mission.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "spin_on_this",
+        "name": "Spin On This!",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Finish Tyrone's last mission.",
+        "settable": false,
+        "plan": null,
+        "reason": "story",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "positive_mental_attitude",
+        "name": "Positive Mental Attitude",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Meditate at every meditation spot.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "meditation"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 18,
+          "of": 15,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "fair_game",
+        "name": "Fair Game",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Hunt a unique animal for Bret.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "bret"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 15,
+          "of": 1,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "dont_touch_my_deck",
+        "name": "Don't Touch My Deck",
+        "grade": "silver",
+        "hidden": false,
+        "req": "Collect and complete three full card sets.",
+        "settable": false,
+        "plan": null,
+        "reason": "cards",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "you_wainker",
+        "name": "You WAiNKer!",
+        "grade": "silver",
+        "hidden": false,
+        "req": "Use the WAiNK app at 100 different spots.",
+        "settable": false,
+        "plan": null,
+        "reason": "waink",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "one_last_thing",
+        "name": "One Last Thing",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Complete 50 of the map's challenges.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "challenges"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 80,
+          "of": 50,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "hot_together",
+        "name": "Hot Together",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Reach 4 stars with your partner, then lose the cops together.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "retail_therapy",
+        "name": "Retail Therapy",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Chain three shop robberies without the wanted level dropping.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "whip_it_good",
+        "name": "Whip It Good",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Get in or scan 100 different vehicles.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "vehicles"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 277,
+          "of": 100,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "gunslinger",
+        "name": "Gunslinger",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Line up five kills inside one Combat Focus.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "catch_me_if_you_can",
+        "name": "Catch Me If You Can",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Steal a departing passenger jet at the airport.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "challenging_tank",
+        "name": "Challenging Tank",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Steal a Rhino tank and use it in combat.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "sneakthief",
+        "name": "Sneakthief",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Clear a jewelry store with no alarms or witnesses.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "maximum_withdrawal",
+        "name": "Maximum Withdrawal",
+        "grade": "silver",
+        "hidden": false,
+        "req": "Crack five bank vaults and get away each time.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "vaults"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 13,
+          "of": 5,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "a_classic_blitz_play",
+        "name": "A Classic Blitz Play",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Hit an armored truck and lose the pursuit.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "the_goodtime_state",
+        "name": "The Goodtime State",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Reveal every region of the map.",
+        "settable": true,
+        "plan": {
+          "lines": [],
+          "stunts": false,
+          "fog": true,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 889,
+          "of": 889,
+          "unit": "count"
+        },
+        "tested": true
+      },
+      {
+        "id": "pest_control",
+        "name": "Pest Control",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Hit one illegal operation for every gang.",
+        "settable": false,
+        "plan": null,
+        "reason": "gangs",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "in_the_beginning",
+        "name": "In The Beginning\u2026",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Order a cocktail overlooking Ocean Beach.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "capital_offense",
+        "name": "Capital Offense",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Drive a car through a showroom window.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "lets_go_bowling",
+        "name": "Let's Go Bowling",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Rob the Kolt & Associates bowling alley and escape.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "personal_best",
+        "name": "Personal Best",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Max out Strength for both Jason and Lucia.",
+        "settable": false,
+        "plan": null,
+        "reason": "gym",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "actions_speak_louder",
+        "name": "Actions Speak Louder",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Reach 500 actions that change your Criminal Profile.",
+        "settable": false,
+        "plan": null,
+        "reason": "mirror",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "bad_luck_i_guess",
+        "name": "Bad Luck, I Guess",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Succeed at something on a second attempt.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "the_truth_is_out_there",
+        "name": "The Truth Is Out There",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Find a strange event in Leonida.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "ten_pin",
+        "name": "Ten Pin",
+        "grade": "bronze",
+        "hidden": true,
+        "req": "Take out a target with a melee drive-by.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "dime_on_the_dollar",
+        "name": "Dime on the Dollar",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Launder $250,000 in Marked Bills through your contacts.",
+        "settable": true,
+        "plan": {
+          "lines": [
+            "markedbills"
+          ],
+          "stunts": false,
+          "fog": false,
+          "levels": null
+        },
+        "reason": null,
+        "state": "done",
+        "detail": {
+          "value": 429730,
+          "of": 250000,
+          "unit": "dollars"
+        },
+        "tested": true
+      },
+      {
+        "id": "treat_yo_self",
+        "name": "Treat Yo Self",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Spend $100,000 across the shops in the game.",
+        "settable": false,
+        "plan": null,
+        "reason": "money",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "little_boxes",
+        "name": "Little Boxes",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Buy every garage property on the map.",
+        "settable": false,
+        "plan": null,
+        "reason": "money",
+        "state": null,
+        "detail": null,
+        "tested": false
+      },
+      {
+        "id": "on_the_spot",
+        "name": "On the Spot",
+        "grade": "bronze",
+        "hidden": false,
+        "req": "Register ten vehicles through Scooter Bros.",
+        "settable": false,
+        "plan": null,
+        "reason": "oneoff",
+        "state": null,
+        "detail": null,
+        "tested": false
+      }
+    ],
+    "summary": {
+      "total": 55,
+      "settable": 12,
+      "settableDone": 12,
+      "byGrade": {
+        "platinum": 1,
+        "gold": 2,
+        "silver": 6,
+        "bronze": 46
+      }
+    },
+    "overall": {
+      "label": "100% COMPLETION",
+      "stored": 100.0,
+      "computed": 100.0,
+      "consistent": true
+    },
+    "awards": {
+      "done": 54,
+      "of": 54,
+      "awards": [
+        {
+          "id": "af850e8d",
+          "done": true
+        },
+        {
+          "id": "bd49aa16",
+          "done": true
+        },
+        {
+          "id": "21257204",
+          "done": true
+        },
+        {
+          "id": "13a0d6fb",
+          "done": true
+        },
+        {
+          "id": "45cb3b4f",
+          "done": true
+        },
+        {
+          "id": "36399c2c",
+          "done": true
+        },
+        {
+          "id": "d88de0da",
+          "done": true
+        },
+        {
+          "id": "cadb4575",
+          "done": true
+        },
+        {
+          "id": "fd1ba9f1",
+          "done": true
+        },
+        {
+          "id": "3c690b8e",
+          "done": true
+        },
+        {
+          "id": "2241d73c",
+          "done": true
+        },
+        {
+          "id": "cabd2838",
+          "done": true
+        },
+        {
+          "id": "8b8e2c87",
+          "done": true
+        },
+        {
+          "id": "bf719465",
+          "done": true
+        },
+        {
+          "id": "2778e472",
+          "done": true
+        },
+        {
+          "id": "15884091",
+          "done": true
+        },
+        {
+          "id": "62ebdb5b",
+          "done": true
+        },
+        {
+          "id": "f92507cb",
+          "done": true
+        },
+        {
+          "id": "44ae9ee1",
+          "done": true
+        },
+        {
+          "id": "71df7942",
+          "done": true
+        },
+        {
+          "id": "d6a01a0d",
+          "done": true
+        },
+        {
+          "id": "0918fefe",
+          "done": true
+        },
+        {
+          "id": "ea51c170",
+          "done": true
+        },
+        {
+          "id": "69dc408b",
+          "done": true
+        },
+        {
+          "id": "9c9825fe",
+          "done": true
+        },
+        {
+          "id": "8dff08cc",
+          "done": true
+        },
+        {
+          "id": "8450c383",
+          "done": true
+        },
+        {
+          "id": "cbe6d2ae",
+          "done": true
+        },
+        {
+          "id": "6a1d0f1c",
+          "done": true
+        },
+        {
+          "id": "ad7995d4",
+          "done": true
+        },
+        {
+          "id": "dda87631",
+          "done": true
+        },
+        {
+          "id": "dcaa0171",
+          "done": true
+        },
+        {
+          "id": "4be1dfe3",
+          "done": true
+        },
+        {
+          "id": "39c83bb0",
+          "done": true
+        },
+        {
+          "id": "b56d32f8",
+          "done": true
+        },
+        {
+          "id": "a3730f04",
+          "done": true
+        },
+        {
+          "id": "12ea6df1",
+          "done": true
+        },
+        {
+          "id": "008ac932",
+          "done": true
+        },
+        {
+          "id": "5c818122",
+          "done": true
+        },
+        {
+          "id": "ca205c52",
+          "done": true
+        },
+        {
+          "id": "713a950b",
+          "done": true
+        },
+        {
+          "id": "aa5d8750",
+          "done": true
+        },
+        {
+          "id": "b8672363",
+          "done": true
+        },
+        {
+          "id": "d5005c95",
+          "done": true
+        },
+        {
+          "id": "e2c2f81a",
+          "done": true
+        },
+        {
+          "id": "d51b5cc7",
+          "done": true
+        },
+        {
+          "id": "e37df98c",
+          "done": true
+        },
+        {
+          "id": "f13a1508",
+          "done": true
+        },
+        {
+          "id": "01f9b687",
+          "done": true
+        },
+        {
+          "id": "37bca20c",
+          "done": true
+        },
+        {
+          "id": "bf0895b1",
+          "done": true
+        },
+        {
+          "id": "04a5a0ce",
+          "done": true
+        },
+        {
+          "id": "72cdfd39",
+          "done": true
+        },
+        {
+          "id": "25e86353",
+          "done": true
+        }
+      ],
+      "problem": null
+    }
+  },
+  "trophies": [
+    {
+      "id": "vice_got_a_price",
+      "name": "Vice Got a Price!",
+      "grade": "platinum",
+      "hidden": false,
+      "req": "Earn every other trophy in the game.",
+      "back": null,
+      "reason": "platinum"
+    },
+    {
+      "id": "just_like_paradise",
+      "name": "Just Like Paradise",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish the opening mission, Gone Fishing.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "paradise_lost",
+      "name": "Paradise Lost",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Chapter 1 of the story.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "tits_ass_drug_money",
+      "name": "T**s Ass Drug Money",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Chapter 2 of the story.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "vice_city_baby",
+      "name": "Vice City, Baby!",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Chapter 3 of the story.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "top_of_the_world_ma",
+      "name": "Top Of The World, Ma",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Chapter 4 of the story.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "you_gotta_know",
+      "name": "You Gotta Know When to Get Off",
+      "grade": "gold",
+      "hidden": true,
+      "req": "Finish the final story mission.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "trust",
+      "name": "Trust",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish the mission Breakfast Run.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "break_the_bank",
+      "name": "Break the Bank",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish The Cartel Heist.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "family_matters",
+      "name": "Family Matters",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish the mission Child's Play.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "dwnfall",
+      "name": "DWNFALL",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish the mission Headliners.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "hi_jacked",
+      "name": "Hi-Jacked",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish the mission VCIA Takedown.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "snow_storm",
+      "name": "Snow Storm",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish the mission Operation Savage Glory.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "a_long_road",
+      "name": "A Long Road",
+      "grade": "gold",
+      "hidden": false,
+      "req": "Reach 100% completion.",
+      "back": null,
+      "reason": "hundred"
+    },
+    {
+      "id": "cunning_stunts",
+      "name": "Cunning Stunts",
+      "grade": "silver",
+      "hidden": false,
+      "req": "Complete 250 unique stunts across Leonida.",
+      "back": [
+        "stunts",
+        250
+      ],
+      "reason": null
+    },
+    {
+      "id": "master_of_none",
+      "name": "Master of None",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Play one round of every activity type on the map.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "the_shootist",
+      "name": "The Shootist",
+      "grade": "silver",
+      "hidden": false,
+      "req": "Earn a gold medal at every shooting-range challenge.",
+      "back": [
+        "line",
+        "shootingranges",
+        null,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "top_fun",
+      "name": "Top Fun",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Win a drone race at each Top Fun venue.",
+      "back": [
+        "line",
+        "drones",
+        null,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "earn_cash_not_kudos",
+      "name": "Earn Cash, Not Kudos",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Win 20 different races.",
+      "back": [
+        "line",
+        "races",
+        20,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "baited_my_tackle",
+      "name": "Baited My Tackle",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Beat Cal in his fishing challenge.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "stick_fiddler",
+      "name": "Stick Fiddler",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Finish any one arcade game.",
+      "back": [
+        "line",
+        "videogames",
+        1,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "road_to_rehabilitation",
+      "name": "Road to Rehabilitation",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Andy's last mission.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "this_was_no_boat_accident",
+      "name": "This Was No Boat Accident",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Kenton's last mission.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "the_lone_rider",
+      "name": "The Lone Rider",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Billy's last mission.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "strangers_and_freaks",
+      "name": "Strangers & Freaks",
+      "grade": "silver",
+      "hidden": false,
+      "req": "Finish eight stranger mission strands.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "supply_and_demand",
+      "name": "Supply & Demand",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Randy's last mission.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "spin_on_this",
+      "name": "Spin On This!",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Finish Tyrone's last mission.",
+      "back": null,
+      "reason": "story"
+    },
+    {
+      "id": "positive_mental_attitude",
+      "name": "Positive Mental Attitude",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Meditate at every meditation spot.",
+      "back": [
+        "line",
+        "meditation",
+        null,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "fair_game",
+      "name": "Fair Game",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Hunt a unique animal for Bret.",
+      "back": [
+        "line",
+        "bret",
+        1,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "dont_touch_my_deck",
+      "name": "Don't Touch My Deck",
+      "grade": "silver",
+      "hidden": false,
+      "req": "Collect and complete three full card sets.",
+      "back": null,
+      "reason": "cards"
+    },
+    {
+      "id": "you_wainker",
+      "name": "You WAiNKer!",
+      "grade": "silver",
+      "hidden": false,
+      "req": "Use the WAiNK app at 100 different spots.",
+      "back": null,
+      "reason": "waink"
+    },
+    {
+      "id": "one_last_thing",
+      "name": "One Last Thing",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Complete 50 of the map's challenges.",
+      "back": [
+        "line",
+        "challenges",
+        50,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "hot_together",
+      "name": "Hot Together",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Reach 4 stars with your partner, then lose the cops together.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "retail_therapy",
+      "name": "Retail Therapy",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Chain three shop robberies without the wanted level dropping.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "whip_it_good",
+      "name": "Whip It Good",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Get in or scan 100 different vehicles.",
+      "back": [
+        "line",
+        "vehicles",
+        100,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "gunslinger",
+      "name": "Gunslinger",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Line up five kills inside one Combat Focus.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "catch_me_if_you_can",
+      "name": "Catch Me If You Can",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Steal a departing passenger jet at the airport.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "challenging_tank",
+      "name": "Challenging Tank",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Steal a Rhino tank and use it in combat.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "sneakthief",
+      "name": "Sneakthief",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Clear a jewelry store with no alarms or witnesses.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "maximum_withdrawal",
+      "name": "Maximum Withdrawal",
+      "grade": "silver",
+      "hidden": false,
+      "req": "Crack five bank vaults and get away each time.",
+      "back": [
+        "line",
+        "vaults",
+        5,
+        "count"
+      ],
+      "reason": null
+    },
+    {
+      "id": "a_classic_blitz_play",
+      "name": "A Classic Blitz Play",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Hit an armored truck and lose the pursuit.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "the_goodtime_state",
+      "name": "The Goodtime State",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Reveal every region of the map.",
+      "back": [
+        "fog"
+      ],
+      "reason": null
+    },
+    {
+      "id": "pest_control",
+      "name": "Pest Control",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Hit one illegal operation for every gang.",
+      "back": null,
+      "reason": "gangs"
+    },
+    {
+      "id": "in_the_beginning",
+      "name": "In The Beginning\u2026",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Order a cocktail overlooking Ocean Beach.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "capital_offense",
+      "name": "Capital Offense",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Drive a car through a showroom window.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "lets_go_bowling",
+      "name": "Let's Go Bowling",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Rob the Kolt & Associates bowling alley and escape.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "personal_best",
+      "name": "Personal Best",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Max out Strength for both Jason and Lucia.",
+      "back": null,
+      "reason": "gym"
+    },
+    {
+      "id": "actions_speak_louder",
+      "name": "Actions Speak Louder",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Reach 500 actions that change your Criminal Profile.",
+      "back": null,
+      "reason": "mirror"
+    },
+    {
+      "id": "bad_luck_i_guess",
+      "name": "Bad Luck, I Guess",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Succeed at something on a second attempt.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "the_truth_is_out_there",
+      "name": "The Truth Is Out There",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Find a strange event in Leonida.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "ten_pin",
+      "name": "Ten Pin",
+      "grade": "bronze",
+      "hidden": true,
+      "req": "Take out a target with a melee drive-by.",
+      "back": null,
+      "reason": "oneoff"
+    },
+    {
+      "id": "dime_on_the_dollar",
+      "name": "Dime on the Dollar",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Launder $250,000 in Marked Bills through your contacts.",
+      "back": [
+        "line",
+        "markedbills",
+        250000,
+        "dollars"
+      ],
+      "reason": null
+    },
+    {
+      "id": "treat_yo_self",
+      "name": "Treat Yo Self",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Spend $100,000 across the shops in the game.",
+      "back": null,
+      "reason": "money"
+    },
+    {
+      "id": "little_boxes",
+      "name": "Little Boxes",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Buy every garage property on the map.",
+      "back": null,
+      "reason": "money"
+    },
+    {
+      "id": "on_the_spot",
+      "name": "On the Spot",
+      "grade": "bronze",
+      "hidden": false,
+      "req": "Register ten vehicles through Scooter Bros.",
+      "back": null,
+      "reason": "oneoff"
+    }
+  ]
+}

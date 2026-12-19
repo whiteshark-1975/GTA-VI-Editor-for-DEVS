@@ -1,0 +1,8 @@
+{
+  "source": "engine/outfiteditor.py ALLOWED_CODES",
+  "count": 2,
+  "data": [
+    "unwritten_garment",
+    "untested_state"
+  ]
+}

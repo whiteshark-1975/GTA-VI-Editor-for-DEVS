@@ -1,0 +1,13 @@
+{
+  "source": "engine/sharecode2_data.py SUFFIXES",
+  "count": 7,
+  "data": [
+    "plate_position",
+    "induction",
+    "sidesteps",
+    "interior_rollcage",
+    "bumper_f_canards",
+    "roof_scoops",
+    "respray_ext_bedliner"
+  ]
+}

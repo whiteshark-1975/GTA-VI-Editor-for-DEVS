@@ -1,0 +1,3332 @@
+{
+  "source": "engine/itemnames.py SLOT_NAMES",
+  "count": 554,
+  "named": 554,
+  "unnamed": 0,
+  "items": [
+    {
+      "hash": "00fe01ce",
+      "internal": "slotid_vmod_allander_base_plate_front_rear",
+      "label": "slotid_vmod_allander_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "017ab80b",
+      "internal": "slotid_weaponmod_smg_heavy_hguard",
+      "label": "slotid_weaponmod_smg_heavy_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "019d465d",
+      "internal": "slotid_weaponmod_smg_compact_stock_default",
+      "label": "slotid_weaponmod_smg_compact_stock_default",
+      "grade": "named"
+    },
+    {
+      "hash": "01add2ee",
+      "internal": "slotid_wardrobe_wristwear_left",
+      "label": "slotid_wardrobe_wristwear_left",
+      "grade": "named"
+    },
+    {
+      "hash": "01d7e02b",
+      "internal": "slotid_weaponmod_smg_tactical_trigger",
+      "label": "slotid_weaponmod_smg_tactical_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "022bd537",
+      "internal": "slotid_wardrobe_upper_layer_06",
+      "label": "slotid_wardrobe_upper_layer_06",
+      "grade": "named"
+    },
+    {
+      "hash": "025dd593",
+      "internal": "slotid_wardrobe_upper_layer_02",
+      "label": "slotid_wardrobe_upper_layer_02",
+      "grade": "named"
+    },
+    {
+      "hash": "02ce3956",
+      "internal": "slotid_phone_ringtone",
+      "label": "slotid_phone_ringtone",
+      "grade": "named"
+    },
+    {
+      "hash": "02e0f340",
+      "internal": "slotid_vmod_tulip_base_respray_ext_bonnet",
+      "label": "slotid_vmod_tulip_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "039023fe",
+      "internal": "slotid_weaponmod_smg_combatpdw_hguard",
+      "label": "slotid_weaponmod_smg_combatpdw_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "04603bfb",
+      "internal": "slotid_weaponkit_shotgun_pumpaction_short",
+      "label": "slotid_weaponkit_shotgun_pumpaction_short",
+      "grade": "named"
+    },
+    {
+      "hash": "0478ddf5",
+      "internal": "slotid_weaponmod_shotgun_combat_follower",
+      "label": "slotid_weaponmod_shotgun_combat_follower",
+      "grade": "named"
+    },
+    {
+      "hash": "0496652a",
+      "internal": "slotid_vmod_impaler6_base_interior_shifter_head",
+      "label": "slotid_vmod_impaler6_base_interior_shifter_head",
+      "grade": "named"
+    },
+    {
+      "hash": "04dee2ee",
+      "internal": "slotid_vmod_impaler6_base_plaques",
+      "label": "slotid_vmod_impaler6_base_plaques",
+      "grade": "named"
+    },
+    {
+      "hash": "04e63784",
+      "internal": "slotid_weaponmod_autorifle_battle_frame",
+      "label": "slotid_weaponmod_autorifle_battle_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "04f5e469",
+      "internal": "slotid_weaponmod_smg_compact_pgrip",
+      "label": "slotid_weaponmod_smg_compact_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "055baf0c",
+      "internal": "slotid_weaponkit_autorifle_assault",
+      "label": "slotid_weaponkit_autorifle_assault",
+      "grade": "named"
+    },
+    {
+      "hash": "05862acd",
+      "internal": "slotid_vmod_vivanite_base_respray_ext_trim1",
+      "label": "slotid_vmod_vivanite_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "05d343f4",
+      "internal": "slotid_vmod_baller8_base_respray_eng_exh_tips",
+      "label": "slotid_vmod_baller8_base_respray_eng_exh_tips",
+      "grade": "named"
+    },
+    {
+      "hash": "07258db8",
+      "internal": "slotid_weaponkit_melee_knife_edc",
+      "label": "slotid_weaponkit_melee_knife_edc",
+      "grade": "named"
+    },
+    {
+      "hash": "0732eafe",
+      "internal": "slotid_vmod_vivanite_base_plate_base",
+      "label": "slotid_vmod_vivanite_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "0762cae7",
+      "internal": "slotid_weaponmod_autorifle_special_under",
+      "label": "slotid_weaponmod_autorifle_special_under",
+      "grade": "named"
+    },
+    {
+      "hash": "07d9f710",
+      "internal": "slotid_vmod_tulip_base_brakediscs",
+      "label": "slotid_vmod_tulip_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "07ef6cf5",
+      "internal": "slotid_weaponmod_autorifle_special_sight",
+      "label": "slotid_weaponmod_autorifle_special_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "080b25d3",
+      "internal": "slotid_vehicle_13",
+      "label": "slotid_vehicle_13",
+      "grade": "named"
+    },
+    {
+      "hash": "08666f6b",
+      "internal": "slotid_weaponmod_shotgun_semiauto_sight",
+      "label": "slotid_weaponmod_shotgun_semiauto_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "0a2fbfbf",
+      "internal": "slotid_weaponmod_smg_combatpdw_stock",
+      "label": "slotid_weaponmod_smg_combatpdw_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "0a8f7d14",
+      "internal": "slotid_weaponmod_pistol_polymer_trigger",
+      "label": "slotid_weaponmod_pistol_polymer_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "0b2c9ad2",
+      "internal": "slotid_weaponmod_autorifle_carbine_sight",
+      "label": "slotid_weaponmod_autorifle_carbine_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "0b5fe0c2",
+      "internal": "slotid_vmod_tulip_base_respray_ext_mirrors",
+      "label": "slotid_vmod_tulip_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "0bd4da2f",
+      "internal": "slotid_weaponmod_smg_compact_sight",
+      "label": "slotid_weaponmod_smg_compact_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "0c0567ae",
+      "internal": "slotid_weaponmod_shotgun_double_barrel_default",
+      "label": "slotid_weaponmod_shotgun_double_barrel_default",
+      "grade": "named"
+    },
+    {
+      "hash": "0c065c44",
+      "internal": "slotid_wardrobe_wristwear_right",
+      "label": "slotid_wardrobe_wristwear_right",
+      "grade": "named"
+    },
+    {
+      "hash": "0c735d7b",
+      "internal": "slotid_vmod_allander_base_plate_base",
+      "label": "slotid_vmod_allander_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "0d6177da",
+      "internal": "slotid_weaponmod_smg_combatpdw_under",
+      "label": "slotid_weaponmod_smg_combatpdw_under",
+      "grade": "named"
+    },
+    {
+      "hash": "0e63a670",
+      "internal": "slotid_vmod_comet7_base_respray_eng_exh_tips",
+      "label": "slotid_vmod_comet7_base_respray_eng_exh_tips",
+      "grade": "named"
+    },
+    {
+      "hash": "0fe78176",
+      "internal": "slotid_weaponmod_revolver_magnum_trigger",
+      "label": "slotid_weaponmod_revolver_magnum_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "101fe2be",
+      "internal": "slotid_weaponmod_autorifle_battle_mag",
+      "label": "slotid_weaponmod_autorifle_battle_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "104ddb0a",
+      "internal": "slotid_facial_hair_color",
+      "label": "slotid_facial_hair_color",
+      "grade": "named"
+    },
+    {
+      "hash": "106d71ba",
+      "internal": "slotid_wardrobe_upper_layer_05",
+      "label": "slotid_wardrobe_upper_layer_05",
+      "grade": "named"
+    },
+    {
+      "hash": "10b35e71",
+      "internal": "slotid_vmod_impaler6_base_bumper_f",
+      "label": "slotid_vmod_impaler6_base_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "10e9a31d",
+      "internal": "slotid_weaponmod_tacrifle_hunting_barrel",
+      "label": "slotid_weaponmod_tacrifle_hunting_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "1142580e",
+      "internal": "slotid_vehicle_1",
+      "label": "slotid_vehicle_1",
+      "grade": "named"
+    },
+    {
+      "hash": "11450f3a",
+      "internal": "slotid_weaponmod_autorifle_carbine_frame",
+      "label": "slotid_weaponmod_autorifle_carbine_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "11ff9864",
+      "internal": "slotid_weaponmod_revolver_compact_sight",
+      "label": "slotid_weaponmod_revolver_compact_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "13588bf1",
+      "internal": "slotid_weaponmod_pistol_civilian_muzzle",
+      "label": "slotid_weaponmod_pistol_civilian_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "1360b058",
+      "internal": "slotid_weaponmod_sniper_country_optic",
+      "label": "slotid_weaponmod_sniper_country_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "138dba62",
+      "internal": "slotid_vmod_vivanite_base_plate_front_rear",
+      "label": "slotid_vmod_vivanite_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "13b596cf",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_mag_default",
+      "label": "slotid_weaponmod_shotgun_pumpaction_mag_default",
+      "grade": "named"
+    },
+    {
+      "hash": "15336ab2",
+      "internal": "slotid_weaponmod_smg_compact_hguard_short",
+      "label": "slotid_weaponmod_smg_compact_hguard_short",
+      "grade": "named"
+    },
+    {
+      "hash": "155872eb",
+      "internal": "slotid_weaponmod_pistol_military_magazine",
+      "label": "slotid_weaponmod_pistol_military_magazine",
+      "grade": "named"
+    },
+    {
+      "hash": "15cebad3",
+      "internal": "slotid_weaponmod_autorifle_carbine_hguard",
+      "label": "slotid_weaponmod_autorifle_carbine_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "16bcd734",
+      "internal": "slotid_weaponmod_tacrifle_hunting_stock",
+      "label": "slotid_weaponmod_tacrifle_hunting_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "1783a519",
+      "internal": "slotid_weaponkit_heavy_combatmg",
+      "label": "slotid_weaponkit_heavy_combatmg",
+      "grade": "named"
+    },
+    {
+      "hash": "17e5a82d",
+      "internal": "slotid_weaponmod_sniper_hunter_barrel",
+      "label": "slotid_weaponmod_sniper_hunter_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "181ea60f",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_short_barrel",
+      "label": "slotid_weaponmod_shotgun_pumpaction_short_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "18a2e7a5",
+      "internal": "slotid_weaponmod_pistol_polymer_decoration",
+      "label": "slotid_weaponmod_pistol_polymer_decoration",
+      "grade": "named"
+    },
+    {
+      "hash": "19164e97",
+      "internal": "slotid_weaponmod_autorifle_carbine_pgrip",
+      "label": "slotid_weaponmod_autorifle_carbine_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "19b16714",
+      "internal": "slotid_weaponmod_smg_tactical_bolt",
+      "label": "slotid_weaponmod_smg_tactical_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "1bfc5d88",
+      "internal": "slotid_weaponmod_smg_combatpdw_accs",
+      "label": "slotid_weaponmod_smg_combatpdw_accs",
+      "grade": "named"
+    },
+    {
+      "hash": "1ce22adf",
+      "internal": "slotid_vmod_baller8_base_boost",
+      "label": "slotid_vmod_baller8_base_boost",
+      "grade": "named"
+    },
+    {
+      "hash": "1d0eff0c",
+      "internal": "slotid_weaponmod_pistol_polymer_optic",
+      "label": "slotid_weaponmod_pistol_polymer_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "1d2757a5",
+      "internal": "slotid_unowned_weapons_0",
+      "label": "slotid_unowned_weapons_0",
+      "grade": "named"
+    },
+    {
+      "hash": "1d9bc810",
+      "internal": "slotid_locker_armor_01",
+      "label": "slotid_locker_armor_01",
+      "grade": "named"
+    },
+    {
+      "hash": "1dd52122",
+      "internal": "slotid_locker",
+      "label": "slotid_locker",
+      "grade": "named"
+    },
+    {
+      "hash": "1e08c4a0",
+      "internal": "slotid_vmod_chavosxs_base_rims",
+      "label": "slotid_vmod_chavosxs_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "1e40ec3d",
+      "internal": "slotid_vmod_baller8_base_wheel_rim_size",
+      "label": "slotid_vmod_baller8_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "1ed48e6a",
+      "internal": "slotid_vmod_ganado_base_transmission",
+      "label": "slotid_vmod_ganado_base_transmission",
+      "grade": "named"
+    },
+    {
+      "hash": "1eeeb258",
+      "internal": "slotid_facial_hair_style",
+      "label": "slotid_facial_hair_style",
+      "grade": "named"
+    },
+    {
+      "hash": "1fad91bb",
+      "internal": "slotid_weaponmod_sniper_country_barrel",
+      "label": "slotid_weaponmod_sniper_country_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "1fb1711c",
+      "internal": "slotid_vmod_baller8_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_baller8_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "1fbdd9e9",
+      "internal": "slotid_weaponmod_sniper_country_frame",
+      "label": "slotid_weaponmod_sniper_country_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "2015fc8a",
+      "internal": "slotid_weaponmod_autorifle_assault_sight_default",
+      "label": "slotid_weaponmod_autorifle_assault_sight_default",
+      "grade": "named"
+    },
+    {
+      "hash": "2026ebbb",
+      "internal": "slotid_weaponkit_shotgun_combat",
+      "label": "slotid_weaponkit_shotgun_combat",
+      "grade": "named"
+    },
+    {
+      "hash": "20cbedc5",
+      "internal": "slotid_weaponkit_autorifle_assault_short",
+      "label": "slotid_weaponkit_autorifle_assault_short",
+      "grade": "named"
+    },
+    {
+      "hash": "20e28791",
+      "internal": "slotid_weaponmod_shotgun_semiauto_magazine_short",
+      "label": "slotid_weaponmod_shotgun_semiauto_magazine_short",
+      "grade": "named"
+    },
+    {
+      "hash": "20f5cbcb",
+      "internal": "slotid_player_gender",
+      "label": "slotid_player_gender",
+      "grade": "named"
+    },
+    {
+      "hash": "2255fa35",
+      "internal": "slotid_vehicle_0",
+      "label": "slotid_vehicle_0",
+      "grade": "named"
+    },
+    {
+      "hash": "2278c73a",
+      "internal": "slotid_vmod_montagne_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_montagne_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "23670bae",
+      "internal": "slotid_weaponmod_heavy_combatmg_muzzle",
+      "label": "slotid_weaponmod_heavy_combatmg_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "23c538be",
+      "internal": "slotid_trunk",
+      "label": "slotid_trunk",
+      "grade": "named"
+    },
+    {
+      "hash": "249d7249",
+      "internal": "slotid_vmod_comet7_base_rims",
+      "label": "slotid_vmod_comet7_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "25fad758",
+      "internal": "slotid_weaponmod_tacrifle_hunting_muzzle",
+      "label": "slotid_weaponmod_tacrifle_hunting_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "27608c92",
+      "internal": "slotid_weaponkit_revolver_civilian",
+      "label": "slotid_weaponkit_revolver_civilian",
+      "grade": "named"
+    },
+    {
+      "hash": "2791601e",
+      "internal": "slotid_vmod_comet7_base_wheel_rim_size",
+      "label": "slotid_vmod_comet7_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "283b4464",
+      "internal": "slotid_weaponmod_heavy_combatmg_lid",
+      "label": "slotid_weaponmod_heavy_combatmg_lid",
+      "grade": "named"
+    },
+    {
+      "hash": "28907d1a",
+      "internal": "slotid_weaponmod_tacrifle_hunting_pgrip",
+      "label": "slotid_weaponmod_tacrifle_hunting_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "28c55020",
+      "internal": "slotid_weaponkit_autorifle_special",
+      "label": "slotid_weaponkit_autorifle_special",
+      "grade": "named"
+    },
+    {
+      "hash": "28e5e6dc",
+      "internal": "slotid_safehouse",
+      "label": "slotid_safehouse",
+      "grade": "named"
+    },
+    {
+      "hash": "29588d22",
+      "internal": "slotid_vmod_impaler6_base_brakediscs",
+      "label": "slotid_vmod_impaler6_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "2addcb32",
+      "internal": "slotid_weaponmod_smg_heavy_bolt",
+      "label": "slotid_weaponmod_smg_heavy_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "2b1966cd",
+      "internal": "slotid_weaponmod_heavy_combatmg_hshield",
+      "label": "slotid_weaponmod_heavy_combatmg_hshield",
+      "grade": "named"
+    },
+    {
+      "hash": "2bbedde4",
+      "internal": "slotid_vmod_baller8_base_manufacturer_paint",
+      "label": "slotid_vmod_baller8_base_manufacturer_paint",
+      "grade": "named"
+    },
+    {
+      "hash": "2be9c133",
+      "internal": "slotid_weaponmod_revolver_civilian_trigger",
+      "label": "slotid_weaponmod_revolver_civilian_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "2c3af0a6",
+      "internal": "slotid_weaponmod_pistol_service_pgrip",
+      "label": "slotid_weaponmod_pistol_service_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "2c645ffa",
+      "internal": "slotid_vmod_comet7_base_wear_exhaust",
+      "label": "slotid_vmod_comet7_base_wear_exhaust",
+      "grade": "named"
+    },
+    {
+      "hash": "2c67cef6",
+      "internal": "slotid_weaponmod_shotgun_double_stock_short",
+      "label": "slotid_weaponmod_shotgun_double_stock_short",
+      "grade": "named"
+    },
+    {
+      "hash": "2d09b655",
+      "internal": "slotid_loadout_0_kit_looks",
+      "label": "slotid_loadout_0_kit_looks",
+      "grade": "named"
+    },
+    {
+      "hash": "2edf304c",
+      "internal": "slotid_vmod_ganado_base_engine",
+      "label": "slotid_vmod_ganado_base_engine",
+      "grade": "named"
+    },
+    {
+      "hash": "2f239b91",
+      "internal": "slotid_vmod_tulip_base_respray_eng_exh_tips",
+      "label": "slotid_vmod_tulip_base_respray_eng_exh_tips",
+      "grade": "named"
+    },
+    {
+      "hash": "2fa4a5dc",
+      "internal": "slotid_vmod_vivanite_base_respray_int_stitching",
+      "label": "slotid_vmod_vivanite_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "30472525",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_stock_short",
+      "label": "slotid_weaponmod_shotgun_pumpaction_stock_short",
+      "grade": "named"
+    },
+    {
+      "hash": "30484f1a",
+      "internal": "slotid_vmod_ganado_base_body_kit",
+      "label": "slotid_vmod_ganado_base_body_kit",
+      "grade": "named"
+    },
+    {
+      "hash": "30cf1788",
+      "internal": "slotid_weaponmod_smg_heavy_mag",
+      "label": "slotid_weaponmod_smg_heavy_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "31e346fe",
+      "internal": "slotid_vmod_montagne_base_rims",
+      "label": "slotid_vmod_montagne_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "31ef8d0c",
+      "internal": "slotid_wardrobe_headwear_03",
+      "label": "slotid_wardrobe_headwear_03",
+      "grade": "named"
+    },
+    {
+      "hash": "31f89f84",
+      "internal": "slotid_weaponkit_revolver_magnum",
+      "label": "slotid_weaponkit_revolver_magnum",
+      "grade": "named"
+    },
+    {
+      "hash": "32d17c82",
+      "internal": "slotid_vmod_chavosxs_base_respray_ext_bonnet",
+      "label": "slotid_vmod_chavosxs_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "334bdc73",
+      "internal": "slotid_trunk_slot_1",
+      "label": "slotid_trunk_slot_1",
+      "grade": "named"
+    },
+    {
+      "hash": "348aeb34",
+      "internal": "slotid_vmod_ganado_base_restoration_trim",
+      "label": "slotid_vmod_ganado_base_restoration_trim",
+      "grade": "named"
+    },
+    {
+      "hash": "350b0ff0",
+      "internal": "slotid_vmod_impaler6_base_kits",
+      "label": "slotid_vmod_impaler6_base_kits",
+      "grade": "named"
+    },
+    {
+      "hash": "361267d8",
+      "internal": "slotid_weaponmod_smg_combatpdw_mag",
+      "label": "slotid_weaponmod_smg_combatpdw_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "369f6322",
+      "internal": "slotid_weaponmod_smg_heavy_barrel",
+      "label": "slotid_weaponmod_smg_heavy_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "36f489ad",
+      "internal": "slotid_weaponkit_shotgun_semiauto_short",
+      "label": "slotid_weaponkit_shotgun_semiauto_short",
+      "grade": "named"
+    },
+    {
+      "hash": "37fc81f1",
+      "internal": "slotid_vmod_chavosxs_base_plate_front_rear",
+      "label": "slotid_vmod_chavosxs_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "38163ae3",
+      "internal": "slotid_vmod_ganado_base_restoration_bumper_f",
+      "label": "slotid_vmod_ganado_base_restoration_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "386173cc",
+      "internal": "slotid_weaponmod_pistol_military_muzzle",
+      "label": "slotid_weaponmod_pistol_military_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "38a9f0a4",
+      "internal": "slotid_vmod_comet7_base_respray_ext_mirrors",
+      "label": "slotid_vmod_comet7_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "38d5cdef",
+      "internal": "slotid_weaponmod_smg_tactical_mag",
+      "label": "slotid_weaponmod_smg_tactical_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "39016e3e",
+      "internal": "slotid_weaponmod_tacrifle_carbine_muzzle",
+      "label": "slotid_weaponmod_tacrifle_carbine_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "397d4a02",
+      "internal": "slotid_weaponmod_smg_machine_bolt",
+      "label": "slotid_weaponmod_smg_machine_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "399d4bf8",
+      "internal": "slotid_weaponmod_autorifle_battle_trigger",
+      "label": "slotid_weaponmod_autorifle_battle_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "39adfa62",
+      "internal": "slotid_weaponmod_autorifle_assault_muzzle_default",
+      "label": "slotid_weaponmod_autorifle_assault_muzzle_default",
+      "grade": "named"
+    },
+    {
+      "hash": "3a022088",
+      "internal": "slotid_vmod_comet7_base_brakediscs",
+      "label": "slotid_vmod_comet7_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "3a1c76f6",
+      "internal": "slotid_weaponmod_autorifle_battle_dcover",
+      "label": "slotid_weaponmod_autorifle_battle_dcover",
+      "grade": "named"
+    },
+    {
+      "hash": "3afc3978",
+      "internal": "slotid_currency_cash_1000000",
+      "label": "slotid_currency_cash_1000000",
+      "grade": "named"
+    },
+    {
+      "hash": "3b353f5e",
+      "internal": "slotid_weaponmod_smg_compact_frame",
+      "label": "slotid_weaponmod_smg_compact_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "3b5b4d99",
+      "internal": "slotid_vmod_tulip_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_tulip_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "3b9e9cc8",
+      "internal": "slotid_vmod_comet7_base_wear_engine",
+      "label": "slotid_vmod_comet7_base_wear_engine",
+      "grade": "named"
+    },
+    {
+      "hash": "3c167aba",
+      "internal": "slotid_weaponmod_tacrifle_carbine_sight",
+      "label": "slotid_weaponmod_tacrifle_carbine_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "3cc3e9c0",
+      "internal": "slotid_vmod_ganado_base_manufacturer_paint",
+      "label": "slotid_vmod_ganado_base_manufacturer_paint",
+      "grade": "named"
+    },
+    {
+      "hash": "3d1d60f0",
+      "internal": "slotid_vmod_montagne_base_plate_base",
+      "label": "slotid_vmod_montagne_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "3dabbfa7",
+      "internal": "slotid_wardrobe",
+      "label": "slotid_wardrobe",
+      "grade": "named"
+    },
+    {
+      "hash": "3e61bddb",
+      "internal": "slotid_weaponmod_shotgun_combat_barrel",
+      "label": "slotid_weaponmod_shotgun_combat_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "3e64bd32",
+      "internal": "slotid_vmod_ganado_base_respray_int_stitching",
+      "label": "slotid_vmod_ganado_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "3edc3c10",
+      "internal": "slotid_wardrobe_undergarments_upper",
+      "label": "slotid_wardrobe_undergarments_upper",
+      "grade": "named"
+    },
+    {
+      "hash": "3f4a106c",
+      "internal": "slotid_weaponmod_smg_combatpdw_trigger",
+      "label": "slotid_weaponmod_smg_combatpdw_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "3f6f1e35",
+      "internal": "slotid_vmod_baller8_base_manufacturer_paint_type",
+      "label": "slotid_vmod_baller8_base_manufacturer_paint_type",
+      "grade": "named"
+    },
+    {
+      "hash": "4006abb6",
+      "internal": "slotid_vmod_ganado_base_wear_exhaust",
+      "label": "slotid_vmod_ganado_base_wear_exhaust",
+      "grade": "named"
+    },
+    {
+      "hash": "413dc43e",
+      "internal": "slotid_vmod_ganado_base_plate_front_rear",
+      "label": "slotid_vmod_ganado_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "4149810c",
+      "internal": "slotid_weaponmod_shotgun_sbs_hguard_short",
+      "label": "slotid_weaponmod_shotgun_sbs_hguard_short",
+      "grade": "named"
+    },
+    {
+      "hash": "42d8c40d",
+      "internal": "slotid_weaponmod_smg_combatpdw_sight",
+      "label": "slotid_weaponmod_smg_combatpdw_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "42ff17f1",
+      "internal": "slotid_weaponmod_revolver_magnum_sight",
+      "label": "slotid_weaponmod_revolver_magnum_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "4469d777",
+      "internal": "slotid_weaponmod_autorifle_battle_hguard",
+      "label": "slotid_weaponmod_autorifle_battle_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "44e75688",
+      "internal": "slotid_vmod_allander_base_rims",
+      "label": "slotid_vmod_allander_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "44fdad6b",
+      "internal": "slotid_weaponkit_heavy_gpmg",
+      "label": "slotid_weaponkit_heavy_gpmg",
+      "grade": "named"
+    },
+    {
+      "hash": "452e1ac6",
+      "internal": "slotid_vmod_ganado_base_spoiler",
+      "label": "slotid_vmod_ganado_base_spoiler",
+      "grade": "named"
+    },
+    {
+      "hash": "453e6ecd",
+      "internal": "slotid_weaponmod_smg_micro_mag",
+      "label": "slotid_weaponmod_smg_micro_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "456c2f82",
+      "internal": "slotid_weaponmod_shotgun_semiauto_forend",
+      "label": "slotid_weaponmod_shotgun_semiauto_forend",
+      "grade": "named"
+    },
+    {
+      "hash": "46444734",
+      "internal": "slotid_vmod_comet7_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_comet7_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "4760bda4",
+      "internal": "slotid_weaponmod_sniper_hunter_frame_default",
+      "label": "slotid_weaponmod_sniper_hunter_frame_default",
+      "grade": "named"
+    },
+    {
+      "hash": "48c26615",
+      "internal": "slotid_garage",
+      "label": "slotid_garage",
+      "grade": "named"
+    },
+    {
+      "hash": "4901c631",
+      "internal": "slotid_vmod_vivanite_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_vivanite_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "4a23a3b0",
+      "internal": "slotid_weaponmod_pistol_tactical_slide",
+      "label": "slotid_weaponmod_pistol_tactical_slide",
+      "grade": "named"
+    },
+    {
+      "hash": "4a6551d4",
+      "internal": "slotid_vmod_impaler6_base_bumper_r",
+      "label": "slotid_vmod_impaler6_base_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "4b83f4c0",
+      "internal": "slotid_vmod_ganado_base_splitter",
+      "label": "slotid_vmod_ganado_base_splitter",
+      "grade": "named"
+    },
+    {
+      "hash": "4bb3131c",
+      "internal": "slotid_weaponmod_tacrifle_carbine_bolt",
+      "label": "slotid_weaponmod_tacrifle_carbine_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "4bc46654",
+      "internal": "slotid_vmod_tulip_base_plate_front_rear",
+      "label": "slotid_vmod_tulip_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "4c3512cf",
+      "internal": "slotid_weaponmod_autorifle_special_accs",
+      "label": "slotid_weaponmod_autorifle_special_accs",
+      "grade": "named"
+    },
+    {
+      "hash": "4d35fa02",
+      "internal": "slotid_weaponmod_autorifle_assault_decoration",
+      "label": "slotid_weaponmod_autorifle_assault_decoration",
+      "grade": "named"
+    },
+    {
+      "hash": "4d742b42",
+      "internal": "slotid_vmod_impaler6_base_respray_wheel_brake_caliper",
+      "label": "slotid_vmod_impaler6_base_respray_wheel_brake_caliper",
+      "grade": "named"
+    },
+    {
+      "hash": "4e4e82c8",
+      "internal": "slotid_weaponkit_melee_knife_fixed",
+      "label": "slotid_weaponkit_melee_knife_fixed",
+      "grade": "named"
+    },
+    {
+      "hash": "4eb83e68",
+      "internal": "slotid_phone_mods",
+      "label": "slotid_phone_mods",
+      "grade": "named"
+    },
+    {
+      "hash": "4ebe04a5",
+      "internal": "slotid_vmod_baller8_base_plate_front_rear",
+      "label": "slotid_vmod_baller8_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "50a2b0dd",
+      "internal": "slotid_weaponmod_revolver_long_trigger",
+      "label": "slotid_weaponmod_revolver_long_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "512c4d53",
+      "internal": "slotid_vmod_comet7_base_wear_wheels",
+      "label": "slotid_vmod_comet7_base_wear_wheels",
+      "grade": "named"
+    },
+    {
+      "hash": "5155be97",
+      "internal": "slotid_weaponmod_shotgun_semiauto_frame",
+      "label": "slotid_weaponmod_shotgun_semiauto_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "5192b405",
+      "internal": "slotid_weaponmod_revolver_long_sight",
+      "label": "slotid_weaponmod_revolver_long_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "51ecbeef",
+      "internal": "slotid_vmod_comet7_base_respray_int_stitching",
+      "label": "slotid_vmod_comet7_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "52431b90",
+      "internal": "slotid_vmod_baller8_base_respray_ext_mirrors",
+      "label": "slotid_vmod_baller8_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "527d4257",
+      "internal": "slotid_vmod_baller8_base_respray_int_stitching",
+      "label": "slotid_vmod_baller8_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "547c6158",
+      "internal": "slotid_weaponmod_revolver_long_frame",
+      "label": "slotid_weaponmod_revolver_long_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "548c62f1",
+      "internal": "slotid_weaponmod_pistol_polymer_muzzle",
+      "label": "slotid_weaponmod_pistol_polymer_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "54952067",
+      "internal": "slotid_vehicle_storage",
+      "label": "slotid_vehicle_storage",
+      "grade": "named"
+    },
+    {
+      "hash": "54f84ee0",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_bolt",
+      "label": "slotid_weaponmod_shotgun_pumpaction_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "55369102",
+      "internal": "slotid_vmod_chavosxs_base_respray_wheel_brake_caliper",
+      "label": "slotid_vmod_chavosxs_base_respray_wheel_brake_caliper",
+      "grade": "named"
+    },
+    {
+      "hash": "55f8e085",
+      "internal": "slotid_weaponmod_smg_combatpdw_barrel",
+      "label": "slotid_weaponmod_smg_combatpdw_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "5630957f",
+      "internal": "slotid_weaponmod_autorifle_assault_trigger",
+      "label": "slotid_weaponmod_autorifle_assault_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "567ab941",
+      "internal": "slotid_weaponmod_pistol_tactical_mag",
+      "label": "slotid_weaponmod_pistol_tactical_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "57cad568",
+      "internal": "slotid_weaponmod_autorifle_battle_bolt",
+      "label": "slotid_weaponmod_autorifle_battle_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "57d30765",
+      "internal": "slotid_weaponkit_autorifle_carbine",
+      "label": "slotid_weaponkit_autorifle_carbine",
+      "grade": "named"
+    },
+    {
+      "hash": "58dd14da",
+      "internal": "slotid_currency_cash_container",
+      "label": "slotid_currency_cash_container",
+      "grade": "named"
+    },
+    {
+      "hash": "58f68b82",
+      "internal": "slotid_vmod_allander_base_respray_int_stitching",
+      "label": "slotid_vmod_allander_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "5a2d7964",
+      "internal": "slotid_weaponmod_heavy_combatmg_stock",
+      "label": "slotid_weaponmod_heavy_combatmg_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "5a55e8e9",
+      "internal": "slotid_weaponmod_shotgun_semiauto_bolt",
+      "label": "slotid_weaponmod_shotgun_semiauto_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "5b00c382",
+      "internal": "slotid_vmod_baller8_base_brakediscs",
+      "label": "slotid_vmod_baller8_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "5b2f781e",
+      "internal": "slotid_vmod_impaler6_base_exhaust_vfx",
+      "label": "slotid_vmod_impaler6_base_exhaust_vfx",
+      "grade": "named"
+    },
+    {
+      "hash": "5bf461bd",
+      "internal": "slotid_weaponmod_heavy_combatmg_mag",
+      "label": "slotid_weaponmod_heavy_combatmg_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "5c17da18",
+      "internal": "slotid_weaponmod_sniper_country_stock",
+      "label": "slotid_weaponmod_sniper_country_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "5c1e8587",
+      "internal": "slotid_weaponmod_revolver_civilian_frame",
+      "label": "slotid_weaponmod_revolver_civilian_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "5c9c0f40",
+      "internal": "slotid_weaponmod_smg_heavy_frame",
+      "label": "slotid_weaponmod_smg_heavy_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "5ce0481a",
+      "internal": "slotid_weaponmod_smg_heavy_trigger",
+      "label": "slotid_weaponmod_smg_heavy_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "5d7ce839",
+      "internal": "slotid_weaponmod_autorifle_assault_optic",
+      "label": "slotid_weaponmod_autorifle_assault_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "5e21b84f",
+      "internal": "slotid_carried_commodity",
+      "label": "slotid_carried_commodity",
+      "grade": "named"
+    },
+    {
+      "hash": "5ea59a44",
+      "internal": "slotid_weaponkit_pistol_service",
+      "label": "slotid_weaponkit_pistol_service",
+      "grade": "named"
+    },
+    {
+      "hash": "5f8d7725",
+      "internal": "slotid_wardrobe_piercing",
+      "label": "slotid_wardrobe_piercing",
+      "grade": "named"
+    },
+    {
+      "hash": "5ff915fb",
+      "internal": "slotid_weapon_container",
+      "label": "slotid_weapon_container",
+      "grade": "named"
+    },
+    {
+      "hash": "61976174",
+      "internal": "slotid_vmod_tulip_base_respray_ext_roof_colour",
+      "label": "slotid_vmod_tulip_base_respray_ext_roof_colour",
+      "grade": "named"
+    },
+    {
+      "hash": "622b3526",
+      "internal": "slotid_weaponmod_shotgun_semiauto_magazine",
+      "label": "slotid_weaponmod_shotgun_semiauto_magazine",
+      "grade": "named"
+    },
+    {
+      "hash": "6243aab3",
+      "internal": "slotid_vmod_chavosxs_base_respray_eng_exh_tips",
+      "label": "slotid_vmod_chavosxs_base_respray_eng_exh_tips",
+      "grade": "named"
+    },
+    {
+      "hash": "6263ed02",
+      "internal": "slotid_vmod_allander_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_allander_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "626ec39b",
+      "internal": "slotid_vmod_ganado_base_plate_base",
+      "label": "slotid_vmod_ganado_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "62d1d25b",
+      "internal": "slotid_weaponmod_smg_combatpdw_bolt",
+      "label": "slotid_weaponmod_smg_combatpdw_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "63959f4d",
+      "internal": "slotid_weaponmod_tool_flashlight_light",
+      "label": "slotid_weaponmod_tool_flashlight_light",
+      "grade": "named"
+    },
+    {
+      "hash": "63cc2800",
+      "internal": "slotid_vmod_vivanite_base_wheel_rim_size",
+      "label": "slotid_vmod_vivanite_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "646418d5",
+      "internal": "slotid_vmod_impaler6_base_plate_base",
+      "label": "slotid_vmod_impaler6_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "65c4047b",
+      "internal": "slotid_weaponmod_sniper_hunter_bolt",
+      "label": "slotid_weaponmod_sniper_hunter_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "671df70d",
+      "internal": "slotid_wardrobe_eyewear",
+      "label": "slotid_wardrobe_eyewear",
+      "grade": "named"
+    },
+    {
+      "hash": "67278bd9",
+      "internal": "slotid_vmod_vivanite_base_respray_chs_frame",
+      "label": "slotid_vmod_vivanite_base_respray_chs_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "67aa8e9c",
+      "internal": "slotid_weaponmod_pistol_civilian_frame",
+      "label": "slotid_weaponmod_pistol_civilian_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "68146fbf",
+      "internal": "slotid_hair_style",
+      "label": "slotid_hair_style",
+      "grade": "named"
+    },
+    {
+      "hash": "68612a6c",
+      "internal": "slotid_vmod_tulip_base_roof",
+      "label": "slotid_vmod_tulip_base_roof",
+      "grade": "named"
+    },
+    {
+      "hash": "68ce64da",
+      "internal": "slotid_weaponmod_revolver_civilian_barrel",
+      "label": "slotid_weaponmod_revolver_civilian_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "69b0600c",
+      "internal": "slotid_weaponmod_smg_heavy_stock",
+      "label": "slotid_weaponmod_smg_heavy_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "6a05d6bc",
+      "internal": "slotid_weaponkit_sniper_country",
+      "label": "slotid_weaponkit_sniper_country",
+      "grade": "named"
+    },
+    {
+      "hash": "6a44de01",
+      "internal": "slotid_vmod_allander_base_respray_ext_roof",
+      "label": "slotid_vmod_allander_base_respray_ext_roof",
+      "grade": "named"
+    },
+    {
+      "hash": "6a73547b",
+      "internal": "slotid_weaponmod_smg_micro_pgrip",
+      "label": "slotid_weaponmod_smg_micro_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "6afffcd6",
+      "internal": "slotid_weaponkit_tacrifle_hunting",
+      "label": "slotid_weaponkit_tacrifle_hunting",
+      "grade": "named"
+    },
+    {
+      "hash": "6ba562d4",
+      "internal": "slotid_weaponmod_smg_micro_frame",
+      "label": "slotid_weaponmod_smg_micro_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "6bad8b7c",
+      "internal": "slotid_vmod_vivanite_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_vivanite_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "6bdb81b0",
+      "internal": "slotid_vmod_montagne_base_respray_ext_trim1",
+      "label": "slotid_vmod_montagne_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "6c8cdba4",
+      "internal": "slotid_weaponkit_tool_flashlight",
+      "label": "slotid_weaponkit_tool_flashlight",
+      "grade": "named"
+    },
+    {
+      "hash": "6ccf0699",
+      "internal": "slotid_weaponmod_shotgun_sbs_hguard_default",
+      "label": "slotid_weaponmod_shotgun_sbs_hguard_default",
+      "grade": "named"
+    },
+    {
+      "hash": "6cdf66c3",
+      "internal": "slotid_vmod_comet7_base_respray_ext_bonnet",
+      "label": "slotid_vmod_comet7_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "6e6ba5fe",
+      "internal": "slotid_wardrobe_phone",
+      "label": "slotid_wardrobe_phone",
+      "grade": "named"
+    },
+    {
+      "hash": "6faa1eca",
+      "internal": "slotid_vmod_comet7_base_respray_ext_roof_colour",
+      "label": "slotid_vmod_comet7_base_respray_ext_roof_colour",
+      "grade": "named"
+    },
+    {
+      "hash": "6fda475b",
+      "internal": "slotid_vmod_ganado_base_seats",
+      "label": "slotid_vmod_ganado_base_seats",
+      "grade": "named"
+    },
+    {
+      "hash": "700de90d",
+      "internal": "slotid_weaponmod_shotgun_semiauto_stock",
+      "label": "slotid_weaponmod_shotgun_semiauto_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "7034d273",
+      "internal": "slotid_vmod_baller8_base_respray_ext_trim1",
+      "label": "slotid_vmod_baller8_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "71213e59",
+      "internal": "slotid_weaponkit_melee_knife",
+      "label": "slotid_weaponkit_melee_knife",
+      "grade": "named"
+    },
+    {
+      "hash": "72981edb",
+      "internal": "slotid_weaponmod_tacrifle_hunting_mag",
+      "label": "slotid_weaponmod_tacrifle_hunting_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "72b78039",
+      "internal": "slotid_weaponmod_pistol_civilian_optic",
+      "label": "slotid_weaponmod_pistol_civilian_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "73104416",
+      "internal": "slotid_weaponmod_pistol_tactical_trigger",
+      "label": "slotid_weaponmod_pistol_tactical_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "7337715e",
+      "internal": "slotid_weaponmod_pistol_tactical_barrel",
+      "label": "slotid_weaponmod_pistol_tactical_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "733bbff2",
+      "internal": "slotid_weaponkit_melee_bat_metal",
+      "label": "slotid_weaponkit_melee_bat_metal",
+      "grade": "named"
+    },
+    {
+      "hash": "73dbb457",
+      "internal": "slotid_vmod_ganado_base_kits",
+      "label": "slotid_vmod_ganado_base_kits",
+      "grade": "named"
+    },
+    {
+      "hash": "741525ab",
+      "internal": "slotid_weaponmod_pistol_military_barrel",
+      "label": "slotid_weaponmod_pistol_military_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "747eb7eb",
+      "internal": "slotid_weaponmod_pistol_military_slide",
+      "label": "slotid_weaponmod_pistol_military_slide",
+      "grade": "named"
+    },
+    {
+      "hash": "74b680fb",
+      "internal": "slotid_wardrobe_footwear_01",
+      "label": "slotid_wardrobe_footwear_01",
+      "grade": "named"
+    },
+    {
+      "hash": "7538b8b6",
+      "internal": "slotid_weaponmod_tacrifle_carbine_frame",
+      "label": "slotid_weaponmod_tacrifle_carbine_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "75755b8b",
+      "internal": "slotid_weaponmod_autorifle_assault_stock_short",
+      "label": "slotid_weaponmod_autorifle_assault_stock_short",
+      "grade": "named"
+    },
+    {
+      "hash": "75c60257",
+      "internal": "slotid_weaponmod_heavy_combatmg_sight",
+      "label": "slotid_weaponmod_heavy_combatmg_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "75d3a558",
+      "internal": "slotid_vmod_impaler6_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_impaler6_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "75eb6957",
+      "internal": "slotid_wardrobe_undergarments_lower",
+      "label": "slotid_wardrobe_undergarments_lower",
+      "grade": "named"
+    },
+    {
+      "hash": "75f4e212",
+      "internal": "slotid_weaponmod_smg_tactical_barrel",
+      "label": "slotid_weaponmod_smg_tactical_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "760574e6",
+      "internal": "slotid_weaponmod_shotgun_semiauto_stock_short",
+      "label": "slotid_weaponmod_shotgun_semiauto_stock_short",
+      "grade": "named"
+    },
+    {
+      "hash": "7802a00f",
+      "internal": "slotid_property_storage",
+      "label": "slotid_property_storage",
+      "grade": "named"
+    },
+    {
+      "hash": "788d0627",
+      "internal": "slotid_currency_cash_95000",
+      "label": "slotid_currency_cash_95000",
+      "grade": "named"
+    },
+    {
+      "hash": "78e73dd0",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_mag_short",
+      "label": "slotid_weaponmod_shotgun_pumpaction_mag_short",
+      "grade": "named"
+    },
+    {
+      "hash": "7916d777",
+      "internal": "slotid_weaponmod_smg_compact_barrel_default",
+      "label": "slotid_weaponmod_smg_compact_barrel_default",
+      "grade": "named"
+    },
+    {
+      "hash": "79440892",
+      "internal": "slotid_weaponmod_shotgun_sbs_stock_short",
+      "label": "slotid_weaponmod_shotgun_sbs_stock_short",
+      "grade": "named"
+    },
+    {
+      "hash": "79866a79",
+      "internal": "slotid_vmod_tulip_base_plate_base",
+      "label": "slotid_vmod_tulip_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "7a78c04d",
+      "internal": "slotid_owned_weapons_0",
+      "label": "slotid_owned_weapons_0",
+      "grade": "named"
+    },
+    {
+      "hash": "7ac9b65d",
+      "internal": "slotid_weaponkit_smg_tactical",
+      "label": "slotid_weaponkit_smg_tactical",
+      "grade": "named"
+    },
+    {
+      "hash": "7b3af719",
+      "internal": "slotid_wardrobe_lower_layer_02",
+      "label": "slotid_wardrobe_lower_layer_02",
+      "grade": "named"
+    },
+    {
+      "hash": "7bed779f",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_sight",
+      "label": "slotid_weaponmod_shotgun_pumpaction_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "7befe2b2",
+      "internal": "slotid_vmod_ganado_base_intakes",
+      "label": "slotid_vmod_ganado_base_intakes",
+      "grade": "named"
+    },
+    {
+      "hash": "7c8b37cc",
+      "internal": "slotid_registration",
+      "label": "slotid_registration",
+      "grade": "named"
+    },
+    {
+      "hash": "7d657720",
+      "internal": "slotid_weaponmod_shotgun_double_forend",
+      "label": "slotid_weaponmod_shotgun_double_forend",
+      "grade": "named"
+    },
+    {
+      "hash": "7d6dc864",
+      "internal": "slotid_weaponmod_shotgun_semiauto_barrel",
+      "label": "slotid_weaponmod_shotgun_semiauto_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "7dc15439",
+      "internal": "slotid_weaponmod_sniper_country_bolt",
+      "label": "slotid_weaponmod_sniper_country_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "7e998cfd",
+      "internal": "slotid_vmod_comet7_base_plate_base",
+      "label": "slotid_vmod_comet7_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "7f1237ad",
+      "internal": "slotid_vmod_impaler6_base_respray_chs_frame",
+      "label": "slotid_vmod_impaler6_base_respray_chs_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "7f55cbdf",
+      "internal": "slotid_weaponmod_smg_heavy_sight",
+      "label": "slotid_weaponmod_smg_heavy_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "7fd4b26a",
+      "internal": "slotid_weaponkit_smg_heavy",
+      "label": "slotid_weaponkit_smg_heavy",
+      "grade": "named"
+    },
+    {
+      "hash": "803ecfa3",
+      "internal": "slotid_vmod_montagne_base_brakediscs",
+      "label": "slotid_vmod_montagne_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "804df432",
+      "internal": "slotid_vmod_chavosxs_base_plate_base",
+      "label": "slotid_vmod_chavosxs_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "807817cd",
+      "internal": "slotid_weaponmod_shotgun_sbs_frame",
+      "label": "slotid_weaponmod_shotgun_sbs_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "8195e190",
+      "internal": "slotid_vmod_montagne_base_respray_ext_mirrors",
+      "label": "slotid_vmod_montagne_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "81ec01b3",
+      "internal": "slotid_vmod_allander_base_wheel_rim_size",
+      "label": "slotid_vmod_allander_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "8272885d",
+      "internal": "slotid_weaponkit_shotgun_semiauto",
+      "label": "slotid_weaponkit_shotgun_semiauto",
+      "grade": "named"
+    },
+    {
+      "hash": "833479a7",
+      "internal": "slotid_vmod_chavosxs_base_respray_ext_roof",
+      "label": "slotid_vmod_chavosxs_base_respray_ext_roof",
+      "grade": "named"
+    },
+    {
+      "hash": "835411ac",
+      "internal": "slotid_weaponmod_pistol_tactical_sight",
+      "label": "slotid_weaponmod_pistol_tactical_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "838cabce",
+      "internal": "slotid_weaponmod_smg_machine_mag",
+      "label": "slotid_weaponmod_smg_machine_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "84455f8b",
+      "internal": "slotid_vmod_allander_base_respray_ext_trim1",
+      "label": "slotid_vmod_allander_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "84500713",
+      "internal": "slotid_vmod_montagne_base_respray_eng_exh_tips",
+      "label": "slotid_vmod_montagne_base_respray_eng_exh_tips",
+      "grade": "named"
+    },
+    {
+      "hash": "848f6ebb",
+      "internal": "slotid_phone_wallpaper",
+      "label": "slotid_phone_wallpaper",
+      "grade": "named"
+    },
+    {
+      "hash": "851847c4",
+      "internal": "slotid_phone_case",
+      "label": "slotid_phone_case",
+      "grade": "named"
+    },
+    {
+      "hash": "8579300d",
+      "internal": "slotid_vmod_ganado_base_exhaust",
+      "label": "slotid_vmod_ganado_base_exhaust",
+      "grade": "named"
+    },
+    {
+      "hash": "857f8693",
+      "internal": "slotid_weaponmod_tacrifle_hunting_bolt",
+      "label": "slotid_weaponmod_tacrifle_hunting_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "85fc2386",
+      "internal": "slotid_wardrobe_footwear_02",
+      "label": "slotid_wardrobe_footwear_02",
+      "grade": "named"
+    },
+    {
+      "hash": "866a777a",
+      "internal": "slotid_weaponmod_autorifle_battle_barrel",
+      "label": "slotid_weaponmod_autorifle_battle_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "867cce97",
+      "internal": "slotid_weaponmod_smg_micro_trigger",
+      "label": "slotid_weaponmod_smg_micro_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "86e3a25b",
+      "internal": "slotid_weaponmod_autorifle_assault_stock_default",
+      "label": "slotid_weaponmod_autorifle_assault_stock_default",
+      "grade": "named"
+    },
+    {
+      "hash": "87b7926d",
+      "internal": "slotid_vmod_chavosxs_base_respray_chs_frame",
+      "label": "slotid_vmod_chavosxs_base_respray_chs_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "8840974a",
+      "internal": "slotid_weaponkit_shotgun_pumpaction",
+      "label": "slotid_weaponkit_shotgun_pumpaction",
+      "grade": "named"
+    },
+    {
+      "hash": "893952cc",
+      "internal": "slotid_weaponmod_heavy_combatmg_barrel",
+      "label": "slotid_weaponmod_heavy_combatmg_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "89600ae2",
+      "internal": "slotid_progression",
+      "label": "slotid_progression",
+      "grade": "named"
+    },
+    {
+      "hash": "8966f3aa",
+      "internal": "slotid_coupon",
+      "label": "slotid_coupon",
+      "grade": "named"
+    },
+    {
+      "hash": "8a374cc4",
+      "internal": "slotid_weaponmod_pistol_civilian_magazine",
+      "label": "slotid_weaponmod_pistol_civilian_magazine",
+      "grade": "named"
+    },
+    {
+      "hash": "8a83a9da",
+      "internal": "slotid_vmod_ganado_base_roof_attachments",
+      "label": "slotid_vmod_ganado_base_roof_attachments",
+      "grade": "named"
+    },
+    {
+      "hash": "8b1087b1",
+      "internal": "slotid_weaponmod_autorifle_carbine_bolt",
+      "label": "slotid_weaponmod_autorifle_carbine_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "8bc7f872",
+      "internal": "slotid_weaponmod_smg_compact_stock_short",
+      "label": "slotid_weaponmod_smg_compact_stock_short",
+      "grade": "named"
+    },
+    {
+      "hash": "8bf762a4",
+      "internal": "slotid_vmod_ganado_base_restoration_bumper_r",
+      "label": "slotid_vmod_ganado_base_restoration_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "8d339a67",
+      "internal": "slotid_currency_cash_500000",
+      "label": "slotid_currency_cash_500000",
+      "grade": "named"
+    },
+    {
+      "hash": "8d67a626",
+      "internal": "slotid_garage_container",
+      "label": "slotid_garage_container",
+      "grade": "named"
+    },
+    {
+      "hash": "8dc06053",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_pgrip",
+      "label": "slotid_weaponmod_shotgun_pumpaction_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "8e0f9e45",
+      "internal": "slotid_vmod_baller8_base_rims",
+      "label": "slotid_vmod_baller8_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "8e2a190e",
+      "internal": "slotid_weaponmod_smg_compact_trigger",
+      "label": "slotid_weaponmod_smg_compact_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "8f2bfa46",
+      "internal": "slotid_weaponmod_autorifle_battle_muzzle",
+      "label": "slotid_weaponmod_autorifle_battle_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "8f9ed57c",
+      "internal": "slotid_weaponkit_pistol_tactical",
+      "label": "slotid_weaponkit_pistol_tactical",
+      "grade": "named"
+    },
+    {
+      "hash": "8fc3c407",
+      "internal": "slotid_weaponkit_pistol_military_default",
+      "label": "slotid_weaponkit_pistol_military_default",
+      "grade": "named"
+    },
+    {
+      "hash": "8fec1282",
+      "internal": "slotid_weaponmod_shotgun_semiauto_barrel_short",
+      "label": "slotid_weaponmod_shotgun_semiauto_barrel_short",
+      "grade": "named"
+    },
+    {
+      "hash": "904b2244",
+      "internal": "slotid_weaponmod_shotgun_double_stock_default",
+      "label": "slotid_weaponmod_shotgun_double_stock_default",
+      "grade": "named"
+    },
+    {
+      "hash": "907f4f9e",
+      "internal": "slotid_weaponmod_pistol_service_barrel",
+      "label": "slotid_weaponmod_pistol_service_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "908964cb",
+      "internal": "slotid_weaponmod_pistol_tactical_frame",
+      "label": "slotid_weaponmod_pistol_tactical_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "908fd4ae",
+      "internal": "slotid_weaponmod_autorifle_carbine_accs",
+      "label": "slotid_weaponmod_autorifle_carbine_accs",
+      "grade": "named"
+    },
+    {
+      "hash": "910d7bb4",
+      "internal": "slotid_weaponmod_autorifle_assault_sight_short",
+      "label": "slotid_weaponmod_autorifle_assault_sight_short",
+      "grade": "named"
+    },
+    {
+      "hash": "91d5115b",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_accessory",
+      "label": "slotid_weaponmod_shotgun_pumpaction_accessory",
+      "grade": "named"
+    },
+    {
+      "hash": "92858074",
+      "internal": "slotid_weaponmod_autorifle_special_frame",
+      "label": "slotid_weaponmod_autorifle_special_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "932f7752",
+      "internal": "slotid_weaponmod_tacrifle_carbine_stock",
+      "label": "slotid_weaponmod_tacrifle_carbine_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "937a1270",
+      "internal": "slotid_currency_cash_5000",
+      "label": "slotid_currency_cash_5000",
+      "grade": "named"
+    },
+    {
+      "hash": "93ee22b5",
+      "internal": "slotid_weaponmod_smg_machine_trigger",
+      "label": "slotid_weaponmod_smg_machine_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "943031fa",
+      "internal": "slotid_weaponmod_smg_tactical_under",
+      "label": "slotid_weaponmod_smg_tactical_under",
+      "grade": "named"
+    },
+    {
+      "hash": "94371c67",
+      "internal": "slotid_weaponmod_smg_compact_hguard_default",
+      "label": "slotid_weaponmod_smg_compact_hguard_default",
+      "grade": "named"
+    },
+    {
+      "hash": "94972206",
+      "internal": "slotid_weaponmod_smg_combatpdw_frame",
+      "label": "slotid_weaponmod_smg_combatpdw_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "94bed85b",
+      "internal": "slotid_vmod_stanier55_base_kits",
+      "label": "slotid_vmod_stanier55_base_kits",
+      "grade": "named"
+    },
+    {
+      "hash": "94e5e27a",
+      "internal": "slotid_vmod_tulip_base_respray_chs_frame",
+      "label": "slotid_vmod_tulip_base_respray_chs_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "9592a4ef",
+      "internal": "slotid_weaponmod_autorifle_battle_sight",
+      "label": "slotid_weaponmod_autorifle_battle_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "95ce4cb2",
+      "internal": "slotid_weaponmod_shotgun_combat_sight",
+      "label": "slotid_weaponmod_shotgun_combat_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "962c3979",
+      "internal": "slotid_weaponmod_shotgun_double_barrel_short",
+      "label": "slotid_weaponmod_shotgun_double_barrel_short",
+      "grade": "named"
+    },
+    {
+      "hash": "9649f2df",
+      "internal": "slotid_weaponmod_pistol_civilian_sight",
+      "label": "slotid_weaponmod_pistol_civilian_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "96fac192",
+      "internal": "slotid_weaponkit_tacrifle_carbine",
+      "label": "slotid_weaponkit_tacrifle_carbine",
+      "grade": "named"
+    },
+    {
+      "hash": "972acd59",
+      "internal": "slotid_weaponmod_autorifle_assault_barrel_short",
+      "label": "slotid_weaponmod_autorifle_assault_barrel_short",
+      "grade": "named"
+    },
+    {
+      "hash": "97a0769e",
+      "internal": "slotid_weaponkit_sports_fishingrod",
+      "label": "slotid_weaponkit_sports_fishingrod",
+      "grade": "named"
+    },
+    {
+      "hash": "9858187f",
+      "internal": "slotid_weaponmod_smg_combatpdw_optic",
+      "label": "slotid_weaponmod_smg_combatpdw_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "98a9842b",
+      "internal": "slotid_weaponmod_autorifle_special_trigger",
+      "label": "slotid_weaponmod_autorifle_special_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "99a7f53f",
+      "internal": "slotid_vmod_chavosxs_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_chavosxs_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "99e680d5",
+      "internal": "slotid_vmod_comet7_base_wear_bodywork",
+      "label": "slotid_vmod_comet7_base_wear_bodywork",
+      "grade": "named"
+    },
+    {
+      "hash": "9aaba63a",
+      "internal": "slotid_weaponkit_smg_machine",
+      "label": "slotid_weaponkit_smg_machine",
+      "grade": "named"
+    },
+    {
+      "hash": "9b4ac63a",
+      "internal": "slotid_weaponmod_revolver_magnum_pgrip",
+      "label": "slotid_weaponmod_revolver_magnum_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "9b523c4d",
+      "internal": "slotid_vmod_impaler6_base_bonnet_catches",
+      "label": "slotid_vmod_impaler6_base_bonnet_catches",
+      "grade": "named"
+    },
+    {
+      "hash": "9bae6e9d",
+      "internal": "slotid_weaponmod_smg_micro_bolt",
+      "label": "slotid_weaponmod_smg_micro_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "9bfb7d4e",
+      "internal": "slotid_weaponmod_heavy_combatmg_frame",
+      "label": "slotid_weaponmod_heavy_combatmg_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "9c36260f",
+      "internal": "slotid_weaponmod_tacrifle_carbine_barrel",
+      "label": "slotid_weaponmod_tacrifle_carbine_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "9c841c06",
+      "internal": "slotid_vmod_allander_base_brakediscs",
+      "label": "slotid_vmod_allander_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "9d37d1a6",
+      "internal": "slotid_weaponmod_autorifle_carbine_muzzle",
+      "label": "slotid_weaponmod_autorifle_carbine_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "9e62730b",
+      "internal": "slotid_vmod_comet7_base_wear_interior",
+      "label": "slotid_vmod_comet7_base_wear_interior",
+      "grade": "named"
+    },
+    {
+      "hash": "9eb4b4eb",
+      "internal": "slotid_vmod_impaler6_base_respray_ext_roof",
+      "label": "slotid_vmod_impaler6_base_respray_ext_roof",
+      "grade": "named"
+    },
+    {
+      "hash": "9ec2571b",
+      "internal": "slotid_fence_buffer",
+      "label": "slotid_fence_buffer",
+      "grade": "named"
+    },
+    {
+      "hash": "9ed73a92",
+      "internal": "slotid_weaponmod_smg_compact_magazine",
+      "label": "slotid_weaponmod_smg_compact_magazine",
+      "grade": "named"
+    },
+    {
+      "hash": "9f690bd6",
+      "internal": "slotid_weaponkit_shotgun_double",
+      "label": "slotid_weaponkit_shotgun_double",
+      "grade": "named"
+    },
+    {
+      "hash": "9f76b69d",
+      "internal": "slotid_weaponmod_pistol_service_slide",
+      "label": "slotid_weaponmod_pistol_service_slide",
+      "grade": "named"
+    },
+    {
+      "hash": "9fd13851",
+      "internal": "slotid_wardrobe_armor_torso",
+      "label": "slotid_wardrobe_armor_torso",
+      "grade": "named"
+    },
+    {
+      "hash": "a0372eec",
+      "internal": "slotid_weaponmod_pistol_service_frame",
+      "label": "slotid_weaponmod_pistol_service_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "a037e99f",
+      "internal": "slotid_wardrobe_headwear_02",
+      "label": "slotid_wardrobe_headwear_02",
+      "grade": "named"
+    },
+    {
+      "hash": "a06e8236",
+      "internal": "slotid_weaponmod_autorifle_assault_magazine",
+      "label": "slotid_weaponmod_autorifle_assault_magazine",
+      "grade": "named"
+    },
+    {
+      "hash": "a0ff9c8c",
+      "internal": "slotid_weaponmod_autorifle_assault_muzzle_short",
+      "label": "slotid_weaponmod_autorifle_assault_muzzle_short",
+      "grade": "named"
+    },
+    {
+      "hash": "a1212100",
+      "internal": "slotid_none",
+      "label": "slotid_none",
+      "grade": "named"
+    },
+    {
+      "hash": "a1471386",
+      "internal": "slotid_weaponmod_revolver_compact_trigger",
+      "label": "slotid_weaponmod_revolver_compact_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "a22589b9",
+      "internal": "slotid_weaponmod_pistol_polymer_sight",
+      "label": "slotid_weaponmod_pistol_polymer_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "a2691b5f",
+      "internal": "slotid_vmod_tulip_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_tulip_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "a3d43399",
+      "internal": "slotid_vmod_elegy_base_kits",
+      "label": "slotid_vmod_elegy_base_kits",
+      "grade": "named"
+    },
+    {
+      "hash": "a4373f43",
+      "internal": "slotid_currency_cash_400000",
+      "label": "slotid_currency_cash_400000",
+      "grade": "named"
+    },
+    {
+      "hash": "a4b3c8b9",
+      "internal": "slotid_vmod_impaler6_base_respray_ext_trim1",
+      "label": "slotid_vmod_impaler6_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "a58ed36f",
+      "internal": "slotid_weaponmod_shotgun_combat_bolt",
+      "label": "slotid_weaponmod_shotgun_combat_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "a6768e58",
+      "internal": "slotid_weaponmod_autorifle_carbine_stock",
+      "label": "slotid_weaponmod_autorifle_carbine_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "a67d2c84",
+      "internal": "slotid_weaponkit_smg_compact",
+      "label": "slotid_weaponkit_smg_compact",
+      "grade": "named"
+    },
+    {
+      "hash": "a772847c",
+      "internal": "slotid_vehicle_2",
+      "label": "slotid_vehicle_2",
+      "grade": "named"
+    },
+    {
+      "hash": "a77d22e8",
+      "internal": "slotid_weaponmod_revolver_compact_frame",
+      "label": "slotid_weaponmod_revolver_compact_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "a801cf6d",
+      "internal": "slotid_weaponmod_autorifle_carbine_optic",
+      "label": "slotid_weaponmod_autorifle_carbine_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "a87ea342",
+      "internal": "slotid_weaponkit_revolver_compact",
+      "label": "slotid_weaponkit_revolver_compact",
+      "grade": "named"
+    },
+    {
+      "hash": "a89fd833",
+      "internal": "slotid_vmod_baller8_base_respray_ext_roof",
+      "label": "slotid_vmod_baller8_base_respray_ext_roof",
+      "grade": "named"
+    },
+    {
+      "hash": "a8ba6cfa",
+      "internal": "slotid_vmod_dominatorbuggy_base_kits",
+      "label": "slotid_vmod_dominatorbuggy_base_kits",
+      "grade": "named"
+    },
+    {
+      "hash": "a8cef847",
+      "internal": "slotid_weaponmod_shotgun_double_sight",
+      "label": "slotid_weaponmod_shotgun_double_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "a942a8e4",
+      "internal": "slotid_weaponmod_shotgun_sbs_barrel_default",
+      "label": "slotid_weaponmod_shotgun_sbs_barrel_default",
+      "grade": "named"
+    },
+    {
+      "hash": "a94cdcc3",
+      "internal": "slotid_wardrobe_necklace",
+      "label": "slotid_wardrobe_necklace",
+      "grade": "named"
+    },
+    {
+      "hash": "a9e6c774",
+      "internal": "slotid_vmod_impaler6_base_steering",
+      "label": "slotid_vmod_impaler6_base_steering",
+      "grade": "named"
+    },
+    {
+      "hash": "aa706eb4",
+      "internal": "slotid_weaponmod_smg_machine_sight",
+      "label": "slotid_weaponmod_smg_machine_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "ab1d1859",
+      "internal": "slotid_vmod_chavosxs_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_chavosxs_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "ab2df6a6",
+      "internal": "slotid_vmod_impaler6_base_boost",
+      "label": "slotid_vmod_impaler6_base_boost",
+      "grade": "named"
+    },
+    {
+      "hash": "ab6e01bd",
+      "internal": "slotid_weaponkit_shotgun_double_short",
+      "label": "slotid_weaponkit_shotgun_double_short",
+      "grade": "named"
+    },
+    {
+      "hash": "ac1dba19",
+      "internal": "slotid_weaponmod_smg_heavy_pgrip",
+      "label": "slotid_weaponmod_smg_heavy_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "ac2fa8cb",
+      "internal": "slotid_weaponmod_pistol_polymer_slide",
+      "label": "slotid_weaponmod_pistol_polymer_slide",
+      "grade": "named"
+    },
+    {
+      "hash": "ac5e4d89",
+      "internal": "slotid_vmod_tulip_base_respray_ext_trim1",
+      "label": "slotid_vmod_tulip_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "ac694091",
+      "internal": "slotid_weaponmod_revolver_magnum_barrel",
+      "label": "slotid_weaponmod_revolver_magnum_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "ad9421df",
+      "internal": "slotid_vmod_ganado_base_livery",
+      "label": "slotid_vmod_ganado_base_livery",
+      "grade": "named"
+    },
+    {
+      "hash": "add6759e",
+      "internal": "slotid_weaponmod_pistol_military_frame_default",
+      "label": "slotid_weaponmod_pistol_military_frame_default",
+      "grade": "named"
+    },
+    {
+      "hash": "ade234a7",
+      "internal": "slotid_weaponmod_heavy_combatmg_hguard",
+      "label": "slotid_weaponmod_heavy_combatmg_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "ae14354a",
+      "internal": "slotid_weaponmod_tacrifle_carbine_trigger",
+      "label": "slotid_weaponmod_tacrifle_carbine_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "ae502cc7",
+      "internal": "slotid_vmod_ganado_base_wear_engine",
+      "label": "slotid_vmod_ganado_base_wear_engine",
+      "grade": "named"
+    },
+    {
+      "hash": "aef16385",
+      "internal": "slotid_weaponmod_smg_machine_barrel",
+      "label": "slotid_weaponmod_smg_machine_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "af05b241",
+      "internal": "slotid_vmod_vivanite_base_rims",
+      "label": "slotid_vmod_vivanite_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "af0a0f97",
+      "internal": "slotid_vmod_baller8_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_baller8_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "af30dbbe",
+      "internal": "slotid_vmod_ganado_base_wear_wheels",
+      "label": "slotid_vmod_ganado_base_wear_wheels",
+      "grade": "named"
+    },
+    {
+      "hash": "af4f2c09",
+      "internal": "slotid_vmod_impaler6_base_tyres_sidewall_sticker",
+      "label": "slotid_vmod_impaler6_base_tyres_sidewall_sticker",
+      "grade": "named"
+    },
+    {
+      "hash": "b007e560",
+      "internal": "slotid_weaponmod_autorifle_assault_frame",
+      "label": "slotid_weaponmod_autorifle_assault_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "b0117842",
+      "internal": "slotid_ammo",
+      "label": "slotid_ammo",
+      "grade": "named"
+    },
+    {
+      "hash": "b0516924",
+      "internal": "slotid_weaponkit_shotgun_sbs_short",
+      "label": "slotid_weaponkit_shotgun_sbs_short",
+      "grade": "named"
+    },
+    {
+      "hash": "b0766b76",
+      "internal": "slotid_weaponmod_heavy_combatmg_pgrip",
+      "label": "slotid_weaponmod_heavy_combatmg_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "b08d042f",
+      "internal": "slotid_vmod_montagne_base_livery",
+      "label": "slotid_vmod_montagne_base_livery",
+      "grade": "named"
+    },
+    {
+      "hash": "b0b67f6b",
+      "internal": "slotid_document",
+      "label": "slotid_document",
+      "grade": "named"
+    },
+    {
+      "hash": "b15a34ad",
+      "internal": "slotid_weaponmod_sniper_hunter_optic",
+      "label": "slotid_weaponmod_sniper_hunter_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "b1e75876",
+      "internal": "slotid_vmod_chavosxs_base_brakediscs",
+      "label": "slotid_vmod_chavosxs_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "b2a326d5",
+      "internal": "slotid_vmod_ganado_base_tyres_sidewall_sticker",
+      "label": "slotid_vmod_ganado_base_tyres_sidewall_sticker",
+      "grade": "named"
+    },
+    {
+      "hash": "b2aeb5c7",
+      "internal": "slotid_vmod_ganado_base_restoration_chassis",
+      "label": "slotid_vmod_ganado_base_restoration_chassis",
+      "grade": "named"
+    },
+    {
+      "hash": "b2e1e28f",
+      "internal": "slotid_weaponmod_smg_compact_bolt",
+      "label": "slotid_weaponmod_smg_compact_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "b31fa314",
+      "internal": "slotid_vmod_ganado_base_bumper_r",
+      "label": "slotid_vmod_ganado_base_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "b33623fd",
+      "internal": "slotid_vmod_impaler6_base_rims",
+      "label": "slotid_vmod_impaler6_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "b3fb7db5",
+      "internal": "slotid_vmod_comet7_base_wear_tires",
+      "label": "slotid_vmod_comet7_base_wear_tires",
+      "grade": "named"
+    },
+    {
+      "hash": "b422cfec",
+      "internal": "slotid_weaponmod_autorifle_assault_pgrip",
+      "label": "slotid_weaponmod_autorifle_assault_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "b495b78c",
+      "internal": "slotid_weaponmod_sniper_country_trigger",
+      "label": "slotid_weaponmod_sniper_country_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "b51271a3",
+      "internal": "slotid_weaponmod_smg_combatpdw_pgrip",
+      "label": "slotid_weaponmod_smg_combatpdw_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "b54315c0",
+      "internal": "slotid_weaponmod_revolver_civilian_pgrip",
+      "label": "slotid_weaponmod_revolver_civilian_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "b548f796",
+      "internal": "slotid_weaponkit_smg_compact_short",
+      "label": "slotid_weaponkit_smg_compact_short",
+      "grade": "named"
+    },
+    {
+      "hash": "b580ddab",
+      "internal": "slotid_weaponmod_pistol_polymer_barrel",
+      "label": "slotid_weaponmod_pistol_polymer_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "b642bdcc",
+      "internal": "slotid_vmod_ganado_base_wear_interior",
+      "label": "slotid_vmod_ganado_base_wear_interior",
+      "grade": "named"
+    },
+    {
+      "hash": "b6760ecd",
+      "internal": "slotid_weaponmod_smg_compact_barrel_short",
+      "label": "slotid_weaponmod_smg_compact_barrel_short",
+      "grade": "named"
+    },
+    {
+      "hash": "b77890ee",
+      "internal": "slotid_weaponmod_smg_compact_muzzle",
+      "label": "slotid_weaponmod_smg_compact_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "b7a3a9f5",
+      "internal": "slotid_vmod_comet7_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_comet7_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "b7cbacf8",
+      "internal": "slotid_weaponmod_autorifle_carbine_decoration",
+      "label": "slotid_weaponmod_autorifle_carbine_decoration",
+      "grade": "named"
+    },
+    {
+      "hash": "b834aa20",
+      "internal": "slotid_vmod_allander_base_respray_ext_mirrors",
+      "label": "slotid_vmod_allander_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "ba02e018",
+      "internal": "slotid_weaponmod_smg_machine_frame",
+      "label": "slotid_weaponmod_smg_machine_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "ba9ba254",
+      "internal": "slotid_vmod_montagne_base_respray_ext_bonnet",
+      "label": "slotid_vmod_montagne_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "bb4493fa",
+      "internal": "slotid_weaponmod_tacrifle_carbine_mag",
+      "label": "slotid_weaponmod_tacrifle_carbine_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "bb536935",
+      "internal": "slotid_vmod_ganado_base_wear_tires",
+      "label": "slotid_vmod_ganado_base_wear_tires",
+      "grade": "named"
+    },
+    {
+      "hash": "bbc5df90",
+      "internal": "slotid_vmod_allander_base_respray_ext_bonnet",
+      "label": "slotid_vmod_allander_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "bc3a3488",
+      "internal": "slotid_weaponmod_shotgun_sbs_stock_default",
+      "label": "slotid_weaponmod_shotgun_sbs_stock_default",
+      "grade": "named"
+    },
+    {
+      "hash": "bca99c60",
+      "internal": "slotid_weaponmod_smg_tactical_stock",
+      "label": "slotid_weaponmod_smg_tactical_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "bcaecd82",
+      "internal": "slotid_vmod_ganado_base_truckbed_accessories",
+      "label": "slotid_vmod_ganado_base_truckbed_accessories",
+      "grade": "named"
+    },
+    {
+      "hash": "bd53ed9a",
+      "internal": "slotid_weaponmod_autorifle_special_barrel",
+      "label": "slotid_weaponmod_autorifle_special_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "bdd96fbd",
+      "internal": "slotid_weaponmod_smg_micro_barrel",
+      "label": "slotid_weaponmod_smg_micro_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "be0ca251",
+      "internal": "slotid_weaponkit_pistol_polymer",
+      "label": "slotid_weaponkit_pistol_polymer",
+      "grade": "named"
+    },
+    {
+      "hash": "bfe0eb62",
+      "internal": "slotid_vmod_montagne_base_wheel_rim_size",
+      "label": "slotid_vmod_montagne_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "c09d45ad",
+      "internal": "slotid_vmod_chavosxs_base_respray_ext_trim1",
+      "label": "slotid_vmod_chavosxs_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "c129d692",
+      "internal": "slotid_weaponmod_shotgun_double_frame",
+      "label": "slotid_weaponmod_shotgun_double_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "c1c76271",
+      "internal": "slotid_weaponmod_autorifle_special_magassist",
+      "label": "slotid_weaponmod_autorifle_special_magassist",
+      "grade": "named"
+    },
+    {
+      "hash": "c27c62ad",
+      "internal": "slotid_weaponmod_tacrifle_hunting_sight",
+      "label": "slotid_weaponmod_tacrifle_hunting_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "c2b543d0",
+      "internal": "slotid_vmod_allander_base_respray_eng_exh_tips",
+      "label": "slotid_vmod_allander_base_respray_eng_exh_tips",
+      "grade": "named"
+    },
+    {
+      "hash": "c2cd9275",
+      "internal": "slotid_locker_armor_03",
+      "label": "slotid_locker_armor_03",
+      "grade": "named"
+    },
+    {
+      "hash": "c2ecd281",
+      "internal": "slotid_weaponmod_pistol_service_sight",
+      "label": "slotid_weaponmod_pistol_service_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "c428c925",
+      "internal": "slotid_hair_color",
+      "label": "slotid_hair_color",
+      "grade": "named"
+    },
+    {
+      "hash": "c42b23af",
+      "internal": "slotid_weaponkit_melee_knife_diver",
+      "label": "slotid_weaponkit_melee_knife_diver",
+      "grade": "named"
+    },
+    {
+      "hash": "c443a5a6",
+      "internal": "slotid_vmod_impaler6_base_exhaust",
+      "label": "slotid_vmod_impaler6_base_exhaust",
+      "grade": "named"
+    },
+    {
+      "hash": "c4769df6",
+      "internal": "slotid_vmod_ganado_base_steering",
+      "label": "slotid_vmod_ganado_base_steering",
+      "grade": "named"
+    },
+    {
+      "hash": "c4de1c03",
+      "internal": "slotid_tool",
+      "label": "slotid_tool",
+      "grade": "named"
+    },
+    {
+      "hash": "c52da6a6",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_barrel",
+      "label": "slotid_weaponmod_shotgun_pumpaction_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "c5662a70",
+      "internal": "slotid_vmod_ganado_base_wear_bodywork",
+      "label": "slotid_vmod_ganado_base_wear_bodywork",
+      "grade": "named"
+    },
+    {
+      "hash": "c5b5bc6f",
+      "internal": "slotid_weaponmod_pistol_service_magazine",
+      "label": "slotid_weaponmod_pistol_service_magazine",
+      "grade": "named"
+    },
+    {
+      "hash": "c5b7b773",
+      "internal": "slotid_weaponmod_shotgun_combat_frame",
+      "label": "slotid_weaponmod_shotgun_combat_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "c5e7243d",
+      "internal": "slotid_weaponmod_shotgun_semiauto_trigger",
+      "label": "slotid_weaponmod_shotgun_semiauto_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "c5f69436",
+      "internal": "slotid_vmod_baller8_base_plate_base",
+      "label": "slotid_vmod_baller8_base_plate_base",
+      "grade": "named"
+    },
+    {
+      "hash": "c61bf458",
+      "internal": "slotid_weaponmod_autorifle_battle_pgrip",
+      "label": "slotid_weaponmod_autorifle_battle_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "c745b43a",
+      "internal": "slotid_weaponmod_shotgun_semiauto_follower",
+      "label": "slotid_weaponmod_shotgun_semiauto_follower",
+      "grade": "named"
+    },
+    {
+      "hash": "c771068f",
+      "internal": "slotid_weaponmod_pistol_civilian_pgrip",
+      "label": "slotid_weaponmod_pistol_civilian_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "c80b4e88",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_trigger",
+      "label": "slotid_weaponmod_shotgun_pumpaction_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "c83ae766",
+      "internal": "slotid_banks",
+      "label": "slotid_banks",
+      "grade": "named"
+    },
+    {
+      "hash": "c877d995",
+      "internal": "slotid_vmod_impaler6_base_engine",
+      "label": "slotid_vmod_impaler6_base_engine",
+      "grade": "named"
+    },
+    {
+      "hash": "c87fccde",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_follower",
+      "label": "slotid_weaponmod_shotgun_pumpaction_follower",
+      "grade": "named"
+    },
+    {
+      "hash": "ca0e029f",
+      "internal": "slotid_weaponmod_autorifle_assault_bolt",
+      "label": "slotid_weaponmod_autorifle_assault_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "cb4c67ec",
+      "internal": "slotid_vmod_ganado_base_bonnet",
+      "label": "slotid_vmod_ganado_base_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "cb8203cb",
+      "internal": "slotid_vmod_chavosxs_base_respray_ext_mirrors",
+      "label": "slotid_vmod_chavosxs_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "cc276ee2",
+      "internal": "slotid_weaponkit_tacrifle_sporting",
+      "label": "slotid_weaponkit_tacrifle_sporting",
+      "grade": "named"
+    },
+    {
+      "hash": "ccda8282",
+      "internal": "slotid_weaponkit_revolver_long",
+      "label": "slotid_weaponkit_revolver_long",
+      "grade": "named"
+    },
+    {
+      "hash": "ccf1ee38",
+      "internal": "slotid_vmod_vivanite_base_respray_ext_mirrors",
+      "label": "slotid_vmod_vivanite_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "ce4eccf2",
+      "internal": "slotid_weaponmod_revolver_long_pgrip",
+      "label": "slotid_weaponmod_revolver_long_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "ce548cf5",
+      "internal": "slotid_currency",
+      "label": "slotid_currency",
+      "grade": "named"
+    },
+    {
+      "hash": "ce55c9b8",
+      "internal": "slotid_weaponmod_autorifle_special_bolt",
+      "label": "slotid_weaponmod_autorifle_special_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "ce7b3dbb",
+      "internal": "slotid_weaponkit_autorifle_battle",
+      "label": "slotid_weaponkit_autorifle_battle",
+      "grade": "named"
+    },
+    {
+      "hash": "cfdec7fa",
+      "internal": "slotid_vmod_allander_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_allander_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "cfe1986b",
+      "internal": "slotid_weaponmod_pistol_polymer_frame",
+      "label": "slotid_weaponmod_pistol_polymer_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "cff11af9",
+      "internal": "slotid_vmod_ganado_base_respray_ext_spoiler_body",
+      "label": "slotid_vmod_ganado_base_respray_ext_spoiler_body",
+      "grade": "named"
+    },
+    {
+      "hash": "d0333a7c",
+      "internal": "slotid_vmod_baller8_base_respray_ext_bonnet",
+      "label": "slotid_vmod_baller8_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "d07c7f8d",
+      "internal": "slotid_character_1",
+      "label": "slotid_character_1",
+      "grade": "named"
+    },
+    {
+      "hash": "d0a57453",
+      "internal": "slotid_weaponmod_revolver_compact_barrel",
+      "label": "slotid_weaponmod_revolver_compact_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "d0ccf47c",
+      "internal": "slotid_vmod_impaler6_base_respray_eng_exh_tips",
+      "label": "slotid_vmod_impaler6_base_respray_eng_exh_tips",
+      "grade": "named"
+    },
+    {
+      "hash": "d10ab21a",
+      "internal": "slotid_vmod_impaler6_base_respray_ext_bonnet",
+      "label": "slotid_vmod_impaler6_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "d140c7b7",
+      "internal": "slotid_safehouse_storage",
+      "label": "slotid_safehouse_storage",
+      "grade": "named"
+    },
+    {
+      "hash": "d1a2baf4",
+      "internal": "slotid_weaponmod_pistol_polymer_mag_default",
+      "label": "slotid_weaponmod_pistol_polymer_mag_default",
+      "grade": "named"
+    },
+    {
+      "hash": "d22a3d23",
+      "internal": "slotid_phone_tint",
+      "label": "slotid_phone_tint",
+      "grade": "named"
+    },
+    {
+      "hash": "d243d714",
+      "internal": "slotid_weaponmod_revolver_compact_pgrip",
+      "label": "slotid_weaponmod_revolver_compact_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "d2d947ae",
+      "internal": "slotid_weaponmod_pistol_civilian_barrel",
+      "label": "slotid_weaponmod_pistol_civilian_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "d2f8cc54",
+      "internal": "slotid_weaponmod_pistol_civilian_slide",
+      "label": "slotid_weaponmod_pistol_civilian_slide",
+      "grade": "named"
+    },
+    {
+      "hash": "d59b93a7",
+      "internal": "slotid_weaponmod_revolver_magnum_frame",
+      "label": "slotid_weaponmod_revolver_magnum_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "d61f8dec",
+      "internal": "slotid_weaponmod_tacrifle_hunting_hguard",
+      "label": "slotid_weaponmod_tacrifle_hunting_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "d63df56e",
+      "internal": "slotid_weaponmod_autorifle_carbine_barrel",
+      "label": "slotid_weaponmod_autorifle_carbine_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "d753f217",
+      "internal": "slotid_weaponmod_smg_tactical_frame",
+      "label": "slotid_weaponmod_smg_tactical_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "d7e3f96b",
+      "internal": "slotid_weaponmod_autorifle_battle_stock",
+      "label": "slotid_weaponmod_autorifle_battle_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "d819b52f",
+      "internal": "slotid_weaponmod_pistol_military_trigger",
+      "label": "slotid_weaponmod_pistol_military_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "d952e03d",
+      "internal": "slotid_vmod_allander_base_respray_chs_frame",
+      "label": "slotid_vmod_allander_base_respray_chs_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "d9d57ad7",
+      "internal": "slotid_weaponmod_autorifle_assault_hguard_short",
+      "label": "slotid_weaponmod_autorifle_assault_hguard_short",
+      "grade": "named"
+    },
+    {
+      "hash": "da210d71",
+      "internal": "slotid_vmod_ganado_base_manufacturer_paint_type",
+      "label": "slotid_vmod_ganado_base_manufacturer_paint_type",
+      "grade": "named"
+    },
+    {
+      "hash": "da649db4",
+      "internal": "slotid_weaponkit_smg_combatpdw",
+      "label": "slotid_weaponkit_smg_combatpdw",
+      "grade": "named"
+    },
+    {
+      "hash": "da736954",
+      "internal": "slotid_chest_hair_style",
+      "label": "slotid_chest_hair_style",
+      "grade": "named"
+    },
+    {
+      "hash": "dae7139a",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_stock_default",
+      "label": "slotid_weaponmod_shotgun_pumpaction_stock_default",
+      "grade": "named"
+    },
+    {
+      "hash": "dc56f5a2",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_frame",
+      "label": "slotid_weaponmod_shotgun_pumpaction_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "ddba38d6",
+      "internal": "slotid_vmod_tulip_base_rims",
+      "label": "slotid_vmod_tulip_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "de01be51",
+      "internal": "slotid_vmod_montagne_base_respray_ext_bumper_r",
+      "label": "slotid_vmod_montagne_base_respray_ext_bumper_r",
+      "grade": "named"
+    },
+    {
+      "hash": "de6d98d7",
+      "internal": "slotid_vmod_impaler6_base_plate_front_rear",
+      "label": "slotid_vmod_impaler6_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "dea71bfa",
+      "internal": "slotid_character_0",
+      "label": "slotid_character_0",
+      "grade": "named"
+    },
+    {
+      "hash": "dfb35a06",
+      "internal": "slotid_pocket",
+      "label": "slotid_pocket",
+      "grade": "named"
+    },
+    {
+      "hash": "dfbc64db",
+      "internal": "slotid_weaponmod_heavy_combatmg_bolt",
+      "label": "slotid_weaponmod_heavy_combatmg_bolt",
+      "grade": "named"
+    },
+    {
+      "hash": "dfc84584",
+      "internal": "slotid_weaponmod_autorifle_carbine_mag",
+      "label": "slotid_weaponmod_autorifle_carbine_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "e21f83c8",
+      "internal": "slotid_weaponkit_pistol_fiftycal",
+      "label": "slotid_weaponkit_pistol_fiftycal",
+      "grade": "named"
+    },
+    {
+      "hash": "e235ac22",
+      "internal": "slotid_weaponmod_autorifle_assault_hguard",
+      "label": "slotid_weaponmod_autorifle_assault_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "e2e2fc1c",
+      "internal": "slotid_vmod_comet7_base_respray_wheel_brake_caliper",
+      "label": "slotid_vmod_comet7_base_respray_wheel_brake_caliper",
+      "grade": "named"
+    },
+    {
+      "hash": "e2ea4100",
+      "internal": "slotid_vmod_ganado_base_rims",
+      "label": "slotid_vmod_ganado_base_rims",
+      "grade": "named"
+    },
+    {
+      "hash": "e31d18c0",
+      "internal": "slotid_vmod_tulip_base_respray_int_stitching",
+      "label": "slotid_vmod_tulip_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "e3c95fbe",
+      "internal": "slotid_vmod_impaler6_base_respray_ext_mirrors",
+      "label": "slotid_vmod_impaler6_base_respray_ext_mirrors",
+      "grade": "named"
+    },
+    {
+      "hash": "e4698365",
+      "internal": "slotid_weaponmod_pistol_civilian_trigger",
+      "label": "slotid_weaponmod_pistol_civilian_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "e5120b4e",
+      "internal": "slotid_weaponmod_pistol_military_pgrip",
+      "label": "slotid_weaponmod_pistol_military_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "e5445a7f",
+      "internal": "slotid_vmod_ganado_base_tyre_presets",
+      "label": "slotid_vmod_ganado_base_tyre_presets",
+      "grade": "named"
+    },
+    {
+      "hash": "e57b42c9",
+      "internal": "slotid_weaponmod_shotgun_combat_mag",
+      "label": "slotid_weaponmod_shotgun_combat_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "e5cac313",
+      "internal": "slotid_weaponmod_shotgun_combat_hguard",
+      "label": "slotid_weaponmod_shotgun_combat_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "e6700882",
+      "internal": "slotid_weaponkit_sniper_hunter",
+      "label": "slotid_weaponkit_sniper_hunter",
+      "grade": "named"
+    },
+    {
+      "hash": "e6dba98b",
+      "internal": "slotid_weaponmod_revolver_long_optic",
+      "label": "slotid_weaponmod_revolver_long_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "e70949e7",
+      "internal": "slotid_vmod_ganado_base_wheel_rim_size",
+      "label": "slotid_vmod_ganado_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "e70cc3bc",
+      "internal": "slotid_weaponmod_shotgun_combat_trigger",
+      "label": "slotid_weaponmod_shotgun_combat_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "e8bf538b",
+      "internal": "slotid_vmod_vivanite_base_respray_ext_bonnet",
+      "label": "slotid_vmod_vivanite_base_respray_ext_bonnet",
+      "grade": "named"
+    },
+    {
+      "hash": "e90d3aad",
+      "internal": "slotid_vmod_comet7_base_respray_ext_trim1",
+      "label": "slotid_vmod_comet7_base_respray_ext_trim1",
+      "grade": "named"
+    },
+    {
+      "hash": "e95ff760",
+      "internal": "slotid_weaponmod_revolver_civilian_sight",
+      "label": "slotid_weaponmod_revolver_civilian_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "e99f1e83",
+      "internal": "slotid_property",
+      "label": "slotid_property",
+      "grade": "named"
+    },
+    {
+      "hash": "eb1112f6",
+      "internal": "slotid_vmod_ganado_base_bumper_f",
+      "label": "slotid_vmod_ganado_base_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "eb26e538",
+      "internal": "slotid_weaponmod_autorifle_special_muzzle",
+      "label": "slotid_weaponmod_autorifle_special_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "ed0329c8",
+      "internal": "slotid_vmod_chavosxs_base_respray_int_stitching",
+      "label": "slotid_vmod_chavosxs_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "eefa72f4",
+      "internal": "slotid_weaponmod_autorifle_carbine_rcvr",
+      "label": "slotid_weaponmod_autorifle_carbine_rcvr",
+      "grade": "named"
+    },
+    {
+      "hash": "eff157ab",
+      "internal": "slotid_weaponmod_autorifle_special_hguard",
+      "label": "slotid_weaponmod_autorifle_special_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "f0d58a5a",
+      "internal": "slotid_vmod_ganado_base_light_tint_front",
+      "label": "slotid_vmod_ganado_base_light_tint_front",
+      "grade": "named"
+    },
+    {
+      "hash": "f14eb819",
+      "internal": "slotid_weaponmod_pistol_service_trigger",
+      "label": "slotid_weaponmod_pistol_service_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "f15916a5",
+      "internal": "slotid_vmod_baller8_base_respray_wheel_brake_caliper",
+      "label": "slotid_vmod_baller8_base_respray_wheel_brake_caliper",
+      "grade": "named"
+    },
+    {
+      "hash": "f1a766e4",
+      "internal": "slotid_weaponmod_shotgun_combat_stock",
+      "label": "slotid_weaponmod_shotgun_combat_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "f208c2f0",
+      "internal": "slotid_weaponmod_autorifle_special_optic",
+      "label": "slotid_weaponmod_autorifle_special_optic",
+      "grade": "named"
+    },
+    {
+      "hash": "f21bd861",
+      "internal": "slotid_weaponkit_shotgun_sbs",
+      "label": "slotid_weaponkit_shotgun_sbs",
+      "grade": "named"
+    },
+    {
+      "hash": "f29b5a6d",
+      "internal": "slotid_weaponmod_tacrifle_hunting_frame",
+      "label": "slotid_weaponmod_tacrifle_hunting_frame",
+      "grade": "named"
+    },
+    {
+      "hash": "f3be7eca",
+      "internal": "slotid_weaponmod_tacrifle_hunting_trigger",
+      "label": "slotid_weaponmod_tacrifle_hunting_trigger",
+      "grade": "named"
+    },
+    {
+      "hash": "f3be9dab",
+      "internal": "slotid_weaponmod_smg_micro_stock",
+      "label": "slotid_weaponmod_smg_micro_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "f3c4b861",
+      "internal": "slotid_wardrobe_upper_layer_03",
+      "label": "slotid_wardrobe_upper_layer_03",
+      "grade": "named"
+    },
+    {
+      "hash": "f44522a2",
+      "internal": "slotid_vmod_comet7_base_plate_front_rear",
+      "label": "slotid_vmod_comet7_base_plate_front_rear",
+      "grade": "named"
+    },
+    {
+      "hash": "f4abb91e",
+      "internal": "slotid_vmod_vivanite_base_brakediscs",
+      "label": "slotid_vmod_vivanite_base_brakediscs",
+      "grade": "named"
+    },
+    {
+      "hash": "f4c2765e",
+      "internal": "slotid_locker_armor_02",
+      "label": "slotid_locker_armor_02",
+      "grade": "named"
+    },
+    {
+      "hash": "f4f14d9b",
+      "internal": "slotid_vmod_ganado_base_bonnet_catches",
+      "label": "slotid_vmod_ganado_base_bonnet_catches",
+      "grade": "named"
+    },
+    {
+      "hash": "f54b0e11",
+      "internal": "slotid_weaponmod_shotgun_pumpaction_forend",
+      "label": "slotid_weaponmod_shotgun_pumpaction_forend",
+      "grade": "named"
+    },
+    {
+      "hash": "f5854a3c",
+      "internal": "slotid_vmod_baller8_base_paynspray_paint",
+      "label": "slotid_vmod_baller8_base_paynspray_paint",
+      "grade": "named"
+    },
+    {
+      "hash": "f7503ae7",
+      "internal": "slotid_weaponmod_pistol_service_muzzle",
+      "label": "slotid_weaponmod_pistol_service_muzzle",
+      "grade": "named"
+    },
+    {
+      "hash": "f7e63d5e",
+      "internal": "slotid_weaponmod_autorifle_special_stock",
+      "label": "slotid_weaponmod_autorifle_special_stock",
+      "grade": "named"
+    },
+    {
+      "hash": "f7fbd35c",
+      "internal": "slotid_weaponmod_revolver_long_barrel",
+      "label": "slotid_weaponmod_revolver_long_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "f81c2155",
+      "internal": "slotid_weaponmod_tacrifle_carbine_hguard",
+      "label": "slotid_weaponmod_tacrifle_carbine_hguard",
+      "grade": "named"
+    },
+    {
+      "hash": "f8248dc6",
+      "internal": "slotid_currency_cash_20000",
+      "label": "slotid_currency_cash_20000",
+      "grade": "named"
+    },
+    {
+      "hash": "f8f4ad37",
+      "internal": "slotid_vmod_ganado_base_manufacturer_window_tints",
+      "label": "slotid_vmod_ganado_base_manufacturer_window_tints",
+      "grade": "named"
+    },
+    {
+      "hash": "f97d5827",
+      "internal": "slotid_vmod_montagne_base_respray_int_stitching",
+      "label": "slotid_vmod_montagne_base_respray_int_stitching",
+      "grade": "named"
+    },
+    {
+      "hash": "f9b1712a",
+      "internal": "slotid_weaponmod_shotgun_sbs_sight_default",
+      "label": "slotid_weaponmod_shotgun_sbs_sight_default",
+      "grade": "named"
+    },
+    {
+      "hash": "f9c2df2e",
+      "internal": "slotid_weaponkit_pistol_civilian",
+      "label": "slotid_weaponkit_pistol_civilian",
+      "grade": "named"
+    },
+    {
+      "hash": "f9fffb3d",
+      "internal": "slotid_vmod_ganado_base_aerials",
+      "label": "slotid_vmod_ganado_base_aerials",
+      "grade": "named"
+    },
+    {
+      "hash": "fa402287",
+      "internal": "slotid_weaponmod_autorifle_assault_barrel",
+      "label": "slotid_weaponmod_autorifle_assault_barrel",
+      "grade": "named"
+    },
+    {
+      "hash": "fa60bddb",
+      "internal": "slotid_vmod_allander_base_respray_wheel_brake_caliper",
+      "label": "slotid_vmod_allander_base_respray_wheel_brake_caliper",
+      "grade": "named"
+    },
+    {
+      "hash": "fb71c413",
+      "internal": "slotid_vmod_impaler6_base_wheel_rim_size",
+      "label": "slotid_vmod_impaler6_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "fbff7a32",
+      "internal": "slotid_vmod_chavosxs_base_wheel_rim_size",
+      "label": "slotid_vmod_chavosxs_base_wheel_rim_size",
+      "grade": "named"
+    },
+    {
+      "hash": "fc830a40",
+      "internal": "slotid_weaponmod_autorifle_special_pgrip",
+      "label": "slotid_weaponmod_autorifle_special_pgrip",
+      "grade": "named"
+    },
+    {
+      "hash": "fcd39fe0",
+      "internal": "slotid_weaponmod_pistol_military_sight",
+      "label": "slotid_weaponmod_pistol_military_sight",
+      "grade": "named"
+    },
+    {
+      "hash": "fd961ec4",
+      "internal": "slotid_weaponmod_shotgun_sbs_barrel_short",
+      "label": "slotid_weaponmod_shotgun_sbs_barrel_short",
+      "grade": "named"
+    },
+    {
+      "hash": "fe5d2084",
+      "internal": "slotid_weaponkit_smg_micro",
+      "label": "slotid_weaponkit_smg_micro",
+      "grade": "named"
+    },
+    {
+      "hash": "fe73b68e",
+      "internal": "slotid_vmod_impaler6_base_respray_ext_bumper_f",
+      "label": "slotid_vmod_impaler6_base_respray_ext_bumper_f",
+      "grade": "named"
+    },
+    {
+      "hash": "ff1a8f7c",
+      "internal": "slotid_weaponmod_autorifle_special_mag",
+      "label": "slotid_weaponmod_autorifle_special_mag",
+      "grade": "named"
+    },
+    {
+      "hash": "ff43f038",
+      "internal": "slotid_weaponmod_smg_compact_optic",
+      "label": "slotid_weaponmod_smg_compact_optic",
+      "grade": "named"
+    }
+  ]
+}

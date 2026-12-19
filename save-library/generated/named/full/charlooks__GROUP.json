@@ -1,0 +1,22 @@
+{
+  "source": "engine/charlooks.py GROUP",
+  "count": 16,
+  "data": {
+    "head": "face",
+    "eyes": "face",
+    "eyecaps": "face",
+    "teeth": "face",
+    "brows": "face",
+    "lashes": "face",
+    "overlay": "face",
+    "complexion": "face",
+    "decal": "face",
+    "hair": "hair",
+    "haircolour": "hair",
+    "hands": "body",
+    "feet": "body",
+    "build": "body",
+    "shape": "body",
+    "tattoo": "body"
+  }
+}

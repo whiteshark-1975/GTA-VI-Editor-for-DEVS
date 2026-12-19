@@ -1,0 +1,80 @@
+# 17 — Activities: races, ranges, drones, games
+
+Start with the [games, sports and drone field guide](sections/activities/field-guide.md). For individual race records use [races](sections/racing/races-fields.tsv) and [trials](sections/racing/trials-fields.tsv). The [shooting range table](sections/ranges/shooting-fields.tsv) includes per-tier records and venue totals.
+
+## Gyms and exercise records
+
+Activities → Sports → Gyms includes nine visit flags, eight paid memberships and a separate exercise table. The project SARC0001 has 19 exercise qualifiers. For each, `gympersonalbest` stores three independent unsigned 32-bit values for Total, Jason and Lucia. Total can be zero when both characters have positive records. Preserve all three separately. `gymequipmentused` is a Total counter for 18 exercises. Punching bag has no such counter in this sample.
+
+The exercise with qualifier `0x08c198c4` is still unidentified. Personal best units can vary by exercise, so the editor shows the stored numbers. Editing a record does not purchase a membership or mark a gym visited.
+
+## Explore / race editors
+
+Primary docs (do not duplicate blindly — keep as source):
+
+| Topic | Doc |
+|-------|-----|
+| Explore hub | `notes/send-explore-editor/explore-editor.md` |
+| Races | `notes/send-explore-editor/race-editor.md` |
+| Games | `notes/send-explore-editor/games-editor.md` |
+| WAiNK | `notes/send-explore-editor/waink-editor.md` |
+| Shooting ranges | `notes/send-explore-editor/shooting-ranges.md` |
+| Engine helpers | `notes/send-explore-editor/engine-sgx/*.py` |
+
+UI helpers: `notes/race-times.html`, `notes/range-score-corrector.html`
+
+## Engine modules
+
+[Open racing](sections/racing/records.md#engine-modules)
+
+## Progress → Activities → Racing
+
+[Open racing](sections/racing/records.md#progress--activities--racing)
+
+## Race reward repairs
+
+[Open racing](sections/racing/records.md#race-reward-repairs)
+
+## Race Challenges
+
+[Open ranges](sections/ranges/records.md#race-challenges)
+
+## Shooting Ranges menu and course hashes
+
+[Open ranges](sections/ranges/records.md#shooting-ranges-menu-and-course-hashes)
+
+## ContentPools / venues (critical)
+
+[Open ranges](sections/ranges/records.md#contentpools--venues-critical)
+
+## Named range pools (sample = all 12 present)
+
+[Open racing](sections/racing/records.md#named-range-pools-sample--all-12-present)
+
+## Race groups
+
+[Open racing](sections/racing/records.md#race-groups)
+
+## The course id and its stats are different records
+
+A new save can have the race hash with every child at 0. Unlocking the race does not fill them. Same rule for a jump and a robbery: [05](05-hard-won.md).
+
+A street-race hash carries `raceswon`, `racesplayed`, `racescompleted`, `raceslost`, and `cashwon`. `activities2` full writes the win and one play. The same apply writes the other four when `stats.races` is sent: `[raceslost, racesplayed, racescompleted, cashwon]`. `[0, 0, 0, 0]` writes zeros. Leaving `stats` out leaves those four as they are. `besttime` is not a column on the street-race hash. A shooting course uses `[bestscore, recentscore, accuracy, bullseyes]`. A race challenge uses `[besttime, bestscore, timescompleted, timescancelled]`.
+
+Pool uses `[gameswon, gameslost, gamesstarted, gameswithpartner]`. A star value writes the `pool` total. A per-venue dict writes that venue. Full also sets `tablecompleted` on the 16 named tables when that row exists. The 17th table has no name and is not written.
+
+Mini golf uses `[gamescompleted, gameswon, gameswithinpar, holesinone]` on the two adventure courses. Full also sets `coursecompleted` on `dinogolf`, `leaflinksgolf`, and `mounthailesgolf` when that row exists.
+
+Drones use the first two of `[besttime, attempts, 0, 0]`. `besttime` is the personal best in milliseconds, on the venue and on each route. `completionstate` 3 means under par. No par time is invented.
+
+Race challenges can carry a separate `besttime`. Timed range courses use
+`bestscore` in milliseconds. A gold medal alone does not establish a recorded
+time or score. Full sets the unlock-list bit. It cannot create a missing
+ContentPools place record.
+
+## Rules of thumb
+
+- Progress summary lines ≠ per-card data; fill cards when `hasCard`
+- Best times must beat card par where required
+- Don’t invent ContentPool rows the game never wrote
+- Ambrosia / some venues: medal edits only after rows exist

@@ -1,0 +1,9 @@
+{
+  "source": "engine/platforms.py XBOX_FORMAT",
+  "count": 3,
+  "data": [
+    "victory",
+    "whiplash",
+    "xbox"
+  ]
+}

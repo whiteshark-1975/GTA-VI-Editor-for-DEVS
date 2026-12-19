@@ -1,0 +1,192 @@
+Hash	Category	Reference	Review notes
+0x998181d6	Peewees Billboards	G2 R5	Inferred by elimination · verify county
+0x0ae2e5cb	Underwater	G3 R5	Category by elimination
+0xf31bbd0d	Underwater	G5 R6	Category by elimination
+0xf5f7c2c5	Underwater	G5 R7	Category by elimination
+0x07b16638	Underwater	G5 R8	Category by elimination
+0xb5f94891	Underwater	G5 R9	Category by elimination
+0xdbd99451	Underwater	G5 R10	Category by elimination
+0x5a9c11d8	Underwater	G6 R1	Category by elimination
+0x2338a30a	Underwater	G6 R5	Category by elimination
+0xb2f543a5	Underwater	G7 R2	Category by elimination
+0xc4b7e72a	Underwater	G7 R3	Category by elimination
+0x66972aea	Underwater	G7 R4	Category by elimination
+0x38fa4f99	Underwater	G7 R5	Category by elimination
+0x8f2d7c16	Underwater	G7 R6	Category by elimination
+0x59ea1190	Underwater	G7 R7	Category by elimination
+0x248d26bf	Underwater	G7 R8	Category by elimination
+0xea6825de	Underwater	G7 R9	Category by elimination
+0x52fb7703	Underwater	G7 R10	Category by elimination
+0x654b9ba7	Underwater	G8 R1	Category by elimination
+0x1e988e3e	Underwater	G8 R2	Category by elimination
+0x236f990c	Underwater	G9 R7	Category by elimination
+0x7b6fc90f	Underwater	G9 R8	Category by elimination
+0x40ac5bb2	Underwater	G9 R10	Category by elimination
+0x84b1e3bc	Underwater	G10 R1	Category by elimination
+0xe47a0599	Underwater	G11 R3	Category by elimination
+0xb68db889	Underwater	G11 R7	Category by elimination
+0x143cf3e6	Underwater	G11 R9	Category by elimination
+0x3d4045ec	No Flusher Tags	G12 R3	Category by elimination
+0x1071ed60	No Flusher Tags	G12 R4	Category by elimination
+0xfa40c0fe	No Flusher Tags	G12 R5	Category by elimination
+0x2bf5a46b	No Flusher Tags	G12 R6	Category by elimination
+0x1da807d0	No Flusher Tags	G12 R7	Category by elimination
+0x47795b72	No Flusher Tags	G12 R8	Category by elimination
+0x793b3ef5	No Flusher Tags	G12 R9	Category by elimination
+0x628d1199	No Flusher Tags	G12 R10	Category by elimination
+0x745fb53a	No Flusher Tags	G13 R1	Category by elimination
+0x5de48844	No Flusher Tags	G13 R2	Category by elimination
+0x8fb46be3	No Flusher Tags	G13 R3	Category by elimination
+0x9091e11e	No Flusher Tags	G13 R4	Category by elimination
+0xc67c4cf2	No Flusher Tags	G13 R5	Category by elimination
+0xb447a889	No Flusher Tags	G13 R6	Category by elimination
+0xec4e9896	No Flusher Tags	G13 R7	Category by elimination
+0xd99b7330	Underwater	G13 R8	Category by elimination
+0x629f8f96	Underwater	G14 R5	Category by elimination
+0x8f4e68f3	Underwater	G14 R6	Category by elimination
+0xd8c87bda	Underwater	G14 R7	Category by elimination
+0x6e98a788	Underwater	G14 R8	Category by elimination
+0xb91d3c84	Underwater	G14 R9	Category by elimination
+0xe1551980	Underwater	046	Category only, outside R10
+0xfde58ff0	Ahol	001	Candidate - Mattresses, Tires, Wheels, Fridges, TVs, Containers, Buckets, Pallets
+0x2a396897	Ahol	002	Candidate - Mattresses, Tires, Wheels, Fridges, Armchairs, TVs, Containers, Cones
+0x17f3440b	Ahol	003	Candidate - Mattresses, Tires, Wheels, Armchairs, TVs, Containers, Buckets, Pallets
+0x961ac05c	Ahol	004	Candidate - Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Pallets
+0x44831d2e	Ahol	005	Candidate - Mattresses, Tires, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Buckets, Pallets
+0x7548feb9	Ahol	006	Candidate - Mattresses, Tires, Wheels, Fridges, TVs, Cones, Buckets, Pallets
+0x62f65a14	Ahol	007	Candidate - Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Pallets
+0xf62d8090	Ahol	008	Single-piece observation - Wheels
+0x0804243d	Ahol	009	Candidate - Armchairs, TVs, Containers, Cones, Buckets, Pallets
+0x48aa2474	Ahol	010	Candidate - Tires, Wheels, Fridges, Cones, Buckets, Pallets
+0x3b3d099a	Ahol	011	Candidate - Mattresses, Fridges, TVs, Containers, Cones, Buckets, Pallets
+0xa4fd5d19	Ahol	012	Candidate - Mattresses, Tires, Fridges, Armchairs, TVs, Cones, Buckets, Pallets
+0xd5743e02	Ahol	013	Candidate - Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Buckets
+0x803f939e	Ahol	014	Candidate - Tires, Fridges, Armchairs, TVs, Containers, Cones, Buckets, Pallets
+0xb2057729	Ahol	015	Candidate - Tires, Wheels, Containers, Buckets, Pallets
+0x33e67ae1	Ahol	016	Candidate - Tires, Wheels, Containers, Cones, Chairs
+0x25d2deba	Ahol	017	Candidate - Tires, Wheels, Containers, Buckets, Pallets
+0x1004b31e	Ahol	018	Candidate - Containers, Cones, Buckets, Pallets, Chairs
+0x00a61461	Ahol	019	Candidate - Tires, Wheels, Containers, Cones, Buckets, Pallets, Chairs
+0xc9e48f43	Ahol	020	Candidate - Tires, Wheels, Cones, Buckets, Pallets, Chairs
+0xd2c2a0ff	Ahol	021	Candidate - Wheels, Containers, Cones, Buckets, Pallets, Chairs
+0x9d43b602	Ahol	022	Candidate - Containers, Cones, Buckets, Pallets, Chairs
+0xf8136ba0	Ahol	023	Candidate - Tires, Wheels, Cones, Buckets, Pallets, Chairs
+0x0c7d9474	Ahol	024	Candidate - Containers, Cones, Buckets, Pallets, Chairs
+0x673f49f6	Ahol	025	Candidate - Tires, Cones, Buckets, Pallets, Chairs
+0x31dd5f33	Ahol	026	Candidate - Wheels, Containers, Cones, Buckets, Chairs
+0x3ab370df	Ahol	027	Candidate - Tires, Containers, Cones, Buckets, Pallets
+0x5403237e	Ahol	028	Candidate - Mattresses, Tires, Wheels, Fridges, TVs, Containers
+0xa62a47cb	Ahol	029	Candidate - Mattresses, Tires, Wheels, TVs, Containers, Buckets, Pallets
+0x3188dd62	Ahol	030	Candidate - Mattresses, Fridges, Containers, Buckets, Pallets
+0x3b3bf0c8	Ahol	031	Candidate - Mattresses, Tires, Wheels, Fridges, TVs, Containers, Buckets, Pallets
+0x21cfbdf8	Ahol	032	Candidate - Mattresses, Tires, Wheels, Fridges, TVs, Buckets, Pallets
+0x6b2b50ae	Ahol	033	Candidate - Mattresses, Wheels, Fridges, Containers, Buckets, Pallets
+0x25d64605	Ahol	034	Candidate - Mattresses, Wheels, Fridges, TVs, Containers, Pallets
+0x0f801959	Ahol	035	Candidate - Tires, Wheels, Fridges, Buckets, Pallets
+0x5ac72fe6	Ahol	036	Candidate - Mattresses, Fridges, TVs, Containers, Buckets, Pallets
+0xa414c280	Ahol	037	Candidate - Mattresses, Tires, Fridges, TVs, Buckets, Pallets
+0x7b43f0df	Ahol	038	Candidate - Mattresses, Wheels, Fridges, TVs, Containers, Buckets
+0x489b8b8f	Ahol	039	Candidate - Tires, Fridges, TVs, Containers, Buckets, Pallets
+0x84228624	Ahol	040	Candidate - Mattresses, Tires, Wheels, Armchairs, TVs, Containers
+0x92ed23b9	Ahol	041	Candidate - Mattresses, Fridges, Armchairs, Containers, Cones, Chairs
+0xa8b04f3f	Ahol	042	Candidate - Mattresses, Tires, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Chairs
+0xb3526483	Ahol	043	Candidate - Mattresses, Tires, Wheels, Fridges, TVs, Cones, Chairs
+0xcb6a14b2	Ahol	044	Candidate - Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Chairs
+0xd928b02f	Ahol	045	Candidate - Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones
+0xefe5dda9	Ahol	046	Candidate - Armchairs, TVs, Containers, Cones, Chairs
+0xfe7b7ad4	Ahol	047	Candidate - Mattresses, Fridges, TVs, Containers, Cones, Chairs
+0xb7fb6da1	Ahol	048	Candidate - Mattresses, Tires, Fridges, Armchairs, TVs, Cones, Chairs
+0xa5c0c92c	Ahol	049	Candidate - Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Chairs
+0x2a6bd15c	Ahol	050	Candidate - Tires, Fridges, Armchairs, TVs, Containers, Cones
+0x5ee33a4a	Ahol	051	Candidate - Mattresses, Armchairs, Containers, Buckets, Pallets
+0x86e10a45	Ahol	052	Candidate - Mattresses, Tires, Wheels, Armchairs, TVs, Containers, Buckets, Pallets
+0xadaf57e1	Ahol	053	Candidate - Mattresses, Tires, Wheels, TVs, Buckets, Pallets
+0x6343430a	Ahol	054	Candidate - Mattresses, Wheels, Armchairs, Containers, Buckets, Pallets
+0x981cacbc	Ahol	055	Candidate - Mattresses, Wheels, Armchairs, TVs, Containers, Pallets
+0xb450e52c	Ahol	056	Candidate - Armchairs, TVs, Containers, Buckets, Pallets
+0xa8f9ce7e	Ahol	057	Candidate - Tires, Wheels, Buckets, Pallets
+0x9f373af9	Ahol	058	Candidate - Mattresses, Tires, Armchairs, TVs, Buckets, Pallets
+0x853d0705	Ahol	059	Candidate - Mattresses, Wheels, Armchairs, TVs, Containers, Buckets
+0xaaa1de4a	Ahol	060	Candidate - Tires, Armchairs, TVs, Containers, Buckets, Pallets
+0xad5ee3c4	Ahol	061	Candidate - Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Pallets, Chairs
+0x3f1b873f	Ahol	062	Candidate - Mattresses, Fridges, Cones, Buckets, Pallets, Chairs
+0x513dab83	Ahol	063	Candidate - Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Pallets, Chairs
+0xcd0fa329	Ahol	064	Candidate - Mattresses, Fridges, Armchairs, Containers, Cones, Pallets
+0xded946bc	Ahol	065	Candidate - Armchairs, Containers, Cones, Buckets, Pallets, Chairs
+0xf1966c36	Ahol	066	Candidate - Fridges, Cones, Buckets, Pallets, Chairs
+0x83160f33	Ahol	067	Candidate - Mattresses, Fridges, Containers, Cones, Buckets, Pallets, Chairs
+0x13cb309f	Ahol	068	Candidate - Mattresses, Fridges, Armchairs, Containers, Cones, Buckets, Chairs
+0x2580d40a	Ahol	069	Candidate - Fridges, Armchairs, Containers, Cones, Buckets, Pallets
+0xb47a70db	Ahol	070	Candidate - Mattresses, Tires, Wheels, Fridges, TVs, Cones, Buckets, Pallets, Chairs
+0xa22a4c3b	Ahol	071	Candidate - Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Buckets, Pallets, Chairs
+0x11d42bd1	Ahol	072	Candidate - Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones, Pallets
+0xfe0b043f	Ahol	073	Candidate - Armchairs, TVs, Containers, Cones, Buckets, Pallets, Chairs
+0x6c4760ba	Ahol	074	Candidate - Tires, Wheels, Fridges, Cones, Buckets, Pallets, Chairs
+0x5a793d1e	Ahol	075	Candidate - Mattresses, Fridges, TVs, Containers, Cones, Buckets, Pallets, Chairs
+0xd67e3526	Ahol	076	Candidate - Mattresses, Tires, Fridges, Armchairs, TVs, Cones, Buckets, Pallets, Chairs
+0xc4af9189	Ahol	077	Candidate - Tires, Fridges, Armchairs, TVs, Containers, Cones, Buckets, Pallets
+0x3561f2ec	Ahol	078	Candidate - Mattresses, Wheels, Fridges, Cones, Buckets, Pallets, Chairs
+0x2331ce8c	Ahol	079	Candidate - Mattresses, Wheels, Fridges, TVs, Cones, Pallets
+0x7f9ff867	Ahol	080	Candidate - TVs, Cones, Buckets, Pallets, Chairs
+0x11849c32	Ahol	081	Candidate - Tires, Wheels, Fridges, Cones, Buckets, Pallets, Chairs
+0x1742a7ae	Ahol	082	Candidate - Mattresses, Fridges, TVs, Cones, Buckets, Pallets, Chairs
+0x2910cb4a	Ahol	083	Candidate - Mattresses, Tires, Fridges, TVs, Cones, Buckets, Pallets, Chairs
+0xbccd72c1	Ahol	084	Candidate - Mattresses, Wheels, Fridges, TVs, Cones, Buckets, Chairs
+0x4e9e1664	Ahol	085	Candidate - Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Pallets
+0x61613bea	Ahol	086	Candidate - Armchairs, Containers, Cones, Buckets, Pallets, Chairs
+0x732bdf7f	Ahol	087	Candidate - Wheels, Fridges, Cones, Buckets, Pallets, Chairs
+0xedf5d511	Ahol	088	Candidate - Mattresses, Fridges, Containers, Cones, Buckets, Pallets, Chairs
+0x00e3faed	Ahol	089	Candidate - Mattresses, Fridges, Armchairs, Cones, Buckets, Pallets, Chairs
+0x1c6ab0de	Ahol	090	Candidate - Mattresses, Wheels, Fridges, Armchairs, Containers, Cones, Buckets, Chairs
+0x2eb05569	Ahol	091	Candidate - Fridges, Armchairs, Containers, Cones, Buckets, Pallets
+0xb08d5921	Ahol	092	Candidate - Armchairs, TVs, Containers, Cones, Pallets
+0xc2ddfdc2	Ahol	093	Candidate - Wheels, Fridges, Cones, Pallets
+0x53bf9f87	Ahol	094	Candidate - Mattresses, Fridges, TVs, Containers, Cones, Pallets
+0x656fc2e7	Ahol	095	Candidate - Mattresses, Fridges, Armchairs, TVs, Cones, Pallets
+0xa2793d01	Ahol	096	Candidate - Mattresses, Wheels, Fridges, Armchairs, TVs, Containers, Cones
+0xb44b60a5	Ahol	097	Candidate - Fridges, Armchairs, TVs, Containers, Cones, Pallets
+0x45280260	Ahol	098	Candidate - Cones, Buckets, Pallets, Chairs
+0x58df29ce	Ahol	099	Candidate - TVs, Containers, Cones, Buckets, Pallets, Chairs
+0xb96088dd	Ahol	100	Candidate - Armchairs, TVs, Cones, Buckets, Pallets, Chairs
+0xc71ba453	Ahol	101	Candidate - Armchairs, TVs, Containers, Cones, Buckets, Chairs
+0xd5d541c6	Ahol	102	Candidate - Armchairs, TVs, Containers, Cones, Buckets, Pallets
+0x73cc7dae	Ahol	103	Candidate - Fridges, Cones, Buckets, Pallets, Chairs
+0x02681aeb	Ahol	104	Candidate - Tires, Fridges, Cones, Buckets, Pallets, Chairs
+0x10253665	Ahol	105	Candidate - Wheels, Fridges, Cones, Buckets, Chairs
+0x1eead3f0	Ahol	106	Candidate - Tires, Fridges, Cones, Buckets, Pallets
+0x40da97cf	Ahol	107	Candidate - Mattresses, Fridges, TVs, Cones, Buckets, Pallets, Chairs
+0x4b43aca1	Ahol	108	Candidate - Mattresses, Fridges, TVs, Containers, Cones, Buckets, Chairs
+0x590e4836	Ahol	109	Candidate - Fridges, TVs, Containers, Cones, Buckets, Pallets
+0xd8714a9e	Ahol	110	Candidate - Mattresses, Fridges, Armchairs, TVs, Cones, Buckets, Chairs
+0x42399e2d	Ahol	111	Candidate - Tires, Fridges, Armchairs, TVs, Cones, Buckets, Pallets
+0xb096fae6	Ahol	112	Candidate - Fridges, Armchairs, TVs, Containers, Cones, Buckets
+0xe9bf7da0	Race group		Random placeholder, verify group
+0xcd8a21a6	Race group		Random placeholder, verify group
+0x968b33a9	Race group		Random placeholder, verify group
+0x138ed13e	Race group		Random placeholder, verify group
+0x933828f9	Race group		Random placeholder, verify group
+0x063f3aef	Race group		Random placeholder, verify group
+0xa9710164	Race group		Random placeholder, verify group
+0x3bc1fa0e	Race group		Random placeholder, verify group
+0xdc4de70d	Race group		Random placeholder, verify group
+0x1545ad16	Race group		Random placeholder, verify group
+0x3998e6ec	Race group		Random placeholder, verify group
+0xb9dffa52	Race group		Random placeholder, verify group
+0xfc237a04	Race group		Random placeholder, verify group
+0x520f3da1	Race group		Random placeholder, verify group
+0x2df90ee6	Race group		Random placeholder, verify group
+0x4849131c	Race group		Random placeholder, verify group
+0xecd5c9f9	Race group		Random placeholder, verify group
+0xbf54853b	Race group		Random placeholder, verify group
+0x7a88f79b	Race group		Random placeholder, verify group
+0x3a97b294	Race group		Random placeholder, verify group
+0xaad55c3d	Race group		Random placeholder, verify group
+0x959544ac	Race group		Random placeholder, verify group
+0x39ef7a77	Race group		Random placeholder, verify group
+0x2c40df1a	Race group		Random placeholder, verify group
+0x40500734	Race group		Random placeholder, verify group
+0x8a528867	Race group		Random placeholder, verify group
+0xe2b74c00	Race group		Random placeholder, verify group
+0x1759b54c	Race group		Random placeholder, verify group
+0xf600aec8	Race group		Random placeholder, verify group
+0xbc6ebba5	Race group		Random placeholder, verify group

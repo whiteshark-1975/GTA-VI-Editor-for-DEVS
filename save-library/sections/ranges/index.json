@@ -1,0 +1,18 @@
+{
+  "title": "Shooting ranges",
+  "entry": "sections/ranges/README.md",
+  "files": [
+    "sections/ranges/records.md",
+    "sections/ranges/field-guide.md",
+    "sections/ranges/shooting-fields.tsv",
+    "generated/contentpools-race-range-map.json",
+    "generated/range-rewards.json",
+    "generated/rangerewards-catalog.json",
+    "sections/ranges/range_access.py.txt",
+    "sections/ranges/range_awards.py.txt",
+    "sections/ranges/range_counters.py.txt",
+    "engine/rangerewards.py",
+    "generated/named/full/rangerewards__PICK.json",
+    "generated/named/full/rangerewards__REWARDS.json"
+  ]
+}

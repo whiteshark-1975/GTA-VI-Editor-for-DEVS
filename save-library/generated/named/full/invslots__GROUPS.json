@@ -1,0 +1,12 @@
+{
+  "source": "engine/invslots.py GROUPS",
+  "count": 6,
+  "data": [
+    "clothing",
+    "looks",
+    "weapons",
+    "vehicles",
+    "money",
+    "other"
+  ]
+}

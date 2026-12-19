@@ -1,0 +1,12 @@
+{
+  "source": "engine/assetgrant.py STATES",
+  "count": 6,
+  "data": [
+    "no_token",
+    "refused",
+    "clock",
+    "busy",
+    "unavailable",
+    "network"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "source": "engine/hoops.py COUNTIES",
+  "count": 5,
+  "data": [
+    [
+      "basketballhoopsmarianacounty",
+      "Mariana"
+    ],
+    [
+      "basketballhoopsvicedalecounty",
+      "Vice-Dale"
+    ],
+    [
+      "basketballhoopslummoxcounty",
+      "Lummox"
+    ],
+    [
+      "basketballhoopskellycounty",
+      "Kelly"
+    ],
+    [
+      "basketballhoopsleonardcounty",
+      "Leonard"
+    ]
+  ]
+}

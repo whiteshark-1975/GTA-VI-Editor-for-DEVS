@@ -1,0 +1,10 @@
+{
+  "source": "engine/activities2.py RACE_CHILD",
+  "count": 4,
+  "data": [
+    "raceslost",
+    "racesplayed",
+    "racescompleted",
+    "cashwon"
+  ]
+}

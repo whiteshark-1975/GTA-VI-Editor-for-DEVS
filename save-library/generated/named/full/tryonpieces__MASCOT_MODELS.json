@@ -1,0 +1,15 @@
+{
+  "source": "engine/tryonpieces.py MASCOT_MODELS",
+  "count": 9,
+  "data": [
+    "costumeanimal_mr1_004",
+    "masksnovelty_mr1_058",
+    "masksnovelty_mr1_059",
+    "masksnovelty_mr1_060",
+    "glovesnovelty_mr1_000",
+    "shoesnovelty_mr1_000",
+    "shoesnovelty_mr1_003",
+    "beltattachmentnovelty_mr1_000",
+    "beltattachmentnovelty_mr1_001"
+  ]
+}

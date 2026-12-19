@@ -1,0 +1,52 @@
+{
+  "module": "garagepaint",
+  "has_read": false,
+  "has_apply": false,
+  "doc_first_line": "The game's paint finishes, the mod shop's Paint Type (garage.py PAINT FINISH, 1.57.0; EXPERIMENTAL, not tested on",
+  "tables": {
+    "FINISHES": {
+      "count": 40,
+      "sample": {
+        "0201d444": 9,
+        "10222876": 9,
+        "105470e9": 9,
+        "19289399": 9,
+        "204510ce": 9,
+        "2a7f85b0": 9,
+        "30bf7a04": 9,
+        "366f3d22": 9
+      }
+    },
+    "LAYERS": {
+      "count": 3
+    },
+    "OFFER": {
+      "count": 27
+    },
+    "PART_ITEM": {
+      "count": 117,
+      "sample": {
+        "05aad0d5": "af7cbb2b",
+        "05cd2593": "c671e0d0",
+        "105bb800": "b34c3e84",
+        "11682522": "d5ca7221",
+        "13dc3a69": "c671e0d0",
+        "147395c8": "a6efcf0a",
+        "14be0963": "f98f5243",
+        "15931dde": "fee854b0"
+      }
+    },
+    "SEEN": {
+      "count": 7,
+      "sample": {
+        "0201d444": 4,
+        "105470e9": 2,
+        "366f3d22": 1,
+        "44c6d9d1": 2,
+        "5af00623": 1,
+        "d97f8340": 2,
+        "fb08c65a": 2
+      }
+    }
+  }
+}

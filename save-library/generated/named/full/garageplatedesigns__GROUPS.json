@@ -1,0 +1,34 @@
+{
+  "source": "engine/garageplatedesigns.py GROUPS",
+  "count": 7,
+  "data": [
+    [
+      "leonida",
+      "Leonida"
+    ],
+    [
+      "specialty",
+      "Leonida specialty"
+    ],
+    [
+      "schools",
+      "Schools and teams"
+    ],
+    [
+      "states",
+      "Other states"
+    ],
+    [
+      "military",
+      "Military and veterans"
+    ],
+    [
+      "service",
+      "Government and emergency"
+    ],
+    [
+      "dealer",
+      "Dealer and novelty"
+    ]
+  ]
+}

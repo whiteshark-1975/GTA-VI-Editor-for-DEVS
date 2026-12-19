@@ -1,0 +1,42 @@
+{
+  "source": "engine/activities2.py RACE_GROUPS",
+  "count": 6,
+  "data": [
+    [
+      "vcgroup",
+      "Hit 'n' Run VC",
+      9,
+      "stats screen"
+    ],
+    [
+      "thrillbillymudclubgroup",
+      "Thrillbilly Mud Club",
+      8,
+      "guides"
+    ],
+    [
+      "gellhornracewaygroup",
+      "Gellhorn Raceway",
+      11,
+      "guides"
+    ],
+    [
+      "hamletboonespeedwaygroup",
+      "Boone Speedway",
+      2,
+      "guides"
+    ],
+    [
+      "ambrosiagroup",
+      "Ambrosia Raceway",
+      2,
+      "guides"
+    ],
+    [
+      "lcgroup",
+      "Animal Crackers (by elimination)",
+      8,
+      "guides"
+    ]
+  ]
+}

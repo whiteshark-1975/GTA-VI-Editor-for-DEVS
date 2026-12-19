@@ -1,0 +1,21 @@
+{
+  "title": "BASE jumps, stunts and flights",
+  "entry": "sections/stunts/README.md",
+  "files": [
+    "sections/stunts/field-guide.md",
+    "16-stunts-jumps-flights.md",
+    "sections/stunts/base-jumps.tsv",
+    "generated/flight-map-pairings-242.tsv",
+    "sections/stunts/stunts-fields.tsv",
+    "sections/stunts/stunt-names.json",
+    "generated/named/base-jumps.json",
+    "generated/named/knife-flights.json",
+    "generated/named/stunt-jumps.json",
+    "generated/named/under-the-bridge.json",
+    "generated/ref-knife-flights.json",
+    "generated/ref-stunt-jumps.json",
+    "generated/ref-under-the-bridge.json",
+    "sections/stunts/preset_stunts.py.txt",
+    "sections/stunts/preset_medals.py.txt"
+  ]
+}

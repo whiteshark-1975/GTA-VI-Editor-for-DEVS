@@ -1,0 +1,26 @@
+{
+  "source": "engine/garagetrunks.py TYPE",
+  "count": 5,
+  "data": {
+    "boxville": [
+      10,
+      4173888902
+    ],
+    "coquette2": [
+      2,
+      1513472407
+    ],
+    "mambagt": [
+      2,
+      1513472407
+    ],
+    "marshall": [
+      6,
+      2772129697
+    ],
+    "wymankitcar": [
+      2,
+      1513472407
+    ]
+  }
+}

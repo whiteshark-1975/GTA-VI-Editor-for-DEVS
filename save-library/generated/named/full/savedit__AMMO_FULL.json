@@ -1,0 +1,16 @@
+{
+  "source": "engine/savedit.py AMMO_FULL",
+  "count": 10,
+  "data": {
+    "pistol": 100,
+    "shotgun": 100,
+    "marksman": 120,
+    "rifle": 300,
+    "sniper": 80,
+    "revolver": 100,
+    "smg": 300,
+    "mg": 200,
+    "minigun": 300,
+    "sporting": 200
+  }
+}

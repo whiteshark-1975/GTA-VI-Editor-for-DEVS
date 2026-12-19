@@ -1,0 +1,14 @@
+{
+  "module": "weapontypes",
+  "consts": {
+    "KITS": {
+      "count": 130
+    },
+    "TYPES": {
+      "count": 13
+    },
+    "WEAPONS": {
+      "count": 99
+    }
+  }
+}

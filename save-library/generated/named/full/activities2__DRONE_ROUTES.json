@@ -1,0 +1,9 @@
+{
+  "source": "engine/activities2.py DRONE_ROUTES",
+  "count": 3,
+  "data": [
+    "routea",
+    "routeb",
+    "routec"
+  ]
+}

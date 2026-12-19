@@ -1,0 +1,72 @@
+{
+  "module": "hoops",
+  "feature": "hoops",
+  "consts": {
+    "ALL": "basketballhoopalllocations",
+    "COUNTIES": {
+      "count": 5
+    },
+    "COUNTY_OF": {
+      "count": 100
+    },
+    "COUNTY_TOTALS": {
+      "count": 5
+    },
+    "ERIS": {
+      "count": 2
+    },
+    "FEATURE": "hoops",
+    "GAME_WRITTEN_COUNTY": {
+      "count": 2
+    },
+    "JUMP_SHOTS": {
+      "count": 2
+    },
+    "KNOWN_COUNTY": {
+      "count": 100
+    },
+    "K_FLAGS": "$0xcab27d5f",
+    "K_KEYS": "$0x2c99b768",
+    "K_TIME": "$0xa7cc5745",
+    "K_UNIQUE": "$0xbc515b02",
+    "LABEL": {
+      "count": 5
+    },
+    "LAYUPS": {
+      "count": 2
+    },
+    "MAP_CATEGORY": {
+      "count": 5
+    },
+    "SCORED_ENTRY": {
+      "count": 2
+    },
+    "SEC_TABLES": "e4fcc5fa",
+    "SHOTS": {
+      "count": 2
+    },
+    "STREAK": {
+      "count": 2
+    }
+  },
+  "sample_live_keys": [
+    "feature",
+    "hoops",
+    "found",
+    "scored",
+    "total",
+    "possible",
+    "counters",
+    "countyTotals",
+    "checklist",
+    "percent",
+    "countyKnown",
+    "countySource",
+    "map",
+    "mapToComplete",
+    "shots",
+    "eris",
+    "risk",
+    "notes"
+  ]
+}

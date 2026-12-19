@@ -1,0 +1,935 @@
+{
+  "count": 155,
+  "modules": [
+    {
+      "module": "activities",
+      "read": true,
+      "apply": true,
+      "lines": 160
+    },
+    {
+      "module": "activities2",
+      "read": true,
+      "apply": true,
+      "lines": 1452
+    },
+    {
+      "module": "ammo",
+      "read": true,
+      "apply": true,
+      "lines": 230
+    },
+    {
+      "module": "app",
+      "read": false,
+      "apply": false,
+      "lines": 9231
+    },
+    {
+      "module": "assetgrant",
+      "read": false,
+      "apply": false,
+      "lines": 142
+    },
+    {
+      "module": "barber",
+      "read": true,
+      "apply": true,
+      "lines": 927
+    },
+    {
+      "module": "barberdata",
+      "read": false,
+      "apply": false,
+      "lines": 865
+    },
+    {
+      "module": "bootstrap",
+      "read": false,
+      "apply": false,
+      "lines": 780
+    },
+    {
+      "module": "carddata",
+      "read": false,
+      "apply": false,
+      "lines": 512
+    },
+    {
+      "module": "challenges",
+      "read": true,
+      "apply": true,
+      "lines": 767
+    },
+    {
+      "module": "charlooks",
+      "read": true,
+      "apply": true,
+      "lines": 875
+    },
+    {
+      "module": "charlookscache",
+      "read": false,
+      "apply": false,
+      "lines": 2821
+    },
+    {
+      "module": "charlooksdata",
+      "read": false,
+      "apply": false,
+      "lines": 1520
+    },
+    {
+      "module": "charlooksnpc",
+      "read": false,
+      "apply": false,
+      "lines": 1302
+    },
+    {
+      "module": "charlooksworn",
+      "read": false,
+      "apply": false,
+      "lines": 141
+    },
+    {
+      "module": "cheatdata",
+      "read": false,
+      "apply": false,
+      "lines": 96
+    },
+    {
+      "module": "checklist",
+      "read": true,
+      "apply": true,
+      "lines": 394
+    },
+    {
+      "module": "cloudcheck",
+      "read": false,
+      "apply": false,
+      "lines": 172
+    },
+    {
+      "module": "collectibles2",
+      "read": true,
+      "apply": true,
+      "lines": 1525
+    },
+    {
+      "module": "compendium",
+      "read": true,
+      "apply": true,
+      "lines": 336
+    },
+    {
+      "module": "completiondata",
+      "read": false,
+      "apply": false,
+      "lines": 465
+    },
+    {
+      "module": "consumables",
+      "read": true,
+      "apply": true,
+      "lines": 328
+    },
+    {
+      "module": "copyedits",
+      "read": false,
+      "apply": false,
+      "lines": 476
+    },
+    {
+      "module": "curlshim",
+      "read": false,
+      "apply": false,
+      "lines": 600
+    },
+    {
+      "module": "discovery",
+      "read": true,
+      "apply": true,
+      "lines": 347
+    },
+    {
+      "module": "drafts",
+      "read": false,
+      "apply": false,
+      "lines": 119
+    },
+    {
+      "module": "ed25519",
+      "read": false,
+      "apply": false,
+      "lines": 135
+    },
+    {
+      "module": "encounters",
+      "read": true,
+      "apply": true,
+      "lines": 186
+    },
+    {
+      "module": "encsave",
+      "read": false,
+      "apply": false,
+      "lines": 906
+    },
+    {
+      "module": "equip",
+      "read": false,
+      "apply": true,
+      "lines": 607
+    },
+    {
+      "module": "featurelib",
+      "read": false,
+      "apply": true,
+      "lines": 333
+    },
+    {
+      "module": "fencing",
+      "read": true,
+      "apply": true,
+      "lines": 259
+    },
+    {
+      "module": "fog",
+      "read": true,
+      "apply": true,
+      "lines": 289
+    },
+    {
+      "module": "fogdata",
+      "read": false,
+      "apply": false,
+      "lines": 117
+    },
+    {
+      "module": "fogleave",
+      "read": false,
+      "apply": false,
+      "lines": 75
+    },
+    {
+      "module": "gamekits",
+      "read": false,
+      "apply": false,
+      "lines": 248
+    },
+    {
+      "module": "gamelabels",
+      "read": false,
+      "apply": false,
+      "lines": 3390
+    },
+    {
+      "module": "gamenames",
+      "read": false,
+      "apply": false,
+      "lines": 7033
+    },
+    {
+      "module": "gamewardrobeitems",
+      "read": false,
+      "apply": false,
+      "lines": 1688
+    },
+    {
+      "module": "gangs",
+      "read": true,
+      "apply": true,
+      "lines": 813
+    },
+    {
+      "module": "garage",
+      "read": true,
+      "apply": true,
+      "lines": 7646
+    },
+    {
+      "module": "garagearmed",
+      "read": false,
+      "apply": false,
+      "lines": 126
+    },
+    {
+      "module": "garagedata",
+      "read": false,
+      "apply": false,
+      "lines": 1362
+    },
+    {
+      "module": "garagelooks",
+      "read": false,
+      "apply": false,
+      "lines": 102
+    },
+    {
+      "module": "garagemods",
+      "read": false,
+      "apply": false,
+      "lines": 10002
+    },
+    {
+      "module": "garagepaint",
+      "read": false,
+      "apply": false,
+      "lines": 208
+    },
+    {
+      "module": "garagepartswap",
+      "read": false,
+      "apply": false,
+      "lines": 884
+    },
+    {
+      "module": "garageplatedesigns",
+      "read": false,
+      "apply": false,
+      "lines": 141
+    },
+    {
+      "module": "garageplates",
+      "read": false,
+      "apply": false,
+      "lines": 123
+    },
+    {
+      "module": "garagepolice",
+      "read": false,
+      "apply": false,
+      "lines": 208
+    },
+    {
+      "module": "garagepolicekit",
+      "read": false,
+      "apply": false,
+      "lines": 280
+    },
+    {
+      "module": "garagepolicevariants",
+      "read": false,
+      "apply": false,
+      "lines": 2007
+    },
+    {
+      "module": "garagestock",
+      "read": false,
+      "apply": false,
+      "lines": 293
+    },
+    {
+      "module": "garagetracker",
+      "read": true,
+      "apply": true,
+      "lines": 280
+    },
+    {
+      "module": "garagetrunks",
+      "read": false,
+      "apply": false,
+      "lines": 200
+    },
+    {
+      "module": "garagevariants",
+      "read": false,
+      "apply": false,
+      "lines": 7154
+    },
+    {
+      "module": "garlic",
+      "read": false,
+      "apply": false,
+      "lines": 2898
+    },
+    {
+      "module": "garmentdata",
+      "read": false,
+      "apply": false,
+      "lines": 34
+    },
+    {
+      "module": "garmentdrops",
+      "read": false,
+      "apply": false,
+      "lines": 92
+    },
+    {
+      "module": "garmentfamilies",
+      "read": false,
+      "apply": false,
+      "lines": 7833
+    },
+    {
+      "module": "garmentnames",
+      "read": false,
+      "apply": false,
+      "lines": 5794
+    },
+    {
+      "module": "garmentnames_i18n",
+      "read": false,
+      "apply": false,
+      "lines": 53216
+    },
+    {
+      "module": "garments",
+      "read": false,
+      "apply": false,
+      "lines": 331
+    },
+    {
+      "module": "growth",
+      "read": true,
+      "apply": true,
+      "lines": 165
+    },
+    {
+      "module": "gtatitles",
+      "read": true,
+      "apply": false,
+      "lines": 106
+    },
+    {
+      "module": "gundata",
+      "read": false,
+      "apply": false,
+      "lines": 424
+    },
+    {
+      "module": "gungear",
+      "read": true,
+      "apply": true,
+      "lines": 513
+    },
+    {
+      "module": "guns",
+      "read": true,
+      "apply": true,
+      "lines": 1823
+    },
+    {
+      "module": "gunvariants",
+      "read": false,
+      "apply": false,
+      "lines": 593
+    },
+    {
+      "module": "gyms",
+      "read": true,
+      "apply": true,
+      "lines": 137
+    },
+    {
+      "module": "hairdata",
+      "read": false,
+      "apply": false,
+      "lines": 2632
+    },
+    {
+      "module": "hashnames",
+      "read": false,
+      "apply": false,
+      "lines": 104
+    },
+    {
+      "module": "heistprep",
+      "read": true,
+      "apply": true,
+      "lines": 340
+    },
+    {
+      "module": "hideoutwatches",
+      "read": true,
+      "apply": true,
+      "lines": 282
+    },
+    {
+      "module": "hoops",
+      "read": true,
+      "apply": true,
+      "lines": 347
+    },
+    {
+      "module": "inproc",
+      "read": true,
+      "apply": false,
+      "lines": 652
+    },
+    {
+      "module": "installtoken",
+      "read": false,
+      "apply": false,
+      "lines": 248
+    },
+    {
+      "module": "invrepair",
+      "read": true,
+      "apply": true,
+      "lines": 458
+    },
+    {
+      "module": "invslots",
+      "read": false,
+      "apply": true,
+      "lines": 178
+    },
+    {
+      "module": "itemcatalog",
+      "read": false,
+      "apply": false,
+      "lines": 7193
+    },
+    {
+      "module": "itemcode",
+      "read": false,
+      "apply": false,
+      "lines": 227
+    },
+    {
+      "module": "itemnames",
+      "read": false,
+      "apply": false,
+      "lines": 908
+    },
+    {
+      "module": "items",
+      "read": true,
+      "apply": true,
+      "lines": 1951
+    },
+    {
+      "module": "jsonedit",
+      "read": false,
+      "apply": false,
+      "lines": 124
+    },
+    {
+      "module": "levels",
+      "read": true,
+      "apply": true,
+      "lines": 595
+    },
+    {
+      "module": "localworker",
+      "read": false,
+      "apply": false,
+      "lines": 801
+    },
+    {
+      "module": "lookrepair",
+      "read": true,
+      "apply": true,
+      "lines": 408
+    },
+    {
+      "module": "magstyleunlocks",
+      "read": false,
+      "apply": false,
+      "lines": 135
+    },
+    {
+      "module": "main",
+      "read": false,
+      "apply": false,
+      "lines": 93
+    },
+    {
+      "module": "meanings",
+      "read": false,
+      "apply": false,
+      "lines": 104
+    },
+    {
+      "module": "mm_gmods154",
+      "read": false,
+      "apply": false,
+      "lines": 3657
+    },
+    {
+      "module": "mmchar",
+      "read": true,
+      "apply": true,
+      "lines": 345
+    },
+    {
+      "module": "moddedlooks",
+      "read": true,
+      "apply": false,
+      "lines": 387
+    },
+    {
+      "module": "models3d",
+      "read": false,
+      "apply": false,
+      "lines": 183
+    },
+    {
+      "module": "money",
+      "read": false,
+      "apply": false,
+      "lines": 1233
+    },
+    {
+      "module": "nails",
+      "read": true,
+      "apply": true,
+      "lines": 177
+    },
+    {
+      "module": "netifs",
+      "read": false,
+      "apply": false,
+      "lines": 122
+    },
+    {
+      "module": "newsapp",
+      "read": true,
+      "apply": true,
+      "lines": 100
+    },
+    {
+      "module": "npcgarments",
+      "read": false,
+      "apply": false,
+      "lines": 1034
+    },
+    {
+      "module": "outfitdata",
+      "read": false,
+      "apply": false,
+      "lines": 545
+    },
+    {
+      "module": "outfiteditor",
+      "read": true,
+      "apply": true,
+      "lines": 947
+    },
+    {
+      "module": "outfits",
+      "read": true,
+      "apply": true,
+      "lines": 952
+    },
+    {
+      "module": "outfitshare",
+      "read": true,
+      "apply": false,
+      "lines": 428
+    },
+    {
+      "module": "phonecontacts",
+      "read": true,
+      "apply": true,
+      "lines": 279
+    },
+    {
+      "module": "platforms",
+      "read": true,
+      "apply": false,
+      "lines": 1140
+    },
+    {
+      "module": "player",
+      "read": true,
+      "apply": true,
+      "lines": 971
+    },
+    {
+      "module": "poolrouting",
+      "read": false,
+      "apply": false,
+      "lines": 199
+    },
+    {
+      "module": "radio",
+      "read": true,
+      "apply": true,
+      "lines": 171
+    },
+    {
+      "module": "rangerewards",
+      "read": true,
+      "apply": true,
+      "lines": 256
+    },
+    {
+      "module": "reapply",
+      "read": false,
+      "apply": false,
+      "lines": 219
+    },
+    {
+      "module": "relayworker",
+      "read": false,
+      "apply": false,
+      "lines": 537
+    },
+    {
+      "module": "removeclothes",
+      "read": false,
+      "apply": true,
+      "lines": 239
+    },
+    {
+      "module": "robberies",
+      "read": true,
+      "apply": true,
+      "lines": 787
+    },
+    {
+      "module": "savebrowse",
+      "read": false,
+      "apply": true,
+      "lines": 195
+    },
+    {
+      "module": "savedit",
+      "read": false,
+      "apply": true,
+      "lines": 1198
+    },
+    {
+      "module": "savekeys",
+      "read": false,
+      "apply": false,
+      "lines": 687
+    },
+    {
+      "module": "saveline",
+      "read": false,
+      "apply": false,
+      "lines": 653
+    },
+    {
+      "module": "savetimes",
+      "read": false,
+      "apply": false,
+      "lines": 92
+    },
+    {
+      "module": "sharecode2",
+      "read": false,
+      "apply": false,
+      "lines": 327
+    },
+    {
+      "module": "sharecode2_data",
+      "read": false,
+      "apply": false,
+      "lines": 3223
+    },
+    {
+      "module": "shopintros",
+      "read": true,
+      "apply": true,
+      "lines": 123
+    },
+    {
+      "module": "sidemissions",
+      "read": true,
+      "apply": true,
+      "lines": 361
+    },
+    {
+      "module": "sidemissionsdata",
+      "read": false,
+      "apply": false,
+      "lines": 316
+    },
+    {
+      "module": "slotnotes",
+      "read": false,
+      "apply": false,
+      "lines": 157
+    },
+    {
+      "module": "slotreuse",
+      "read": false,
+      "apply": false,
+      "lines": 243
+    },
+    {
+      "module": "socialposts",
+      "read": true,
+      "apply": true,
+      "lines": 761
+    },
+    {
+      "module": "standout",
+      "read": false,
+      "apply": false,
+      "lines": 123
+    },
+    {
+      "module": "standoutdata",
+      "read": false,
+      "apply": false,
+      "lines": 2367
+    },
+    {
+      "module": "statnames",
+      "read": false,
+      "apply": false,
+      "lines": 823
+    },
+    {
+      "module": "storyblock",
+      "read": true,
+      "apply": true,
+      "lines": 332
+    },
+    {
+      "module": "storyfixes",
+      "read": true,
+      "apply": true,
+      "lines": 324
+    },
+    {
+      "module": "storyhair",
+      "read": true,
+      "apply": true,
+      "lines": 576
+    },
+    {
+      "module": "tasks",
+      "read": true,
+      "apply": true,
+      "lines": 390
+    },
+    {
+      "module": "tattoodata",
+      "read": false,
+      "apply": false,
+      "lines": 787
+    },
+    {
+      "module": "tattoos",
+      "read": true,
+      "apply": true,
+      "lines": 698
+    },
+    {
+      "module": "teleport",
+      "read": true,
+      "apply": true,
+      "lines": 341
+    },
+    {
+      "module": "teleportdata",
+      "read": false,
+      "apply": false,
+      "lines": 154
+    },
+    {
+      "module": "textlabels",
+      "read": false,
+      "apply": false,
+      "lines": 3065
+    },
+    {
+      "module": "trophydata",
+      "read": true,
+      "apply": false,
+      "lines": 268
+    },
+    {
+      "module": "tryonpieces",
+      "read": false,
+      "apply": false,
+      "lines": 1080
+    },
+    {
+      "module": "updater",
+      "read": false,
+      "apply": false,
+      "lines": 1183
+    },
+    {
+      "module": "vehiclenames",
+      "read": false,
+      "apply": false,
+      "lines": 152
+    },
+    {
+      "module": "vehicles_compendium",
+      "read": true,
+      "apply": true,
+      "lines": 347
+    },
+    {
+      "module": "vehicleshare",
+      "read": true,
+      "apply": false,
+      "lines": 1313
+    },
+    {
+      "module": "vehicleshare_data",
+      "read": false,
+      "apply": false,
+      "lines": 1795
+    },
+    {
+      "module": "vehstats",
+      "read": false,
+      "apply": false,
+      "lines": 163
+    },
+    {
+      "module": "wardrobecheck",
+      "read": false,
+      "apply": false,
+      "lines": 122
+    },
+    {
+      "module": "weaponawards",
+      "read": false,
+      "apply": false,
+      "lines": 77
+    },
+    {
+      "module": "weapontypes",
+      "read": false,
+      "apply": false,
+      "lines": 277
+    },
+    {
+      "module": "weaponunlocks",
+      "read": false,
+      "apply": true,
+      "lines": 324
+    },
+    {
+      "module": "wearstates",
+      "read": false,
+      "apply": false,
+      "lines": 1722
+    },
+    {
+      "module": "winfirewall",
+      "read": false,
+      "apply": false,
+      "lines": 563
+    },
+    {
+      "module": "winpath",
+      "read": false,
+      "apply": false,
+      "lines": 73
+    },
+    {
+      "module": "world",
+      "read": true,
+      "apply": true,
+      "lines": 105
+    },
+    {
+      "module": "xboxsave",
+      "read": false,
+      "apply": false,
+      "lines": 746
+    }
+  ]
+}

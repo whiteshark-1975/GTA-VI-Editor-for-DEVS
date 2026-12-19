@@ -1,0 +1,12 @@
+{
+  "FEATURE": "removeClothing",
+  "KEPT_WHY": {
+    "count": 4,
+    "items": [
+      "story",
+      "worn",
+      "outfit",
+      "other"
+    ]
+  }
+}

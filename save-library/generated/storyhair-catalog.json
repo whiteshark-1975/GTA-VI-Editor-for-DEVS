@@ -1,0 +1,54 @@
+{
+  "module": "storyhair",
+  "feature": "storyhair",
+  "consts": {
+    "BARBER_COLOUR": "afa8b4c2",
+    "BASE": "44e21c90",
+    "BASE_RECORD": "3db5f65a",
+    "BEARDS": {
+      "count": 8
+    },
+    "BROWS": {
+      "count": 3
+    },
+    "COLOURS": {
+      "count": 2
+    },
+    "COLOUR_NAMES": {
+      "count": 2
+    },
+    "COLOUR_SLOT": "c428c925",
+    "FEATURE": "storyhair",
+    "JASON_STYLES": {
+      "count": 5
+    },
+    "K_KITS": "$0xfb5bb20d",
+    "K_OUTFITS": "$0x32fe6867",
+    "K_SAVED": "$0x05d6ce7c",
+    "LASHES": {
+      "count": 4
+    },
+    "LOOKS": "9653b39d",
+    "NPC_STYLES": {
+      "count": 6
+    },
+    "REASONS": {
+      "count": 7
+    },
+    "STORY_COLOUR": "b9691420",
+    "STYLES": {
+      "count": 35
+    },
+    "STYLE_SLOT": "68146fbf",
+    "WHO": {
+      "count": 1
+    }
+  },
+  "sample_live_keys": [
+    "characters",
+    "repair",
+    "storyColour",
+    "barberColour",
+    "styles"
+  ]
+}

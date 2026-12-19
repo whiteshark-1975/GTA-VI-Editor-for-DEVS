@@ -1,0 +1,27 @@
+# 10b — Magazines, watches, flamingos, doubloons, hoops, Ahol
+
+Named UniqueCollectibles sets from `collectibles2` (not the unidentified pool).
+
+## Catalog
+
+`generated/collectibles2-named-sets.json`
+
+| Set | Count | File field |
+|-----|------:|------------|
+| Magazines | 11 | `MAGAZINES` |
+| Magazine unnamed | 1 | `MAGAZINE_UNNAMED` |
+| Watches | 34 | `WATCHES` |
+| Mag styles | 39 | `MAGSTYLES` |
+| Flamingos | 125 | `FLAMINGOS` |
+| Book swaps | 7 | `BOOKSWAPS` (experimental) |
+| Wyman cars | 5 | `WYMAN` — **neverTouch** in explore |
+| Kenton treasures | 30 | `KENTON_TREASURES` |
+| Gold doubloons | 99 | `GOLD_DOUBLOONS` |
+| Hoops | 100 | `HOOPS` (+ `hoops-county.json`) |
+| Ahol street art | 112 | `AHOL` |
+
+## Apply
+
+Via `collectibles2.apply` categories `magazines` / `watches` / … with required `watch_items: 'skip'` (garments not auto-given). Mag style unlocks: experimental repairs + `magstyleunlocks`.
+
+Flamingos / bookswaps need `experimental` opt-in in choice.

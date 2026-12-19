@@ -1,0 +1,8 @@
+{
+  "source": "engine/player.py SKILL_CHOICES",
+  "count": 2,
+  "data": [
+    60,
+    99
+  ]
+}

@@ -1,0 +1,13 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+equipment		Binoculars	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xed8353cd	binoculars	bool		direct	Control
+equipment		Cut-Off Tool	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xdc8988e9	cutofftool	bool		direct	Control
+equipment		Duffel Bag	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x0a88d5d4	dufflebag	bool		direct	Control
+equipment		Dye Pack Jammer	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x3cf65185	dyepackjammer	bool		direct	Control
+equipment		Flashlight	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x630aa491	flashlight	bool		direct	Control
+equipment		Headphones	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xbcc9a791	headphones	bool		direct	Control
+equipment		Key Cloner	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x4fad81f3	keycloner	bool		direct	Control
+equipment		Masks	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x7505ef42	masks	bool		direct	Control
+equipment		Metal Detector	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x76c371f5	metaldetector	bool		direct	Control
+equipment		Pry Bar	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xa5c98b7c	prybar	bool		direct	Control
+equipment		Slim Jim	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xc2fd74e5	slimjim	bool		direct	Control
+equipment		Snap Gun	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x4b758969	snapgun	bool		direct	Control

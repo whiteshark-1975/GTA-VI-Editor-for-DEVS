@@ -1,0 +1,24 @@
+{
+  "source": "engine/gundata.py EVIDENCE",
+  "count": 18,
+  "data": {
+    "weaponspec_melee_knife_default": "L A6a A6as A6b A6c_as; J A0 A1 A2 A3 A4 A5 A5as A6a A6as A6b A6c_as B7a B7as_a B7as_b B7b",
+    "weaponspec_melee_knife_diver": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_melee_knife_edc": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_melee_knife_fixed": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_pistol_civilian_default": "J A6a A6as A6b A6c_as",
+    "weaponspec_pistol_service_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_pistol_tactical_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_revolver_compact_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_shotgun_combat_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_shotgun_double_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_shotgun_sbs_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_shotgun_semiauto_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_smg_combatpdw_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_smg_compact_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_smg_heavy_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_smg_machine_default": "L A6a A6as A6b A6c_as; J A6a A6as A6b A6c_as",
+    "weaponspec_thrown_bomb_default": "L A4 A6a A6as A6b A6c_as",
+    "weaponspec_thrown_grenade_default": "L A6a A6as A6b A6c_as"
+  }
+}

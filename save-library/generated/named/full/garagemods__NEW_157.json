@@ -1,0 +1,17 @@
+{
+  "source": "engine/garagemods.py NEW_157",
+  "count": 11,
+  "data": [
+    "bumper_f_canards",
+    "roof_scoops",
+    "sidesteps",
+    "induction",
+    "bonnet_catches",
+    "interior_rollcage",
+    "steering",
+    "seats",
+    "interior_shifter_head",
+    "plaques",
+    "tyres_sidewall_sticker"
+  ]
+}

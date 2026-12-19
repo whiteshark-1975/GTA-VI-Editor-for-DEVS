@@ -1,0 +1,102 @@
+{
+  "module": "growth",
+  "consts": {
+    "CAPACITY": {
+      "healthmax": 0,
+      "staminamax": 1,
+      "meleestaminamax": 2,
+      "specialabilitymax": 3
+    },
+    "CODE": "$0x7a47cb05",
+    "FEATURE": "growth",
+    "K_ATTRS": "$0x749dbb9e",
+    "K_NAME": "$0xacec22be",
+    "LABEL": {
+      "healthmax": "Health capacity",
+      "staminamax": "Stamina capacity",
+      "meleestaminamax": "Melee stamina capacity",
+      "specialabilitymax": "Focus capacity"
+    },
+    "MAX": 100,
+    "NAMES": {
+      "lucia": "Lucia",
+      "jason": "Jason"
+    },
+    "OWNER": {
+      "lucia": 3009629061,
+      "jason": 624234076
+    },
+    "PATH": [
+      "$0x7a47cb05",
+      "$0x22a87829",
+      "$0xdad204f6"
+    ],
+    "SEC": 581466153
+  },
+  "sample_live": {
+    "max": 100,
+    "characters": [
+      {
+        "key": "lucia",
+        "name": "Lucia",
+        "capacities": {
+          "healthmax": {
+            "value": 100,
+            "label": "Health capacity",
+            "max": 100,
+            "consistent": true
+          },
+          "staminamax": {
+            "value": 100,
+            "label": "Stamina capacity",
+            "max": 100,
+            "consistent": true
+          },
+          "meleestaminamax": {
+            "value": 100,
+            "label": "Melee stamina capacity",
+            "max": 100,
+            "consistent": true
+          },
+          "specialabilitymax": {
+            "value": 100,
+            "label": "Focus capacity",
+            "max": 100,
+            "consistent": true
+          }
+        }
+      },
+      {
+        "key": "jason",
+        "name": "Jason",
+        "capacities": {
+          "healthmax": {
+            "value": 100,
+            "label": "Health capacity",
+            "max": 100,
+            "consistent": true
+          },
+          "staminamax": {
+            "value": 100,
+            "label": "Stamina capacity",
+            "max": 100,
+            "consistent": true
+          },
+          "meleestaminamax": {
+            "value": 100,
+            "label": "Melee stamina capacity",
+            "max": 100,
+            "consistent": true
+          },
+          "specialabilitymax": {
+            "value": 100,
+            "label": "Focus capacity",
+            "max": 100,
+            "consistent": true
+          }
+        }
+      }
+    ],
+    "problem": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source": "engine/activities2.py ARCADE",
+  "count": 4,
+  "data": [
+    [
+      "arcadegamesurvivor",
+      "Street Trash III Dezombifier (survivor)"
+    ],
+    [
+      "arcadegametenebrae",
+      "Tenebrae Lux"
+    ],
+    [
+      "arcadegamebangforyourbuck",
+      "Bang for Your Buck"
+    ],
+    [
+      "arcadegametimejackersrewind",
+      "Time Jackers Rewind"
+    ]
+  ]
+}

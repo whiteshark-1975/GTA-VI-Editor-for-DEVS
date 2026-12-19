@@ -1,0 +1,34 @@
+{
+  "module": "garagetracker",
+  "has_read": true,
+  "has_apply": true,
+  "doc_first_line": "Unlock tracker removal early: the game's removal of an advanced tracker, which lets a mod shop customise a car that",
+  "tables": {
+    "SCP_BOOLS": {
+      "count": 2
+    },
+    "SEC_AO": "86572177",
+    "SEC_SCP": "c5c89169",
+    "SEC_UNLOCK": "6df5d2cf",
+    "TASK": "e3d0f7e5",
+    "UNLOCK_OR": {
+      "count": 1,
+      "sample": {
+        "143011d4": 2
+      }
+    },
+    "UNLOCK_SET": {
+      "count": 1,
+      "sample": {
+        "74113c00": 15
+      }
+    }
+  },
+  "live_keys": [
+    "task",
+    "experimental",
+    "tested",
+    "missing",
+    "state"
+  ]
+}

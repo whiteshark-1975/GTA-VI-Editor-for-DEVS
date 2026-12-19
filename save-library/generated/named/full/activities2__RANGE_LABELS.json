@@ -1,0 +1,18 @@
+{
+  "source": "engine/activities2.py RANGE_LABELS",
+  "count": 12,
+  "data": {
+    "3point": "3-Point Range",
+    "hook": "Hook Range",
+    "loop": "Loop Range",
+    "compound": "Compound Range",
+    "maze": "Maze Range",
+    "villa": "Villa Range",
+    "alien": "Alien Range",
+    "copsandrobbers": "Cops & Robbers Range",
+    "hunting": "Hunting Range",
+    "market": "Market Range",
+    "saloon": "Saloon Range",
+    "undead": "Zombie Range"
+  }
+}

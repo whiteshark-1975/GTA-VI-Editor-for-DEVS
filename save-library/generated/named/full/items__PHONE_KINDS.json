@@ -1,0 +1,10 @@
+{
+  "source": "engine/items.py PHONE_KINDS",
+  "count": 4,
+  "data": [
+    "phone_case",
+    "phone_tint",
+    "phone_wallpaper",
+    "phone_ringtone"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "source": "engine/barber.py DOUBLED",
+  "count": 3,
+  "data": [
+    "style",
+    "colour",
+    "beard"
+  ]
+}

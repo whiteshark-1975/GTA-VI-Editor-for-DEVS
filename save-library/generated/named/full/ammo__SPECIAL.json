@@ -1,0 +1,11 @@
+{
+  "source": "engine/ammo.py SPECIAL",
+  "count": 5,
+  "data": {
+    "launched_grenade": 12,
+    "special_flare": 5,
+    "special_stun": 12,
+    "launched_rpg": 5,
+    "speargun": 10
+  }
+}

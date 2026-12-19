@@ -1,0 +1,9 @@
+{
+  "source": "engine/garage.py PLATE_EDIT",
+  "count": 3,
+  "data": [
+    null,
+    "no_plate",
+    "street_record"
+  ]
+}

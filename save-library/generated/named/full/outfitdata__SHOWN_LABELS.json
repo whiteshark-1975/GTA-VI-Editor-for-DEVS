@@ -1,0 +1,70 @@
+{
+  "source": "engine/outfitdata.py SHOWN_LABELS",
+  "count": 16,
+  "data": {
+    "c0d82033": [
+      "Dirt Bike",
+      "C0898"
+    ],
+    "473dc3de": [
+      "Football",
+      "C0898"
+    ],
+    "bae85d3d": [
+      "Officer XXX",
+      "C0898"
+    ],
+    "d54c587f": [
+      "SWAT",
+      "C0898"
+    ],
+    "6d7920f8": [
+      "Police",
+      "C0898"
+    ],
+    "d8f4b594": [
+      "Costume Party",
+      "C0898"
+    ],
+    "7ef06adb": [
+      "Colossus",
+      "C0898"
+    ],
+    "214a3550": [
+      "Diver",
+      "C0898"
+    ],
+    "819df5f2": [
+      "Diver",
+      "C0898"
+    ],
+    "55224cae": [
+      "Get the Chop",
+      "C0898"
+    ],
+    "aa618487": [
+      "Lingerie",
+      "C0919"
+    ],
+    "30005f6d": [
+      "Jumpsuit",
+      "C0919"
+    ],
+    "fb4c383c": [
+      "Stripper",
+      "S0593"
+    ],
+    "0ce5d246": [
+      "Soldier",
+      "S0593"
+    ],
+    "3cb9fd4b": [
+      "Mascot",
+      "S0593"
+    ],
+    "e4cdbfa1": [
+      "Nudist",
+      "C1092"
+    ]
+  }
+}

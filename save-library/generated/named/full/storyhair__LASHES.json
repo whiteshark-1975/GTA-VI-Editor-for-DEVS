@@ -1,0 +1,30 @@
+{
+  "source": "engine/storyhair.py LASHES",
+  "count": 4,
+  "data": [
+    [
+      "5305781b",
+      "Her own lashes",
+      "player_story000_00_lashesnatural_fr1_000",
+      false
+    ],
+    [
+      "dc8c5595",
+      "Natural lashes",
+      "lashesnatural_fr1_000",
+      false
+    ],
+    [
+      "da4d2c04",
+      "Cat-eye lashes",
+      "lashescat_fr1_000",
+      false
+    ],
+    [
+      "6fc9c623",
+      "Open lashes",
+      "lashesopen_fr1_002",
+      false
+    ]
+  ]
+}
