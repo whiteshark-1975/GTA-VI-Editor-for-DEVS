@@ -1,0 +1,218 @@
+# GTA VI Editor for DEVS · Preview 07 manual
+
+[Start here](README.md) · [Download for Windows](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07) · [Field reference](FIELDS.md) · [Example save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save)
+
+**Read a save** → [Workspace](#workspace) · [Tools and map](#tools-and-map) · [Stats](#stats) · [Character](#character)
+
+**Build a loadout** → [Garage](#garage) · [Wardrobe](#wardrobe) · [Vehicles](#vehicles) · [Weapons](#weapons) · [Gun setup](#gun-setup) · [Equipment](#equipment)
+
+**Track progress** → [Animals](#animals) · [Collections](#collections) · [Activities](#activities) · [Contacts](#contacts) · [Gangs](#gangs) · [Robberies](#robberies) · [Challenges](#challenges) · [Story recap](#story-recap) · [Cheats](#cheats)
+
+## Workspace
+
+1. **Read my save** opens a decrypted story file in a separate workspace. Keep a backup of the complete console session. This editor handles the loose file. Console transfer is a separate step.
+2. **Find anything** (Ctrl+K) searches across areas. **Filter** narrows the current list. Use the category tabs, pagination, **Table** or **Gallery** where offered. **Expand** hides navigation to give the record more room. Click an available photograph for the viewer, previous/next and original size.
+3. **Actual in save** reports the applied state. An editable counter can disagree with individual records. A blank or unavailable value is different from zero. Read the checkbox label, especially on photos where discovery and ownership have separate controls.
+4. Edits are staged. Open **Changes** to inspect pending values, return to a record, discard an edit or preview effects. Resolve invalid values and incompatible selections before applying. Review linked inventory items and optional rewards in the confirmation panel.
+5. **Apply changes** writes the reviewed set to the working copy. **Undo**, **Redo** and **Revert all** handle applied work. Use **Download working save** to export. Reopen that file and compare the changed records before testing it on a spare slot.
+6. **Open another save** starts a separate session. Export first. **Advanced / Raw** exposes the underlying sections and stored values for investigation. Keep large IDs exact. Raw fields may lack the context and linked updates of the dedicated controls.
+
+## Tools and map
+
+| Tool | How to use it |
+|---|---|
+| Leonida map | Choose layers, filter by status, zoom, fit or reset. **Show on map** on a linked card or vehicle narrows the view to that item. Several pins can represent alternative locations. Check card location confidence and the pickup evidence. Vehicle spawns can depend on game conditions. |
+| My route | Select a pin and **Add stop**, or add the filtered results. Mix categories, remove stops and use **Hide completed** to focus on open work. Lines connect numbered stops directly. There is no road navigation. Check unknown entries separately. |
+| 999% Me | Select supported categories on your current save. Review proposed counts, skipped records, medals and reward choices. **Preview changes** before staging. Apply separately from manual edits. This uses your own progress, without importing the published story save. |
+| Save health | Review checks and jump to affected areas. Inspect ownership issues and stage an inventory repair only when offered. Check the proposed items and the result after reopening. |
+| World | Set time of day across linked clocks while preserving the date. Disagreeing clocks block that edit. Inspect named regions, revealed cells and visits. Apply individual visits separately from bulk discovery. |
+| Time records | Inspect stored times and their units, review edits and export the time inventory as JSON. Preserve unknown units when comparing values. |
+| Inventory | Filter and search saved entries by group. Use character-specific pages for operations such as fitting a gun part or wearing a garment. |
+| Compare | Compare progress and record changes, filter matches and download the results. Review the before and after values before staging an available revert. |
+| Backups | Compare a dated recovery copy or open it in a new session. Export the current work before opening another copy. |
+| Changes | Inspect staged fields, applied changes, reward decisions and the export review. Use the record shortcuts to locate the source of a change. |
+
+## Stats
+
+**All Stats** puts the shared value beside Lucia and Jason when present. Check the unit before entering amounts, durations or distances. **Completion** pairs checklist credit with record counts and linked counters. Expand an objective to find the remaining tasks. Editing a displayed percentage or team counter alone cannot create missing pickups.
+
+- **Consumption** tracks calories, character and shared counts and the last recorded consumption value. **Shops & venues** separates visits from robberies.
+- **Money history** covers earnings and proceeds. Use Character for cash on hand. A lifetime total does not describe the current balance.
+- **Travel**, **Combat** and **Wanted history** separate totals and character records. For one vehicle or gun, use its own history instead of changing an overall total.
+
+## Character
+
+Select Lucia or Jason before changing personal values. Review the shared relationship score, **Max Love**, active health and combined armour separately. The current health reading can exceed the health bar capacity.
+
+- Edit health, stamina, melee stamina and focus capacities independently. Special meter is the current charge.
+- Strength, cardio, focus and weight have character-specific limits. Check linked body changes before using a maximum. Inspect **Repair body** when the saved values disagree.
+- Look at the seven skill values, criminal profile and breaking points. Review vest state separately from stored armour and use the wallet control for cash on hand.
+
+## Garage
+
+**Find a car.** Open its property and space or check personal storage. Compare owner, active status, edition assignment, registration, tracker and condition. The garage list describes vehicles stored in this file. For compendium progress go to [Vehicles](#vehicles).
+
+**Add, move or replace.** Choose **Add vehicle** and an eligible empty space. A property unlock changes its count. **Move or swap** into an occupied space exchanges the cars within that garage. Pick the destination on one car. **Replace vehicle** and **Remove vehicle** are unavailable for protected active and edition records. Check both spaces after export.
+
+| Workshop area | Controls and limits |
+|---|---|
+| Identity | Review owner, shared assignment, plate positions and validation. **Remove tracker** appears for supported records. A record-number repair is offered only for eligible conflicts. |
+| Condition | Inspect saved fuel, damage and dirt. Repair, clean and refuel where offered. Inspect stored cargo separately. |
+| Performance | Compare installed engine, transmission, induction and boost. Use offered upgrades for this model. |
+| Paint and trim | Inspect paint layers, colour, specular values and finish. Check rims, tint, vinyl or livery and tire lettering where supported. A catalogue label alone cannot confirm compatibility. |
+| Tires and protection | Read tire, tread, sidewall and grip. Experimental tire swaps require a matching build of the same model. Separate resistant glass, armour and run-flat parts differ from cosmetic window tint. A missing separate part does not establish factory protection. |
+| Presets | **Rebuild as full preset** uses a compatible build. Check the Devil’s Rope protection option when available. Wyman restoration builds use their stored presets. A garage edit leaves restoration missions and discovery separate. |
+| Developer inspection | Search components and groups. **Export vehicle JSON** captures applied values before pending edits. Internal identifiers belong in diagnostics. An installed part can be visible without a verified replacement. |
+
+### Vehicle styles and developer tools
+
+**Save style** exports the supported style choices. **Load style** accepts compatible options from the same model. Apply or discard conflicting edits on that car first. Review each change before staging. Registration, plate and cargo stay with the destination vehicle. Linked paint or shop records may change.
+
+**Presets**, **Vinyls & paint**, **Windows & glass**, **Paint colors**, **Wheels & tyres**, **Performance**, **Body & trim** and **Garage & service** expose different aspects of the build. A vinyl selection changes the design independently of extra layers. The protection bundle changes glass, run-flat tires and body armour together. Check the selected build and individual settings first.
+
+**Saved components** lists component groups, unresolved entries and locked slots. Direct choices can span multiple models. Apply them separately from workshop edits on that vehicle. **Developer fields** includes Record bytes, Ordered components, Vehicle inventory and Attached items. Preserve saved byte order. Item IDs use unsigned decimal and other editable integers use signed decimal. Structural links are locked. Use an expendable copy for experimental combinations.
+
+## Wardrobe
+
+[Full outfit editor and body changer instructions](README.md#outfit-editor-and-body-changer) cover **Wearing now**, **Body**, **Saved outfits**, **Outfit library**, **XENO catalogue**, **NPC pieces** and individual ownership. Select the character first. Protect a favourite outfit by choosing another eligible destination. Face-only edits, whole looks and wardrobe ownership affect different records.
+
+**Export pieces** saves a slot’s stored pieces as JSON. With pending edits, **Export saved pieces** still refers to the applied slot. **Import pieces** accepts a compatible file for the same character, up to 32 KiB and 128 pairs. Check the destination slot before applying. This file carries the outfit pieces only.
+
+## Vehicles
+
+**Cars** is divided into Coupes, Muscle, Off-road, Pickups, Sedans, Sports, Supercars, SUVs and Vans. **Bikes**, **Watercraft**, **Aircraft** and **Service** have their own lists. Use the photograph to check discovery and the separate **Driven** control to record use. Some existing discoveries are protected.
+
+**Standouts** has its own category selector. Check discovery, driven status and **Kit collected** separately. The kit checkbox changes collection credit only. It leaves garage ownership, discovery, driving and totals alone. Extra kit groups outside the standout count have unverified names. For a physical vehicle, inspect [Garage](#garage).
+
+**Vinyls** shows tracked unlock flags. Look in the workshop for a compatible vehicle’s installed livery. **Driving history** separates total travel from character, owned and stolen driving time and distance. Check raw last-driven dates and respray counters before changing them.
+
+## Weapons
+
+| Page | What to inspect or change |
+|---|---|
+| Guns | Filter pistols, revolvers, SMGs, shotguns, automatic, tactical, sniper and small game rifles, heavy weapons, launchers or additional records. Check each character’s saved inventory before opening Gun setup. |
+| Melee | Distinguish menu weapons from additional inventory records. Check held time, kills and available history. A discovery can remain after an item leaves inventory. |
+| Explosives | Compare each character’s ownership and use statistics. A saved weapon entry alone gives no ammunition quantity or equipped status. |
+| Variants | The photo tick adds a missing discovery. Character ticks give that character the variant and its base weapon. **Marked new** and **Kit collected** are independent. Check the range award separately. |
+
+**Before removing a variant**, review the selected character. Unticking can remove copies, their customizations and a linked award. For a missing Nightmare KZ-59, first check the photo, then the intended owner and finally the inventory after Apply. A gold medal alone cannot establish that the weapon is held.
+
+**Weapon history** expands the basic kills, held time, shots and hits with available combat counters, accuracy, headshots, incapacitations, deaths and raw distance readings. Compare fields with the same scope before changing totals.
+
+## Gun setup
+
+1. In **Weapons → Guns**, expand **Gun setup** on a supported row. Match the owner and copy number. An unowned slot can contain retained data.
+2. Select **Active kit**. Switching keeps each setup. A fixed variant uses its own parts. Choose the standard kit for editable attachments.
+3. In **Weapon Shop**, inspect space for the whole kit and each slot. **Own only** keeps a spare. **Buy and fit** installs the selection. Shop edits leave cash unchanged. Some offers are add-only and some unfitted options are experimental.
+4. Under **Fitted parts**, select an eligible magazine, muzzle, sight, optic, grip, stock or other saved choice. Only one part can be fitted per slot. **None fitted** retains the part. Unticking a removable optic deletes it from the kit. Most owned parts cannot be deleted here.
+5. In **Appearance**, review finish, tint and wrap separately from purchases. A finish can change coating and colour together. Options depend on the exact weapon, kit and saved parts. Unsupported values remain visible for inspection.
+6. Apply and reopen the same character, copy and kit. Confirm both the active kit and the fitted parts. Test equipping in game on a spare save.
+
+### K17 MCD appearance example
+
+| Zone | Examples from the supported catalogue |
+|---|---|
+| Primary frame | Military polymer dye, light or dark bronze metallic |
+| Secondary parts and attachments | Polished gold, Glydon gloss, light bronze metallic |
+| Minor parts and attachments | Nickel boron, matte Panther, polished gold |
+| Internal mechanism | Stainless steel, matte Panther, polished gold |
+| Polymer furniture | Coyote or Stealth polymer dye, dark bronze metallic |
+| Wrap | Transparent Tropical topcoat |
+
+The catalogue describes recognized recipes. The actual dropdown is filtered for the selected copy. The editor does not promise every in-game shop finish for every weapon.
+
+## Animals
+
+Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amphibians**, **Birds**, **Aquatic** or **Other**. Check seen status first and examine the separate study flag. Review available photos, encounters, attacks, kills, sales and hunting income or species-specific catch fields. An examined counter can disagree with individual flags. Use the species record to investigate. The Other group includes special entries such as Patriot Cat.
+
+## Equipment
+
+Inspect the **Acquired** flag for each tool, including binoculars, flashlight, duffel bag, headphones, pry bar, masks, metal detector, Slim Jim, snap gun, cut-off tool, key cloner and dye pack jammer. Changing this flag updates progress only. Check Inventory separately if a tool is absent in play.
+
+## Collections
+
+### Cards
+
+Open a team and expand its cards. **Found** records discovery. **Inbox J** and **Inbox L** move the card into Jason’s or Lucia’s inventory. **Sold** retains discovery and removes the held card without paying cash. Clearing Found removes the card and its collection history. Check the character and set total after Apply.
+
+World pickups have separate evidence. A card can be held while a location is still available. Open the map for a specific card, compare alternate sites and their confidence, and hide completed stops when making a route. Respawn behaviour is unresolved. The team counter alone cannot fill a collection. Finding all 24 Flamingos cards can offer the Bubblegum filter.
+
+### Scans and exploration
+
+- **WAiNK Locations** records scans with a UTC date and time. Check the site name and pairing status before changing a scan.
+- **Ahol Street Art** and **1010 Murals** expose collection history. A candidate group can still lack an exact object pairing. Clearing a history record removes its timestamp. Inventory, map state and checklist totals have separate records.
+- **Exploration** covers magazines, books and comics, book swaps, luxury watches, magazine styles, flamingos, Wyman’s cars, meditation and discoverable places. **Discover all** affects the selected place category. Activities at those locations have their own results.
+- **Luxury watches** use save time for a pickup. Review linked clothing and rewards at 10 and 20 watches. Clearing the pickup leaves owned items intact. Destroying the 50th flamingo can offer the Inflatable Flamingo spawn cheat.
+- **Kenton Treasures** groups finds by wreck or dive site. Compare each saved history entry with the set count. Check inferred locations against the game before relying on an exact pin.
+
+## Activities
+
+### Sports
+
+| Activity | Where to look |
+|---|---|
+| Mini golf | Select Frontier Adventure Golf or King Gator. Inspect the holes, completion, wins, losses, play time, par results and holes in one. Review nine-hole and eighteen-hole records individually. |
+| Golf challenges | Select Dino, Leaf Links or Mount Hailes. Check each challenge and the full result. |
+| Basketball | Work through individual hoops, area totals and shot history together. Found and Scored can differ. The progress reading follows Scored. |
+| Pool | Select an opponent, check the overall results and inspect individual tables. Venue, opponent and table totals have different scopes. |
+| Gyms and sports gear | Review memberships, individual exercise records and the available equipment history. |
+| Fishing and hunting | Check species caught and target decks in the overview. Continue in Animals for species data and Contacts for Bret’s sales. |
+
+### Racing
+
+Choose Hit ’n’ Run VC, Animal Crackers, Gellhorn International Raceway, Boone Speedway, Ambrosia Raceway Park or Thrillbilly Mud Club. Check unique entries, unique wins, starts, wins, cash and losses. Individual races expose entered, completed, won, lost and prize values. A saved unique total can exceed the venue limit. Keep unassigned individual results separate. In the example save the menus cover 40 races while 41 individual rows have wins.
+
+### Race challenges
+
+Open one of the 13 events. Choose its medal and enter the supported best time or score. Review **Coal Roll** for the six Mud Club events and **Red Headlights** for the remaining seven. Inspect the reward flag after Apply. For a compatible car, look under Front Tint → Red LEDs.
+
+### Shooting ranges
+
+1. Choose **Rodgers** or **Griffin** and select a course. Each has six courses. Rodgers includes Beginner, Intermediate, Advanced and Master. Griffin has three tiers.
+2. Check course access separately from the medal. Open **Stats for** and select a difficulty. Inspect scores or times, completion and cancellation counts, shots, hits, accuracy, bullseyes and the Master trophy where present. Villa measures remaining time.
+3. **Auto-set values** stages example results for the displayed courses. Filter first to constrain the selection. Inspect skipped tiers and adjust the staged values before applying. These are example results, not measured play.
+4. Review the range counter and award for the intended character. An award record alone cannot equip a weapon. Gold contributes three medal credits, so 42 gold results can show 72 credits at Rodgers and 54 at Griffin.
+
+### Games
+
+Inspect Tenebrae Lux, Street Trash III Dezombifier, Time Jackers Rewind and Bang for Your Buck separately. Compare access, started, completion and play time with the game-specific script fields, levels and score history. Check the saved best-score indicators before editing a run. Their selection rule is unverified.
+
+### Stunts
+
+Choose **Stunt Jumps**, **Under the Bridge**, **Knife Flights** or **BASE Jumps**. Edit the reported flags and supported run details for that location. Discovery, jumping and beating the challenge are separate steps. Check attempts, flips, rolls, distance, speed, airtime and height where offered. Compare BASE best time with the displayed par. A raw run value has unverified units and does not change the BASE timer.
+
+**Auto-set values** works one location at a time. Review pending edits outside the current filter and any offered reward before Apply.
+
+### Top Fun Drones
+
+Choose a venue and route. Check attempts, best time and result. Beating par includes a finish. Venue discovery, fee paid, counters, overall results and map flags are separate. Changing the fee flag leaves the wallet unchanged.
+
+## Contacts
+
+The ten progress contacts are Bret Vogel, Brian Heder, Donnie Carter, Dunk Porter, Kenton Rees, Moses Watkins, Pete Wozniak, Randy Kozlov, Tyrone Russo and Yasmani Cabrera. Select a contact to inspect the available activity counts, earnings and special results. Bret separates target decks, species, animals sold and cash. Brian separates jobs and drop-off cash. Phone records belong to a different system. Randy’s export completion and Tyrone’s shutdown remain unverified.
+
+## Gangs
+
+Choose **Kingfishers**, **Kolt & Associates**, **M7**, **La Polilla Negra**, **Final Chapter**, **San4San**, **PTT Youngin$**, **Guardia Brothers** or **Other criminals**. Review encounters, kills and goods stolen alongside the hideouts.
+
+**Cleared** sets all listed loot for a hideout. Unchecking resets linked pickups. Use individual **Taken** controls for partial results. A safe can be open with its contents left inside. Two safes sharing one flag contribute one increment. Edits update matched tasks and counts. Check the linked reward review for weapons, watches and vehicles. A vehicle needs an empty indoor garage space. Collection history alone cannot prove current possession.
+
+## Robberies
+
+Pick Convenience Stores, Liquor Stores, Fast Food Joints, Jewelry Stores, Pawn Shops, ATMs, Payday Loans, Fleeca Banks, ShoreFront Banks, Lombanks or Independent Banks. ATMs expose counters for marked bills and total robberies. For other types, filter to the business. Inspect **Hit**, **Fully hit**, visit or robbery counts and each available register, safe or vault. A location can lack a full-hit flag. In detailed loot records, clear Taken and apply before changing a taken key. A key alone does not grant inventory.
+
+## Challenges
+
+Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Vehicle. **Complete** updates supported progress and counters. Completed records have no supported reset. A standalone counter edit leaves the challenge history unchanged. Review linked rewards when offered. The example save has 80 completed challenges while the checklist requires 70.
+
+## Story recap
+
+Select the Prologue, Chapters 1–5 or Unassigned. Expand a title to distinguish separate tasks and completion records. Inspect best time, medal code and challenge bits 7 through 0 where supported. Editing an existing result leaves story progression unchanged. A withdrawn or unoffered row is different from a failed mission.
+
+## Cheats
+
+Choose Player, Combat, Spawn Vehicle, Environment or Screen Filter. Review each combination and effect before changing the saved unlock flag. A flag does not show whether a cheat was used. Story access can affect menu availability. Check the game’s warning before activating a cheat.
+
+## Verify an edit
+
+Keep an original and an export. Open the export as a fresh session. Compare the edited row, its owner and related records against the original. For a variant, verify discovery, possession and the active kit independently. For a garage move, check the source and destination. For a body change, check the active appearance and saved outfits. Report the editor version, area, expected result and observed result without publishing private identifiers.

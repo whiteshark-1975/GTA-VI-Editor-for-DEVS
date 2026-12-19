@@ -6,28 +6,37 @@
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
 
+## Feature guides
+
+[Complete user manual](GUIDE.md) · [Field reference by section](FIELDS.md) · [Leonida map, presets, compare and recovery](GUIDE.md#tools-and-map)
+
+- **Cars and standouts** — [Discovery, driven flags, kits, vinyls and history](GUIDE.md#vehicles) · [Garage, swaps, tires, tint, paint and protection](GUIDE.md#garage)
+- **Weapons** — [Guns, melee, explosives and variants](GUIDE.md#weapons) · [Gun setup, Weapon Shop, attachments, coatings and wraps](GUIDE.md#gun-setup)
+- **Characters** — [Skills, health and relationship](GUIDE.md#character) · [Outfit editor and body changer](#outfit-editor-and-body-changer)
+- **Progress** — [Collections and pickup history](GUIDE.md#collections) · [Sports, races, ranges, games, stunts and drones](GUIDE.md#activities) · [Gangs and hideouts](GUIDE.md#gangs)
+
 ## Explore the editor
 
 [Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
 
 | Section | What to look for |
 |---|---|
-| Stats | Compare current balances with earnings and spending. Inspect completion, shops, travel, combat and wanted history. |
-| Character | Check health, armour, bar capacities, strength, skills and relationship. Use individual controls or **Max Love**. |
-| Garage | Locate stored vehicles by property and parking space, inspect their saved configuration or use **Add vehicle** in an eligible space. |
-| Wardrobe | Change the active look, edit saved outfits piece by piece, manage ownership and try body or face presets. |
-| Vehicles | Check discovery and driven status separately. Look up cars by class, bikes, watercraft, aircraft, service vehicles and standouts. |
-| Weapons | Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
-| Animals | Check which species you have seen and which still need examination, by category. |
-| Equipment | Inspect acquisition flags for tools such as the metal detector and key cloner. |
-| Collections | Check who holds each card and compare it with pickup evidence. Explore street art, murals and underwater discoveries. |
-| Activities | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. Stage editable example results for ranges and stunts. |
-| Contacts | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
-| Gangs | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
-| Robberies | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
-| Challenges | Find individual objectives and progress across eight groups. |
+| [Stats](GUIDE.md#stats) | Compare current balances with earnings and spending. Inspect completion, shops, travel, combat and wanted history. |
+| [Character](GUIDE.md#character) | Check health, armour, bar capacities, strength, skills and relationship. Use individual controls or **Max Love**. |
+| [Garage](GUIDE.md#garage) | Locate stored vehicles by property and parking space, inspect their saved configuration or use **Add vehicle** in an eligible space. |
+| [Wardrobe](GUIDE.md#wardrobe) | Change the active look, edit saved outfits piece by piece, manage ownership and try body or face presets. |
+| [Vehicles](GUIDE.md#vehicles) | Check discovery and driven status separately. Look up cars by class, bikes, watercraft, aircraft, service vehicles and standouts. |
+| [Weapons](GUIDE.md#weapons) | Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
+| [Animals](GUIDE.md#animals) | Check which species you have seen and which still need examination, by category. |
+| [Equipment](GUIDE.md#equipment) | Inspect acquisition flags for tools such as the metal detector and key cloner. |
+| [Collections](GUIDE.md#collections) | Check who holds each card and compare it with pickup evidence. Explore street art, murals and underwater discoveries. |
+| [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. Stage editable example results for ranges and stunts. |
+| [Contacts](GUIDE.md#contacts) | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
+| [Gangs](GUIDE.md#gangs) | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
+| [Robberies](GUIDE.md#robberies) | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
+| [Challenges](GUIDE.md#challenges) | Find individual objectives and progress across eight groups. |
 | Story Recap | Review saved results, including optional and withdrawn entries. Some records lack a completion value. |
-| Cheats | Review menu unlocks by type. An unlock flag alone cannot establish use. |
+| [Cheats](GUIDE.md#cheats) | Review menu unlocks by type. An unlock flag alone cannot establish use. |
 
 Availability varies by save. Read-only evidence, unsupported combinations and missing records can limit editing. See the [999% save’s full section index](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save) for real examples of all 16 sections.
 
