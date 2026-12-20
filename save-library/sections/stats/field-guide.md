@@ -4,15 +4,25 @@
 
 Choose **Edit in place** for direct controls or **Compact view** for readable durations and totals. Select a summary card to jump to its exact value. Use the group shortcuts to jump within the page. A dash means the save has no corresponding value for that owner. Shared values are under All. Apply changes commits the draft to the working copy.
 
-The sample has 126 rows with 262 controls. The 35 additional rows expose 51 saved values across five groups. Availability depends on the loaded save.
+The sample has 159 rows with 302 controls. The 68 additional rows expose 91 saved values across eleven groups. Availability depends on the loaded save.
 
 | Group | Records | Examples |
 | --- | ---: | --- |
-| Session | 7 | Manual saves, autosaves, reloads, camera times and total seconds played |
+| Session | 8 | Times cheated, manual saves, autosaves, reloads, camera times and total seconds played |
 | Recovery | 4 | Stash bag cash and items recovered, lost or impounded |
 | Other activity | 10 | Partner time, temperament events, landings, near misses and special ability use |
 | Pickups | 7 | Pickup counters by type, including armour and health |
 | Looting | 7 | People, objects, cash, wallets, trunks and undetected looting |
+| Partner activity | 3 | Free-roam time, total time and meditations with your partner |
+| Mission history | 4 | Tasks by character, deaths during missions, secrets and puzzles |
+| Property and clothing | 2 | Properties owned and outfits stolen |
+| Heat and recognition | 6 | Heat cleared and recognition lost by cause |
+| Combat history | 9 | CCTV cameras, broken windows, dismemberments, throws, misses and suicides |
+| Stunt history | 8 | Parachute deployments by colour, drawbridge jumps, spins and flips |
+
+**Pending in this view** lists drafts for the visible owners and filter. Select a name to open the corresponding field or Restore to discard only that draft. Apply changes still includes pending edits outside this view.
+
+The partner rows use the Total column for shared display. Their saved owners remain `withpartnerfreeroam` and `withpartner`. Properties owned is a history counter. Use Garage for individual vehicles and storage.
 
 The new controls edit historical counters. Changing Manual saves leaves the actual save slots alone. Editing a pickup count leaves the player's inventory alone. Millisecond fields use HH:MM:SS.mmm. The seconds counter stores whole seconds separately. Money uses whole dollars. Preserve 64-bit integers as decimal strings. The writer checks the base, qualifier, owner, storage type and previous value. It skips duplicate identities and refuses stale edits.
 

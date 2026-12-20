@@ -40,13 +40,51 @@ RECORDS = (
 )
 
 
+TOTAL = OWNERS[:1]
+PERSONAL = OWNERS[1:]
+EXTRA_RECORDS = (
+    ("Session", "Times cheated", "timescheated", 0, "int32", "count", TOTAL),
+    ("Partner activity", "Free-roam time with partner", "totalplayingtimems", 0, "int64", "ms",
+     (("Total", "withpartnerfreeroam"),), "withpartnerfreeroam"),
+    ("Partner activity", "Time with partner", "totalplayingtimems", 0, "int64", "ms",
+     (("Total", "withpartner"),), "withpartner"),
+    ("Partner activity", "Meditations with partner", "totalmeditations", 0, "u32", "count",
+     (("Total", "withpartner"),), "withpartner"),
+    ("Mission history", "Tasks completed", "taskscompleted", 0, "int32", "count", PERSONAL),
+    ("Mission history", "Deaths during missions", "diedinmission", 0, "int32", "count", TOTAL),
+    ("Mission history", "Secrets completed", "secretscompleted", 0, "u32", "count", TOTAL),
+    ("Mission history", "Puzzles completed", "puzzlescompleted", 0, "u32", "count", TOTAL),
+    ("Property and clothing", "Outfits stolen", "stolen", "outfits", "int32", "count", TOTAL),
+    ("Property and clothing", "Properties owned", "propertiesowned", 0, "int32", "count", TOTAL),
+    *(("Heat and recognition", f"Recognition lost · {label}", "recognitionlost", qualifier,
+       "int32", "count", TOTAL) for qualifier, label in (
+        ("all", "All"), ("partner", "Partner"), ("clothing", "Clothing"),
+        ("appearance", "Appearance"), ("vehicle", "Vehicle"),
+    )),
+    ("Heat and recognition", "Times heat cleared", "heatcleared", 0, "int32", "count", TOTAL),
+    ("Combat history", "CCTV cameras destroyed", "destroyed", "cctv", "u32", "count", TOTAL),
+    ("Combat history", "Windows broken", "windowsbroken", 0, "int32", "count", TOTAL),
+    *(("Combat history", f"Dismembered · {label}", "dismembered", qualifier, "int32", "count", TOTAL)
+      for qualifier, label in (("arms", "Arms"), ("heads", "Heads"), ("hands", "Hands"), ("legs", "Legs"))),
+    ("Combat history", "Throws", "throws", 0, "int32", "count", OWNERS),
+    ("Combat history", "Misses", "misses", 0, "int32", "count", OWNERS),
+    ("Combat history", "Suicides", "suicides", 0, "int32", "count", OWNERS),
+    *(("Stunt history", f"Parachute deployments · {color.title()}", "parachutedeployed", color,
+       "int32", "count", TOTAL) for color in ("black", "blue", "orange", "yellow", "red")),
+    ("Stunt history", "Drawbridge jumps", "drawbridgejump", 0, "int32", "count", TOTAL),
+    ("Stunt history", "Most spins in one jump", "mostspinsinonejump", 0, "int32", "count", TOTAL),
+    ("Stunt history", "Most flips in one jump", "mostflipsinonejump", 0, "int32", "count", TOTAL),
+)
+
+
 def rows(stats, duplicates, root, stat_path, stat_hash, existing):
     """Return only verified saved fields that the curated dossier did not list."""
     records = []
-    for group, label, base, qualifier, storage, unit in RECORDS:
+    specs = (*((*spec, OWNERS) for spec in RECORDS), *EXTRA_RECORDS)
+    for group, label, base, qualifier, storage, unit, owners, *scope in specs:
         fields = []
         base_hash, qual_hash = stat_hash(base), stat_hash(qualifier) if qualifier else 0
-        for owner_label, owner in OWNERS:
+        for owner_label, owner in owners:
             identity = (base_hash, qual_hash, stat_hash(owner))
             record = stats.row(*identity)
             if identity in duplicates or record is None or record["type"] != storage:
@@ -64,7 +102,7 @@ def rows(stats, duplicates, root, stat_path, stat_hash, existing):
                                value=saved, expected=[*identity, storage, saved], mode=MODE,
                                type="integer", gameType=storage, unit=unit, recordName=label))
         if fields:
-            key = f"{base}_{qualifier}" if qualifier else base
+            key = "_".join(str(part) for part in (base, qualifier, *scope) if part)
             records.append(dict(label=label, description=group, statGroup=group, kind="Stat",
                                 sectionName="Stats", key=key, values=fields))
     return records

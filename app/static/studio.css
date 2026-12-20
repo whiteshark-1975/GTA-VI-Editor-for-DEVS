@@ -1509,3 +1509,8 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .race-history label{display:grid;align-content:end;gap:6px;color:#c0d7e9;font-size:12px}
 #fieldList .race-history input{width:100%;max-width:none;min-width:0;font-variant-numeric:tabular-nums}
 .race-history small{grid-column:1/-1;color:var(--muted)}
+.stat-drafts:not([hidden]){display:grid;gap:6px;padding:10px 12px;border:1px solid #347479;border-radius:10px;background:#10252e;margin:10px 0}
+.stat-drafts strong{color:#7eeadf;font-size:13px}
+.stat-drafts>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
+.stat-drafts button{font-size:12px;padding:6px 10px;overflow-wrap:anywhere;white-space:normal;text-align:left;max-width:100%}
+.stat-drafts button:first-child{color:#9df8f2;background:transparent;border-color:transparent}

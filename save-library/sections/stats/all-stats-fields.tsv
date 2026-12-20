@@ -13,6 +13,27 @@ stats/all-stats		Time played	Jason	0x25350e5c	Jason	0xfcf37417	totalplayingtimem
 stats/all-stats		Time played	Lucia	0xb3634b85	Lucia	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	direct	Control
 stats/all-stats		Time played	Total	0x5b5eeffe	Total	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	direct	Control
 stats/all-stats		Times busted	Total	0x5b5eeffe	Total	0x91f9a755	busted	0x00000000		int32	count	direct	Control
+stats/all-stats	Combat history	CCTV cameras destroyed	Total	0x5b5eeffe	Total	0x5534050d	destroyed	0x1d793667	cctv	u32	count	stats_record	Control
+stats/all-stats	Combat history	Dismembered · Arms	Total	0x5b5eeffe	Total	0xf917e217	dismembered	0x0903c14b	arms	int32	count	stats_record	Control
+stats/all-stats	Combat history	Dismembered · Hands	Total	0x5b5eeffe	Total	0xf917e217	dismembered	0x602915c5	hands	int32	count	stats_record	Control
+stats/all-stats	Combat history	Dismembered · Heads	Total	0x5b5eeffe	Total	0xf917e217	dismembered	0x378ad10c	heads	int32	count	stats_record	Control
+stats/all-stats	Combat history	Dismembered · Legs	Total	0x5b5eeffe	Total	0xf917e217	dismembered	0x8650f673	legs	int32	count	stats_record	Control
+stats/all-stats	Combat history	Misses	Jason	0x25350e5c	Jason	0xc55381f8	misses	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Misses	Lucia	0xb3634b85	Lucia	0xc55381f8	misses	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Misses	Total	0x5b5eeffe	Total	0xc55381f8	misses	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Suicides	Jason	0x25350e5c	Jason	0xd358a521	suicides	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Suicides	Lucia	0xb3634b85	Lucia	0xd358a521	suicides	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Suicides	Total	0x5b5eeffe	Total	0xd358a521	suicides	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Throws	Jason	0x25350e5c	Jason	0xf72929bf	throws	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Throws	Lucia	0xb3634b85	Lucia	0xf72929bf	throws	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Throws	Total	0x5b5eeffe	Total	0xf72929bf	throws	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Combat history	Windows broken	Total	0x5b5eeffe	Total	0x8c509200	windowsbroken	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Heat and recognition	Recognition lost · All	Total	0x5b5eeffe	Total	0x8939ab04	recognitionlost	0x45835226	all	int32	count	stats_record	Control
+stats/all-stats	Heat and recognition	Recognition lost · Appearance	Total	0x5b5eeffe	Total	0x8939ab04	recognitionlost	0xd96bffe7	appearance	int32	count	stats_record	Control
+stats/all-stats	Heat and recognition	Recognition lost · Clothing	Total	0x5b5eeffe	Total	0x8939ab04	recognitionlost	0xc2286f01	clothing	int32	count	stats_record	Control
+stats/all-stats	Heat and recognition	Recognition lost · Partner	Total	0x5b5eeffe	Total	0x8939ab04	recognitionlost	0x0a19a19f	partner	int32	count	stats_record	Control
+stats/all-stats	Heat and recognition	Recognition lost · Vehicle	Total	0x5b5eeffe	Total	0x8939ab04	recognitionlost	0xdd245b9c	vehicle	int32	count	stats_record	Control
+stats/all-stats	Heat and recognition	Times heat cleared	Total	0x5b5eeffe	Total	0x6464101c	heatcleared	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Looting	Cash loot records	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x69e6cd7e	cash	int32	count	stats_record	Control
 stats/all-stats	Looting	Enemies looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x564e2ab7	enemies	int32	count	stats_record	Control
 stats/all-stats	Looting	Objects looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x60a6bcea	objects	int32	count	stats_record	Control
@@ -20,6 +41,11 @@ stats/all-stats	Looting	People looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0
 stats/all-stats	Looting	Trunks looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0xb9df516f	trunks	int32	count	stats_record	Control
 stats/all-stats	Looting	Undetected looting	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0xe16a1e0e	secretly	int32	count	stats_record	Control
 stats/all-stats	Looting	Wallets looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x6a8967fd	wallet	int32	count	stats_record	Control
+stats/all-stats	Mission history	Deaths during missions	Total	0x5b5eeffe	Total	0x257db572	diedinmission	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Mission history	Puzzles completed	Total	0x5b5eeffe	Total	0xa1f0627e	puzzlescompleted	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Mission history	Secrets completed	Total	0x5b5eeffe	Total	0xf7ad66c4	secretscompleted	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Mission history	Tasks completed	Jason	0x25350e5c	Jason	0xe562f0fa	taskscompleted	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Mission history	Tasks completed	Lucia	0xb3634b85	Lucia	0xe562f0fa	taskscompleted	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Other activity	Free falls survived	Total	0x5b5eeffe	Total	0x403de8e8	survivedfreefalls	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Other activity	Large accidents	Total	0x5b5eeffe	Total	0xf26b06ba	largeaccidents	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Other activity	Near misses	Total	0x5b5eeffe	Total	0x8c7af024	nearmisses	0x00000000		int32	count	stats_record	Control
@@ -36,6 +62,9 @@ stats/all-stats	Other activity	Rampages	Total	0x5b5eeffe	Total	0x3d2e9e77	numram
 stats/all-stats	Other activity	Special ability activations	Total	0x5b5eeffe	Total	0xf5766408	specialabilityactivenum	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Other activity	Special ability deactivations	Total	0x5b5eeffe	Total	0x787d7bee	specialabilitydeactivenum	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Other activity	Time holding hands with partner	Total	0x5b5eeffe	Total	0xfcf37417	totalplayingtimems	0x1c857fcb	partnerhandholding	int64	ms	stats_record	Control
+stats/all-stats	Partner activity	Free-roam time with partner	Total	0x99b6b6dc	withpartnerfreeroam	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	stats_record	Control
+stats/all-stats	Partner activity	Meditations with partner	Total	0xa305bf01	withpartner	0x75e82aea	totalmeditations	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Partner activity	Time with partner	Total	0xa305bf01	withpartner	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	stats_record	Control
 stats/all-stats	Pickups	Ammo pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0x125b4637	ammo	int32	count	stats_record	Control
 stats/all-stats	Pickups	Armour pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xe8f61e78	armour	int32	count	stats_record	Control
 stats/all-stats	Pickups	Cash pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xa49d0765	money	int32	count	stats_record	Control
@@ -43,6 +72,8 @@ stats/all-stats	Pickups	Health pickups	Total	0x5b5eeffe	Total	0xee121c54	numpick
 stats/all-stats	Pickups	Special ability pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xadb374e6	specialability	int32	count	stats_record	Control
 stats/all-stats	Pickups	Stolen satchel item pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0x50d3c2ab	robbed_satchel_item	int32	count	stats_record	Control
 stats/all-stats	Pickups	Weapon pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xe68a4a98	weapon	int32	count	stats_record	Control
+stats/all-stats	Property and clothing	Outfits stolen	Total	0x5b5eeffe	Total	0x18a68431	stolen	0x124563ff	outfits	int32	count	stats_record	Control
+stats/all-stats	Property and clothing	Properties owned	Total	0x5b5eeffe	Total	0xc11dbddf	propertiesowned	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Recovery	Cash recovered from stash bags	Jason	0x25350e5c	Jason	0x055577d5	lifetimemoneyrecovered	0x9858a1a4	stashbag	int64	money	stats_record	Control
 stats/all-stats	Recovery	Cash recovered from stash bags	Lucia	0xb3634b85	Lucia	0x055577d5	lifetimemoneyrecovered	0x9858a1a4	stashbag	int64	money	stats_record	Control
 stats/all-stats	Recovery	Cash recovered from stash bags	Total	0x5b5eeffe	Total	0x055577d5	lifetimemoneyrecovered	0x9858a1a4	stashbag	int64	money	stats_record	Control
@@ -63,4 +94,13 @@ stats/all-stats	Session	Playing time in seconds	Jason	0x25350e5c	Jason	0x9073994
 stats/all-stats	Session	Playing time in seconds	Lucia	0xb3634b85	Lucia	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
 stats/all-stats	Session	Playing time in seconds	Total	0x5b5eeffe	Total	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
 stats/all-stats	Session	Third-person camera time	Total	0x5b5eeffe	Total	0xd971ee40	thirdpersoncamtimems	0x00000000		int64	ms	stats_record	Control
+stats/all-stats	Session	Times cheated	Total	0x5b5eeffe	Total	0x86c74bd6	timescheated	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Session	Times reloaded	Total	0x5b5eeffe	Total	0x50cc08d9	timesreloaded	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Stunt history	Drawbridge jumps	Total	0x5b5eeffe	Total	0x4f49a400	drawbridgejump	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Stunt history	Most flips in one jump	Total	0x5b5eeffe	Total	0x8239ea99	mostflipsinonejump	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Stunt history	Most spins in one jump	Total	0x5b5eeffe	Total	0x526c347a	mostspinsinonejump	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Stunt history	Parachute deployments · Black	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x2a13d29a	black	int32	count	stats_record	Control
+stats/all-stats	Stunt history	Parachute deployments · Blue	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x8a5573ea	blue	int32	count	stats_record	Control
+stats/all-stats	Stunt history	Parachute deployments · Orange	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x8dd3e414	orange	int32	count	stats_record	Control
+stats/all-stats	Stunt history	Parachute deployments · Red	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x9872324c	red	int32	count	stats_record	Control
+stats/all-stats	Stunt history	Parachute deployments · Yellow	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x982c418f	yellow	int32	count	stats_record	Control

@@ -2215,6 +2215,7 @@ function editStat(parent,r,v){
     bindPendingInput(input,v);
   }
   parent.append(control);
+  return input;
 }
 let selectedReader="All", inlineStats=true;
 function dossier(parent,records){
@@ -2260,6 +2261,39 @@ function dossier(parent,records){
       sections.get(category).push(r);
     }
     if(!sections.size)node(content,"p","No matching records for "+who+". Choose All to include shared stats.","muted");
+    const entries=[];
+    const review=node(content,"section","","stat-drafts");
+    review.setAttribute("aria-label","Pending stats in this view");
+    let previous=[];
+    function reviewDrafts(){
+      const changed=entries.filter(e=>state.pending.has(pendingKey(e.v)));
+      if(changed.length===previous.length && changed.every((e,i)=>e===previous[i]))return;
+      previous=changed;
+      review.replaceChildren();
+      review.hidden=!changed.length;
+      if(review.hidden)return;
+      node(review,"strong","Pending in this view · "+changed.length);
+      for(const {input,v,r,d,section} of changed){
+        const name=r.label+" · "+v.label;
+        const line=node(review,"div");
+        const reveal=()=>{
+          section.open=true;
+          if(!inlineStats)d.open=true;
+          input.scrollIntoView({block:"center"});
+          input.focus({preventScroll:true});
+        };
+        button(line,name,reveal);
+        const original=v.type==="integer"?formattedStat(v.unit,v.value):input.dataset.expectedDisplay;
+        const reset=button(line,"Restore "+original,()=>{
+          input.value=original;
+          if(input.type==="checkbox")input.checked=!!v.value;
+          input.dispatchEvent(new Event("input",{bubbles:true}));
+          reveal();
+        });
+        reset.setAttribute("aria-label","Restore "+name+" to "+original);
+      }
+    }
+    review.hidden=true;
     const nav=node(content,"nav","","stat-jumps");
     nav.setAttribute("aria-label","Jump to stat group");
     for(const name of new Set(["Time","Money","Activity","Distance","Crime","Combat","Progress",...sections.keys()])){
@@ -2287,7 +2321,10 @@ function dossier(parent,records){
         for(const c of cols){
           const v=get(r,c);
           if(!inlineStats)node(line,"span",prettyStat(v));
-          if(v)editStat(area,r,v);
+          if(v){
+            const input=editStat(area,r,v);
+            if(input)entries.push({input,v,r,d,section});
+          }
           else node(area,"span","—","stat-absent").title="No saved value for "+c;
         }
         const pending=()=>label.classList.toggle("has-change",r.values.some(v=>state.pending.has(pendingKey(v))));
@@ -2296,6 +2333,8 @@ function dossier(parent,records){
         if(label.classList.contains("has-change"))d.open=section.open=true;
       }
     }
+    content.oninput=content.onchange=reviewDrafts;
+    reviewDrafts();
   }
   paint();
 }

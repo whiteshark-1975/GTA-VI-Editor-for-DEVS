@@ -17,12 +17,8 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x25350e5c	Jason	0x6a2101ee	numlevelups	0xba36579a	muscle	int32			No direct match
 				0x25350e5c	Jason	0x6d8621f6		0x00000000		u32			No direct match
 				0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32			No direct match
-				0x25350e5c	Jason	0xc55381f8	misses	0x00000000		int32			No direct match
 				0x25350e5c	Jason	0xd00e0ce4		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0xd358a521	suicides	0x00000000		int32			No direct match
 				0x25350e5c	Jason	0xd7c0a41d		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0xe562f0fa	taskscompleted	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0xf72929bf	throws	0x00000000		int32			No direct match
 				0x4162581a	bankdruthers	0x0e3a164e		0x1a4b1e08		bool			No direct match
 				0x4162581a	bankdruthers	0x0e3a164e		0x28c1baf5		bool			No direct match
 				0x4162581a	bankdruthers	0x0e3a164e		0x76fb5767		bool			No direct match
@@ -61,11 +57,9 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x10d74e3f	photographed	0xc70bcaab	flyingbird	u32			No direct match
 				0x5b5eeffe	Total	0x10d74e3f	photographed	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x1558568c		0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x18a68431	stolen	0x124563ff	outfits	int32			No direct match
 				0x5b5eeffe	Total	0x2223a326	screenheight	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x24fee321	pat	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
 				0x5b5eeffe	Total	0x24fee321	pat	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
-				0x5b5eeffe	Total	0x257db572	diedinmission	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x2946182e	screenwidth	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x372c1581	weaponslot_unarmed	u8			No direct match
 				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x3cd80be8	weaponslot_melee	u8			No direct match
@@ -96,19 +90,16 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x487f1411		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x4c54d4c8	lifetimeheatareaduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x4e653980	raceslost	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x4f49a400	drawbridgejump	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x51871bc9	totaltime	0x06ab5e3e	stoppie	int64			No direct match
 				0x5b5eeffe	Total	0x51871bc9	totaltime	0x3b6ac10a	vehiclejump	int64			No direct match
 				0x5b5eeffe	Total	0x51871bc9	totaltime	0x4e3b613f	wheelie	int64			No direct match
 				0x5b5eeffe	Total	0x51871bc9	totaltime	0x69971caa	twowheel	int64			No direct match
-				0x5b5eeffe	Total	0x526c347a	mostspinsinonejump	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0x151fa137	cardio	int32			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0xba36579a	muscle	int32			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x06ab5e3e	stoppie	float			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x3b6ac10a	vehiclejump	float			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x4e3b613f	wheelie	float			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x69971caa	twowheel	float			No direct match
-				0x5b5eeffe	Total	0x5534050d	destroyed	0x1d793667	cctv	u32			No direct match
 				0x5b5eeffe	Total	0x583ca5b2		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x5bf45fbe		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x5e3a0c18		0x00000000		int32			No direct match
@@ -117,7 +108,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x61dddef7		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x61f97681	nummessagesinabottlefound	0x00000000		u8			No direct match
 				0x5b5eeffe	Total	0x63090322	longestsurvivedfreefall	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0x6464101c	heatcleared	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0x04845f87		bool			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0x61e99a44		bool			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0x74533f17		bool			No direct match
@@ -144,24 +134,16 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x7afe7032	studied	0x0c2adc23		int32			No direct match
 				0x5b5eeffe	Total	0x7afe7032	studied	0x8b30431d		int32			No direct match
 				0x5b5eeffe	Total	0x7b4b28be	bankmoneymax	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x8239ea99	mostflipsinonejump	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x84362ca7	longestsurvivedfreefallfromejection	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x846c4e99		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x84bc7e6c	huntingmostsoldanimalspecies	0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0x84c98ecb	owneddestroyed	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x86c74bd6	timescheated	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0x0a19a19f	partner	int32			No direct match
-				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0x45835226	all	int32			No direct match
-				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0xc2286f01	clothing	int32			No direct match
-				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0xd96bffe7	appearance	int32			No direct match
-				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0xdd245b9c	vehicle	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0x0fd29421	tool_lure_saltwater_small_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0x145128d1	tool_lure_saltwater_large_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0x4ffa2a05	tool_lure_freshwater_special_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0x7ade4a3f	tool_lure_saltwater_med_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0xd6bb7c59	tool_lure_freshwater_med_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0xfdff976a	tool_lure_freshwater_small_001	int32			No direct match
-				0x5b5eeffe	Total	0x8c509200	windowsbroken	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x3a0eb4fd	animal	int32			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x4a7f0e41	human	int32			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x6ffa9dd3	enemy	int32			No direct match
@@ -174,7 +156,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x9752184e	kills	0xd44d8182	discoverable_name_cat_feral	int32			No direct match
 				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x9b521a7c	leastfavoritestation	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xa1f0627e	puzzlescompleted	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xa3a357a4	longestskydive	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0x4b7a3f97	vehdb	int64			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0xf16fb009	passvehdb	int64			No direct match
@@ -198,9 +179,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xbb21d69f	attackedby	0x857c0438	discoverable_name_alligator_twoheaded	int32			No direct match
 				0x5b5eeffe	Total	0xbb21d69f	attackedby	0x9fa41c79	discoverable_name_crab_secrearo	int32			No direct match
 				0x5b5eeffe	Total	0xbb21d69f	attackedby	0xd44d8182	discoverable_name_cat_feral	int32			No direct match
-				0x5b5eeffe	Total	0xc11dbddf	propertiesowned	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xc53cd33b	looted	0x8bd14e4d		int32			No direct match
-				0x5b5eeffe	Total	0xc55381f8	misses	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xc748608f	ambientdestroyed	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0x001db47a	watercraft	u32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0x11ca4541	law	u32			No direct match
@@ -214,15 +193,9 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xcee93e37	longesttime	0x3b6ac10a	vehiclejump	int64			No direct match
 				0x5b5eeffe	Total	0xcee93e37	longesttime	0x4e3b613f	wheelie	int64			No direct match
 				0x5b5eeffe	Total	0xcee93e37	longesttime	0x69971caa	twowheel	int64			No direct match
-				0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x2a13d29a	black	int32			No direct match
-				0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x8a5573ea	blue	int32			No direct match
-				0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x8dd3e414	orange	int32			No direct match
-				0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x982c418f	yellow	int32			No direct match
-				0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x9872324c	red	int32			No direct match
 				0x5b5eeffe	Total	0xd00e0ce4		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xd27ac355	dist	0x669041fe		float			No direct match
 				0x5b5eeffe	Total	0xd27ac355	dist	0xdde6d19d		float			No direct match
-				0x5b5eeffe	Total	0xd358a521	suicides	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xd5a6fb7a		0x43d760cb	tattoo	int64			No direct match
 				0x5b5eeffe	Total	0xd5a6fb7a		0x446d2443	clothingitems	int64			No direct match
 				0x5b5eeffe	Total	0xd5a6fb7a		0x5c8bc9a8	modshop	int64			No direct match
@@ -243,31 +216,18 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x857c0438	discoverable_name_alligator_twoheaded	int64			No direct match
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x9fa41c79	discoverable_name_crab_secrearo	int64			No direct match
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0xd44d8182	discoverable_name_cat_feral	int64			No direct match
-				0x5b5eeffe	Total	0xf72929bf	throws	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xf7ad66c4	secretscompleted	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xf917e217	dismembered	0x0903c14b	arms	int32			No direct match
-				0x5b5eeffe	Total	0xf917e217	dismembered	0x378ad10c	heads	int32			No direct match
-				0x5b5eeffe	Total	0xf917e217	dismembered	0x602915c5	hands	int32			No direct match
-				0x5b5eeffe	Total	0xf917e217	dismembered	0x8650f673	legs	int32			No direct match
 				0x5b5eeffe	Total	0xf9493ff6		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0xfc9aa40d		0xda956bab	pool	int32			No direct match
 				0x5b5eeffe	Total	0xfdb62852	specialabilityactivetime	0x00000000		int64			No direct match
 				0x8576521b	raul	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x99b6b6dc	withpartnerfreeroam	0xfcf37417	totalplayingtimems	0x00000000		int64			No direct match
-				0xa305bf01	withpartner	0x75e82aea	totalmeditations	0x00000000		u32			No direct match
-				0xa305bf01	withpartner	0xfcf37417	totalplayingtimems	0x00000000		int64			No direct match
 				0xb3634b85	Lucia	0x2fd044fc		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0xb3634b85	Lucia	0x39bd984e		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xba36579a	muscle	int32			No direct match
 				0xb3634b85	Lucia	0x6d8621f6		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32			No direct match
-				0xb3634b85	Lucia	0xc55381f8	misses	0x00000000		int32			No direct match
 				0xb3634b85	Lucia	0xd00e0ce4		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0xd358a521	suicides	0x00000000		int32			No direct match
 				0xb3634b85	Lucia	0xd7c0a41d		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0xe562f0fa	taskscompleted	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0xf72929bf	throws	0x00000000		int32			No direct match
 				0xe6902700		0x0e3a164e		0x1a4b1e08		bool			No direct match
 				0xe6902700		0x0e3a164e		0x28c1baf5		bool			No direct match
 				0xe6902700		0x0e3a164e		0x76fb5767		bool			No direct match
