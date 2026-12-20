@@ -1,4 +1,4 @@
-"""Weapon history keyed by the exact compendium spec, independently of possession."""
+"""Saved weapon history keyed by exact specs, independently of possession."""
 import featurelib as fl
 
 SCHEMA = (
@@ -29,6 +29,38 @@ GEAR = {fl.h("weaponspec_sports_"+key):label for key,label in (
     ("volleyball_default","Volleyball"))}
 
 
+# Exact saved qualifier names, verified against hashes-and-pairings.tsv.
+# These specs are history rows outside the game's selectable weapon menu.
+EXTRA = {fl.h(name): (label, area, tab, group) for name, label, area, tab, group in (
+    ("vehicle_weaponspec_player_buzzard_default", "Buzzard mounted weapon", "weapons", "guns", "Mounted weapons"),
+    ("weaponspec_thrown_item_default", "Thrown item", "weapons", "explosives", "Throwables"),
+    ("weaponspec_proximity_mine_default", "Proximity Mine", "weapons", "explosives", "Throwables"),
+    ("weaponspec_pistol_fiftycal_arcade_topdown", "Arcade · Pistol", "activities", "games", "Arcade weapons"),
+    ("weaponspec_autorifle_special_arcade_topdown", "Arcade · Assault Rifle", "activities", "games", "Arcade weapons"),
+    ("weaponspec_shotgun_assault_arcade_topdown", "Arcade · Shotgun", "activities", "games", "Arcade weapons"),
+)}
+EXTRA_ROUTES = frozenset((area, tab) for _, area, tab, _ in EXTRA.values())
+PRIMARY = ("Kills", "Held time", "Shots", "Hits")
+
+
+def extra_rows(editor):
+    import category_views as cv
+
+    if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
+        return []
+    fields = cv.StatFields(editor)
+    duplicates = cv.duplicate_stat_keys(fields.stats)
+    rows = []
+    for q, (label, area, tab, group) in EXTRA.items():
+        usage = list(extra(fields, duplicates, q))
+        if usage:
+            rows.append(dict(label=label, description="Saved weapon history", sectionName="Weapon history",
+                             editGroup=group, area=area, tab=tab, weaponExtra=True,
+                             values=[value for name in PRIMARY for value in usage if value["label"] == name],
+                             weaponHistory=[value for value in usage if value["label"] not in PRIMARY]))
+    return rows
+
+
 def gear_rows(fields,repeated):
     for q,label in GEAR.items():
         entries=list(extra(fields,repeated,q))
@@ -43,7 +75,7 @@ def gear_rows(fields,repeated):
 def extra(fields, repeated, q):
     import category_views as cv
     specs = [(group,label,base,kind,fl.STORY) for group,label,base,kind in SCHEMA]
-    if q in GEAR:
+    if q in GEAR or q in EXTRA:
         specs.extend(("Combat",label,base,kind,fl.STORY) for label,base,kind in (
             ("Kills","kills","int32"),("Held time","heldduration","int64"),
             ("Shots","shots","int32"),("Hits","hitspeds","int32")))
@@ -61,6 +93,13 @@ def extra(fields, repeated, q):
             if base=="accuracy":
                 field["unit"]="percent"
         field["historyGroup"]=group
+        if q in EXTRA:
+            record, area, tab, _ = EXTRA[q]
+            field.update(weaponExtra=True, recordName=record, weaponExtraArea=area, weaponExtraTab=tab)
+            if field.get("mode") == "weapon_stat" and kind == "int64":
+                field["value"] = str(field["value"])
+            if base == "ownednow":
+                field["label"] = "Recorded possession flag"
         if q in GEAR:
             field["gear"]=True
             if base=="ownednow":
@@ -80,11 +119,15 @@ def control(editor,path):
     if not group or index>=len(group["qual"]):
         return None
     q=fields.stats.tables["qual"][group["qual"][index]]
-    if q not in GEAR and editor._weapon_data_cache is None:
-        editor._weapon_fields("guns")
-    if q not in GEAR and not any(int(v["id"],16)==q and (v["name"] or "").startswith("weaponspec_")
-               and variant_fields.base_name(v) for v in editor._weapon_data_cache["entries"]):
-        return None
+    if q in EXTRA:
+        if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
+            return None
+    elif q not in GEAR:
+        if editor._weapon_data_cache is None:
+            editor._weapon_fields("guns")
+        if not any(int(v["id"],16)==q and (v["name"] or "").startswith("weaponspec_")
+                   and variant_fields.base_name(v) for v in editor._weapon_data_cache["entries"]):
+            return None
     return next((v for v in extra(fields,cv.duplicate_stat_keys(fields.stats),q)
                  if v.get("path")==path and v.get("mode")=="weapon_stat"),None)
 

@@ -1638,7 +1638,9 @@ function review(entries){
       button(line,"Go to robbery",()=>locate({area:"robberies",tab:c.origin.tab}));
     if(c.item.mode==="driving_stat")
       button(line,c.item.respray?"Go to respray counter":"Go to driving record",()=>locate({area:"vehicles",tab:"driving-history"}));
-    if(c.item.gear)
+    if(c.item.weaponExtra)
+      button(line,"Go to weapon history",()=>locate({area:c.item.weaponExtraArea,tab:c.item.weaponExtraTab,query:c.item.recordName}));
+    else if(c.item.gear)
       button(line,"Go to sports gear",()=>locate({area:"activities",tab:"sports",sport:"Sports gear"}));
     else if(c.item.mode==="weapon_stat" && c.origin?.tab)
       button(line,"Go to weapon history",()=>locate({area:"weapons",tab:c.origin.tab}));
@@ -1830,7 +1832,7 @@ function progressComparison(data,options){
       "Driving history":["Open driving record",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Resprays":["Open respray counter",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Sports gear":["Open sports gear",{area:"activities",tab:"sports"},"weapon_stat"],
-      "Weapon history":["Open weapon history",{area:"weapons",tab:entry.tab},entry.control],
+      "Weapon history":["Open weapon history",entry.weaponExtra?{area:entry.area,tab:entry.tab,query:entry.recordName}:{area:"weapons",tab:entry.tab},entry.control],
       "Gun setup":["Open gun setup",{area:"weapons",tab:"guns"},"gun_setup"],
       "Gym visits":["Open visit",{area:"activities",tab:"sports"},""],
       "Gym memberships":["Open membership",{area:"activities",tab:"sports"},"gym_membership"],
@@ -3960,11 +3962,12 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
     b.onclick=()=>{
       current?.setAttribute("aria-pressed","false");
       current=b;b.setAttribute("aria-pressed","true");
-      Array.from(body.children).filter(r=>!r.classList.contains("weapon-history")).forEach((r,i)=>{
+      Array.from(body.children).filter(r=>!r.matches(".weapon-history,.gun-setup")).forEach((r,i)=>{
         r.hidden=!test(facts[i],i);
-        const detail=r.nextElementSibling;
-        if(detail?.classList.contains("weapon-history"))
-          detail.hidden=r.hidden||r.querySelector(".weapon-history-link")?.getAttribute("aria-expanded")!=="true";
+        for(let detail=r.nextElementSibling;detail?.matches(".weapon-history,.gun-setup");detail=detail.nextElementSibling){
+          const selector=detail.classList.contains("gun-setup")?".gun-setup-link":".weapon-history-link";
+          detail.hidden=r.hidden||r.querySelector(selector)?.getAttribute("aria-expanded")!=="true";
+        }
       });
       if(state.selectedSubnav==="stunts")refreshStuntNotice();
     };

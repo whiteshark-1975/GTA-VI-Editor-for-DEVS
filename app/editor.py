@@ -923,6 +923,8 @@ class SaveEditor:
             if category != tab:
                 continue
             q = int(entry["id"], 16)
+            if q in weapon_records.EXTRA:
+                continue
             group = groups.get(kind, "Other")
             if label == "Wortham W-22":
                 group = "Small game rifles"
@@ -1943,6 +1945,9 @@ class SaveEditor:
         total = len(rows)
         offset = max(0, offset)
         studied_counters = studied_fields.rows(self, domain, subnav, choice) if not raw else []
+        weapon_extras = []
+        if not raw and (domain, subnav) in weapon_records.EXTRA_ROUTES:
+            weapon_extras = [row for row in weapon_records.extra_rows(self) if (row["area"], row["tab"]) == (domain, subnav)]
         return {
             "section": hash_value,
             "name": self.section_names.get(hash_value, f"Section {hash_value}"),
@@ -1965,6 +1970,7 @@ class SaveEditor:
             **({"resprays":resprays} if resprays else {}),
             **({"shopCategories":shop_categories} if shop_categories is not None else {}),
             **({"studiedCounters": studied_counters} if studied_counters else {}),
+            **({"weaponExtras": weapon_extras} if weapon_extras else {}),
             "menu": menu,
             "offset": offset,
             "limit": limit,
@@ -2291,7 +2297,7 @@ class SaveEditor:
                     range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control}[mode]
             field = lookup(self,pointer) if hash_value=="0635cbd9" else None
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
-            if field and field.get("unit")=="ms" and type(field["value"]) is str:
+            if field and (field.get("unit")=="ms" or field.get("weaponExtra")) and type(field["value"]) is str:
                 saved_value = str(current)
             if mode=="travel_stat" and type(current) is float:
                 saved_value = travel_history.distance_text(current)

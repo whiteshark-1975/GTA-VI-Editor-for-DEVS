@@ -1349,3 +1349,9 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .garage-hits button:is(:hover,:focus-visible){background:#21435b;outline:1px solid #61e3dc}
 .studio .garage-field:focus-within{box-shadow:0 0 0 2px #64e7da;border-radius:8px}
 @media(max-width:700px){.studio .garage-portrait{display:none}.garage-finder{padding:9px}.studio .studio-top h2{font-size:18px}}
+
+/* Per-player gun setup shortcuts */
+.gun-jumps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.gun-jumps:empty{display:none}
+.gun-jumps button{padding:7px 10px;color:#a6e5fa;font-size:13px;border:1px solid #335776;background:#162d43;border-radius:7px}
+.gun-owner h5.gun-section:focus{outline:2px solid #8ceadc;outline-offset:3px}

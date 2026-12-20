@@ -940,6 +940,8 @@ def history_changes(editor,left,right,before,after,issues):
             if not label or tab not in ("guns","melee","explosives"):
                 continue
             q=int(entry["id"],16)
+            if q in weapon_records.EXTRA:
+                continue
             controls=list(weapon_records.extra(fields,duplicates,q))
             for title,base,kind in (("Kills","kills","int32"),("Held time","heldduration","int64"),
                                     ("Shots","shots","int32"),("Hits","hitspeds","int32")):
@@ -953,6 +955,8 @@ def history_changes(editor,left,right,before,after,issues):
                 controls.append(v)
             yield dict(label=label,description=variant_fields.base_detail(name),tab=tab,
                        values=controls)
+
+        yield from weapon_records.extra_rows(view)
 
     def gear(view,raw):
         fields=category_views.StatFields(view)
@@ -1004,7 +1008,7 @@ def history_changes(editor,left,right,before,after,issues):
                 else:
                     value=str(n)+("%" if v.get("unit")=="percent" else "")
                 records[key]=(label,value,v["path"],v["mode"],row.get("tab"),
-                              v.get("studiedDomain"),v.get("studiedChoice"))
+                              v.get("studiedDomain"),v.get("studiedChoice"),v.get("weaponExtraArea"),v.get("recordName"))
         return records,skipped
 
     for group,reader in (("Discovery counters",studied),
@@ -1026,10 +1030,12 @@ def history_changes(editor,left,right,before,after,issues):
                 previous=old.get(key)
                 if not record or not previous or record[1]==previous[1]:
                     continue
-                label,value,path,mode,tab,area,choice=record
+                label,value,path,mode,tab,area,choice,extra_area,extra_name=record
                 change=dict(group=group,label=label,before=previous[1],after=value,target=path,control=mode)
                 if area:
                     change.update(area=area,choice=choice)
+                if extra_area:
+                    change.update(area=extra_area,recordName=extra_name,weaponExtra=True)
                 if tab:
                     change["tab"]=tab
                 yield change

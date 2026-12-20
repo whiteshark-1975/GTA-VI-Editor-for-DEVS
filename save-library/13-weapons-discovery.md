@@ -1,5 +1,23 @@
 # 13 — Weapons (DiscoverableMemory + kits)
 
+## Weapon controls and photos
+
+The photo checkbox reflects discovery. Personal inventory, current fitting, attachment purchases and weapon history are separate records. Gun setup opens each owner's available Shop, Fitted parts and Appearance sections. Changing a fitting does not automatically discard an owned part. Fixed variants may have no independent appearance controls. Filtering must keep a weapon's open setup and history with the same record.
+
+The photo index uses exact normalized titles and keeps prior verified entries when a partial catalogue is scanned. Multiple candidate files must agree before the index chooses one. The local catalogue has 129 variant photos for 130 menu entries. Candy Suxxx Bat still needs a verified image.
+
+## Additional weapon history · 20 December 2026
+
+The reference save contains 140 editable Stats records for six weapon specifications outside the selectable compendium. The labels describe the specifications. They do not establish that the weapon is available to equip.
+
+| Editor location | Record | Fields |
+|---|---|---:|
+| Weapons → Guns | Buzzard mounted weapon | 23 |
+| Weapons → Explosives | Thrown item, Proximity Mine | 24 each |
+| Activities → Games | Arcade pistol, assault rifle and shotgun | 23 each |
+
+Use the [weapon history registry](../app/weapon_records.py) for exact qualifiers, field types and owner checks. Read only the fields actually present. Story, Jason and Lucia use distinct entries. The possession flag here records history only. Preserve inventory, discoveries, cabinet scores and completion counts. The existing sum check for kills and held time applies when the saved total equals the two player values. Honor explicit overrides. Keep int64 values as decimal strings through the browser. Farthest kill and spending scales still require in-game confirmation.
+
 ## DiscoverableMemory weapons
 
 - Type **5**

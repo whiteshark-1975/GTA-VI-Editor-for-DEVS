@@ -116,6 +116,7 @@ async function openEditor(resuming=false) {
   state.garageTab=0;
   state.fleetFilter="";
   state.vehicleGarage=null;
+  state.weaponExtras=[];
   state.rangeLevels.clear();
   state.protectOutfits=false;
   refreshApplyButton();
@@ -505,6 +506,7 @@ async function readFields(request){
     }
   }
   state.total = payload.total;
+  state.weaponExtras = payload.weaponExtras || [];
   state.menu = payload.menu || [];
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
@@ -2033,6 +2035,7 @@ function renderFields() {
   }
   list.replaceChildren();
   renderStudiedCounters(list);
+  const extraHits=renderExtraWeaponHistory(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -2124,7 +2127,7 @@ function renderFields() {
     historyMatches=renderRobberyDetails(list,menu[0].robberyDetails||[],menu[0].robberyHistory||[]);
   }
   const hasMenu = !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
-  const matchCount = state.total + historyMatches + (rewardSearch || droneSearch ? menu.length : 0)+
+  const matchCount = state.total + historyMatches + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
     (droneSearch && state.droneTotals && droneMatches(state.droneTotals,droneSearch)?1:0);
   $("#fieldTotal").textContent = !state.selectedSection ? "" : state.query || (state.stuntFilters && state.stuntFilter!=="all")
     ? `${matchCount.toLocaleString()} matching ${matchCount === 1 ? "record" : "records"}`
@@ -2266,7 +2269,7 @@ function renderFields() {
     $(".pagination").hidden = true;
     return;
   }
-  if (!state.fields.length && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
+  if (!state.fields.length && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
     const empty=document.createElement("p");
     empty.className="muted";
     empty.textContent="No fields match this filter. ";
@@ -2319,7 +2322,7 @@ function renderFields() {
   }
 
   const end = Math.min(state.offset + state.limit, state.total);
-  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : historyMatches?"See robbery history":"0 results";
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : extraHits?"See weapon history":historyMatches?"See robbery history":"0 results";
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
@@ -3099,6 +3102,19 @@ function gunSetup(row,caption,record,width,index){
       const owner=add(grid,"section","gun-owner");
       add(owner,"h4","",setup.owner);
       if(setup.location)add(owner,"small","muted",setup.location);
+      const tools=add(owner,"div","gun-jumps");
+      const jump=(title,box,focus)=>{
+        const button=add(tools,"button","secondary",title);
+        button.type="button";
+        button.setAttribute("aria-label",setup.owner+" · "+title+" · "+record.label);
+        button.onclick=()=>{
+          box.open=true;
+          const anchor=focus||box.querySelector("summary");
+          if(focus)anchor.tabIndex=-1;
+          anchor.focus({preventScroll:true});
+          anchor.scrollIntoView({block:"center",inline:"nearest"});
+        };
+      };
       function field(parent,v,kit){
         const name=[record.label,setup.owner,kit,v.label].filter(Boolean).join(" · ");
         const wrap=add(parent,"div","gun-fitting");
@@ -3131,6 +3147,7 @@ function gunSetup(row,caption,record,width,index){
       const offers=[],syncFittings=[];
       if(setup.shop?.length){
         const shop=add(owner,"details","gun-kit weapon-shop");
+        jump("Shop",shop);
         const available=setup.shop.filter(v=>!v.readOnly&&!v.value);
         const removable=setup.shop.filter(v=>v.removable&&!v.readOnly);
         const header=add(shop,"summary","","Weapon Shop");
@@ -3331,7 +3348,9 @@ function gunSetup(row,caption,record,width,index){
               group.push({slotKey:v.slotKey,label:v.slotName,value:"None fitted",readOnly:true});
           }
           if(!group.length&&!appearance)continue;
-          add(box,"h5","gun-section",appearance?"Appearance":"Fitted parts");
+          const title=appearance?"Appearance":"Fitted parts";
+          const heading=add(box,"h5","gun-section",title);
+          if(kit.standard && group.length)jump(title,box,heading);
           if(appearance){
             if(!kit.fixed&&group.length)add(box,"small","muted","Finishes change the current look. They aren’t permanent attachment purchases.");
             if(!group.length){
@@ -3365,6 +3384,52 @@ function gunSetup(row,caption,record,width,index){
     detail.addEventListener("change",refresh);
   };
   if(target&&all.some(v=>v.path===target))action.click();
+}
+
+function renderExtraWeaponHistory(list){
+  const query=(state.query||"").trim().toLowerCase();
+  if(state.selectedDomain==="weapons" && !query){
+    const stats=state.domains.find(d=>d.id==="stats");
+    if(stats?.subnav?.some(t=>t.id==="combat")){
+      const link=document.createElement("button");
+      link.type="button";
+      link.className="secondary";
+      link.textContent="Weapon totals · Lifetime history";
+      link.title="Accuracy, weapon switches, purchases, modifications and kits collected";
+      link.onclick=()=>{selectDomain(stats,"combat");state.editGroup="Weapon totals";};
+      list.append(link);
+    }
+  }
+  let matches=0;
+  for(const record of state.weaponExtras||[]){
+    const entries=[...record.values,...record.weaponHistory];
+    if(!entries.length || ![record.label,"Weapon history",...entries.map(v=>v.label)]
+      .some(text=>text.toLowerCase().includes(query)))continue;
+    const panel=document.createElement("details");
+    panel.className="extra-weapon";
+    const summary=document.createElement("summary");
+    summary.textContent=record.label+" · Weapon history";
+    const count=document.createElement("span");
+    summary.append(count);
+    const note=document.createElement("p");
+    note.className="muted";
+    note.textContent="These are saved statistics. Editing them leaves inventory and discovery unchanged.";
+    const totals=document.createElement("p");
+    totals.className="weapon-totals";
+    totals.setAttribute("aria-live","polite");
+    panel.append(summary,note,totals);
+    list.append(panel);
+    const refresh=()=>{
+      const n=entries.filter(v=>v.path&&state.pending.has(pendingKey(v))).length;
+      count.textContent=n?n+" pending":entries.length+" fields";
+      totals.textContent=["Kills","Held time"].map(label=>weaponTotal(record,label)).filter(Boolean).join("\n");
+    };
+    weaponHistoryInputs(panel,record,entries,"extra-"+matches,refresh);
+    refresh();
+    panel.open=Boolean(query || entries.some(v=>v.path && v.path===state.reviewTarget?.path));
+    matches++;
+  }
+  return matches;
 }
 
 function weaponHistory(row,caption,record,width,index){
@@ -3403,22 +3468,32 @@ function weaponHistory(row,caption,record,width,index){
     note.textContent=record.gear?"Stats only. The possession flag does not equip or add gear.":
       "Edit a shared total above to override the sum. The Owned now flag does not change inventory.";
     cell.append(note);
+    weaponHistoryInputs(cell,record,entries,index,refresh);
+    row.addEventListener("input",refresh);
+    row.addEventListener("change",refresh);
+    refresh();
+  };
+  if(state.reviewTarget?.mode==="weapon_stat" && entries.some(v=>v.path===state.reviewTarget.path))action.click();
+}
+
+function weaponHistoryInputs(cell,record,entries,index,refresh){
     const panel=document.createElement("div");
     panel.className="drive-panel";
     cell.append(panel);
     const sections=new Map();
     for(const [i,v] of entries.entries()){
-      if(!sections.has(v.historyGroup)){
+      const group=v.historyGroup||"Totals";
+      if(!sections.has(group)){
         const section=document.createElement("section");
         section.className="drive-section";
         const heading=document.createElement("h4");
-        heading.textContent=v.historyGroup;
+        heading.textContent=group;
         section.append(heading);
-        sections.set(v.historyGroup,section);
+        sections.set(group,section);
         panel.append(section);
       }
       const {control,input,item}=renderRecordControl({...v},record.label);
-      sections.get(v.historyGroup).append(control);
+      sections.get(group).append(control);
       if(!input)continue;
       input.id="weapon-history-"+index+"-"+i;
       input.setAttribute("aria-label",record.label+" · "+v.label);
@@ -3427,11 +3502,6 @@ function weaponHistory(row,caption,record,width,index){
     }
     panel.addEventListener("input",refresh);
     panel.addEventListener("change",refresh);
-    row.addEventListener("input",refresh);
-    row.addEventListener("change",refresh);
-    refresh();
-  };
-  if(state.reviewTarget?.mode==="weapon_stat" && entries.some(v=>v.path===state.reviewTarget.path))action.click();
 }
 
 function renderAnimalStats(label, recordName, fields, index) {

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Weapons adds 35 photo mappings, keeps verified images during partial imports, and links directly to the Shop, Fitted parts and Appearance for each player. Filters keep expanded panels beside their weapons. Six additional weapon histories expose 140 saved fields on the reference save.
+
 - Garage now searches a vehicle’s editable parts and fields, jumps to the exact control, and exposes tracker removal and repair prices inside the vehicle editor. Includes the SNOOP Dubsta option in verified empty spaces.
 
 - Vehicles lets you discover a confirmed base model and mark it driven in one edit. Filter by driving status, garage inventory or missing kits and see saved locations beside the parts button.

@@ -47,6 +47,15 @@ def decorate(domain, tab, rows, photos=None):
             decorate(domain, tab, row["detailRows"], photos)
 
 
+def weapon_photo(paths):
+    """Two spellings of a filename are safe only if the images are identical."""
+    paths = sorted(paths)
+    if not paths:
+        return None
+    data = paths[0].read_bytes()
+    return paths[0] if all(p.read_bytes() == data for p in paths[1:]) else None
+
+
 def catalog(root):
     matches = defaultdict(set)
     for folder, domain in CATEGORIES.items():
@@ -59,6 +68,11 @@ def catalog(root):
                 continue
             stem = path.stem.removesuffix("-1")
             files[slug(stem)].append(path)
+            # Some melee items have photos but no entry in standard-issue.json.
+            if folder == "standard-issue" and path.stem.endswith("-1") and slug(stem) in {
+                "baton", "huntingknife", "divingknife", "edcknife", "bushcraftknife"
+            }:
+                matches["weapons/" + slug(stem)].add(path)
             if folder == "activities" and stem.startswith("stunt-jump-") and path.stem.endswith("-1"):
                 matches["activities/" + slug(stem[11:])].add(path)
         for i, group in enumerate(doc["categories"]):
@@ -74,6 +88,8 @@ def catalog(root):
                 if folder == "robberies" and item["id"].startswith(("vault-", "fence-")):
                     continue
                 title = item["name"].split(" (Griffin")[0].split(" (Rodgers")[0]
+                if folder == "unique-weapons" and title == "Black Eagle Import Kalinga":
+                    title += " .50"
                 if folder == "wildlife":
                     title = {"American Red Fox": "Red Fox",
                              "Leonida Cottonmouth": "Leonida Cottonmouth Snake",
@@ -102,7 +118,31 @@ def catalog(root):
                 if not candidates:
                     candidates = files.get(slug(title), [])
                 matches[key].update(candidates)
-    return {k: next(iter(v)) for k, v in matches.items() if len(v) == 1}
+    for key, filename in {
+        "variants/buntosaurusbat": "footage-nov20-buntosaurus-bat.webp",
+        "weapons/arrasflasher": "footage-nov20-flasher-flare-gun.webp",
+        "weapons/coilshocker": "footage-shocker-stun-gun.webp",
+        "weapons/crowbar": "footage-crowbar.webp",
+    }.items():
+        path = root / "images/items/weapons" / filename
+        if path.is_file() and not matches[key]:
+            matches[key].add(path)
+    result = {k: next(iter(v)) for k, v in matches.items() if len(v) == 1}
+    for key, paths in matches.items():
+        if len(paths) > 1 and key.startswith(("variants/", "weapons/")):
+            photo = weapon_photo(paths)
+            if photo:
+                result[key] = photo
+    return result
+
+
+def retain_weapon_photos(selected, previous, static):
+    # A partial save or an incomplete companion catalog must not strip bundled photos.
+    for key, url in previous.items():
+        if key.startswith(("variants/", "weapons/")) and key not in selected:
+            if not url.startswith("/photos/") or not (static / url[1:]).is_file():
+                raise ValueError(f"Missing bundled weapon photo for {key}")
+            selected[key] = url
 
 
 def build(root):
@@ -142,6 +182,7 @@ def build(root):
                     if target.read_bytes() != src.read_bytes():
                         raise ValueError(src)
                     selected[key] = "/photos/" + target.name
+        retain_weapon_photos(selected, PHOTOS, BASE / "static")
         INDEX.write_text(json.dumps(selected, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf8")
         from collections import Counter
         print(Counter(k.split("/")[0] for k in selected))
