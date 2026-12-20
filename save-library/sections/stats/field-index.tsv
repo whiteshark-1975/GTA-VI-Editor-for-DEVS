@@ -17,13 +17,13 @@ money	sections/money/history-fields.tsv	247
 racing	sections/racing/races-fields.tsv	264
 racing	sections/racing/trials-fields.tsv	29
 ranges	sections/ranges/shooting-fields.tsv	563
-robberies	sections/robberies/robberies-fields.tsv	501
+robberies	sections/robberies/robberies-fields.tsv	537
 stats	sections/stats/all-stats-fields.tsv	105
 stats	sections/stats/combat-fields.tsv	695
 stats	sections/stats/shops-venues-fields.tsv	987
 stats	sections/stats/stats-fields.tsv	1533
 stats	sections/stats/travel-fields.tsv	285
-stats	sections/stats/unmatched-fields.tsv	136
+stats	sections/stats/unmatched-fields.tsv	100
 stats	sections/stats/wanted-fields.tsv	258
 story	sections/story/story-recap-fields.tsv	445
 stunts	sections/stunts/stunts-fields.tsv	3375

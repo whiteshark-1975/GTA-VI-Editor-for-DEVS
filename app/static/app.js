@@ -2072,7 +2072,7 @@ function savedOperation(parent,title,hint,fields,slots=[],scope="gang"){
     }
     panel.append(rows);
   }
-  if(state.query && [title,...fields.map(f=>f.label)].join(" ").toLowerCase().includes(state.query.toLowerCase()))panel.open=true;
+  if(state.query && (scope==="robbery" || [title,...fields.map(f=>f.label)].join(" ").toLowerCase().includes(state.query.toLowerCase())))panel.open=true;
   parent.append(panel);
 }
 
@@ -2277,6 +2277,12 @@ function renderFields() {
     if(state.selectedSubnav==="fastfood")note.textContent+=" Hank’s Waffles is a story event. Leave its counters unchanged to preserve story progress.";
     list.append(note);
     historyMatches=renderRobberyDetails(list,menu[0].robberyDetails||[],menu[0].robberyHistory||[]);
+    for(const bank of menu[0].bankRecords||[]){
+      const terms=[bank.label,"Bank record","Slot","Taken","Item key",...bank.values.map(v=>v.label)].join(" ");
+      if(!terms.toLowerCase().includes((state.query||"").trim().toLowerCase()))continue;
+      savedOperation(list,bank.label+" · Bank record",bank.description,bank.values,bank.slotRecords,"robbery");
+      historyMatches++;
+    }
   }
   const equipment=state.selectedDomain==="equipment";
   const equipmentExtras=equipment?(menu||[]).filter(r=>r.values?.some(v=>v.equipmentUsage) &&
@@ -2478,7 +2484,7 @@ function renderFields() {
     $(".pagination").hidden = true;
     return;
   }
-  if (!state.fields.length && !equipmentExtras.length && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
+  if (!state.fields.length && !historyMatches && !equipmentExtras.length && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
     const empty=document.createElement("p");
     empty.className="muted";
     empty.textContent="No fields match this filter. ";
@@ -2533,7 +2539,7 @@ function renderFields() {
   }
 
   const end = Math.min(state.offset + state.limit, state.total);
-  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission totals":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery history":"0 results";
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission totals":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery records":"0 results";
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
@@ -2612,6 +2618,9 @@ function robberyLocationFilters(list,body,fields,columns){
   const tabs=document.createElement("div"),filters=document.createElement("div");
   const note=document.createElement("small");
   const rows=Array.from(body.rows);
+  const actions=document.createElement("aside");
+  actions.className="robbery-selection";
+  let refresh=()=>{};
   const values=key=>fields.map(r=>{
     const v=r.values.find(i=>i.label===key);
     return hasSavedLocationFlag(r) && typeof v?.value==="boolean"?v.value:null;
@@ -2631,8 +2640,31 @@ function robberyLocationFilters(list,body,fields,columns){
       filters.replaceChildren();
       const column=columns.indexOf(key);
       for(const row of rows)for(const cell of row.cells)cell.classList.toggle("flag-column",cell.cellIndex===column);
+      actions.replaceChildren();
+      const cells=()=>rows.flatMap((row,i)=>{
+        const tick=row.cells[column]?.querySelector("input[type=checkbox]:enabled");
+        return !row.hidden && tick && data[i]!==null?[{tick,saved:data[i]}]:[];
+      });
+      const tools=[];
+      for(const [caption,value] of [["Check",true],["Uncheck",false],["Restore",null]]){
+        const b=document.createElement("button");
+        b.className="secondary";b.type="button";
+        const candidates=()=>cells().filter(({tick,saved})=>tick.checked!==(value??saved));
+        b.onclick=()=>{
+          const edits=candidates();
+          if(!edits.length || !confirm(caption+" "+key+" for "+edits.length+" visible saved locations? Other flags and category counters stay unchanged. Review before applying."))return;
+          for(const {tick} of edits)tick.click();
+          refresh();
+        };
+        actions.append(b);
+        tools.push(()=>{const n=candidates().length;b.disabled=n===0;b.textContent=caption+" "+key+" · "+n;});
+      }
+      refresh=()=>{actions.hidden=!cells().length;for(const update of tools)update();};
       function filter(title,predicate){
-        return button(filters,title,()=>rows.forEach((row,i)=>row.hidden=!predicate(data[i])));
+        return button(filters,title,()=>{
+          rows.forEach((row,i)=>row.hidden=!predicate(data[i]));
+          refresh();
+        });
       }
       filter("All · "+data.length,()=>true).click();
       if(unset)filter("Unchecked · "+unset,x=>x===false);
@@ -2652,13 +2684,14 @@ function robberyLocationFilters(list,body,fields,columns){
   const draft=document.createElement("output");
   const count=()=>{
     const changed=fields.filter(r=>r.values.some(v=>v.path&&state.pending.has(pendingKey(v)))).length;
+    refresh();
     draft.textContent=changed?"Locations with pending edits · "+changed:"";
     draft.hidden=!changed;
   };
   body.addEventListener("input",count);
   body.addEventListener("change",count);
   count();
-  panel.append(tabs,filters,note,draft);
+  panel.append(tabs,filters,actions,note,draft);
   tabs.firstChild.click();
   list.append(panel);
 }

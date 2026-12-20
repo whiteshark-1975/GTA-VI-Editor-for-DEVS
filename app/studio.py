@@ -969,6 +969,7 @@ def batch(editor, body, verify, preview=False):
     studied_fields.check_batch(editor, changes, EditorError)
     challenge_counters.check_batch(editor._save, changes, EditorError)
     robbery_fields.check_history_batch(editor._save, changes, EditorError)
+    robbery_fields.check_bank_records_batch(editor._save, changes, EditorError)
     check_gang_totals(editor, changes)
     edited_discovery = {c["path"].rsplit("/", 1)[0] for c in changes if c["mode"] == gang_fields.DISCOVERY_MODE}
     if any(c["mode"] == "gang" and c["path"].endswith(("/hideout", "/clear"))

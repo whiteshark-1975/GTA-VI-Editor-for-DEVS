@@ -5,30 +5,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x25350e5c	Jason	0x6d8621f6		0x00000000		u32			No direct match
 				0x25350e5c	Jason	0xd00e0ce4		0x00000000		u32			No direct match
 				0x25350e5c	Jason	0xd7c0a41d		0x00000000		u32			No direct match
-				0x4162581a	bankdruthers	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0x4162581a	bankdruthers	0x0e3a164e		0x28c1baf5		bool			No direct match
-				0x4162581a	bankdruthers	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x4162581a	bankdruthers	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x4162581a	bankdruthers	0x5ed90554	successfulhits	0x00000000		int32			No direct match
-				0x4162581a	bankdruthers	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x4162581a	bankdruthers	0x6112a557		0x28c1baf5		u32			No direct match
-				0x4162581a	bankdruthers	0x6112a557		0x76fb5767		u32			No direct match
-				0x4162581a	bankdruthers	0x6112a557		0x8544f3fa		u32			No direct match
-				0x4162581a	bankdruthers	0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
-				0x4162581a	bankdruthers	0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
-				0x4162581a	bankdruthers	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
-				0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x28c1baf5		bool			No direct match
-				0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x56cfd6e2	bankfleecavcia	0x5ed90554	successfulhits	0x00000000		int32			No direct match
-				0x56cfd6e2	bankfleecavcia	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x56cfd6e2	bankfleecavcia	0x6112a557		0x28c1baf5		u32			No direct match
-				0x56cfd6e2	bankfleecavcia	0x6112a557		0x76fb5767		u32			No direct match
-				0x56cfd6e2	bankfleecavcia	0x6112a557		0x8544f3fa		u32			No direct match
-				0x56cfd6e2	bankfleecavcia	0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
-				0x56cfd6e2	bankfleecavcia	0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
-				0x56cfd6e2	bankfleecavcia	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
 				0x5b5eeffe	Total	0x02076db6		0x16595a36	holes18	int32			No direct match
 				0x5b5eeffe	Total	0x02076db6		0xfeaaaa45	holes09	int32			No direct match
 				0x5b5eeffe	Total	0x09544ec5		0x00000000		int32			No direct match
@@ -123,15 +99,3 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0xb3634b85	Lucia	0x6d8621f6		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0xd00e0ce4		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0xd7c0a41d		0x00000000		u32			No direct match
-				0xe6902700		0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0xe6902700		0x0e3a164e		0x28c1baf5		bool			No direct match
-				0xe6902700		0x0e3a164e		0x76fb5767		bool			No direct match
-				0xe6902700		0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xe6902700		0x5ed90554	successfulhits	0x00000000		int32			No direct match
-				0xe6902700		0x6112a557		0x1a4b1e08		u32			No direct match
-				0xe6902700		0x6112a557		0x28c1baf5		u32			No direct match
-				0xe6902700		0x6112a557		0x76fb5767		u32			No direct match
-				0xe6902700		0x6112a557		0x8544f3fa		u32			No direct match
-				0xe6902700		0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
-				0xe6902700		0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
-				0xe6902700		0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match

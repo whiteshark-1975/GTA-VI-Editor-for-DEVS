@@ -277,6 +277,30 @@ def robbery_counts(save):
             yield ("Robbery history", field["path"]), " · ".join((row["description"], row["label"], field["label"])), value
     stats=rf.robbery_stats(save)
     repeated=category_views.duplicate_stat_keys(stats) if stats is not None else set()
+    root=fl.payload(stats.txt,fl.STATS) if stats is not None else None
+    for tab,(name,label) in rf.BANK_RECORDS.items():
+        owner=fl.hexid(fl.h(name))
+        prefix=f"/robbery/{tab}/records/{owner}"
+        record=rf.bank_records(stats,repeated,root,tab)[0]
+
+        def entry(field, suffix):
+            value=field["value"]
+            if "sourcePath" not in field:
+                value=UNVERIFIED
+            elif type(value) is bool:
+                value="Yes" if value else "No"
+            else:
+                value=str(value)
+            title=field.get("recordName",label)+" · "+field["label"]
+            return ("Additional bank records",tab,f"{prefix}/{suffix}"),title,value
+
+        for key,field in zip(gang_fields.SAVED_OPERATION_SCALARS,record["values"],strict=True):
+            yield entry(field,key)
+        for slot in record["slotRecords"]:
+            path=f"slot/{slot['slot']}"
+            yield entry(slot["item"],path+"/item")
+            yield entry(slot["takenControl"],path+"/taken")
+
     def amount(base,q):
         value=rf.verified_counter(stats,repeated,base,q)
         if value is None:
@@ -1364,6 +1388,16 @@ def compare(editor,before,after):
                             change.update(tab=tab,target=f"/gang/{ident}/slot/{slot}/item")
                     if key[0]=="Challenge counters":
                         change.update(tab="combat" if key[1]=="overall" else key[1],target=key[2],control=challenge_counters.MODE)
+                    if key[0]=="Additional bank records":
+                        _,tab,target=key
+                        change.update(area="robberies",tab=tab,target=target,control="robbery")
+                        _,owner,_,slot,member=robbery_fields.BANK_RECORD_PATH.fullmatch(target).groups()
+                        if member=="item":
+                            for direction in ("before","after"):
+                                item=int(change[direction])
+                                change[direction]=gang_fields.loot_name(int(owner,16),item,int(slot))[0] if item else "Empty"
+                            if change["before"]==change["after"]:
+                                change["after"]+=" (different item key)"
                     if key[0]=="Robbery totals":
                         change.update(tab=key[1],target=f"/robbery/{key[1]}/{key[2]}")
                     if key[0]=="Robbery history":

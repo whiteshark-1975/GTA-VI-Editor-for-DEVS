@@ -335,11 +335,23 @@ robberies/fleeca		Fleeca - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	rob
 robberies/fleeca		Fleeca - Tequesta	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x22c7ce5a	bank_ds_09_sg8333	u32		robbery	Control
 robberies/fleeca		Fleeca - VCIA	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb23735cd	bank_ss_29_sg10611	u32		robbery	Control
 robberies/fleeca		Fleeca - Washington Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1566072a	bank_nb_23_sg10606	u32		robbery	Control
+robberies/fleeca	Bank record	Fleeca · VCIA	Key loot found	0x56cfd6e2	bankfleecavcia	0x76e7fda9	uniqueitemsfound	0x00000000		int32		robbery	Control
+robberies/fleeca	Bank record	Fleeca · VCIA	Saved cleared flag	0x56cfd6e2	bankfleecavcia	0x7b9f9321	ganglocationcleared	0x00000000		bool		robbery	Control
+robberies/fleeca	Bank record	Fleeca · VCIA	Saved discovered flag	0x56cfd6e2	bankfleecavcia	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		robbery	Control
+robberies/fleeca	Bank record	Fleeca · VCIA	Successful hits	0x56cfd6e2	bankfleecavcia	0x5ed90554	successfulhits	0x00000000		int32		robbery	Control
 robberies/fleeca	Fleeca Banks	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x55392549	fleecabanklocations	u32		robbery	Control
 robberies/fleeca	Fleeca Banks	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x55392549	fleecabanklocations	u32		robbery	Control
 robberies/fleeca	Fleeca Banks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x55392549	fleecabanklocations	u32		robbery	Control
 robberies/fleeca	Fleeca Banks	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x55392549	fleecabanklocations	u32		robbery	Control
 robberies/fleeca	Fleeca Banks	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x55392549	fleecabanklocations	u32		robbery	Control
+robberies/fleeca	Fleeca · VCIA	Slot 1	Item key	0x56cfd6e2	bankfleecavcia	0x6112a557		0x28c1baf5		u32		robbery	Control
+robberies/fleeca	Fleeca · VCIA	Slot 1	Taken	0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x28c1baf5		bool		robbery	Read only
+robberies/fleeca	Fleeca · VCIA	Slot 2	Item key	0x56cfd6e2	bankfleecavcia	0x6112a557		0x1a4b1e08		u32		robbery	Control
+robberies/fleeca	Fleeca · VCIA	Slot 2	Taken	0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x1a4b1e08		bool		robbery	Read only
+robberies/fleeca	Fleeca · VCIA	Slot 3	Item key	0x56cfd6e2	bankfleecavcia	0x6112a557		0x8544f3fa		u32		robbery	Control
+robberies/fleeca	Fleeca · VCIA	Slot 3	Taken	0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x8544f3fa		bool		robbery	Read only
+robberies/fleeca	Fleeca · VCIA	Slot 4	Item key	0x56cfd6e2	bankfleecavcia	0x6112a557		0x76fb5767		u32		robbery	Control
+robberies/fleeca	Fleeca · VCIA	Slot 4	Taken	0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x76fb5767		bool		robbery	Read only
 robberies/jewelry		All That Glitters	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xbecb39d8	jewelry_dn_05b_sg10829	u32		robbery	Control
 robberies/jewelry		Ayoka Jewelers	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x58cf004b		u32		robbery	Control
 robberies/jewelry		Blanc & Giroux	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x0179139d	jewelry_nm_01b_sg11097	u32		robbery	Control
@@ -408,6 +420,18 @@ robberies/lombank		Lombank - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	r
 robberies/lombank		Lombank - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x4e0ef11d	bank_sb_31_sg11197	u32		robbery	Control
 robberies/lombank		Lombank - Ocean Beach	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xe9f95df9		u32		robbery	Control
 robberies/lombank		Lombank - Peacock Bay	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9daaa2f6	bank_ds_26_sg10927	u32		robbery	Control
+robberies/lombank	Bank record	Lombank · Ocean Beach South	Key loot found	0xe6902700		0x76e7fda9	uniqueitemsfound	0x00000000		int32		robbery	Control
+robberies/lombank	Bank record	Lombank · Ocean Beach South	Saved cleared flag	0xe6902700		0x7b9f9321	ganglocationcleared	0x00000000		bool		robbery	Control
+robberies/lombank	Bank record	Lombank · Ocean Beach South	Saved discovered flag	0xe6902700		0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		robbery	Control
+robberies/lombank	Bank record	Lombank · Ocean Beach South	Successful hits	0xe6902700		0x5ed90554	successfulhits	0x00000000		int32		robbery	Control
+robberies/lombank	Lombank · Ocean Beach South	Slot 1	Item key	0xe6902700		0x6112a557		0x28c1baf5		u32		robbery	Control
+robberies/lombank	Lombank · Ocean Beach South	Slot 1	Taken	0xe6902700		0x0e3a164e		0x28c1baf5		bool		robbery	Read only
+robberies/lombank	Lombank · Ocean Beach South	Slot 2	Item key	0xe6902700		0x6112a557		0x1a4b1e08		u32		robbery	Control
+robberies/lombank	Lombank · Ocean Beach South	Slot 2	Taken	0xe6902700		0x0e3a164e		0x1a4b1e08		bool		robbery	Read only
+robberies/lombank	Lombank · Ocean Beach South	Slot 3	Item key	0xe6902700		0x6112a557		0x8544f3fa		u32		robbery	Control
+robberies/lombank	Lombank · Ocean Beach South	Slot 3	Taken	0xe6902700		0x0e3a164e		0x8544f3fa		bool		robbery	Read only
+robberies/lombank	Lombank · Ocean Beach South	Slot 4	Item key	0xe6902700		0x6112a557		0x76fb5767		u32		robbery	Control
+robberies/lombank	Lombank · Ocean Beach South	Slot 4	Taken	0xe6902700		0x0e3a164e		0x76fb5767		bool		robbery	Read only
 robberies/lombank	Lombanks	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
 robberies/lombank	Lombanks	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
 robberies/lombank	Lombanks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0xe1640330	lombankbankrobberylocations	u32		robbery	Control
@@ -420,6 +444,18 @@ robberies/otherbank		Counters	Safes / 2	0x5b5eeffe	Total	0xc68d9b9d	robbedsafesu
 robberies/otherbank		Counters	Total robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
 robberies/otherbank		Druthers State Bank	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xa973392d		u32		robbery	Control
 robberies/otherbank		Gibson Brothers Bank	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9b0e2588		u32		robbery	Control
+robberies/otherbank	Bank record	Druthers State Bank	Key loot found	0x4162581a	bankdruthers	0x76e7fda9	uniqueitemsfound	0x00000000		int32		robbery	Control
+robberies/otherbank	Bank record	Druthers State Bank	Saved cleared flag	0x4162581a	bankdruthers	0x7b9f9321	ganglocationcleared	0x00000000		bool		robbery	Control
+robberies/otherbank	Bank record	Druthers State Bank	Saved discovered flag	0x4162581a	bankdruthers	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		robbery	Control
+robberies/otherbank	Bank record	Druthers State Bank	Successful hits	0x4162581a	bankdruthers	0x5ed90554	successfulhits	0x00000000		int32		robbery	Control
+robberies/otherbank	Druthers State Bank	Slot 1	Item key	0x4162581a	bankdruthers	0x6112a557		0x28c1baf5		u32		robbery	Control
+robberies/otherbank	Druthers State Bank	Slot 1	Taken	0x4162581a	bankdruthers	0x0e3a164e		0x28c1baf5		bool		robbery	Read only
+robberies/otherbank	Druthers State Bank	Slot 2	Item key	0x4162581a	bankdruthers	0x6112a557		0x1a4b1e08		u32		robbery	Control
+robberies/otherbank	Druthers State Bank	Slot 2	Taken	0x4162581a	bankdruthers	0x0e3a164e		0x1a4b1e08		bool		robbery	Read only
+robberies/otherbank	Druthers State Bank	Slot 3	Item key	0x4162581a	bankdruthers	0x6112a557		0x8544f3fa		u32		robbery	Control
+robberies/otherbank	Druthers State Bank	Slot 3	Taken	0x4162581a	bankdruthers	0x0e3a164e		0x8544f3fa		bool		robbery	Read only
+robberies/otherbank	Druthers State Bank	Slot 4	Item key	0x4162581a	bankdruthers	0x6112a557		0x76fb5767		u32		robbery	Control
+robberies/otherbank	Druthers State Bank	Slot 4	Taken	0x4162581a	bankdruthers	0x0e3a164e		0x76fb5767		bool		robbery	Read only
 robberies/otherbank	Independent Banks	Cabinets	Total robbed	0x5b5eeffe	Total	0x8b09c198	robbedcabinets	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
 robberies/otherbank	Independent Banks	Cash drawers	Total robbed	0x5b5eeffe	Total	0x294bde17	robbedtills	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control
 robberies/otherbank	Independent Banks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x20eb8e5c	otherbankrobberylocations	u32		robbery	Control

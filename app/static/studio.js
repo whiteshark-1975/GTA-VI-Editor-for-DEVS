@@ -1655,7 +1655,7 @@ function review(entries){
       node(line.firstElementChild,"small",c.item.ownNote,"pending-reward");
     if(c.item.mode==="gun_setup")
       button(line,"Go to gun setup",()=>locate({area:"weapons",tab:"guns"}));
-    if(c.item.mode==="robbery"&&c.origin?.area==="robberies")
+    if(c.item.mode==="robbery"&&!c.item.operationScope&&c.origin?.area==="robberies")
       button(line,"Go to robbery",()=>locate({area:"robberies",tab:c.origin.tab}));
     if(c.item.mode==="driving_stat")
       button(line,c.item.respray?"Go to respray counter":"Go to driving record",()=>locate({area:"vehicles",tab:"driving-history"}));
@@ -1889,6 +1889,7 @@ function progressComparison(data,options){
       "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Cheat trackers":["See related cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Challenge counters":["Open saved counter",{area:"challenges",tab:entry.tab},entry.control],
+      "Additional bank records":["Open bank record",{area:"robberies",tab:entry.tab},"robbery"],
       "Additional gang records":["Open additional record",{area:"gangs",tab:entry.tab},"gang"],
       "Gang counters":["Open gang total",{area:"gangs",tab:entry.tab},"gang"],
       "Discovery counters":["Open discovery counter",{area:entry.area,tab:entry.tab,choice:entry.choice},"studied_stat"],

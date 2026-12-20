@@ -126,13 +126,14 @@ STILT_ID = "0cd52291"
 STILT_TAB = "kingfishers"
 STILT_LABEL = "Kingfishers Stilt House"
 STILT_TAKEN_PATH = re.compile(rf"/gang/({STILT_ID})/slot/([1-4])/taken")
-STILT_SCALARS = {
+SAVED_OPERATION_SCALARS = {
     "discovered": ("ganglocationdiscovered", "bool", "Saved discovered flag"),
     "cleared": ("ganglocationcleared", "bool", "Saved cleared flag"),
     "hits": ("successfulhits", "int32", "Successful hits"),
     "itemsFound": ("uniqueitemsfound", "int32", "Key loot found"),
 }
 
+STILT_SCALARS = SAVED_OPERATION_SCALARS
 
 def field(label, key, value, kind="integer", **more):
     item = dict(label=label, value=value, type=kind, **more)
@@ -341,34 +342,45 @@ def extra_totals(stats, duplicates, root, unique_stats):
     return totals
 
 
-def stilt_fields(stats, duplicates, root, unique_stats):
-    owner = int(STILT_ID, 16)
+def saved_operation_fields(stats, duplicates, root, ident, label, description, prefix, section, mode):
+    owner = int(ident, 16)
+
+    def operation_field(name, path, value, game_type, record_name):
+        item = field(name, "", value, "boolean" if game_type == "bool" else "integer",
+                     recordName=record_name, gameType=game_type)
+        if value is not None:
+            item.update(section=section, mode=mode, path=f"{prefix}/{path}")
+        return item
+
     values = []
-    for key, (base, kind, label) in STILT_SCALARS.items():
-        saved = verified_total(stats, duplicates, base, 0, kind, owner=owner) if unique_stats else None
+    for key, (base, kind, name) in SAVED_OPERATION_SCALARS.items():
+        saved = verified_total(stats, duplicates, base, 0, kind, owner=owner) if stats is not None else None
         value = saved["value"] if saved else None
-        item = field(label, f"{STILT_ID}/{key}", value, "boolean" if kind == "bool" else "integer",
-                     recordName=STILT_LABEL, gameType=kind)
+        item = operation_field(name, key, value, kind, label)
         if saved:
             item.update(expected=value, sourcePath=source_path(root, saved))
         values.append(item)
-    records = slot_records(stats, duplicates, root, unique_stats,
-                           dict(id=STILT_ID, mapName=None, label=STILT_LABEL))
+    records = slot_records(stats, duplicates, root, stats is not None, dict(id=ident, mapName=None, label=label))
     for record in records:
         slot = record["slot"]
-        pair = slot_pair(stats, duplicates, owner, slot) if unique_stats else None
+        pair = slot_pair(stats, duplicates, owner, slot) if stats is not None else None
         item = record["item"]
         item["developerOnly"] = True
-        taken = field("Taken", f"{STILT_ID}/slot/{slot}/taken", record["taken"], "boolean",
-                      recordName=f"{STILT_LABEL} · Slot {slot}", gameType="bool")
+        taken = operation_field("Taken", f"slot/{slot}/taken", record["taken"], "bool", f"{label} · Slot {slot}")
         if pair:
             saved, flag = pair
+            item.update(section=section, mode=mode, path=f"{prefix}/slot/{slot}/item")
             taken.update(expected=item["expected"], sourcePath=source_path(root, flag))
             if not saved["value"] and not flag["value"]:
                 taken.update(readOnly=True, hint="Set and apply an item key before marking this slot Taken.")
         record["takenControl"] = taken
-    return dict(label=STILT_LABEL, description="Saved Stats records. This location is outside the hideout checklist.",
-                values=values, slotRecords=records)
+    return dict(label=label, description=description, values=values, slotRecords=records)
+
+
+def stilt_fields(stats, duplicates, root, unique_stats):
+    return saved_operation_fields(stats if unique_stats else None, duplicates, root, STILT_ID, STILT_LABEL,
+                                  "Saved Stats records. This location is outside the hideout checklist.",
+                                  f"/gang/{STILT_ID}", SECTION, "gang")
 
 
 def discovery_field(stats, duplicates, root, loc):
@@ -544,14 +556,22 @@ def patch_hideout(save, loc, cleared, progress, error):
 
 
 def update_slot(editor, save, report, stats, path, match, value, expected, error):
-    from category_views import duplicate_stat_keys
-
     ident, slot_text = match.groups()
-    owner, slot = int(ident, 16), int(slot_text)
     matches = [loc for loc in report["locations"]
                if loc["id"] == ident and (ident == STILT_ID or visible(loc)) and loc["gang"]]
     if len(matches) != 1 or sum(entry[0] == fl.STATS for entry in save.ents) != 1:
         raise error("not_editable", "This path does not match a unique saved hideout slot.")
+    loc = matches[0]
+    label = STILT_LABEL if ident == STILT_ID else loc["mapName"] or loc["label"]
+    taken_edit = STILT_TAKEN_PATH.fullmatch(path) is not None
+    return update_saved_slot(editor, save, stats, SECTION, path, ident, int(slot_text),
+                             label, taken_edit, value, expected, error)
+
+
+def update_saved_slot(editor, save, stats, section, path, ident, slot, label, taken_edit, value, expected, error):
+    from category_views import duplicate_stat_keys
+
+    owner = int(ident, 16)
     duplicates = duplicate_stat_keys(stats)
     pair = slot_pair(stats, duplicates, owner, slot)
     if not pair:
@@ -559,8 +579,7 @@ def update_slot(editor, save, report, stats, path, match, value, expected, error
     current, taken = (record["value"] for record in pair)
     if (type(expected) is not list or [type(value) for value in expected] != [str, int, int, bool]
             or expected != [ident, slot, current, taken]):
-        raise error("stale_field", "Reload the hideout to check the item key and Taken flag.")
-    taken_edit = STILT_TAKEN_PATH.fullmatch(path) is not None
+        raise error("stale_field", "Reload this record to check the item key and Taken flag.")
     if taken_edit:
         if type(value) is not bool:
             raise error("bad_value", "Use the Taken checkbox.")
@@ -577,8 +596,7 @@ def update_slot(editor, save, report, stats, path, match, value, expected, error
             raise error("not_editable", "Uncheck Taken and apply that change before editing this item key.")
     if old == new:
         return {"changed": False, "value": new}
-    loc = matches[0]
-    label = (STILT_LABEL if ident == STILT_ID else loc["mapName"] or loc["label"]) + f" · Slot {slot} · {kind}"
+    label += f" · Slot {slot} · {kind}"
     if not stats.set(base, SLOT_KEYS[slot - 1], new, label, owner):
         raise error("not_editable", "Missing saved slot record.")
     text, log = stats.apply()
@@ -591,7 +609,7 @@ def update_slot(editor, save, report, stats, path, match, value, expected, error
     wanted = (current, new) if taken_edit else (new, taken)
     if not after or tuple(record["value"] for record in after) != wanted:
         raise error("write_failed", "The item key or its paired Taken flag could not be verified.")
-    editor._commit(built, SECTION, path, label, old, new)
+    editor._commit(built, section, path, label, old, new)
     return {"changed": True, "value": new, "history": editor._history[-1]}
 
 

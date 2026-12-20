@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Robberies can check, uncheck or restore one flag across visible saved locations. Three additional bank records have individual controls and direct Compare links.
+
 - Jump to a hideout by its loot count, edit seven shared gang totals and inspect the separate Kingfishers Stilt House record. Added accessible names for bottle and jump controls.
 
 - Contacts adds three sale counters, shows pending changes on each card and lets you restore one contact while keeping other edits.

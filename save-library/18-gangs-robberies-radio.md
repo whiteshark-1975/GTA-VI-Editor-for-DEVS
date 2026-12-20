@@ -58,3 +58,9 @@ Search Raul to find the vehicle counters. Restore on a contact discards just tha
 Use the location shortcuts for saved loot counts and direct access to a hideout. The expandable All gangs section shows seven editable counters shared across the tabs. Edit the overall cleared count in Stats → Completion. A linked hideout edit and an explicit override of the same total cannot be applied together.
 
 Kingfishers has three checklist locations. Stilt House is an extra STAT owner outside that checklist. It stores discovered and cleared flags, successful hits, key loot found and four item number / Taken pairs. A zero item number leaves Taken unavailable. Apply an item before marking it taken. To replace a taken item, clear Taken and apply first. Slot contents and in-game visibility still need confirmation. Compare can reopen the exact changed field. See [field addresses](sections/gangs/gangs-fields.tsv).
+
+## Bank records and location selection
+
+Independent Banks → Druthers State Bank, Fleeca Banks → VCIA and Lombanks → Ocean Beach South each have an extra STAT record with separate discovered and cleared flags, successful hits, key loot found and four item / Taken pairs. Both checked fixtures had zeroes in these records. The twelve Taken controls therefore appear as read-only in the sample inventory. Set and apply a nonzero item number to enable Taken. There is no verified mapping from these slots to particular loot. The records do not extend the location checklist or determine robbery ticks.
+
+Select a flag and filter locations to check, uncheck or restore that column on visible rows with saved flags. The button count shows how many would change. Locations marked Can add remain individual edits. Confirm, review and use Apply changes. Category counters remain independent. [Robberies field addresses](sections/robberies/robberies-fields.tsv).

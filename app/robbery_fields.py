@@ -1,6 +1,8 @@
 """Independent robbery counters and location bits. Never infer a flag from a counter."""
 import featurelib as fl
 import category_views
+import gang_fields
+import re
 import robberies as r
 from collections import Counter, defaultdict
 from hashlib import sha256
@@ -13,6 +15,14 @@ PAGES = {
     "fleeca": ("Fleeca Banks", 8), "shorefront": ("ShoreFront Banks", 6),
     "lombank": ("Lombanks", 6), "otherbank": ("Independent Banks", 2),
 }
+BANK_RECORDS = {
+    "otherbank": ("bankdruthers", "Druthers State Bank"),
+    "fleeca": ("bankfleecavcia", "Fleeca · VCIA"),
+    "lombank": ("banklombankoceanbeachsouth", "Lombank · Ocean Beach South"),
+}
+BANK_RECORD_PATH = re.compile(
+    r"/robbery/([^/]+)/records/([0-9a-f]{8})/(?:([a-zA-Z]+)|slot/([1-4])/(item|taken))"
+)
 VAULTS = {"fleeca": 4, "shorefront": 1, "lombank": 3}
 BITS = {"Hit": r.HIT, "Fully hit": r.FULL, "Register": r.TILLS, "Safe": r.SAFE, "Vault": r.VAULT}
 DETAIL_TYPES = (
@@ -352,6 +362,116 @@ def review_counts(raw, stats):
     return list(counts.values())
 
 
+def bank_records(stats, duplicates, root, tab):
+    if tab not in BANK_RECORDS:
+        return []
+    name, label = BANK_RECORDS[tab]
+    owner = fl.hexid(fl.h(name))
+    description = "Independent saved Stats records. Editing them leaves the robbery location flags and totals unchanged."
+    return [gang_fields.saved_operation_fields(stats, duplicates, root, owner, label, description,
+                                               f"/robbery/{tab}/records/{owner}", "940e954d", "robbery")]
+
+
+def _bank_record_edit(change):
+    if change.get("mode") != "robbery" or change.get("section") != "940e954d":
+        return None
+    match = BANK_RECORD_PATH.fullmatch(change["path"])
+    if match is None:
+        return None
+    tab, ident, scalar, slot, _ = match.groups()
+    if tab not in BANK_RECORDS or fl.hexid(fl.h(BANK_RECORDS[tab][0])) != ident:
+        return None
+    if scalar and scalar not in gang_fields.SAVED_OPERATION_SCALARS:
+        return None
+    return tab, scalar or slot
+
+
+def check_bank_records_batch(save, changes, error):
+    if len(changes) < 2:
+        return
+    selected = set()
+    for change in changes:
+        record = _bank_record_edit(change)
+        if record:
+            if record in selected:
+                raise error("bad_request", "Choose one bank record edit, or one edit for a paired item key and Taken flag.")
+            selected.add(record)
+    if not selected or not any(c.get("mode") is None for c in changes):
+        return
+    stats = robbery_stats(save)
+    if stats is None:
+        return
+    duplicates = category_views.duplicate_stat_keys(stats)
+    root = fl.payload(stats.txt, fl.STATS)
+    sources = set()
+    for tab in {tab for tab, _ in selected}:
+        record = bank_records(stats, duplicates, root, tab)[0]
+        for field in record["values"]:
+            if field.get("path") and (tab, field["path"].rsplit("/", 1)[-1]) in selected:
+                sources.add(field["sourcePath"])
+        for slot in record["slotRecords"]:
+            if (tab, str(slot["slot"])) in selected:
+                sources.update(control["sourcePath"] for control in (slot["item"], slot["takenControl"])
+                               if control.get("sourcePath"))
+    for change in changes:
+        if change.get("mode") is not None:
+            continue
+        prefix, _, index = change["path"].rpartition("/")
+        if (int(change["section"], 16) & fl.M32 == fl.STATS and index.isdecimal()
+                and f"{prefix}/{int(index)}" in sources):
+            raise error("bad_request", "Apply the raw bank record separately from its direct edit.")
+
+
+def _update_bank_record(editor, save, path, value, expected, error):
+    section = "940e954d"
+    if _bank_record_edit(dict(mode="robbery", section=section, path=path)) is None:
+        raise error("not_editable", "This path does not match a verified bank record.")
+    tab, ident, key, slot, member = BANK_RECORD_PATH.fullmatch(path).groups()
+    name = BANK_RECORDS[tab][1]
+    stats = robbery_stats(save)
+    if stats is None:
+        raise error("not_editable", "The saved bank records are unavailable.")
+    if slot is not None:
+        return gang_fields.update_saved_slot(editor, save, stats, section, path, ident, int(slot),
+                                             name, member == "taken", value, expected, error)
+
+    base, kind, label = gang_fields.SAVED_OPERATION_SCALARS[key]
+    owner = int(ident, 16)
+    duplicate_keys = category_views.duplicate_stat_keys
+    record = gang_fields.verified_total(stats, duplicate_keys(stats), base, 0, kind, owner=owner)
+    if not record:
+        raise error("not_editable", "The saved bank record is missing or ambiguous.")
+    current = record["value"]
+    if type(expected) is not type(current) or expected != current:
+        raise error("stale_field", "Reload the bank record to confirm its saved value.")
+    if kind == "bool":
+        if type(value) is not bool:
+            raise error("bad_value", "Use the saved flag checkbox.")
+        new = value
+    else:
+        if type(value) not in (str, int) or re.fullmatch(r"[0-9]+", str(value)) is None:
+            raise error("bad_value", "Enter a nonnegative whole number.")
+        if len(str(value)) > 10 or int(value) > fl.savedit.TYPE_RANGE[kind][1]:
+            raise error("out_of_range", "Counter outside the saved integer range.")
+        new = int(value)
+    if new == current:
+        return {"changed": False, "value": new}
+    caption = f"{name} · {label}"
+    if not stats.set(base, 0, new, caption, owner):
+        raise error("not_editable", "The saved bank record is unavailable.")
+    text, log = stats.apply()
+    if len(log) != 1 or log[0]["what"] != "stat":
+        raise error("write_failed", "The bank edit affected another saved record.")
+    save.set_text(fl.STATS, text)
+    built = save.build()
+    verified = robbery_stats(fl.Save(built))
+    result = gang_fields.verified_total(verified, duplicate_keys(verified), base, 0, kind, owner=owner) if verified else None
+    if not result or result["value"] != new:
+        raise error("write_failed", "The edited bank record could not be verified.")
+    editor._commit(built, section, path, caption, current, new)
+    return {"changed": True, "value": new, "history": editor._history[-1]}
+
+
 def fields(save, tab):
     """Build the UI and the write allowlist from the same save."""
     title, total = PAGES[tab]
@@ -379,8 +499,9 @@ def fields(save, tab):
         cell(str(base), label, amount(base, qual), (base, qual), "money" if base == "robbedcashvalue" else "")
         for base, label in counters(tab)])]
     details = []
+    root = fl.payload(stats.txt, fl.STATS) if stats is not None else None
+    menu[0]["bankRecords"] = bank_records(stats, repeated, root, tab)
     if stats is not None:
-        root = fl.payload(stats.txt, fl.STATS)
         for group, group_name, group_qual, scope in detail_groups(tab):
             detail_rows = []
             for name, specs in detail_counters(tab, group):
@@ -461,6 +582,8 @@ def update(editor, section, path, value, expected, error):
     if section == "940e954d" and len(parts) == 5 and parts[:3] == ["", "robbery", "history"]:
         save = fl.Save(editor.working_path.read_bytes())
         return _update_history(editor, save, path, parts[3], parts[4], value, expected, error)
+    if section == "940e954d" and len(parts) >= 4 and parts[:2] == ["", "robbery"] and parts[3] == "records":
+        return _update_bank_record(editor, fl.Save(editor.working_path.read_bytes()), path, value, expected, error)
     if section != "940e954d" or len(parts) < 4 or parts[2] not in PAGES:
         raise error("bad_value", "Invalid robbery field")
     tab = parts[2]

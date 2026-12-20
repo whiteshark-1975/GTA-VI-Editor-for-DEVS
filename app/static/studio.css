@@ -1459,6 +1459,8 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .robbery-table .saved-location{display:inline-block;font-size:11px;line-height:1.55;border-radius:4px;padding:1px 5px;background:#1f3042;color:#bfd0de;margin-top:3px}
 .robbery-table .saved-location[data-flag=true]{color:#98ebc3;background:#123630}
 .robbery-table .saved-location[data-flag=false]{color:#ffd4a2;background:#372822}
+.robbery-selection:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #2a4057;padding-top:8px}
+.robbery-selection button{font-size:12px;padding:7px 10px}
 .robbery-flags output{font-size:12px;color:var(--accent)}
 
 .challenge-guide{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -1604,6 +1606,7 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .hideout-jump small{color:#abd7ed;font-size:12px}
 .hideout:focus{outline:2px solid #6be4db;outline-offset:-2px}
 
+.operation-record,.operation-record input,.robbery-flags{scroll-margin-top:135px}
 .operation-record{margin:12px 0 0;padding-top:10px;border-top:1px solid #293d51}
 .operation-record summary{color:var(--accent);font-weight:650;cursor:pointer}
 .operation-record small{display:block;color:#abc1d5;line-height:1.55;margin-top:12px}
