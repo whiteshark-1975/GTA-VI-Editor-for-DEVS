@@ -6,6 +6,7 @@ Read each character separately. Capacity, current health and armour are differen
 
 ## Guides and data
 
+- [character-fields.tsv](../../sections/characters/character-fields.tsv)
 - [21-gym-player-news.md](../../21-gym-player-news.md)
 
 ## Catalogs

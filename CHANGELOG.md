@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Racing now includes four additional editable history counters. Equipment fits intermediate window widths.
+
 - Cheats filters saved switches and tracker differences, expands button sequences, adds 18 vehicle photos and links Compare to the relevant menu entry.
 
 - Story Recap shows photos, times, saved flags and medal codes. Filter editable results, expand visible tasks and manage 16 shared mission counters.

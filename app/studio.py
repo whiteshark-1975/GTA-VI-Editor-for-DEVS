@@ -936,6 +936,10 @@ def batch(editor, body, verify, preview=False):
            and c["path"] in mission_paths for c in changes if c.get("mode") != "studio"):
         raise EditorError("bad_request", "Choose one edit for each saved mission total.")
     collection_times = progress_fields.plan_collection_times(editor._save, changes, EditorError)
+    stats_paths = Counter(c["path"] for c in changes if c.get("section") == "0635cbd9")
+    repeated_paths = {path for path, count in stats_paths.items() if count > 1}
+    if repeated_paths and any(field["path"] in repeated_paths for field in category_views.race_history(editor)):
+        raise EditorError("bad_request", "Choose one edit for each saved racing counter.")
     range_counters.check_batch(editor, changes, EditorError)
     weapon_discovery.check_batch(editor, changes, EditorError)
     studied_fields.check_batch(editor, changes, EditorError)

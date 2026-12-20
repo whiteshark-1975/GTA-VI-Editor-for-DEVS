@@ -50,3 +50,16 @@ Resolve rows by matching joaat(base)/joaat(qual) via `savedit.stat_rows`. Prefer
 - Gym levels / bars / Professional / love → `levels`, `growth`, `player` (not always STAT rows)
 - News read → `newsapp` (separate section)
 - Shooting range scores → explore / range editors
+
+## Reading the field inventory
+
+[Field index](sections/stats/field-index.tsv) lists 23,760 distinct STAT addresses in the bundled reference. Count each owner, base and qualifier combination once. Where two screens share a field, the Route column lists both. For example, Pinhole under Cheats and successful hits with a partner under Gangs point to one value. A section table can therefore have fewer rows than controls visible in that section.
+
+| Evidence | Addresses | Meaning |
+| --- | ---: | --- |
+| Control | 23,262 | A corresponding control was found while reading the sample. This includes grouped operations. |
+| Linked control | 38 | A character operation maintains the related stat. |
+| Read only | 179 | The editor presents a saved fact without an independent write. |
+| No direct match | 281 | See [unmatched fields](sections/stats/unmatched-fields.tsv) for remaining identities. Verify the owner and qualifier against gameplay before assigning a name. |
+
+This inventory covers one save's STAT section. It does not measure other script sections or prove console persistence. The 61 cheat switches, for instance, live outside this table. See [Challenges and Cheats](23-challenges-cheats.md).

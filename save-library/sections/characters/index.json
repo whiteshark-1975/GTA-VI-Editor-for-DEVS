@@ -2,6 +2,7 @@
   "title": "Jason and Lucia",
   "entry": "sections/characters/README.md",
   "files": [
+    "sections/characters/character-fields.tsv",
     "21-gym-player-news.md",
     "generated/player-catalog.json",
     "generated/growth-catalog.json",

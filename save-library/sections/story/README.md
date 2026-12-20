@@ -6,6 +6,7 @@ Check prerequisites before writing progression or rewards.
 
 ## Guides and data
 
+- [mission_totals.py](../../../app/mission_totals.py)
 - [field-guide.md](../../sections/story/field-guide.md)
 - [06-completion-dead-angles.md](../../06-completion-dead-angles.md)
 - [story-recap-fields.tsv](../../sections/story/story-recap-fields.tsv)

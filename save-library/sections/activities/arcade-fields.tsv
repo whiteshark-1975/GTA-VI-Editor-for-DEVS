@@ -45,6 +45,75 @@ activities/games	Advanced · Identifiers	Street Trash III Dezombifier (survivor)
 activities/games	Advanced · Identifiers	Time Jackers Rewind	Weapon ID	0x7143df04	arcadegametimejackersrewind	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32		game_stat	Control
 activities/games	Advanced · Identifiers	Time Jackers Rewind	Weapon label ID	0x7143df04	arcadegametimejackersrewind	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32		game_stat	Control
 activities/games	Advanced · Unverified flag	Street Trash III Dezombifier (survivor)	Best score flag	0xc8a2cac4	arcadegamesurvivor	0x28c2ae44	bestscore	0x00000000		bool		game_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float	percent	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Kills	0x5b5eeffe	Total	0x9752184e	kills	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	u32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	u32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	u8		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	bool		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Assault Rifle	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float	percent	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	u32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	u32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	u8		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	bool		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Pistol	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float	percent	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Kills	0x5b5eeffe	Total	0x9752184e	kills	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64	ms	weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	u32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	u32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	u8		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	bool		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32		weapon_stat	Control
+activities/games	Arcade weapons	Arcade · Shotgun	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64		weapon_stat	Control
 activities/games	Combat	Street Trash III Dezombifier (survivor)	Kill streak	0xc8a2cac4	arcadegamesurvivor	0x9752184e	kills	0x8e6ea1b9	streak	int32		game_stat	Control
 activities/games	Exploration	Tenebrae Lux	Distance on foot · raw	0x8186e29e	arcadegametenebrae	0xd27ac355	dist	0xc357dc5a	travelledfoot	float		game_stat	Control
 activities/games	Extraction challenges	Street Trash III Dezombifier (survivor)	Kill streak 666	0xc8a2cac4	arcadegamesurvivor	0x5f1c67fb	challengecompleted	0x5f9717e2	killstreak666extraction	bool		game_stat	Control

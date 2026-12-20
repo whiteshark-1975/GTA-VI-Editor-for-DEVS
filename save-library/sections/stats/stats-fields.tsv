@@ -1,19 +1,15 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
-stats/completion		100% Completion	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x00000000		float	percent	direct	Control
 stats/completion		Animals	Linked counter	0x5b5eeffe	Total	0x7afe7032	studied	0x75fa4d0c	animals	int32	count	direct	Control
 stats/completion		Animals	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xe759c3f0	animalsdiscovered	float	percent	direct	Control
-stats/completion		Bank Jobs Fully Completed	Linked counter	0x5b5eeffe	Total	0x85209c63		0xff8e60ab	bankrobbery	u32	count	direct	Control
 stats/completion		Bank Jobs Fully Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xff8e60ab	bankrobbery	float	percent	direct	Control
 stats/completion		Base Model Vehicles	Linked counter	0x5b5eeffe	Total	0x7afe7032	studied	0x2b12592f		int32	count	direct	Control
 stats/completion		Base Model Vehicles	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x7fdaf325	vehiclesdiscovered	float	percent	direct	Control
 stats/completion		Basketball Hoops	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x57682bab	basketballhoopalllocations	float	percent	direct	Control
 stats/completion		Bret'S Target Decks	Linked counter	0x5b5eeffe	Total	0xa49f352b	huntingsetscompleted	0x00000000		u32	count	direct	Control
 stats/completion		Bret'S Target Decks	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xa49f352b	huntingsetscompleted	float	percent	direct	Control
-stats/completion		Challenges Completed	Linked counter	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x00000000		int32	count	direct	Control
 stats/completion		Challenges Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xa1a4b648	challengescompleted	float	percent	direct	Control
 stats/completion		Collectible Card Sets Found	Counter	0x5b5eeffe	Total	0x845acae3	numcollected	0x3207163f	sportcardsetscompleted	u32	sets	direct	Control
 stats/completion		Collectible Card Sets Found	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x09055145	soldsportscards	float	percent	direct	Control
-stats/completion		Discovered Styles (identified records)	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x8b41af94	styles	float	percent	direct	Control
 stats/completion		Drone Time Trials Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xed95c41d	droneracesroutescompleted	float	percent	direct	Control
 stats/completion		Flamingos or Playlists (unresolved 1)	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x66d7b9dd	destructiblepinkflamingos	float	percent	direct	Control
 stats/completion		Flamingos or Playlists (unresolved 2)	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x69ed6abb	musicmixsets	float	percent	direct	Control
@@ -28,23 +24,17 @@ stats/completion		Meditation Spots Completed	Linked counter	0x5b5eeffe	Total	0xe
 stats/completion		Meditation Spots Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xe07dddc2	uniquemeditations	float	percent	direct	Control
 stats/completion		Mini Golf Locations Played	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xef2d00a2	golfcoursescompleted	float	percent	direct	Control
 stats/completion		Narcotics Fenced	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x986f9d9b	solddrugs	float	percent	direct	Control
-stats/completion		Optional Tasks Completed	Linked counter	0x5b5eeffe	Total	0x2494118a	sidetaskscompleted	0x00000000		int32	count	direct	Control
 stats/completion		Optional Tasks Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x9cf7e52d	optionaltasks	float	percent	direct	Control
-stats/completion		Payday Loan Jobs Fully Completed	Linked counter	0x5b5eeffe	Total	0x85209c63		0x394a10cc	paydayloanrobbery	u32	count	direct	Control
 stats/completion		Payday Loan Jobs Fully Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x394a10cc	paydayloanrobbery	float	percent	direct	Control
 stats/completion		Pool Opponents Defeated	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xda956bab	pool	float	percent	direct	Control
 stats/completion		Race Challenge Gold Medals	Linked counter	0x5b5eeffe	Total	0x523f038c	numgoldmedals	0x785b43aa	racechallenges	int32	count	direct	Control
 stats/completion		Race Challenge Gold Medals	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x785b43aa	racechallenges	float	percent	direct	Control
 stats/completion		Shooting Range Gold Medals	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x3568f5fe	shootingrangegoldmedals	float	percent	direct	Control
-stats/completion		Smash 'N' Grabs Fully Completed	Linked counter	0x5b5eeffe	Total	0x85209c63		0x03db1ca3	smashngrabsrobbery	u32	count	direct	Control
 stats/completion		Smash 'N' Grabs Fully Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x03db1ca3	smashngrabsrobbery	float	percent	direct	Control
 stats/completion		Standard Issue Weapons	Linked counter	0x5b5eeffe	Total	0x7afe7032	studied	0x8dc8c123		int32	count	direct	Control
 stats/completion		Standard Issue Weapons	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x7f85cc27	weaponsdiscovered	float	percent	direct	Control
 stats/completion		Standout Vehicles Found	Counter	0x5b5eeffe	Total	0x9afe26cc	kitscollected	0xdd245b9c	vehicle	u8	count	direct	Control
-stats/completion		Stick Ups Fully Completed	Linked counter	0x5b5eeffe	Total	0x85209c63		0x9fd5c77f	holdupsrobbery	u32	count	direct	Control
 stats/completion		Stick Ups Fully Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x9fd5c77f	holdupsrobbery	float	percent	direct	Control
-stats/completion		Story Completion	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xae6e9c22	story	float	percent	direct	Control
-stats/completion		Stunts Completed	Linked counter	0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0x0a1a8fe7	totalstunts	int16	count	direct	Control
 stats/completion		Stunts Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x0a1a8fe7	totalstunts	float	percent	direct	Control
 stats/completion		Underwater Discoveries Found	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x3c1ff692	photoopsexconsunderwaterdiscoveries	float	percent	direct	Control
 stats/completion		Unique Races Won	Linked counter	0x5b5eeffe	Total	0xd70bb3fc	uniqueraceswon	0x00000000		u32	count	direct	Control
@@ -53,6 +43,10 @@ stats/completion		Vaults Hit	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogres
 stats/completion		Vehicles Fenced	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x45d2d4c4	soldvehicles	float	percent	direct	Control
 stats/completion		Video Games Played	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xe92206e3	arcadegameany	float	percent	direct	Control
 stats/completion		Waink Locations Scanned	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x3854e2d1	wainklocations	float	percent	direct	Control
+stats/completion | stats/all-stats		100% Completion | 100% completion	Percentage | Total	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x00000000		float	percent	direct	Control
+stats/completion | stats/all-stats		Discovered Styles (identified records) | Styles completion	Percentage | Total	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x8b41af94	styles	float	percent	direct	Control
+stats/completion | stats/all-stats		Optional Tasks Completed | Side tasks completed	Linked counter | Total	0x5b5eeffe	Total	0x2494118a	sidetaskscompleted	0x00000000		int32	count	direct	Control
+stats/completion | stats/all-stats		Story Completion | Story completion	Percentage | Total	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xae6e9c22	story	float	percent	direct	Control
 stats/completion | stats/money-history	Earned	Jewelry Fenced | Jewelry fenced	Linked counter | Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	dollars | money	direct | linked sale	Control
 stats/completion | stats/money-history	Earned	Marked Bills Fenced | Marked bills fenced	Linked counter | Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	dollars | money	direct | linked sale	Control
 stats/completion | stats/money-history	Earned	Narcotics Fenced | Narcotics fenced	Linked counter | Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	dollars | money	direct | linked sale	Control
@@ -1397,3 +1391,144 @@ stats/consumption		Unidentified item 41	Shared	0x5b5eeffe	Total	0x358351b9	numco
 stats/consumption		Unidentified item 42	Jason	0x25350e5c	Jason	0x358351b9	numconsumed	0xff2e2530		int32		consumption_stat	Control
 stats/consumption		Unidentified item 42	Lucia	0xb3634b85	Lucia	0x358351b9	numconsumed	0xff2e2530		int32		consumption_stat	Control
 stats/consumption		Unidentified item 42	Shared	0x5b5eeffe	Total	0x358351b9	numconsumed	0xff2e2530		int32		consumption_stat	Control
+stats/consumption	Buffs	All buffs	Jason	0x25350e5c	Jason	0x53f5b035	buffs	0x00000000		int32		consumption_stat	Control
+stats/consumption	Buffs	All buffs	Lucia	0xb3634b85	Lucia	0x53f5b035	buffs	0x00000000		int32		consumption_stat	Control
+stats/consumption	Buffs	All buffs	Total	0x5b5eeffe	Total	0x53f5b035	buffs	0x00000000		int32		consumption_stat	Control
+stats/consumption	Health states	Healthy	Jason	0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0x27e0ea64	healthy	int64		consumption_stat	Control
+stats/consumption	Health states	Healthy	Lucia	0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0x27e0ea64	healthy	int64		consumption_stat	Control
+stats/consumption	Health states	Hungry	Jason	0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0x5864237f	hungry	int64		consumption_stat	Control
+stats/consumption	Health states	Hungry	Lucia	0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0x5864237f	hungry	int64		consumption_stat	Control
+stats/consumption	Health states	Tired	Jason	0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0x87d9d8eb	tired	int64		consumption_stat	Control
+stats/consumption	Health states	Tired	Lucia	0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0x87d9d8eb	tired	int64		consumption_stat	Control
+stats/consumption	Health states	Unhealthy	Jason	0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0xc277344c	unhealthy	int64		consumption_stat	Control
+stats/consumption	Health states	Unhealthy	Lucia	0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0xc277344c	unhealthy	int64		consumption_stat	Control
+stats/consumption	Item use	Adrenaline	Jason	0x25350e5c	Jason	0x0213173c	numused	0xdc517de9	adrenaline	u32		consumption_stat	Control
+stats/consumption	Item use	Adrenaline	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0xdc517de9	adrenaline	u32		consumption_stat	Control
+stats/consumption	Item use	Adrenaline	Total	0x5b5eeffe	Total	0x0213173c	numused	0xdc517de9	adrenaline	u32		consumption_stat	Control
+stats/consumption	Item use	Cigarettes	Jason	0x25350e5c	Jason	0x0213173c	numused	0x35884494	cigarettes	u32		consumption_stat	Control
+stats/consumption	Item use	Cigarettes	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0x35884494	cigarettes	u32		consumption_stat	Control
+stats/consumption	Item use	Cigarettes	Total	0x5b5eeffe	Total	0x0213173c	numused	0x35884494	cigarettes	u32		consumption_stat	Control
+stats/consumption	Item use	Cigars	Jason	0x25350e5c	Jason	0x0213173c	numused	0xcf7bbf34	cigars	u32		consumption_stat	Control
+stats/consumption	Item use	Cigars	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0xcf7bbf34	cigars	u32		consumption_stat	Control
+stats/consumption	Item use	Cigars	Total	0x5b5eeffe	Total	0x0213173c	numused	0xcf7bbf34	cigars	u32		consumption_stat	Control
+stats/consumption	Item use	Coke	Jason	0x25350e5c	Jason	0x0213173c	numused	0x1cd859ac	coke	u32		consumption_stat	Control
+stats/consumption	Item use	Coke	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0x1cd859ac	coke	u32		consumption_stat	Control
+stats/consumption	Item use	Coke	Total	0x5b5eeffe	Total	0x0213173c	numused	0x1cd859ac	coke	u32		consumption_stat	Control
+stats/consumption	Item use	Food and drinks	Jason	0x25350e5c	Jason	0x0213173c	numused	0x47475609		u32		consumption_stat	Control
+stats/consumption	Item use	Food and drinks	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0x47475609		u32		consumption_stat	Control
+stats/consumption	Item use	Food and drinks	Total	0x5b5eeffe	Total	0x0213173c	numused	0x47475609		u32		consumption_stat	Control
+stats/consumption	Item use	Vape	Jason	0x25350e5c	Jason	0x0213173c	numused	0x57bdaca7	vape	u32		consumption_stat	Control
+stats/consumption	Item use	Vape	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0x57bdaca7	vape	u32		consumption_stat	Control
+stats/consumption	Item use	Vape	Total	0x5b5eeffe	Total	0x0213173c	numused	0x57bdaca7	vape	u32		consumption_stat	Control
+stats/consumption	Item use	Weed	Jason	0x25350e5c	Jason	0x0213173c	numused	0xd93d54af	weed	u32		consumption_stat	Control
+stats/consumption	Item use	Weed	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0xd93d54af	weed	u32		consumption_stat	Control
+stats/consumption	Item use	Weed	Total	0x5b5eeffe	Total	0x0213173c	numused	0xd93d54af	weed	u32		consumption_stat	Control
+stats/consumption	Item use	Zombix	Jason	0x25350e5c	Jason	0x0213173c	numused	0x12e74b83	zombix	u32		consumption_stat	Control
+stats/consumption	Item use	Zombix	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0x12e74b83	zombix	u32		consumption_stat	Control
+stats/consumption	Item use	Zombix	Total	0x5b5eeffe	Total	0x0213173c	numused	0x12e74b83	zombix	u32		consumption_stat	Control
+stats/consumption	Overpowers	All overpowers	Jason	0x25350e5c	Jason	0xdef0d42f	overpowers	0x00000000		int32		consumption_stat	Control
+stats/consumption	Overpowers	All overpowers	Lucia	0xb3634b85	Lucia	0xdef0d42f	overpowers	0x00000000		int32		consumption_stat	Control
+stats/consumption	Overpowers	All overpowers	Total	0x5b5eeffe	Total	0xdef0d42f	overpowers	0x00000000		int32		consumption_stat	Control
+stats/consumption | stats/all-stats	Ammo use	Shots fired	Jason	0x25350e5c	Jason	0x0213173c	numused	0x125b4637	ammo	u32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Ammo use	Shots fired	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0x125b4637	ammo	u32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Ammo use	Shots fired	Total	0x5b5eeffe	Total	0x0213173c	numused	0x125b4637	ammo	u32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Focus | Focus buffs	Jason	0x25350e5c	Jason	0x53f5b035	buffs	0xe391e9e5	focus	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Focus | Focus buffs	Lucia	0xb3634b85	Lucia	0x53f5b035	buffs	0xe391e9e5	focus	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Focus | Focus buffs	Total	0x5b5eeffe	Total	0x53f5b035	buffs	0xe391e9e5	focus	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Health | Health buffs	Jason	0x25350e5c	Jason	0x53f5b035	buffs	0xd94afe36	health	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Health | Health buffs	Lucia	0xb3634b85	Lucia	0x53f5b035	buffs	0xd94afe36	health	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Health | Health buffs	Total	0x5b5eeffe	Total	0x53f5b035	buffs	0xd94afe36	health	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Stamina | Stamina buffs	Jason	0x25350e5c	Jason	0x53f5b035	buffs	0x650f93d8	stamina	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Stamina | Stamina buffs	Lucia	0xb3634b85	Lucia	0x53f5b035	buffs	0x650f93d8	stamina	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Buffs	Stamina | Stamina buffs	Total	0x5b5eeffe	Total	0x53f5b035	buffs	0x650f93d8	stamina	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Focus | Focus overpowers	Jason	0x25350e5c	Jason	0xdef0d42f	overpowers	0xe391e9e5	focus	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Focus | Focus overpowers	Lucia	0xb3634b85	Lucia	0xdef0d42f	overpowers	0xe391e9e5	focus	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Focus | Focus overpowers	Total	0x5b5eeffe	Total	0xdef0d42f	overpowers	0xe391e9e5	focus	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Health | Health overpowers	Jason	0x25350e5c	Jason	0xdef0d42f	overpowers	0xd94afe36	health	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Health | Health overpowers	Lucia	0xb3634b85	Lucia	0xdef0d42f	overpowers	0xd94afe36	health	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Health | Health overpowers	Total	0x5b5eeffe	Total	0xdef0d42f	overpowers	0xd94afe36	health	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Stamina | Stamina overpowers	Jason	0x25350e5c	Jason	0xdef0d42f	overpowers	0x650f93d8	stamina	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Stamina | Stamina overpowers	Lucia	0xb3634b85	Lucia	0xdef0d42f	overpowers	0x650f93d8	stamina	int32	count	consumption_stat | direct	Control
+stats/consumption | stats/all-stats	Overpowers	Stamina | Stamina overpowers	Total	0x5b5eeffe	Total	0xdef0d42f	overpowers	0x650f93d8	stamina	int32	count	consumption_stat | direct	Control
+stats/favorites	Activities	Gang location	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0xb951228b	ganglocation	u32		favorite_stat	Control
+stats/favorites	Activities	Robbery	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0xc44a908a	robbery	u32		favorite_stat	Control
+stats/favorites	Activities	Robbery	Saved label ID	0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0xc44a908a	robbery	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Alcoholic drink	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0x003bdf3c	alcoholicdrink	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Alcoholic drink	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x003bdf3c	alcoholicdrink	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Alcoholic drink	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0x003bdf3c	alcoholicdrink	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Drink	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0x543652ce	drink	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Drink	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x543652ce	drink	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Drink	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0x543652ce	drink	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Food	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0xa34b1939	food	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Food	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0xa34b1939	food	u32		favorite_stat	Control
+stats/favorites	Food and drinks	Food	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0xa34b1939	food	u32		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0x45ee0036	exercise	u32		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x45ee0036	exercise	u32		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0x45ee0036	exercise	u32		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Saved label ID	0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x45ee0036	exercise	u32		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Saved label ID	0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x45ee0036	exercise	u32		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x45ee0036	exercise	u32		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Time · raw	0x25350e5c	Jason	0x18de1a0f	favoritetime	0x45ee0036	exercise	int64		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Time · raw	0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x45ee0036	exercise	int64		favorite_stat	Control
+stats/favorites	Health and exercise	Exercise	Time · raw	0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x45ee0036	exercise	int64		favorite_stat	Control
+stats/favorites	Health and exercise	Health state	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0x8870468e		u32		favorite_stat	Control
+stats/favorites	Health and exercise	Health state	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0x8870468e		u32		favorite_stat	Control
+stats/favorites	Health and exercise	Health state	Saved label ID	0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x8870468e		u32		favorite_stat	Control
+stats/favorites	Health and exercise	Health state	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x8870468e		u32		favorite_stat	Control
+stats/favorites	Health and exercise	Health state	Time · raw	0x25350e5c	Jason	0x18de1a0f	favoritetime	0x8870468e		int64		favorite_stat	Control
+stats/favorites	Health and exercise	Health state	Time · raw	0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x8870468e		int64		favorite_stat	Control
+stats/favorites	Shops and venues	Bar	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x80409109	bar	u32		favorite_stat	Control
+stats/favorites	Shops and venues	Café	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x16544603	cafe	u32		favorite_stat	Control
+stats/favorites	Shops and venues	Clothing shop	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x3ce8b04e	clothingshop	u32		favorite_stat	Control
+stats/favorites	Shops and venues	Gun shop	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x2edf4afc	gunshop	u32		favorite_stat	Control
+stats/favorites	Shops and venues	Hair shop	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x6cd8740f	hairshop	u32		favorite_stat	Control
+stats/favorites	Shops and venues	Mod shop	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x5c8bc9a8	modshop	u32		favorite_stat	Control
+stats/favorites	Shops and venues	Tattoo shop	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x540d4f03	tattooshop	u32		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0x4538c3b2	aircraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x4538c3b2	aircraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0x4538c3b2	aircraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Saved label ID	0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x4538c3b2	aircraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Saved label ID	0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x4538c3b2	aircraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x4538c3b2	aircraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Time · raw	0x25350e5c	Jason	0x18de1a0f	favoritetime	0x4538c3b2	aircraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Time · raw	0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x4538c3b2	aircraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Aircraft	Time · raw	0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x4538c3b2	aircraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0x8b00064c	landcraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x8b00064c	landcraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0x8b00064c	landcraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Saved label ID	0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x8b00064c	landcraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Saved label ID	0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x8b00064c	landcraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x8b00064c	landcraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Time · raw	0x25350e5c	Jason	0x18de1a0f	favoritetime	0x8b00064c	landcraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Time · raw	0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x8b00064c	landcraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Land vehicle	Time · raw	0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x8b00064c	landcraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0xdd245b9c	vehicle	u32		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0xdd245b9c	vehicle	u32		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0xdd245b9c	vehicle	u32		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Saved label ID	0x25350e5c	Jason	0x70e5cd16	favoritelabel	0xdd245b9c	vehicle	u32		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Saved label ID	0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0xdd245b9c	vehicle	u32		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0xdd245b9c	vehicle	u32		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Time · raw	0x25350e5c	Jason	0x18de1a0f	favoritetime	0xdd245b9c	vehicle	int64		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Time · raw	0x5b5eeffe	Total	0x18de1a0f	favoritetime	0xdd245b9c	vehicle	int64		favorite_stat	Control
+stats/favorites	Vehicles	Vehicle	Time · raw	0xb3634b85	Lucia	0x18de1a0f	favoritetime	0xdd245b9c	vehicle	int64		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0x001db47a	watercraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x001db47a	watercraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0x001db47a	watercraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Saved label ID	0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x001db47a	watercraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Saved label ID	0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x001db47a	watercraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x001db47a	watercraft	u32		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Time · raw	0x25350e5c	Jason	0x18de1a0f	favoritetime	0x001db47a	watercraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Time · raw	0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x001db47a	watercraft	int64		favorite_stat	Control
+stats/favorites	Vehicles	Watercraft	Time · raw	0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x001db47a	watercraft	int64		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Held time · raw	0x25350e5c	Jason	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Held time · raw	0x5b5eeffe	Total	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Held time · raw	0xb3634b85	Lucia	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Kills	0x25350e5c	Jason	0x5762a638	favoritekills	0xe68a4a98	weapon	int32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Kills	0x5b5eeffe	Total	0x5762a638	favoritekills	0xe68a4a98	weapon	int32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Kills	0xb3634b85	Lucia	0x5762a638	favoritekills	0xe68a4a98	weapon	int32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Saved ID	0x25350e5c	Jason	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Saved ID	0xb3634b85	Lucia	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Saved label ID	0x25350e5c	Jason	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Saved label ID	0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32		favorite_stat	Control
+stats/favorites	Weapons	Weapon	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32		favorite_stat	Control

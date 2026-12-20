@@ -1175,8 +1175,23 @@ function renderRacing(list) {
     else if(r.venues!==r.records)
       add(panel,"small","muted","Venue totals use the 40 in-game slots. The save tracks 41 individual race records.");
   }
+  const history=(state.raceTotals?.history || []).filter(v=>("Racing history "+v.label).toLowerCase().includes(query));
+  if(history.length){
+    const group=add(list,"section","race-history");
+    group.setAttribute("aria-label","Saved racing history");
+    for(const entry of history){
+      const label=add(group,"label","");
+      add(label,"span","",entry.label);
+      const item={...entry,recordName:"Racing history"};
+      const input=inputFor(item);
+      input.setAttribute("aria-label",entry.label);
+      label.append(input);
+      bindPendingInput(input,item);
+    }
+    add(group,"small","","Separate history counters. The first count has no confirmed target. These edits leave venues and individual results unchanged.");
+  }
   if (!venues.length && !rows.length) {
-    add(list,"p","muted","No matching venues or races.");
+    if(!history.length)add(list,"p","muted","No matching venues or races.");
     return;
   }
   if (individual) {

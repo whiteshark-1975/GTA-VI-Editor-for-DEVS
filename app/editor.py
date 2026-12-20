@@ -1878,6 +1878,7 @@ class SaveEditor:
         elif domain == "activities" and menu:
             if subnav == "racing":
                 race_totals=menu_counts.race_totals(self._save,rows,menu)
+                race_totals["history"] = category_views.race_history(self)
                 total = sum(n for _, parts in menu_counts.RACING.values() for _, n in parts)
                 summary = f"{total} races across {len(menu)} groups · Gold trials are listed under Race Challenges"
             elif subnav == "shooting-ranges":

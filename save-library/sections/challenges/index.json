@@ -2,6 +2,8 @@
   "title": "Challenges, trophies and cheats",
   "entry": "sections/challenges/README.md",
   "files": [
+    "../app/challenge_guide.py",
+    "../app/challenge_counters.py",
     "23-challenges-cheats.md",
     "sections/challenges/challenges-fields.tsv",
     "sections/challenges/cheats-fields.tsv",

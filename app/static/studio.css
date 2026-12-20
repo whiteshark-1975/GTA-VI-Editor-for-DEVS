@@ -1500,3 +1500,12 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
  #fieldList .cheat-list.adaptive-stats .record-label .item-photo{width:154px}
  #fieldList table.editor-table.cheat-list.adaptive-stats:not(.gallery-mode .visual-records) tbody>tr:not([hidden]){gap:8px}
 }
+
+@container records (min-width:600px) and (max-width:720px){
+ #fieldList .equipment-items .equipment-count input{width:9rem}
+}
+
+.race-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;padding:12px;background:#102131;border:1px solid #264155;border-radius:10px;margin-bottom:12px}
+.race-history label{display:grid;align-content:end;gap:6px;color:#c0d7e9;font-size:12px}
+#fieldList .race-history input{width:100%;max-width:none;min-width:0;font-variant-numeric:tabular-nums}
+.race-history small{grid-column:1/-1;color:var(--muted)}

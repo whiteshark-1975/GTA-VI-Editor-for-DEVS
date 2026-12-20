@@ -2,6 +2,7 @@
   "title": "Story, missions and heists",
   "entry": "sections/story/README.md",
   "files": [
+    "../app/mission_totals.py",
     "sections/story/field-guide.md",
     "06-completion-dead-angles.md",
     "sections/story/story-recap-fields.tsv",

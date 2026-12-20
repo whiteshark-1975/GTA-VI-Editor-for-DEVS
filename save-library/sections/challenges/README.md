@@ -6,6 +6,8 @@ Distinguish challenge counters from the underlying records.
 
 ## Guides and data
 
+- [challenge_guide.py](../../../app/challenge_guide.py)
+- [challenge_counters.py](../../../app/challenge_counters.py)
 - [23-challenges-cheats.md](../../23-challenges-cheats.md)
 - [challenges-fields.tsv](../../sections/challenges/challenges-fields.tsv)
 - [cheats-fields.tsv](../../sections/challenges/cheats-fields.tsv)

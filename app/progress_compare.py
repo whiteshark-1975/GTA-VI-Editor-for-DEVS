@@ -538,6 +538,12 @@ def racing(save):
     totals=(("Unique races entered","uniqueracesplayed"),("Unique races won","uniqueraceswon"),
             ("Total races entered","racesplayed"),("Races won","raceswon"),
             ("Cash won","cashwon"),("Races lost","raceslost"),("Races completed","racescompleted"))
+    for label, base, qualifier in category_views.RACE_HISTORY:
+        row = stats.row(base, qualifier)
+        key = (fl.h(base), fl.h(qualifier), fl.h(fl.STORY))
+        if (row and row["type"] == "u32" and type(row["value"]) is int and key not in repeated
+                and 0 <= row["value"] <= fl.savedit.TYPE_RANGE["u32"][1]):
+            yield ("Racing history", qualifier, base), label, str(row["value"])
     for key,(title,_) in menu_counts.RACING.items():
         yield from fields("Race venues",title,key,totals+menu_counts.VENUE_EXTRA)
     for n,key in enumerate(category_views.activities2.RACES,1):
@@ -1239,6 +1245,8 @@ def compare(editor,before,after):
                         change.update(target=trial_fields.get("",base,route,owner)["path"],control=base)
                     if read is racing:
                         path=trial_fields.get("",key[2],key[1])["path"]
+                        if key[0] == "Racing history":
+                            change.update(area="activities", tab="racing", target=path, control="game_stat")
                         if key[0]=="Race venues" or path in race_paths:
                             change.update(target=path,control=key[2],editGroup=race_paths.get(path))
                     if read is trial_results:

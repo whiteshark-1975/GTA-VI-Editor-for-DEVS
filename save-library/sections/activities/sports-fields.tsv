@@ -1,12 +1,6 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
-activities/sports		Mini golf	Challenges completed flag	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x602f31ab	basketball	bool		game_stat	Control
-activities/sports		Mini golf	Farthest scored distance	0x5b5eeffe	Total	0xed878848		0x602f31ab	basketball	float	raw	game_stat	Control
-activities/sports		Mini golf	Rounds completed	0x5b5eeffe	Total	0x52927b07	gamescompleted	0x16595a36	holes18	int32		game_stat	Control
-activities/sports		Mini golf	Rounds completed	0x5b5eeffe	Total	0x52927b07	gamescompleted	0xfeaaaa45	holes09	int32		game_stat	Control
-activities/sports		Mini golf	Rounds started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0x16595a36	holes18	int32		game_stat	Control
-activities/sports		Mini golf	Rounds started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0xfeaaaa45	holes09	int32		game_stat	Control
-activities/sports		Mini golf	With partner	0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0x16595a36	holes18	int32		game_stat	Control
-activities/sports		Mini golf	With partner	0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Basketball	Basketball	Challenges completed flag	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x602f31ab	basketball	bool		game_stat	Control
+activities/sports	Basketball	Basketball	Farthest scored distance	0x5b5eeffe	Total	0xed878848		0x602f31ab	basketball	float	raw	game_stat	Control
 activities/sports	Basketball	Basketball hoop 1	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x4bb47669	basketballhoop0	bool		game_stat	Control
 activities/sports	Basketball	Basketball hoop 1	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x4bb47669	basketballhoop0	bool		game_stat	Control
 activities/sports	Basketball	Basketball hoop 10	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xebb63672	basketballhoop9	bool		game_stat	Control
@@ -545,6 +539,12 @@ activities/sports	Hoop totals	Mariana	Found counter	0x5b5eeffe	Total	0x5fd486e5	
 activities/sports	Hoop totals	Mariana	Scored counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x2395a6b5	basketballhoopsmarianacounty	u32		game_stat	Control
 activities/sports	Hoop totals	Vice-Dale	Found counter	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x187d9139	basketballhoopsvicedalecounty	u32		game_stat	Control
 activities/sports	Hoop totals	Vice-Dale	Scored counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x187d9139	basketballhoopsvicedalecounty	u32		game_stat	Control
+activities/sports	Mini golf	18 holes	Rounds completed	0x5b5eeffe	Total	0x52927b07	gamescompleted	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	18 holes	Rounds started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	18 holes	With partner	0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0x16595a36	holes18	int32		game_stat	Control
+activities/sports	Mini golf	9 holes	Rounds completed	0x5b5eeffe	Total	0x52927b07	gamescompleted	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	9 holes	Rounds started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports	Mini golf	9 holes	With partner	0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0xfeaaaa45	holes09	int32		game_stat	Control
 activities/sports	Mini golf	Frontier Adventure Golf	18 holes · Best score	0x0dfcae47	frontieradventuregolf	0x28c2ae44	bestscore	0x16595a36	holes18	int32		game_stat	Control
 activities/sports	Mini golf	Frontier Adventure Golf	18 holes · Rounds	0x0dfcae47	frontieradventuregolf	0x52927b07	gamescompleted	0x16595a36	holes18	int32		game_stat	Control
 activities/sports	Mini golf	Frontier Adventure Golf	18 holes · With partner	0x0dfcae47	frontieradventuregolf	0x2c56ce8d	gameswithpartner	0x16595a36	holes18	int32		game_stat	Control
@@ -852,6 +852,6 @@ activities/sports	Sports gear	Volleyball	Weapon spending	0x5b5eeffe	Total	0xa7f4
 activities/sports | stats/all-stats	Gyms	Gym exercises completed | Workouts completed	Jason	0x25350e5c	Jason	0x0a5c48b6	numworkoutscompleted	0x00000000		u32	count	game_stat | direct	Control
 activities/sports | stats/all-stats	Gyms	Gym exercises completed | Workouts completed	Lucia	0xb3634b85	Lucia	0x0a5c48b6	numworkoutscompleted	0x00000000		u32	count	game_stat | direct	Control
 activities/sports | stats/all-stats	Gyms	Gym exercises completed | Workouts completed	Total	0x5b5eeffe	Total	0x0a5c48b6	numworkoutscompleted	0x00000000		u32	count	game_stat | direct	Control
-activities/sports | stats/completion		Mini golf | Mini Golf Locations Played	Course counter | Linked counter	0x5b5eeffe	Total	0xef2d00a2	golfcoursescompleted	0x00000000		int32	count	game_stat | direct	Control
 activities/sports | stats/completion	Hoop totals	All locations | Basketball Hoops	Scored counter | Linked counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x57682bab	basketballhoopalllocations	u32	count	game_stat | direct	Control
+activities/sports | stats/completion	Mini golf	Mini golf | Mini Golf Locations Played	Course counter | Linked counter	0x5b5eeffe	Total	0xef2d00a2	golfcoursescompleted	0x00000000		int32	count	game_stat | direct	Control
 activities/sports | stats/completion	Pool totals	Pool | Pool Opponents Defeated	Opponents defeated | Linked counter	0x5b5eeffe	Total	0xe63546fd	opponentsdefeated	0xda956bab	pool	int32	count	game_stat | direct	Control

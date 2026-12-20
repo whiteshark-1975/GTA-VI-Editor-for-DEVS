@@ -1,27 +1,4 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
-				0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x28c1baf5		u32			No direct match
-				0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x76fb5767		u32			No direct match
-				0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x8544f3fa		u32			No direct match
-				0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x28c1baf5		u32			No direct match
-				0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x76fb5767		u32			No direct match
-				0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x8544f3fa		u32			No direct match
-				0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x28c1baf5		u32			No direct match
-				0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x76fb5767		u32			No direct match
-				0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x8544f3fa		u32			No direct match
-				0x0907ba2d	yasmani	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x28c1baf5		u32			No direct match
-				0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x76fb5767		u32			No direct match
-				0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x8544f3fa		u32			No direct match
 				0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x1a4b1e08		bool			No direct match
 				0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x28c1baf5		bool			No direct match
 				0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x76fb5767		bool			No direct match
@@ -34,173 +11,18 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x0cd52291	compoundkingfishersstilthouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
 				0x0cd52291	compoundkingfishersstilthouse	0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
 				0x0cd52291	compoundkingfishersstilthouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
-				0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x28c1baf5		u32			No direct match
-				0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x76fb5767		u32			No direct match
-				0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x8544f3fa		u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0x125b4637	ammo	u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0x12e74b83	zombix	u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0x1cd859ac	coke	u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0x35884494	cigarettes	u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0x47475609		u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0x57bdaca7	vape	u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0xcf7bbf34	cigars	u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0xd93d54af	weed	u32			No direct match
-				0x25350e5c	Jason	0x0213173c	numused	0xdc517de9	adrenaline	u32			No direct match
-				0x25350e5c	Jason	0x0583da02	furthestkill	0x00000000		float			No direct match
-				0x25350e5c	Jason	0x151386ec	hitspeds	0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x18a68431	stolen	0x80b814c4	copveh	int32			No direct match
-				0x25350e5c	Jason	0x18a68431	stolen	0x995ca3c1	copcar	int32			No direct match
-				0x25350e5c	Jason	0x18a68431	stolen	0xdd245b9c	vehicle	int32			No direct match
-				0x25350e5c	Jason	0x18de1a0f	favoritetime	0x001db47a	watercraft	int64			No direct match
-				0x25350e5c	Jason	0x18de1a0f	favoritetime	0x4538c3b2	aircraft	int64			No direct match
-				0x25350e5c	Jason	0x18de1a0f	favoritetime	0x45ee0036	exercise	int64			No direct match
-				0x25350e5c	Jason	0x18de1a0f	favoritetime	0x8870468e		int64			No direct match
-				0x25350e5c	Jason	0x18de1a0f	favoritetime	0x8b00064c	landcraft	int64			No direct match
-				0x25350e5c	Jason	0x18de1a0f	favoritetime	0xdd245b9c	vehicle	int64			No direct match
-				0x25350e5c	Jason	0x25515669	hitsmission	0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x29bf0dee	currentlevel	0x151fa137	cardio	int32			No direct match
-				0x25350e5c	Jason	0x29bf0dee	currentlevel	0x9c0e774c	weight	int32			No direct match
-				0x25350e5c	Jason	0x29bf0dee	currentlevel	0xba36579a	muscle	int32			No direct match
-				0x25350e5c	Jason	0x29bf0dee	currentlevel	0xe391e9e5	focus	int32			No direct match
-				0x25350e5c	Jason	0x2bacc26b	heldduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64			No direct match
-				0x25350e5c	Jason	0x2bacc26b	heldduration	0x7834603f	weaponspec_thrown_item_default	int64			No direct match
-				0x25350e5c	Jason	0x2bacc26b	heldduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64			No direct match
-				0x25350e5c	Jason	0x2bacc26b	heldduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64			No direct match
-				0x25350e5c	Jason	0x2bacc26b	heldduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64			No direct match
-				0x25350e5c	Jason	0x2bacc26b	heldduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64			No direct match
-				0x25350e5c	Jason	0x2c89e9c5	numcompleted	0x00775f17	requiredmissions	int32			No direct match
-				0x25350e5c	Jason	0x2c89e9c5	numcompleted	0x2cc46cbe	syntheticslabmissions	int32			No direct match
-				0x25350e5c	Jason	0x2c89e9c5	numcompleted	0x4f7ef576	othermissions	int32			No direct match
-				0x25350e5c	Jason	0x2c89e9c5	numcompleted	0xb95219d4	storymissions	int32			No direct match
 				0x25350e5c	Jason	0x2fd044fc		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0x08dcb100	taxis	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0x1a10b2a1	transport	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0x2c71251f	rentals	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0x2ca8deb4	dances	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0x57c2e5f7	rydeme	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0xb6bbefd4	vehiclerecharge	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0xda9f6448	vehiclerecover	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32			No direct match
-				0x25350e5c	Jason	0x348d8fa4	numpurchased	0xf29e8ad2	vehiclerefuel	u32			No direct match
 				0x25350e5c	Jason	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0x25350e5c	Jason	0x39bd984e		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x3cc7fbb1	robbed	0x1265dbe3	region_kelly_county	u32			No direct match
-				0x25350e5c	Jason	0x3cc7fbb1	robbed	0x264f72ad	region_lummox_county	u32			No direct match
-				0x25350e5c	Jason	0x3cc7fbb1	robbed	0x61cf93d6	clean	u32			No direct match
-				0x25350e5c	Jason	0x3cc7fbb1	robbed	0x9b26e4a2	region_vicedale_county	u32			No direct match
-				0x25350e5c	Jason	0x3cc7fbb1	robbed	0xdbe4bf79	shop	u32			No direct match
-				0x25350e5c	Jason	0x3cc7fbb1	robbed	0xefcf44b3	region_leonard_county	u32			No direct match
-				0x25350e5c	Jason	0x3cc7fbb1	robbed	0xf516f56d	region_mariana_county	u32			No direct match
-				0x25350e5c	Jason	0x3e766b34	attemptedholdups	0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x42cf676b	timeincombat	0x00000000		int64			No direct match
-				0x25350e5c	Jason	0x53f5b035	buffs	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0x53f5b035	buffs	0x650f93d8	stamina	int32			No direct match
-				0x25350e5c	Jason	0x53f5b035	buffs	0xd94afe36	health	int32			No direct match
-				0x25350e5c	Jason	0x53f5b035	buffs	0xe391e9e5	focus	int32			No direct match
-				0x25350e5c	Jason	0x5762a638	favoritekills	0xe68a4a98	weapon	int32			No direct match
-				0x25350e5c	Jason	0x62f052c0	selfdamagereceived	0x00000000		float			No direct match
-				0x25350e5c	Jason	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64			No direct match
-				0x25350e5c	Jason	0x6a2101ee	numlevelups	0x151fa137	cardio	int32			No direct match
-				0x25350e5c	Jason	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32			No direct match
 				0x25350e5c	Jason	0x6a2101ee	numlevelups	0xba36579a	muscle	int32			No direct match
-				0x25350e5c	Jason	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32			No direct match
-				0x25350e5c	Jason	0x6a749120	explosivedamageshots	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0x6cd9e9f2	moneyownednowpocket	0x00000000		int64			No direct match
 				0x25350e5c	Jason	0x6d8621f6		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x001db47a	watercraft	u32			No direct match
-				0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x4538c3b2	aircraft	u32			No direct match
-				0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x45ee0036	exercise	u32			No direct match
-				0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x8870468e		u32			No direct match
-				0x25350e5c	Jason	0x70e5cd16	favoritelabel	0x8b00064c	landcraft	u32			No direct match
-				0x25350e5c	Jason	0x70e5cd16	favoritelabel	0xdd245b9c	vehicle	u32			No direct match
-				0x25350e5c	Jason	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32			No direct match
-				0x25350e5c	Jason	0x74c692bb	hitsreceived	0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x76ec53b8	moneyownednowsavings	0x00000000		int64			No direct match
-				0x25350e5c	Jason	0x8366e723	meleecounters	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0x001db47a	watercraft	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0x003bdf3c	alcoholicdrink	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0x4538c3b2	aircraft	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0x45ee0036	exercise	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0x543652ce	drink	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0x8870468e		u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0x8b00064c	landcraft	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0xa34b1939	food	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0xdd245b9c	vehicle	u32			No direct match
-				0x25350e5c	Jason	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32			No direct match
-				0x25350e5c	Jason	0x87f41b44	points	0x3fcf821a	specialabilitymax	int32			No direct match
-				0x25350e5c	Jason	0x87f41b44	points	0x5370ce85	meleestaminamax	int32			No direct match
-				0x25350e5c	Jason	0x87f41b44	points	0x9dcaff51	healthmax	int32			No direct match
-				0x25350e5c	Jason	0x87f41b44	points	0xbce54899	staminamax	int32			No direct match
-				0x25350e5c	Jason	0x92ddc340	timeaimingdownsights	0x00000000		int64			No direct match
-				0x25350e5c	Jason	0x9752184e	kills	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0x25350e5c	Jason	0x9752184e	kills	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x25350e5c	Jason	0x9752184e	kills	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x25350e5c	Jason	0x9752184e	kills	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x25350e5c	Jason	0x9752184e	kills	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x25350e5c	Jason	0x9752184e	kills	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
-				0x25350e5c	Jason	0xa4c912f9	holdupcash	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0xa4c912f9	holdupcash	0x11ca4541	law	int32			No direct match
-				0x25350e5c	Jason	0xa4c912f9	holdupcash	0x8059c6ef	civilian	int32			No direct match
-				0x25350e5c	Jason	0xa4c912f9	holdupcash	0xb94fc338	criminal	int32			No direct match
-				0x25350e5c	Jason	0xaca35019	weaponaccuracy	0x00000000		float			No direct match
-				0x25350e5c	Jason	0xb06021eb	holdups	0x00000000		u32			No direct match
-				0x25350e5c	Jason	0xb2b08393	moneyownednowstash	0x00000000		int64			No direct match
-				0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32			No direct match
-				0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32			No direct match
 				0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32			No direct match
-				0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32			No direct match
-				0x25350e5c	Jason	0xc278b779	hitspedsvehicles	0x00000000		u32			No direct match
 				0x25350e5c	Jason	0xc55381f8	misses	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0x27e0ea64	healthy	int64			No direct match
-				0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0x5864237f	hungry	int64			No direct match
-				0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0x87d9d8eb	tired	int64			No direct match
-				0x25350e5c	Jason	0xcfd9cb65	timeinhealthstate	0xc277344c	unhealthy	int64			No direct match
 				0x25350e5c	Jason	0xd00e0ce4		0x00000000		u32			No direct match
 				0x25350e5c	Jason	0xd358a521	suicides	0x00000000		int32			No direct match
 				0x25350e5c	Jason	0xd7c0a41d		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0xdef0d42f	overpowers	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0xdef0d42f	overpowers	0x650f93d8	stamina	int32			No direct match
-				0x25350e5c	Jason	0xdef0d42f	overpowers	0xd94afe36	health	int32			No direct match
-				0x25350e5c	Jason	0xdef0d42f	overpowers	0xe391e9e5	focus	int32			No direct match
-				0x25350e5c	Jason	0xe118b47e	rank	0x3fcf821a	specialabilitymax	int32			No direct match
-				0x25350e5c	Jason	0xe118b47e	rank	0x5370ce85	meleestaminamax	int32			No direct match
-				0x25350e5c	Jason	0xe118b47e	rank	0x9dcaff51	healthmax	int32			No direct match
-				0x25350e5c	Jason	0xe118b47e	rank	0xbce54899	staminamax	int32			No direct match
 				0x25350e5c	Jason	0xe562f0fa	taskscompleted	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0xeff35cf2	carjackings	0x00000000		u32			No direct match
 				0x25350e5c	Jason	0xf72929bf	throws	0x00000000		int32			No direct match
-				0x25350e5c	Jason	0xf910bc27	moneyownednowbank	0x00000000		int64			No direct match
-				0x25350e5c	Jason	0xfac57990	moneyownednow	0x00000000		int64			No direct match
-				0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x28c1baf5		u32			No direct match
-				0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x76fb5767		u32			No direct match
-				0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x8544f3fa		u32			No direct match
-				0x2913c629	brian	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x2c2805fa	compoundm7weedgrow	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x2c2805fa	compoundm7weedgrow	0x6112a557		0x28c1baf5		u32			No direct match
-				0x2c2805fa	compoundm7weedgrow	0x6112a557		0x76fb5767		u32			No direct match
-				0x2c2805fa	compoundm7weedgrow	0x6112a557		0x8544f3fa		u32			No direct match
-				0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x28c1baf5		u32			No direct match
-				0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x76fb5767		u32			No direct match
-				0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x8544f3fa		u32			No direct match
-				0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x28c1baf5		u32			No direct match
-				0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x76fb5767		u32			No direct match
-				0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x8544f3fa		u32			No direct match
-				0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x28c1baf5		u32			No direct match
-				0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x76fb5767		u32			No direct match
-				0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x8544f3fa		u32			No direct match
 				0x4162581a	bankdruthers	0x0e3a164e		0x1a4b1e08		bool			No direct match
 				0x4162581a	bankdruthers	0x0e3a164e		0x28c1baf5		bool			No direct match
 				0x4162581a	bankdruthers	0x0e3a164e		0x76fb5767		bool			No direct match
@@ -213,27 +35,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x4162581a	bankdruthers	0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
 				0x4162581a	bankdruthers	0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
 				0x4162581a	bankdruthers	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
-				0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x28c1baf5		u32			No direct match
-				0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x76fb5767		u32			No direct match
-				0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x8544f3fa		u32			No direct match
-				0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x4a01380e	compoundkoltstashhouse	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x4a01380e	compoundkoltstashhouse	0x6112a557		0x28c1baf5		u32			No direct match
-				0x4a01380e	compoundkoltstashhouse	0x6112a557		0x76fb5767		u32			No direct match
-				0x4a01380e	compoundkoltstashhouse	0x6112a557		0x8544f3fa		u32			No direct match
-				0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x28c1baf5		u32			No direct match
-				0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x76fb5767		u32			No direct match
-				0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x8544f3fa		u32			No direct match
-				0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x28c1baf5		u32			No direct match
-				0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x76fb5767		u32			No direct match
-				0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x8544f3fa		u32			No direct match
 				0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x1a4b1e08		bool			No direct match
 				0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x28c1baf5		bool			No direct match
 				0x56cfd6e2	bankfleecavcia	0x0e3a164e		0x76fb5767		bool			No direct match
@@ -246,40 +47,9 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x56cfd6e2	bankfleecavcia	0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
 				0x56cfd6e2	bankfleecavcia	0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
 				0x56cfd6e2	bankfleecavcia	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
-				0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x28c1baf5		u32			No direct match
-				0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x76fb5767		u32			No direct match
-				0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x8544f3fa		u32			No direct match
 				0x5b5eeffe	Total	0x02076db6		0x16595a36	holes18	int32			No direct match
 				0x5b5eeffe	Total	0x02076db6		0xfeaaaa45	holes09	int32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0x125b4637	ammo	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0x12e74b83	zombix	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0x1cd859ac	coke	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0x35884494	cigarettes	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0x47475609		u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0x57bdaca7	vape	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0xcf7bbf34	cigars	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0xd93d54af	weed	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0xdc517de9	adrenaline	u32			No direct match
-				0x5b5eeffe	Total	0x0213173c	numused	0xdde6d19d		u32			No direct match
-				0x5b5eeffe	Total	0x03708456	uniqueequipmentacquired	0x00000000		u8			No direct match
 				0x5b5eeffe	Total	0x051410db	biggestcaughtid	0x612920b7	fish	u32			No direct match
-				0x5b5eeffe	Total	0x0583da02	furthestkill	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0x0583da02	furthestkill	0x6af53031	vehicle_weaponspec_player_buzzard_default	float			No direct match
-				0x5b5eeffe	Total	0x0583da02	furthestkill	0x7834603f	weaponspec_thrown_item_default	float			No direct match
-				0x5b5eeffe	Total	0x0583da02	furthestkill	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x0583da02	furthestkill	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x0583da02	furthestkill	0xb6bbbe49	weaponspec_proximity_mine_default	float			No direct match
-				0x5b5eeffe	Total	0x0583da02	furthestkill	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x05a6c39d	purchased	0x372c1581	weaponslot_unarmed	u8			No direct match
-				0x5b5eeffe	Total	0x05a6c39d	purchased	0x3cd80be8	weaponslot_melee	u8			No direct match
-				0x5b5eeffe	Total	0x05a6c39d	purchased	0x7ea78d9a	weaponslot_thrown	u8			No direct match
-				0x5b5eeffe	Total	0x05a6c39d	purchased	0xbae82443	weaponslot_longarm	u8			No direct match
-				0x5b5eeffe	Total	0x05a6c39d	purchased	0xf7bff307	weaponslot_shortarm	u8			No direct match
-				0x5b5eeffe	Total	0x077da106	explosivedamagehits	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x077da106	explosivedamagehits	0x6ffa9dd3	enemy	u32			No direct match
-				0x5b5eeffe	Total	0x07ad549e	gamesstarted	0x16595a36	holes18	int32			No direct match
-				0x5b5eeffe	Total	0x07ad549e	gamesstarted	0xfeaaaa45	holes09	int32			No direct match
 				0x5b5eeffe	Total	0x09544ec5		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x0b275ac6		0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x0ef7b377	uniquephotographed	0x3a0eb4fd	animal	u32			No direct match
@@ -290,108 +60,19 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x10d74e3f	photographed	0xa0133787	bird	u32			No direct match
 				0x5b5eeffe	Total	0x10d74e3f	photographed	0xc70bcaab	flyingbird	u32			No direct match
 				0x5b5eeffe	Total	0x10d74e3f	photographed	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0x4b7a3f97	vehdb	int32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x151386ec	hitspeds	0xf16fb009	passvehdb	int32			No direct match
 				0x5b5eeffe	Total	0x1558568c		0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x0a88d5d4	dufflebag	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x3cf65185	dyepackjammer	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x486453f9	uniqueequipment	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x4b758969	snapgun	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x4fad81f3	keycloner	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x72e6ef74	armor	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x7505ef42	masks	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0x76c371f5	metaldetector	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0xa5c98b7c	prybar	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0xc2fd74e5	slimjim	u32			No direct match
-				0x5b5eeffe	Total	0x17ae107f	numtimesused	0xdc8988e9	cutofftool	u32			No direct match
 				0x5b5eeffe	Total	0x18a68431	stolen	0x124563ff	outfits	int32			No direct match
-				0x5b5eeffe	Total	0x18a68431	stolen	0x80b814c4	copveh	int32			No direct match
-				0x5b5eeffe	Total	0x18a68431	stolen	0x995ca3c1	copcar	int32			No direct match
-				0x5b5eeffe	Total	0x18a68431	stolen	0xdd245b9c	vehicle	int32			No direct match
-				0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x001db47a	watercraft	int64			No direct match
-				0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x4538c3b2	aircraft	int64			No direct match
-				0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x45ee0036	exercise	int64			No direct match
-				0x5b5eeffe	Total	0x18de1a0f	favoritetime	0x8b00064c	landcraft	int64			No direct match
-				0x5b5eeffe	Total	0x18de1a0f	favoritetime	0xdd245b9c	vehicle	int64			No direct match
-				0x5b5eeffe	Total	0x1bddb906	averagespeed	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x6af53031	vehicle_weaponspec_player_buzzard_default	float			No direct match
-				0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x7834603f	weaponspec_thrown_item_default	float			No direct match
-				0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xb6bbbe49	weaponspec_proximity_mine_default	float			No direct match
-				0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float			No direct match
 				0x5b5eeffe	Total	0x2223a326	screenheight	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x23ef963e	repickedup	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0x23ef963e	repickedup	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0x24f4b38d	stolenvehiclesbymethod	0x4cea18f5	smashedwindow	int32			No direct match
-				0x5b5eeffe	Total	0x24f4b38d	stolenvehiclesbymethod	0x6a41b3e8	clonekey	int32			No direct match
-				0x5b5eeffe	Total	0x24f4b38d	stolenvehiclesbymethod	0xc2fd74e5	slimjim	int32			No direct match
 				0x5b5eeffe	Total	0x24fee321	pat	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
 				0x5b5eeffe	Total	0x24fee321	pat	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
-				0x5b5eeffe	Total	0x25515669	hitsmission	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x257db572	diedinmission	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x278c5cfb	stuntscompleted	0x0a1a8fe7	totalstunts	u32			No direct match
-				0x5b5eeffe	Total	0x278c5cfb	stuntscompleted	0x25370910	underthebridge	u32			No direct match
-				0x5b5eeffe	Total	0x278c5cfb	stuntscompleted	0x28d2173e	basejumps	u32			No direct match
-				0x5b5eeffe	Total	0x278c5cfb	stuntscompleted	0x3cd8dd9f	stuntjumps	u32			No direct match
-				0x5b5eeffe	Total	0x278c5cfb	stuntscompleted	0xb3591c66	knifeflights	u32			No direct match
 				0x5b5eeffe	Total	0x2946182e	screenwidth	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x2984a514	raceswon	0x351391b1	sports	u32			No direct match
-				0x5b5eeffe	Total	0x2984a514	raceswon	0x9c5ee034	super	u32			No direct match
-				0x5b5eeffe	Total	0x2984a514	raceswon	0xba36579a	muscle	u32			No direct match
-				0x5b5eeffe	Total	0x2a038a8b	hotwired	0xdd245b9c	vehicle	u32			No direct match
-				0x5b5eeffe	Total	0x2b5d6907	timeused	0x630aa491	flashlight	int64			No direct match
-				0x5b5eeffe	Total	0x2b5d6907	timeused	0xbcc9a791	headphones	int64			No direct match
-				0x5b5eeffe	Total	0x2b5d6907	timeused	0xed8353cd	binoculars	int64			No direct match
-				0x5b5eeffe	Total	0x2bacc26b	heldduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64			No direct match
-				0x5b5eeffe	Total	0x2bacc26b	heldduration	0x7834603f	weaponspec_thrown_item_default	int64			No direct match
-				0x5b5eeffe	Total	0x2bacc26b	heldduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0x2bacc26b	heldduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0x2bacc26b	heldduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64			No direct match
-				0x5b5eeffe	Total	0x2bacc26b	heldduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x6af53031	vehicle_weaponspec_player_buzzard_default	u8			No direct match
-				0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x7834603f	weaponspec_thrown_item_default	u8			No direct match
-				0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	u8			No direct match
-				0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	u8			No direct match
-				0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xb6bbbe49	weaponspec_proximity_mine_default	u8			No direct match
-				0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	u8			No direct match
 				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x372c1581	weaponslot_unarmed	u8			No direct match
 				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x3cd80be8	weaponslot_melee	u8			No direct match
 				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x7ea78d9a	weaponslot_thrown	u8			No direct match
 				0x5b5eeffe	Total	0x2be39f79	cosmetics	0xbae82443	weaponslot_longarm	u8			No direct match
 				0x5b5eeffe	Total	0x2be39f79	cosmetics	0xf7bff307	weaponslot_shortarm	u8			No direct match
 				0x5b5eeffe	Total	0x2becc89c	gymmembershipowned	0x00000000		u8			No direct match
-				0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0x16595a36	holes18	int32			No direct match
-				0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0xda956bab	pool	int32			No direct match
-				0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0xfeaaaa45	holes09	int32			No direct match
-				0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0x00775f17	requiredmissions	int32			No direct match
-				0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0x2cc46cbe	syntheticslabmissions	int32			No direct match
-				0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0x4f7ef576	othermissions	int32			No direct match
-				0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0xb95219d4	storymissions	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x198530f1	plane	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x3c8e7b9d	train	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x41f5c8c8	quadbike	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x578d6513	canoe	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x6910f770	boat	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x69697274	car	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x9b943939	bicycle	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0xd3f50e77	heli	int32			No direct match
-				0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0xe77840dc	bike	int32			No direct match
-				0x5b5eeffe	Total	0x2dba991c	uniqueracescompleted	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x6db22e99	discoverable_name_frankenfish_standard	u32			No direct match
 				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x857c0438	discoverable_name_alligator_twoheaded	u32			No direct match
@@ -405,80 +86,14 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x2f267fd9		0xa6c3a1af		int64			No direct match
 				0x5b5eeffe	Total	0x2f267fd9		0xdc73ff17		int64			No direct match
 				0x5b5eeffe	Total	0x2fd044fc		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x198530f1	plane	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x3c8e7b9d	train	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x41f5c8c8	quadbike	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x578d6513	canoe	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x6910f770	boat	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x69697274	car	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x9b943939	bicycle	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0xd3f50e77	heli	float			No direct match
-				0x5b5eeffe	Total	0x31c0cec0	totaldamage	0xe77840dc	bike	float			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x08dcb100	taxis	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x1a10b2a1	transport	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x2c71251f	rentals	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x2ca8deb4	dances	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x57c2e5f7	rydeme	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xb6bbefd4	vehiclerecharge	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xda9f6448	vehiclerecover	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32			No direct match
-				0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xf29e8ad2	vehiclerefuel	u32			No direct match
 				0x5b5eeffe	Total	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0x5b5eeffe	Total	0x39bd984e		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x15ec0179	koltandassociates	int32			No direct match
 				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x7f850cc4	kingfishers	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x9386ea4c	murabuntagrandem7	int32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0xb94fc338	criminal	int32			No direct match
 				0x5b5eeffe	Total	0x3a9437fc	fenced	0x5aa3e93d	kentonchartercoins	u32			No direct match
 				0x5b5eeffe	Total	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
 				0x5b5eeffe	Total	0x3bf7aa25	scold	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
 				0x5b5eeffe	Total	0x3bf7aa25	scold	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
-				0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1265dbe3	region_kelly_county	u32			No direct match
-				0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x264f72ad	region_lummox_county	u32			No direct match
-				0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x61cf93d6	clean	u32			No direct match
-				0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9b26e4a2	region_vicedale_county	u32			No direct match
-				0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xdbe4bf79	shop	u32			No direct match
-				0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xefcf44b3	region_leonard_county	u32			No direct match
-				0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xf516f56d	region_mariana_county	u32			No direct match
-				0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64			No direct match
-				0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x7834603f	weaponspec_thrown_item_default	int64			No direct match
-				0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xb6bbbe49	weaponspec_proximity_mine_default	int64			No direct match
-				0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0x3e766b34	attemptedholdups	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x42cf676b	timeincombat	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0x1beda827		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0x25370910	underthebridge	int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0x28d2173e	basejumps	int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0x291491c4		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0x3cd8dd9f	stuntjumps	int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0x85458502		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xabe35ea2		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xb3591c66	knifeflights	int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xb7aecd0d		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xcaa25669		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xcfda467b		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xd18f5b9a		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xed77126c		int16			No direct match
-				0x5b5eeffe	Total	0x44c9b543	uniquestuntscompleted	0xf1f006bd		int16			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0x2eabe1b1	poison	float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0x6af53031	vehicle_weaponspec_player_buzzard_default	float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0x7834603f	weaponspec_thrown_item_default	float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0xb6bbbe49	weaponspec_proximity_mine_default	float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0xcff2a212	bleed	float			No direct match
-				0x5b5eeffe	Total	0x48757301	damagedealt	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float			No direct match
 				0x5b5eeffe	Total	0x487f1411		0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x4a9631c8		0xda956bab	pool	int32			No direct match
 				0x5b5eeffe	Total	0x4c54d4c8	lifetimeheatareaduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x4e653980	raceslost	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x4f49a400	drawbridgejump	0x00000000		int32			No direct match
@@ -487,226 +102,54 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x51871bc9	totaltime	0x4e3b613f	wheelie	int64			No direct match
 				0x5b5eeffe	Total	0x51871bc9	totaltime	0x69971caa	twowheel	int64			No direct match
 				0x5b5eeffe	Total	0x526c347a	mostspinsinonejump	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x52927b07	gamescompleted	0x16595a36	holes18	int32			No direct match
-				0x5b5eeffe	Total	0x52927b07	gamescompleted	0xfeaaaa45	holes09	int32			No direct match
-				0x5b5eeffe	Total	0x52bc41fa	headshots	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0x5b5eeffe	Total	0x52bc41fa	headshots	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0x52bc41fa	headshots	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x52bc41fa	headshots	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x52bc41fa	headshots	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0x52bc41fa	headshots	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0x151fa137	cardio	int32			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0xba36579a	muscle	int32			No direct match
-				0x5b5eeffe	Total	0x53f5b035	buffs	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x53f5b035	buffs	0x650f93d8	stamina	int32			No direct match
-				0x5b5eeffe	Total	0x53f5b035	buffs	0xd94afe36	health	int32			No direct match
-				0x5b5eeffe	Total	0x53f5b035	buffs	0xe391e9e5	focus	int32			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x06ab5e3e	stoppie	float			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x3b6ac10a	vehiclejump	float			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x4e3b613f	wheelie	float			No direct match
 				0x5b5eeffe	Total	0x55060a7a	longestdist	0x69971caa	twowheel	float			No direct match
-				0x5b5eeffe	Total	0x5534050d	destroyed	0x001db47a	watercraft	int32			No direct match
 				0x5b5eeffe	Total	0x5534050d	destroyed	0x1d793667	cctv	u32			No direct match
-				0x5b5eeffe	Total	0x5534050d	destroyed	0x4538c3b2	aircraft	int32			No direct match
-				0x5b5eeffe	Total	0x5534050d	destroyed	0x80b814c4	copveh	int32			No direct match
-				0x5b5eeffe	Total	0x5534050d	destroyed	0x8b00064c	landcraft	int32			No direct match
-				0x5b5eeffe	Total	0x5762a638	favoritekills	0xe68a4a98	weapon	int32			No direct match
 				0x5b5eeffe	Total	0x583ca5b2		0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x58418031	vehiclesimpounded	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x5bf45fbe		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x5e3a0c18		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x5e5558db	timeinwater	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x15ec0179	koltandassociates	int32			No direct match
 				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x7f850cc4	kingfishers	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x9386ea4c	murabuntagrandem7	int32			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0xb94fc338	criminal	int32			No direct match
-				0x5b5eeffe	Total	0x60fbb0e3	timeincarjacked	0x80b814c4	copveh	int64			No direct match
-				0x5b5eeffe	Total	0x60fbb0e3	timeincarjacked	0x995ca3c1	copcar	int64			No direct match
-				0x5b5eeffe	Total	0x60fbb0e3	timeincarjacked	0xdd245b9c	vehicle	int64			No direct match
 				0x5b5eeffe	Total	0x61dddef7		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x61f97681	nummessagesinabottlefound	0x00000000		u8			No direct match
-				0x5b5eeffe	Total	0x62f052c0	selfdamagereceived	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x63090322	longestsurvivedfreefall	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x6464101c	heatcleared	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0x0a1a8fe7	totalstunts	u32			No direct match
-				0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0x25370910	underthebridge	u32			No direct match
-				0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0x28d2173e	basejumps	u32			No direct match
-				0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0x3cd8dd9f	stuntjumps	u32			No direct match
-				0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0xb3591c66	knifeflights	u32			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0x04845f87		bool			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0x61e99a44		bool			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0x74533f17		bool			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0x8370dd52		bool			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0xa506a081		bool			No direct match
 				0x5b5eeffe	Total	0x66593d26	found	0xb6c94406		bool			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x15ec0179	koltandassociates	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x7f850cc4	kingfishers	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x9386ea4c	murabuntagrandem7	int32			No direct match
-				0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0xb94fc338	criminal	int32			No direct match
 				0x5b5eeffe	Total	0x66d53921	lifetimeheatduration	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x679f192c	litonfire	0x3a0eb4fd	animal	int32			No direct match
-				0x5b5eeffe	Total	0x679f192c	litonfire	0x4a7f0e41	human	int32			No direct match
-				0x5b5eeffe	Total	0x679f192c	litonfire	0x6ffa9dd3	enemy	int32			No direct match
 				0x5b5eeffe	Total	0x685d701a	farthestdist	0x3cd8dd9f	stuntjumps	float			No direct match
 				0x5b5eeffe	Total	0x692ff164	totallost	0x612920b7	fish	u32			No direct match
-				0x5b5eeffe	Total	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64			No direct match
-				0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x372c1581	weaponslot_unarmed	int32			No direct match
-				0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x3cd80be8	weaponslot_melee	int32			No direct match
-				0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x7ea78d9a	weaponslot_thrown	int32			No direct match
-				0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0xbae82443	weaponslot_longarm	int32			No direct match
-				0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0xf7bff307	weaponslot_shortarm	int32			No direct match
 				0x5b5eeffe	Total	0x6b8c17a2	uniquecaught	0x612920b7	fish	u32			No direct match
 				0x5b5eeffe	Total	0x6bad79f2	feed	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
 				0x5b5eeffe	Total	0x6bad79f2	feed	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x6d8621f6		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x6e19e974		0x3a0eb4fd	animal	u32			No direct match
-				0x5b5eeffe	Total	0x7023075a	weaponswitches	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x702d5a0c	lastmissionname	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x001db47a	watercraft	u32			No direct match
-				0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x4538c3b2	aircraft	u32			No direct match
-				0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x45ee0036	exercise	u32			No direct match
-				0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0x8b00064c	landcraft	u32			No direct match
-				0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0xc44a908a	robbery	u32			No direct match
-				0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0xdd245b9c	vehicle	u32			No direct match
-				0x5b5eeffe	Total	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32			No direct match
 				0x5b5eeffe	Total	0x712fecd6	totaldist	0x06ab5e3e	stoppie	float			No direct match
 				0x5b5eeffe	Total	0x712fecd6	totaldist	0x3b6ac10a	vehiclejump	float			No direct match
 				0x5b5eeffe	Total	0x712fecd6	totaldist	0x4e3b613f	wheelie	float			No direct match
 				0x5b5eeffe	Total	0x712fecd6	totaldist	0x69971caa	twowheel	float			No direct match
-				0x5b5eeffe	Total	0x725ce4e1	numfound	0x0a1a8fe7	totalstunts	int32			No direct match
-				0x5b5eeffe	Total	0x725ce4e1	numfound	0x25370910	underthebridge	int32			No direct match
-				0x5b5eeffe	Total	0x725ce4e1	numfound	0x28d2173e	basejumps	int32			No direct match
-				0x5b5eeffe	Total	0x725ce4e1	numfound	0x3cd8dd9f	stuntjumps	int32			No direct match
-				0x5b5eeffe	Total	0x725ce4e1	numfound	0xb3591c66	knifeflights	int32			No direct match
 				0x5b5eeffe	Total	0x73cb6c05		0x6571c282	rhinotank	int32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x18d5fa97	group_pistol	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x29268262	group_stungun	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x33431399	group_shotgun	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x39d5c192	group_rifle	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x5c4c5883	group_thrown	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x992827f7	group_launcher	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xa27a4f9f	group_heavy	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xb7bbd827	group_sniper	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xbe5b8969	group_revolver	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xc6e9a5c5	group_smg	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xd49321d4	group_melee	u32			No direct match
-				0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xdce4bb7d	group_sports	u32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x15ec0179	koltandassociates	int32			No direct match
 				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x7f850cc4	kingfishers	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x9386ea4c	murabuntagrandem7	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0xb94fc338	criminal	int32			No direct match
 				0x5b5eeffe	Total	0x7772c949		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x7772c949		0x6ffa9dd3	enemy	u32			No direct match
-				0x5b5eeffe	Total	0x77c40f64	ownednow	0x6af53031	vehicle_weaponspec_player_buzzard_default	bool			No direct match
-				0x5b5eeffe	Total	0x77c40f64	ownednow	0x7834603f	weaponspec_thrown_item_default	bool			No direct match
-				0x5b5eeffe	Total	0x77c40f64	ownednow	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	bool			No direct match
-				0x5b5eeffe	Total	0x77c40f64	ownednow	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	bool			No direct match
-				0x5b5eeffe	Total	0x77c40f64	ownednow	0xb6bbbe49	weaponspec_proximity_mine_default	bool			No direct match
-				0x5b5eeffe	Total	0x77c40f64	ownednow	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	bool			No direct match
-				0x5b5eeffe	Total	0x7aee1fa5	bankvaultrobbed	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x0085e736		int32			No direct match
 				0x5b5eeffe	Total	0x7afe7032	studied	0x0c2adc23		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x1022c6ab		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x127d7901		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x2523514e		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x25d3a6c9		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x32f90aa2		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x33ae71e3		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x37a38f02		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x3ade1d7b		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x42dc8bc3		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x436bbda1		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x47dedad1		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x4fa68fa3		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x5d815186		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x5f3ef66d		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x60b399c2		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x631ba30a		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x7030d80d		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x704b9a5f		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x74b31be3	vehicles	int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x797cf81e		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x7ac90154		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x7ae7b4c0		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x7db67b08		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x7fe14bbb		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x803e392c	weapons	int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x81fcc1e8		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x85690151		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x8ace237e		int32			No direct match
 				0x5b5eeffe	Total	0x7afe7032	studied	0x8b30431d		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x8bd2aa53		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x8e0937f5		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x90190435		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x97f2e8d3		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0x9ef3195e		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xacc5c529		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xadeae663		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xb34a29b2		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xbd646822		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xbdbba483		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xc82e2dbe		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xcb9699fa		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xd4d55ddb		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xea384fd4		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xee17db65		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xf2b32a8f		int32			No direct match
-				0x5b5eeffe	Total	0x7afe7032	studied	0xf5edcabf		int32			No direct match
 				0x5b5eeffe	Total	0x7b4b28be	bankmoneymax	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x8239ea99	mostflipsinonejump	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x8366e723	meleecounters	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x84362ca7	longestsurvivedfreefallfromejection	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x846c4e99		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x84bc7e6c	huntingmostsoldanimalspecies	0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0x84c98ecb	owneddestroyed	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0x000b31de	clothingstorerobberylocations	u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0x01cebb0e	atmrobberylocations	u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0x746626b8	ammunationrobberylocations	u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0x78a33ed7	electronicsstorerobberylocations	u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0x7d7210c6	tattoorobberylocations	u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0xc4f9f1f5	barrobberylocations	u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0xd1bbe3c5	delistorerobberylocations	u32			No direct match
-				0x5b5eeffe	Total	0x85209c63		0xf83cc01e	barberrobberylocations	u32			No direct match
 				0x5b5eeffe	Total	0x86c74bd6	timescheated	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x001db47a	watercraft	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x003bdf3c	alcoholicdrink	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x16544603	cafe	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x2edf4afc	gunshop	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x3ce8b04e	clothingshop	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x4538c3b2	aircraft	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x45ee0036	exercise	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x540d4f03	tattooshop	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x543652ce	drink	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x5c8bc9a8	modshop	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x6cd8740f	hairshop	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x80409109	bar	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0x8b00064c	landcraft	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0xa34b1939	food	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0xb951228b	ganglocation	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0xc44a908a	robbery	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0xdd245b9c	vehicle	u32			No direct match
-				0x5b5eeffe	Total	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32			No direct match
-				0x5b5eeffe	Total	0x89230bdc	exitedvehicles	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0x0a19a19f	partner	int32			No direct match
 				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0x45835226	all	int32			No direct match
 				0x5b5eeffe	Total	0x8939ab04	recognitionlost	0xc2286f01	clothing	int32			No direct match
@@ -719,138 +162,31 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x8c2fc9fc		0xd6bb7c59	tool_lure_freshwater_med_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0xfdff976a	tool_lure_freshwater_small_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c509200	windowsbroken	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x034ac965	hit	int32			No direct match
-				0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x427538c3	sameweaponkill	int32			No direct match
-				0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x51109753	headshot	int32			No direct match
-				0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x835ab535		int32			No direct match
-				0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x9752184e	kills	int32			No direct match
-				0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x9c3548e8	oneshotkills	int32			No direct match
-				0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0xb224946f		int32			No direct match
-				0x5b5eeffe	Total	0x92ddc340	timeaimingdownsights	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x3a0eb4fd	animal	int32			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x4a7f0e41	human	int32			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x6ffa9dd3	enemy	int32			No direct match
 				0x5b5eeffe	Total	0x93df68c5	mostfavoritestation	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x953e94d3	mostheightgained	0x3cd8dd9f	stuntjumps	float			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x15ec0179	koltandassociates	int32			No direct match
 				0x5b5eeffe	Total	0x9752184e	kills	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
 				0x5b5eeffe	Total	0x9752184e	kills	0x6db22e99	discoverable_name_frankenfish_standard	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x7f850cc4	kingfishers	int32			No direct match
 				0x5b5eeffe	Total	0x9752184e	kills	0x857c0438	discoverable_name_alligator_twoheaded	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x9386ea4c	murabuntagrandem7	int32			No direct match
 				0x5b5eeffe	Total	0x9752184e	kills	0x9fa41c79	discoverable_name_crab_secrearo	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0xb94fc338	criminal	int32			No direct match
 				0x5b5eeffe	Total	0x9752184e	kills	0xd44d8182	discoverable_name_cat_feral	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x993c7b64	incapacitations	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0x5b5eeffe	Total	0x993c7b64	incapacitations	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0x993c7b64	incapacitations	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x993c7b64	incapacitations	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x993c7b64	incapacitations	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0x993c7b64	incapacitations	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x15ec0179	koltandassociates	int32			No direct match
 				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x7f850cc4	kingfishers	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x9386ea4c	murabuntagrandem7	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0xb94fc338	criminal	int32			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0x198530f1	plane	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0x3c8e7b9d	train	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0x41f5c8c8	quadbike	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0x578d6513	canoe	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0x6910f770	boat	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0x69697274	car	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0x9b943939	bicycle	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0xd3f50e77	heli	int64			No direct match
-				0x5b5eeffe	Total	0x9a78dc10	timepass	0xe77840dc	bike	int64			No direct match
-				0x5b5eeffe	Total	0x9afe26cc	kitscollected	0xe68a4a98	weapon	u8			No direct match
 				0x5b5eeffe	Total	0x9b521a7c	leastfavoritestation	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x9eee75df	accuracy	0x6af53031	vehicle_weaponspec_player_buzzard_default	float			No direct match
-				0x5b5eeffe	Total	0x9eee75df	accuracy	0x7834603f	weaponspec_thrown_item_default	float			No direct match
-				0x5b5eeffe	Total	0x9eee75df	accuracy	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x9eee75df	accuracy	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0x9eee75df	accuracy	0xb6bbbe49	weaponspec_proximity_mine_default	float			No direct match
-				0x5b5eeffe	Total	0x9eee75df	accuracy	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	float			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0x6af53031	vehicle_weaponspec_player_buzzard_default	u32			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0x7834603f	weaponspec_thrown_item_default	u32			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	u32			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	u32			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0xb6bbbe49	weaponspec_proximity_mine_default	u32			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0xdd245b9c	vehicle	int32			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	u32			No direct match
-				0x5b5eeffe	Total	0xa10a1181	nummods	0xe68a4a98	weapon	int32			No direct match
-				0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x602f31ab	basketball	bool			No direct match
 				0x5b5eeffe	Total	0xa1f0627e	puzzlescompleted	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xa2038445	tirespoppedbygunshot	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xa3a357a4	longestskydive	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0xa4c912f9	holdupcash	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xa4c912f9	holdupcash	0x11ca4541	law	int32			No direct match
-				0x5b5eeffe	Total	0xa4c912f9	holdupcash	0x8059c6ef	civilian	int32			No direct match
-				0x5b5eeffe	Total	0xa4c912f9	holdupcash	0xb94fc338	criminal	int32			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0x4b7a3f97	vehdb	int64			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0xf16fb009	passvehdb	int64			No direct match
-				0x5b5eeffe	Total	0xa6528e58	stolendestroyed	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64			No direct match
-				0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x7834603f	weaponspec_thrown_item_default	int64			No direct match
-				0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xb6bbbe49	weaponspec_proximity_mine_default	int64			No direct match
-				0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0xaaac6cc5	exploded	0x001db47a	watercraft	int32			No direct match
-				0x5b5eeffe	Total	0xaaac6cc5	exploded	0x4538c3b2	aircraft	int32			No direct match
-				0x5b5eeffe	Total	0xaaac6cc5	exploded	0x80b814c4	copveh	int32			No direct match
-				0x5b5eeffe	Total	0xaaac6cc5	exploded	0x8b00064c	landcraft	int32			No direct match
 				0x5b5eeffe	Total	0xab0e57f4		0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0xaca35019	weaponaccuracy	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0xb06021eb	holdups	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xb081d810		0x04044647	tank	int32			No direct match
 				0x5b5eeffe	Total	0xb081d810		0x80b814c4	copveh	int32			No direct match
 				0x5b5eeffe	Total	0xb081d810		0xdbe8d256	total	int32			No direct match
-				0x5b5eeffe	Total	0xb10e5aad	destroyedvehiclesrepaired	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64			No direct match
-				0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x7834603f	weaponspec_thrown_item_default	int64			No direct match
-				0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64			No direct match
-				0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64			No direct match
-				0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64			No direct match
 				0x5b5eeffe	Total	0xb1deec32	highestjump	0x1dcf1743	mudclubairtime	float			No direct match
 				0x5b5eeffe	Total	0xb1deec32	highestjump	0x4f1f599e	hamletbackyardbmx	float			No direct match
 				0x5b5eeffe	Total	0xb1deec32	highestjump	0x5d16f293	waningsandsmx	float			No direct match
 				0x5b5eeffe	Total	0xb4b91f82	praised	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
 				0x5b5eeffe	Total	0xb4b91f82	praised	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x198530f1	plane	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x3c8e7b9d	train	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x41f5c8c8	quadbike	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x578d6513	canoe	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x6910f770	boat	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x69697274	car	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x9b943939	bicycle	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0xd3f50e77	heli	u32			No direct match
-				0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0xe77840dc	bike	u32			No direct match
-				0x5b5eeffe	Total	0xb8c33c74	vehiclesincapacitated	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xb9fe008a	timeinstolen	0x80b814c4	copveh	int64			No direct match
-				0x5b5eeffe	Total	0xb9fe008a	timeinstolen	0x995ca3c1	copcar	int64			No direct match
-				0x5b5eeffe	Total	0xb9fe008a	timeinstolen	0xdd245b9c	vehicle	int64			No direct match
-				0x5b5eeffe	Total	0xbac2b791	shots	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0x5b5eeffe	Total	0xbac2b791	shots	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0xbac2b791	shots	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0xbac2b791	shots	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0xbac2b791	shots	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0xbac2b791	shots	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x43d760cb	tattoo	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x446d2443	clothingitems	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x5c8bc9a8	modshop	u32			No direct match
@@ -862,29 +198,10 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xbb21d69f	attackedby	0x857c0438	discoverable_name_alligator_twoheaded	int32			No direct match
 				0x5b5eeffe	Total	0xbb21d69f	attackedby	0x9fa41c79	discoverable_name_crab_secrearo	int32			No direct match
 				0x5b5eeffe	Total	0xbb21d69f	attackedby	0xd44d8182	discoverable_name_cat_feral	int32			No direct match
-				0x5b5eeffe	Total	0xbc49b00d	stuntsattempted	0x0a1a8fe7	totalstunts	u32			No direct match
-				0x5b5eeffe	Total	0xbc49b00d	stuntsattempted	0x25370910	underthebridge	u32			No direct match
-				0x5b5eeffe	Total	0xbc49b00d	stuntsattempted	0x28d2173e	basejumps	u32			No direct match
-				0x5b5eeffe	Total	0xbc49b00d	stuntsattempted	0x3cd8dd9f	stuntjumps	u32			No direct match
-				0x5b5eeffe	Total	0xbc49b00d	stuntsattempted	0xb3591c66	knifeflights	u32			No direct match
 				0x5b5eeffe	Total	0xc11dbddf	propertiesowned	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xc17af4b3	deaths	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0x5b5eeffe	Total	0xc17af4b3	deaths	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0x5b5eeffe	Total	0xc17af4b3	deaths	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0xc17af4b3	deaths	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0xc17af4b3	deaths	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0x5b5eeffe	Total	0xc17af4b3	deaths	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
-				0x5b5eeffe	Total	0xc278b779	hitspedsvehicles	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xc278b779	hitspedsvehicles	0x4b7a3f97	vehdb	int32			No direct match
-				0x5b5eeffe	Total	0xc278b779	hitspedsvehicles	0xf16fb009	passvehdb	int32			No direct match
 				0x5b5eeffe	Total	0xc53cd33b	looted	0x8bd14e4d		int32			No direct match
 				0x5b5eeffe	Total	0xc55381f8	misses	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xc748608f	ambientdestroyed	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xca453a52	partimescompleted	0x0a1a8fe7	totalstunts	u32			No direct match
-				0x5b5eeffe	Total	0xca453a52	partimescompleted	0x25370910	underthebridge	u32			No direct match
-				0x5b5eeffe	Total	0xca453a52	partimescompleted	0x28d2173e	basejumps	u32			No direct match
-				0x5b5eeffe	Total	0xca453a52	partimescompleted	0x3cd8dd9f	stuntjumps	u32			No direct match
-				0x5b5eeffe	Total	0xca453a52	partimescompleted	0xb3591c66	knifeflights	u32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0x001db47a	watercraft	u32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0x11ca4541	law	u32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0x4538c3b2	aircraft	u32			No direct match
@@ -916,368 +233,41 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xd65ca49e		0x00000000		u8			No direct match
 				0x5b5eeffe	Total	0xd7314e14		0xdd245b9c	vehicle	u32			No direct match
 				0x5b5eeffe	Total	0xd7c0a41d		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x15ec0179	koltandassociates	int32			No direct match
 				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x7f850cc4	kingfishers	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x9386ea4c	murabuntagrandem7	int32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0xb94fc338	criminal	int32			No direct match
-				0x5b5eeffe	Total	0xda887430	pickedup	0x6af53031	vehicle_weaponspec_player_buzzard_default	u32			No direct match
-				0x5b5eeffe	Total	0xda887430	pickedup	0x7834603f	weaponspec_thrown_item_default	u32			No direct match
-				0x5b5eeffe	Total	0xda887430	pickedup	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	u32			No direct match
-				0x5b5eeffe	Total	0xda887430	pickedup	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	u32			No direct match
-				0x5b5eeffe	Total	0xda887430	pickedup	0xb6bbbe49	weaponspec_proximity_mine_default	u32			No direct match
-				0x5b5eeffe	Total	0xda887430	pickedup	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	u32			No direct match
 				0x5b5eeffe	Total	0xdc68e96e	minorityreport	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x0869eb84	lapolillanegra	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x0f9c45d3	pullthetriggeryoungins	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x15ec0179	koltandassociates	int32			No direct match
 				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x3a6b47cb	finalchapter	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x4bb8431d	san4san	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x6ffb4018	guardiabrothers	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x7f850cc4	kingfishers	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x9386ea4c	murabuntagrandem7	int32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0xb94fc338	criminal	int32			No direct match
-				0x5b5eeffe	Total	0xdef0d42f	overpowers	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xdef0d42f	overpowers	0x650f93d8	stamina	int32			No direct match
-				0x5b5eeffe	Total	0xdef0d42f	overpowers	0xd94afe36	health	int32			No direct match
-				0x5b5eeffe	Total	0xdef0d42f	overpowers	0xe391e9e5	focus	int32			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0x198530f1	plane	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0x3c8e7b9d	train	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0x41f5c8c8	quadbike	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0x578d6513	canoe	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0x6910f770	boat	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0x69697274	car	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0x9b943939	bicycle	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0xd3f50e77	heli	int64			No direct match
-				0x5b5eeffe	Total	0xe0555cdd	timedriving	0xe77840dc	bike	int64			No direct match
 				0x5b5eeffe	Total	0xe5cfc0c8	biggestcaught	0x612920b7	fish	float			No direct match
-				0x5b5eeffe	Total	0xea5d9ff6	fastestspeed	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0xed878848		0x602f31ab	basketball	float			No direct match
 				0x5b5eeffe	Total	0xed945a73		0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xeff35cf2	carjackings	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x3a0eb4fd	animal	int64			No direct match
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x6db22e99	discoverable_name_frankenfish_standard	int64			No direct match
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x857c0438	discoverable_name_alligator_twoheaded	int64			No direct match
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x9fa41c79	discoverable_name_crab_secrearo	int64			No direct match
 				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0xd44d8182	discoverable_name_cat_feral	int64			No direct match
-				0x5b5eeffe	Total	0xf3c2e93b	stuntjumpchallengescompleted	0x3cd8dd9f	stuntjumps	int16			No direct match
-				0x5b5eeffe	Total	0xf3c2e93b	stuntjumpchallengescompleted	0x85458502		int16			No direct match
-				0x5b5eeffe	Total	0xf3c2e93b	stuntjumpchallengescompleted	0xabe35ea2		int16			No direct match
-				0x5b5eeffe	Total	0xf3c2e93b	stuntjumpchallengescompleted	0xb7aecd0d		int16			No direct match
-				0x5b5eeffe	Total	0xf3c2e93b	stuntjumpchallengescompleted	0xcfda467b		int16			No direct match
-				0x5b5eeffe	Total	0xf3c2e93b	stuntjumpchallengescompleted	0xf1f006bd		int16			No direct match
 				0x5b5eeffe	Total	0xf72929bf	throws	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xf7ad2a83	timeinstolenorcarjacked	0x80b814c4	copveh	int64			No direct match
-				0x5b5eeffe	Total	0xf7ad2a83	timeinstolenorcarjacked	0x995ca3c1	copcar	int64			No direct match
-				0x5b5eeffe	Total	0xf7ad2a83	timeinstolenorcarjacked	0xdd245b9c	vehicle	int64			No direct match
 				0x5b5eeffe	Total	0xf7ad66c4	secretscompleted	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xf917e217	dismembered	0x0903c14b	arms	int32			No direct match
 				0x5b5eeffe	Total	0xf917e217	dismembered	0x378ad10c	heads	int32			No direct match
 				0x5b5eeffe	Total	0xf917e217	dismembered	0x602915c5	hands	int32			No direct match
 				0x5b5eeffe	Total	0xf917e217	dismembered	0x8650f673	legs	int32			No direct match
 				0x5b5eeffe	Total	0xf9493ff6		0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0xfb3e1dae	killspree	0x34d90761	ped	int32			No direct match
-				0x5b5eeffe	Total	0xfb3e1dae	killspree	0x6f0783f5	player	int32			No direct match
-				0x5b5eeffe	Total	0xfb3e1dae	killspree	0xa49e591c	cop	int32			No direct match
 				0x5b5eeffe	Total	0xfc9aa40d		0xda956bab	pool	int32			No direct match
 				0x5b5eeffe	Total	0xfdb62852	specialabilityactivetime	0x00000000		int64			No direct match
-				0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x28c1baf5		u32			No direct match
-				0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x76fb5767		u32			No direct match
-				0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x8544f3fa		u32			No direct match
-				0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x67370147	compoundsan4sandrughouse	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x67370147	compoundsan4sandrughouse	0x6112a557		0x28c1baf5		u32			No direct match
-				0x67370147	compoundsan4sandrughouse	0x6112a557		0x76fb5767		u32			No direct match
-				0x67370147	compoundsan4sandrughouse	0x6112a557		0x8544f3fa		u32			No direct match
-				0x7031448e	dunk	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x28c1baf5		u32			No direct match
-				0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x76fb5767		u32			No direct match
-				0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x8544f3fa		u32			No direct match
-				0x715d2c95	donnie	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x28c1baf5		u32			No direct match
-				0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x76fb5767		u32			No direct match
-				0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x8544f3fa		u32			No direct match
-				0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x28c1baf5		u32			No direct match
-				0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x76fb5767		u32			No direct match
-				0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x8544f3fa		u32			No direct match
-				0x8576521b	raul	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32			No direct match
 				0x8576521b	raul	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x28c1baf5		u32			No direct match
-				0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x76fb5767		u32			No direct match
-				0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x8544f3fa		u32			No direct match
-				0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x889f3695	compoundpttyhouselockup	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x889f3695	compoundpttyhouselockup	0x6112a557		0x28c1baf5		u32			No direct match
-				0x889f3695	compoundpttyhouselockup	0x6112a557		0x76fb5767		u32			No direct match
-				0x889f3695	compoundpttyhouselockup	0x6112a557		0x8544f3fa		u32			No direct match
-				0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x8d415898	frontsan4sanrareshoes	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x8d415898	frontsan4sanrareshoes	0x6112a557		0x28c1baf5		u32			No direct match
-				0x8d415898	frontsan4sanrareshoes	0x6112a557		0x76fb5767		u32			No direct match
-				0x8d415898	frontsan4sanrareshoes	0x6112a557		0x8544f3fa		u32			No direct match
-				0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x8e304ce4	compoundm7junkyard	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x8e304ce4	compoundm7junkyard	0x6112a557		0x28c1baf5		u32			No direct match
-				0x8e304ce4	compoundm7junkyard	0x6112a557		0x76fb5767		u32			No direct match
-				0x8e304ce4	compoundm7junkyard	0x6112a557		0x8544f3fa		u32			No direct match
-				0x909572cc	tyrone	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32			No direct match
-				0x909572cc	tyrone	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x28c1baf5		u32			No direct match
-				0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x76fb5767		u32			No direct match
-				0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x8544f3fa		u32			No direct match
-				0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x28c1baf5		u32			No direct match
-				0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x76fb5767		u32			No direct match
-				0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x8544f3fa		u32			No direct match
 				0x99b6b6dc	withpartnerfreeroam	0xfcf37417	totalplayingtimems	0x00000000		int64			No direct match
-				0x9c8cb2dc	moses	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32			No direct match
-				0xa305bf01	withpartner	0x39e665be	uniqueencounters	0x336165a1	allgangs	int32			No direct match
-				0xa305bf01	withpartner	0x3cc7fbb1	robbed	0x1265dbe3	region_kelly_county	u32			No direct match
-				0xa305bf01	withpartner	0x3cc7fbb1	robbed	0x264f72ad	region_lummox_county	u32			No direct match
-				0xa305bf01	withpartner	0x3cc7fbb1	robbed	0x61cf93d6	clean	u32			No direct match
-				0xa305bf01	withpartner	0x3cc7fbb1	robbed	0x9b26e4a2	region_vicedale_county	u32			No direct match
-				0xa305bf01	withpartner	0x3cc7fbb1	robbed	0xefcf44b3	region_leonard_county	u32			No direct match
-				0xa305bf01	withpartner	0x3cc7fbb1	robbed	0xf516f56d	region_mariana_county	u32			No direct match
-				0xa305bf01	withpartner	0x66c83505	ganglocationscleared	0x336165a1	allgangs	int32			No direct match
 				0xa305bf01	withpartner	0x75e82aea	totalmeditations	0x00000000		u32			No direct match
-				0xa305bf01	withpartner	0x76e7fda9	uniqueitemsfound	0x336165a1	allgangs	int32			No direct match
-				0xa305bf01	withpartner	0x9752184e	kills	0x336165a1	allgangs	int32			No direct match
-				0xa305bf01	withpartner	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32			No direct match
-				0xa305bf01	withpartner	0xda2d2c14	ganglocationsdiscovered	0x336165a1	allgangs	int32			No direct match
-				0xa305bf01	withpartner	0xdc6cb343	valuestolen	0x336165a1	allgangs	int32			No direct match
 				0xa305bf01	withpartner	0xfcf37417	totalplayingtimems	0x00000000		int64			No direct match
-				0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x28c1baf5		u32			No direct match
-				0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x76fb5767		u32			No direct match
-				0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x8544f3fa		u32			No direct match
-				0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x28c1baf5		u32			No direct match
-				0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x76fb5767		u32			No direct match
-				0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x8544f3fa		u32			No direct match
-				0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x28c1baf5		u32			No direct match
-				0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x76fb5767		u32			No direct match
-				0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x8544f3fa		u32			No direct match
-				0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x28c1baf5		u32			No direct match
-				0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x76fb5767		u32			No direct match
-				0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x8544f3fa		u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0x125b4637	ammo	u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0x12e74b83	zombix	u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0x1cd859ac	coke	u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0x35884494	cigarettes	u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0x47475609		u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0x57bdaca7	vape	u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0xcf7bbf34	cigars	u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0xd93d54af	weed	u32			No direct match
-				0xb3634b85	Lucia	0x0213173c	numused	0xdc517de9	adrenaline	u32			No direct match
-				0xb3634b85	Lucia	0x0583da02	furthestkill	0x00000000		float			No direct match
-				0xb3634b85	Lucia	0x151386ec	hitspeds	0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x18a68431	stolen	0x80b814c4	copveh	int32			No direct match
-				0xb3634b85	Lucia	0x18a68431	stolen	0x995ca3c1	copcar	int32			No direct match
-				0xb3634b85	Lucia	0x18a68431	stolen	0xdd245b9c	vehicle	int32			No direct match
-				0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x001db47a	watercraft	int64			No direct match
-				0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x4538c3b2	aircraft	int64			No direct match
-				0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x45ee0036	exercise	int64			No direct match
-				0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x8870468e		int64			No direct match
-				0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x8b00064c	landcraft	int64			No direct match
-				0xb3634b85	Lucia	0x18de1a0f	favoritetime	0xdd245b9c	vehicle	int64			No direct match
-				0xb3634b85	Lucia	0x25515669	hitsmission	0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x29bf0dee	currentlevel	0x151fa137	cardio	int32			No direct match
-				0xb3634b85	Lucia	0x29bf0dee	currentlevel	0x9c0e774c	weight	int32			No direct match
-				0xb3634b85	Lucia	0x29bf0dee	currentlevel	0xba36579a	muscle	int32			No direct match
-				0xb3634b85	Lucia	0x29bf0dee	currentlevel	0xe391e9e5	focus	int32			No direct match
-				0xb3634b85	Lucia	0x2bacc26b	heldduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64			No direct match
-				0xb3634b85	Lucia	0x2bacc26b	heldduration	0x7834603f	weaponspec_thrown_item_default	int64			No direct match
-				0xb3634b85	Lucia	0x2bacc26b	heldduration	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int64			No direct match
-				0xb3634b85	Lucia	0x2bacc26b	heldduration	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int64			No direct match
-				0xb3634b85	Lucia	0x2bacc26b	heldduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64			No direct match
-				0xb3634b85	Lucia	0x2bacc26b	heldduration	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int64			No direct match
-				0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0x00775f17	requiredmissions	int32			No direct match
-				0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0x2cc46cbe	syntheticslabmissions	int32			No direct match
-				0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0x4f7ef576	othermissions	int32			No direct match
-				0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0xb95219d4	storymissions	int32			No direct match
 				0xb3634b85	Lucia	0x2fd044fc		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x08dcb100	taxis	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x1a10b2a1	transport	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x2c71251f	rentals	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x2ca8deb4	dances	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x57c2e5f7	rydeme	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xb6bbefd4	vehiclerecharge	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xda9f6448	vehiclerecover	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32			No direct match
-				0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xf29e8ad2	vehiclerefuel	u32			No direct match
 				0xb3634b85	Lucia	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0xb3634b85	Lucia	0x39bd984e		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x3cc7fbb1	robbed	0x1265dbe3	region_kelly_county	u32			No direct match
-				0xb3634b85	Lucia	0x3cc7fbb1	robbed	0x264f72ad	region_lummox_county	u32			No direct match
-				0xb3634b85	Lucia	0x3cc7fbb1	robbed	0x61cf93d6	clean	u32			No direct match
-				0xb3634b85	Lucia	0x3cc7fbb1	robbed	0x9b26e4a2	region_vicedale_county	u32			No direct match
-				0xb3634b85	Lucia	0x3cc7fbb1	robbed	0xdbe4bf79	shop	u32			No direct match
-				0xb3634b85	Lucia	0x3cc7fbb1	robbed	0xefcf44b3	region_leonard_county	u32			No direct match
-				0xb3634b85	Lucia	0x3cc7fbb1	robbed	0xf516f56d	region_mariana_county	u32			No direct match
-				0xb3634b85	Lucia	0x3e766b34	attemptedholdups	0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x42cf676b	timeincombat	0x00000000		int64			No direct match
-				0xb3634b85	Lucia	0x53f5b035	buffs	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0x53f5b035	buffs	0x650f93d8	stamina	int32			No direct match
-				0xb3634b85	Lucia	0x53f5b035	buffs	0xd94afe36	health	int32			No direct match
-				0xb3634b85	Lucia	0x53f5b035	buffs	0xe391e9e5	focus	int32			No direct match
-				0xb3634b85	Lucia	0x5762a638	favoritekills	0xe68a4a98	weapon	int32			No direct match
-				0xb3634b85	Lucia	0x62f052c0	selfdamagereceived	0x00000000		float			No direct match
-				0xb3634b85	Lucia	0x699a156c	favoriteheldduration	0xe68a4a98	weapon	int64			No direct match
-				0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x151fa137	cardio	int32			No direct match
-				0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32			No direct match
 				0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xba36579a	muscle	int32			No direct match
-				0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32			No direct match
-				0xb3634b85	Lucia	0x6a749120	explosivedamageshots	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0x6cd9e9f2	moneyownednowpocket	0x00000000		int64			No direct match
 				0xb3634b85	Lucia	0x6d8621f6		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x001db47a	watercraft	u32			No direct match
-				0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x4538c3b2	aircraft	u32			No direct match
-				0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x45ee0036	exercise	u32			No direct match
-				0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x8870468e		u32			No direct match
-				0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x8b00064c	landcraft	u32			No direct match
-				0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0xdd245b9c	vehicle	u32			No direct match
-				0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0xe68a4a98	weapon	u32			No direct match
-				0xb3634b85	Lucia	0x74c692bb	hitsreceived	0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x76ec53b8	moneyownednowsavings	0x00000000		int64			No direct match
-				0xb3634b85	Lucia	0x8366e723	meleecounters	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0x001db47a	watercraft	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0x003bdf3c	alcoholicdrink	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0x4538c3b2	aircraft	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0x45ee0036	exercise	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0x543652ce	drink	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0x8870468e		u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0x8b00064c	landcraft	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0xa34b1939	food	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0xdd245b9c	vehicle	u32			No direct match
-				0xb3634b85	Lucia	0x875b5e28	favoriteid	0xe68a4a98	weapon	u32			No direct match
-				0xb3634b85	Lucia	0x87f41b44	points	0x3fcf821a	specialabilitymax	int32			No direct match
-				0xb3634b85	Lucia	0x87f41b44	points	0x5370ce85	meleestaminamax	int32			No direct match
-				0xb3634b85	Lucia	0x87f41b44	points	0x9dcaff51	healthmax	int32			No direct match
-				0xb3634b85	Lucia	0x87f41b44	points	0xbce54899	staminamax	int32			No direct match
-				0xb3634b85	Lucia	0x92ddc340	timeaimingdownsights	0x00000000		int64			No direct match
-				0xb3634b85	Lucia	0x9752184e	kills	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32			No direct match
-				0xb3634b85	Lucia	0x9752184e	kills	0x7834603f	weaponspec_thrown_item_default	int32			No direct match
-				0xb3634b85	Lucia	0x9752184e	kills	0x7f0243fe	weaponspec_pistol_fiftycal_arcade_topdown	int32			No direct match
-				0xb3634b85	Lucia	0x9752184e	kills	0xa13bcf8e	weaponspec_autorifle_special_arcade_topdown	int32			No direct match
-				0xb3634b85	Lucia	0x9752184e	kills	0xb6bbbe49	weaponspec_proximity_mine_default	int32			No direct match
-				0xb3634b85	Lucia	0x9752184e	kills	0xe33bf980	weaponspec_shotgun_assault_arcade_topdown	int32			No direct match
-				0xb3634b85	Lucia	0xa4c912f9	holdupcash	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0xa4c912f9	holdupcash	0x11ca4541	law	int32			No direct match
-				0xb3634b85	Lucia	0xa4c912f9	holdupcash	0x8059c6ef	civilian	int32			No direct match
-				0xb3634b85	Lucia	0xa4c912f9	holdupcash	0xb94fc338	criminal	int32			No direct match
-				0xb3634b85	Lucia	0xaca35019	weaponaccuracy	0x00000000		float			No direct match
-				0xb3634b85	Lucia	0xb06021eb	holdups	0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0xb2b08393	moneyownednowstash	0x00000000		int64			No direct match
-				0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32			No direct match
-				0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32			No direct match
 				0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32			No direct match
-				0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32			No direct match
-				0xb3634b85	Lucia	0xc278b779	hitspedsvehicles	0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0xc55381f8	misses	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0x27e0ea64	healthy	int64			No direct match
-				0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0x5864237f	hungry	int64			No direct match
-				0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0x87d9d8eb	tired	int64			No direct match
-				0xb3634b85	Lucia	0xcfd9cb65	timeinhealthstate	0xc277344c	unhealthy	int64			No direct match
 				0xb3634b85	Lucia	0xd00e0ce4		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0xd358a521	suicides	0x00000000		int32			No direct match
 				0xb3634b85	Lucia	0xd7c0a41d		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0xdef0d42f	overpowers	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0xdef0d42f	overpowers	0x650f93d8	stamina	int32			No direct match
-				0xb3634b85	Lucia	0xdef0d42f	overpowers	0xd94afe36	health	int32			No direct match
-				0xb3634b85	Lucia	0xdef0d42f	overpowers	0xe391e9e5	focus	int32			No direct match
-				0xb3634b85	Lucia	0xe118b47e	rank	0x3fcf821a	specialabilitymax	int32			No direct match
-				0xb3634b85	Lucia	0xe118b47e	rank	0x5370ce85	meleestaminamax	int32			No direct match
-				0xb3634b85	Lucia	0xe118b47e	rank	0x9dcaff51	healthmax	int32			No direct match
-				0xb3634b85	Lucia	0xe118b47e	rank	0xbce54899	staminamax	int32			No direct match
 				0xb3634b85	Lucia	0xe562f0fa	taskscompleted	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0xeff35cf2	carjackings	0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0xf72929bf	throws	0x00000000		int32			No direct match
-				0xb3634b85	Lucia	0xf910bc27	moneyownednowbank	0x00000000		int64			No direct match
-				0xb3634b85	Lucia	0xfac57990	moneyownednow	0x00000000		int64			No direct match
-				0xc13b3e9b	pilotpete	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x28c1baf5		u32			No direct match
-				0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x76fb5767		u32			No direct match
-				0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x8544f3fa		u32			No direct match
-				0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x28c1baf5		u32			No direct match
-				0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x76fb5767		u32			No direct match
-				0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x8544f3fa		u32			No direct match
-				0xc71dbe0e	randy	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32			No direct match
-				0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x28c1baf5		u32			No direct match
-				0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x76fb5767		u32			No direct match
-				0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x8544f3fa		u32			No direct match
-				0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x28c1baf5		u32			No direct match
-				0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x76fb5767		u32			No direct match
-				0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x8544f3fa		u32			No direct match
-				0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x28c1baf5		u32			No direct match
-				0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x76fb5767		u32			No direct match
-				0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x8544f3fa		u32			No direct match
-				0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x28c1baf5		u32			No direct match
-				0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x76fb5767		u32			No direct match
-				0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x8544f3fa		u32			No direct match
-				0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x28c1baf5		u32			No direct match
-				0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x76fb5767		u32			No direct match
-				0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x8544f3fa		u32			No direct match
-				0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x28c1baf5		u32			No direct match
-				0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x76fb5767		u32			No direct match
-				0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x8544f3fa		u32			No direct match
 				0xe6902700		0x0e3a164e		0x1a4b1e08		bool			No direct match
 				0xe6902700		0x0e3a164e		0x28c1baf5		bool			No direct match
 				0xe6902700		0x0e3a164e		0x76fb5767		bool			No direct match
@@ -1290,15 +280,3 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0xe6902700		0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
 				0xe6902700		0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
 				0xe6902700		0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
-				0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x28c1baf5		u32			No direct match
-				0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x76fb5767		u32			No direct match
-				0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x8544f3fa		u32			No direct match
-				0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x76fb5767		bool			No direct match
-				0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x1a4b1e08		u32			No direct match
-				0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x28c1baf5		u32			No direct match
-				0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x76fb5767		u32			No direct match
-				0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x8544f3fa		u32			No direct match

@@ -1869,6 +1869,7 @@ function progressComparison(data,options){
       "Completion counters":["Open totals",{area:"activities",tab:"top-fun-drones"},"game_stat"],
       "Drone venues":["Open venue",{area:"activities",tab:"top-fun-drones"},"game_stat"],
       "Drone routes":["Open route",{area:"activities",tab:"top-fun-drones"},"game_stat"],
+      "Racing history":["Open racing history",{area:"activities",tab:"racing"},"game_stat"],
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
       "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],

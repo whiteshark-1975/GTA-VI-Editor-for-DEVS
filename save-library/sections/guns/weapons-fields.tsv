@@ -95,6 +95,54 @@ weapons/explosives		Sticky Bomb	Received	0x5b5eeffe	Total	0x1f53c8ef	damagerecei
 weapons/explosives		Sticky Bomb	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0x25eae03c	weaponspec_thrown_bomb_default	int32		weapon_stat	Control
 weapons/explosives		Sticky Bomb	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x25eae03c	weaponspec_thrown_bomb_default	int32		direct	Control
 weapons/explosives		Sticky Bomb	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x25eae03c	weaponspec_thrown_bomb_default	int64		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0xb6bbbe49	weaponspec_proximity_mine_default	float	percent	weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0xb6bbbe49	weaponspec_proximity_mine_default	float		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0xb6bbbe49	weaponspec_proximity_mine_default	float		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Kills	0x5b5eeffe	Total	0x9752184e	kills	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0xb6bbbe49	weaponspec_proximity_mine_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0xb6bbbe49	weaponspec_proximity_mine_default	int64		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0xb6bbbe49	weaponspec_proximity_mine_default	u32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0xb6bbbe49	weaponspec_proximity_mine_default	u32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0xb6bbbe49	weaponspec_proximity_mine_default	u8		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0xb6bbbe49	weaponspec_proximity_mine_default	float		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0xb6bbbe49	weaponspec_proximity_mine_default	bool		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0xb6bbbe49	weaponspec_proximity_mine_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Proximity Mine	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xb6bbbe49	weaponspec_proximity_mine_default	int64		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x7834603f	weaponspec_thrown_item_default	float	percent	weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x7834603f	weaponspec_thrown_item_default	float		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x7834603f	weaponspec_thrown_item_default	float		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x7834603f	weaponspec_thrown_item_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x7834603f	weaponspec_thrown_item_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x7834603f	weaponspec_thrown_item_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x7834603f	weaponspec_thrown_item_default	int64	ms	weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x7834603f	weaponspec_thrown_item_default	int64		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x7834603f	weaponspec_thrown_item_default	u32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x7834603f	weaponspec_thrown_item_default	u32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x7834603f	weaponspec_thrown_item_default	u8		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x7834603f	weaponspec_thrown_item_default	float		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x7834603f	weaponspec_thrown_item_default	bool		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x7834603f	weaponspec_thrown_item_default	int32		weapon_stat	Control
+weapons/explosives	Throwables	Thrown item	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x7834603f	weaponspec_thrown_item_default	int64		weapon_stat	Control
 weapons/guns	Additional records	Arras Bullhead	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x9c7767fe	weaponspec_launched_speargun_default	float	percent	weapon_stat	Control
 weapons/guns	Additional records	Arras Bullhead	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x9c7767fe	weaponspec_launched_speargun_default	int32		weapon_stat	Control
 weapons/guns	Additional records	Arras Bullhead	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x9c7767fe	weaponspec_launched_speargun_default	float		weapon_stat	Control
@@ -446,6 +494,30 @@ weapons/guns	Launchers	Hillinger Boomer	Purchased count	0x5b5eeffe	Total	0x2bd43
 weapons/guns	Launchers	Hillinger Boomer	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x9a605b86	weaponspec_launched_compactgl_default	float		weapon_stat	Control
 weapons/guns	Launchers	Hillinger Boomer	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x9a605b86	weaponspec_launched_compactgl_default	int32		direct	Control
 weapons/guns	Launchers	Hillinger Boomer	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x9a605b86	weaponspec_launched_compactgl_default	int64		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x6af53031	vehicle_weaponspec_player_buzzard_default	float	percent	weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x6af53031	vehicle_weaponspec_player_buzzard_default	float		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Deaths	0x5b5eeffe	Total	0xc17af4b3	deaths	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Farthest kill · raw	0x5b5eeffe	Total	0x0583da02	furthestkill	0x6af53031	vehicle_weaponspec_player_buzzard_default	float		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Headshots	0x5b5eeffe	Total	0x52bc41fa	headshots	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Held time	0x5b5eeffe	Total	0x2bacc26b	heldduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64	ms	weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Hits	0x5b5eeffe	Total	0x151386ec	hitspeds	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Incapacitations	0x5b5eeffe	Total	0x993c7b64	incapacitations	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Jason held time	0x25350e5c	Jason	0x2bacc26b	heldduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64	ms	weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Jason kills	0x25350e5c	Jason	0x9752184e	kills	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Loadout time	0x5b5eeffe	Total	0xb1779a3c	loadoutduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64	ms	weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Lucia held time	0xb3634b85	Lucia	0x2bacc26b	heldduration	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64	ms	weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Lucia kills	0xb3634b85	Lucia	0x9752184e	kills	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Mod spending	0x5b5eeffe	Total	0x3e05e88b	spendweaponmods	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Modifications	0x5b5eeffe	Total	0xa10a1181	nummods	0x6af53031	vehicle_weaponspec_player_buzzard_default	u32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Pickups	0x5b5eeffe	Total	0xda887430	pickedup	0x6af53031	vehicle_weaponspec_player_buzzard_default	u32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Purchased count	0x5b5eeffe	Total	0x2bd4360b	numownedpurchased	0x6af53031	vehicle_weaponspec_player_buzzard_default	u8		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x6af53031	vehicle_weaponspec_player_buzzard_default	float		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Recorded possession flag	0x5b5eeffe	Total	0x77c40f64	ownednow	0x6af53031	vehicle_weaponspec_player_buzzard_default	bool		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x6af53031	vehicle_weaponspec_player_buzzard_default	int32		weapon_stat	Control
+weapons/guns	Mounted weapons	Buzzard mounted weapon	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x6af53031	vehicle_weaponspec_player_buzzard_default	int64		weapon_stat	Control
+weapons/guns	Overall	Weapons studied	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x803e392c	weapons	int32	count	studied_stat	Control
 weapons/guns	Pistols	Duke 1922	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x63701876	weaponspec_pistol_service_default	float	percent	weapon_stat	Control
 weapons/guns	Pistols	Duke 1922	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x63701876	weaponspec_pistol_service_default	int32		weapon_stat	Control
 weapons/guns	Pistols	Duke 1922	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x63701876	weaponspec_pistol_service_default	float		weapon_stat	Control

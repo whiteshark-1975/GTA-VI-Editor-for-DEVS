@@ -1,28 +1,28 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
-equipment		Binoculars	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xed8353cd	binoculars	bool	flag	game_stat	Control
 equipment		Binoculars	Time used	0x5b5eeffe	Total	0x2b5d6907	timeused	0xed8353cd	binoculars	int64	raw	game_stat	Control
-equipment		Flashlight	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x630aa491	flashlight	bool	flag	game_stat	Control
+equipment		Cut-Off Tool	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xdc8988e9	cutofftool	bool		game_stat	Control
+equipment		Cut-Off Tool	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0xdc8988e9	cutofftool	u32		game_stat	Control
+equipment		Duffel Bag	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x0a88d5d4	dufflebag	bool		game_stat	Control
+equipment		Duffel Bag	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x0a88d5d4	dufflebag	u32		game_stat	Control
+equipment		Dye Pack Jammer	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x3cf65185	dyepackjammer	bool		game_stat	Control
+equipment		Dye Pack Jammer	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x3cf65185	dyepackjammer	u32		game_stat	Control
 equipment		Flashlight	Time used	0x5b5eeffe	Total	0x2b5d6907	timeused	0x630aa491	flashlight	int64	raw	game_stat	Control
-equipment		Duffel Bag	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x0a88d5d4	dufflebag	bool	flag	game_stat	Control
-equipment		Duffel Bag	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x0a88d5d4	dufflebag	u32	count	game_stat	Control
-equipment		Headphones	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xbcc9a791	headphones	bool	flag	game_stat	Control
 equipment		Headphones	Time used	0x5b5eeffe	Total	0x2b5d6907	timeused	0xbcc9a791	headphones	int64	raw	game_stat	Control
-equipment		Pry Bar	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xa5c98b7c	prybar	bool	flag	game_stat	Control
-equipment		Pry Bar	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0xa5c98b7c	prybar	u32	count	game_stat	Control
-equipment		Masks	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x7505ef42	masks	bool	flag	game_stat	Control
-equipment		Masks	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x7505ef42	masks	u32	count	game_stat	Control
-equipment		Metal Detector	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x76c371f5	metaldetector	bool	flag	game_stat	Control
-equipment		Metal Detector	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x76c371f5	metaldetector	u32	count	game_stat	Control
-equipment		Slim Jim	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xc2fd74e5	slimjim	bool	flag	game_stat	Control
-equipment		Slim Jim	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0xc2fd74e5	slimjim	u32	count	game_stat	Control
-equipment		Snap Gun	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x4b758969	snapgun	bool	flag	game_stat	Control
-equipment		Snap Gun	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x4b758969	snapgun	u32	count	game_stat	Control
-equipment		Cut-Off Tool	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xdc8988e9	cutofftool	bool	flag	game_stat	Control
-equipment		Cut-Off Tool	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0xdc8988e9	cutofftool	u32	count	game_stat	Control
-equipment		Key Cloner	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x4fad81f3	keycloner	bool	flag	game_stat	Control
-equipment		Key Cloner	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x4fad81f3	keycloner	u32	count	game_stat	Control
-equipment		Dye Pack Jammer	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x3cf65185	dyepackjammer	bool	flag	game_stat	Control
-equipment		Dye Pack Jammer	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x3cf65185	dyepackjammer	u32	count	game_stat	Control
-equipment		Body armor	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x72e6ef74	armor	u32	count	game_stat	Control
-equipment		Unique equipment	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x486453f9	uniqueequipment	u32	count	game_stat	Control
+equipment		Key Cloner	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x4fad81f3	keycloner	bool		game_stat	Control
+equipment		Key Cloner	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x4fad81f3	keycloner	u32		game_stat	Control
+equipment		Metal Detector	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x76c371f5	metaldetector	u32		game_stat	Control
+equipment		Pry Bar	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xa5c98b7c	prybar	bool		game_stat	Control
+equipment		Pry Bar	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0xa5c98b7c	prybar	u32		game_stat	Control
+equipment		Slim Jim	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0xc2fd74e5	slimjim	bool		game_stat	Control
+equipment		Slim Jim	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0xc2fd74e5	slimjim	u32		game_stat	Control
+equipment		Snap Gun	Acquired	0x5b5eeffe	Total	0xe3d3278c	acquired	0x4b758969	snapgun	bool		game_stat	Control
+equipment		Snap Gun	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x4b758969	snapgun	u32		game_stat	Control
+equipment		Unique equipment	Times used	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x486453f9	uniqueequipment	u32		game_stat	Control
 equipment		Unique equipment acquired	Stored count	0x5b5eeffe	Total	0x03708456	uniqueequipmentacquired	0x00000000		u8	count	game_stat	Control
+equipment | stats/all-stats		Binoculars	Acquired | Total	0x5b5eeffe	Total	0xe3d3278c	acquired	0xed8353cd	binoculars	bool	flag	game_stat | direct	Control
+equipment | stats/all-stats		Body armor | Armor equipped	Times used | Total	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x72e6ef74	armor	u32	count	game_stat | direct	Control
+equipment | stats/all-stats		Flashlight	Acquired | Total	0x5b5eeffe	Total	0xe3d3278c	acquired	0x630aa491	flashlight	bool	flag	game_stat | direct	Control
+equipment | stats/all-stats		Headphones	Acquired | Total	0x5b5eeffe	Total	0xe3d3278c	acquired	0xbcc9a791	headphones	bool	flag	game_stat | direct	Control
+equipment | stats/all-stats		Masks	Acquired | Total	0x5b5eeffe	Total	0xe3d3278c	acquired	0x7505ef42	masks	bool	flag	game_stat | direct	Control
+equipment | stats/all-stats		Masks | Masks equipped	Times used | Total	0x5b5eeffe	Total	0x17ae107f	numtimesused	0x7505ef42	masks	u32	count	game_stat | direct	Control
+equipment | stats/all-stats		Metal Detector | Metal detector	Acquired | Total	0x5b5eeffe	Total	0xe3d3278c	acquired	0x76c371f5	metaldetector	bool	flag	game_stat | direct	Control

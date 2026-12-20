@@ -121,6 +121,10 @@ stats/combat	Ammunition	Shots · Vehicle homing ammo	Total	0x5b5eeffe	Total	0xba
 stats/combat	Ammunition	Shots · Vehicle rockets	Total	0x5b5eeffe	Total	0xbac2b791	shots	0xa1e86d1b	ammo_launched_vehicle_rocket	int32		combat_stat	Control
 stats/combat	Combat methods	Headshots · Drive-by as driver	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x4b7a3f97	vehdb	int32		combat_stat	Control
 stats/combat	Combat methods	Headshots · Drive-by as passenger	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0xf16fb009	passvehdb	int32		combat_stat	Control
+stats/combat	Combat methods	Hits on characters and vehicles · Drive-by as driver	Total	0x5b5eeffe	Total	0xc278b779	hitspedsvehicles	0x4b7a3f97	vehdb	int32		combat_stat	Control
+stats/combat	Combat methods	Hits on characters and vehicles · Drive-by as passenger	Total	0x5b5eeffe	Total	0xc278b779	hitspedsvehicles	0xf16fb009	passvehdb	int32		combat_stat	Control
+stats/combat	Combat methods	Hits on characters · Drive-by as driver	Total	0x5b5eeffe	Total	0x151386ec	hitspeds	0x4b7a3f97	vehdb	int32		combat_stat	Control
+stats/combat	Combat methods	Hits on characters · Drive-by as passenger	Total	0x5b5eeffe	Total	0x151386ec	hitspeds	0xf16fb009	passvehdb	int32		combat_stat	Control
 stats/combat	Combat methods	Hits · Chest	Total	0x5b5eeffe	Total	0xbcb81c29	hits	0x4951a688	chest	u32		combat_stat	Control
 stats/combat	Combat methods	Hits · Drive-by as driver	Total	0x5b5eeffe	Total	0xbcb81c29	hits	0x4b7a3f97	vehdb	int32		combat_stat	Control
 stats/combat	Combat methods	Hits · Drive-by as passenger	Total	0x5b5eeffe	Total	0xbcb81c29	hits	0xf16fb009	passvehdb	int32		combat_stat	Control
@@ -178,9 +182,6 @@ stats/combat	Combat methods	Kills · Close range	Total	0x5b5eeffe	Total	0x975218
 stats/combat	Combat methods	Kills · Combat Focus	Jason	0x25350e5c	Jason	0x9752184e	kills	0x16e8faec	combatfocus	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Combat Focus	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x16e8faec	combatfocus	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Combat Focus	Total	0x5b5eeffe	Total	0x9752184e	kills	0x16e8faec	combatfocus	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Drive-by	Jason	0x25350e5c	Jason	0x9752184e	kills	0x0c4f83fa	driveby	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Drive-by	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x0c4f83fa	driveby	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Drive-by	Total	0x5b5eeffe	Total	0x9752184e	kills	0x0c4f83fa	driveby	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Drive-by as driver	Total	0x5b5eeffe	Total	0x9752184e	kills	0x4b7a3f97	vehdb	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Drive-by as passenger	Total	0x5b5eeffe	Total	0x9752184e	kills	0xf16fb009	passvehdb	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Dual wield	Jason	0x25350e5c	Jason	0x9752184e	kills	0x2f61de50	dualwield	int32		combat_stat	Control
@@ -225,9 +226,6 @@ stats/combat	Combat methods	Kills · Mounted target	Total	0x5b5eeffe	Total	0x975
 stats/combat	Combat methods	Kills · One shot	Jason	0x25350e5c	Jason	0x9752184e	kills	0x7cfb6740	oneshot	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · One shot	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x7cfb6740	oneshot	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · One shot	Total	0x5b5eeffe	Total	0x9752184e	kills	0x7cfb6740	oneshot	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Run over	Jason	0x25350e5c	Jason	0x9752184e	kills	0x21fe96e9	runover	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Run over	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x21fe96e9	runover	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Run over	Total	0x5b5eeffe	Total	0x9752184e	kills	0x21fe96e9	runover	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Shooting	Jason	0x25350e5c	Jason	0x9752184e	kills	0xa661aee3	shooting	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Shooting	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0xa661aee3	shooting	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Shooting	Total	0x5b5eeffe	Total	0x9752184e	kills	0xa661aee3	shooting	int32		combat_stat	Control
@@ -255,9 +253,6 @@ stats/combat	Combat methods	Kills · Unaware target	Total	0x5b5eeffe	Total	0x975
 stats/combat	Combat methods	Kills · Unique weapon	Jason	0x25350e5c	Jason	0x9752184e	kills	0x4475d2fb	uniqueweapon	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Unique weapon	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x4475d2fb	uniqueweapon	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Unique weapon	Total	0x5b5eeffe	Total	0x9752184e	kills	0x4475d2fb	uniqueweapon	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Vehicle weapon	Jason	0x25350e5c	Jason	0x9752184e	kills	0x1ce5644c	vehicleweapon	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Vehicle weapon	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x1ce5644c	vehicleweapon	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · Vehicle weapon	Total	0x5b5eeffe	Total	0x9752184e	kills	0x1ce5644c	vehicleweapon	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · While drunk	Jason	0x25350e5c	Jason	0x9752184e	kills	0x6fba6f0c	whiledrunk	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · While drunk	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x6fba6f0c	whiledrunk	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · While drunk	Total	0x5b5eeffe	Total	0x9752184e	kills	0x6fba6f0c	whiledrunk	int32		combat_stat	Control
@@ -273,9 +268,6 @@ stats/combat	Combat methods	Kills · With a recently picked-up weapon	Total	0x5b
 stats/combat	Combat methods	Kills · With a scope	Jason	0x25350e5c	Jason	0x9752184e	kills	0x4b0cea17	withscope	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · With a scope	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x4b0cea17	withscope	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · With a scope	Total	0x5b5eeffe	Total	0x9752184e	kills	0x4b0cea17	withscope	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · With weapons	Jason	0x25350e5c	Jason	0x9752184e	kills	0x812c088e	armed	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · With weapons	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x812c088e	armed	int32		combat_stat	Control
-stats/combat	Combat methods	Kills · With weapons	Total	0x5b5eeffe	Total	0x9752184e	kills	0x812c088e	armed	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Without taking damage	Jason	0x25350e5c	Jason	0x9752184e	kills	0xda4c5b88	nodamagereceived	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Without taking damage	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0xda4c5b88	nodamagereceived	int32		combat_stat	Control
 stats/combat	Combat methods	Kills · Without taking damage	Total	0x5b5eeffe	Total	0x9752184e	kills	0xda4c5b88	nodamagereceived	int32		combat_stat	Control
@@ -337,6 +329,23 @@ stats/combat	Combat methods	Shots · In cover	Total	0x5b5eeffe	Total	0xbac2b791	
 stats/combat	Combat methods	Shots · Stealth	Jason	0x25350e5c	Jason	0xbac2b791	shots	0x74a0bcb7	stealth	int32		combat_stat	Control
 stats/combat	Combat methods	Shots · Stealth	Lucia	0xb3634b85	Lucia	0xbac2b791	shots	0x74a0bcb7	stealth	int32		combat_stat	Control
 stats/combat	Combat methods	Shots · Stealth	Total	0x5b5eeffe	Total	0xbac2b791	shots	0x74a0bcb7	stealth	int32		combat_stat	Control
+stats/combat	Combat methods	Tires shot out · Overall	Total	0x5b5eeffe	Total	0xa2038445	tirespoppedbygunshot	0x00000000		int32		combat_stat	Control
+stats/combat	Combat time	Time aiming down sights · raw · Overall	Jason	0x25350e5c	Jason	0x92ddc340	timeaimingdownsights	0x00000000		int64		combat_stat	Control
+stats/combat	Combat time	Time aiming down sights · raw · Overall	Lucia	0xb3634b85	Lucia	0x92ddc340	timeaimingdownsights	0x00000000		int64		combat_stat	Control
+stats/combat	Combat time	Time aiming down sights · raw · Overall	Total	0x5b5eeffe	Total	0x92ddc340	timeaimingdownsights	0x00000000		int64		combat_stat	Control
+stats/combat	Combat time	Time in combat · raw · Overall	Jason	0x25350e5c	Jason	0x42cf676b	timeincombat	0x00000000		int64		combat_stat	Control
+stats/combat	Combat time	Time in combat · raw · Overall	Lucia	0xb3634b85	Lucia	0x42cf676b	timeincombat	0x00000000		int64		combat_stat	Control
+stats/combat	Combat time	Time in combat · raw · Overall	Total	0x5b5eeffe	Total	0x42cf676b	timeincombat	0x00000000		int64		combat_stat	Control
+stats/combat	Damage	Damage dealt · Bleeding	Total	0x5b5eeffe	Total	0x48757301	damagedealt	0xcff2a212	bleed	float		combat_stat	Control
+stats/combat	Damage	Damage dealt · Overall	Total	0x5b5eeffe	Total	0x48757301	damagedealt	0x00000000		float		combat_stat	Control
+stats/combat	Damage	Damage dealt · Poison	Total	0x5b5eeffe	Total	0x48757301	damagedealt	0x2eabe1b1	poison	float		combat_stat	Control
+stats/combat	Damage	Damage received · Overall	Total	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x00000000		float		combat_stat	Control
+stats/combat	Damage	Farthest kill · raw · Overall	Jason	0x25350e5c	Jason	0x0583da02	furthestkill	0x00000000		float		combat_stat	Control
+stats/combat	Damage	Farthest kill · raw · Overall	Lucia	0xb3634b85	Lucia	0x0583da02	furthestkill	0x00000000		float		combat_stat	Control
+stats/combat	Damage	Farthest kill · raw · Overall	Total	0x5b5eeffe	Total	0x0583da02	furthestkill	0x00000000		float		combat_stat	Control
+stats/combat	Damage	Self-damage received · Overall	Jason	0x25350e5c	Jason	0x62f052c0	selfdamagereceived	0x00000000		float		combat_stat	Control
+stats/combat	Damage	Self-damage received · Overall	Lucia	0xb3634b85	Lucia	0x62f052c0	selfdamagereceived	0x00000000		float		combat_stat	Control
+stats/combat	Damage	Self-damage received · Overall	Total	0x5b5eeffe	Total	0x62f052c0	selfdamagereceived	0x00000000		float		combat_stat	Control
 stats/combat	Deaths	Deaths · Animals	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · Animals	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · Animals	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
@@ -360,28 +369,49 @@ stats/combat	Deaths	Deaths · Fire	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xd3
 stats/combat	Deaths	Deaths · Law enforcement	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · Law enforcement	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · Law enforcement	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Total	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x00000000		int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Total	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x00000000		int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Total	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x00000000		int32		combat_stat	Control
 stats/combat	Deaths	Deaths · Traffic	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · Traffic	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · Traffic	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · While wanted	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · While wanted	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
 stats/combat	Deaths	Deaths · While wanted	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
-stats/combat	Overview	Headshots · Overall	Jason	0x25350e5c	Jason	0x52bc41fa	headshots	0x00000000		int32		combat_stat	Control
-stats/combat	Overview	Headshots · Overall	Lucia	0xb3634b85	Lucia	0x52bc41fa	headshots	0x00000000		int32		combat_stat	Control
-stats/combat	Overview	Headshots · Overall	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Explosive damage hits · Overall	Total	0x5b5eeffe	Total	0x077da106	explosivedamagehits	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Explosive damage shots · Overall	Jason	0x25350e5c	Jason	0x6a749120	explosivedamageshots	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Explosive damage shots · Overall	Lucia	0xb3634b85	Lucia	0x6a749120	explosivedamageshots	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Explosive damage shots · Overall	Total	0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Hits on characters and vehicles · Overall	Jason	0x25350e5c	Jason	0xc278b779	hitspedsvehicles	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits on characters and vehicles · Overall	Lucia	0xb3634b85	Lucia	0xc278b779	hitspedsvehicles	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits on characters and vehicles · Overall	Total	0x5b5eeffe	Total	0xc278b779	hitspedsvehicles	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits on characters · Overall	Jason	0x25350e5c	Jason	0x151386ec	hitspeds	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits on characters · Overall	Lucia	0xb3634b85	Lucia	0x151386ec	hitspeds	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits on characters · Overall	Total	0x5b5eeffe	Total	0x151386ec	hitspeds	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits received · Overall	Jason	0x25350e5c	Jason	0x74c692bb	hitsreceived	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits received · Overall	Lucia	0xb3634b85	Lucia	0x74c692bb	hitsreceived	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Hits received · Overall	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x00000000		u32		combat_stat	Control
 stats/combat	Overview	Hits · Overall	Total	0x5b5eeffe	Total	0xbcb81c29	hits	0x00000000		u32		combat_stat	Control
-stats/combat	Overview	Kills · Overall	Jason	0x25350e5c	Jason	0x9752184e	kills	0x00000000		int32		combat_stat	Control
-stats/combat	Overview	Kills · Overall	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x00000000		int32		combat_stat	Control
-stats/combat	Overview	Kills · Overall	Total	0x5b5eeffe	Total	0x9752184e	kills	0x00000000		int32		combat_stat	Control
 stats/combat	Overview	Knockouts · Overall	Jason	0x25350e5c	Jason	0x0076aebf	knockouts	0x00000000		int32		combat_stat	Control
 stats/combat	Overview	Knockouts · Overall	Lucia	0xb3634b85	Lucia	0x0076aebf	knockouts	0x00000000		int32		combat_stat	Control
 stats/combat	Overview	Knockouts · Overall	Total	0x5b5eeffe	Total	0x0076aebf	knockouts	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Melee counters · Overall	Jason	0x25350e5c	Jason	0x8366e723	meleecounters	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Melee counters · Overall	Lucia	0xb3634b85	Lucia	0x8366e723	meleecounters	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Melee counters · Overall	Total	0x5b5eeffe	Total	0x8366e723	meleecounters	0x00000000		int32		combat_stat	Control
+stats/combat	Overview	Mission hits · Overall	Jason	0x25350e5c	Jason	0x25515669	hitsmission	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Mission hits · Overall	Lucia	0xb3634b85	Lucia	0x25515669	hitsmission	0x00000000		u32		combat_stat	Control
+stats/combat	Overview	Mission hits · Overall	Total	0x5b5eeffe	Total	0x25515669	hitsmission	0x00000000		u32		combat_stat	Control
 stats/combat	Overview	Shots · Overall	Jason	0x25350e5c	Jason	0xbac2b791	shots	0x00000000		int32		combat_stat	Control
 stats/combat	Overview	Shots · Overall	Lucia	0xb3634b85	Lucia	0xbac2b791	shots	0x00000000		int32		combat_stat	Control
 stats/combat	Overview	Shots · Overall	Total	0x5b5eeffe	Total	0xbac2b791	shots	0x00000000		int32		combat_stat	Control
+stats/combat	Streaks	Best streak · Headshots	Total	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x51109753	headshot	int32		combat_stat	Control
+stats/combat	Streaks	Best streak · Hits	Total	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x034ac965	hit	int32		combat_stat	Control
+stats/combat	Streaks	Best streak · Kills	Total	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x9752184e	kills	int32		combat_stat	Control
+stats/combat	Streaks	Best streak · Kills with the same weapon	Total	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x427538c3	sameweaponkill	int32		combat_stat	Control
+stats/combat	Streaks	Best streak · One-shot kills	Total	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x9c3548e8	oneshotkills	int32		combat_stat	Control
+stats/combat	Streaks	Best streak · Unidentified streak 1	Total	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x835ab535		int32		combat_stat	Control
+stats/combat	Streaks	Best streak · Unidentified streak 2	Total	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0xb224946f		int32		combat_stat	Control
+stats/combat	Streaks	Kill spree · Characters	Total	0x5b5eeffe	Total	0xfb3e1dae	killspree	0x34d90761	ped	int32		combat_stat	Control
+stats/combat	Streaks	Kill spree · Player	Total	0x5b5eeffe	Total	0xfb3e1dae	killspree	0x6f0783f5	player	int32		combat_stat	Control
+stats/combat	Streaks	Kill spree · Police officers	Total	0x5b5eeffe	Total	0xfb3e1dae	killspree	0xa49e591c	cop	int32		combat_stat	Control
+stats/combat	Targets	Explosive damage hits · Enemies	Total	0x5b5eeffe	Total	0x077da106	explosivedamagehits	0x6ffa9dd3	enemy	u32		combat_stat	Control
 stats/combat	Targets	Headshots · Enemies	Jason	0x25350e5c	Jason	0x52bc41fa	headshots	0x6ffa9dd3	enemy	int32		combat_stat	Control
 stats/combat	Targets	Headshots · Enemies	Lucia	0xb3634b85	Lucia	0x52bc41fa	headshots	0x6ffa9dd3	enemy	int32		combat_stat	Control
 stats/combat	Targets	Headshots · Enemies	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x6ffa9dd3	enemy	int32		combat_stat	Control
@@ -556,6 +586,14 @@ stats/combat	Targets	Knockouts · People	Total	0x5b5eeffe	Total	0x0076aebf	knock
 stats/combat	Targets	Knockouts · Police officers	Jason	0x25350e5c	Jason	0x0076aebf	knockouts	0xa49e591c	cop	int32		combat_stat	Control
 stats/combat	Targets	Knockouts · Police officers	Lucia	0xb3634b85	Lucia	0x0076aebf	knockouts	0xa49e591c	cop	int32		combat_stat	Control
 stats/combat	Targets	Knockouts · Police officers	Total	0x5b5eeffe	Total	0x0076aebf	knockouts	0xa49e591c	cop	int32		combat_stat	Control
+stats/combat	Targets	Targets set on fire · Animals	Total	0x5b5eeffe	Total	0x679f192c	litonfire	0x3a0eb4fd	animal	int32		combat_stat	Control
+stats/combat	Targets	Targets set on fire · Enemies	Total	0x5b5eeffe	Total	0x679f192c	litonfire	0x6ffa9dd3	enemy	int32		combat_stat	Control
+stats/combat	Targets	Targets set on fire · People	Total	0x5b5eeffe	Total	0x679f192c	litonfire	0x4a7f0e41	human	int32		combat_stat	Control
+stats/combat	Weapon classes	Explosive damage shots · Long arms slot	Total	0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0xbae82443	weaponslot_longarm	int32		combat_stat	Control
+stats/combat	Weapon classes	Explosive damage shots · Melee slot	Total	0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x3cd80be8	weaponslot_melee	int32		combat_stat	Control
+stats/combat	Weapon classes	Explosive damage shots · Sidearms slot	Total	0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0xf7bff307	weaponslot_shortarm	int32		combat_stat	Control
+stats/combat	Weapon classes	Explosive damage shots · Thrown weapons slot	Total	0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x7ea78d9a	weaponslot_thrown	int32		combat_stat	Control
+stats/combat	Weapon classes	Explosive damage shots · Unarmed slot	Total	0x5b5eeffe	Total	0x6a749120	explosivedamageshots	0x372c1581	weaponslot_unarmed	int32		combat_stat	Control
 stats/combat	Weapon classes	Headshots · Heavy weapons	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0xa27a4f9f	group_heavy	int32		combat_stat	Control
 stats/combat	Weapon classes	Headshots · Launchers	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x992827f7	group_launcher	int32		combat_stat	Control
 stats/combat	Weapon classes	Headshots · Long arms slot	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0xbae82443	weaponslot_longarm	int32		combat_stat	Control
@@ -573,6 +611,18 @@ stats/combat	Weapon classes	Headshots · Submachine guns	Total	0x5b5eeffe	Total	
 stats/combat	Weapon classes	Headshots · Thrown weapons	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x5c4c5883	group_thrown	int32		combat_stat	Control
 stats/combat	Weapon classes	Headshots · Thrown weapons slot	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x7ea78d9a	weaponslot_thrown	int32		combat_stat	Control
 stats/combat	Weapon classes	Headshots · Unarmed slot	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x372c1581	weaponslot_unarmed	int32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Heavy weapons	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xa27a4f9f	group_heavy	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Launchers	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x992827f7	group_launcher	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Melee weapons	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xd49321d4	group_melee	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Pistols	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x18d5fa97	group_pistol	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Revolvers	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xbe5b8969	group_revolver	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Rifles	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x39d5c192	group_rifle	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Shotguns	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x33431399	group_shotgun	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Sniper rifles	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xb7bbd827	group_sniper	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Sports gear	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xdce4bb7d	group_sports	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Stun guns	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x29268262	group_stungun	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Submachine guns	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0xc6e9a5c5	group_smg	u32		combat_stat	Control
+stats/combat	Weapon classes	Hits received · Thrown weapons	Total	0x5b5eeffe	Total	0x74c692bb	hitsreceived	0x5c4c5883	group_thrown	u32		combat_stat	Control
 stats/combat	Weapon classes	Hits · Long arms slot	Total	0x5b5eeffe	Total	0xbcb81c29	hits	0xbae82443	weaponslot_longarm	int32		combat_stat	Control
 stats/combat	Weapon classes	Hits · Melee slot	Total	0x5b5eeffe	Total	0xbcb81c29	hits	0x3cd80be8	weaponslot_melee	int32		combat_stat	Control
 stats/combat	Weapon classes	Hits · Sidearms slot	Total	0x5b5eeffe	Total	0xbcb81c29	hits	0xf7bff307	weaponslot_shortarm	int32		combat_stat	Control
@@ -612,3 +662,35 @@ stats/combat	Weapon classes	Shots · Submachine guns	Total	0x5b5eeffe	Total	0xba
 stats/combat	Weapon classes	Shots · Thrown weapons	Total	0x5b5eeffe	Total	0xbac2b791	shots	0x5c4c5883	group_thrown	int32		combat_stat	Control
 stats/combat	Weapon classes	Shots · Thrown weapons slot	Total	0x5b5eeffe	Total	0xbac2b791	shots	0x7ea78d9a	weaponslot_thrown	int32		combat_stat	Control
 stats/combat	Weapon classes	Shots · Unarmed slot	Total	0x5b5eeffe	Total	0xbac2b791	shots	0x372c1581	weaponslot_unarmed	int32		combat_stat	Control
+stats/combat	Weapon totals	Kits collected · Weapons	Total	0x5b5eeffe	Total	0x9afe26cc	kitscollected	0xe68a4a98	weapon	u8		combat_stat	Control
+stats/combat	Weapon totals	Modifications · Weapons	Total	0x5b5eeffe	Total	0xa10a1181	nummods	0xe68a4a98	weapon	int32		combat_stat	Control
+stats/combat	Weapon totals	Purchases · Long arms slot	Total	0x5b5eeffe	Total	0x05a6c39d	purchased	0xbae82443	weaponslot_longarm	u8		combat_stat	Control
+stats/combat	Weapon totals	Purchases · Melee slot	Total	0x5b5eeffe	Total	0x05a6c39d	purchased	0x3cd80be8	weaponslot_melee	u8		combat_stat	Control
+stats/combat	Weapon totals	Purchases · Sidearms slot	Total	0x5b5eeffe	Total	0x05a6c39d	purchased	0xf7bff307	weaponslot_shortarm	u8		combat_stat	Control
+stats/combat	Weapon totals	Purchases · Thrown weapons slot	Total	0x5b5eeffe	Total	0x05a6c39d	purchased	0x7ea78d9a	weaponslot_thrown	u8		combat_stat	Control
+stats/combat	Weapon totals	Purchases · Unarmed slot	Total	0x5b5eeffe	Total	0x05a6c39d	purchased	0x372c1581	weaponslot_unarmed	u8		combat_stat	Control
+stats/combat	Weapon totals	Weapon accuracy · Overall	Jason	0x25350e5c	Jason	0xaca35019	weaponaccuracy	0x00000000		float		combat_stat	Control
+stats/combat	Weapon totals	Weapon accuracy · Overall	Lucia	0xb3634b85	Lucia	0xaca35019	weaponaccuracy	0x00000000		float		combat_stat	Control
+stats/combat	Weapon totals	Weapon accuracy · Overall	Total	0x5b5eeffe	Total	0xaca35019	weaponaccuracy	0x00000000		float		combat_stat	Control
+stats/combat	Weapon totals	Weapon switches · Overall	Total	0x5b5eeffe	Total	0x7023075a	weaponswitches	0x00000000		u32		combat_stat	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Drive-by | Drive-by kills	Jason	0x25350e5c	Jason	0x9752184e	kills	0x0c4f83fa	driveby	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Drive-by | Drive-by kills	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x0c4f83fa	driveby	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Drive-by | Drive-by kills	Total	0x5b5eeffe	Total	0x9752184e	kills	0x0c4f83fa	driveby	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Run over | Hit and run kills	Jason	0x25350e5c	Jason	0x9752184e	kills	0x21fe96e9	runover	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Run over | Hit and run kills	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x21fe96e9	runover	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Run over | Hit and run kills	Total	0x5b5eeffe	Total	0x9752184e	kills	0x21fe96e9	runover	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Vehicle weapon | Weaponized vehicle kills	Jason	0x25350e5c	Jason	0x9752184e	kills	0x1ce5644c	vehicleweapon	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Vehicle weapon | Weaponized vehicle kills	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x1ce5644c	vehicleweapon	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · Vehicle weapon | Weaponized vehicle kills	Total	0x5b5eeffe	Total	0x9752184e	kills	0x1ce5644c	vehicleweapon	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · With weapons | Weapon kills	Jason	0x25350e5c	Jason	0x9752184e	kills	0x812c088e	armed	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · With weapons | Weapon kills	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x812c088e	armed	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Combat methods	Kills · With weapons | Weapon kills	Total	0x5b5eeffe	Total	0x9752184e	kills	0x812c088e	armed	int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Deaths	Deaths · Total | Deaths	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Deaths	Deaths · Total | Deaths	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Deaths	Deaths · Total | Deaths	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Overview	Headshots · Overall | Headshots	Jason	0x25350e5c	Jason	0x52bc41fa	headshots	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Overview	Headshots · Overall | Headshots	Lucia	0xb3634b85	Lucia	0x52bc41fa	headshots	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Overview	Headshots · Overall | Headshots	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Overview	Kills · Overall | Kills, all kinds	Jason	0x25350e5c	Jason	0x9752184e	kills	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Overview	Kills · Overall | Kills, all kinds	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Overview	Kills · Overall | Kills, all kinds	Total	0x5b5eeffe	Total	0x9752184e	kills	0x00000000		int32	count	combat_stat | direct	Control

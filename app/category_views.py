@@ -569,6 +569,12 @@ RACE_SERIES = {
 
 RACE_STATS = (("Entered","racesplayed"), ("Completed","racescompleted"),
               ("Won","raceswon"), ("Lost","raceslost"), ("Cash won","cashwon"))
+RACE_HISTORY = (
+    ("Unique races completed", "uniqueracescompleted", 0),
+    ("Races won · Super", "raceswon", "super"),
+    ("Races won · Sports", "raceswon", "sports"),
+    ("Races won · Muscle", "raceswon", "muscle"),
+)
 
 
 def duplicate_stat_keys(stats):
@@ -669,6 +675,23 @@ def game_stat(fields, owner, duplicates, name, base, kind, qualifier=0):
     # A sibling can have the same value or move into this address after a rebuild.
     identity = [*key,kind,str(saved["value"])]
     return dict(fields.get(name,base,qualifier,owner,unit),gameType=kind,mode="game_stat",expected=identity)
+
+
+def _race_history(fields, duplicates):
+    controls = []
+    for label, base, qualifier in RACE_HISTORY:
+        item = game_stat(fields, featurelib.STORY, duplicates, label, base, "u32", qualifier)
+        value = item["value"]
+        if type(value) is int and 0 <= value <= featurelib.savedit.TYPE_RANGE["u32"][1]:
+            controls.append(dict(item, raceHistory=True, sourcePath=item["path"]))
+    return controls
+
+
+def race_history(editor):
+    if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) != 1:
+        return []
+    fields = StatFields(editor)
+    return _race_history(fields, duplicate_stat_keys(fields.stats))
 
 
 def standout_kit_qualifiers(presets):
@@ -796,6 +819,9 @@ def game_control(editor, path):
     fields = StatFields(editor)
     duplicates = duplicate_stat_keys(fields.stats)
     if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
+        for field in _race_history(fields, duplicates):
+            if field["path"] == path:
+                return field
         story = story_result_control(editor._save, fields, duplicates, path)
         if story:
             return story

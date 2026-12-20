@@ -1,61 +1,26 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
-stats/money-history	Contact sales	Brian Heder / Jewelry fenced	Proceeds	0x2913c629	brian	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Brian Heder / Marked bills fenced	Proceeds	0x2913c629	brian	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Brian Heder / Narcotics fenced	Proceeds	0x2913c629	brian	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Brian Heder / Vehicles fenced	Proceeds	0x2913c629	brian	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Donnie Carter / Jewelry fenced	Proceeds	0x715d2c95	donnie	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Donnie Carter / Marked bills fenced	Proceeds	0x715d2c95	donnie	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Donnie Carter / Narcotics fenced	Proceeds	0x715d2c95	donnie	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Donnie Carter / Vehicles fenced	Proceeds	0x715d2c95	donnie	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Dunk Porter / Vehicles fenced	Proceeds	0x7031448e	dunk	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Moses Watkins / Jewelry fenced	Proceeds	0x9c8cb2dc	moses	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Moses Watkins / Marked bills fenced	Proceeds	0x9c8cb2dc	moses	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Moses Watkins / Narcotics fenced	Proceeds	0x9c8cb2dc	moses	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Moses Watkins / Vehicles fenced	Proceeds	0x9c8cb2dc	moses	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Pete Wozniak / Jewelry fenced	Proceeds	0xc13b3e9b	pilotpete	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Pete Wozniak / Marked bills fenced	Proceeds	0xc13b3e9b	pilotpete	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Pete Wozniak / Narcotics fenced	Proceeds	0xc13b3e9b	pilotpete	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Pete Wozniak / Total fencing proceeds	Proceeds	0xc13b3e9b	pilotpete	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Pete Wozniak / Vehicles fenced	Proceeds	0xc13b3e9b	pilotpete	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Randy Kozlov / Jewelry fenced	Proceeds	0xc71dbe0e	randy	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Randy Kozlov / Marked bills fenced	Proceeds	0xc71dbe0e	randy	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Randy Kozlov / Narcotics fenced	Proceeds	0xc71dbe0e	randy	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Randy Kozlov / Vehicles fenced	Proceeds	0xc71dbe0e	randy	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
 stats/money-history	Contact sales	Raul / Jewelry fenced	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
 stats/money-history	Contact sales	Raul / Marked bills fenced	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
 stats/money-history	Contact sales	Raul / Narcotics fenced	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
 stats/money-history	Contact sales	Raul / Total fencing proceeds	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0x2d980212	soldfence	int64	money	linked sale	Read only
 stats/money-history	Contact sales	Raul / Vehicles fenced	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Tyrone Russo / Vehicles fenced	Proceeds	0x909572cc	tyrone	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
-stats/money-history	Contact sales	Yasmani Cabrera / Vehicles fenced	Proceeds	0x0907ba2d	yasmani	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
 stats/money-history	Earned	ATMs	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x81b00dfb	atm	int64	money	money_stat	Control
 stats/money-history	Earned	ATMs	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x81b00dfb	atm	int64	money	money_stat	Control
 stats/money-history	Earned	ATMs	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x81b00dfb	atm	int64	money	money_stat	Control
-stats/money-history	Earned	BuckMe earnings	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x3eb4e114	buckme	int64	money	money_stat	Control
-stats/money-history	Earned	BuckMe earnings	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x3eb4e114	buckme	int64	money	money_stat	Control
-stats/money-history	Earned	BuckMe earnings	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x3eb4e114	buckme	int64	money	money_stat	Control
 stats/money-history	Earned	BuckMe savings deposits	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xd0bc4475	investment	int64	money	money_stat	Control
 stats/money-history	Earned	BuckMe savings deposits	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xd0bc4475	investment	int64	money	money_stat	Control
 stats/money-history	Earned	BuckMe savings deposits	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xd0bc4475	investment	int64	money	money_stat	Control
 stats/money-history	Earned	BuckMe savings interest	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xb0acd115	interest	int64	money	money_stat	Control
 stats/money-history	Earned	BuckMe savings interest	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xb0acd115	interest	int64	money	money_stat	Control
 stats/money-history	Earned	BuckMe savings interest	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xb0acd115	interest	int64	money	money_stat	Control
-stats/money-history	Earned	Cash registers	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xf24db8b1	till	int64	money	money_stat	Control
-stats/money-history	Earned	Cash registers	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xf24db8b1	till	int64	money	money_stat	Control
-stats/money-history	Earned	Cash registers	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xf24db8b1	till	int64	money	money_stat	Control
 stats/money-history	Earned	Collectible card sales	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x09055145	soldsportscards	int64	money	linked sale	Read only
 stats/money-history	Earned	Collectible card sales	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x09055145	soldsportscards	int64	money	linked sale	Read only
 stats/money-history	Earned	Collectible card sales	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x09055145	soldsportscards	int64	money	linked sale	Read only
 stats/money-history	Earned	Collectibles sold	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xa8f1106e	soldcollectibles	int64	money	money_stat	Control
 stats/money-history	Earned	Collectibles sold	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xa8f1106e	soldcollectibles	int64	money	money_stat	Control
 stats/money-history	Earned	Collectibles sold	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xa8f1106e	soldcollectibles	int64	money	money_stat	Control
-stats/money-history	Earned	Found in the world	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xee19a961	pickups	int64	money	money_stat	Control
-stats/money-history	Earned	Found in the world	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xee19a961	pickups	int64	money	money_stat	Control
-stats/money-history	Earned	Found in the world	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xee19a961	pickups	int64	money	money_stat	Control
 stats/money-history	Earned	Jewelry fenced	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
 stats/money-history	Earned	Jewelry fenced	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
-stats/money-history	Earned	Kenton treasure sales	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x064b814a	soldkentontreasures	int64	money	linked sale	Read only
-stats/money-history	Earned	Kenton treasure sales	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x064b814a	soldkentontreasures	int64	money	linked sale	Read only
 stats/money-history	Earned	Lockboxes	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x654a929e	lockbox	int64	money	money_stat	Control
 stats/money-history	Earned	Lockboxes	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x654a929e	lockbox	int64	money	money_stat	Control
 stats/money-history	Earned	Lockboxes	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x654a929e	lockbox	int64	money	money_stat	Control
@@ -66,15 +31,6 @@ stats/money-history	Earned	Marked bills fenced	Jason	0x25350e5c	Jason	0xd5188146
 stats/money-history	Earned	Marked bills fenced	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
 stats/money-history	Earned	Narcotics fenced	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
 stats/money-history	Earned	Narcotics fenced	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
-stats/money-history	Earned	Robbery take	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xc347b104	robberies	int64	money	money_stat	Control
-stats/money-history	Earned	Robbery take	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xc347b104	robberies	int64	money	money_stat	Control
-stats/money-history	Earned	Robbery take	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xc347b104	robberies	int64	money	money_stat	Control
-stats/money-history	Earned	Safes	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xb383ef50	safe	int64	money	money_stat	Control
-stats/money-history	Earned	Safes	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xb383ef50	safe	int64	money	money_stat	Control
-stats/money-history	Earned	Safes	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xb383ef50	safe	int64	money	money_stat	Control
-stats/money-history	Earned	Task rewards	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xaf53ded1	tasks	int64	money	money_stat	Control
-stats/money-history	Earned	Task rewards	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xaf53ded1	tasks	int64	money	money_stat	Control
-stats/money-history	Earned	Task rewards	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xaf53ded1	tasks	int64	money	money_stat	Control
 stats/money-history	Earned	Total earned	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x00000000		int64	money	money_stat	Control
 stats/money-history	Earned	Total earned	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x00000000		int64	money	money_stat	Control
 stats/money-history	Earned	Total earned	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x00000000		int64	money	money_stat	Control
@@ -110,6 +66,24 @@ stats/money-history	Lost	Respawn losses	Total	0x5b5eeffe	Total	0x1ac5ed92	lifeti
 stats/money-history	Lost	Total lost	Jason	0x25350e5c	Jason	0x1ac5ed92	lifetimemoneylost	0x00000000		int64	money	money_stat	Control
 stats/money-history	Lost	Total lost	Lucia	0xb3634b85	Lucia	0x1ac5ed92	lifetimemoneylost	0x00000000		int64	money	money_stat	Control
 stats/money-history	Lost	Total lost	Total	0x5b5eeffe	Total	0x1ac5ed92	lifetimemoneylost	0x00000000		int64	money	money_stat	Control
+stats/money-history	Purchase counts	Dances	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0x2ca8deb4	dances	u32		money_stat	Control
+stats/money-history	Purchase counts	Dances	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x2ca8deb4	dances	u32		money_stat	Control
+stats/money-history	Purchase counts	Dances	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x2ca8deb4	dances	u32		money_stat	Control
+stats/money-history	Purchase counts	RydeMe trips	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0x57c2e5f7	rydeme	u32		money_stat	Control
+stats/money-history	Purchase counts	RydeMe trips	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x57c2e5f7	rydeme	u32		money_stat	Control
+stats/money-history	Purchase counts	RydeMe trips	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x57c2e5f7	rydeme	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle recharges	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0xb6bbefd4	vehiclerecharge	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle recharges	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xb6bbefd4	vehiclerecharge	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle recharges	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xb6bbefd4	vehiclerecharge	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle recoveries	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0xda9f6448	vehiclerecover	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle recoveries	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xda9f6448	vehiclerecover	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle recoveries	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xda9f6448	vehiclerecover	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle refuels	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0xf29e8ad2	vehiclerefuel	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle refuels	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xf29e8ad2	vehiclerefuel	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle refuels	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xf29e8ad2	vehiclerefuel	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle registrations	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle registrations	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32		money_stat	Control
+stats/money-history	Purchase counts	Vehicle registrations	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32		money_stat	Control
 stats/money-history	Spent	Activities	Jason	0x25350e5c	Jason	0xf5f071e8	lifetimemoneyspent	0x7a51a424	activities	int64	money	money_stat	Control
 stats/money-history	Spent	Activities	Lucia	0xb3634b85	Lucia	0xf5f071e8	lifetimemoneyspent	0x7a51a424	activities	int64	money	money_stat	Control
 stats/money-history	Spent	Activities	Total	0x5b5eeffe	Total	0xf5f071e8	lifetimemoneyspent	0x7a51a424	activities	int64	money	money_stat	Control
@@ -245,3 +219,30 @@ stats/money-history	Spent	Weapons	Total	0x5b5eeffe	Total	0xf5f071e8	lifetimemone
 stats/money-history	Spent	Zombix	Jason	0x25350e5c	Jason	0xf5f071e8	lifetimemoneyspent	0x12e74b83	zombix	int64	money	money_stat	Control
 stats/money-history	Spent	Zombix	Lucia	0xb3634b85	Lucia	0xf5f071e8	lifetimemoneyspent	0x12e74b83	zombix	int64	money	money_stat	Control
 stats/money-history	Spent	Zombix	Total	0x5b5eeffe	Total	0xf5f071e8	lifetimemoneyspent	0x12e74b83	zombix	int64	money	money_stat	Control
+stats/money-history | stats/all-stats	Earned	BuckMe earnings | Earned through BuckMe	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x3eb4e114	buckme	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	BuckMe earnings | Earned through BuckMe	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x3eb4e114	buckme	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	BuckMe earnings | Earned through BuckMe	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x3eb4e114	buckme	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Cash registers | Taken from tills	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xf24db8b1	till	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Cash registers | Taken from tills	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xf24db8b1	till	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Cash registers | Taken from tills	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xf24db8b1	till	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Found in the world | Picked up	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xee19a961	pickups	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Found in the world | Picked up	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xee19a961	pickups	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Found in the world | Picked up	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xee19a961	pickups	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Robbery take | Earned from robberies	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xc347b104	robberies	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Robbery take | Earned from robberies	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xc347b104	robberies	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Robbery take | Earned from robberies	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xc347b104	robberies	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Safes | Taken from safes	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xb383ef50	safe	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Safes | Taken from safes	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xb383ef50	safe	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Safes | Taken from safes	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xb383ef50	safe	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Task rewards | Earned from tasks	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0xaf53ded1	tasks	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Task rewards | Earned from tasks	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0xaf53ded1	tasks	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Earned	Task rewards | Earned from tasks	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0xaf53ded1	tasks	int64	money	money_stat | direct	Control
+stats/money-history | stats/all-stats	Purchase counts	Vehicle rentals | Vehicles rented	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0x2c71251f	rentals	u32	count	money_stat | direct	Control
+stats/money-history | stats/all-stats	Purchase counts	Vehicle rentals | Vehicles rented	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x2c71251f	rentals	u32	count	money_stat | direct	Control
+stats/money-history | stats/all-stats	Purchase counts	Vehicle rentals | Vehicles rented	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x2c71251f	rentals	u32	count	money_stat | direct	Control
+stats/money-history | stats/travel	Purchase counts | Transport	Public transport | Transport · Purchases	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0x1a10b2a1	transport	u32		money_stat	Control
+stats/money-history | stats/travel	Purchase counts | Transport	Public transport | Transport · Purchases	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x1a10b2a1	transport	u32		money_stat	Control
+stats/money-history | stats/travel	Purchase counts | Transport	Public transport | Transport · Purchases	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x1a10b2a1	transport	u32		money_stat	Control
+stats/money-history | stats/travel | stats/all-stats	Purchase counts | Transport	Taxi rides | Taxis · Purchases	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0x08dcb100	taxis	u32	count	money_stat | direct	Control
+stats/money-history | stats/travel | stats/all-stats	Purchase counts | Transport	Taxi rides | Taxis · Purchases	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0x08dcb100	taxis	u32	count	money_stat | direct	Control
+stats/money-history | stats/travel | stats/all-stats	Purchase counts | Transport	Taxi rides | Taxis · Purchases	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0x08dcb100	taxis	u32	count	money_stat | direct	Control

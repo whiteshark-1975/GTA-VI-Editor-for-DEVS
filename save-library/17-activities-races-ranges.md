@@ -92,3 +92,9 @@ In Activities > Sports the following Total (story000) Stats use the same typed g
 These records are independent of per-course scores, opponent and table flags, hoop records and checklist credit. ScriptSportsActivities also contained activity IDs in both samples. No history value was established for those IDs.
 
 For an empty best result, Auto-set values stages the displayed example through the normal controls. Race Challenges uses the 13 observed Gold results (10 times in milliseconds and three point scores). Top Fun uses the observed time for that exact venue and route, Par beaten and one attempt only when attempts were zero. The 42 route examples are indexed by owner and route in droneExamples in static/app.js. The examples come from a completed SARC0001 and do not establish medal cutoffs. The player can adjust them before Apply. Existing best results and conflicting drafts are preserved.
+
+## Racing history outside venue records
+
+Four independent unsigned 32-bit Total counters are available above both Racing views when each address is unique and present. The unqualified uniqueracescompleted field has no proven denominator. The three raceswon qualifiers are super, sports and muscle. They are separate counters, never additional race events. The sample values in display order were 4, 0, 2 and 1. Do not equate any of these with the 40 venue slots, 41 individual race records or 13 Race Challenges.
+
+A manual change uses the exact owner, base, qualifier, storage and previous value. Compare opens the matching input. Editing it leaves the venue results, individual times, checklist credit and rewards unchanged.

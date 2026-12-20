@@ -1,4 +1,22 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+vehicles/aircraft	Category	Aircraft	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x436bbda1		int32	count	studied_stat	Control
+vehicles/bikes	Category	Bikes	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x8e0937f5		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Coupes	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xee17db65		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Muscle	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x797cf81e		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Off-road	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xacc5c529		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Pickups	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xc82e2dbe		int32	count	studied_stat	Control
+vehicles/cars	Car categories	SUVs	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x97f2e8d3		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Sedans	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xb34a29b2		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Sports	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x9ef3195e		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Supercars	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x37a38f02		int32	count	studied_stat	Control
+vehicles/cars	Car categories	Vans	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x5f3ef66d		int32	count	studied_stat	Control
+vehicles/cars	Overall	Vehicles studied	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x74b31be3	vehicles	int32	count	studied_stat	Control
+vehicles/service	Service categories	Emergency	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x32f90aa2		int32	count	studied_stat	Control
+vehicles/service	Service categories	Industrial	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xbd646822		int32	count	studied_stat	Control
+vehicles/service	Service categories	Military	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x0085e736		int32	count	studied_stat	Control
+vehicles/service	Service categories	Transport	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x127d7901		int32	count	studied_stat	Control
+vehicles/service	Service categories	Trucks	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xadeae663		int32	count	studied_stat	Control
+vehicles/service	Service categories	Utility	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x7fe14bbb		int32	count	studied_stat	Control
 vehicles/standouts	All Terrain	Black Moth Kamacho	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x13bbf564		bool		kit_collected	Control
 vehicles/standouts	All Terrain	Bret's Rebel	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x0f51f064		bool		kit_collected	Control
 vehicles/standouts	All Terrain	Chrome Street Blazer	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x7b053f0a		bool		kit_collected	Control
@@ -193,6 +211,31 @@ vehicles/standouts	Ripped & Shredded	Emancipator Stallion	Kit collected	0x5b5eef
 vehicles/standouts	Ripped & Shredded	Martha's Vamos	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x79e2877b		bool		kit_collected	Control
 vehicles/standouts	Ripped & Shredded	Revenant Gauntlet	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x05695c09		bool		kit_collected	Control
 vehicles/standouts	Ripped & Shredded	Soaring Phoenix	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0xd50f585e		bool		kit_collected	Control
+vehicles/standouts	Standout categories	All-Terrain	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x47dedad1		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Blinged Up	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x81fcc1e8		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Chopper	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xf5edcabf		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Clout Chaser	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xf2b32a8f		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Demolition Derby	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x3ade1d7b		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Donks	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x42dc8bc3		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	DriveShaft Famous	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x5d815186		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Fine Art	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x60b399c2		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Girlypop	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xbdbba483		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Hot Rods	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x85690151		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Law & Order	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x7ae7b4c0		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Leonida Man	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x90190435		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Lowriders	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x8ace237e		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Mudder	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xcb9699fa		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Patriot	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x704b9a5f		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Pedal Power	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xd4d55ddb		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Race Bikes	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x631ba30a		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Retro	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x7db67b08		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Ripped & Shredded	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x8bd2aa53		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Stock Car	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x25d3a6c9		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Street Racer	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x7ac90154		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Swamp Style	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x2523514e		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Throwback	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x33ae71e3		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Topper	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x7030d80d		int32	count	studied_stat	Control
+vehicles/standouts	Standout categories	Ultra-Luxe	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0xea384fd4		int32	count	studied_stat	Control
 vehicles/standouts	Stock Car	Battler Picador	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0xd4e77e1f		bool		kit_collected	Control
 vehicles/standouts	Stock Car	Blue Drake Penumbra	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0xa1613b42		bool		kit_collected	Control
 vehicles/standouts	Stock Car	Burning Cypher	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x9129d639		bool		kit_collected	Control
@@ -302,3 +345,4 @@ vehicles/standouts/kit-presets	Saved preset	Vapid Speedo · VLR 01	Kit collected
 vehicles/standouts/kit-presets	Saved preset	Vapid Speedo · Van MD	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x6c8848f1		bool		kit_collected	Control
 vehicles/standouts/kit-presets	Saved preset	Vapid Speedo · Van robbery · Final Chapter	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0xe7c3b9a5		bool		kit_collected	Control
 vehicles/standouts/kit-presets	Saved preset	Vapid Stanier G2 · Tower block	Kit collected	0x5b5eeffe	Total	0xbb8d6a51	kitcollected	0x64515f9b		bool		kit_collected	Control
+vehicles/watercraft	Category	Watercraft	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x1022c6ab		int32	count	studied_stat	Control

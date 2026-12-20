@@ -1280,6 +1280,7 @@ animals/hunting		Wild Boar	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	hu
 animals/hunting		Wild Boar	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x367d1200	discoverable_name_boar_wild	int32		animal_stat	Control
 animals/hunting		Wild Boar	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0x367d1200	discoverable_name_boar_wild	u32		animal_stat	Control
 animals/hunting		Wild Boar	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x367d1200	discoverable_name_boar_wild	u32		animal_stat	Control
+animals/hunting	Overall	Base animals studied	Saved discovery counter	0x5b5eeffe	Total	0x7afe7032	studied	0x4fa68fa3		int32	count	studied_stat	Control
 animals/mammals		Alpine Goat	Attacks on player	0x5b5eeffe	Total	0xbb21d69f	attackedby	0x8daa9fe7	discoverable_name_goat_alpine	int32		animal_stat	Control
 animals/mammals		Alpine Goat	Fed	0x5b5eeffe	Total	0x6bad79f2	feed	0x8daa9fe7	discoverable_name_goat_alpine	u32		animal_stat	Control
 animals/mammals		Alpine Goat	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x8daa9fe7	discoverable_name_goat_alpine	int64	money	animal_stat	Control

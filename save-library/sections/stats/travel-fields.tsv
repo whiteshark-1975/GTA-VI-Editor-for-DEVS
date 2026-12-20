@@ -8,7 +8,6 @@ stats/travel	Activities	Combat Focus · Starts	Total	0x5b5eeffe	Total	0x8f831c79
 stats/travel	Activities	Combat Focus · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x16e8faec	combatfocus	int64	ms	travel_stat	Control
 stats/travel	Activities	Combat Focus · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x16e8faec	combatfocus	int64	ms	travel_stat	Control
 stats/travel	Activities	Combat Focus · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x16e8faec	combatfocus	int64	ms	travel_stat	Control
-stats/travel	Activities	Dancing · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x87e51030	dancing	int64	ms	travel_stat	Control
 stats/travel	Activities	Driving without a crash · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0xa415fc80	drivingnocrash	float	m	travel_stat	Control
 stats/travel	Activities	In cover · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x364af829	cover	float	m	travel_stat	Control
 stats/travel	Activities	In cover · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x364af829	cover	float	m	travel_stat	Control
@@ -16,9 +15,6 @@ stats/travel	Activities	In cover · Distance	Total	0x5b5eeffe	Total	0xd27ac355	d
 stats/travel	Activities	In cover · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x364af829	cover	int32		travel_stat	Control
 stats/travel	Activities	In cover · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x364af829	cover	int32		travel_stat	Control
 stats/travel	Activities	In cover · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x364af829	cover	int32		travel_stat	Control
-stats/travel	Activities	In cover · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat	Control
-stats/travel	Activities	In cover · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat	Control
-stats/travel	Activities	In cover · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat	Control
 stats/travel	Activities	On two wheels · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x69971caa	twowheel	float	m	travel_stat	Control
 stats/travel	Activities	Parachuting · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x5b5d91fd	parachute	float	m	travel_stat	Control
 stats/travel	Activities	Parachuting · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x5b5d91fd	parachute	float	m	travel_stat	Control
@@ -26,9 +22,6 @@ stats/travel	Activities	Parachuting · Distance	Total	0x5b5eeffe	Total	0xd27ac35
 stats/travel	Activities	Parachuting · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x5b5d91fd	parachute	int32		travel_stat	Control
 stats/travel	Activities	Parachuting · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x5b5d91fd	parachute	int32		travel_stat	Control
 stats/travel	Activities	Parachuting · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x5b5d91fd	parachute	int32		travel_stat	Control
-stats/travel	Activities	Parachuting · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x5b5d91fd	parachute	int64	ms	travel_stat	Control
-stats/travel	Activities	Parachuting · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x5b5d91fd	parachute	int64	ms	travel_stat	Control
-stats/travel	Activities	Parachuting · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x5b5d91fd	parachute	int64	ms	travel_stat	Control
 stats/travel	Activities	Running in stealth · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x1187e909	stealthrunning	float	m	travel_stat	Control
 stats/travel	Activities	Running in stealth · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x1187e909	stealthrunning	float	m	travel_stat	Control
 stats/travel	Activities	Running in stealth · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x1187e909	stealthrunning	float	m	travel_stat	Control
@@ -44,57 +37,53 @@ stats/travel	Activities	Stealth · Distance	Total	0x5b5eeffe	Total	0xd27ac355	di
 stats/travel	Activities	Stealth · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x74a0bcb7	stealth	int32		travel_stat	Control
 stats/travel	Activities	Stealth · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x74a0bcb7	stealth	int32		travel_stat	Control
 stats/travel	Activities	Stealth · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x74a0bcb7	stealth	int32		travel_stat	Control
-stats/travel	Activities	Stealth · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x74a0bcb7	stealth	int64	ms	travel_stat	Control
-stats/travel	Activities	Stealth · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x74a0bcb7	stealth	int64	ms	travel_stat	Control
-stats/travel	Activities	Stealth · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x74a0bcb7	stealth	int64	ms	travel_stat	Control
 stats/travel	Activities	Stoppie · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x06ab5e3e	stoppie	float	m	travel_stat	Control
 stats/travel	Activities	Vehicle jump · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x3b6ac10a	vehiclejump	float	m	travel_stat	Control
 stats/travel	Activities	Wheelie · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x4e3b613f	wheelie	float	m	travel_stat	Control
+stats/travel	Damage & repairs	Aircraft · Destroyed	Total	0x5b5eeffe	Total	0x5534050d	destroyed	0x4538c3b2	aircraft	int32		travel_stat	Control
+stats/travel	Damage & repairs	Aircraft · Exploded	Total	0x5b5eeffe	Total	0xaaac6cc5	exploded	0x4538c3b2	aircraft	int32		travel_stat	Control
+stats/travel	Damage & repairs	Bicycle · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x9b943939	bicycle	float		travel_stat	Control
+stats/travel	Damage & repairs	Boat · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x6910f770	boat	float		travel_stat	Control
+stats/travel	Damage & repairs	Canoe · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x578d6513	canoe	float		travel_stat	Control
+stats/travel	Damage & repairs	Car · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x69697274	car	float		travel_stat	Control
+stats/travel	Damage & repairs	Destroyed vehicles · Repaired	Total	0x5b5eeffe	Total	0xb10e5aad	destroyedvehiclesrepaired	0x00000000		int32		travel_stat	Control
+stats/travel	Damage & repairs	Helicopter · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0xd3f50e77	heli	float		travel_stat	Control
+stats/travel	Damage & repairs	Land vehicles · Destroyed	Total	0x5b5eeffe	Total	0x5534050d	destroyed	0x8b00064c	landcraft	int32		travel_stat	Control
+stats/travel	Damage & repairs	Land vehicles · Exploded	Total	0x5b5eeffe	Total	0xaaac6cc5	exploded	0x8b00064c	landcraft	int32		travel_stat	Control
+stats/travel	Damage & repairs	Motorcycle · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0xe77840dc	bike	float		travel_stat	Control
+stats/travel	Damage & repairs	Plane · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x198530f1	plane	float		travel_stat	Control
+stats/travel	Damage & repairs	Police vehicles · Destroyed	Total	0x5b5eeffe	Total	0x5534050d	destroyed	0x80b814c4	copveh	int32		travel_stat	Control
+stats/travel	Damage & repairs	Police vehicles · Exploded	Total	0x5b5eeffe	Total	0xaaac6cc5	exploded	0x80b814c4	copveh	int32		travel_stat	Control
+stats/travel	Damage & repairs	Quad bike · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x41f5c8c8	quadbike	float		travel_stat	Control
+stats/travel	Damage & repairs	Stolen vehicles · Destroyed	Total	0x5b5eeffe	Total	0xa6528e58	stolendestroyed	0x00000000		int32		travel_stat	Control
+stats/travel	Damage & repairs	Train · Total damage	Total	0x5b5eeffe	Total	0x31c0cec0	totaldamage	0x3c8e7b9d	train	float		travel_stat	Control
+stats/travel	Damage & repairs	Vehicles · Incapacitated	Total	0x5b5eeffe	Total	0xb8c33c74	vehiclesincapacitated	0x00000000		int32		travel_stat	Control
+stats/travel	Damage & repairs	Watercraft · Destroyed	Total	0x5b5eeffe	Total	0x5534050d	destroyed	0x001db47a	watercraft	int32		travel_stat	Control
+stats/travel	Damage & repairs	Watercraft · Exploded	Total	0x5b5eeffe	Total	0xaaac6cc5	exploded	0x001db47a	watercraft	int32		travel_stat	Control
 stats/travel	Movement	Jogging · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x5602b1aa	jogging	float	m	travel_stat	Control
 stats/travel	Movement	Jogging · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x5602b1aa	jogging	float	m	travel_stat	Control
 stats/travel	Movement	Jogging · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x5602b1aa	jogging	float	m	travel_stat	Control
 stats/travel	Movement	Jogging · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x5602b1aa	jogging	int32		travel_stat	Control
 stats/travel	Movement	Jogging · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x5602b1aa	jogging	int32		travel_stat	Control
 stats/travel	Movement	Jogging · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x5602b1aa	jogging	int32		travel_stat	Control
-stats/travel	Movement	Jogging · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x5602b1aa	jogging	int64	ms	travel_stat	Control
-stats/travel	Movement	Jogging · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x5602b1aa	jogging	int64	ms	travel_stat	Control
-stats/travel	Movement	Jogging · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x5602b1aa	jogging	int64	ms	travel_stat	Control
-stats/travel	Movement	On foot · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0xc357dc5a	travelledfoot	float	m	travel_stat	Control
-stats/travel	Movement	On foot · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0xc357dc5a	travelledfoot	float	m	travel_stat	Control
-stats/travel	Movement	On foot · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0xc357dc5a	travelledfoot	float	m	travel_stat	Control
-stats/travel	Movement	On foot · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0xc357dc5a	travelledfoot	int64	ms	travel_stat	Control
-stats/travel	Movement	On foot · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0xc357dc5a	travelledfoot	int64	ms	travel_stat	Control
-stats/travel	Movement	On foot · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0xc357dc5a	travelledfoot	int64	ms	travel_stat	Control
 stats/travel	Movement	Running · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x68ab84b5	running	float	m	travel_stat	Control
 stats/travel	Movement	Running · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x68ab84b5	running	float	m	travel_stat	Control
 stats/travel	Movement	Running · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x68ab84b5	running	float	m	travel_stat	Control
 stats/travel	Movement	Running · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x68ab84b5	running	int32		travel_stat	Control
 stats/travel	Movement	Running · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x68ab84b5	running	int32		travel_stat	Control
 stats/travel	Movement	Running · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x68ab84b5	running	int32		travel_stat	Control
-stats/travel	Movement	Running · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x68ab84b5	running	int64	ms	travel_stat	Control
-stats/travel	Movement	Running · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x68ab84b5	running	int64	ms	travel_stat	Control
-stats/travel	Movement	Running · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x68ab84b5	running	int64	ms	travel_stat	Control
 stats/travel	Movement	Sprinting · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0xacb511fc	sprinting	float	m	travel_stat	Control
 stats/travel	Movement	Sprinting · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0xacb511fc	sprinting	float	m	travel_stat	Control
 stats/travel	Movement	Sprinting · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0xacb511fc	sprinting	float	m	travel_stat	Control
 stats/travel	Movement	Sprinting · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0xacb511fc	sprinting	int32		travel_stat	Control
 stats/travel	Movement	Sprinting · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0xacb511fc	sprinting	int32		travel_stat	Control
 stats/travel	Movement	Sprinting · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0xacb511fc	sprinting	int32		travel_stat	Control
-stats/travel	Movement	Sprinting · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0xacb511fc	sprinting	int64	ms	travel_stat	Control
-stats/travel	Movement	Sprinting · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0xacb511fc	sprinting	int64	ms	travel_stat	Control
-stats/travel	Movement	Sprinting · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0xacb511fc	sprinting	int64	ms	travel_stat	Control
 stats/travel	Movement	Swimming · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x5da2a411	swimming	float	m	travel_stat	Control
 stats/travel	Movement	Swimming · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x5da2a411	swimming	float	m	travel_stat	Control
 stats/travel	Movement	Swimming · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x5da2a411	swimming	float	m	travel_stat	Control
 stats/travel	Movement	Swimming · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x5da2a411	swimming	int32		travel_stat	Control
 stats/travel	Movement	Swimming · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x5da2a411	swimming	int32		travel_stat	Control
 stats/travel	Movement	Swimming · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x5da2a411	swimming	int32		travel_stat	Control
-stats/travel	Movement	Swimming · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x5da2a411	swimming	int64	ms	travel_stat	Control
-stats/travel	Movement	Swimming · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x5da2a411	swimming	int64	ms	travel_stat	Control
-stats/travel	Movement	Swimming · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x5da2a411	swimming	int64	ms	travel_stat	Control
-stats/travel	Movement	Travelled · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x18310f2a	travelled	float	m	travel_stat	Control
-stats/travel	Movement	Travelled · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x18310f2a	travelled	float	m	travel_stat	Control
-stats/travel	Movement	Travelled · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x18310f2a	travelled	float	m	travel_stat	Control
 stats/travel	Movement	Travelled · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x18310f2a	travelled	int64	ms	travel_stat	Control
 stats/travel	Movement	Travelled · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x18310f2a	travelled	int64	ms	travel_stat	Control
 stats/travel	Movement	Travelled · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x18310f2a	travelled	int64	ms	travel_stat	Control
@@ -104,61 +93,67 @@ stats/travel	Movement	Underwater · Distance	Total	0x5b5eeffe	Total	0xd27ac355	d
 stats/travel	Movement	Underwater · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0xa2663418	underwater	int32		travel_stat	Control
 stats/travel	Movement	Underwater · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0xa2663418	underwater	int32		travel_stat	Control
 stats/travel	Movement	Underwater · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0xa2663418	underwater	int32		travel_stat	Control
-stats/travel	Movement	Underwater · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0xa2663418	underwater	int64	ms	travel_stat	Control
-stats/travel	Movement	Underwater · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0xa2663418	underwater	int64	ms	travel_stat	Control
-stats/travel	Movement	Underwater · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0xa2663418	underwater	int64	ms	travel_stat	Control
 stats/travel	Movement	Walking · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x36efdb93	walking	float	m	travel_stat	Control
 stats/travel	Movement	Walking · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x36efdb93	walking	float	m	travel_stat	Control
 stats/travel	Movement	Walking · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x36efdb93	walking	float	m	travel_stat	Control
 stats/travel	Movement	Walking · Starts	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x36efdb93	walking	int32		travel_stat	Control
 stats/travel	Movement	Walking · Starts	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x36efdb93	walking	int32		travel_stat	Control
 stats/travel	Movement	Walking · Starts	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x36efdb93	walking	int32		travel_stat	Control
-stats/travel	Movement	Walking · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x36efdb93	walking	int64	ms	travel_stat	Control
-stats/travel	Movement	Walking · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x36efdb93	walking	int64	ms	travel_stat	Control
-stats/travel	Movement	Walking · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x36efdb93	walking	int64	ms	travel_stat	Control
 stats/travel	Transport	Aircraft · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x4538c3b2	aircraft	float	m	travel_stat	Control
 stats/travel	Transport	Aircraft · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x4538c3b2	aircraft	float	m	travel_stat	Control
 stats/travel	Transport	Aircraft · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x4538c3b2	aircraft	float	m	travel_stat	Control
 stats/travel	Transport	Aircraft · Entries	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x4538c3b2	aircraft	int32		travel_stat	Control
 stats/travel	Transport	Aircraft · Entries	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x4538c3b2	aircraft	int32		travel_stat	Control
 stats/travel	Transport	Aircraft · Entries	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x4538c3b2	aircraft	int32		travel_stat	Control
-stats/travel	Transport	Aircraft · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x4538c3b2	aircraft	int64	ms	travel_stat	Control
-stats/travel	Transport	Aircraft · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x4538c3b2	aircraft	int64	ms	travel_stat	Control
-stats/travel	Transport	Aircraft · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x4538c3b2	aircraft	int64	ms	travel_stat	Control
+stats/travel	Transport	Average speed · raw	Total	0x5b5eeffe	Total	0x1bddb906	averagespeed	0x00000000		float		travel_stat	Control
+stats/travel	Transport	Bicycle · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x9b943939	bicycle	u32		travel_stat	Control
 stats/travel	Transport	Bicycle · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x9b943939	bicycle	float	m	travel_stat	Control
 stats/travel	Transport	Bicycle · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0x9b943939	bicycle	float	m	travel_stat	Control
 stats/travel	Transport	Bicycle · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0x9b943939	bicycle	float	m	travel_stat	Control
 stats/travel	Transport	Bicycle · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0x9b943939	bicycle	float	m	travel_stat	Control
+stats/travel	Transport	Bicycle · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0x9b943939	bicycle	int64	ms	travel_stat	Control
 stats/travel	Transport	Bicycle · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0x9b943939	bicycle	float	m	travel_stat	Control
+stats/travel	Transport	Bicycle · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0x9b943939	bicycle	int64	ms	travel_stat	Control
+stats/travel	Transport	Bicycle · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x9b943939	bicycle	int32		travel_stat	Control
+stats/travel	Transport	Boat · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x6910f770	boat	u32		travel_stat	Control
 stats/travel	Transport	Boat · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x6910f770	boat	float	m	travel_stat	Control
 stats/travel	Transport	Boat · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0x6910f770	boat	float	m	travel_stat	Control
 stats/travel	Transport	Boat · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0x6910f770	boat	float	m	travel_stat	Control
 stats/travel	Transport	Boat · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0x6910f770	boat	float	m	travel_stat	Control
+stats/travel	Transport	Boat · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0x6910f770	boat	int64	ms	travel_stat	Control
 stats/travel	Transport	Boat · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0x6910f770	boat	float	m	travel_stat	Control
+stats/travel	Transport	Boat · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0x6910f770	boat	int64	ms	travel_stat	Control
+stats/travel	Transport	Boat · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x6910f770	boat	int32		travel_stat	Control
+stats/travel	Transport	Canoe · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x578d6513	canoe	u32		travel_stat	Control
 stats/travel	Transport	Canoe · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x578d6513	canoe	float	m	travel_stat	Control
 stats/travel	Transport	Canoe · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0x578d6513	canoe	float	m	travel_stat	Control
 stats/travel	Transport	Canoe · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0x578d6513	canoe	float	m	travel_stat	Control
 stats/travel	Transport	Canoe · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0x578d6513	canoe	float	m	travel_stat	Control
+stats/travel	Transport	Canoe · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0x578d6513	canoe	int64	ms	travel_stat	Control
 stats/travel	Transport	Canoe · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0x578d6513	canoe	float	m	travel_stat	Control
+stats/travel	Transport	Canoe · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0x578d6513	canoe	int64	ms	travel_stat	Control
+stats/travel	Transport	Canoe · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x578d6513	canoe	int32		travel_stat	Control
+stats/travel	Transport	Car · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x69697274	car	u32		travel_stat	Control
 stats/travel	Transport	Car · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x69697274	car	float	m	travel_stat	Control
 stats/travel	Transport	Car · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0x69697274	car	float	m	travel_stat	Control
 stats/travel	Transport	Car · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0x69697274	car	float	m	travel_stat	Control
 stats/travel	Transport	Car · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0x69697274	car	float	m	travel_stat	Control
+stats/travel	Transport	Car · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0x69697274	car	int64	ms	travel_stat	Control
 stats/travel	Transport	Car · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0x69697274	car	float	m	travel_stat	Control
+stats/travel	Transport	Car · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0x69697274	car	int64	ms	travel_stat	Control
+stats/travel	Transport	Car · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x69697274	car	int32		travel_stat	Control
+stats/travel	Transport	Helicopter · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0xd3f50e77	heli	u32		travel_stat	Control
 stats/travel	Transport	Helicopter · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0xd3f50e77	heli	float	m	travel_stat	Control
 stats/travel	Transport	Helicopter · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0xd3f50e77	heli	float	m	travel_stat	Control
 stats/travel	Transport	Helicopter · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0xd3f50e77	heli	float	m	travel_stat	Control
 stats/travel	Transport	Helicopter · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0xd3f50e77	heli	float	m	travel_stat	Control
+stats/travel	Transport	Helicopter · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0xd3f50e77	heli	int64	ms	travel_stat	Control
 stats/travel	Transport	Helicopter · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0xd3f50e77	heli	float	m	travel_stat	Control
-stats/travel	Transport	In vehicles · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x579ffac8	invehicle	float	m	travel_stat	Control
-stats/travel	Transport	In vehicles · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x579ffac8	invehicle	float	m	travel_stat	Control
-stats/travel	Transport	In vehicles · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x579ffac8	invehicle	float	m	travel_stat	Control
+stats/travel	Transport	Helicopter · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0xd3f50e77	heli	int64	ms	travel_stat	Control
+stats/travel	Transport	Helicopter · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0xd3f50e77	heli	int32		travel_stat	Control
 stats/travel	Transport	In vehicles · Entries	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x579ffac8	invehicle	int32		travel_stat	Control
 stats/travel	Transport	In vehicles · Entries	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x579ffac8	invehicle	int32		travel_stat	Control
 stats/travel	Transport	In vehicles · Entries	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x579ffac8	invehicle	int32		travel_stat	Control
-stats/travel	Transport	In vehicles · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x579ffac8	invehicle	int64	ms	travel_stat	Control
-stats/travel	Transport	In vehicles · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x579ffac8	invehicle	int64	ms	travel_stat	Control
-stats/travel	Transport	In vehicles · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x579ffac8	invehicle	int64	ms	travel_stat	Control
 stats/travel	Transport	Land vehicles · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x8b00064c	landcraft	float	m	travel_stat	Control
 stats/travel	Transport	Land vehicles · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x8b00064c	landcraft	float	m	travel_stat	Control
 stats/travel	Transport	Land vehicles · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x8b00064c	landcraft	float	m	travel_stat	Control
@@ -168,32 +163,124 @@ stats/travel	Transport	Land vehicles · Entries	Total	0x5b5eeffe	Total	0x8f831c7
 stats/travel	Transport	Land vehicles · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x8b00064c	landcraft	int64	ms	travel_stat	Control
 stats/travel	Transport	Land vehicles · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x8b00064c	landcraft	int64	ms	travel_stat	Control
 stats/travel	Transport	Land vehicles · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x8b00064c	landcraft	int64	ms	travel_stat	Control
+stats/travel	Transport	Motorcycle · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0xe77840dc	bike	u32		travel_stat	Control
 stats/travel	Transport	Motorcycle · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0xe77840dc	bike	float	m	travel_stat	Control
 stats/travel	Transport	Motorcycle · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0xe77840dc	bike	float	m	travel_stat	Control
 stats/travel	Transport	Motorcycle · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0xe77840dc	bike	float	m	travel_stat	Control
 stats/travel	Transport	Motorcycle · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0xe77840dc	bike	float	m	travel_stat	Control
+stats/travel	Transport	Motorcycle · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0xe77840dc	bike	int64	ms	travel_stat	Control
 stats/travel	Transport	Motorcycle · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0xe77840dc	bike	float	m	travel_stat	Control
+stats/travel	Transport	Motorcycle · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0xe77840dc	bike	int64	ms	travel_stat	Control
+stats/travel	Transport	Motorcycle · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0xe77840dc	bike	int32		travel_stat	Control
+stats/travel	Transport	Plane · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x198530f1	plane	u32		travel_stat	Control
 stats/travel	Transport	Plane · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x198530f1	plane	float	m	travel_stat	Control
 stats/travel	Transport	Plane · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0x198530f1	plane	float	m	travel_stat	Control
 stats/travel	Transport	Plane · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0x198530f1	plane	float	m	travel_stat	Control
 stats/travel	Transport	Plane · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0x198530f1	plane	float	m	travel_stat	Control
+stats/travel	Transport	Plane · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0x198530f1	plane	int64	ms	travel_stat	Control
 stats/travel	Transport	Plane · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0x198530f1	plane	float	m	travel_stat	Control
+stats/travel	Transport	Plane · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0x198530f1	plane	int64	ms	travel_stat	Control
+stats/travel	Transport	Plane · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x198530f1	plane	int32		travel_stat	Control
+stats/travel	Transport	Quad bike · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x41f5c8c8	quadbike	u32		travel_stat	Control
 stats/travel	Transport	Quad bike · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x41f5c8c8	quadbike	float	m	travel_stat	Control
 stats/travel	Transport	Quad bike · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0x41f5c8c8	quadbike	float	m	travel_stat	Control
 stats/travel	Transport	Quad bike · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0x41f5c8c8	quadbike	float	m	travel_stat	Control
 stats/travel	Transport	Quad bike · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0x41f5c8c8	quadbike	float	m	travel_stat	Control
+stats/travel	Transport	Quad bike · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0x41f5c8c8	quadbike	int64	ms	travel_stat	Control
 stats/travel	Transport	Quad bike · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0x41f5c8c8	quadbike	float	m	travel_stat	Control
+stats/travel	Transport	Quad bike · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0x41f5c8c8	quadbike	int64	ms	travel_stat	Control
+stats/travel	Transport	Quad bike · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x41f5c8c8	quadbike	int32		travel_stat	Control
+stats/travel	Transport	Taxi passenger · Uses	Total	0x5b5eeffe	Total	0x0213173c	numused	0xdde6d19d		u32		travel_stat	Control
+stats/travel	Transport	Top speed · raw	Total	0x5b5eeffe	Total	0xea5d9ff6	fastestspeed	0x00000000		float		travel_stat	Control
+stats/travel	Transport	Train · Crashes	Total	0x5b5eeffe	Total	0xb6cff7dd	numbercrashes	0x3c8e7b9d	train	u32		travel_stat	Control
 stats/travel	Transport	Train · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x3c8e7b9d	train	float	m	travel_stat	Control
 stats/travel	Transport	Train · Driving distance	Jason	0x25350e5c	Jason	0x2315af12	distdriving	0x3c8e7b9d	train	float	m	travel_stat	Control
 stats/travel	Transport	Train · Driving distance	Lucia	0xb3634b85	Lucia	0x2315af12	distdriving	0x3c8e7b9d	train	float	m	travel_stat	Control
 stats/travel	Transport	Train · Driving distance	Total	0x5b5eeffe	Total	0x2315af12	distdriving	0x3c8e7b9d	train	float	m	travel_stat	Control
+stats/travel	Transport	Train · Driving time	Total	0x5b5eeffe	Total	0xe0555cdd	timedriving	0x3c8e7b9d	train	int64	ms	travel_stat	Control
 stats/travel	Transport	Train · Passenger distance	Total	0x5b5eeffe	Total	0x5c287245	distpass	0x3c8e7b9d	train	float	m	travel_stat	Control
+stats/travel	Transport	Train · Passenger time	Total	0x5b5eeffe	Total	0x9a78dc10	timepass	0x3c8e7b9d	train	int64	ms	travel_stat	Control
+stats/travel	Transport	Train · Stolen	Total	0x5b5eeffe	Total	0x2ca26a52	stolenvehicletype	0x3c8e7b9d	train	int32		travel_stat	Control
+stats/travel	Transport	Vehicles · Exits	Total	0x5b5eeffe	Total	0x89230bdc	exitedvehicles	0x00000000		int32		travel_stat	Control
+stats/travel	Transport	Vehicles · Impounded	Total	0x5b5eeffe	Total	0x58418031	vehiclesimpounded	0x00000000		int32		travel_stat	Control
+stats/travel	Transport	Vehicles · Modifications	Total	0x5b5eeffe	Total	0xa10a1181	nummods	0xdd245b9c	vehicle	int32		travel_stat	Control
 stats/travel	Transport	Watercraft · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x001db47a	watercraft	float	m	travel_stat	Control
 stats/travel	Transport	Watercraft · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x001db47a	watercraft	float	m	travel_stat	Control
 stats/travel	Transport	Watercraft · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x001db47a	watercraft	float	m	travel_stat	Control
 stats/travel	Transport	Watercraft · Entries	Jason	0x25350e5c	Jason	0x8f831c79	timesentered	0x001db47a	watercraft	int32		travel_stat	Control
 stats/travel	Transport	Watercraft · Entries	Lucia	0xb3634b85	Lucia	0x8f831c79	timesentered	0x001db47a	watercraft	int32		travel_stat	Control
 stats/travel	Transport	Watercraft · Entries	Total	0x5b5eeffe	Total	0x8f831c79	timesentered	0x001db47a	watercraft	int32		travel_stat	Control
-stats/travel	Transport	Watercraft · Time	Jason	0x25350e5c	Jason	0x0f678e23	time	0x001db47a	watercraft	int64	ms	travel_stat	Control
-stats/travel	Transport	Watercraft · Time	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x001db47a	watercraft	int64	ms	travel_stat	Control
-stats/travel	Transport	Watercraft · Time	Total	0x5b5eeffe	Total	0x0f678e23	time	0x001db47a	watercraft	int64	ms	travel_stat	Control
+stats/travel	Vehicle theft	All vehicles · Carjacked time (raw)	Total	0x5b5eeffe	Total	0x60fbb0e3	timeincarjacked	0xdd245b9c	vehicle	int64		travel_stat	Control
+stats/travel	Vehicle theft	All vehicles · Combined time (raw)	Total	0x5b5eeffe	Total	0xf7ad2a83	timeinstolenorcarjacked	0xdd245b9c	vehicle	int64		travel_stat	Control
+stats/travel	Vehicle theft	All vehicles · Stolen time (raw)	Total	0x5b5eeffe	Total	0xb9fe008a	timeinstolen	0xdd245b9c	vehicle	int64		travel_stat	Control
+stats/travel	Vehicle theft	Police cars · Carjacked time (raw)	Total	0x5b5eeffe	Total	0x60fbb0e3	timeincarjacked	0x995ca3c1	copcar	int64		travel_stat	Control
+stats/travel	Vehicle theft	Police cars · Combined time (raw)	Total	0x5b5eeffe	Total	0xf7ad2a83	timeinstolenorcarjacked	0x995ca3c1	copcar	int64		travel_stat	Control
+stats/travel	Vehicle theft	Police cars · Stolen	Jason	0x25350e5c	Jason	0x18a68431	stolen	0x995ca3c1	copcar	int32		travel_stat	Control
+stats/travel	Vehicle theft	Police cars · Stolen	Lucia	0xb3634b85	Lucia	0x18a68431	stolen	0x995ca3c1	copcar	int32		travel_stat	Control
+stats/travel	Vehicle theft	Police cars · Stolen	Total	0x5b5eeffe	Total	0x18a68431	stolen	0x995ca3c1	copcar	int32		travel_stat	Control
+stats/travel	Vehicle theft	Police cars · Stolen time (raw)	Total	0x5b5eeffe	Total	0xb9fe008a	timeinstolen	0x995ca3c1	copcar	int64		travel_stat	Control
+stats/travel	Vehicle theft	Police vehicles · Carjacked time (raw)	Total	0x5b5eeffe	Total	0x60fbb0e3	timeincarjacked	0x80b814c4	copveh	int64		travel_stat	Control
+stats/travel	Vehicle theft	Police vehicles · Combined time (raw)	Total	0x5b5eeffe	Total	0xf7ad2a83	timeinstolenorcarjacked	0x80b814c4	copveh	int64		travel_stat	Control
+stats/travel	Vehicle theft	Police vehicles · Stolen	Jason	0x25350e5c	Jason	0x18a68431	stolen	0x80b814c4	copveh	int32		travel_stat	Control
+stats/travel	Vehicle theft	Police vehicles · Stolen	Lucia	0xb3634b85	Lucia	0x18a68431	stolen	0x80b814c4	copveh	int32		travel_stat	Control
+stats/travel	Vehicle theft	Police vehicles · Stolen	Total	0x5b5eeffe	Total	0x18a68431	stolen	0x80b814c4	copveh	int32		travel_stat	Control
+stats/travel	Vehicle theft	Police vehicles · Stolen time (raw)	Total	0x5b5eeffe	Total	0xb9fe008a	timeinstolen	0x80b814c4	copveh	int64		travel_stat	Control
+stats/travel	Vehicle theft	Theft method · Cloned key	Total	0x5b5eeffe	Total	0x24f4b38d	stolenvehiclesbymethod	0x6a41b3e8	clonekey	int32		travel_stat	Control
+stats/travel	Vehicle theft	Vehicles · Hotwired	Total	0x5b5eeffe	Total	0x2a038a8b	hotwired	0xdd245b9c	vehicle	u32		travel_stat	Control
+stats/travel | stats/all-stats	Activities	Dancing · Time | Time spent dancing	Total	0x5b5eeffe	Total	0x0f678e23	time	0x87e51030	dancing	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	In cover · Time | Time spent in cover	Jason	0x25350e5c	Jason	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	In cover · Time | Time spent in cover	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	In cover · Time | Time spent in cover	Total	0x5b5eeffe	Total	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	Parachuting · Time | Time spent parachuting	Jason	0x25350e5c	Jason	0x0f678e23	time	0x5b5d91fd	parachute	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	Parachuting · Time | Time spent parachuting	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x5b5d91fd	parachute	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	Parachuting · Time | Time spent parachuting	Total	0x5b5eeffe	Total	0x0f678e23	time	0x5b5d91fd	parachute	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	Stealth · Time | Time spent in stealth	Jason	0x25350e5c	Jason	0x0f678e23	time	0x74a0bcb7	stealth	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	Stealth · Time | Time spent in stealth	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x74a0bcb7	stealth	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Activities	Stealth · Time | Time spent in stealth	Total	0x5b5eeffe	Total	0x0f678e23	time	0x74a0bcb7	stealth	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Jogging · Time | Time spent jogging	Jason	0x25350e5c	Jason	0x0f678e23	time	0x5602b1aa	jogging	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Jogging · Time | Time spent jogging	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x5602b1aa	jogging	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Jogging · Time | Time spent jogging	Total	0x5b5eeffe	Total	0x0f678e23	time	0x5602b1aa	jogging	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	On foot · Distance | Distance on foot	Jason	0x25350e5c	Jason	0xd27ac355	dist	0xc357dc5a	travelledfoot	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	On foot · Distance | Distance on foot	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0xc357dc5a	travelledfoot	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	On foot · Distance | Distance on foot	Total	0x5b5eeffe	Total	0xd27ac355	dist	0xc357dc5a	travelledfoot	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	On foot · Time | Time on foot	Jason	0x25350e5c	Jason	0x0f678e23	time	0xc357dc5a	travelledfoot	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	On foot · Time | Time on foot	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0xc357dc5a	travelledfoot	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	On foot · Time | Time on foot	Total	0x5b5eeffe	Total	0x0f678e23	time	0xc357dc5a	travelledfoot	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Running · Time | Time spent running	Jason	0x25350e5c	Jason	0x0f678e23	time	0x68ab84b5	running	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Running · Time | Time spent running	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x68ab84b5	running	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Running · Time | Time spent running	Total	0x5b5eeffe	Total	0x0f678e23	time	0x68ab84b5	running	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Sprinting · Time | Time spent sprinting	Jason	0x25350e5c	Jason	0x0f678e23	time	0xacb511fc	sprinting	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Sprinting · Time | Time spent sprinting	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0xacb511fc	sprinting	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Sprinting · Time | Time spent sprinting	Total	0x5b5eeffe	Total	0x0f678e23	time	0xacb511fc	sprinting	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Swimming · Time | Time spent swimming	Jason	0x25350e5c	Jason	0x0f678e23	time	0x5da2a411	swimming	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Swimming · Time | Time spent swimming	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x5da2a411	swimming	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Swimming · Time | Time spent swimming	Total	0x5b5eeffe	Total	0x0f678e23	time	0x5da2a411	swimming	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Travelled · Distance | Distance travelled	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x18310f2a	travelled	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Travelled · Distance | Distance travelled	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x18310f2a	travelled	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Travelled · Distance | Distance travelled	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x18310f2a	travelled	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Underwater · Time | Time spent underwater	Jason	0x25350e5c	Jason	0x0f678e23	time	0xa2663418	underwater	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Underwater · Time | Time spent underwater	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0xa2663418	underwater	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Underwater · Time | Time spent underwater	Total	0x5b5eeffe	Total	0x0f678e23	time	0xa2663418	underwater	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Walking · Time | Time spent walking	Jason	0x25350e5c	Jason	0x0f678e23	time	0x36efdb93	walking	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Walking · Time | Time spent walking	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x36efdb93	walking	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Movement	Walking · Time | Time spent walking	Total	0x5b5eeffe	Total	0x0f678e23	time	0x36efdb93	walking	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	Aircraft · Time | Time spent flying	Jason	0x25350e5c	Jason	0x0f678e23	time	0x4538c3b2	aircraft	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	Aircraft · Time | Time spent flying	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x4538c3b2	aircraft	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	Aircraft · Time | Time spent flying	Total	0x5b5eeffe	Total	0x0f678e23	time	0x4538c3b2	aircraft	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	In vehicles · Distance | Distance in vehicles	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x579ffac8	invehicle	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	In vehicles · Distance | Distance in vehicles	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x579ffac8	invehicle	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	In vehicles · Distance | Distance in vehicles	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x579ffac8	invehicle	float	m | distance	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	In vehicles · Time | Time in vehicles	Jason	0x25350e5c	Jason	0x0f678e23	time	0x579ffac8	invehicle	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	In vehicles · Time | Time in vehicles	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x579ffac8	invehicle	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	In vehicles · Time | Time in vehicles	Total	0x5b5eeffe	Total	0x0f678e23	time	0x579ffac8	invehicle	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	Watercraft · Time | Time spent on boats	Jason	0x25350e5c	Jason	0x0f678e23	time	0x001db47a	watercraft	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	Watercraft · Time | Time spent on boats	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x001db47a	watercraft	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Transport	Watercraft · Time | Time spent on boats	Total	0x5b5eeffe	Total	0x0f678e23	time	0x001db47a	watercraft	int64	ms	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	All vehicles · Stolen | Vehicles stolen	Jason	0x25350e5c	Jason	0x18a68431	stolen	0xdd245b9c	vehicle	int32	count	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	All vehicles · Stolen | Vehicles stolen	Lucia	0xb3634b85	Lucia	0x18a68431	stolen	0xdd245b9c	vehicle	int32	count	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	All vehicles · Stolen | Vehicles stolen	Total	0x5b5eeffe	Total	0x18a68431	stolen	0xdd245b9c	vehicle	int32	count	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	Theft method · Slim jim | Vehicles stolen with a slim jim	Total	0x5b5eeffe	Total	0x24f4b38d	stolenvehiclesbymethod	0xc2fd74e5	slimjim	int32	count	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	Theft method · Smashed window | Vehicles stolen by breaking in	Total	0x5b5eeffe	Total	0x24f4b38d	stolenvehiclesbymethod	0x4cea18f5	smashedwindow	int32	count	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	Vehicles · Carjackings | Carjackings	Jason	0x25350e5c	Jason	0xeff35cf2	carjackings	0x00000000		u32	count	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	Vehicles · Carjackings | Carjackings	Lucia	0xb3634b85	Lucia	0xeff35cf2	carjackings	0x00000000		u32	count	travel_stat | direct	Control
+stats/travel | stats/all-stats	Vehicle theft	Vehicles · Carjackings | Carjackings	Total	0x5b5eeffe	Total	0xeff35cf2	carjackings	0x00000000		u32	count	travel_stat | direct	Control

@@ -1,0 +1,47 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+character	Capacities	Focus capacity	Jason · Points	0x25350e5c	Jason	0x87f41b44	points	0x3fcf821a	specialabilitymax	int32	count	character_link	Linked control
+character	Capacities	Focus capacity	Jason · Rank	0x25350e5c	Jason	0xe118b47e	rank	0x3fcf821a	specialabilitymax	int32	count	character_link	Linked control
+character	Capacities	Focus capacity	Lucia · Points	0xb3634b85	Lucia	0x87f41b44	points	0x3fcf821a	specialabilitymax	int32	count	character_link	Linked control
+character	Capacities	Focus capacity	Lucia · Rank	0xb3634b85	Lucia	0xe118b47e	rank	0x3fcf821a	specialabilitymax	int32	count	character_link	Linked control
+character	Capacities	Health capacity	Jason · Points	0x25350e5c	Jason	0x87f41b44	points	0x9dcaff51	healthmax	int32	count	character_link	Linked control
+character	Capacities	Health capacity	Jason · Rank	0x25350e5c	Jason	0xe118b47e	rank	0x9dcaff51	healthmax	int32	count	character_link	Linked control
+character	Capacities	Health capacity	Lucia · Points	0xb3634b85	Lucia	0x87f41b44	points	0x9dcaff51	healthmax	int32	count	character_link	Linked control
+character	Capacities	Health capacity	Lucia · Rank	0xb3634b85	Lucia	0xe118b47e	rank	0x9dcaff51	healthmax	int32	count	character_link	Linked control
+character	Capacities	Melee stamina capacity	Jason · Points	0x25350e5c	Jason	0x87f41b44	points	0x5370ce85	meleestaminamax	int32	count	character_link	Linked control
+character	Capacities	Melee stamina capacity	Jason · Rank	0x25350e5c	Jason	0xe118b47e	rank	0x5370ce85	meleestaminamax	int32	count	character_link	Linked control
+character	Capacities	Melee stamina capacity	Lucia · Points	0xb3634b85	Lucia	0x87f41b44	points	0x5370ce85	meleestaminamax	int32	count	character_link	Linked control
+character	Capacities	Melee stamina capacity	Lucia · Rank	0xb3634b85	Lucia	0xe118b47e	rank	0x5370ce85	meleestaminamax	int32	count	character_link	Linked control
+character	Capacities	Stamina capacity	Jason · Points	0x25350e5c	Jason	0x87f41b44	points	0xbce54899	staminamax	int32	count	character_link	Linked control
+character	Capacities	Stamina capacity	Jason · Rank	0x25350e5c	Jason	0xe118b47e	rank	0xbce54899	staminamax	int32	count	character_link	Linked control
+character	Capacities	Stamina capacity	Lucia · Points	0xb3634b85	Lucia	0x87f41b44	points	0xbce54899	staminamax	int32	count	character_link	Linked control
+character	Capacities	Stamina capacity	Lucia · Rank	0xb3634b85	Lucia	0xe118b47e	rank	0xbce54899	staminamax	int32	count	character_link	Linked control
+character	Training	Cardio	Jason · Level downs	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32	count	character_link	Linked control
+character	Training	Cardio	Jason · Level ups	0x25350e5c	Jason	0x6a2101ee	numlevelups	0x151fa137	cardio	int32	count	character_link	Linked control
+character	Training	Cardio	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0x151fa137	cardio	int32	count	character_link	Linked control
+character	Training	Cardio	Lucia · Level downs	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32	count	character_link	Linked control
+character	Training	Cardio	Lucia · Level ups	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x151fa137	cardio	int32	count	character_link	Linked control
+character	Training	Cardio	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0x151fa137	cardio	int32	count	character_link	Linked control
+character	Training	Focus	Jason · Level downs	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32	count	character_link	Linked control
+character	Training	Focus	Jason · Level ups	0x25350e5c	Jason	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32	count	character_link	Linked control
+character	Training	Focus	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0xe391e9e5	focus	int32	count	character_link	Linked control
+character	Training	Focus	Lucia · Level downs	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32	count	character_link	Linked control
+character	Training	Focus	Lucia · Level ups	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32	count	character_link	Linked control
+character	Training	Focus	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0xe391e9e5	focus	int32	count	character_link	Linked control
+character	Training	Strength	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0xba36579a	muscle	int32	count	character_link	Linked control
+character	Training	Strength	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0xba36579a	muscle	int32	count	character_link	Linked control
+character	Training	Weight	Jason · Level downs	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32	count	character_link	Linked control
+character	Training	Weight	Jason · Level ups	0x25350e5c	Jason	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32	count	character_link	Linked control
+character	Training	Weight	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0x9c0e774c	weight	int32	count	character_link	Linked control
+character	Training	Weight	Lucia · Level downs	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32	count	character_link	Linked control
+character	Training	Weight	Lucia · Level ups	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32	count	character_link	Linked control
+character	Training	Weight	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0x9c0e774c	weight	int32	count	character_link	Linked control
+character	Wallet	Cash on hand	Jason · Pocket cash	0x25350e5c	Jason	0x6cd9e9f2	moneyownednowpocket	0x00000000		int64	money	character_link	Linked control
+character	Wallet	Cash on hand	Lucia · Pocket cash	0xb3634b85	Lucia	0x6cd9e9f2	moneyownednowpocket	0x00000000		int64	money	character_link	Linked control
+character	Wallet	Checking counter	Jason	0x25350e5c	Jason	0xf910bc27	moneyownednowbank	0x00000000		int64	money	wallet_counter	Control
+character	Wallet	Checking counter	Lucia	0xb3634b85	Lucia	0xf910bc27	moneyownednowbank	0x00000000		int64	money	wallet_counter	Control
+character	Wallet	Combined cash counter	Jason	0x25350e5c	Jason	0xfac57990	moneyownednow	0x00000000		int64	money	wallet_counter	Control
+character	Wallet	Combined cash counter	Lucia	0xb3634b85	Lucia	0xfac57990	moneyownednow	0x00000000		int64	money	wallet_counter	Control
+character	Wallet	Savings counter	Jason	0x25350e5c	Jason	0x76ec53b8	moneyownednowsavings	0x00000000		int64	money	wallet_counter	Control
+character	Wallet	Savings counter	Lucia	0xb3634b85	Lucia	0x76ec53b8	moneyownednowsavings	0x00000000		int64	money	wallet_counter	Control
+character	Wallet	Stash counter	Jason	0x25350e5c	Jason	0xb2b08393	moneyownednowstash	0x00000000		int64	money	wallet_counter	Control
+character	Wallet	Stash counter	Lucia	0xb3634b85	Lucia	0xb2b08393	moneyownednowstash	0x00000000		int64	money	wallet_counter	Control

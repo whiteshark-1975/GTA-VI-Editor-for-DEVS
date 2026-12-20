@@ -1,4 +1,12 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+gangs	With partner	All gangs · With partner	Encounters	0xa305bf01	withpartner	0x39e665be	uniqueencounters	0x336165a1	allgangs	int32	count	gang	Control
+gangs	With partner	All gangs · With partner	Hideouts cleared	0xa305bf01	withpartner	0x66c83505	ganglocationscleared	0x336165a1	allgangs	int32	count	gang	Control
+gangs	With partner	All gangs · With partner	Hideouts discovered	0xa305bf01	withpartner	0xda2d2c14	ganglocationsdiscovered	0x336165a1	allgangs	int32	count	gang	Control
+gangs	With partner	All gangs · With partner	Key loot found	0xa305bf01	withpartner	0x76e7fda9	uniqueitemsfound	0x336165a1	allgangs	int32	count	gang	Control
+gangs	With partner	All gangs · With partner	Members killed	0xa305bf01	withpartner	0x9752184e	kills	0x336165a1	allgangs	int32	count	gang	Control
+gangs	With partner	All gangs · With partner	Operation goods stolen	0xa305bf01	withpartner	0xdc6cb343	valuestolen	0x336165a1	allgangs	int32	money	gang	Control
+gangs	With partner	All gangs · With partner	Unique hideouts hit	0xa305bf01	withpartner	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32	count	gang	Control
+gangs | cheats/screen-filter	With partner	All gangs · With partner | Pinhole	Successful hits | Gang operations with partner	0xa305bf01	withpartner	0x5ed90554	successfulhits	0x336165a1	allgangs	int32	count	gang | direct	Control
 gangs/criminal		Backroom Weed Front	Cleared	0x7fc09fac	frontcriminalbarbershopdrugs	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/criminal		Backroom Weed Front	Discovered (saved flag)	0x7fc09fac	frontcriminalbarbershopdrugs	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/criminal		Backroom Weed Front	Hits	0x7fc09fac	frontcriminalbarbershopdrugs	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
