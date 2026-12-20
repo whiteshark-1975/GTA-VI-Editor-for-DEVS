@@ -972,6 +972,7 @@ def range_flags(save):
 def history_changes(editor,left,right,before,after,issues):
     """Pair typed counters by identity. Only the working copy supplies UI paths."""
     import animal_history
+    import bottle_records
     import combat_history, consumption_records, driving_records, mission_totals, money_history, shop_records, travel_history, wanted_history, weapon_records
     def weapons(view,raw):
         fields=category_views.StatFields(view)
@@ -1079,6 +1080,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Driving stunts",lambda view,_:driving_records.stunt_rows(view)),
                          ("Weapon-slot cosmetics",lambda view,_:weapon_records.cosmetic_rows(view)),
                          ("Animal history",lambda view,_:animal_history.rows(view, include_references=False)),
+                         ("Messages in Bottles",lambda view,_:bottle_records.comparison_rows(view)),
                          ("Equipment usage",equipment),("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
         try:
             old,missing=index(left,before,reader)
@@ -1103,6 +1105,8 @@ def history_changes(editor,left,right,before,after,issues):
                     change.update(area="weapons", tab="guns")
                 elif group == "Animal history":
                     change.update(area="animals", tab="other")
+                elif group == "Messages in Bottles":
+                    change.update(area="collections", tab=bottle_records.TAB)
                 yield change
         except (ValueError,TypeError,KeyError,IndexError,OverflowError,OSError,AttributeError,fl.FeatureError):
             issues.append(group+" · named comparison unavailable")

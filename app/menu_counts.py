@@ -69,7 +69,7 @@ PAGES = {
     "vehicles": {"cars": 157, "bikes": 29, "watercraft": 28, "aircraft": 16, "service": 47, "standouts": 281},
     "weapons": {"guns": 53, "melee": 9, "explosives": 4, "variants": 130},
     "collections": {"collectible-cards": 18, "waink-locations": 5, "ahol-street-art": 112,
-                    "1010-murals": 5, "exploration": 8, "kenton-treasures": 8},
+                    "1010-murals": 5, "exploration": 8, "kenton-treasures": 8, "messages-in-bottles": 6},
     "activities": {"sports": 9, "racing": 6, "racing-challenges": 13, "shooting-ranges": 14,
                    "games": 4, "stunts": 4, "top-fun-drones": 14},
     "cheats": {"player": 10, "combat": 11, "spawn-vehicle": 21, "environment": 3, "screen-filter": 16},

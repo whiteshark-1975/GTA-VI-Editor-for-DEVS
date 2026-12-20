@@ -94,3 +94,11 @@ Gold-doubloon pickups do not write the contact count unless `contact_stats: {dou
 
 - Forget unidentified Unique scripts under `tools/edit_workspace/_forget_unidentified85.py`
 - Mag style / tattoo unlock helpers: `_unlock_mag_*.py`, `_unlock_all_styles.py`
+
+## Messages in Bottles
+
+Collections → Messages in Bottles exposes six Total owner found booleans qualified by messageinabottle01 through messageinabottle06. The separate nummessagesinabottlefound value is an unsigned byte. The reference save records six in that counter and zero true flags. This does not establish whether the pickups have disappeared in the world. [All seven field addresses](sections/collectibles/bottles-fields.tsv).
+
+Tick all six stages only the flags. Match count to ticks copies the six selections to the numeric draft. Apply changes commits the requested edits.
+
+The local bottle route uses six photographed sites in travel order. Stop 1 starts at (−1975, −4660), then (−2538, −5101), (−2835, −5472), (−2868, −5636), the wrecked boat at (−3144, −5962) and the southern island at (−3746, −5866). The map marker suffixes are 006 through 001. No one-to-one pairing with the six save flags has been proven. The atlas therefore leaves their status unknown. To verify a site, compare snapshots immediately before and after that one pickup.

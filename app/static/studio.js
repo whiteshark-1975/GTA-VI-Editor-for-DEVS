@@ -198,7 +198,10 @@ async function open(tool,options={}){
     const data=tool==="compare"?await post(tool,{id:options.id,data:options.data,snapshot}):await get(tool);
     if(generation!==seq)return;
     if(tool==="compare" && snapshot!==state.snapshot)throw Error("The working copy changed. Open Compare again.");
-    if(tool==="atlas" && options.hideout){
+    if(tool==="atlas" && options.bottleSite){
+      if(!bottleSites.some(p=>p.id===options.bottleSite))throw Error("Unknown bottle stop.");
+      options={...options,scanId:options.bottleSite,shortlist:true,fromScan:true};
+    }else if(tool==="atlas" && options.hideout){
       const matches=data.filter(p=>p.group==="Hideouts"&&p.id===options.hideout);
       if(matches.length!==1)throw Error("No unique hideout location for this save.");
       options={...options,shortlist:true};
@@ -3297,7 +3300,30 @@ const cardEvidence={
 function siteEvidence(site){
   return cardEvidence[site.confidence]||cardEvidence.unknown;
 }
+// Source route uses marker 006 for its first stop. Map order is independent of STAT order.
+const bottleSites=[
+  [6,-1975,-4660,"Northernmost stop"],[5,-2538,-5101,"X −2538"],
+  [4,-2835,-5472,"X −2835"],[3,-2868,-5636,"X −2868"],
+  [2,-3144,-5962,"Blue wrecked boat"],[1,-3746,-5866,"South island · East side of the hill"]
+].map(([n,x,y,note],i)=>({id:"bottle-site-"+n,group:"Bottle sites",area:"collections",tab:"messages-in-bottles",
+  x,y,label:"Stop "+(i+1)+" · "+note,detail:"X "+x+" / Y "+y+" · Message number unverified",done:null,
+  photo:"/atlas/photos/message-bottle-00"+n+".webp"}));
+globalThis.bottleLocations=parent=>{
+  const head=row(parent);
+  node(head,"h3","Bottle route");
+  button(head,"Map all six",()=>open("atlas",{bottles:true}),"secondary");
+  node(parent,"p","Route order is for travel. The save does not confirm which message belongs at each stop.","muted");
+  const gallery=node(parent,"div","","bottle-locations");
+  for(const site of bottleSites){
+    const cell=node(gallery,"div");
+    photoTile(cell,{label:site.label,photo:site.photo,description:site.detail});
+    node(cell,"strong",site.label);
+    button(cell,"Show on map",()=>open("atlas",{bottleSite:site.id,bottles:true}),"spot-link");
+  }
+};
 function atlas(data,tool,options){
+  if(state.domains.some(d=>d.id==="collections" && d.subnav?.some(t=>t.id==="messages-in-bottles")))
+    data=data.concat(bottleSites);
   const target=data.find(p=>p.id===(options.card||options.vehicle||options.scanId||options.hideout));
   if(options.shortlist){
     if(!target||(!options.fromCard && !options.fromScan && !options.hideout && target.done!==false))throw Error("This discovery is no longer open.");
@@ -3346,7 +3372,7 @@ function atlas(data,tool,options){
   }
   const toolbar=row(body);
   toolbar.classList.add("atlas-filters");
-  if(options.shortlist)button(toolbar,options.fromCard?"Back to cards":options.hideout?"Back to hideout":options.fromScan?"Back to scans":"Back to shortlist",()=>dialog.close());
+  if(options.shortlist)button(toolbar,options.fromCard?"Back to cards":options.hideout?"Back to hideout":options.bottles?"Back to bottles":options.fromScan?"Back to scans":"Back to shortlist",()=>dialog.close());
   const hiddenGroups=new Set(saved?.hidden||[]);
   const input=search(toolbar,"Find a place or item",filter);
   const groups=[...new Set(data.map(p=>p.group))].sort();
@@ -3906,6 +3932,10 @@ function atlas(data,tool,options){
         list.querySelector("button.selected")?.focus();
       }else reveal();
     }
+  }else if(options.bottles){
+    isolate("Bottle sites",false);
+    choose(bottleSites[0],true);
+    fit();
   }else if(options.todo && groups.includes(options.todo)){
     isolate(options.todo,true);
   }else if(saved)restoreMap();

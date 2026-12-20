@@ -1559,3 +1559,14 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 
 .equipment-tally { flex: 1 0 100%; color: #a7efdf; font-weight: 650; font-variant-numeric: tabular-nums; }
 .equipment-tally.differs { color: #ffce80; }
+
+.bottle-panel { display:grid; gap:14px; padding: 8px 0 24px; min-width:0; }
+.bottle-panel :is(h3,p) {margin:0}
+.bottle-panel output {color:var(--accent,#66e0d9);font-weight:650}
+.bottle-flags,.bottle-locations {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bottle-flags>div,.bottle-locations>div {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:#101e30;border:1px solid #2b4560;border-radius:10px;flex-wrap:wrap}
+.bottle-locations>div {align-items:start;flex-direction:column}
+.bottle-locations .item-photo {width:100%;height:auto;aspect-ratio:16/9;max-width:none;flex:none}
+.bottle-locations .item-photo img {width:100%;height:100%;object-fit:cover}
+@media(max-width:850px){.bottle-flags,.bottle-locations {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bottle-locations {grid-template-columns:1fr}}

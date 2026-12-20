@@ -2265,6 +2265,11 @@ function renderFields() {
   const records = list;
   if(state.selectedDomain==="weapons" && state.selectedSubnav==="variants" && state.awardReturn)
     globalThis.awardReturnButton?.(list);
+  if(state.selectedDomain==="collections" && state.selectedSubnav==="messages-in-bottles"){
+    renderBottlePanel(list,state.fields,state.menu||[]);
+    $(".pagination").hidden=true;
+    return;
+  }
   const groupedRows = state.fields.filter(field => field.values);
   let grouped = editGroups(list, groupedRows, hasMenu ? menu : []);
   if(state.selectedDomain==="collections" && state.selectedSubnav==="waink-locations" && grouped[0]?.scanGroup)
@@ -4348,6 +4353,67 @@ function cardFilters(list,body,fields){
   }
   $("#fieldTotal").textContent=cards.length+" cards";
   list.append(toolbar);
+}
+
+function renderBottlePanel(list,fields,menu){
+  function edit(v,name){
+    const c=renderRecordControl(v,name);
+    if(c.input)bindPendingInput(c.input,v);
+    return c.control;
+  }
+  const block=document.createElement("section");
+  block.className="bottle-panel";
+  list.append(block);
+
+  const tally=document.createElement("output");
+  const items=document.createElement("div");
+  items.className="bottle-flags";
+  const controls=[];
+  for(const f of fields){
+    const row=document.createElement("div");
+    const name=document.createElement("strong");
+    name.textContent=f.label;
+    row.append(name);
+    for(const v of f.values){
+      const widget=edit(v,f.label);
+      row.append(widget);
+      const tick=widget.querySelector("input[type=checkbox]");
+      if(tick && !tick.disabled && typeof v.value==="boolean")controls.push({tick,saved:v.value});
+    }
+    items.append(row);
+  }
+  const actions=document.createElement("div");
+  actions.className="checklist-tools";
+  for(const r of menu)for(const v of r.values)actions.append(edit(v,r.label));
+  const count=actions.querySelector("input");
+  const match=document.createElement("button");
+  match.type="button";match.className="secondary";match.textContent="Match count to ticks";
+  match.hidden=controls.length!==6 || !count || count.disabled;
+  const total=()=>controls.filter(e=>e.tick.checked).length;
+  match.onclick=()=>{
+    count.value=String(total());
+    for(const t of ["input","change"])count.dispatchEvent(new Event(t,{bubbles:true}));
+  };
+  actions.append(match);
+  const refresh=()=>{
+    tally.textContent=controls.length===6?"Selected "+total()+"/6 · Stored count "+(count?.value||"—"):fields.length+" matching messages";
+    match.disabled=!count || count.value===String(total());
+    if(!match.hidden && !match.disabled)tally.textContent+=" · Count differs";
+  };
+  block.addEventListener("change",refresh);block.addEventListener("input",refresh);
+  refresh();
+  if(controls.length===6){
+    const all=document.createElement("button");
+    all.type="button";all.className="secondary";all.textContent="Tick all six";
+    all.onclick=()=>{for(const {tick} of controls)if(!tick.checked)tick.click();};
+    actions.append(all);
+  }
+  block.append(tally,items,actions);
+  if(!fields.length){
+    const clear=document.createElement("button");
+    clear.type="button";clear.textContent="Clear filter";clear.onclick=clearRecordFilter;block.append(clear);
+  }
+  globalThis.bottleLocations?.(block);
 }
 
 function equipmentActions(list,body,fields){

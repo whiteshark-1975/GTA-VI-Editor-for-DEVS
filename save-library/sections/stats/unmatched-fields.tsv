@@ -73,14 +73,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x5e5558db	timeinwater	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x61dddef7		0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x61f97681	nummessagesinabottlefound	0x00000000		u8			No direct match
 				0x5b5eeffe	Total	0x63090322	longestsurvivedfreefall	0x00000000		float			No direct match
-				0x5b5eeffe	Total	0x66593d26	found	0x04845f87		bool			No direct match
-				0x5b5eeffe	Total	0x66593d26	found	0x61e99a44		bool			No direct match
-				0x5b5eeffe	Total	0x66593d26	found	0x74533f17		bool			No direct match
-				0x5b5eeffe	Total	0x66593d26	found	0x8370dd52		bool			No direct match
-				0x5b5eeffe	Total	0x66593d26	found	0xa506a081		bool			No direct match
-				0x5b5eeffe	Total	0x66593d26	found	0xb6c94406		bool			No direct match
 				0x5b5eeffe	Total	0x66d53921	lifetimeheatduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x685d701a	farthestdist	0x3cd8dd9f	stuntjumps	float			No direct match
 				0x5b5eeffe	Total	0x6d8621f6		0x00000000		u32			No direct match

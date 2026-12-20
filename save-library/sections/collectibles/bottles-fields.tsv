@@ -1,0 +1,8 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+collections/messages-in-bottles		Message 1	Found	0x5b5eeffe	Total	0x66593d26	found	0x04845f87		bool		game_stat	Control
+collections/messages-in-bottles		Message 2	Found	0x5b5eeffe	Total	0x66593d26	found	0xa506a081		bool		game_stat	Control
+collections/messages-in-bottles		Message 3	Found	0x5b5eeffe	Total	0x66593d26	found	0xb6c94406		bool		game_stat	Control
+collections/messages-in-bottles		Message 4	Found	0x5b5eeffe	Total	0x66593d26	found	0x61e99a44		bool		game_stat	Control
+collections/messages-in-bottles		Message 5	Found	0x5b5eeffe	Total	0x66593d26	found	0x74533f17		bool		game_stat	Control
+collections/messages-in-bottles		Message 6	Found	0x5b5eeffe	Total	0x66593d26	found	0x8370dd52		bool		game_stat	Control
+collections/messages-in-bottles		Stored count	Messages found	0x5b5eeffe	Total	0x61f97681	nummessagesinabottlefound	0x00000000		u8		game_stat	Control

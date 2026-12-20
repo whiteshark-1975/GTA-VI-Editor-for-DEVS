@@ -76,6 +76,7 @@ import guns  # noqa: E402
 import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
 import animal_history
+import bottle_records
 import driving_records  # noqa: E402
 import consumption_records
 import shop_records
@@ -246,7 +247,7 @@ DOMAINS = (
         "id": "collections",
         "title": "Collections",
         "description": "Cards, watches, collectibles, and collection tables.",
-        "sections": ("e4fcc5fa", "dbf71c51"),
+        "sections": ("e4fcc5fa", "dbf71c51", "0635cbd9"),
         "subnav": (
             {"id": "collectible-cards", "title": "Collectible Cards", "section": "e4fcc5fa"},
             {"id": "waink-locations", "title": "WAiNK Locations", "section": "e4fcc5fa"},
@@ -254,6 +255,7 @@ DOMAINS = (
             {"id": "1010-murals", "title": "1010 Murals", "section": "e4fcc5fa"},
             {"id": "exploration", "title": "Exploration", "section": "e4fcc5fa"},
             {"id": "kenton-treasures", "title": "Kenton Treasures", "section": "e4fcc5fa"},
+            {"id": bottle_records.TAB, "title": bottle_records.TITLE, "section": "0635cbd9"},
         ),
     },
     {
@@ -1769,6 +1771,8 @@ class SaveEditor:
             rows=driving_records.rows(self)
         elif domain == "vehicles" and subnav == "vinyls":
             rows = progress_fields.vinyl_rows(self._save)
+        elif domain == "collections" and subnav == bottle_records.TAB:
+            rows, bottle_menu, bottle_summary = bottle_records.page(self)
         elif definition and domain != "stats":
             rows = category_views.records(self, domain, subnav, choice)
         else:
@@ -1818,7 +1822,9 @@ class SaveEditor:
             import arcade_fields
             play_totals["Games"]["scores"]=arcade_fields.cabinet_scores(self._save)
             play_totals["Games"]["worlds"]=arcade_fields.world_fields(self._save)
-        if domain == "gangs" and not raw:
+        if domain == "collections" and subnav == bottle_records.TAB and not raw:
+            menu, summary = bottle_menu, bottle_summary
+        elif domain == "gangs" and not raw:
             menu = gang_menu
         elif domain == "robberies" and not raw:
             menu, summary = robbery_menu, robbery_summary
@@ -1828,7 +1834,8 @@ class SaveEditor:
         else:
             menu = [] if raw else menu_counts.progress(self, domain, subnav, choice, rows)
         menu_count = menu_counts.tab_size(domain, subnav, ANIMAL_PAGES) if subnav else menu_counts.TOTALS.get(domain)
-        if menu and domain not in ("gangs", "robberies", "challenges", "equipment"):
+        if (menu and domain not in ("gangs", "robberies", "challenges", "equipment")
+                and (domain, subnav) != ("collections", bottle_records.TAB)):
             menu_count = len(menu)
         elif choice or domain == "vehicles":
             menu_count = len(rows)
