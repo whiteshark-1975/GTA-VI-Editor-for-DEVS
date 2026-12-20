@@ -8,8 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Documentation
 
-- Updated the card research guide with the Run 16 totals, location confidence levels and checks for physical pickups, map markers and respawns.
-- Documented the mission and stage capture plan, including safehouse changes and the Chapter 3 rollback test. Playable rollback remains research. This update changes no save data or editor behavior.
+- Linked all 15 Run 17 stops to world records and refreshed the editor map data. Updated the card research guide with the Run 17 totals, location confidence levels and checks for physical pickups, map markers and respawns.
+- Documented the mission and stage capture plan, including safehouse changes and the Chapter 3 rollback test. Playable rollback remains research. The research notes do not change story progression.
 
 ## [Developer Preview 09](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-09) · 2026-12-20
 

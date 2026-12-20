@@ -1,10 +1,10 @@
 # 11 — Collectible cards (480 / 18 sets)
 
-## World pickup research through Run 16
+## World pickup research through Run 17
 
-The [shared world table](generated/card-world.tsv) contains 351 observed world records. Of these, 226 have both collectible and inventory IDs and 125 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+The [shared world table](generated/card-world.tsv) contains 366 observed world records. Of these, 241 have both collectible and inventory IDs and 125 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
 
-Run 17 is next. Runs 17–24 cover 117 planned stops. Run 25 revisits misses and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
+Run 18 is next. Runs 18–24 cover 102 planned stops. Run 25 revisits misses and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
 
 The goal is to suppress verified physical pickups using linked GuidData, ClearData and ExpirationData records. Rebuild references against the destination save. Check the physical pickup and map marker independently after reload, then check for respawn. The controlled Gold Badge result below does not establish that all cards or containers behave alike. Inventory edits alone leave world records unchanged.
 
@@ -177,3 +177,11 @@ Location references adapted from [GTADB](https://map.gtadb.org) under [CC BY 4.0
 - `totalprogressmade.soldsportscards`
 - `lifetimemoneyearned.soldsportscards`
 - `numcollected.sportcardsetscompleted` (`3207163f`) — set completions from real play
+
+### Run 17 · Vice City
+
+All 15 stops yielded a new named world record within 10.1 metres of its pin, a collectible change and a matching inventory gain. Jason gained nine copies and Lucia six. Total copies rose from 236 to 251 and distinct cards from 232 to 246. Charlie Spears (Standard) was a second copy, one per character. This does not establish a respawn at the same site.
+
+Kadisha (Pink) preceded Femi-Nemesis (Silver) in the save despite their route order. Match by identity, position and inventory before using timestamps. Rightwing is Right Wing in inventory. The Deep Red variants of Samuel Buono and Christian Freeman display as Red.
+
+The 17 reviewed routes contain 249 stops. Of these, 236 have a linked world pickup and 13 need review. Five were missed and eight were already collected without a confirmed standalone match. The wider pool includes five linked sites outside these route stops. Keep completed routes separate from per-site confidence.
