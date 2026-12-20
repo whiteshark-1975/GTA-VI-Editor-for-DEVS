@@ -1321,6 +1321,13 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .wardrobe .wd-piece-list .wd-piece {background:#0b1521;padding:10px;border-radius:8px;margin:0;min-width:0}
 .wd-piece strong,.wd-piece small {display:block;overflow-wrap:anywhere}
 .wd-piece small {font-size:12px;margin-top:4px}
+.wd-piece .wd-order{display:flex;align-items:center;gap:4px}
+.wd-piece .wd-order b{min-width:2ch;text-align:center;color:var(--wd);font-variant-numeric:tabular-nums}
+.wardrobe .wd-piece .wd-order button{font-size:12px;padding:7px 8px;min-width:32px}
+.wd-compose-controls>button{align-self:end;min-height:36px}
+.wd-order button:disabled{opacity:.35}
+.wd-position,.wd-piece-changes{color:var(--wd)}
+.wd-piece-changes{font-size:13px;overflow-wrap:anywhere;padding:10px;background:#0b1521;border-radius:8px}
 .wd-piece .danger-text {color:#ffd085}
 .wd-piece>span {min-width:115px}
 .wd-piece select {margin-top:5px}

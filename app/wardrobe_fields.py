@@ -215,6 +215,47 @@ def snapshot(data, who):
     return result
 
 
+def _reorder_saved_kits(data, plan, error):
+    """Use the verified outfit section writer without reconciling inventory."""
+    save = featurelib.Save(data)
+    if sum(entry[0] == outfits.SEC for entry in save.ents) != 1:
+        raise error("not_editable", "Saved outfit layout is ambiguous.")
+    if any(problems for slots in outfiteditor.check(data, plan).values() for problems in slots.values()):
+        raise error("not_editable", "This saved outfit cannot be safely reordered.")
+    text = save.text(outfits.SEC)
+    positions = outfits._layout(text)
+    writes, replacements = {}, []
+    for who, change in plan.items():
+        for key, target in change["slots"].items():
+            current = outfiteditor.export(data, who, key)
+            if (current["label"] != target["label"] or current["flag"] != target["flag"]
+                    or Counter(map(tuple, current["kits"])) != Counter(map(tuple, target["kits"]))):
+                raise error("stale_field", "Reload the saved outfit before changing its order.")
+            if current["kits"] == target["kits"]:
+                continue
+            slot, label, flag = int(key, 16), int(current["label"], 16), current["flag"]
+            first, last = positions[who][slot]
+            old_kits = [(int(piece, 16), int(state, 16)) for piece, state in current["kits"]]
+            if text[first:last] != outfits.record_text(slot, old_kits, label, flag):
+                raise error("not_editable", "The saved outfit record format could not be verified.")
+            kits = [(int(piece, 16), int(state, 16)) for piece, state in target["kits"]]
+            record = outfits.record_text(slot, kits, label, flag)
+            writes.setdefault(who, {})[slot] = record
+            replacements.append((first, last, record))
+    if not replacements:
+        return data
+
+    updated = text
+    for first, last, record in sorted(replacements, reverse=True):
+        updated = featurelib.splice(updated, first, last, record)
+    outfits._verify(text, updated, writes)
+    save.set_text(outfits.SEC, updated)
+    built = save.build()
+    if featurelib.Save(built).secs != save.secs:
+        raise error("write_failed", "The outfit order did not verify. No edits saved.")
+    return built
+
+
 def update(editor, section, path, value, expected, error):
     if section != SECTION or path != "/wardrobe/batch" or not isinstance(value, dict) or not value:
         raise error("bad_value", "Invalid wardrobe request")
@@ -226,7 +267,7 @@ def update(editor, section, path, value, expected, error):
         editor._commit(built, section, path, "Body", before, value)
         return dict(changed=True, value=value, history=editor._history[-1])
     additions, removals, plans, before, take_off = [], {}, {}, {}, {}
-    pages, wear, custom, state_only = {}, {}, {}, {}
+    pages, wear, custom, state_only, reorders = {}, {}, {}, {}, {}
     for field, target in value.items():
         parts = field.split("/")
         if len(parts) != 3 or parts[0] not in PEOPLE:
@@ -282,11 +323,12 @@ def update(editor, section, path, value, expected, error):
                 raise error("bad_value", "Choose compatible pieces and verified alternate states for this slot.")
             record = outfiteditor.export(data, who, key)
             before[field] = record["kits"]
+            only_order = Counter(map(tuple, target)) == Counter(map(tuple, record["kits"]))
             only_states = bool(changed_state) and [piece for piece, _ in target] == list(saved_states)
-            destination = state_only if only_states else custom
-            destination.setdefault(who, dict(slots={}))["slots"][key] = dict(kits=target, allowUnwritten=not only_states,
-                label=record["label"] if not slot["empty"] else f"{outfiteditor.GENERIC:08x}",
-                flag=record["flag"] if not slot["empty"] else 0)
+            destination = reorders if only_order else state_only if only_states else custom
+            destination.setdefault(who, dict(slots={}))["slots"][key] = dict(kits=target, allowUnwritten=destination is custom,
+                label=record["label"] if only_order or not slot["empty"] else f"{outfiteditor.GENERIC:08x}",
+                flag=record["flag"] if only_order or not slot["empty"] else 0)
         elif kind == "item" and key in clothes:
             row = clothes[key]
             if type(target) is not bool or row["reason"] == "Unverified" or target == row["owned"]:
@@ -337,6 +379,8 @@ def update(editor, section, path, value, expected, error):
             raise error("write_failed", "A saved piece state edit affected another save section. No edits saved.")
     if custom:
         built, _ = outfiteditor.apply(built, custom)
+    if reorders:
+        built = _reorder_saved_kits(built, reorders, error)
     after = {who: snapshot(built, who) for who in pages}
     for field, target in value.items():
         who, kind, key = field.split("/")
@@ -353,7 +397,8 @@ def update(editor, section, path, value, expected, error):
             continue
         if kind == "pieces":
             record = outfiteditor.export(built, who, key)
-            planned = (state_only if key in state_only.get(who, {}).get("slots", {}) else custom)[who]["slots"][key]
+            planned = next(plan[who]["slots"][key] for plan in (reorders, state_only, custom)
+                           if key in plan.get(who, {}).get("slots", {}))
             if any(record[k] != planned[k] for k in ("kits", "label", "flag")):
                 raise error("write_failed", "Outfit did not verify. No edits saved.")
             continue
@@ -362,5 +407,7 @@ def update(editor, section, path, value, expected, error):
         if not row or not (row["owned"] == target if kind == "item" else
                            row["empty"] if target == "clear" else row["look"] == target):
             raise error("write_failed", "Wardrobe verification failed. Check outfit conflicts or space. No edits saved.")
+    if reorders and built == data:
+        return dict(changed=False, value=value)
     editor._commit(built, section, path, "Wardrobe", before, value)
     return dict(changed=True, value=value, history=editor._history[-1])

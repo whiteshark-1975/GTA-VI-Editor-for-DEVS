@@ -6574,7 +6574,16 @@ function renderWardrobe(list) {
       item.sectionName=who;
       item.label=slot?"Outfit "+slot.number+" · "+slot.name:"Body";
       let description;
-      if(kind==="pieces")description=(original?.length||0)+" → "+value.length+" pieces · Replace outfit contents";
+      if(kind==="pieces"){
+        const saved=new Map(original),draft=new Map(value);
+        const names=ids=>ids.map(id=>pieceName(slot,id)).join(", ");
+        const added=names([...draft.keys()].filter(id=>!saved.has(id)));
+        const removed=names([...saved.keys()].filter(id=>!draft.has(id)));
+        const styled=names([...draft.keys()].filter(id=>saved.has(id)&&saved.get(id)!==draft.get(id)));
+        const ordered=original.filter(([id])=>draft.has(id));
+        const moved=value.filter(([id])=>saved.has(id)).some(([id],i)=>ordered[i]?.[0]!==id);
+        description=[added&&"Add "+added,removed&&"Remove "+removed,styled&&"Restyle "+styled,moved&&"Reorder pieces"].filter(Boolean).join(" · ");
+      }
       else if(kind==="body")description=value.restore?"Restore original look":
         (page.body?.options.find(x=>x.id===value.preset)?.name||"Body preset")+" · "+value.parts.join(", ");
       else description="Replace with "+((kind==="catalogue"?page.catalogue?.rows:page.presets)?.find(x=>x.id===value)?.name||"selected outfit");
@@ -6957,22 +6966,59 @@ function renderWardrobe(list) {
       }
       picker.options[0].textContent=picker.options.length===1?"No matching pieces":(picker.options.length-1)+" choices";
     }
-    category.onchange=()=>chooseGroup();
-    subset.onchange=search.oninput=fill;
-    chooseGroup();
+    const cache=view.pieceFilter?.who===who?view.pieceFilter:null;
+    if(cache?.slot===s.id){
+      category.value=cache.source;
+      search.value=cache.text;
+    }
+    chooseGroup(cache?.slot===s.id?cache.group:"");
+    function remember(){
+      view.pieceFilter={who,slot:s.id,source:category.value,group:subset.value,text:search.value};
+    }
+    category.onchange=()=>{chooseGroup();remember();};
+    subset.onchange=search.oninput=()=>{fill();remember();};
+    button(controls,"Clear filters",()=>{
+      category.value="Wardrobe";
+      search.value="";
+      chooseGroup();
+      remember();
+      search.focus();
+    });
     picker.onchange=()=>{
       if(!picker.value) return;
       const next=kits.slice();
       next[replace.value===""?next.length:Number(replace.value)]=JSON.parse(picker.value);
       change("pieces",s.id,next,s.kits);
     };
+    const message=state.pending.get(pendingKey(field("pieces",s.id)))?.description;
+    if(message)add(box,"p","wd-piece-changes",message).setAttribute("role","status");
     const grid=add(box,"div","wd-piece-list");
     const layers=new Map(page.layers.map(l=>[l.id,l.name]));
     kits.forEach((p,i)=>{
       const item=garments.get(p[0]),name=pieceName(s,p[0]);
       const line=add(grid,"div","wd-bar wd-piece");
+      const order=add(line,"div","wd-order");
+      add(order,"b","",String(i+1));
+      for(const delta of [-1,1]){
+        const dest=i+delta,caption=delta<0?"earlier":"later";
+        const move=button(order,delta<0?"Earlier":"Later",()=>{
+          const next=kits.slice();
+          [next[i],next[dest]]=[next[dest],next[i]];
+          change("pieces",s.id,next,s.kits);
+          const target=results.querySelectorAll(".wd-piece")[dest];
+          const again=target?.querySelector('[data-move="'+caption+'"]');
+          (again&&!again.disabled?again:target?.querySelector(".wd-order button:enabled"))?.focus({preventScroll:true});
+          target?.scrollIntoView({block:"nearest"});
+        });
+        move.dataset.move=caption;
+        move.title="Move "+name+" "+caption+" in the saved order";
+        move.setAttribute("aria-label",move.title);
+        move.disabled=dest<0 || dest>=kits.length;
+      }
       const details=add(line,"span");
       add(details,"strong",item?.luxury?"wd-gold":"",name);
+      const old=s.kits.findIndex(([id])=>id===p[0]);
+      if(old!==i)add(details,"small","wd-position",old<0?"New piece":"Saved position "+(old+1));
       const source=page.costumes.find(x=>x.id===p[0]&&x.state===p[1])?.source;
       const layer=layers.get(item?.layer)||item?.group||(source?"Costume · "+source:"Outfit piece");
       const conflict=item?.layer && kits.some(([id],j)=>j!==i && garments.get(id)?.layer===item.layer);
@@ -6996,6 +7042,7 @@ function renderWardrobe(list) {
         search.value="";
         chooseGroup(item?.group||"");
         if(picker.options.length===1)chooseGroup();
+        remember();
         search.focus();
         controls.scrollIntoView({block:"nearest"});
       }).setAttribute("aria-label","Replace "+name);

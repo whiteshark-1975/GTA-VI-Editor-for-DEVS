@@ -53,3 +53,11 @@ Run 12 compared SARC0013 in 20261219-090010 and 20261219-104403. The only change
 ## Hash ID
 
 Many tattoo award hashes are labeled `tattoo_award_collectible_*` / Unknown — queue for identification like Unique pool.
+
+## Changing the order of a saved outfit
+
+Under Wardrobe → Saved outfits → Edit pieces, use Earlier or Later to move a garment together with its style. The position badge shows its place in the proposed order. Saved position lets you compare the two lists. The pending summary names added, removed and restyled pieces. Search and category filters stay with the selected character and slot until cleared.
+
+For a pure reorder, the existing pairs must match exactly as a multiset and the owner, slot, label and flag must still agree. Validate the existing outfit and proposed list, rewrite only the selected outfit record and verify the section after rebuilding. Do not reconcile missing clothing ownership during reordering. A reorder combined with new or substituted garments uses the replacement path and can add missing items.
+
+The list order is verified in exported data. A different visual stacking order in the game is unconfirmed.
