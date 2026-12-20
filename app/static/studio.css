@@ -1420,3 +1420,16 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .partner-summary-grid .record-control{position:relative}
 .partner-summary-grid input:has(+.currency){padding-left:22px}
 .partner-summary-grid .currency{position:absolute;left:8px;bottom:10px}
+
+.robbery-flags{padding:10px 0;display:grid;gap:8px}
+.robbery-flags>div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.robbery-flags button{padding:6px 9px;font-size:12px}
+.robbery-flags button[aria-pressed=true]{border-color:#47dfd6;color:#70fff7;background:#153743}
+.robbery-flags small{color:#bacbdd;line-height:1.55}
+#fieldList .robbery-table tbody tr[hidden]{display:none!important}
+#fieldList .robbery-table td.flag-column{background:#1b3d504a}
+
+.robbery-table .saved-location{display:inline-block;font-size:11px;line-height:1.55;border-radius:4px;padding:1px 5px;background:#1f3042;color:#bfd0de;margin-top:3px}
+.robbery-table .saved-location[data-flag=true]{color:#98ebc3;background:#123630}
+.robbery-table .saved-location[data-flag=false]{color:#ffd4a2;background:#372822}
+.robbery-flags output{font-size:12px;color:var(--accent)}

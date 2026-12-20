@@ -2380,6 +2380,69 @@ function renderFields() {
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
 }
 
+function hasSavedLocationFlag(row){
+  return row.hasLocationFlag===undefined?!row.description?.includes("No location flag"):row.hasLocationFlag===true;
+}
+function robberyLocationFilters(list,body,fields,columns){
+  const flags=["Fully hit","Hit","Register","Safe","Vault"].filter(k=>columns.includes(k));
+  if(!flags.length)return;
+  const panel=document.createElement("section");
+  panel.className="robbery-flags";
+  panel.setAttribute("aria-label","Saved location flags");
+  const tabs=document.createElement("div"),filters=document.createElement("div");
+  const note=document.createElement("small");
+  const rows=Array.from(body.rows);
+  const values=key=>fields.map(r=>{
+    const v=r.values.find(i=>i.label===key);
+    return hasSavedLocationFlag(r) && typeof v?.value==="boolean"?v.value:null;
+  });
+  const button=(area,label,fn)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="secondary";b.textContent=label;
+    b.onclick=()=>{for(const t of area.children)t.setAttribute("aria-pressed",String(t===b));fn();};
+    area.append(b);return b;
+  };
+  for(const key of flags){
+    const data=values(key);
+    const saved=data.filter(x=>x===true).length;
+    const unset=data.filter(x=>x===false).length;
+    const unknown=data.length-saved-unset;
+    button(tabs,key+" · "+(saved+unset?saved+"/"+(saved+unset):"—"),()=>{
+      filters.replaceChildren();
+      const column=columns.indexOf(key);
+      for(const row of rows)for(const cell of row.cells)cell.classList.toggle("flag-column",cell.cellIndex===column);
+      function filter(title,predicate){
+        return button(filters,title,()=>rows.forEach((row,i)=>row.hidden=!predicate(data[i])));
+      }
+      filter("All · "+data.length,()=>true).click();
+      if(unset)filter("Unchecked · "+unset,x=>x===false);
+      if(saved)filter("Checked · "+saved,x=>x===true);
+      if(unknown)filter("No record · "+unknown,x=>x===null);
+      note.textContent=(saved+unset?key+" · "+saved+" checked in "+(saved+unset)+" saved records.":"No saved "+key+" flags for this list.")+
+        (unknown&&saved+unset?" "+unknown+" without a verified flag.":"")+" Filters update on Apply.";
+      if(fields.some(r=>r.hasLocationFlag===false&&r.values.some(v=>v.label===key&&typeof v.value==="boolean")))
+        note.textContent+=" Tick a box marked Can add to create the record.";
+      if(!state.query){
+        const counter=state.menu?.[0]?.values.find(v=>v.label.startsWith("Locations fully hit / "));
+        const total=Number(counter?.label.split("/ ")[1]);
+        if(total>fields.length)note.textContent+=" The game lists "+total+" locations. "+fields.length+" are in this list.";
+      }
+    });
+  }
+  const draft=document.createElement("output");
+  const count=()=>{
+    const changed=fields.filter(r=>r.values.some(v=>v.path&&state.pending.has(pendingKey(v)))).length;
+    draft.textContent=changed?"Locations with pending edits · "+changed:"";
+    draft.hidden=!changed;
+  };
+  body.addEventListener("input",count);
+  body.addEventListener("change",count);
+  count();
+  panel.append(tabs,filters,note,draft);
+  tabs.firstChild.click();
+  list.append(panel);
+}
+
 function renderRobberyDetails(list,groups,history){
   let matched=0;
   const disclosure=(parent,title,cls)=>{
@@ -2393,6 +2456,9 @@ function renderRobberyDetails(list,groups,history){
   };
   const active=group=>group.rows.some(row=>row.values.some(field=>state.pending.has(pendingKey(field)) ||
     (state.reviewTarget?.mode==="robbery" && state.reviewTarget.path===field.path)));
+  const query=state.query.trim().toLowerCase();
+  const matchesGroup=group=>!!query && [group.label, ...group.rows.flatMap(row=>[row.label,...row.values.map(v=>v.label)])]
+    .some(text=>text?.toLowerCase().includes(query));
   const category=groups.find(group=>group.id==="category");
   if(history.length){
     const details=disclosure(list,"All robberies · Hold-ups, cash and county counts","robbery-history");
@@ -2415,13 +2481,13 @@ function renderRobberyDetails(list,groups,history){
   }
   if(category){
     const details=disclosure(list,"Robbery details","robbery-details");
-    details.open=active(category);
+    details.open=active(category)||matchesGroup(category);
     renderGroupedTable(details,category.rows,"Target");
   }
   const others=groups.filter(group=>group.id!=="category");
   if(others.length){
     const details=disclosure(list,"Other saved robbery categories","robbery-other-details");
-    details.open=state.openOtherRobberies || others.some(active);
+    details.open=state.openOtherRobberies || others.some(active)||others.some(matchesGroup);
     if(state.openOtherRobberies){
       state.openOtherRobberies=false;
       details.firstElementChild.focus();
@@ -2436,7 +2502,7 @@ function renderRobberyDetails(list,groups,history){
       details.append(heading);
       for(const group of others.filter(group=>group.scope===scope)){
         const table=disclosure(details,group.label,"robbery-secondary-category");
-        table.open=active(group);
+        table.open=active(group)||matchesGroup(group);
         renderGroupedTable(table,group.rows,"Target");
       }
     }
@@ -2453,7 +2519,7 @@ function renderRobberyDetails(list,groups,history){
     };
     list.append(other);
   }
-  return matched;
+  return matched+groups.filter(matchesGroup).length;
 }
 
 function renderShootingCounters(list,rows){
@@ -4085,6 +4151,15 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         caption.append(action);
       }
     }
+    if(state.selectedDomain==="robberies" && firstColumn==="Location"){
+      const fullFlag=field.values.find(v=>v.label==="Fully hit");
+      const saved=hasSavedLocationFlag(field)?fullFlag?.value:null;
+      const stamp=document.createElement("small");
+      stamp.className="saved-location";
+      stamp.dataset.flag=String(saved);
+      stamp.textContent=saved===true?"Saved · Fully hit":saved===false?"Saved · Not fully hit":!fullFlag?"Counters only":typeof fullFlag.value==="boolean"?"No saved flag · Can add":"No verified flag";
+      caption.append(stamp);
+    }
     if(stunts && field.mappedStunt===false){
       const badge=document.createElement("small");
       badge.textContent="Not on map";
@@ -4415,6 +4490,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   if(visual)table.className+=" visual-records";
   if(equipmentItems)equipmentActions(list,body,fields);
   if(fields.length && fields.every(f=>f.cardKey))cardFilters(list,body,fields);
+  if(state.selectedDomain==="robberies" && firstColumn==="Location")robberyLocationFilters(list,body,fields,columns);
   globalThis.recordChecklist?.(list,table,body,fields,primary);
   globalThis.unlockActions?.(list,unlocks);
   table.append(body);

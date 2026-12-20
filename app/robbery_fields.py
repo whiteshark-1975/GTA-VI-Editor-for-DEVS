@@ -103,6 +103,8 @@ def counter_type(base):
 
 
 def verified_counter(stats, repeated, base, qualifier):
+    if stats is None:
+        return None
     row = stats.row(base, qualifier)
     if not row or (fl.h(base), fl.h(qualifier), fl.h("story000")) in repeated:
         return None
@@ -135,6 +137,8 @@ def detail_counters(tab, group):
         yield "Robberies", (("robbed", "Total robbed"),)
     if group in STORE_DETAILS or group in COMBINED_DETAILS:
         yield "Stolen value", (("robbedcashvalue", "Total robbed"),)
+    if group in STORE_DETAILS or group in COMBINED_DETAILS or (tab == "atm" and group == "category"):
+        yield "Fully hit locations", ((r.FULLYHIT, "Saved counter"),)
 
 
 def detail_target(tab, group, base):
@@ -298,17 +302,37 @@ def _update_history(editor, save, path, record, who, value, expected, error):
     return {"changed": True, "value": new, "history": editor._history[-1]}
 
 
+def robbery_stats(save):
+    """Read Stats only when its physical section is unique."""
+    if sum(entry[0] == fl.STATS for entry in save.ents) == 1:
+        return fl.Stats(save.text(fl.STATS))
+    return None
+
+
+def location_flags(save):
+    """Only trust flags from one well-formed Discovery section."""
+    if sum(entry[0] == r.SEC_DISC for entry in save.ents) == 1:
+        try:
+            return r._flagstate(save.text(r.SEC_DISC))
+        except (fl.money.SaveError, ValueError, TypeError, KeyError, IndexError):
+            pass
+    return None
+
+
 def review_counts(raw, stats):
     """Keep the verified stats, saved location flags, and story rows independent."""
     flags = None
     try:
         save = fl.Save(raw)
-        if sum(entry[0] == r.SEC_DISC for entry in save.ents) == 1:
-            _, _, flags = r._flagstate(save.text(r.SEC_DISC))
+        location_data = location_flags(save)
+        if location_data is not None:
+            flags = location_data[2]
+        if sum(entry[0] == fl.STATS for entry in save.ents) != 1:
+            stats = None
     except (fl.money.SaveError, ValueError, TypeError, KeyError, IndexError):
-        pass
+        stats = None
 
-    repeated = category_views.duplicate_stat_keys(stats)
+    repeated = category_views.duplicate_stat_keys(stats) if stats is not None else set()
     counts = {}
     for tab, (label, total) in PAGES.items():
         qual = qualifier(tab)
@@ -331,12 +355,13 @@ def review_counts(raw, stats):
 def fields(save, tab):
     """Build the UI and the write allowlist from the same save."""
     title, total = PAGES[tab]
-    stats = fl.Stats(save.text(fl.STATS))
-    repeated = category_views.duplicate_stat_keys(stats)
+    stats = robbery_stats(save)
+    repeated = category_views.duplicate_stat_keys(stats) if stats is not None else set()
     def amount(base, key):
         return verified_counter(stats, repeated, base, key)
     qual = qualifier(tab)
-    _, _, flags = r._flagstate(save.text(r.SEC_DISC))
+    location_data = location_flags(save)
+    flags = location_data[2] if location_data is not None else None
     targets = {}
 
     def cell(key, label, value, target, unit=""):
@@ -353,9 +378,9 @@ def fields(save, tab):
     menu = [dict(label="Counters", description=title, values=[
         cell(str(base), label, amount(base, qual), (base, qual), "money" if base == "robbedcashvalue" else "")
         for base, label in counters(tab)])]
-    root = fl.payload(stats.txt, fl.STATS)
     details = []
-    if sum(entry[0] == fl.STATS for entry in save.ents) == 1:
+    if stats is not None:
+        root = fl.payload(stats.txt, fl.STATS)
         for group, group_name, group_qual, scope in detail_groups(tab):
             detail_rows = []
             for name, specs in detail_counters(tab, group):
@@ -390,32 +415,36 @@ def fields(save, tab):
     for h, kind, name, _, tags in r.LOCATIONS:
         if kind != tab:
             continue
-        entry = flags.get(h)
+        entry = flags.get(h) if flags is not None else None
         bits = entry[2] if entry else 0
         full += bool(bits & r.FULL)
         desc = DETAILS[h]
-        if not entry:
+        if flags is None:
+            desc = " · ".join(filter(None, [desc, "Location flag unavailable"]))
+        elif not entry:
             missing += 1
-            desc = " · ".join(filter(None,[desc,"No location flag"]))
+            desc = " · ".join(filter(None, [desc, "No location flag"]))
         values = []
         for label, mask in BITS.items():
             if mask == r.VAULT and tab not in r.BANK_TYPES:
                 continue
             # The game dropped synthetic fast-food entries on reload. Only patch existing ones.
-            value = bool(bits & mask) if entry or tab in r.TYPES else None
+            value = bool(bits & mask) if flags is not None and (entry or tab in r.TYPES) else None
             values.append(cell(f"{h:08x}/{mask}", label, value, (None, h, mask)))
         values.extend(branch_counts(h))
-        rows.append(dict(label=name, description=desc, sectionName=title, values=values, inferred="inferred" in tags))
+        rows.append(dict(label=name, description=desc, sectionName=title, values=values,
+                         inferred="inferred" in tags, hasLocationFlag=bool(entry)))
     mapped = len(rows)
     story = int(tab in r.MONTAGE)
     if story:
         h, name = r.MONTAGE[tab]
-        rows.append(dict(label=name, description="Story event", sectionName=title, values=branch_counts(h)))
+        rows.append(dict(label=name, description="Story event", sectionName=title, values=branch_counts(h), hasLocationFlag=False))
     summary = ""
     if total:
         counter = amount(r.FULLYHIT, qual)
         summary = (f"Fully hit counter · {counter if counter is not None else '—'} / {total}"
-                   f" · {mapped} locations mapped · {full} fully hit flags")
+                   f" · {mapped} locations mapped")
+        summary += " · Location flags unavailable" if flags is None else f" · {full} fully hit flags"
         if total > mapped + story:
             summary += f" · {total - mapped - story} unmapped"
         if missing:

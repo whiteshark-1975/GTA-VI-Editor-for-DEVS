@@ -38,3 +38,11 @@ Each gang page shares a single With partner panel. The eight signed int32 Stats 
 For a normal loot or Cleared edit, each expected slot requires a unique typed item and Taken pair. A verified zero key means an empty slot. Missing, duplicate or wrong-type fields cannot establish a pickup count. The review summary leaves ambiguous totals unknown.
 
 Each site has a focused map using its own gang-operation pin. Where a photo is missing the MAP thumbnail uses the atlas tiles centered on the same coordinates. The map shows saved loot and allows the site to be added to a route. The Illegal Goods Store has a separate optional record. When present it has its own pin and loot panel and stays outside the 39 required sites.
+
+## Robbery location flags and additional counters
+
+Across eleven tabs, the ten location lists contain 171 rows including the fast-food story event. The category counters have their own denominators. Convenience Stores has 71 mapped names against 72 slots. Fast Food has 22 rows including the story event against 23 slots. Leave the unmatched identities open. There is no per-ATM list.
+
+Use Hit, Fully hit, Register, Safe or Vault to filter saved flags. Count only verified location records in checked and unchecked totals. The No record filter includes absent flags and counters-only entries. A location marked Can add supports creation through its checkbox. Absent fast-food flags stay unavailable because synthetic records did not persist. Pending changes stay visible until Apply. Missing or ambiguous data in one section must not be used to infer values in the other.
+
+The Total owner's unsigned fully-hit counter (0x85209c63) exists on 23 qualifiers. Ten are location category counters. The remaining 13 are the ATM counter, seven extra store categories (barber, bar, clothing, deli, electronics, gun and tattoo) and five combined categories (all robberies, bank jobs, payday loans, hold-ups and smash and grabs). Open Robbery details for ATMs or Other saved robbery categories on Convenience Stores. Use the group and qualifier to select the intended record. Changing a counter leaves individual location flags intact.

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Robberies adds 13 editable fully-hit counters, searchable details and location filters that distinguish unchecked flags from missing records.
+
 - Gangs adds eight partner counters, individual hideout maps with saved loot and stricter checks for ambiguous loot slots.
 
 - Contacts adds 35 editable history fields, portrait cards, a contact jump list and a direct link to Kenton’s shipwrecks.
