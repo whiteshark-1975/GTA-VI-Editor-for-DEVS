@@ -1873,6 +1873,7 @@ function progressComparison(data,options){
       "Contact totals":["Open sale counter",{area:"contacts"},"game_stat"],
       "Messages in Bottles":["Open message",{area:"collections",tab:"messages-in-bottles"},"game_stat"],
       "Animal history":["Open animal history",{area:"animals",tab:"other",query:"Animal history"},"game_stat"],
+      "Animal statistics":["Open animal counter",{area:"animals",tab:entry.tab,query:entry.label.split(" · ")[0]},entry.control],
       "Driving stunts":["Open driving stunt",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Driving history":["Open driving record",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Resprays":["Open respray counter",{area:"vehicles",tab:"driving-history"},"driving_stat"],

@@ -6,6 +6,8 @@ Use the Progress page grouping. Check discovery and activity statistics separate
 
 ## Guides and data
 
+- [Experimental animal counter creation](../../../app/animal_stat_creation.py)
+
 - [12-animals.md](../../12-animals.md)
 - [animal-matrix.tsv](../../sections/animals/animal-matrix.tsv)
 - [animals-fields.tsv](../../sections/animals/animals-fields.tsv)

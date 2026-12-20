@@ -15,6 +15,7 @@ import checklist
 import compendium
 import discovery
 import progress_fields
+import animal_stat_creation
 import mission_totals
 import preset_stunts
 import preset_medals
@@ -946,7 +947,7 @@ def batch(editor, body, verify, preview=False):
             raise EditorError("bad_request","Incomplete edit. Reload the save before trying again.")
         if change.get("mode") in ("card","collection","robbery","scan","stunt_run_value","kit_collected",
                                    gang_fields.DISCOVERY_MODE,region_visits.MODE,range_counters.MODE,weapon_discovery.MODE,
-                                   mission_totals.MODE):
+                                   mission_totals.MODE,animal_stat_creation.MODE):
             target=(change["mode"],change["section"].lower(),change["path"].lower())
             if target in record_targets:
                 raise EditorError("bad_request","This record has multiple changes to the same field. Choose one value.")
@@ -975,6 +976,7 @@ def batch(editor, body, verify, preview=False):
     last_mission.check_batch(editor._save, changes, EditorError)
     cheat_extras.check_batch(editor._save, changes, EditorError)
     additional_stats.check_batch(changes, EditorError)
+    animal_stat_creation.check_batch(changes, EditorError)
     try:
         challenge_scores.check_batch(editor._save, changes, EditorError)
     except challenge_scores.READ_ERRORS as exc:
@@ -1212,6 +1214,12 @@ def batch(editor, body, verify, preview=False):
             if change.get("mode") == challenge_scores.MODE:
                 stage.update(change["section"],change["path"],change["value"],change["expected"],challenge_scores.MODE)
         built = stage.working_path.read_bytes()
+        if animal_picks:
+            memory = compendium._lists(featurelib.Save(built).text(compendium.SEC))[compendium.T_ANIMALS]
+            selected = {int(ident, 16): flag for ident, flag in animal_picks.items()}
+            if Counter((key, flag) for key, flag in memory if key in selected) != Counter(selected.items()):
+                raise EditorError("bad_request", "Another edit changed a selected animal discovery. Apply these separately.")
+        animal_stat_creation.verify_batch(stage._save, changes, EditorError)
         download = download_bytes(editor,built,verify)
         memberships = [c["path"].removeprefix(gym_fields.PREFIX) for c in changes if c.get("mode")=="gym_membership"]
         if memberships:

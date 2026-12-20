@@ -227,6 +227,14 @@ body:is([data-area=animals],[data-area=vehicles],[data-area=garage],[data-area=a
 #fieldList .animal-extra-grid .record-control input:not([type=checkbox]){grid-column:-2;grid-row:2;min-width:0;width:100%;max-width:100%}
 #fieldList .animal-extra-grid .input-unit{display:inline}
 #fieldList.gallery-mode .animal-extra-stats{margin:0 14px;padding-bottom:10px}
+/* Keep the same metrics aligned even when only some species have extra stats. */
+#fieldList.gallery-mode .animal-stat-table.visual-records tbody>tr:not([hidden]){display:flex;flex-direction:column}
+#fieldList.gallery-mode .animal-stat-table.visual-records tbody>tr>td.record-label{display:contents}
+#fieldList.gallery-mode .animal-stat-table.visual-records .item-identity{border-bottom:1px solid var(--border)}
+#fieldList.gallery-mode .animal-stat-table.visual-records .animal-extra-stats{order:1;padding:6px 0;margin:0 10px;border-top:1px solid var(--border)}
+#fieldList.gallery-mode .animal-stat-table.visual-records tr>td[data-caption="Examined"]{min-height:55px}
+#fieldList.gallery-mode .animal-stat-table.visual-records .drive-choice small{order:-1}
+#fieldList.gallery-mode .animal-stat-table.visual-records .drive-choice input.boolean-control{margin:0}
 .gym-exercise-records{margin-top:20px}
 .gym-exercise-records h3{margin:0 0 8px}
 .respray-records{margin-bottom:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}

@@ -1,8 +1,8 @@
 # GTA VI Editor for DEVS
 
-**Whiteshark Gaming · Windows x64 · Developer Preview 08**
+**Whiteshark Gaming · Windows x64 · Developer Preview 09**
 
-[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 08](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-08)
+[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 09](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-09)
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
 
@@ -17,7 +17,7 @@ Read a decrypted GTA VI story save, explore its progress on the offline map and 
 
 ## Explore the editor
 
-[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-08) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
+[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-09) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
 
 | Section | What to look for |
 |---|---|

@@ -2666,6 +2666,8 @@ function renderFields() {
       fishing: "Largest catch is measured in kilograms.",
     })[state.selectedSubnav] || "";
     if(groupedRows.some(f=>f.discoverExamined)) note.textContent="Tick the photo to discover. Tick Examined to do both. "+note.textContent;
+    if(groupedRows.some(f=>f.values?.some(v=>v.mode==="animal_stat_create")))
+      note.textContent+="Missing counters display 0. Only a positive value creates a record. Creation is experimental.";
     if (note.textContent) list.append(note);
   }
   if(state.selectedDomain==="contacts" && !hasMenu){
@@ -5350,7 +5352,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     if(field.mappedScan)globalThis.linkScanSpot?.(caption,field);
     label.append(identity);
     if (animals) {
-      for (const item of field.values) if (item.mode === "animal_stat") item.recordName = recordName;
+      for (const item of field.values) if (item.mode === "animal_stat" || item.mode === "animal_stat_create") item.recordName = recordName;
       renderAnimalStats(label, recordName, originals[index].values.filter(value=>value.animalExtra), index);
     }
     if (field.lootTasks?.length) {
@@ -5475,6 +5477,10 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         if(state.selectedDomain==="activities" && state.selectedSubnav==="racing")
           item.raceGroup=field.editGroup||"Other";
         const control = renderRecordControl(item,recordName);
+        if (item.mode==="animal_stat_create" && control.input) {
+          control.input.title="No record in this save. Enter a positive count to create one (experimental).";
+          control.input.setAttribute("aria-description",control.input.title);
+        }
         if(tile && item.mode==="scan"){
           const tick=control.control.querySelector('[data-role="scanTick"]');
           tick.setAttribute("aria-label",recordName+" · Scanned");
@@ -6852,6 +6858,8 @@ function pendingDetails(c) {
       item.label==="Total"?" · Manual total":"";
     return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+effect};
   }
+  if(item.mode==="animal_stat_create" && !c.error)
+    return {title:item.recordName+" · "+item.label,change:"Create counter with "+value+" (experimental)"};
   if(item.favoriteRow && !c.error){
     const row=item.favoriteRow;
     const option=row.favoriteChoices.find(opt=>row.values.every(v=>{

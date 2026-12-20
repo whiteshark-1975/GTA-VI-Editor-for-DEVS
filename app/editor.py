@@ -77,6 +77,7 @@ import guns  # noqa: E402
 import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
 import animal_history
+import animal_stat_creation
 import bottle_records
 import driving_records  # noqa: E402
 import consumption_records
@@ -839,6 +840,8 @@ class SaveEditor:
                                value=str(value) if kind == "int64" else value)
                 if kind != "float":
                     control["gameType"] = kind
+                if base in animal_stat_creation.SPECS:
+                    control.update(animalStatBase=base, animalStatId=ident)
                 rows[base] = control
             controls[ident] = rows
         return controls
@@ -857,12 +860,13 @@ class SaveEditor:
         animals = next(group for group in catalog["types"] if group["group"] == "animals")
         metrics = ANIMAL_PRIMARY.get(category, ("photographed", "attackedby"))
         stats = self._animal_stat_controls(ANIMAL_PAGES[category])
+        missing_stats = animal_stat_creation.missing_controls(self._save, ANIMAL_PAGES[category])
         rows = []
         entries = {entry["id"]: entry for entry in animals["entries"] + animals["otherListed"]}
         for position, ident in enumerate(ANIMAL_PAGES[category], 1):
             entry = entries.get(ident)
             label = entry and entry["label"]
-            counters = stats.get(ident, {}) if label else {}
+            counters = (missing_stats.get(ident, {}) | stats.get(ident, {})) if label else {}
             flag = entry["flag"] if entry else None
             key = int(ident, 16)
             status = {1: "Seen", 3: "Examined"}.get(flag, "Unresolved" if entry and entry.get("discovered", True) else "Undiscovered")
@@ -2148,6 +2152,11 @@ class SaveEditor:
                 return character_fields.update(self, hash_value, pointer, value, expected, EditorError)
             except featurelib.FeatureError as exc:
                 raise EditorError("not_editable", str(exc)) from exc
+        if mode == animal_stat_creation.MODE:
+            try:
+                return animal_stat_creation.update(self, hash_value, pointer, value, expected, EditorError)
+            except animal_stat_creation.READ_ERRORS as exc:
+                raise EditorError("not_editable", "The animal counter could not be verified.") from exc
         if mode == additional_stats.MODE:
             try:
                 return additional_stats.update(self, hash_value, pointer, value, expected, EditorError)

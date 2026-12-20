@@ -2,6 +2,7 @@
   "title": "Animals and hunting",
   "entry": "sections/animals/README.md",
   "files": [
+    "../app/animal_stat_creation.py",
     "12-animals.md",
     "sections/animals/animal-matrix.tsv",
     "sections/animals/animals-fields.tsv",

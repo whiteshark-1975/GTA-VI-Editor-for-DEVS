@@ -8,6 +8,7 @@ import challenge_scores
 import last_mission
 import cheat_extras
 import additional_stats
+import animal_stat_creation
 import menu_counts
 import garage_fields
 import compendium
@@ -303,6 +304,13 @@ def named_stats(save,group,specs):
         if kind=="bool":
             display=("Yes" if n else "No") if type(n) is bool else UNVERIFIED
         yield (group,base,q),label,display
+
+def animal_counters(save, targets=None):
+    for key,label,value,path,mode in animal_stat_creation.comparison(save):
+        if targets is not None:
+            targets[key]=(path,mode)
+        yield ("Animal statistics",*key),label,str(value)
+
 
 
 def robbery_counts(save):
@@ -1254,6 +1262,7 @@ def compare(editor,before,after):
             (tasks.SEC_COMPLETION,"Story records",story_progress),
             (fl.STATS,"Last mission",last_mission_reference),
             (fl.STATS,"Additional Stats",extra_stats),
+            (fl.STATS,"Animal statistics",animal_counters),
             ((tasks.SEC_COMPLETION,tasks.SEC_AMBIENT,side.SEC_DISCOVERY),"Optional tasks",optional_progress),
             (scan_records.coll.SEC,"Collections",collections),
             (scan_records.coll.SEC,"Kenton treasures",kenton_pickups),
@@ -1304,6 +1313,7 @@ def compare(editor,before,after):
             unavailable={}
             gang_targets={}
             extra_targets={}
+            animal_targets={}
             for s,raw in ((left,before),(right,after)):
                 records={}
                 source=raw if read in (base_weapons,weapon_variants,wallet_values,card_owners,character_values,training_values,gym_documents) else s
@@ -1311,6 +1321,8 @@ def compare(editor,before,after):
                     counters=location_counters(s,gang_targets)
                 elif read is extra_stats and s is right:
                     counters=extra_stats(s,extra_targets)
+                elif read is animal_counters and s is right:
+                    counters=animal_counters(s,animal_targets)
                 else:
                     counters=read(source)
                 for key,label,value in counters:
@@ -1453,6 +1465,10 @@ def compare(editor,before,after):
                         if ident!=gang_fields.BONUS or any(
                                 loc["id"]==ident and gang_fields.visible(loc) for loc in gangs.read(after)["locations"]):
                             change.update(tab=tab,target=f"/gang/{ident}/slot/{slot}/item")
+                    if key[0]=="Animal statistics":
+                        tab,ident,base=key[1:]
+                        target,mode=animal_targets[tab,ident,base]
+                        change.update(area="animals",tab=tab,target=target,control=mode,animalStatId=ident,animalStatBase=base)
                     if key[0]=="Additional Stats":
                         _,area,tab,*identity=key
                         change.update(area=area,tab=tab,target=extra_targets[tuple(identity)],control=additional_stats.MODE)

@@ -6,6 +6,30 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+## [Developer Preview 09](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-09) · 2026-12-20
+
+### Animals → Other
+
+- All 23 cards now line up. Examined, Photos and Attacks on player stay in the same order. More stats opens below them.
+- 15 animals, including Patriot Cat and Ride 'em Chihuahua, gain two editable counters each where the save previously showed dashes. Both Gallery and Table show 0 when a counter is absent.
+- Leave a missing counter at 0, or return it to 0 before applying, and the editor creates nothing. Enter a positive count to create just that counter. Existing records remain editable, including resetting a saved value to 0.
+- Use Compare → Animal statistics to jump back to the exact field. You can apply counter edits together with discovery and examination, then undo the batch.
+
+Creating missing counters is experimental. Export and readback are verified in the editor. In-game retention on PS5 still needs testing.
+
+### Also included from Preview 08
+
+Search vehicle parts, restore individual garage edits, choose radio favorites by name, visit focused collectible maps and follow the six photographed bottle stops. The discovery fix for the two saves with 241 sightings and a counter of 240 is included.
+
+### Windows x64
+Download **Whiteshark-GTA-VI-Editor-Dev-Preview-20261220-09-Windows-x64.zip** under Assets. Extract the entire folder and run **Whiteshark GTA VI Editor.exe**. Keep a backup, export to a separate file and check the result in game. Tested on Windows 11. Windows 10 and console persistence remain unverified.
+
+Thanks to NotHGM for Save Garage, Skiller for hash research and XenonKing for the pre-made outfits.
+
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-09) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+
+Windows ZIP SHA-256 `12686ad646cb6725a8cd5ce6d10620c90aaa61821da34cc940b709c94085cab5`
+
 ## [Developer Preview 08](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-08) · 2026-12-20
 
 - Animals → Other supports all 14 missing entries on the two verified 241-sighting saves. The counter starts at 240 and advances with new sightings. The existing difference of one is shown before Apply and preserved.

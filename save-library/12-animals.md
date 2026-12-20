@@ -6,7 +6,7 @@ An empty species row offers two choices. The portrait adds a sighting (flag 1). 
 
 The modified editor accepts one animal_discovery operation per new ID at /animals/<id> or /animals-examined/<id>. Both count once toward discovery using the standard and Other rules below. The group preset remains Seen only. Saved filters use recorded flags until Apply.
 
-The eight pages show 255 species. Two reviewed saves each exposed 1,461 matching per-species values across 12 metrics. Hunting shows sold and kills, fishing shows caught, largest catch (kg) and lost, cats and dogs show petted, praised, fed and scolded. Other pages lead with photos and attacks on the player. More stats shows additional matching counters including hunting income. Missing or duplicate stat rows are never invented. Browser export and Undo verified a mixed selection. In-game persistence remains untested.
+The eight pages show 255 species. Two reviewed saves each exposed 1,461 matching per-species values across 12 metrics. Hunting shows sold and kills, fishing shows caught, largest catch (kg) and lost, cats and dogs show petted, praised, fed and scolded. Other pages lead with photos and attacks on the player. More stats shows additional matching counters including hunting income. Only the two counters documented below support experimental creation. Duplicate records remain protected. Browser export and Undo verified a mixed selection. In-game persistence remains untested.
 
 
 ## How to
@@ -97,7 +97,7 @@ The mapping matches 14 screens exactly. At 07:45 the player also reported Leonid
 
 ## Per-species statistics
 
-The [field inventory](sections/animals/animals-fields.tsv) lists saved paths by species. The editor matches the Total owner (story000), stat base and species qualifier. Only unique matches of the expected type are editable. A missing value does not mean zero. The editor keeps common controls visible and puts the rest under More stats on that species.
+The [field inventory](sections/animals/animals-fields.tsv) lists saved paths by species. The editor matches the Total owner (story000), stat base and species qualifier. Only unique matches of the expected type are editable. Absent Photos and Attacks counters show 0 without adding a record. The editor keeps common controls visible and puts the rest under More stats on that species.
 
 On the project SARC0001, 240 menu species have five fields each. They are kills (int32), huntinganimalssold (u32), huntingcashcollected (int64 dollars), photographed (u32) and attackedby (int32). Thirty-nine species also have four interaction counters, including Alpine Goat, Horse, Yorkshire Pig, Gulf Coast Sheep and Holstein Cattle alongside Cats & Dogs. Thirty-five fish have catch count, largest catch and lost count. The species groups overlap. Together they account for 1,461 stat paths, separate from discovery flags. Cash is passed as an exact decimal string. Changing cash alone leaves number sold intact.
 
@@ -116,3 +116,11 @@ The three saved species references identify most sold, most profitable and large
 Two saves had 241 direct sightings, 232 standard animals, no variant-only sightings, 14 missing Other animals and a stored overall animal counter of 240. The Animal and overall completion percentages agreed with the underlying checklist. The cause of the one-entry difference is unknown.
 
 Preview 08 accepts that specific pattern and subsequent additions with the same offset. Selecting Examined on an absent animal adds it with flag 3. Seen alone uses flag 1. Adding all 14 produces 255 direct records and a saved counter of 254. The standard count stays 232. The editor reports the difference under Other and during review. Mismatches outside this case still require investigation. Checked by export, readback and Undo on copies. Console persistence remains unverified.
+
+## Uniform animal counters in Preview 09
+
+All 23 Other cards show Examined, Photos and Attacks on player in the same order. More stats opens below those rows in Gallery. On the reference save the 1,461 existing counters are joined by 30 empty controls for 15 Other entries. The editor displays 0 for each absent field without counting it as a saved record. Leaving it alone or reverting a draft to zero creates nothing.
+
+A positive value explicitly requests creation. For a unique verified menu identity, use the Total owner (story000) and the animal ID as qualifier. Append photographed as u32 or attackedby as nonnegative int32 to the existing typed group. Reuse an existing qualifier index or append the new qualifier once. Reopen and verify the resulting values and all unaffected data before committing. Once saved, zeroing that counter stores zero in the existing row. Discovery and examination are independent of these numeric edits.
+
+This is an experimental extension of the structure observed on 240 animals. No game-written example establishes that the game retains new rows for the other 15. Check by importing a disposable export, saving again in game and comparing the resulting records.
