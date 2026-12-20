@@ -330,12 +330,21 @@ def review_progress(raw,stats):
         gang_report=gangs.gangs.read(raw)
         sites=[x for x in gang_report["locations"] if gangs.visible(x)]
         base=[x for x in sites if x["id"]!=gangs.BONUS]
-        slots=[s for x in base for s in gangs.slots(stats,int(x["id"],16))]
+        gang_duplicates = category_views.duplicate_stat_keys(stats)
+        saved_slots = {loc["id"]: gangs.slots(stats, int(loc["id"], 16), gang_duplicates, require_complete=True)
+                       for loc in base}
+        slots = [slot for linked in saved_slots.values() if linked is not None for slot in linked]
+        slots_verified = all(linked is not None for linked in saved_slots.values())
         issue=gangs.clearance_issue(gang_report)
         if issue:
             report["checks"].append(dict(area="gangs",text=issue))
         for loc in base:
-            linked=gangs.slots(stats,int(loc["id"],16))
+            linked = saved_slots[loc["id"]]
+            if linked is None:
+                title = loc["mapName"] or loc["label"]
+                report["checks"].append(dict(area="gangs", tab=loc["gang"], query=title,
+                                              text=f"{title} · saved loot slots could not be verified"))
+                continue
             count=sum(item["taken"] for item in linked)
             if type(loc["itemsFound"]) is int and count!=loc["itemsFound"]:
                 title=loc["mapName"] or loc["label"]
@@ -348,8 +357,8 @@ def review_progress(raw,stats):
             if complete and all(type(x.get(key)) is bool for x in base):
                 return sum(x[key] for x in base)
         report["gangs"]=dict(total=len(expected),found=verified_flags("discovered"),
-            cleared=verified_flags("cleared"),recorded=len(slots) if complete else None,
-            taken=sum(s["taken"] for s in slots) if complete else None,
+            cleared=verified_flags("cleared"),recorded=len(slots) if complete and slots_verified else None,
+            taken=sum(s["taken"] for s in slots) if complete and slots_verified else None,
             bonus=any(x["id"]==gangs.BONUS for x in sites))
     except (featurelib.FeatureError,ValueError,TypeError,KeyError):
         pass
@@ -822,6 +831,7 @@ def check_gang_totals(editor, changes):
     raw=set()
     slot_edits=set()
     slot_operations=set()
+    partner_edits=set()
     refresh_progress=False
     for edit in changes:
         path=edit["path"]
@@ -848,7 +858,11 @@ def check_gang_totals(editor, changes):
         _,_,who,key=path.split("/")
         if who in locations and key in ("loot","hideout","clear"):
             slot_operations.add(who)
-        if who in gang_fields.QUAL and key in bases:
+        if who == "partner" and key in bases:
+            if key in partner_edits:
+                raise EditorError("bad_request", "Choose one edit for each saved partner counter.")
+            partner_edits.add(key)
+        elif who in gang_fields.QUAL and key in bases:
             direct.append((gang_fields.QUAL[who],key))
             linked.add((engine.ALL,key))
             refresh_progress |= key=="cleared"
@@ -865,8 +879,12 @@ def check_gang_totals(editor, changes):
             refresh_progress |= key=="hideout"
     if any(owner in slot_operations for owner,_ in slot_edits):
         raise EditorError("bad_request","Apply the saved item key separately from linked loot changes at this hideout.")
-    if raw and (linked or direct or slot_edits or slot_operations):
+    if raw and (linked or direct or slot_edits or slot_operations or partner_edits):
         fields=category_views.StatFields(editor)
+        for key in partner_edits:
+            field = fields.get("", bases[key], engine.ALL, gang_fields.PARTNER_OWNER)
+            if field and field["path"] in raw:
+                raise EditorError("bad_request", "Apply this partner counter separately from its raw or Cheats control.")
         slots=slot_edits | {(owner,slot) for owner in slot_operations
                             for slot in range(1,len(gang_fields.SLOT_KEYS)+1)}
         for owner,slot in slots:
@@ -1581,8 +1599,10 @@ def atlas(e):
             if uncertain:
                 out[-1]['siteUncertain']=True
     for t in next(d for d in e.domains() if d['id']=='gangs')['subnav']:
-        for row in fields(e,'gangs',t['id'])['fields']:
-            if 'master' in row:
+        page = fields(e,'gangs',t['id'])
+        bonus = (page.get('menu') or [{}])[0].get('bonus')
+        for row in [*page['fields'], bonus]:
+            if row and 'master' in row:
                 match('gang-operation',row['label'],'Hideouts',row['label'],row['master']['value'],row['description'],
                       'gangs',t['id'],row['label'],'',row.get('photo'))
     for r in fields(e,'activities','racing-challenges')['fields']:

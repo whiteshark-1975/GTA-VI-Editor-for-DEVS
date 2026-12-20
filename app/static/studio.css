@@ -1403,3 +1403,20 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .contact-card .contact-history{padding:10px 12px;color:#a6bfd6;background:#142134;font-size:12px}
 .contact-card .contact-history strong{display:block;color:#e0eafa}
 .contact-card .wreck-link{display:block;margin:10px 12px;font-size:12px}
+
+.hideout-heading .site-map{position:relative;display:grid;place-items:center;overflow:hidden;padding:0;width:98px;height:60px;border:1px solid #5b8299;border-radius:6px;background:#102839;color:white}
+.site-map img{position:absolute;width:128px;height:128px;max-width:none;pointer-events:none}
+.site-map:before{content:"";z-index:1;width:10px;height:10px;border:2px solid white;border-radius:50%;background:#db4062;box-shadow:0 0 0 2px #202331}
+.site-map:after{content:"MAP";position:absolute;bottom:0;right:0;font:700 10px system-ui;padding:1px 5px;background:#081729e6}
+.hideout-name .spot-link{justify-self:start;margin:0}
+
+.partner-summary{margin-top:12px;padding-top:10px;border-top:1px solid #293d51}
+.partner-summary summary{cursor:pointer;color:var(--accent);font-weight:600}
+.partner-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:12px}
+#fieldList .partner-summary-grid .record-control{display:flex;flex-direction:column;align-items:stretch;justify-content:end;min-width:0;gap:4px}
+.partner-summary-grid label{font-size:12px;color:#b9d1e8}
+.partner-summary-grid input{max-width:100%;width:100%;text-align:right}
+
+#fieldList .partner-summary-grid .record-control{position:relative}
+.partner-summary-grid input:has(+.currency){padding-left:22px}
+.partner-summary-grid .currency{position:absolute;left:8px;bottom:10px}

@@ -343,6 +343,14 @@ def location_counters(save, gang_targets=None):
                 item=gang_fields.header_field(stats,repeated,root,unique,tab,key,label)
                 if item.get("path"):
                     gang_targets[q,gang_fields.GANG_TOTAL_BASES[key]]=(tab,item["path"])
+        for key, label in labels.items():
+            item = gang_fields.partner_field(stats, repeated, root, unique, key, label)
+            if item.get("path"):
+                gang_targets[gang_fields.PARTNER_OWNER, key] = (next(iter(gang_fields.QUAL)), item["path"])
+    for key, base in gangs.PER_GANG:
+        saved = gang_fields.verified_total(stats, repeated, base, gangs.ALL, owner=gang_fields.PARTNER_OWNER)
+        value = str(saved["value"]) if saved and saved["owner"] not in (0, 1, 2) else UNVERIFIED
+        yield ("Gang partner counters", gang_fields.PARTNER_OWNER, key), gang_fields.PARTNER_LABEL + " · " + labels[key], value
     for q,title in [(gangs.ALL,"All gangs")]+[(q,name) for _,q,name,_ in gangs.GANGS]:
         for key,base in gangs.PER_GANG:
             if key in labels:
@@ -1216,7 +1224,7 @@ def compare(editor,before,after):
                                           course=act.RANGE_LABELS[owner[len(venues[owner]):-len("range")]])
                     if key[0] in ("Ahol","1010"):
                         change["target"]=f"/collection/{key[1]:08x}"
-                    if key[0]=="Gang counters" and key[1:] in gang_targets:
+                    if key[0] in ("Gang counters", "Gang partner counters") and key[1:] in gang_targets:
                         tab, target = gang_targets[key[1:]]
                         change.update(tab=tab, target=target)
                     if key[0]=="Loot slots":

@@ -198,7 +198,11 @@ async function open(tool,options={}){
     const data=tool==="compare"?await post(tool,{id:options.id,data:options.data,snapshot}):await get(tool);
     if(generation!==seq)return;
     if(tool==="compare" && snapshot!==state.snapshot)throw Error("The working copy changed. Open Compare again.");
-    if(tool==="atlas" && options.scanId){
+    if(tool==="atlas" && options.hideout){
+      const matches=data.filter(p=>p.group==="Hideouts"&&p.id===options.hideout);
+      if(matches.length!==1)throw Error("No unique hideout location for this save.");
+      options={...options,shortlist:true};
+    }else if(tool==="atlas" && options.scanId){
       const matches=data.filter(p=>p.tab==="waink-locations" && p.id===options.scanId);
       if(matches.length!==1)throw Error("No unique map entry for this scan.");
       options={...options,shortlist:true,fromScan:true};
@@ -1702,6 +1706,10 @@ function review(entries){
       node(line.firstElementChild,"small","Saved counter only · Individual discoveries stay unchanged.");
       button(line,"Go to discovery counter",()=>locate({area:c.item.studiedDomain,tab:c.item.studiedTab,choice:c.item.studiedChoice}));
     }
+    if(c.item.partnerSummary && c.origin?.area==="gangs"){
+      node(line.firstElementChild,"small","With partner · All gangs");
+      button(line,"Go to partner total",()=>locate({area:"gangs",tab:c.origin.tab}));
+    }
     if(c.item.gangSummary && c.origin?.area==="gangs"){
       node(line.firstElementChild,"small","Gang total · Also adjusts All gangs. Individual hideouts stay unchanged.");
       button(line,"Go to gang total",()=>locate({area:"gangs",tab:c.origin.tab}));
@@ -3154,6 +3162,40 @@ function vehicleCatalog(){
   }).catch(err=>{if(vehicleCache?.stamp===stamp)vehicleCache=null;throw err;});
   vehicleCache={stamp,promise};return promise;
 }
+let hideoutPins;
+globalThis.linkHideoutSpot=async(header,name,record)=>{
+  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+  hideoutPins??=api("/atlas/pins.json").then(points=>{
+    const pins=new Map();
+    for(const pin of points.filter(p=>p.group==="gang-operation")){
+      const label=pin.label.split(": ").at(-1).split(" (")[0];
+      const id=normalize(({"Nova Auto Junkyard":"M7 Compound","M7 Weed Grow":"Weed Grow"})[label]||label);
+      pins.set(id,pins.has(id)?null:pin);
+    }
+    return pins;
+  }).catch(()=>{hideoutPins=null;return new Map();});
+  const pin=(await hideoutPins).get(normalize(record.label));
+  if(!pin||!name.isConnected)return;
+  const show=()=>open("atlas",{hideout:pin.key});
+  const link=button(name,"Show on map",show,"spot-link");
+  link.setAttribute("aria-label","Show on map · "+record.label);
+  if(record.photo)return;
+  const map=button(header,"",show,"site-map");
+  map.setAttribute("aria-label","Map preview · "+record.label);
+  header.prepend(map);
+  const x=(pin.x+16384)/1024,y=(16384-pin.y)/1024;
+  for(let i=Math.floor(x-.39);i<=Math.floor(x+.39);i++){
+    for(let j=Math.floor(y-.24);j<=Math.floor(y+.24);j++){
+      const img=new Image();
+      img.alt="";
+      img.style.left=Math.round(48+(i-x)*128)+"px";
+      img.style.top=Math.round(29+(j-y)*128)+"px";
+      img.onerror=()=>img.remove();
+      img.src="/atlas/3/3,"+j+","+i+".jpg";
+      map.append(img);
+    }
+  }
+};
 globalThis.linkScanSpot=(parent,row)=>{
   const b=button(parent,"Show on map",()=>open("atlas",{scanId:row.scanPath.slice(6)}),"spot-link");
   b.setAttribute("aria-label","Show on map · "+row.label);
@@ -3206,10 +3248,10 @@ function siteEvidence(site){
   return cardEvidence[site.confidence]||cardEvidence.unknown;
 }
 function atlas(data,tool,options){
-  const target=data.find(p=>p.id===(options.card||options.vehicle||options.scanId));
+  const target=data.find(p=>p.id===(options.card||options.vehicle||options.scanId||options.hideout));
   if(options.shortlist){
-    if(!target||(!options.fromCard && !options.fromScan && target.done!==false))throw Error("This discovery is no longer open.");
-    data=options.card||options.fromScan?[target]:data.filter(p=>p.tab===target.tab&&p.label===target.label&&p.group==="Cars"&&p.done===false);
+    if(!target||(!options.fromCard && !options.fromScan && !options.hideout && target.done!==false))throw Error("This discovery is no longer open.");
+    data=options.card||options.fromScan||options.hideout?[target]:data.filter(p=>p.tab===target.tab&&p.label===target.label&&p.group==="Cars"&&p.done===false);
   }
   const isPending=p=>p.discoveryKey&&state.pending.get(p.discoveryKey)?.value===true;
   const saved=!options.shortlist&&mapMemory?.working===state.working?mapMemory:null;
@@ -3242,9 +3284,11 @@ function atlas(data,tool,options){
     try{
       const section=state.domains.find(d=>d.id==="gangs").sections[0];
       if(!lootCache.has(pin.tab)) lootCache.set(pin.tab,api("/api/fields?section="+encodeURIComponent(section)+"&domain=gangs&subnav="+encodeURIComponent(pin.tab)));
-      const record=(await lootCache.get(pin.tab)).fields.find(f=>f.label===pin.label);
+      const page=await lootCache.get(pin.tab);
+      const record=[...page.fields,page.menu?.[0]?.bonus].find(f=>f?.label===pin.label);
       const slots=record?.values.find(v=>v.loot)?.loot;
-      if(!slots?.length)throw Error();
+      if(!Array.isArray(slots))throw Error();
+      if(!slots.length){box.textContent="No loot slots recorded for this hideout in the save.";return;}
       box.replaceChildren();
       node(box,"strong","Key loot taken · "+slots.filter(v=>v.taken===true).length+"/"+slots.length);
       for(const v of slots)node(box,"div",(v.taken===true?"✓ ":v.taken===false?"○ ":"? ")+v.name+(v.inferred?" (unverified)":""),v.taken===false?"missing":"");
@@ -3252,7 +3296,7 @@ function atlas(data,tool,options){
   }
   const toolbar=row(body);
   toolbar.classList.add("atlas-filters");
-  if(options.shortlist)button(toolbar,options.fromCard?"Back to cards":options.fromScan?"Back to scans":"Back to shortlist",()=>dialog.close());
+  if(options.shortlist)button(toolbar,options.fromCard?"Back to cards":options.hideout?"Back to hideout":options.fromScan?"Back to scans":"Back to shortlist",()=>dialog.close());
   const hiddenGroups=new Set(saved?.hidden||[]);
   const input=search(toolbar,"Find a place or item",filter);
   const groups=[...new Set(data.map(p=>p.group))].sort();
@@ -3276,7 +3320,7 @@ function atlas(data,tool,options){
   tools.classList.add("route-tools");
   if(options.shortlist){
     tools.hidden=input.hidden=group.hidden=status.hidden=true;
-    node(toolbar,"small",options.card?target.team:options.fromScan?target.group:"Reported spots · spawn conditions unverified");
+    node(toolbar,"small",options.card?target.team:options.hideout?target.detail:options.fromScan?target.group:"Reported spots · spawn conditions unverified");
   }
   let returnPin=saved?.returnPin;
   const routeBtn=button(tools,"My route",()=>{
@@ -3590,8 +3634,9 @@ function atlas(data,tool,options){
       }
     }
     if(options.shortlist){
-      if(!options.card&&!options.fromScan)node(popup,"p","Reported spot · spawn conditions unverified");
-      if(isPending(p))node(popup,"p","Discovery pending · still missing in save");
+      if(!options.card&&!options.fromScan&&!options.hideout)node(popup,"p","Reported spot · spawn conditions unverified");
+      if(options.hideout)showLoot(p,node(popup,"div","Reading loot…","map-loot"));
+      else if(isPending(p))node(popup,"p","Discovery pending · still missing in save");
       const actions=row(popup);
       routeAction(actions,p);
       button(actions,"Dismiss",()=>choose(null,false));
@@ -3789,7 +3834,7 @@ function atlas(data,tool,options){
     (list.querySelector("button.selected")||empty.querySelector("button")||input).focus({preventScroll:true});
   }
   if(options.shortlist){
-    isolate(target.group,!options.fromCard&&!options.fromScan);
+    isolate(target.group,!options.fromCard&&!options.fromScan&&!options.hideout);
     choose(target,true);
     toolbar.querySelector("button").focus();
   }else if(target){

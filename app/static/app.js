@@ -1998,6 +1998,30 @@ function renderGangTotals(list, header) {
   hint.className = "muted";
   hint.textContent = "Edits here also adjust All gangs by the same amount. Cleared affects checklist progress. Individual hideouts stay unchanged.";
   panel.append(title, grid, hint);
+  if(header.partnerTotals?.length){
+    const partner=document.createElement("details");
+    partner.className="partner-summary";
+    const caption=document.createElement("summary");
+    caption.textContent="With partner · All gangs";
+    const info=document.createElement("p");
+    info.className="muted";
+    info.textContent="Shared across all nine groups. These counters track partner runs separately.";
+    const counters=document.createElement("div");
+    counters.className="partner-summary-grid";
+    for(const [i,entry] of header.partnerTotals.entries()){
+      const {control,input,item}=renderRecordControl({...entry,partnerSummary:true},"With partner · All gangs");
+      if(input){
+        input.id="partner-total-"+i;
+        input.setAttribute("aria-label","With partner · "+entry.label);
+        control.querySelector("label").htmlFor=input.id;
+        bindPendingInput(input,item);
+        if(state.pending.has(pendingKey(item))||state.reviewTarget?.path===item.path)partner.open=true;
+      }
+      counters.append(control);
+    }
+    partner.append(caption,info,counters);
+    panel.append(partner);
+  }
   const sites = document.createElement("h3");
   sites.textContent = "Hideouts";
   list.append(panel, sites);
@@ -2728,6 +2752,7 @@ function renderHideout(list, row) {
     name.append(badge);
   }
   header.append(name);
+  if(row.master)globalThis.linkHideoutSpot?.(header,name,row);
   const master = document.createElement("input");
   master.type = "checkbox";
   master.className = "boolean-control";

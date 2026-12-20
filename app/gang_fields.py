@@ -113,6 +113,8 @@ TOTAL_LABELS = {"discovered": "Hideouts discovered", "cleared": "Hideouts cleare
                 "uniqueHits": "Unique hideouts hit", "itemsFound": "Key loot found"}
 HEADER_LABELS = LABELS | TOTAL_LABELS
 GANG_TOTAL_BASES = dict(gangs.PER_GANG)
+PARTNER_OWNER = "withpartner"
+PARTNER_LABEL = "All gangs · With partner"
 NAMES = {key: name for key, _, name, _ in gangs.GANGS}
 QUAL = {key: q for key, q, _, _ in gangs.GANGS}
 
@@ -139,13 +141,20 @@ def loot_name(owner, key, slot):
     return known or inferred or f"Unidentified loot {slot}", bool(inferred)
 
 
-def slots(stats, owner):
+def slots(stats, owner, duplicates=None, *, require_complete=False):
+    if duplicates is None:
+        from category_views import duplicate_stat_keys
+        duplicates = duplicate_stat_keys(stats)
     result = []
-    for i, slot in enumerate(SLOT_KEYS, 1):
-        key = stats.value(gangs.B_SLOT_ITEM, slot, owner)
-        taken = stats.value(gangs.B_SLOT_TAKEN, slot, owner)
-        if key and type(taken) is bool:
-            name, inferred = loot_name(owner, key & fl.M32, i)
+    for i in range(1, len(SLOT_KEYS) + 1):
+        pair = slot_pair(stats, duplicates, owner, i)
+        if not pair:
+            if require_complete:
+                return None
+            continue
+        key, taken = (record["value"] for record in pair)
+        if key:
+            name, inferred = loot_name(owner, key, i)
             result.append(dict(slot=i, key=str(key), taken=taken, inferred=inferred, name=name))
     return result
 
@@ -255,10 +264,10 @@ def slot_records(stats, duplicates, root, unique_stats, loc):
     return records
 
 
-def verified_total(stats, duplicates, base, qualifier, kind="int32"):
-    if (fl.h(base), fl.h(qualifier), fl.h(gangs.STORY)) in duplicates:
+def verified_total(stats, duplicates, base, qualifier, kind="int32", *, owner=gangs.STORY):
+    if (fl.h(base), fl.h(qualifier), fl.h(owner)) in duplicates:
         return None
-    saved = stats.row(base, qualifier, gangs.STORY)
+    saved = stats.row(base, qualifier, owner)
     if not saved or saved["type"] != kind:
         return None
     amount = saved["value"]
@@ -285,6 +294,19 @@ def header_field(stats, duplicates, root, unique_stats, tab, key, label):
                  unit="money" if key == "goodsStolen" else None, recordName=NAMES[tab])
     if ready:
         item.update(sourcePath=source_path(root, saved), expected=saved["value"])
+    return item
+
+
+def partner_field(stats, duplicates, root, unique_stats, key, label):
+    base = GANG_TOTAL_BASES[key]
+    saved = verified_total(stats, duplicates, base, gangs.ALL, owner=PARTNER_OWNER) if unique_stats else None
+    if saved and saved["owner"] in (0, 1, 2):
+        saved = None
+    item = field(label, f"partner/{key}", saved["value"] if saved else None,
+                 unit="money" if key == "goodsStolen" else None, recordName=PARTNER_LABEL)
+    if saved:
+        item.update(sourcePath=source_path(root, saved), expected=saved["value"], gameType="int32",
+                    hint="Saved partner total. Gang totals, hideouts and checklist progress are separate.")
     return item
 
 
@@ -318,13 +340,18 @@ def page(data, tab):
     header = dict(label=gang["name"], description="Gang stats", sectionName="Gangs", values=counters)
     header["gangTotals"] = [header_field(stats, duplicates, root, unique_stats, tab, key, label)
                             for key, label in TOTAL_LABELS.items()]
+    header["partnerTotals"] = [partner_field(stats, duplicates, root, unique_stats, key, label)
+                               for key, label in HEADER_LABELS.items()]
     header["clearanceIssue"] = clearance_issue(report)
     rows = []
     for loc in report["locations"]:
         if not visible(loc) or loc["gang"] != tab:
             continue
         ident = loc["id"]
-        loot = slots(stats, int(ident, 16))
+        owner = int(ident, 16)
+        checked_loot = slots(stats, owner, duplicates, require_complete=True) if unique_stats else None
+        count_ok = unique_stats and verified_total(stats, duplicates, "uniqueitemsfound", 0, owner=owner)
+        loot = checked_loot or []
         task_table = tasks.get(ident, [])
         decorate_loot(ident, loot, task_table)
         titles = [r["label"] for r in task_table]
@@ -332,14 +359,22 @@ def page(data, tab):
                   field("Hits", ident + "/hits", loc["hits"]),
                   field("Key loot found", ident + "/loot", loc["itemsFound"], loot=loot,
                         expected=snapshot(loc, loot))]
-        if not loc["hits"] and not (loc["enterprise"] and gangs.hit_in_step(loc["enterprise"], 1, loc["cleared"])):
+        hits_ok = unique_stats and verified_total(stats, duplicates, "successfulhits", 0, owner=owner)
+        if not hits_ok:
+            values[1] = field("Hits", ident + "/hits", None)
+        elif not loc["hits"] and not (loc["enterprise"] and gangs.hit_in_step(loc["enterprise"], 1, loc["cleared"])):
             values[1] = dict(label="Hits", value=loc["hits"], type="integer", readOnly=True)
+        master = hideout_control(loc, loot, task_table)
+        if checked_loot is None or not count_ok:
+            values[2] = field("Key loot found", ident + "/loot", None,
+                              hint="The saved loot count or its paired slots could not be verified.")
+            master["readOnly"] = True
         if unique_stats:
             discovered = discovery_field(stats, duplicates, root, loc)
             if discovered:
                 values.append(discovered)
         row = dict(label=loc["mapName"] or loc["label"], description=gang["name"], sectionName=gang["name"],
-                   master=hideout_control(loc, loot, task_table),
+                   master=master,
                    taskRows=task_table, valueLabel=" ".join(titles + [x["name"] for x in loot]), values=values,
                    slotRecords=slot_records(stats, duplicates, root, unique_stats, loc))
         if ident in PHOTOS["sites"]:
@@ -502,6 +537,10 @@ def update(editor, section, path, value, expected, error):
     loc = next((x for x in report["locations"] if visible(x) and x["id"] == owner), None)
     changes = {}
     cleared_total_edit = False
+    partner_total_edit = False
+    from category_views import duplicate_stat_keys
+    duplicates = duplicate_stat_keys(stats)
+    unique_stats = sum(entry[0] == fl.STATS for entry in save.ents) == 1
 
     def number(raw):
         if type(raw) not in (int, str):
@@ -517,10 +556,10 @@ def update(editor, section, path, value, expected, error):
 
     def adjust(base, qual, delta):
         if delta:
-            old = stats.value(base, qual)
-            if old is None:
-                raise error("not_editable", "Missing linked gang counter")
-            changes[base, qual, gangs.STORY] = number(old + delta)
+            saved = verified_total(stats, duplicates, base, qual)
+            if not saved:
+                raise error("not_editable", "A linked gang counter is missing or ambiguous.")
+            changes[base, qual, gangs.STORY] = number(saved["value"] + delta)
 
     if task_edit:
         if not loc or key not in TASK_COLUMNS:
@@ -559,7 +598,9 @@ def update(editor, section, path, value, expected, error):
         return {"changed": True, "value": new, "history": editor._history[-1]}
     if loc and key == "hideout":
         ident = int(owner, 16)
-        loot = slots(stats, ident)
+        loot = slots(stats, ident, duplicates, require_complete=True) if unique_stats else None
+        if loot is None or not verified_total(stats, duplicates, "uniqueitemsfound", 0, owner=ident):
+            raise error("not_editable", "The saved loot count or its paired slots could not be verified.")
         tasks = task_rows(save).get(owner, [])
         decorate_loot(owner, loot, tasks)
         control = hideout_control(loc, loot, tasks)
@@ -598,10 +639,18 @@ def update(editor, section, path, value, expected, error):
         current = dict(cleared=loc["cleared"], count=loc["itemsFound"], taken=before,
                        progress=current["progress"])
         new["progress"] = progress
+    elif owner == "partner" and key in HEADER_LABELS:
+        base = GANG_TOTAL_BASES[key]
+        saved = verified_total(stats, duplicates, base, gangs.ALL, owner=PARTNER_OWNER) if unique_stats else None
+        if not saved or saved["owner"] in (0, 1, 2):
+            raise error("not_editable", "The saved partner counter could not be verified.")
+        current = saved["value"]
+        check(current)
+        new = number(value)
+        label = PARTNER_LABEL + " / " + HEADER_LABELS[key]
+        changes[base, gangs.ALL, PARTNER_OWNER] = new
+        partner_total_edit = True
     elif owner in QUAL and key in HEADER_LABELS:
-        from category_views import duplicate_stat_keys
-
-        duplicates = duplicate_stat_keys(stats)
         base = GANG_TOTAL_BASES[key]
         saved = verified_total(stats, duplicates, base, QUAL[owner])
         aggregate = verified_total(stats, duplicates, base, gangs.ALL)
@@ -620,6 +669,8 @@ def update(editor, section, path, value, expected, error):
         ident = int(owner, 16)
         label = loc["label"] + " / " + key
         if key == "clear":
+            if not unique_stats or slots(stats, ident, duplicates, require_complete=True) is None:
+                raise error("not_editable", "The hideout's saved loot slots could not be verified.")
             check(loc["cleared"])
             if clearance_issue(report):
                 raise error("not_editable", "Cleared totals disagree. Check the gang records first.")
@@ -632,6 +683,8 @@ def update(editor, section, path, value, expected, error):
             editor._commit(built, section, path, label, False, True)
             return {"changed": True, "value": True, "history": editor._history[-1]}
         if key == "hits":
+            if not unique_stats or not verified_total(stats, duplicates, "successfulhits", 0, owner=ident):
+                raise error("not_editable", "The saved hideout counter could not be verified.")
             current = loc["hits"]
             check(current)
             new = number(value)
@@ -641,7 +694,9 @@ def update(editor, section, path, value, expected, error):
             deltas = {"successfulhits": new - current, "uniquehits": int(bool(new)) - int(bool(current))}
             changes["successfulhits", 0, ident] = new
         else:
-            loot = slots(stats, ident)
+            loot = slots(stats, ident, duplicates, require_complete=True) if unique_stats else None
+            if loot is None or not verified_total(stats, duplicates, "uniqueitemsfound", 0, owner=ident):
+                raise error("not_editable", "The saved loot count or its paired slots could not be verified.")
             current = snapshot(loc, loot)
             check(current)
             flags = value.get("taken") if isinstance(value, dict) else None
@@ -673,7 +728,10 @@ def update(editor, section, path, value, expected, error):
         total = stats.value("ganglocationscleared", gangs.ALL)
         if not stats.set("totalprogressmade", gangs.ALL, fl.pct32(total, gangs.OF), label) or checklist.refresh_overall(stats) is None:
             raise error("not_editable", "Missing checklist progress")
-    save.set_text(fl.STATS, stats.apply()[0])
+    text, log = stats.apply()
+    if partner_total_edit and (len(log) != 1 or log[0]["what"] != "stat"):
+        raise error("write_failed", "The partner total affected another saved stat.")
+    save.set_text(fl.STATS, text)
     built = save.build()
     verified = fl.Stats(fl.Save(built).text(fl.STATS))
     if any(verified.value(*k) != v for k, v in changes.items()):
