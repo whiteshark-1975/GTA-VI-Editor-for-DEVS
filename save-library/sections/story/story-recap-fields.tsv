@@ -312,6 +312,7 @@ story-recap/chapter-5		VC Baby	Medal code	0xdd0de1f0	bil_preg	0x88b7a27f	highest
 story-recap/prologue		Prologue	Best time 2	0x62131f35	int_prolo	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
 story-recap/prologue		Prologue	Challenge bits	0x62131f35	int_prolo	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
 story-recap/prologue		Prologue	Medal code	0x62131f35	int_prolo	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
+story-recap/prologue	Story reference	Last mission	Mission name	0x5b5eeffe	Total	0x702d5a0c	lastmissionname	0x00000000		int32		last_mission	Control
 story-recap/unassigned		Advanced Skunk Apeonomics	Best time	0xcb69e1a3	css_mmghh	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
 story-recap/unassigned		Advanced Skunk Apeonomics	Challenge bits	0xcb69e1a3	css_mmghh	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
 story-recap/unassigned		Advanced Skunk Apeonomics	Medal code	0xcb69e1a3	css_mmghh	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control

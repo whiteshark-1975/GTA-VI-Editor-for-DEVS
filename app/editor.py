@@ -83,6 +83,7 @@ import consumption_records
 import shop_records
 import money_history
 import mission_totals
+import last_mission
 import travel_history
 import region_visits
 import range_counters
@@ -2000,7 +2001,8 @@ class SaveEditor:
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
-            **({"missionTotals": mission_totals.rows(self)} if domain == "story-recap" and not raw else {}),
+            **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save)}
+               if domain == "story-recap" and not raw else {}),
             **({"contactTotals": category_views.contact_totals(self)} if domain == "contacts" and not raw else {}),
             "menu": menu,
             "offset": offset,
@@ -2131,6 +2133,11 @@ class SaveEditor:
                 return character_fields.update(self, hash_value, pointer, value, expected, EditorError)
             except featurelib.FeatureError as exc:
                 raise EditorError("not_editable", str(exc)) from exc
+        if mode == last_mission.MODE:
+            try:
+                return last_mission.update(self, hash_value, pointer, value, expected, EditorError)
+            except last_mission.READ_ERRORS as exc:
+                raise EditorError("not_editable", "The saved last mission reference could not be verified.") from exc
         if mode == challenge_scores.MODE:
             try:
                 return challenge_scores.update(self, hash_value, pointer, value, expected, EditorError)

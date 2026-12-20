@@ -33,7 +33,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x61dddef7		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x66d53921	lifetimeheatduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x6d8621f6		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x702d5a0c	lastmissionname	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x73cb6c05		0x6571c282	rhinotank	int32			No direct match
 				0x5b5eeffe	Total	0x7772c949		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x7772c949		0x6ffa9dd3	enemy	u32			No direct match

@@ -495,6 +495,7 @@ async function readFields(request){
     return;
   }
   state.missionTotals = payload.missionTotals || [];
+  state.lastMission = payload.lastMission || null;
   state.fields = payload.fields;
   state.vehicleGarage = null;
   if (state.selectedDomain === "vehicles" && state.fields.some(f=>f.garageModel)) {
@@ -2191,7 +2192,7 @@ function renderFields() {
   }
   list.replaceChildren();
   renderStudiedCounters(list);
-  const missionHits=state.selectedDomain==="story-recap"?renderMissionTotals(list):0;
+  const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const extraHits=renderExtraWeaponHistory(list)+missionHits+renderSlotCosmetics(list)+renderAnimalHistory(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
@@ -3511,6 +3512,52 @@ function progressRow(row) {
   return {...row, values};
 }
 
+function renderLastMission(parent){
+  const field=state.lastMission;
+  if(!field?.options?.length)return 0;
+  const query=(state.query||"").trim().toLowerCase();
+  if(query&&!["last mission",field.displayValue].join(" ").toLowerCase().includes(query))return 0;
+  const box=document.createElement("details");
+  box.className="story-reference";
+  const caption=document.createElement("summary");
+  const hint=document.createElement("p");
+  hint.className="muted";
+  hint.textContent="Changes only the saved mission reference. Story progress, rewards and replay results stay unchanged.";
+  const select=document.createElement("select");
+  select.setAttribute("aria-label","Last mission");
+  select.dataset.path=field.path;
+  select.dataset.mode=field.mode;
+  select.dataset.type="string";
+  select.dataset.expectedDisplay=String(field.value);
+  select.dataset.expected=JSON.stringify(field.expected);
+  const key=pendingKey(field);
+  for(const entry of field.options){
+    const option=document.createElement("option");
+    option.value=String(entry.value);
+    option.textContent=entry.label;
+    select.append(option);
+  }
+  select.value=String(state.pending.get(key)?.value??field.value);
+  const restore=document.createElement("button");
+  restore.className="secondary";restore.type="button";restore.textContent="Restore mission";
+  restore.onclick=()=>{
+    select.value=String(field.value);
+    select.dispatchEvent(new Event("change",{bubbles:true}));
+  };
+  const sync=()=>{
+    restore.hidden=!state.pending.has(key);
+    caption.textContent="Last mission · "+field.displayValue+(restore.hidden?"":" → "+select.selectedOptions[0]?.textContent);
+  };
+  box.open=!!query||state.pending.has(key)||state.reviewTarget?.path===field.path;
+  bindPendingInput(select,field);
+  select.addEventListener("change",sync);
+  select.addEventListener("input",sync);
+  sync();
+  box.append(caption,hint,select,restore);
+  parent.append(box);
+  return 1;
+}
+
 function renderMissionTotals(parent){
   const query=(state.query||"").trim().toLowerCase();
   const rows=(state.missionTotals||[]).filter(r=>[r.missionGroup,r.label,r.description,...r.values.map(v=>v.label)]
@@ -3640,6 +3687,36 @@ function renderStoryRecords(parent,rows){
     add(heading,"span","story-count",count?count+(count===1?" record":" records"):records.length?(saved==="No completion record"?"Results only":"No completion record"):"No task details");
     add(heading,"span","story-time",times.length===1?formattedStat("ms",times[0].value):
       times.length?times.length+" saved times":"No saved time");
+    const edits=field.values.filter(v=>v.path&&!v.readOnly);
+    if(edits.length){
+      const changed=add(title,"small","story-draft");
+      const restore=add(panel,"button","secondary story-restore","Restore mission results");
+      restore.type="button";
+      restore.setAttribute("aria-label","Restore results · "+field.label);
+      const sync=()=>{
+        const n=edits.filter(v=>state.pending.has(pendingKey(v))).length;
+        restore.hidden=changed.hidden=!n;
+        changed.textContent=n+" pending";
+      };
+      restore.onclick=()=>{
+        if(!confirm("Restore pending times, medal codes and challenge bits for "+field.label+"?"))return;
+        for(const v of edits)state.pending.delete(pendingKey(v));
+        const i=rows.indexOf(field);
+        const filter=bar.querySelector('[aria-pressed="true"]')?.textContent;
+        renderFields();
+        refreshApplyButton();
+        const root=parent.ownerDocument;
+        const selected=Array.from(root.querySelectorAll(".story-find [aria-pressed]")).find(b=>b.textContent===filter);
+        if(selected)selected.click();
+        const restored=root.querySelectorAll(".story-ledger .story-item")[i];
+        if(restored)restored.open=true;
+        restored?.querySelector("summary")?.focus({preventScroll:true});
+        restored?.scrollIntoView({block:"center"});
+      };
+      panel.addEventListener("input",sync);
+      panel.addEventListener("change",sync);
+      sync();
+    }
     records.forEach((rec,index)=>{
       const line=add(panel,"div","story-result");
       const label=add(line,"div","story-title");
@@ -6508,6 +6585,7 @@ $("#downloadLink").addEventListener("click",async event=>{
 
 function pendingDetails(c) {
   const {item, value} = c;
+  if(item.mode==="last_mission")return {title:"Last mission",change:item.displayValue+" → "+(item.options.find(o=>String(o.value)===String(value))?.label||"Unknown mission")};
   if(item.missionTotal && !c.error){
     const manual=[...state.pending.values()].some(p=>p.item.missionTotal &&
       p.item.recordName===item.recordName && p.item.label==="Total");

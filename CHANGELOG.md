@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Story Recap adds a named Last mission selector, individual result resets and clearer phone layouts.
+
 - Jump between numbered challenges and restore pending completions. Edit nine numeric scores and two tracker flags when present, with exact links from Compare.
 
 - Robberies can check, uncheck or restore one flag across visible saved locations. Three additional bank records have individual controls and direct Compare links.

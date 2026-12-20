@@ -54,3 +54,17 @@ Three saves each exposed 143 owner records with three result fields per owner. B
 The chapter filters count displayed rows, not unique missions or objectives. Editable results requires a writable result path. Without results covers rows without a writable result. Incomplete requires an explicit No. An absent record alone does not establish failure. Expand results opens just the visible rows. Mission images appear where matched.
 
 The shared panel has up to 16 unique counters across all chapters. Required, synthetic lab, other and story missions each have Total, Jason and Lucia. Individual edits adjust a verified matching total unless explicitly overridden. Reset total clears that override. Raul, Tyrone Russo, Moses Watkins and Randy Kozlov have fence counters. A shared path in Contacts points to the same draft. No counter creates a mission result or advances the story.
+
+## Last mission reference and restoring results
+
+The unqualified story000 lastmissionname field (0x702d5a0c) is a signed int32 mission reference. Interpret its bits as an unsigned ID for the story catalog and write the signed decimal representation back to the same Stats token. Three saved examples match the chapter catalog.
+
+| Mission | Chapter | ID | Signed value |
+|---|---|---|---|
+| Gone Fishing | 1 | 03da4607 | 64636423 |
+| Company Cars | 4 | 641c4974 | 1679575412 |
+| The End of the Road | 5 | 9530ab91 | -1791972463 |
+
+The selector shows 99 named choices. Repeated titles include an entry number within that chapter. Unrecognized current references remain unchanged until a named replacement is selected. This single-field edit does not alter completion records, rewards or console metadata. The displayed in-game slot title after a change needs a separate console test.
+
+Restore mission results clears pending times, medal codes and challenge bits for that title only. The last mission selection, chapter counters and other results stay in the draft. [Story field index](sections/story/story-recap-fields.tsv).

@@ -5,6 +5,7 @@ import category_views
 import progress_fields
 import challenge_counters
 import challenge_scores
+import last_mission
 import menu_counts
 import garage_fields
 import compendium
@@ -30,6 +31,12 @@ import math
 def challenge_counts(save):
     for field in challenge_counters.controls(save):
         yield ("Challenge counters", field["challengeCounter"], field["path"]), field["recordName"], str(field["value"])
+
+
+def last_mission_reference(save):
+    field=last_mission.control(save)
+    if field:
+        yield ("Last mission",),field["label"],(field["value"],field["displayValue"],field["missionTab"])
 
 
 def saved_challenge_scores(save):
@@ -1206,6 +1213,7 @@ def compare(editor,before,after):
     cheat_targets=None
     for section,name,read in (
             (tasks.SEC_COMPLETION,"Story records",story_progress),
+            (fl.STATS,"Last mission",last_mission_reference),
             ((tasks.SEC_COMPLETION,tasks.SEC_AMBIENT,side.SEC_DISCOVERY),"Optional tasks",optional_progress),
             (scan_records.coll.SEC,"Collections",collections),
             (scan_records.coll.SEC,"Kenton treasures",kenton_pickups),
@@ -1399,6 +1407,13 @@ def compare(editor,before,after):
                         if ident!=gang_fields.BONUS or any(
                                 loc["id"]==ident and gang_fields.visible(loc) for loc in gangs.read(after)["locations"]):
                             change.update(tab=tab,target=f"/gang/{ident}/slot/{slot}/item")
+                    if key[0]=="Last mission":
+                        _, before_label, _=change["before"]
+                        _, after_label, tab=change["after"]
+                        change.update(area="story-recap",tab=tab,target=last_mission.PATH,control=last_mission.MODE,
+                                      before=before_label,after=after_label)
+                        if before_label==after_label:
+                            change["after"]+=" (reference changed)"
                     if key[0]=="Challenge scores":
                         change.update(area="challenges",tab=key[1],target=key[2],control=challenge_scores.MODE)
                     if key[0]=="Challenge counters":

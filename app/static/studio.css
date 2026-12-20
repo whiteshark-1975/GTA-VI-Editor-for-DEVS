@@ -462,7 +462,10 @@ summary.story-heading:before{content:"›";font-size:21px;color:var(--accent);te
 .story-ledger summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(max-width:980px){
 .story-heading{grid-template-columns:18px 1fr 1fr;gap:6px}
+.story-heading .story-identity{grid-column:2/-1}
+.story-heading .story-identity+span{grid-column:2}
 .story-heading .story-count{grid-column:2;text-align:left}
+.story-heading .story-time{grid-column:3;grid-row:2;overflow-wrap:anywhere}
 .story-time{text-align:left}
 .story-result{grid-template-columns:1fr minmax(155px,1fr) 1fr;margin:0;padding:7px 10px}
 }
@@ -1488,8 +1491,13 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .challenge-counters .record-control{flex-direction:column;align-items:stretch}
 .challenge-counters p{grid-column:1/-1;margin:0;font-size:12px}
 
-.mission-totals { margin:6px 0 14px; padding:10px 14px; border:1px solid #2c455d; background:#101e2c; border-radius:9px }
-.mission-totals summary { cursor:pointer; font-weight:700; color:#88ddff }
+.story-reference,.mission-totals { margin:6px 0 14px; padding:10px 14px; border:1px solid #2c455d; background:#101e2c; border-radius:9px }
+.story-reference select{display:block;width:100%;max-width:640px;min-width:0;margin:6px 0 10px}
+.story-reference summary{overflow-wrap:anywhere}
+.story-reference select,.story-restore{scroll-margin:145px 0 50px}
+.story-draft{color:#ffd684;font-weight:650}
+.story-restore{margin:0 12px 10px}
+.story-reference summary,.mission-totals summary { cursor:pointer; font-weight:700; color:#88ddff }
 .mission-totals p,.mission-totals h4 { margin:10px 0 }
 .mission-line,.mission-fences { display:grid; gap:10px; align-items:start; border-top:1px solid #2c4056; padding:10px 0 }
 .mission-line { grid-template-columns:minmax(155px,2fr) repeat(3,minmax(0,1fr)) }

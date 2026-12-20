@@ -1605,6 +1605,8 @@ function review(entries){
     };
     if(c.item.equipmentUsage)
       button(line,"Go to equipment",()=>locate({area:"equipment",query:c.item.recordName}));
+    if(c.item.mode==="last_mission")
+      button(line,"Go to last mission",()=>locate({area:"story-recap",tab:c.origin?.tab||"prologue"}));
     if(c.item.missionTotal)
       button(line,"Go to mission total",()=>locate({area:"story-recap",tab:c.origin?.tab||"prologue"}));
     if(c.item.storyResult && c.origin?.area==="story-recap"){
@@ -1887,6 +1889,7 @@ function progressComparison(data,options){
       "Racing history":["Open racing history",{area:"activities",tab:"racing"},"game_stat"],
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
+      "Last mission":["Open last mission",{area:"story-recap",tab:entry.tab||"prologue"},"last_mission"],
       "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
       "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Cheat trackers":["See related cheat",{area:"cheats",tab:entry.tab},"cheat"],

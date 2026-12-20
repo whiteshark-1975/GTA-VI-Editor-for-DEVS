@@ -23,9 +23,9 @@ stats	sections/stats/combat-fields.tsv	695
 stats	sections/stats/shops-venues-fields.tsv	987
 stats	sections/stats/stats-fields.tsv	1533
 stats	sections/stats/travel-fields.tsv	285
-stats	sections/stats/unmatched-fields.tsv	100
+stats	sections/stats/unmatched-fields.tsv	99
 stats	sections/stats/wanted-fields.tsv	258
-story	sections/story/story-recap-fields.tsv	445
+story	sections/story/story-recap-fields.tsv	446
 stunts	sections/stunts/stunts-fields.tsv	3375
 vehicles	sections/vehicles/driving-fields.tsv	8346
 vehicles	sections/vehicles/vehicles-fields.tsv	347
