@@ -1120,11 +1120,36 @@ def batch(editor, body, verify, preview=False):
                 if any(c.get("mode")=="race_medal" for c in changes):
                     effects.append("Race medals leave the saved gold counter, completion credit and best results unchanged.")
             if any(c.get("mode")=="character" and any(
-                    key.endswith(("/cardio","/focus","/muscle","/weight","/repair"))
+                    key.endswith(("/cardio","/focus","/muscle","/weight","/repair","/muscleSessions","/cardioSessions"))
                     for key in (c["value"] if c.get("path")=="/character/batch" else [c["path"]]))
                     for c in changes):
                 import character_fields
                 effects.extend(character_fields.training_effects(original,built))
+            if any(c.get("mode")=="character" and any(
+                    key.endswith("/cash") or key.rsplit("/",1)[-1].startswith("moneyownednow")
+                    or key in {"/character/shared/"+kind for kind in ("bank","savings","pending","stash")}
+                    for key in (c["value"] if c.get("path")=="/character/batch" else [c["path"]]))
+                    for c in changes):
+                import character_fields as cf
+                old_money,new_money=map(cf.money.scan,(original,built))
+                for inv,who in enumerate(cf.PEOPLE):
+                    if not any(i["kind"]=="cash" and i["inv"]==inv for i in old_money["items"]) and any(
+                            i["kind"]=="cash" and i["inv"]==inv for i in new_money["items"]):
+                        effects.append(f"{who.title()} · Adds one cash entry to the empty wallet.")
+                    for kind,label in (("checking","Checking"),("combined","Combined cash"),
+                                       ("savings","Savings"),("stash","Stash"),("cash","Pocket cash")):
+                        old,new=(cf._account_mirror(info,kind,inv) for info in (old_money,new_money))
+                        if len(old)==len(new)==1 and old!=new:
+                            amounts=" → ".join("$"+format(n,",").replace(",",".") for n in (old[0],new[0]))
+                            effects.append(f"{who.title()} · {label} counter · {amounts}")
+                account_keys={key for c in changes if c.get("mode")=="character"
+                              for key in (c["value"] if c.get("path")=="/character/batch" else [c["path"]])}
+                for row in cf.account_rows(built):
+                    if "/character/shared/"+row["accountKind"] not in account_keys:
+                        continue
+                    warning=row["values"][0].get("accountWarning")
+                    if warning and warning not in effects:
+                        effects.append(warning)
             import range_access
             warnings=range_access.conflicts(stage._save,changes)
             if warnings:

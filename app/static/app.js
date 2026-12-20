@@ -5018,13 +5018,28 @@ function pendingDetails(c) {
     return ["money","dollars"].includes(item.unit) ? "$" + text : text;
   }
   const wallet=item.mode==="character" && item.unit==="money" && !c.error;
+  if(wallet && item.walletCounter)return {title:item.label+" · "+item.recordName,
+    change:show(item.value)+" → "+show(value)+" · Manual counter override after linked updates. This field does not move money."};
+  if(wallet && item.accountKind)return {title:"Wallet · "+item.recordName,
+    change:show(item.value)+" → "+show(value)+" · "+accountEffect(item)+(item.accountWarning?" "+item.accountWarning:"")};
+  if(wallet && item.emptyWallet)return {title,change:show(item.value)+" → "+show(value)+
+    " · Adds the first cash entry to "+item.label+"’s empty wallet and updates linked totals."};
   if(item.robberyHistory && item.linkedTotal && !c.error){
     const difference=BigInt(value)-BigInt(item.value);
     return {title,change:show(item.value)+" → "+show(value)+" · Total "+
       (difference<0n?"−":"+")+show(String(difference<0n?-difference:difference))};
   }
   return {title, change:show(item.value) + " → " + (c.error ? String(value) : show(value)) +
-    (wallet?" · "+BigInt(value)+" whole dollars in "+item.label+"’s wallet. Linked cash totals update. Bank and savings stay unchanged.":"")};
+    (wallet?" · "+BigInt(value)+" whole dollars in "+item.label+"’s wallet. Linked cash totals update.":"")};
+}
+
+function accountEffect(item){
+  return ({
+    bank:"Updates matching totals and the latest checking ledger balance when present.",
+    savings:"Savings are separate from checking and pocket cash.",
+    pending:"Queued funds. Changes the pending ledger. Spending these funds in game is unverified.",
+    stash:"Stored cash. Matching stash and combined totals update together."
+  })[item.accountKind] || item.hint || "";
 }
 
 function buildChanges(pending){
@@ -5286,17 +5301,18 @@ $("#applyChanges").addEventListener("click", async () => {
       payload.previewSha256=preset.previewSha256;
     }
     const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
-    const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair)$/.test(c.item.path));
+    const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
+    const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>["time_record","vehicle_discovery","animal_discovery","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>["time_record","vehicle_discovery","animal_discovery","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
-        if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
+      if((accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+        if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
       if(removals.length){
@@ -6880,7 +6896,9 @@ function renderCharacter(list) {
   const bars = ["healthmax", "staminamax", "meleestaminamax", "specialabilitymax"];
   const skills = Array.from({length:7}, (_, i) => "skill" + (i + 1));
   const controls = new Map();
-  for (const row of state.fields) for (const item of row.values) {
+  const trainingSessions=state.fields.flatMap(row=>row.values.map(v=>v.trainingMeter).filter(Boolean));
+  const characterRows=[...state.fields,...trainingSessions.map(v=>({label:v.recordName,values:[v]}))];
+  for (const row of characterRows) for (const item of row.values) {
     if (!item.path || item.readOnly) continue;
     item.recordName=row.label;
     const input = inputFor(item);
@@ -7004,13 +7022,24 @@ function renderCharacter(list) {
   const gear = panel("Profile & gear");
   const wallet = panel("Wallet");
   const wallets=add(wallet,"div","wallet-grid");
-  for(const person of people){
-    const box=add(wallets,"div","crew-stat wallet-box "+person.toLowerCase());
-    add(box,"strong","",person+" · Cash on hand");
-    const f=get(person,"cash");
+  const accounts=state.fields.filter(r=>r.values.some(v=>v.accountKind));
+  const balances=people.map(person=>({person,caption:person+" · Cash on hand",f:get(person,"cash"),
+    saved:state.fields.find(r=>r.label==="Cash on hand")?.values.find(v=>v.label===person)}));
+  let accountGrid;
+  if(accounts.length){
+    add(wallet,"h3","account-heading","Accounts & stored cash");
+    accountGrid=add(wallet,"div","account-grid");
+    for(const row of accounts)for(const saved of row.values){
+      if(saved.accountKind)balances.push({caption:row.label,f:controls.get(saved.path),saved});
+    }
+  }
+  for(const {person,caption,f,saved} of balances){
+    const account=saved?.accountKind;
+    const box=add(account?accountGrid:wallets,"div","crew-stat wallet-box "+(account?"account-box":person.toLowerCase()));
+    add(box,"strong","",caption);
     if(!f){
-      const saved=state.fields.find(r=>r.label==="Cash on hand")?.values.find(v=>v.label===person);
       if(saved && /^\d+$/.test(saved.value))add(box,"strong","","$"+formattedStat("money",saved.value));
+      if(/^-?\d+$/.test(saved?.pocketStat))add(box,"small","","Pocket counter · $"+formattedStat("money",saved.pocketStat));
       add(box,"small","",saved?.hint||"Wallet unavailable");
       continue;
     }
@@ -7020,19 +7049,25 @@ function renderCharacter(list) {
     for(const event of ["focus","blur","input"])
       f.input.addEventListener(event,()=>requestAnimationFrame(revealWalletAmount));
     f.input.title="Whole dollars · 12500, 12.500 or 12,500";
-    const hint=add(box,"small","","Limit $"+formattedStat("money",f.item.maximum)+" · Whole dollars only. 12.500 and 12,500 both mean 12500.");
-    hint.id="wallet-"+person;
+    const hint=add(box,"small","",(f.item.emptyWallet?"Empty wallet. Applying a positive amount adds the first cash entry. ":"")+
+      "Limit $"+formattedStat("money",f.item.maximum)+" · "+(account?accountEffect(f.item):"Whole dollars only. 12.500 and 12,500 both mean 12500."));
+    hint.id="wallet-"+(account||person);
+    if(f.item.accountWarning){
+      const notice=add(box,"small","crew-warning",f.item.accountWarning);
+      notice.id=hint.id+"-warning";
+      hint.append(document.createTextNode(" "),notice);
+    }
     f.input.dataset.hint=hint.id;
     f.input.setAttribute("aria-describedby",hint.id);
     const summary=add(box,"div","wallet-summary");
     const amount=add(summary,"span","wallet-saved","In save · $"+formattedStat("money",f.item.value));
     const delta=add(amount,"small","wallet-delta");
     const updateCash=value=>{
-      set(person,"cash",formattedStat("money",value));
+      set(person||"shared",account||"cash",formattedStat("money",value));
       f.input.focus({preventScroll:true});
     };
-    const limit=button(summary,"Max",()=>updateCash(f.item.maximum),person+" · Set cash to the wallet limit");
-    const reset=button(summary,"Reset",()=>updateCash(f.item.value),person+" · Reset cash to the saved amount");
+    const limit=button(summary,"Max",()=>updateCash(f.item.maximum),account?caption+" · Max":person+" · Set cash to the wallet limit");
+    const reset=button(summary,"Reset",()=>updateCash(f.item.value),account?caption+" · Reset":person+" · Reset cash to the saved amount");
     const syncCash=()=>{
       const draft=state.pending.get(pendingKey(f.item));
       reset.disabled=!draft;
@@ -7047,7 +7082,58 @@ function renderCharacter(list) {
     watch(f,syncCash);
     f.input.addEventListener("change",syncCash);
   }
-  add(wallet,"p","muted","Personal cash updates the linked cash totals. Bank and savings stay unchanged.");
+  add(wallet,"p","muted","Edit balances independently. Apply changes saves all pending amounts together.");
+  const counters=state.fields.filter(r=>r.values.some(v=>v.walletCounter));
+  if(counters.length){
+    const details=add(wallet,"details","wallet-counters");
+    const edited=counters.some(r=>r.values.some(v=>v.path && state.pending.has(pendingKey(v))));
+    details.open=edited || !!query;
+    add(details,"summary","","Advanced · Stored cash counters");
+    add(details,"p","muted","These counters normally follow balance edits. A manual entry overrides the linked result when you apply. It does not change spendable funds.");
+    const grid=add(details,"div","wallet-counter-grid");
+    const dollars=n=>"$"+formattedStat("money",n);
+    const savedNumber=f=>f && /^\d+$/.test(String(f.item.value)) ? BigInt(f.item.value) : null;
+    for(const person of people){
+      const box=add(grid,"div","crew-stat wallet-counter-owner "+person.toLowerCase());
+      add(box,"strong","",person+" · Stored counters");
+      for(const row of counters){
+        const item=row.values.find(v=>v.label===person && v.walletCounter);
+        if(!item)continue;
+        const f=controls.get(item.path);
+        const line=add(box,"div","wallet-counter-row");
+        add(line,"span","",row.label);
+        if(!f){add(line,"small","",item.hint||"Unavailable");continue;}
+        const amount=add(line,"div","wallet-amount");
+        add(amount,"span","","$");
+        amount.append(f.input);
+        f.input.title="Stored counter · Whole dollars";
+        const saved=add(line,"small","muted","Saved "+dollars(item.value));
+        const reset=button(line,"Reset",()=>set(person,item.walletCounter,formattedStat("money",item.value)),
+          person+" · Reset "+row.label);
+        watch(f,()=>{
+          const dirty=state.pending.has(pendingKey(item));
+          reset.disabled=!dirty;
+          line.dataset.changed=String(dirty);
+          saved.textContent="Saved "+dollars(item.value)+(dirty?" · Manual override":"");
+        });
+      }
+      const showSum=(name,keys,kind)=>{
+        const values=keys.map(([owner,k])=>savedNumber(get(owner,k)));
+        const stored=savedNumber(get(person,kind));
+        if(values.includes(null)||stored===null)return;
+        const sum=values.reduce((a,b)=>a+b,0n);
+        const diff=stored-sum;
+        const note=add(box,"div","wallet-derived");
+        add(note,"small","muted","Calculated from saved values · "+name);
+        add(note,"strong","",dollars(sum));
+        add(note,"small",diff?"crew-warning":"muted",diff?
+          "Stored counter is "+dollars(diff<0n?-diff:diff)+(diff>0n?" higher":" lower"):"Matches stored counter");
+      };
+      showSum("Checking + pending",[["shared","bank"],["shared","pending"]],"moneyownednowbank");
+      showSum("Pocket + stored checking + stored stash",[[person,"cash"],[person,"moneyownednowbank"],[person,"moneyownednowstash"]],"moneyownednow");
+    }
+  }
+  const vestName = v => ({stored:"Stored",worn:"Worn",can_add:"Owned · Empty",no_vest:"No vest"})[v?.state] || "Unverified";
   const summary = add(core,"div","crew-summary");
   for (const [key,label,description] of [
     ["health","Current health","Active character · Above 100 is boosted"],
@@ -7063,8 +7149,16 @@ function renderCharacter(list) {
       add(cell,"strong","",String(saved ?? "Unavailable"));
     } else if (key === "armour") {
       const {amount,limit} = f.item;
-      action(top,"Shared",key,1,amount>=limit?"Full":"Fill armour",amount<limit);
-      add(cell,"strong","crew-amount",amount+" / "+limit);
+      if(limit>0)action(top,"Shared",key,1,amount>=limit?"Full":"Fill armour",amount<limit);
+      else if(!query)button(top,"Manage vests",()=>{
+        show("Profile & gear");
+        const target=gear.querySelector(".crew-vest");
+        target?.scrollIntoView({block:"center"});
+        target?.focus({preventScroll:true});
+      });
+      add(cell,"strong","crew-amount",limit>0?amount+" / "+limit:"No armour stored");
+      add(cell,"small","",people.map(p=>p+" · "+vestName(get(p,"vest")?.item.vest)).join("   /   "));
+      continue;
     } else {
       button(top,key==="love"?"Max Love":"Max",()=>max("Shared",[key]),"Max "+label);
       value(cell,"Shared",key);
@@ -7081,7 +7175,24 @@ function renderCharacter(list) {
       const portrait = add(head,"img");
       portrait.src = "/photos/"+(person==="Lucia"?"lucia-caminos":"jason-duval")+".avif";
       portrait.alt = "";
-      add(head,"strong","",person);
+      const identity=add(head,"div","crew-identity");
+      add(identity,"strong","",person);
+      const detail=add(identity,"small","crew-status");
+      const scope=panel===core?training:panel===talent?skills:["profile","profileLevel"];
+      const inputs=scope.map(k=>get(person,k)).filter(Boolean);
+      const status=()=>{
+        if(inputs.length!==scope.length){detail.textContent="Partial records";return;}
+        if(inputs.some(f=>state.pending.get(pendingKey(f.item))?.error)){detail.textContent="Check values";return;}
+        if(panel===gear){
+          const [score,level]=inputs;
+          detail.textContent=score.item.presets?.find(x=>x.value===+score.input.value&&x.level===+level.input.value)?.name || "Custom score";
+        }else{
+          const full=inputs.filter(f=>Number(f.input.value)===f.item.maximum).length;
+          detail.textContent=full+" / "+inputs.length+(panel===core?" levels at max":" skills at max");
+        }
+      };
+      for(const field of inputs)field.input.addEventListener("input",status);
+      status();
       button(head,actionLabel,()=>run(person),person+" · "+hint);
     }
     return add(t,"tbody");
@@ -7117,8 +7228,48 @@ function renderCharacter(list) {
     if(canMaxProfile(p))professional(p);
   },"Max training, bars, charge and skills. Set Professional for supported profiles and weight 1. Excludes vest and shared values.");
   group(main,"Training · Experimental",training,"Max training");
-  for (const [i,k] of training.entries()) row(main,["Strength","Cardio","Focus"][i],
-    i===0?"Max strength sets weight to 1.":"",(cell,p)=>value(cell,p,k,true));
+  for (const [i,k] of training.entries()) {
+    const name=["Strength","Cardio","Focus"][i];
+    row(main,name,i===0?"Max strength sets weight to 1.":"",(cell,p)=>value(cell,p,k,true));
+    if(!trainingSessions.some(m=>m.trainingSession===k))continue;
+    row(main,name+" sessions","Toward next level",(cell,p)=>{
+      const saved=trainingSessions.find(m=>m.label===p && m.trainingSession===k);
+      const f=get(p,k+"Sessions"),level=get(p,k);
+      if(!f || !level){
+        add(cell,"span","",String(saved?.value??"Unavailable"));
+        if(saved?.hint)add(cell,"small","",saved.hint);
+        return;
+      }
+      const line=add(cell,"div","crew-line sessions");
+      const steps=add(line,"div","crew-levels");
+      const buttons=[0,1,2].map(n=>button(steps,String(n),()=>set(p,k+"Sessions",n),p+" · "+name+" sessions "+n));
+      line.append(f.input);
+      const guide=add(cell,"small","session-guide");
+      function refresh(){
+        const draft=state.pending.get(pendingKey(f.item));
+        const change=state.pending.get(pendingKey(level.item));
+        const changed=change && !change.error;
+        const reset=changed&&!draft;
+        if(!draft)f.input.value=String(reset?0:f.item.value);
+        const display=reset?0:Number(f.input.value);
+        for(const [n,b] of buttons.entries())b.setAttribute("aria-pressed",String(n===display));
+        cell.dataset.changed=String(!!draft);
+        guide.textContent=draft?"Saved "+f.item.value+" · Manual override":reset?"Saved "+f.item.value+" · Resets to 0 on level change":
+          +level.input.value===level.item.maximum?"Max level · No further level to earn":"Sessions toward the next level";
+      }
+      watch(f,refresh);
+      watch(level,()=>{
+        const change=state.pending.get(pendingKey(level.item));
+        f.input.dataset.expectedDisplay=String(change&&!change.error?0:f.item.value);
+        const pending=state.pending.get(pendingKey(f.item));
+        if(pending&&!pending.error&&String(pending.value)===f.input.dataset.expectedDisplay){
+          state.pending.delete(pendingKey(f.item));
+          refreshApplyButton();
+        }
+        refresh();
+      });
+    });
+  }
   row(main,"Weight","Level 1 is lightest.",(cell,p)=>{
     value(cell,p,"weight",true);
     const f=get(p,"repair");
@@ -7133,6 +7284,23 @@ function renderCharacter(list) {
     if (get(p,"meter")) button(line,"Fill",()=>max(p,["meter"]),p+" · Fill special meter");
   });
   add(core,"p","crew-foot","Max everything also raises skills and sets Professional for supported profiles. Shared values and vest actions stay separate.");
+  const linked=[...training,"weight",...bars].filter(key=>people.some(p=>get(p,key)?.item.linkedStats?.length));
+  if(linked.length){
+    const details=add(core,"details","crew-links");
+    add(details,"summary","","Saved training and bar details");
+    add(details,"p","muted","Read-only values for each character in the working copy. Levels start at 1. Edit the controls above to update linked records.");
+    for(const key of linked){
+      const line=add(details,"div","crew-link-row");
+      add(line,"strong","",people.map(p=>get(p,key)?.row.label).find(Boolean));
+      for(const person of people){
+        const cell=add(line,"div",person.toLowerCase());
+        add(cell,"strong","",person);
+        const item=get(person,key)?.item;
+        if(!item?.linkedStats?.length){add(cell,"small","","Unavailable");continue;}
+        for(const stat of item.linkedStats)add(cell,"small","",stat.label+" · "+stat.saved);
+      }
+    }
+  }
   const skillRows = table(talent,"Skill","Max skills",p=>max(p,skills),"Max all seven skills");
   row(skillRows,"Raise together","Only raises lower values.",(cell,p)=>{
     const line=add(cell,"div","crew-line");
@@ -7168,7 +7336,9 @@ function renderCharacter(list) {
   row(profiles,"Vest","Wearing a vest changes the saved outfit. Removing it takes it out of inventory.",(cell,p)=>{
     const vest=get(p,"vest")?.item.vest;
     if (!vest) return add(cell,"small","","Unavailable");
-    add(cell,"strong","",vest.state.replaceAll("_"," ")+" · "+(vest.armour??"–")+" / "+(vest.max??"–"));
+    cell.parentElement.classList.add("crew-vest");
+    cell.parentElement.tabIndex=-1;
+    add(cell,"strong","",vestName(vest)+(vest.max>0?" · "+(vest.armour??"–")+" / "+vest.max:""));
     const actions=add(cell,"div","crew-line");
     if (vest.state==="can_add") action(actions,p,"vest",3,"Fill vest",true);
     action(actions,p,"vest",1,"Wear vest",vest.canWear);
@@ -7199,9 +7369,7 @@ function renderCharacter(list) {
     }
     if (!visible) add(list,"p","muted","No matching character controls.");
   }
-  $("#fieldTotal").textContent="";
+  $("#fieldTotal").textContent=state.fields.length+" records";
 }
 
 initializeEditor();
-
-$("#credits").onclick = () => $("#creditsDialog").showModal();

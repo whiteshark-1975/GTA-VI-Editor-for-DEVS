@@ -1,5 +1,29 @@
 # 21 — Gym, Professional, love, news
 
+## Character controls and the Stats section
+
+### Training sessions
+
+For each player, ScriptCharacterPhysique (46f14889) stores Strength sessions (9e5680ec) and Cardio sessions (62d12a89). These are counts from 0 to 2, separate from the displayed level. Focus and Weight have no corresponding controls. A level change resets its meter. An explicit session value in the same edit takes precedence after that reset. At maximum level the stored count remains editable.
+
+Verify one physique section, one Stats section, unique records and agreement with the player's currentlevel stat before writing. Missing meters, mismatched levels and counts outside the verified range remain visible where available without generating new records.
+
+The [linked field list](sections/characters/character-fields.tsv) identifies 38 linked Stats records on the shared example. A linked control edits several related values through the character writer. It does not expose a free-standing write for each mirror.
+
+* Each capacity updates points and rank alongside both attribute slots. Current health is separate.
+* Strength, cardio, focus and weight display the stored level plus one. For cardio, focus and weight the engine increases the appropriate history counter to preserve the difference between level ups and downs. It does not apply this rule to strength.
+* Each cash control addresses a personal inventory wallet and its pocket cash mirror. Checking and savings remain separate.
+* In the bundled SARC0001 Jason holds $1,144. Lucia has a wallet with an empty cash box and a zero pocket stat. A positive first deposit registers one child under that existing box using the engine row allocator, reserving IDs across inventories. The normal money writer updates its quantity, pocket cash and combined total. The editor checks capacity and re-reads the result. Zero leaves the empty box alone.
+* A missing box, ambiguous parent, duplicate cash row or conflicting stat needs investigation. A pocket counter alone cannot prove spendable cash. First deposits still need in-game spend and reload verification.
+
+### Character → Wallet → Accounts & stored cash
+
+The editor lists BuckMe checking, Family Savings, pending deposits and the safehouse stash when the save contains them. On the bundled sample the four balances are $1,966,518, $2,000,000, $368,400 and $0 respectively. The early SARC0003 test fixture has only the stash. A missing account is different from an existing empty one.
+
+The saved checking counter in the sample is $2,350,798. Checking plus pending deposits is $2,334,918. The $15,880 discrepancy triggers an advisory. The money engine updates matching mirrors and leaves an unmatched checking counter alone. Review shows actual changes to the related counters. Combined cash can change independently of the checking counter.
+
+The normal editor uses the engine's per-account limits. Checking, savings and pending edits verify the matching ledger. Stash edits verify inventory and the relevant counters. The editor checks newly created row IDs against the other inventory. Changing the amount in a queue does not prove that the game will release the funds. Verify that separately on console.
+
 ## Catalogs (engine + sample)
 
 | Module | File |

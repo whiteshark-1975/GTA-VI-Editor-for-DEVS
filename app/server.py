@@ -142,7 +142,7 @@ def export_copy(session: SaveEditor) -> bytes:
 
 
 def wallet_deltas(original: bytes, output: bytes):
-    """Compare spendable wallet rows on the actual download with the loaded copy."""
+    """Compare personal cash and account balances in the download with the loaded copy."""
     if original == output:
         return []
     try:
@@ -154,9 +154,22 @@ def wallet_deltas(original: bytes, output: bytes):
         old, new = [[i["value"] for i in rows if i["kind"] == "cash" and i["inv"] == inv]
                     for rows in scans]
         if old != new:
+            if not old and len(new) == 1:
+                # Only a verified empty wallet can contribute a zero opening balance.
+                import character_fields
+                if any(owner == name.lower() and amount == 0 and limit is not None
+                       for owner, amount, limit, _, _ in character_fields.wallets(original)):
+                    old = [0]
             if len(old) != 1 or len(new) != 1:
                 return None
             result.append(dict(name=name, before=old[0], after=new[0]))
+    for kind, name in (("bank", "BuckMe checking"), ("savings", "Family Savings"),
+                       ("pending", "Pending deposits"), ("stash", "Safehouse stash")):
+        old, new = [[(i["inv"], i["value"]) for i in rows if i["kind"] == kind] for rows in scans]
+        if old != new:
+            if len(old) != 1 or len(new) != 1 or old[0][0] != new[0][0]:
+                return None
+            result.append(dict(name=name, accountKind=kind, before=old[0][1], after=new[0][1]))
     return result
 
 

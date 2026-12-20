@@ -161,7 +161,7 @@ async function open(tool,options={}){
       const domains=state.domains.filter(d=>d.nav!==false);
       if(domains.some(d=>d.id==="character")){
         const shortcuts=[
-          ["Wallet","Jason and Lucia · Personal cash on hand","money pocket balance funds"],
+          ["Wallet","Personal cash, accounts and stored cash","money pocket balance funds bank checking savings BuckMe pending stash Jason Lucia"],
           ["Vitals & training","Health, armour, strength, cardio, focus and weight","love relationship stamina melee special meter"],
           ["Skills","Individual skills and group targets","raise skills"],
           ["Profile & gear","Criminal profile, breaking points and vest","professional body armor"]
@@ -1492,8 +1492,8 @@ async function exportReview(panel,entries){
       node(hashes,"p",key+" · "+data[key]).style.overflowWrap="anywhere";
     if(data.wallets===null)node(panel,"p","Wallet comparison unavailable.");
     for(const w of data.wallets||[]){
-      node(panel,"strong",w.name+" · Wallet $"+formattedStat("money",w.before)+" → $"+formattedStat("money",w.after));
-      node(panel,"small","Personal cash and linked totals");
+      node(panel,"strong",w.name+(w.accountKind?" · $":" · Wallet $")+formattedStat("money",w.before)+" → $"+formattedStat("money",w.after));
+      node(panel,"small",w.accountKind?"Saved account balance":"Personal cash and linked totals");
     }
     if(entries.length)node(panel,"h4","Applied steps · in order");
     for(const entry of entries){
@@ -1866,6 +1866,7 @@ function progressComparison(data,options){
       Cards:["Open card",{area:"collections",tab:"collectible-cards",query},"card","found"],
       "Card inventory":["Open card",{area:"collections",tab:"collectible-cards",query},"card",entry.role],
       Wallet:["Open wallet",{area:"character"},"character"],
+      "Wallet counters":["Open stored counter",{area:"character"},"character"],
       Character:["Open stat",{area:"character"},"character"],
       "Vinyl flags":["Open vinyl",{area:"vehicles",tab:"vinyls"},"vinyl"],
       "Vehicle parts":["Open part",{area:"garage"},"garage"],

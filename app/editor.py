@@ -1723,6 +1723,7 @@ class SaveEditor:
             rows = [garage_fields.snapshot(self.working_path.read_bytes())]
         elif domain == "character":
             rows = character_fields.rows(self.working_path.read_bytes())
+            character_fields.attach_stat_details(self, rows)
         elif domain == "weapons":
             rows = self._weapon_fields(subnav)
         elif domain == "animals":

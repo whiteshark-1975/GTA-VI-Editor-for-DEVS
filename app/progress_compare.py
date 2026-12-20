@@ -853,6 +853,14 @@ def wallet_values(data):
     for owner,amount,limit,_,_ in character_fields.wallets(data):
         if limit is not None:
             yield ("Wallet",owner),owner.title()+" · Cash on hand",amount
+    for row in character_fields.account_rows(data):
+        for field in row["values"]:
+            if field.get("path") and not field.get("readOnly"):
+                yield ("Wallet", "shared", field["accountKind"]), row["label"], int(field["value"])
+    for row in character_fields.wallet_counter_rows(data):
+        for field in row["values"]:
+            if field.get("path") and not field.get("readOnly"):
+                yield ("Wallet counters", field["path"]), field["label"]+" · "+row["label"], int(field["value"])
 
 
 def base_weapons(data):
@@ -1232,8 +1240,8 @@ def compare(editor,before,after):
                         change["tab"]=key[3]
                     if key[0] in ("Vinyl flags","Character"):
                         change["target"]=key[1]
-                    if key[0]=="Wallet":
-                        change["target"]=f"/character/{key[1]}/cash"
+                    if key[0] in ("Wallet","Wallet counters"):
+                        change["target"]=key[1] if key[0]=="Wallet counters" else f"/character/{key[1]}/{key[2] if len(key)==3 else 'cash'}"
                         delta=change["after"]-value
                         for k in ("before","after"):
                             change[k]="$"+format(change[k],",").replace(",",".")
