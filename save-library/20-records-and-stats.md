@@ -57,9 +57,17 @@ Resolve rows by matching joaat(base)/joaat(qual) via `savedit.stat_rows`. Prefer
 
 | Evidence | Addresses | Meaning |
 | --- | ---: | --- |
-| Control | 23,437 | A corresponding control was found while reading the sample. This includes grouped operations. |
+| Control | 23,533 | A corresponding control was found while reading the sample. This includes grouped operations. |
 | Linked control | 26 | A character operation maintains the related stat. |
-| Read only | 198 | The editor presents a saved fact without an independent write. |
-| No direct match | 99 | See [unmatched fields](sections/stats/unmatched-fields.tsv) for remaining identities. Verify the owner and qualifier against gameplay before assigning a name. |
+| Read only | 201 | The editor presents a saved fact without an independent write. |
+| No direct match | 0 | All sample STAT addresses have a route. Some meanings remain unknown. |
 
 This inventory covers one save's STAT section. It does not measure other script sections or prove console persistence. The 61 cheat switches, for instance, live outside this table. See [Challenges and Cheats](23-challenges-cheats.md).
+
+## Additional saved counters and radio choices
+
+The reference save has 96 additional direct controls. Look under Money history (22), Combat (11), Wanted (9), Travel (2), Favorites (2), Vehicles → Driving history (5), Animals → Fishing (6) and All Stats (39). The latter includes 37 values with known storage but unresolved meaning. Their numbers identify controls, not in-game names. Verify them on disposable copies before interpreting a change. Unconfirmed time units remain raw. Consumption shows three protected mission coffee counters for Total, Jason and Lucia.
+
+Radio favorites offer The Chamber 106.6, VCRR and Thrillbilly Mud Club Radio. Only the least favorite selector offers the observed empty value. Keep unrecognized IDs intact. The saved ID is independent of play time. Regular Favorites pair the matching label with the selected ID.
+
+Match owner, base, qualifier, storage type and previous value before writing. Use exact decimal strings for large integers. Compare links the new records to their originating page. The field index measures address coverage for this sample only. It cannot establish the meaning of every value or console persistence.

@@ -1502,6 +1502,17 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .challenge-counters p{grid-column:1/-1;margin:0;font-size:12px}
 
 .story-reference,.mission-totals { margin:6px 0 14px; padding:10px 14px; border:1px solid #2c455d; background:#101e2c; border-radius:9px }
+.extra-stats{border:1px solid #2a4359;border-radius:9px;background:#0e1a29;margin:8px 0;padding:10px 13px}
+.extra-stats summary{cursor:pointer;color:#8ce4ff;line-height:1.55;overflow-wrap:anywhere}
+.extra-stats summary span{margin-left:10px;font-size:12px;color:#b4cadf;white-space:nowrap}
+.extra-stats p{margin:8px 0;font-size:13px;line-height:1.5}
+.extra-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:7px;margin:12px 0 6px}
+.extra-stat-cell{background:#0b1522;padding:10px;display:grid;gap:6px;grid-template-rows:1fr auto;overflow-wrap:anywhere;border-radius:6px;min-width:0}
+.extra-stat-cell.changed{box-shadow:inset 3px 0 var(--accent)}
+.extra-stat-cell label{font-size:13px;color:#e3effd;line-height:1.45}
+.extra-stat-cell label small{color:#8ce4ff}
+#fieldList .extra-stat-cell input{width:100%;min-width:0;max-width:100%;font-variant-numeric:tabular-nums;text-align:right;scroll-margin:145px 0 60px}
+.extra-stats button[hidden]{display:none}
 .story-reference select{display:block;width:100%;max-width:640px;min-width:0;margin:6px 0 10px}
 .story-reference summary{overflow-wrap:anywhere}
 .story-reference select,.story-restore{scroll-margin:145px 0 50px}

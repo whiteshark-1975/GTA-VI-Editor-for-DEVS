@@ -496,6 +496,7 @@ async function readFields(request){
   }
   state.missionTotals = payload.missionTotals || [];
   state.lastMission = payload.lastMission || null;
+  state.additionalStats = payload.additionalStats || [];
   state.fields = payload.fields;
   state.vehicleGarage = null;
   if (state.selectedDomain === "vehicles" && state.fields.some(f=>f.garageModel)) {
@@ -703,7 +704,7 @@ function inputFor(field) {
     input.checked = Boolean(field.value);
   } else {
     input.value =
-      field.type === "string" || field.type === "integer" || field.mode === "run_seconds" || field.mode === "travel_stat" || field.mode === "challenge_score"
+      field.type === "string" || field.type === "integer" || field.mode === "run_seconds" || field.mode === "travel_stat" || field.mode === "challenge_score" || field.mode === "additional_stat"
         ? String(field.value)
         : JSON.stringify(field.value);
   }
@@ -760,7 +761,7 @@ function inputFor(field) {
 }
 
 function displayValue(field, value) {
-  if(field.mode==="challenge_score" && field.type==="number"){
+  if((field.mode==="challenge_score" || field.mode==="additional_stat") && field.type==="number"){
     const [whole,fraction=""]=String(value).split(".");
     const decimals=fraction.replace(/0+$/,"");
     return whole+(decimals?"."+decimals:"");
@@ -836,7 +837,7 @@ function parseInput(input) {
     return raw;
   }
   if (type === "number") {
-    if (input.dataset.mode === "travel_stat" || input.dataset.mode === "challenge_score") {
+    if (input.dataset.mode === "travel_stat" || input.dataset.mode === "challenge_score" || input.dataset.mode === "additional_stat") {
       if (!/^[0-9]{1,13}(?:\.[0-9]{1,6})?$/.test(raw)) throw Error("Enter metres with up to six decimal places.");
       const [whole, fraction = ""] = raw.split(".");
       const integer = BigInt(whole);
@@ -1698,6 +1699,113 @@ function droneMatches(record,query){
   return [record.label,record.description,...record.values.map(v=>v.label)].join(" ").toLowerCase().includes(query);
 }
 
+function renderFavorites(list){
+  const add=(parent,tag,cls,text="")=>{
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  };
+  $(".pagination").hidden=state.total<=state.limit;
+  $("#fieldTotal").textContent=state.total+" favorites";
+  add(list,"p","muted","Choose a favorite seen in a save to set its ID and matching label together. Times and kills stay editable separately. Favorites do not grant ownership.");
+  const filters=add(list,"div","drive-filters");
+  function filterChoice(label,choices){
+    const s=add(filters,"select","secondary");
+    s.setAttribute("aria-label",label);
+    s.add(new Option(label,""));
+    choices.forEach(v=>s.add(new Option(v,v)));
+    return s;
+  }
+  const group=filterChoice("All categories",new Set(state.fields.map(r=>r.favoriteGroup)));
+  const owner=filterChoice("All players",["Total","Lucia","Jason"]);
+  const scope=filterChoice("All favorites",["Set in save","Unset in save","Pending edits"]);
+  const count=add(filters,"span","muted");
+  count.setAttribute("role","status");
+  const table=add(list,"div","favorite-list");
+  const rows=state.fields.map((r,index)=>{
+    const row=add(table,"section","favorite-row");
+    const title=add(row,"div","favorite-title");
+    const name=r.label+" · "+r.favoriteOwner;
+    add(title,"strong","",name);
+    add(title,"small","muted","Saved · "+r.favoriteName);
+    const picture=add(title,"div","favorite-picture");
+    const choice=add(row,"div","favorite-choice");
+    const pick=add(choice,"select","secondary");
+    pick.setAttribute("aria-label",name+" · Favorite");
+    pick.add(new Option("Custom or unidentified",""));
+    pick.options[0].disabled=true;
+    const options=r.favoriteChoices||[];
+    const ids=r.values.filter(v=>["favoriteid","favoritelabel"].includes(v.favoriteField));
+    const metrics=add(row,"div","favorite-metrics");
+    const advanced=add(choice,"details","favorite-details");
+    add(advanced,"summary","","Edit identifiers");
+    const inputs=new Map();
+    for(const [i,v] of r.values.entries()){
+      const {control,input,item}=renderRecordControl({...v},name);
+      if(ids.includes(v))item.favoriteRow=r;
+      (ids.includes(v)?advanced:metrics).append(control);
+      if(!input)continue;
+      input.id="favorite-"+index+"-"+i;
+      input.setAttribute("aria-label",name+" · "+v.label);
+      control.querySelector("label").htmlFor=input.id;
+      bindPendingInput(input,item);
+      inputs.set(v.favoriteField,input);
+      if(ids.includes(v)&&v.path===state.reviewTarget?.path)advanced.open=true;
+    }
+    if(!ids.length){choice.hidden=true;return {r,row};}
+    const choices=[...options];
+    if(ids.some(v=>String(v.value)==="0") && ids.every(v=>String(v.value)==="0"))
+      choices.unshift({name:"Unset in save",fields:Object.fromEntries(ids.map(v=>[v.favoriteField,"0"]))});
+    choices.forEach((v,i)=>pick.add(new Option(v.name,String(i))));
+    pick.disabled=!options.length || ids.some(v=>!inputs.has(v.favoriteField));
+    const reset=add(choice,"button","secondary","Reset choice");
+    reset.type="button";
+    function refresh(){
+      const match=choices.findIndex(opt=>ids.every(v=>opt.fields[v.favoriteField]===inputs.get(v.favoriteField)?.value));
+      pick.value=match<0?"":String(match);
+      const option=choices[match];
+      if(picture.dataset.choice!==pick.value){
+        picture.dataset.choice=pick.value;
+        picture.replaceChildren();
+        if(option?.photo)photoTile(picture,{label:option.name,description:name,photo:option.photo});
+      }
+      reset.hidden=!ids.some(v=>state.pending.has(pendingKey(v)));
+    }
+    function stage(fields){
+      for(const v of ids){
+        const input=inputs.get(v.favoriteField);
+        if(!input)continue;
+        input.value=String(fields?.[v.favoriteField]??v.value);
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+      refresh();
+    }
+    pick.onchange=()=>{if(pick.value!=="")stage(choices[Number(pick.value)].fields);};
+    reset.onclick=()=>{stage();pick.focus();};
+    advanced.addEventListener("input",refresh);
+    refresh();
+    return {r,row};
+  });
+  function filter(){
+    let visible=0;
+    for(const {r,row} of rows){
+      const pending=r.values.some(v=>state.pending.has(pendingKey(v)));
+      row.classList.toggle("has-edits",pending);
+      row.hidden=Boolean((group.value&&group.value!==r.favoriteGroup)||(owner.value&&owner.value!==r.favoriteOwner)||
+        (scope.value==="Pending edits"&&!pending&&!row.contains(document.activeElement))||
+        (scope.value==="Set in save"&&r.favoriteName==="Unset")||(scope.value==="Unset in save"&&r.favoriteName!=="Unset"));
+      if(!row.hidden)visible++;
+    }
+    count.textContent=visible+" of "+rows.length+" favorites";
+  }
+  filters.onchange=filter;
+  table.addEventListener("input",filter);
+  table.addEventListener("focusout",()=>setTimeout(filter,0));
+  filter();
+}
+
 function renderConsumption(list){
   const add=(parent,tag,cls,text="")=>{
     const node=document.createElement(tag);
@@ -2185,6 +2293,74 @@ function renderStudiedCounters(list) {
   list.append(panel);
 }
 
+function renderAdditionalStats(list){
+  const search=(state.query||"").trim().toLowerCase();
+  let total=0;
+  for(const [index,group] of (state.additionalStats||[]).entries()){
+    const values=group.values.filter(v=>[group.label,v.recordName,v.label,group.description,v.options?.[v.value],v.options?.[state.pending.get(pendingKey(v))?.value]].join(" ").toLowerCase().includes(search));
+    if(!values.length)continue;
+    const add=(parent,tag,text="",cls="")=>{
+      const el=document.createElement(tag);
+      if(text)el.textContent=text;
+      if(cls)el.className=cls;
+      parent.append(el);
+      return el;
+    };
+    const box=add(list,"details","","extra-stats");
+    const header=add(box,"summary");
+    add(header,"strong",group.label);
+    const count=add(header,"span");
+    if(group.description)add(box,"p",group.description,"muted");
+    const grid=add(box,"div","","extra-stats-grid");
+    const rows=[];
+    for(const [i,v] of values.entries()){
+      const cell=add(grid,"div","","extra-stat-cell");
+      const name=[...new Set([v.recordName,v.label].filter(x=>x&&x!==group.label))].join(" · ")||v.label;
+      const title=add(cell,"label",name);
+      const unit=v.unit==="money"||v.unit==="dollars"?"$":v.unit==="ms"?"Time":v.unit;
+      if(unit)add(title,"small"," "+unit);
+      if(v.readOnly||!v.path){
+        add(cell,"span",v.displayValue??v.value??"Unavailable","muted");
+      }else{
+        const input=inputFor(v);
+        title.htmlFor=input.id="extra-stat-"+index+"-"+i;
+        input.setAttribute("aria-label",group.label+" · "+name);
+        cell.append(input);
+        bindPendingInput(input,v);
+        rows.push({cell,v,input});
+      }
+      if(v.hint)add(cell,"small",v.hint,"muted");
+    }
+    const restore=add(box,"button","Restore visible values","secondary");
+    restore.type="button";
+    restore.setAttribute("aria-label","Restore visible values · "+group.label);
+    const refresh=()=>{
+      let n=0;
+      for(const {cell,v} of rows){
+        const dirty=state.pending.has(pendingKey(v));
+        cell.classList.toggle("changed",dirty);
+        if(dirty)n++;
+      }
+      count.textContent=values.length+(values.length===1?" field":" fields")+(n?" · "+n+" pending":"");
+      restore.hidden=!n;
+    };
+    restore.onclick=()=>{
+      for(const {v,input} of rows){
+        if(!state.pending.has(pendingKey(v)))continue;
+        input.value=formattedStat(v.unit,v.value);
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+      refresh();
+    };
+    box.addEventListener("input",refresh);
+    box.addEventListener("change",refresh);
+    refresh();
+    box.open=!!search||!restore.hidden||rows.some(({v})=>v.path===state.reviewTarget?.path);
+    total+=values.length;
+  }
+  return total;
+}
+
 function renderFields() {
   const list = $("#fieldList");
   if(state.fieldRead){
@@ -2196,9 +2372,14 @@ function renderFields() {
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
-  const extraHits=renderExtraWeaponHistory(list)+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list);
+  const extraCount=renderAdditionalStats(list);
+  const extraHits=extraCount+renderExtraWeaponHistory(list)+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
+    return;
+  }
+  if(state.selectedDomain==="stats" && state.selectedSubnav==="favorites"){
+    renderFavorites(list);
     return;
   }
   if(state.selectedDomain==='stats' && state.selectedSubnav==='consumption'){
@@ -2575,7 +2756,7 @@ function renderFields() {
   }
 
   const end = Math.min(state.offset + state.limit, state.total);
-  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission records":cheatExtras.length?"See additional switches":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery records":"0 results";
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission records":cheatExtras.length?"See additional switches":extraCount?"See saved statistics":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery records":"0 results";
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
@@ -6670,6 +6851,16 @@ function pendingDetails(c) {
     const effect=item.linkedTotal&&!manual?" · Total "+(delta>0n?"+":"")+delta:
       item.label==="Total"?" · Manual total":"";
     return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+effect};
+  }
+  if(item.favoriteRow && !c.error){
+    const row=item.favoriteRow;
+    const option=row.favoriteChoices.find(opt=>row.values.every(v=>{
+      if(!Object.hasOwn(opt.fields,v.favoriteField))return true;
+      const draft=state.pending.get(pendingKey(v));
+      return !draft?.error && String(draft?.value??v.value)===opt.fields[v.favoriteField];
+    }));
+    const change=option?row.favoriteName+" → "+option.name:String(item.value)+" → "+String(value)+" · Custom identifiers";
+    return {title:item.recordName+" · "+item.label,change};
   }
   if(item.hideoutLoot && c.description)
     return {title:(item.recordName||"Hideout")+" · Key loot",change:c.description};

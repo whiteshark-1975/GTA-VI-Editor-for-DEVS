@@ -1066,3 +1066,23 @@ dialog::backdrop {background:#0009}
 .extra-weapon summary{padding:12px;cursor:pointer;color:#eef6ff;font-size:13px;font-weight:650;overflow-wrap:anywhere}
 .extra-weapon summary span{display:inline-block;margin-left:10px;font-size:12px;color:#75e4da}
 .extra-weapon .record-control label{display:block;white-space:normal;overflow-wrap:anywhere}
+
+.favorite-list {container-type:inline-size}
+.favorite-row:not([hidden]) {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.15fr);align-items:start;gap:12px;padding:14px;border-bottom:1px solid #28384a}
+.favorite-row:nth-child(odd) {background:#12213380}
+.favorite-row.has-edits {box-shadow:inset 3px 0 #48e1d4}
+.favorite-title,.favorite-choice:not([hidden]),.favorite-metrics,.favorite-row .record-control {display:grid;min-width:0;gap:6px}
+.favorite-title small {color:#b4d7c8}
+.favorite-picture:empty {display:none}
+.favorite-picture .item-photo {width:min(148px,100%);height:78px}
+.favorite-picture img {height:100%;width:100%;object-fit:contain}
+.favorite-row input,.favorite-row select {width:100%;max-width:none;min-width:0;font-variant-numeric:tabular-nums}
+.favorite-row label,.favorite-row summary {font-size:12px;color:#aabed2}
+.favorite-row summary {cursor:pointer;padding:5px 0}
+.favorite-row .record-control {margin:0 0 5px}
+.favorite-row .record-control label {display:block}
+.favorite-choice button {justify-self:start}
+@container (max-width:680px){
+  .favorite-row:not([hidden]) {grid-template-columns:minmax(0,1fr);gap:7px}
+  .favorite-metrics:empty {display:none}
+}

@@ -1426,6 +1426,9 @@ stats/consumption	Item use	Weed	Total	0x5b5eeffe	Total	0x0213173c	numused	0xd93d
 stats/consumption	Item use	Zombix	Jason	0x25350e5c	Jason	0x0213173c	numused	0x12e74b83	zombix	u32		consumption_stat	Control
 stats/consumption	Item use	Zombix	Lucia	0xb3634b85	Lucia	0x0213173c	numused	0x12e74b83	zombix	u32		consumption_stat	Control
 stats/consumption	Item use	Zombix	Total	0x5b5eeffe	Total	0x0213173c	numused	0x12e74b83	zombix	u32		consumption_stat	Control
+stats/consumption	Mission	Task Grocery Coffee	Jason	0x25350e5c	Jason	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			Read only
+stats/consumption	Mission	Task Grocery Coffee	Lucia	0xb3634b85	Lucia	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			Read only
+stats/consumption	Mission	Task Grocery Coffee	Shared	0x5b5eeffe	Total	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			Read only
 stats/consumption	Overpowers	All overpowers	Jason	0x25350e5c	Jason	0xdef0d42f	overpowers	0x00000000		int32		consumption_stat	Control
 stats/consumption	Overpowers	All overpowers	Lucia	0xb3634b85	Lucia	0xdef0d42f	overpowers	0x00000000		int32		consumption_stat	Control
 stats/consumption	Overpowers	All overpowers	Total	0x5b5eeffe	Total	0xdef0d42f	overpowers	0x00000000		int32		consumption_stat	Control
@@ -1477,6 +1480,8 @@ stats/favorites	Health and exercise	Health state	Saved label ID	0x25350e5c	Jason
 stats/favorites	Health and exercise	Health state	Saved label ID	0xb3634b85	Lucia	0x70e5cd16	favoritelabel	0x8870468e		u32		favorite_stat	Control
 stats/favorites	Health and exercise	Health state	Time · raw	0x25350e5c	Jason	0x18de1a0f	favoritetime	0x8870468e		int64		favorite_stat	Control
 stats/favorites	Health and exercise	Health state	Time · raw	0xb3634b85	Lucia	0x18de1a0f	favoritetime	0x8870468e		int64		favorite_stat	Control
+stats/favorites	Radio favorites	Least favorite station	Least favorite station	0x5b5eeffe	Total	0x9b521a7c	leastfavoritestation	0x00000000		u32		additional_stat	Control
+stats/favorites	Radio favorites	Most favorite station	Most favorite station	0x5b5eeffe	Total	0x93df68c5	mostfavoritestation	0x00000000		u32		additional_stat	Control
 stats/favorites	Shops and venues	Bar	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x80409109	bar	u32		favorite_stat	Control
 stats/favorites	Shops and venues	Café	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x16544603	cafe	u32		favorite_stat	Control
 stats/favorites	Shops and venues	Clothing shop	Saved ID	0x5b5eeffe	Total	0x875b5e28	favoriteid	0x3ce8b04e	clothingshop	u32		favorite_stat	Control

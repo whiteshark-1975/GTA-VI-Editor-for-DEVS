@@ -16,7 +16,12 @@ def values(fields, duplicates, q):
             continue
         v=cv.game_stat(fields,owner,duplicates,label,base,kind,q or 0)
         if q==PROTECTED:
-            yield dict(label=label,type="string",value=str(v["value"]),readOnly=True)
+            item = dict(label=label,type="string",value=str(v["value"]),readOnly=True,
+                        hint="Saved story-task consumption count. This record is protected.")
+            if v.get("path"):
+                item.update(sourcePath=v["path"], statName=base, statQualifier="mission_task_grocery_coffee",
+                            gameType=kind)
+            yield item
         else:
             if v.get("mode")=="game_stat":
                 v["mode"]="consumption_stat"

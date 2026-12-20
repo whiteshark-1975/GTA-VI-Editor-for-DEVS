@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit 96 additional saved values across Stats, Driving history and Fishing. Choose radio favorites by name and follow Compare links back to each field.
+
 - Cheats adds separate Super Jump and shared access controls, visible-row locking and restore, and a Copy sequence action.
 
 - Story Recap adds a named Last mission selector, individual result resets and clearer phone layouts.

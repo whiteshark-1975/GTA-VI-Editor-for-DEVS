@@ -1,4 +1,5 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+stats/money-history	Bank history	Highest recorded bank balance	Highest recorded bank balance	0x5b5eeffe	Total	0x7b4b28be	bankmoneymax	0x00000000		int64	money	additional_stat	Control
 stats/money-history	Contact sales	Raul / Jewelry fenced	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0x830d57d1	soldjewelry	int64	money	linked sale	Read only
 stats/money-history	Contact sales	Raul / Marked bills fenced	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0xf2100f6e	soldcash	int64	money	linked sale	Read only
 stats/money-history	Contact sales	Raul / Narcotics fenced	Proceeds	0x8576521b	raul	0xd5188146	lifetimemoneyearned	0x986f9d9b	solddrugs	int64	money	linked sale	Read only
@@ -42,6 +43,20 @@ stats/money-history	Earned	Vaults	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemone
 stats/money-history	Earned	Vaults	Total	0x5b5eeffe	Total	0xd5188146	lifetimemoneyearned	0x4806ccca	vault	int64	money	money_stat	Control
 stats/money-history	Earned	Vehicles fenced	Jason	0x25350e5c	Jason	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
 stats/money-history	Earned	Vehicles fenced	Lucia	0xb3634b85	Lucia	0xd5188146	lifetimemoneyearned	0x45d2d4c4	soldvehicles	int64	money	linked sale	Read only
+stats/money-history	Items bought	Barbers	Barbers	0x5b5eeffe	Total	0xbaf4b822	itemboughtcount	0x973f529a	barber	u32		additional_stat	Control
+stats/money-history	Items bought	Clothing items	Clothing items	0x5b5eeffe	Total	0xbaf4b822	itemboughtcount	0x446d2443	clothingitems	u32		additional_stat	Control
+stats/money-history	Items bought	Convenience stores	Convenience stores	0x5b5eeffe	Total	0xbaf4b822	itemboughtcount	0xdc73ff17		u32		additional_stat	Control
+stats/money-history	Items bought	Modification shops	Modification shops	0x5b5eeffe	Total	0xbaf4b822	itemboughtcount	0x5c8bc9a8	modshop	u32		additional_stat	Control
+stats/money-history	Items bought	Tattoo shops	Tattoo shops	0x5b5eeffe	Total	0xbaf4b822	itemboughtcount	0x43d760cb	tattoo	u32		additional_stat	Control
+stats/money-history	Items bought	Unidentified shop type	Unidentified shop type	0x5b5eeffe	Total	0xbaf4b822	itemboughtcount	0xa6c3a1af		u32		additional_stat	Control
+stats/money-history	Items bought	Weapon shops	Weapon shops	0x5b5eeffe	Total	0xbaf4b822	itemboughtcount	0x5dd25bac	weaponsshop	u32		additional_stat	Control
+stats/money-history	Lifetime shop spending	Barbers	Barbers	0x5b5eeffe	Total	0xd5a6fb7a	lifetimemoneyspentinshoptype	0x973f529a	barber	int64	money	additional_stat	Control
+stats/money-history	Lifetime shop spending	Clothing items	Clothing items	0x5b5eeffe	Total	0xd5a6fb7a	lifetimemoneyspentinshoptype	0x446d2443	clothingitems	int64	money	additional_stat	Control
+stats/money-history	Lifetime shop spending	Convenience stores	Convenience stores	0x5b5eeffe	Total	0xd5a6fb7a	lifetimemoneyspentinshoptype	0xdc73ff17		int64	money	additional_stat	Control
+stats/money-history	Lifetime shop spending	Modification shops	Modification shops	0x5b5eeffe	Total	0xd5a6fb7a	lifetimemoneyspentinshoptype	0x5c8bc9a8	modshop	int64	money	additional_stat	Control
+stats/money-history	Lifetime shop spending	Tattoo shops	Tattoo shops	0x5b5eeffe	Total	0xd5a6fb7a	lifetimemoneyspentinshoptype	0x43d760cb	tattoo	int64	money	additional_stat	Control
+stats/money-history	Lifetime shop spending	Unidentified shop type	Unidentified shop type	0x5b5eeffe	Total	0xd5a6fb7a	lifetimemoneyspentinshoptype	0xa6c3a1af		int64	money	additional_stat	Control
+stats/money-history	Lifetime shop spending	Weapon shops	Weapon shops	0x5b5eeffe	Total	0xd5a6fb7a	lifetimemoneyspentinshoptype	0x5dd25bac	weaponsshop	int64	money	additional_stat	Control
 stats/money-history	Lost	BuckMe funds lost	Jason	0x25350e5c	Jason	0x1ac5ed92	lifetimemoneylost	0x3eb4e114	buckme	int64	money	money_stat	Control
 stats/money-history	Lost	BuckMe funds lost	Lucia	0xb3634b85	Lucia	0x1ac5ed92	lifetimemoneylost	0x3eb4e114	buckme	int64	money	money_stat	Control
 stats/money-history	Lost	BuckMe funds lost	Total	0x5b5eeffe	Total	0x1ac5ed92	lifetimemoneylost	0x3eb4e114	buckme	int64	money	money_stat	Control
@@ -84,6 +99,13 @@ stats/money-history	Purchase counts	Vehicle refuels	Total	0x5b5eeffe	Total	0x348
 stats/money-history	Purchase counts	Vehicle registrations	Jason	0x25350e5c	Jason	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32		money_stat	Control
 stats/money-history	Purchase counts	Vehicle registrations	Lucia	0xb3634b85	Lucia	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32		money_stat	Control
 stats/money-history	Purchase counts	Vehicle registrations	Total	0x5b5eeffe	Total	0x348d8fa4	numpurchased	0xeef65fe1	vehicleregistration	u32		money_stat	Control
+stats/money-history	Shop spending at once	Barbers	Barbers	0x5b5eeffe	Total	0x2f267fd9	moneyspentinshoptypeatonce	0x973f529a	barber	int64	money	additional_stat	Control
+stats/money-history	Shop spending at once	Clothing items	Clothing items	0x5b5eeffe	Total	0x2f267fd9	moneyspentinshoptypeatonce	0x446d2443	clothingitems	int64	money	additional_stat	Control
+stats/money-history	Shop spending at once	Convenience stores	Convenience stores	0x5b5eeffe	Total	0x2f267fd9	moneyspentinshoptypeatonce	0xdc73ff17		int64	money	additional_stat	Control
+stats/money-history	Shop spending at once	Modification shops	Modification shops	0x5b5eeffe	Total	0x2f267fd9	moneyspentinshoptypeatonce	0x5c8bc9a8	modshop	int64	money	additional_stat	Control
+stats/money-history	Shop spending at once	Tattoo shops	Tattoo shops	0x5b5eeffe	Total	0x2f267fd9	moneyspentinshoptypeatonce	0x43d760cb	tattoo	int64	money	additional_stat	Control
+stats/money-history	Shop spending at once	Unidentified shop type	Unidentified shop type	0x5b5eeffe	Total	0x2f267fd9	moneyspentinshoptypeatonce	0xa6c3a1af		int64	money	additional_stat	Control
+stats/money-history	Shop spending at once	Weapon shops	Weapon shops	0x5b5eeffe	Total	0x2f267fd9	moneyspentinshoptypeatonce	0x5dd25bac	weaponsshop	int64	money	additional_stat	Control
 stats/money-history	Spent	Activities	Jason	0x25350e5c	Jason	0xf5f071e8	lifetimemoneyspent	0x7a51a424	activities	int64	money	money_stat	Control
 stats/money-history	Spent	Activities	Lucia	0xb3634b85	Lucia	0xf5f071e8	lifetimemoneyspent	0x7a51a424	activities	int64	money	money_stat	Control
 stats/money-history	Spent	Activities	Total	0x5b5eeffe	Total	0xf5f071e8	lifetimemoneyspent	0x7a51a424	activities	int64	money	money_stat	Control

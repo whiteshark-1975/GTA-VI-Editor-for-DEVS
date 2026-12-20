@@ -2,6 +2,9 @@
   "title": "Stats and completion",
   "entry": "sections/stats/README.md",
   "files": [
+    "../app/favorite_catalog.py",
+    "../app/favorite_records.py",
+    "../app/additional_stats.py",
     "sections/stats/field-index.tsv",
     "sections/stats/field-guide.md",
     "sections/stats/all-stats-fields.tsv",

@@ -209,6 +209,15 @@ stats/wanted		Crime · Vehicle vandalism	Total	0x5b5eeffe	Total	0x87217f52	crime
 stats/wanted		Crime · Weapon possession	Jason	0x25350e5c	Jason	0x87217f52	crimecountlifetime	0x4903aaf2	weaponpossession	int32		wanted_stat	Control
 stats/wanted		Crime · Weapon possession	Lucia	0xb3634b85	Lucia	0x87217f52	crimecountlifetime	0x4903aaf2	weaponpossession	int32		wanted_stat	Control
 stats/wanted		Crime · Weapon possession	Total	0x5b5eeffe	Total	0x87217f52	crimecountlifetime	0x4903aaf2	weaponpossession	int32		wanted_stat	Control
+stats/wanted	Heat history	Time in heat areas	Time in heat areas	0x5b5eeffe	Total	0x4c54d4c8	lifetimeheatareaduration	0x00000000		int64		additional_stat	Control
+stats/wanted	Heat history	Time with heat	Time with heat	0x5b5eeffe	Total	0x66d53921	lifetimeheatduration	0x00000000		int64		additional_stat	Control
+stats/wanted	Lifetime incidents evaded	Aircraft	Aircraft	0x5b5eeffe	Total	0xcc1794f6	lifetimeincidentsevaded	0x4538c3b2	aircraft	u32		additional_stat	Control
+stats/wanted	Lifetime incidents evaded	Landcraft	Landcraft	0x5b5eeffe	Total	0xcc1794f6	lifetimeincidentsevaded	0x8b00064c	landcraft	u32		additional_stat	Control
+stats/wanted	Lifetime incidents evaded	Law enforcement	Law enforcement	0x5b5eeffe	Total	0xcc1794f6	lifetimeincidentsevaded	0x11ca4541	law	u32		additional_stat	Control
+stats/wanted	Lifetime incidents evaded	On foot	On foot	0x5b5eeffe	Total	0xcc1794f6	lifetimeincidentsevaded	0xf5a638b9	onfoot	u32		additional_stat	Control
+stats/wanted	Lifetime incidents evaded	Police K-9 unit	Police K-9 unit	0x5b5eeffe	Total	0xcc1794f6	lifetimeincidentsevaded	0x933d5fd7	lawk9policeunit	u32		additional_stat	Control
+stats/wanted	Lifetime incidents evaded	Vehicles	Vehicles	0x5b5eeffe	Total	0xcc1794f6	lifetimeincidentsevaded	0xdd245b9c	vehicle	u32		additional_stat	Control
+stats/wanted	Lifetime incidents evaded	Watercraft	Watercraft	0x5b5eeffe	Total	0xcc1794f6	lifetimeincidentsevaded	0x001db47a	watercraft	u32		additional_stat	Control
 stats/wanted | stats/all-stats		1 star · Evaded | 1-star wanted levels evaded	Jason	0x25350e5c	Jason	0x60d17e5d	evadedwantedlevel	0xd52465d7	level1	int32	count	wanted_stat | direct	Control
 stats/wanted | stats/all-stats		1 star · Evaded | 1-star wanted levels evaded	Lucia	0xb3634b85	Lucia	0x60d17e5d	evadedwantedlevel	0xd52465d7	level1	int32	count	wanted_stat | direct	Control
 stats/wanted | stats/all-stats		1 star · Evaded | 1-star wanted levels evaded	Total	0x5b5eeffe	Total	0x60d17e5d	evadedwantedlevel	0xd52465d7	level1	int32	count	wanted_stat | direct	Control

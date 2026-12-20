@@ -7,6 +7,9 @@ Use the stat and qualifier together. Menu totals describe the interface. Read ac
 ## Guides and data
 
 - [All Stats fields](all-stats-fields.tsv)
+- [favorite_catalog.py](../../../app/favorite_catalog.py)
+- [favorite_records.py](../../../app/favorite_records.py)
+- [additional_stats.py](../../../app/additional_stats.py)
 
 - [field-index.tsv](../../sections/stats/field-index.tsv)
 - [field-guide.md](../../sections/stats/field-guide.md)

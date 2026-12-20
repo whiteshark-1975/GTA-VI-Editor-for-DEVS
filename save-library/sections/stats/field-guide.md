@@ -4,7 +4,7 @@
 
 Choose **Edit in place** for direct controls or **Compact view** for readable durations and totals. Select a summary card to jump to its exact value. Use the group shortcuts to jump within the page. A dash means the save has no corresponding value for that owner. Shared values are under All. Apply changes commits the draft to the working copy.
 
-The sample has 159 rows with 302 controls. The 68 additional rows expose 91 saved values across eleven groups. Availability depends on the loaded save.
+The sample has 159 rows with 302 controls in the main table. Separate panels add two display dimensions and 37 values whose gameplay meaning needs confirmation. The 68 additional rows expose 91 saved values across eleven groups. Availability depends on the loaded save.
 
 | Group | Records | Examples |
 | --- | ---: | --- |

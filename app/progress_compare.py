@@ -7,6 +7,7 @@ import challenge_counters
 import challenge_scores
 import last_mission
 import cheat_extras
+import additional_stats
 import menu_counts
 import garage_fields
 import compendium
@@ -32,6 +33,25 @@ import math
 def challenge_counts(save):
     for field in challenge_counters.controls(save):
         yield ("Challenge counters", field["challengeCounter"], field["path"]), field["recordName"], str(field["value"])
+
+
+def extra_stats(save, targets=None):
+    for field in additional_stats.controls(save):
+        key=tuple(field["expected"][:3])
+        if targets is not None:
+            targets[key]=field["path"]
+        value=field["value"]
+        if field.get("unit")=="money":
+            value="$"+format(int(value),",").replace(",",".")
+        elif field.get("unit")=="ms":
+            value=duration(int(value))
+        elif field.get("unit"):
+            value=f"{value} {field['unit']}"
+        elif field.get("options"):
+            # Compare the exact identifier even when both labels are unresolved.
+            value=(value,field["options"][value])
+        label=f"{field['additionalGroup']} · {field['recordName']}"
+        yield ("Additional Stats",field["additionalArea"],field["additionalTab"],*key),label,value
 
 
 def last_mission_reference(save):
@@ -1061,7 +1081,7 @@ def history_changes(editor,left,right,before,after,issues):
     """Pair typed counters by identity. Only the working copy supplies UI paths."""
     import animal_history
     import bottle_records
-    import combat_history, consumption_records, driving_records, mission_totals, money_history, shop_records, travel_history, wanted_history, weapon_records
+    import combat_history, consumption_records, driving_records, favorite_records, mission_totals, money_history, shop_records, travel_history, wanted_history, weapon_records
     def weapons(view,raw):
         fields=category_views.StatFields(view)
         duplicates=category_views.duplicate_stat_keys(fields.stats)
@@ -1159,8 +1179,14 @@ def history_changes(editor,left,right,before,after,issues):
                     value=f"{n} m"
                 else:
                     value=str(n)+("%" if v.get("unit")=="percent" else "")
+                favorite = {}
+                if v.get("mode") == favorite_records.MODE:
+                    favorite.update(area="stats", favoriteCategory=v["favoriteCategory"],
+                                    favoriteOwner=v["favoriteOwner"], favoriteField=v["favoriteField"],
+                                    recordName=v["recordName"], favoriteName=row["favoriteName"])
                 records[key]=(label,value,v["path"],v["mode"],row.get("tab"),
-                              v.get("studiedDomain"),v.get("studiedChoice"),v.get("weaponExtraArea"),v.get("recordName"))
+                              v.get("studiedDomain"),v.get("studiedChoice"),v.get("weaponExtraArea"),v.get("recordName"),
+                              favorite)
         return records,skipped
 
     for group,reader in (("Discovery counters",studied),
@@ -1171,6 +1197,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Combat",lambda view,_:combat_history.rows(view)),
                          ("Mission totals",lambda view,_:mission_totals.rows(view)),
                          ("Wanted history",lambda view,_:wanted_history.rows(view)),
+                         ("Favorites",lambda view,_:favorite_records.rows(view)),
                          ("Driving history",lambda view,_:driving_records.rows(view)),
                          ("Resprays",lambda view,_:driving_records.respray_rows(view)),
                          ("Driving stunts",lambda view,_:driving_records.stunt_rows(view)),
@@ -1189,8 +1216,10 @@ def history_changes(editor,left,right,before,after,issues):
                 previous=old.get(key)
                 if not record or not previous or record[1]==previous[1]:
                     continue
-                label,value,path,mode,tab,area,choice,extra_area,extra_name=record
-                change=dict(group=group,label=label,before=previous[1],after=value,target=path,control=mode)
+                label,value,path,mode,tab,area,choice,extra_area,extra_name,favorite=record
+                change=dict(group=group,label=label,before=previous[1],after=value,target=path,control=mode,**favorite)
+                if mode == favorite_records.MODE:
+                    change["previousFavorite"]=previous[-1]["favoriteName"]
                 if area:
                     change.update(area=area,choice=choice)
                 if extra_area:
@@ -1224,6 +1253,7 @@ def compare(editor,before,after):
     for section,name,read in (
             (tasks.SEC_COMPLETION,"Story records",story_progress),
             (fl.STATS,"Last mission",last_mission_reference),
+            (fl.STATS,"Additional Stats",extra_stats),
             ((tasks.SEC_COMPLETION,tasks.SEC_AMBIENT,side.SEC_DISCOVERY),"Optional tasks",optional_progress),
             (scan_records.coll.SEC,"Collections",collections),
             (scan_records.coll.SEC,"Kenton treasures",kenton_pickups),
@@ -1273,10 +1303,16 @@ def compare(editor,before,after):
             sets=[]
             unavailable={}
             gang_targets={}
+            extra_targets={}
             for s,raw in ((left,before),(right,after)):
                 records={}
                 source=raw if read in (base_weapons,weapon_variants,wallet_values,card_owners,character_values,training_values,gym_documents) else s
-                counters=location_counters(s,gang_targets) if read is location_counters and s is right else read(source)
+                if read is location_counters and s is right:
+                    counters=location_counters(s,gang_targets)
+                elif read is extra_stats and s is right:
+                    counters=extra_stats(s,extra_targets)
+                else:
+                    counters=read(source)
                 for key,label,value in counters:
                     if key in records:
                         raise ValueError("Duplicate comparison key")
@@ -1417,6 +1453,15 @@ def compare(editor,before,after):
                         if ident!=gang_fields.BONUS or any(
                                 loc["id"]==ident and gang_fields.visible(loc) for loc in gangs.read(after)["locations"]):
                             change.update(tab=tab,target=f"/gang/{ident}/slot/{slot}/item")
+                    if key[0]=="Additional Stats":
+                        _,area,tab,*identity=key
+                        change.update(area=area,tab=tab,target=extra_targets[tuple(identity)],control=additional_stats.MODE)
+                        if isinstance(change["before"],tuple):
+                            _,before_label=change["before"]
+                            _,after_label=change["after"]
+                            change.update(before=before_label,after=after_label)
+                            if before_label==after_label:
+                                change["after"]+=" (reference changed)"
                     if key[0]=="Last mission":
                         _, before_label, _=change["before"]
                         _, after_label, tab=change["after"]

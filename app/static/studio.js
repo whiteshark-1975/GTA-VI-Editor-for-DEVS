@@ -1605,6 +1605,8 @@ function review(entries){
     };
     if(c.item.equipmentUsage)
       button(line,"Go to equipment",()=>locate({area:"equipment",query:c.item.recordName}));
+    if(c.item.mode==="additional_stat")
+      button(line,"Go to statistic",()=>locate({area:c.item.additionalArea,tab:c.item.additionalTab}));
     if(c.item.mode==="last_mission")
       button(line,"Go to last mission",()=>locate({area:"story-recap",tab:c.origin?.tab||"prologue"}));
     if(c.item.missionTotal)
@@ -1649,6 +1651,8 @@ function review(entries){
       button(line,"Go to shop or venue",()=>locate({area:"stats",tab:"shops-venues",query:c.item.shopName}));
     if(c.item.mode==="money_stat")
       button(line,"Go to money history",()=>locate({area:"stats",tab:"money-history",query:c.item.moneyName,moneyGroup:c.item.moneyGroup}));
+    if(c.item.mode==="favorite_stat")
+      button(line,"Go to favorite",()=>locate({area:"stats",tab:"favorites"}));
     if(c.item.mode==="travel_stat")
       button(line,"Go to travel record",()=>locate({area:"stats",tab:"travel",query:c.item.recordName,travelGroup:c.item.travelGroup}));
     if(c.item.mode==="combat_stat")
@@ -1856,6 +1860,7 @@ function progressComparison(data,options){
     if(!entry.target)return;
     const query=entry.label.split(" · ").slice(1).join(" · ");
     const destination={
+      "Favorites":["Open favorite",{area:"stats",tab:"favorites"},"favorite_stat"],
       "Consumption":["Open consumption",{area:"stats",tab:"consumption"},"consumption_stat"],
       "Shops & venues":["Open shop or venue",{area:"stats",tab:"shops-venues",query:entry.label.split(" · ")[0]},"shop_stat"],
       "Money history":["Open money history",{area:"stats",tab:"money-history",query:entry.label.split(" · ")[0],
@@ -1891,6 +1896,7 @@ function progressComparison(data,options){
       "Racing history":["Open racing history",{area:"activities",tab:"racing"},"game_stat"],
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
+      "Additional Stats":["Open statistic",{area:entry.area,tab:entry.tab},"additional_stat"],
       "Last mission":["Open last mission",{area:"story-recap",tab:entry.tab||"prologue"},"last_mission"],
       "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
       "Cheat access":["Open access flag",{area:"cheats",tab:"player"},"cheat_extra"],
@@ -2056,6 +2062,10 @@ function progressComparison(data,options){
       const title=entry.group.startsWith("Card ")&&entry.label.includes(" card")?parts.splice(0).join(" · "):parts.pop();
       node(location,"strong",title);
       node(location,"small",[entry.group,...parts].join(" · "));
+      if(entry.group==="Favorites" && entry.favoriteName){
+        const from=entry.previousFavorite;
+        node(location,"small",from && from!==entry.favoriteName?from+" → "+entry.favoriteName:entry.favoriteName);
+      }
       const note=ownershipNote(entry);
       if(note)node(location,"div",note,"pending-reward");
       locateChange(location,entry);

@@ -119,6 +119,17 @@ stats/combat	Ammunition	Shots · Thrown grenades	Total	0x5b5eeffe	Total	0xbac2b7
 stats/combat	Ammunition	Shots · Turret ammo	Total	0x5b5eeffe	Total	0xbac2b791	shots	0xba2d509b	ammo_turret	int32		combat_stat	Control
 stats/combat	Ammunition	Shots · Vehicle homing ammo	Total	0x5b5eeffe	Total	0xbac2b791	shots	0x58d8d007	ammo_launched_vehicle_homing	int32		combat_stat	Control
 stats/combat	Ammunition	Shots · Vehicle rockets	Total	0x5b5eeffe	Total	0xbac2b791	shots	0xa1e86d1b	ammo_launched_vehicle_rocket	int32		combat_stat	Control
+stats/combat	Combat history	Kills by a fall · Jason	Kills by a fall · Jason	0x25350e5c	Jason	0x39bd984e		0x00000000		u32		additional_stat	Control
+stats/combat	Combat history	Kills by a fall · Lucia	Kills by a fall · Lucia	0xb3634b85	Lucia	0x39bd984e		0x00000000		u32		additional_stat	Control
+stats/combat	Combat history	Kills by a fall · Total	Kills by a fall · Total	0x5b5eeffe	Total	0x39bd984e		0x00000000		u32		additional_stat	Control
+stats/combat	Combat history	Longest kill spree · Kills	Longest kill spree · Kills	0x5b5eeffe	Total	0x5e3a0c18	longestkillspreekillcount	0x00000000		int32		additional_stat	Control
+stats/combat	Combat history	Longest kill spree · Time	Longest kill spree · Time	0x5b5eeffe	Total	0xab0e57f4	longestkillspreetimems	0x00000000		int64	ms	additional_stat	Control
+stats/combat	Combat history	Special ability active time	Special ability active time	0x5b5eeffe	Total	0xfdb62852	specialabilityactivetime	0x00000000		int64		additional_stat	Control
+stats/combat	Combat history	Time shooting as a passenger	Time shooting as a passenger	0x5b5eeffe	Total	0xa53d61fe	shottime	0xf16fb009	passvehdb	int64		additional_stat	Control
+stats/combat	Combat history	Time shooting while driving	Time shooting while driving	0x5b5eeffe	Total	0xa53d61fe	shottime	0x4b7a3f97	vehdb	int64		additional_stat	Control
+stats/combat	Combat history	Unarmed hits on pedestrians · Jason	Unarmed hits on pedestrians · Jason	0x25350e5c	Jason	0x6d8621f6	unarmedpedhits	0x00000000		u32		additional_stat	Control
+stats/combat	Combat history	Unarmed hits on pedestrians · Lucia	Unarmed hits on pedestrians · Lucia	0xb3634b85	Lucia	0x6d8621f6	unarmedpedhits	0x00000000		u32		additional_stat	Control
+stats/combat	Combat history	Unarmed hits on pedestrians · Total	Unarmed hits on pedestrians · Total	0x5b5eeffe	Total	0x6d8621f6	unarmedpedhits	0x00000000		u32		additional_stat	Control
 stats/combat	Combat methods	Headshots · Drive-by as driver	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x4b7a3f97	vehdb	int32		combat_stat	Control
 stats/combat	Combat methods	Headshots · Drive-by as passenger	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0xf16fb009	passvehdb	int32		combat_stat	Control
 stats/combat	Combat methods	Hits on characters and vehicles · Drive-by as driver	Total	0x5b5eeffe	Total	0xc278b779	hitspedsvehicles	0x4b7a3f97	vehdb	int32		combat_stat	Control

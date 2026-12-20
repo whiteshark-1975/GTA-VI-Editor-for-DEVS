@@ -227,6 +227,8 @@ stats/travel	Vehicle theft	Police vehicles · Stolen	Total	0x5b5eeffe	Total	0x18
 stats/travel	Vehicle theft	Police vehicles · Stolen time (raw)	Total	0x5b5eeffe	Total	0xb9fe008a	timeinstolen	0x80b814c4	copveh	int64		travel_stat	Control
 stats/travel	Vehicle theft	Theft method · Cloned key	Total	0x5b5eeffe	Total	0x24f4b38d	stolenvehiclesbymethod	0x6a41b3e8	clonekey	int32		travel_stat	Control
 stats/travel	Vehicle theft	Vehicles · Hotwired	Total	0x5b5eeffe	Total	0x2a038a8b	hotwired	0xdd245b9c	vehicle	u32		travel_stat	Control
+stats/travel	Water and taxi travel	Distance as a taxi passenger	Distance as a taxi passenger	0x5b5eeffe	Total	0xd27ac355	dist	0xdde6d19d	passengertaxi	float	m	additional_stat	Control
+stats/travel	Water and taxi travel	Time in water	Time in water	0x5b5eeffe	Total	0x5e5558db	timeinwater	0x00000000		int64		additional_stat	Control
 stats/travel | stats/all-stats	Activities	Dancing · Time | Time spent dancing	Total	0x5b5eeffe	Total	0x0f678e23	time	0x87e51030	dancing	int64	ms	travel_stat | direct	Control
 stats/travel | stats/all-stats	Activities	In cover · Time | Time spent in cover	Jason	0x25350e5c	Jason	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat | direct	Control
 stats/travel | stats/all-stats	Activities	In cover · Time | Time spent in cover	Lucia	0xb3634b85	Lucia	0x0f678e23	time	0x364af829	cover	int64	ms	travel_stat | direct	Control

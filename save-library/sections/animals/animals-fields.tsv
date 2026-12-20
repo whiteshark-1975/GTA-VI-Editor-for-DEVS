@@ -975,6 +975,12 @@ animals/fishing		Yellowtail Snapper	Largest catch	0x5b5eeffe	Total	0xe5cfc0c8	bi
 animals/fishing		Yellowtail Snapper	Lost	0x5b5eeffe	Total	0x692ff164	totallost	0x540498dd	discoverable_name_snapper_yellowtail	u32		animal_stat	Control
 animals/fishing		Yellowtail Snapper	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0x540498dd	discoverable_name_snapper_yellowtail	u32		animal_stat	Control
 animals/fishing		Yellowtail Snapper	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x540498dd	discoverable_name_snapper_yellowtail	u32		animal_stat	Control
+animals/fishing	Fish caught by lure	Large saltwater lure	Large saltwater lure	0x5b5eeffe	Total	0x8c2fc9fc	fishcaughtwithbait	0x145128d1	tool_lure_saltwater_large_001	int32		additional_stat	Control
+animals/fishing	Fish caught by lure	Medium freshwater lure	Medium freshwater lure	0x5b5eeffe	Total	0x8c2fc9fc	fishcaughtwithbait	0xd6bb7c59	tool_lure_freshwater_med_001	int32		additional_stat	Control
+animals/fishing	Fish caught by lure	Medium saltwater lure	Medium saltwater lure	0x5b5eeffe	Total	0x8c2fc9fc	fishcaughtwithbait	0x7ade4a3f	tool_lure_saltwater_med_001	int32		additional_stat	Control
+animals/fishing	Fish caught by lure	Small freshwater lure	Small freshwater lure	0x5b5eeffe	Total	0x8c2fc9fc	fishcaughtwithbait	0xfdff976a	tool_lure_freshwater_small_001	int32		additional_stat	Control
+animals/fishing	Fish caught by lure	Small saltwater lure	Small saltwater lure	0x5b5eeffe	Total	0x8c2fc9fc	fishcaughtwithbait	0x0fd29421	tool_lure_saltwater_small_001	int32		additional_stat	Control
+animals/fishing	Fish caught by lure	Special freshwater lure	Special freshwater lure	0x5b5eeffe	Total	0x8c2fc9fc	fishcaughtwithbait	0x4ffa2a05	tool_lure_freshwater_special_001	int32		additional_stat	Control
 animals/hunting		Albino American Alligator	Attacks on player	0x5b5eeffe	Total	0xbb21d69f	attackedby	0x5822a301	discoverable_name_alligator_rare_albino	int32		animal_stat	Control
 animals/hunting		Albino American Alligator	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x5822a301	discoverable_name_alligator_rare_albino	int64	money	animal_stat	Control
 animals/hunting		Albino American Alligator	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x5822a301	discoverable_name_alligator_rare_albino	int32		animal_stat	Control
