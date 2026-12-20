@@ -1,4 +1,4 @@
-"""Add selected, missing compendium animal sightings without examining them."""
+"""Add verified missing animal sightings as Seen or Examined."""
 from collections import Counter, defaultdict
 from functools import lru_cache
 import json
@@ -13,10 +13,19 @@ import featurelib as fl
 
 PAGES = ("hunting", "fishing", "mammals", "cats-dogs", "reptiles-amphibians", "birds", "aquatic", "other")
 ID = re.compile(r"[0-9a-f]{8}")
+ACTION = re.compile(r"/animals(-examined)?/([0-9a-f]{8})")
 STUDIED = (c.STUDIED, c.C_ANIMALS)
 TABS = (c.STUDIED, c.C_ANIMALS2)
 PROGRESS = (checklist.TP, "animalsdiscovered")
 READ_ERRORS = (fl.money.SaveError, OSError, ValueError, TypeError, KeyError, IndexError, AttributeError)
+
+
+def target(path):
+    """Resolve an offered discovery action to the animal ID and stored flag."""
+    match = ACTION.fullmatch(path) if isinstance(path, str) else None
+    if match:
+        return match[2], 3 if match[1] else 1
+    return None
 
 
 def _unique_object(pairs):
@@ -173,7 +182,7 @@ def discrepancy(save):
 
 
 def eligible(raw):
-    """Return exact IDs that can be added as Seen on this save."""
+    """Return exact IDs that can be added on this save."""
     try:
         _, _, missing, _, _, _ = _state(raw)
         return {fl.hexid(ident) for ident in missing}
@@ -181,10 +190,10 @@ def eligible(raw):
         return set()
 
 
-def _expected_memory(text, selected):
-    """Independent byte check: append only the requested animal names and Seen tokens."""
+def _expected_memory(text, selected, examined):
+    """Independent byte check: append only the chosen names and their exact flags."""
     names, flags = _animal_columns(text)
-    text = fl.typed_append(text, flags, [b"1"] * len(selected))
+    text = fl.typed_append(text, flags, [b"3" if ident in examined else b"1" for ident in selected])
     return fl.typed_append(text, names, [str(ident).encode("ascii") for ident in selected])
 
 
@@ -208,11 +217,14 @@ def _expected_stats(text, stats, expected):
     return text
 
 
-def apply(raw, ids):
-    """Add explicit missing sightings or reject the entire selection."""
-    if (not isinstance(ids, (list, tuple)) or not ids or any(type(ident) is not str or not ID.fullmatch(ident) for ident in ids)
-            or len(set(ids)) != len(ids)):
-        raise fl.FeatureError("bad_value", "Select one or more distinct compendium animal IDs.")
+def apply(raw, ids, *, examined=()):
+    """Add missing sightings and optionally examine a subset in the same write."""
+    def distinct(values):
+        return (isinstance(values, (list, tuple)) and all(type(ident) is str and ID.fullmatch(ident) for ident in values)
+                and len(set(values)) == len(values))
+
+    if not ids or not distinct(ids) or not distinct(examined) or not set(examined) <= set(ids):
+        raise fl.FeatureError("bad_value", "Select one discovery option for each missing compendium animal.")
     try:
         before, stats, missing, studied, tabs, percentages = _state(raw)
         menu, other = _catalogs()
@@ -227,17 +239,25 @@ def apply(raw, ids):
         raise fl.FeatureError("stale_field", "An animal is already recorded. Reload the compendium.")
 
     ordered = [entry["hash"] for entry in c.CANDIDATES[c.T_ANIMALS] if entry["hash"] in wanted]
+    examined_ids = {int(ident, 16) for ident in examined}
+    common_flag = 3 if examined_ids == wanted else 1
     progress = fl.pct32(studied + len(wanted), c.FOR_100["animals"])
     # The checklist reader sees the stored decimal after the compendium writer runs.
     if not fl.savedit._same("float", percentages["animals"], progress):
         percentages["animals"] = float(fl.savedit._fmt("float", progress))
     expected = {STUDIED: studied + len(wanted), TABS: tabs + len(wanted - other), PROGRESS: progress,
                 checklist.OVERALL: checklist.overall_of(percentages)}
-    expected_memory = _expected_memory(before.text(c.SEC), ordered)
+    expected_memory = _expected_memory(before.text(c.SEC), ordered, examined_ids)
     expected_stats = _expected_stats(before.text(fl.STATS), stats, expected)
 
-    candidate, _ = c.apply(raw, {"groups": ["animals"], "ids": list(ids), "flag": 1})
+    candidate, _ = c.apply(raw, {"groups": ["animals"], "ids": list(ids), "flag": common_flag})
     result = fl.Save(candidate)
+    if examined_ids and common_flag == 1:
+        # One canonical engine append updates the linked counters once for either flag.
+        text, raised = c._raise_flags(result.text(c.SEC), c.T_ANIMALS, examined_ids, 3)
+        if raised != len(examined_ids):
+            raise fl.FeatureError("write_failed", "The selected examined flags did not verify.")
+        result.set_text(c.SEC, text)
     linked = fl.Stats(result.text(fl.STATS))
     checklist.refresh_overall(linked)
     result.set_text(fl.STATS, linked.apply()[0])

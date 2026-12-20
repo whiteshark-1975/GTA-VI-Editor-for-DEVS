@@ -858,6 +858,7 @@ class SaveEditor:
             if key in variants:
                 status = "Seen via variant"
             values = [self._actual_value(status, "")]
+            discover_examined = None
             if label and key in memory and flag in (1, 3):
                 values.append(category_views.memory_control(key, memory[key], "Examined"))
             elif label and ident in available and status == "Undiscovered":
@@ -865,6 +866,10 @@ class SaveEditor:
                                    section="dbf71c51", path=f"/animals/{ident}",
                                    mode="animal_discovery", expected=False,
                                    hint="Mark as seen. Examined and species statistics stay unchanged."))
+                discover_examined = dict(label="Discover + Examined", type="boolean", value=False, recordName=label,
+                                         section="dbf71c51", path=f"/animals-examined/{ident}",
+                                         mode="animal_discovery", expected=False,
+                                         hint="Mark as discovered and examined. Species statistics stay unchanged.")
             values.extend(counters[base] for base in metrics if base in counters)
             values.extend(dict(control, animalExtra=True) for base, control in counters.items() if base not in metrics)
             rows.append({
@@ -872,6 +877,8 @@ class SaveEditor:
                 "description": "",
                 "sectionName": "Animals", "kind": "Animal", "values": values,
             })
+            if discover_examined:
+                rows[-1]["discoverExamined"] = discover_examined
         return rows
 
     def _weapon_fields(self, category: str) -> list[dict[str, Any]]:

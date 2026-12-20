@@ -710,10 +710,13 @@ def preset_verify(original, built, changes):
         updated = sum(x["what"]=="tracker_score" for x in log)
         if updated:
             effects.append(f"Linked challenge scores updated · {updated}")
-    animal_ids=[c["path"][-8:] for c in changes if c["mode"]=="animal_discovery"]
+    import animal_discovery
+    animal_actions = [animal_discovery.target(change["path"]) for change in changes if change["mode"] == "animal_discovery"]
+    if any(not action or action[1] != 1 for action in animal_actions):
+        raise EditorError("protected", "The preset accepts only Seen animal discoveries.")
+    animal_ids = [action[0] for action in animal_actions]
     if animal_ids:
-        import animal_discovery
-        expected=featurelib.Save(animal_discovery.apply(expected.build() if keys else original,animal_ids))
+        expected = featurelib.Save(animal_discovery.apply(expected.build() if keys else original, animal_ids))
     kinds=[c["path"] for c in changes if c["mode"]=="preset_stunts"]
     if kinds:
         adjusted,summary=preset_stunts.apply(expected.build() if keys or animal_ids else original,kinds)
@@ -946,26 +949,34 @@ def batch(editor, body, verify, preview=False):
         stage._weapon_data_cache = stage._completion_actuals_cache = None
         discoveries=[c for c in changes if c.get('mode')=='vehicle_discovery']
         effects=discover_models(stage,discoveries) if discoveries else []
-        animals=[c for c in changes if c.get("mode")=="animal_discovery"]
+        animals = [change for change in changes if change.get("mode") == "animal_discovery"]
+        animal_picks = {}
         if animals:
             import animal_discovery
-            if any(c.get("section")!="dbf71c51" or not isinstance(c.get("path"),str)
-                   or not re.fullmatch(r"/animals/[0-9a-f]{8}",c["path"])
-                   or c.get("expected") is not False or c.get("value") is not True for c in animals):
-                raise EditorError("bad_request","Select only undiscovered animals.")
-            ids=[c["path"][-8:] for c in animals]
+            for change in animals:
+                target = animal_discovery.target(change.get("path"))
+                if (change.get("section") != "dbf71c51" or not target or change.get("expected") is not False
+                        or change.get("value") is not True):
+                    raise EditorError("bad_request", "Select only undiscovered animals.")
+                ident, flag = target
+                if ident in animal_picks:
+                    raise EditorError("bad_request", "Choose one discovery option for each animal.")
+                animal_picks[ident] = flag
+            examined = [ident for ident, flag in animal_picks.items() if flag == 3]
             try:
-                updated=animal_discovery.apply(stage.working_path.read_bytes(),ids)
+                updated = animal_discovery.apply(stage.working_path.read_bytes(), list(animal_picks), examined=examined)
             except featurelib.FeatureError as exc:
-                raise EditorError("not_editable","Animal discoveries or counters changed. Reload and review your selection.") from exc
-            names=[a["label"] for a in compendium.CANDIDATES[compendium.T_ANIMALS] if f'{a["hash"]:08x}' in ids]
-            stage._commit(updated,"dbf71c51","/animals","Animals discovered",[],names)
-            main,standard=animal_discovery.STUDIED,animal_discovery.TABS
-            start=featurelib.Stats(featurelib.Save(original).text(featurelib.STATS))
-            end=featurelib.Stats(featurelib.Save(updated).text(featurelib.STATS))
-            effects.append(f"Animals marked as seen · {start.value(*main)} → {end.value(*main)} of 255. "
-                           f"Standard · {start.value(*standard)} → {end.value(*standard)} of 232. "
-                           "Examined and species statistics stay unchanged.")
+                raise EditorError("not_editable", "Animal discoveries or counters changed. Reload and review your selection.") from exc
+            names = [entry["label"] for entry in compendium.CANDIDATES[compendium.T_ANIMALS]
+                     if f'{entry["hash"]:08x}' in animal_picks]
+            stage._commit(updated, "dbf71c51", "/animals", "Animals discovered", [], names)
+            main, standard = animal_discovery.STUDIED, animal_discovery.TABS
+            start = featurelib.Stats(featurelib.Save(original).text(featurelib.STATS))
+            end = featurelib.Stats(featurelib.Save(updated).text(featurelib.STATS))
+            heading = "Animals discovered" if examined else "Animals marked as seen"
+            note = f"Marked examined · {len(examined)}. Species statistics stay unchanged." if examined else "Examined and species statistics stay unchanged."
+            effects.append(f"{heading} · {start.value(*main)} → {end.value(*main)} of 255. "
+                           f"Standard · {start.value(*standard)} → {end.value(*standard)} of 232. {note}")
         if preset:
             kinds=[c["path"] for c in changes if c["mode"]=="preset_stunts"]
             if kinds:

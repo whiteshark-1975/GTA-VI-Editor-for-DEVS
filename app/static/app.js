@@ -2262,6 +2262,7 @@ function renderFields() {
       hunting: "Sales and kills are separate from discovery. A dash means no matching counter.",
       fishing: "Largest catch is measured in kilograms.",
     })[state.selectedSubnav] || "";
+    if(groupedRows.some(f=>f.discoverExamined)) note.textContent="Tick the photo to discover. Tick Examined to do both. "+note.textContent;
     if (note.textContent) list.append(note);
   }
   if (state.selectedDomain === "contacts" && state.fields.length && !hasMenu) {
@@ -3525,7 +3526,7 @@ function renderAnimalStats(label, recordName, fields, index) {
   const pendingCount = () => fields.filter(field=>state.pending.has(pendingKey(field))).length;
   const refresh = () => {
     const count = pendingCount();
-    summary.textContent = "More stats" + (count ? ` · ${count} pending` : "");
+    summary.textContent = "More stats · " + fields.length + (count ? ` · ${count} pending` : "");
   };
   grid.addEventListener("input", refresh);
   grid.addEventListener("change", refresh);
@@ -3535,8 +3536,9 @@ function renderAnimalStats(label, recordName, fields, index) {
   label.append(details);
 }
 
-function vehicleDriveChoice(row,cell,field,controls){
-  const found=controls.find(c=>c.item.mode==="vehicle_discovery");
+function discoveryChoice(row,cell,field,controls,animal){
+  const found=controls.find(c=>c.item.mode===(animal?"animal_discovery":"vehicle_discovery"));
+  const target=animal?field.discoverExamined:field.discoverDriven;
   if(!found){cell.textContent="—";return;}
   const key=pendingKey(found.item);
   const label=document.createElement("label");
@@ -3544,19 +3546,19 @@ function vehicleDriveChoice(row,cell,field,controls){
   const tick=document.createElement("input");
   tick.type="checkbox";
   tick.className="boolean-control";
-  tick.setAttribute("aria-label",field.label+" · Discover and mark driven");
+  tick.setAttribute("aria-label",field.label+(animal?" · Discover and examine":" · Discover and mark driven"));
   tick.checked=!!state.pending.get(key)?.drivePath;
   const note=document.createElement("small");
   label.append(tick,note);
   cell.append(label);
   function sync(){
     if(!found.input.checked)tick.checked=false;
-    note.textContent=tick.checked?"Both pending":found.input.checked?"Also driven":"Also discovers";
+    note.textContent=tick.checked?"Both pending":found.input.checked?(animal?"Also examine":"Also driven"):"Also discovers";
     const change=state.pending.get(key);
     if(!change)return;
     if(tick.checked){
-      change.drivePath=field.discoverDriven.path;
-      change.description="Discover and mark driven · One new vehicle";
+      change.drivePath=target.path;
+      change.description=animal?"Discover and examine · One new animal":"Discover and mark driven · One new vehicle";
     }else{
       delete change.drivePath;
       delete change.description;
@@ -3896,7 +3898,9 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
           }
         }
       } else if(column==="Driven" && field.discoverDriven && !item) {
-        vehicleDriveChoice(row,cell,field,controls);
+        discoveryChoice(row,cell,field,controls,false);
+      } else if(column==="Examined" && field.discoverExamined && !item) {
+        discoveryChoice(row,cell,field,controls,true);
       } else if (item) {
         if (field.shopCategory) Object.assign(item,{recordName,shopName:field.label});
         if (moneyHistory) Object.assign(item,{recordName,moneyName:field.label,moneyGroup:field.editGroup});
@@ -4195,6 +4199,8 @@ function tableColumns(fields) {
   const labels = [];
   if (state.selectedDomain === "vehicles" && state.selectedSubnav !== "driving-history" &&
       !fields.some(field=>field.vehicleKit)) labels.push("Discovered", "Driven");
+  if (state.selectedDomain==="animals" && fields.some(f=>f.discoverExamined || f.values.some(v=>v.label==="Examined")))
+    labels.push("Discovered","Examined");
   const preferred = fields[0]?.robberyHistory ? ["Total","Jason","Lucia","With partner"]
     : state.selectedDomain === "vehicles"
     ? state.selectedSubnav === "driving-history" ? ["Total", "Jason", "Lucia"] : []
@@ -5176,7 +5182,7 @@ function buildChanges(pending){
     }
     for (const {item,input,value,drivePath} of pending) {
       if (["character","variant_owner","garage","wardrobe"].includes(item.mode)) continue;
-      const path=item.mode==="vehicle_discovery"&&drivePath?drivePath:item.path;
+      const path=["animal_discovery","vehicle_discovery"].includes(item.mode)&&drivePath?drivePath:item.path;
       changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
         expected:item.mode==="studio"?item.expected:JSON.parse(input.dataset.expected),mode:item.mode||null});
     }

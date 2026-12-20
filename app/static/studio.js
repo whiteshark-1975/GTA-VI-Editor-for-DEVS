@@ -3976,6 +3976,18 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
   current=option("All",()=>true);current.setAttribute("aria-pressed","true");
   option(remaining+" remaining",v=>v===false).disabled=!remaining;
   if(unknown)option(unknown+" unknown",v=>typeof v!=="boolean");
+  if(state.selectedDomain==="animals" && flag==="Discovered"){
+    const states=fields.map(f=>{
+      if(f.values.some(v=>v.label==="Discovered" && v.value==="Seen via variant"))return "Via variant";
+      const examined=f.values.find(v=>v.label==="Examined");
+      if(examined?.type==="boolean")return examined.value?"Examined":"Seen only";
+      return null;
+    });
+    for(const label of ["Seen only","Examined","Via variant"]){
+      const count=states.filter(x=>x===label).length;
+      if(count)option(label+" · "+count,(_,i)=>states[i]===label);
+    }
+  }
   if(state.selectedDomain==="vehicles" && flag==="Discovered"){
     const driven=fields.map(f=>f.values.find(v=>v.label==="Driven")?.value);
     const garageModels=new Set(state.vehicleGarage?.cars?.map(c=>c.model));

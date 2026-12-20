@@ -1,5 +1,14 @@
 # 12 — Animals (DiscoverableMemory)
 
+## Individual sightings and examination
+
+An empty species row offers two choices. The portrait adds a sighting (flag 1). Examined stages a single combined addition (flag 3). Clearing Examined keeps the pending sighting. Clearing the sighting cancels both. Existing direct sightings can switch between 1 and 3. Variant evidence alone never supplies a writable parent flag. A Seen record alone cannot prove a particular age or sex.
+
+The modified editor accepts one animal_discovery operation per new ID at /animals/<id> or /animals-examined/<id>. Both count once toward discovery using the standard and Other rules below. The group preset remains Seen only. Saved filters use recorded flags until Apply.
+
+The eight pages show 255 species. Two reviewed saves each exposed 1,461 matching per-species values across 12 metrics. Hunting shows sold and kills, fishing shows caught, largest catch (kg) and lost, cats and dogs show petted, praised, fed and scolded. Other pages lead with photos and attacks on the player. More stats shows additional matching counters including hunting income. Missing or duplicate stat rows are never invented. Browser export and Undo verified a mixed selection. In-game persistence remains untested.
+
+
 ## How to
 
 - Section: DiscoverableMemory, **type = 1**

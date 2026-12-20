@@ -110,15 +110,19 @@ def check_batch(editor, changes, error):
         models = cv.base_catalog()[0]
         linked.update((fl.h(vehicles.C_VEHICLES), fl.h(vehicles.C_BASE)))
         for edit in vehicle_changes:
-            match = re.fullmatch(r"/discover/([0-9a-f]{8})", edit["path"])
+            match = re.fullmatch(r"/discover(?:-driven)?/([0-9a-f]{8})", edit["path"])
             model = models.get(int(match[1], 16), {}).get("model") if match else None
             if model in vehicles.PAGE_OF:
                 linked.add(vehicles.PAGE_OF[model][1])
-    for edit in discoveries:
-        if edit["mode"] == "animal_discovery" and (match := re.fullmatch(r"/animals/([0-9a-f]{8})", edit["path"])):
-            linked.add(fl.h(compendium.C_ANIMALS))
-            if int(match[1], 16) not in compendium.ANIMAL_OTHER:
-                linked.add(fl.h(compendium.C_ANIMALS2))
+    animal_changes = [edit for edit in discoveries if edit["mode"] == "animal_discovery"]
+    if animal_changes:
+        import animal_discovery
+        for edit in animal_changes:
+            target = animal_discovery.target(edit["path"])
+            if target:
+                linked.add(fl.h(compendium.C_ANIMALS))
+                if int(target[0], 16) not in compendium.ANIMAL_OTHER:
+                    linked.add(fl.h(compendium.C_ANIMALS2))
 
     for qualifier in SPECS.keys() | linked:
         field = fields.get("", BASE, qualifier)
