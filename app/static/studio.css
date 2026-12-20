@@ -1311,3 +1311,20 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
   #fieldList .crew-table .crew-line button {white-space:normal}
   #fieldList .crew-table .crew-line .crew-levels button {padding-inline:0;min-width:0}
 }
+
+/* Saved outfit composition */
+.wardrobe .wd-compose {scroll-margin-top:85px;padding:14px;border:1px solid var(--wd);border-radius:12px;background:#101e2e}
+.wd-compose-controls,.wd-piece-list {display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr))}
+.wd-compose-controls {margin-block:12px;grid-template-columns:repeat(2,minmax(0,1fr));scroll-margin-top:90px}
+.wd-compose-controls label {display:grid;gap:5px;color:#b6c8de;font-size:12px;min-width:0}
+.wardrobe .wd-compose :is(input,select) {width:100%;min-width:0;max-width:100%;min-height:36px}
+.wardrobe .wd-piece-list .wd-piece {background:#0b1521;padding:10px;border-radius:8px;margin:0;min-width:0}
+.wd-piece strong,.wd-piece small {display:block;overflow-wrap:anywhere}
+.wd-piece small {font-size:12px;margin-top:4px}
+.wd-piece .danger-text {color:#ffd085}
+.wd-piece>span {min-width:115px}
+.wd-piece select {margin-top:5px}
+@media(max-width:570px){
+  .wd-compose-controls {grid-template-columns:1fr}
+  .wardrobe .wd-piece>span {flex-basis:100%}
+}

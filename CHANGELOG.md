@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Wardrobe now previews pending outfit contents, shows shared clothing layers, filters replacements by category and offers verified piece styles for each character.
+
 - Character now shows both players side by side on small screens. Edit Strength and Cardio sessions individually, inspect shared balances and stored counters, and manage vests when armour capacity is zero.
 
 - Stats now opens with editable columns for Total, Lucia and Jason. Select a summary card or a group shortcut to jump to the value. Compact view remains available.

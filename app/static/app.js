@@ -6000,55 +6000,108 @@ function renderWardrobe(list) {
       };
     }
   }
+  const costumeNames=new Map(page.costumes.map(x=>[x.id,x.name]));
+  const pieceName=(s,id)=>garments.get(id)?.name||costumeNames.get(id)||s.pieces[s.kits.findIndex(p=>p[0]===id)]||"Unidentified piece";
   function pieces(s) {
     const kits=pending("pieces",s.id)??s.kits;
-    const box=add(results,"div","wd-now");
+    const box=add(results,"section","wd-now wd-compose");
+    box.tabIndex=-1;
+    box.setAttribute("aria-label","Edit outfit "+s.number);
     const bar=add(box,"div","wd-bar");
-    add(bar,"strong","",s.number+" · "+s.name);
-    button(bar,"Reset pieces",()=>change("pieces",s.id,s.kits,s.kits));
-    add(box,"p","muted","Experimental · NPC pieces belong to outfits and may disappear in-game. Missing wardrobe items can be added. Check for overlapping layers.");
-    const labels=new Map(page.costumes.map(x=>[x.id,x.name]));
-    const controls=add(box,"div","wd-bar");
-    const replace=add(controls,"select");
+    add(bar,"strong","","Slot "+s.number+" · "+s.name);
+    add(bar,"span","wd-count",kits.length+" pieces"+(pending("pieces",s.id)?" · Pending":""));
+    button(bar,"Reset pieces",()=>change("pieces",s.id,s.kits,s.kits)).disabled=!pending("pieces",s.id);
+    button(bar,"Close",()=>{view.edit=null;draw();results.querySelector('[data-path="'+field("pieces",s.id).path+'"]')?.focus();});
+    add(box,"p","muted","Missing clothes can be added when you apply. NPC pieces are experimental and may disappear in game.");
+    const controls=add(box,"div","wd-compose-controls");
+    function control(text,tag="select"){
+      const label=add(controls,"label");
+      add(label,"span","",text);
+      return add(label,tag);
+    }
+    const replace=control("Change");
     replace.setAttribute("aria-label","Choose piece to replace");
     add(replace,"option","","Add a piece").value="";
     kits.forEach(([id,st],i)=>{
-      const label=garments.get(id)?.name||labels.get(id)||s.pieces[s.kits.findIndex(p=>p[0]===id)]||"Unidentified piece";
+      const label=pieceName(s,id);
       add(replace,"option","","Replace · "+label).value=i;
     });
-    const category=add(controls,"select");
+    const category=control("Source");
     category.setAttribute("aria-label","Piece type");
-    for(const c of ["NPC","Costume","Wardrobe"]) add(category,"option","",c);
-    const search=add(controls,"input");
+    for(const c of ["Wardrobe","NPC","Costume"]) add(category,"option","",c);
+    const subset=control("Category");
+    const search=control("Search","input");
     search.placeholder="Find a piece";
-    const picker=add(controls,"select");
+    const picker=control("Piece");
     picker.setAttribute("aria-label","New piece");
+    const available=()=>category.value==="Wardrobe"?page.clothes.filter(x=>x.kitState):
+      page.costumes.filter(x=>x.source.startsWith("NPC") === (category.value==="NPC"));
+    function chooseGroup(group=""){
+      subset.replaceChildren(new Option("All categories",""));
+      for(const key of [...new Set(available().map(x=>x.source||x.group))].sort()){
+        subset.append(new Option(key,key,false,key===group));
+      }
+      fill();
+    }
     function fill(){
       picker.replaceChildren();
       add(picker,"option","","Choose a piece…").value="";
-      const q=search.value.toLowerCase();
-      const options=category.value==="Wardrobe"?page.clothes.filter(x=>x.kitState):
-        page.costumes.filter(x=>x.source.startsWith("NPC") === (category.value==="NPC"));
-      for(const x of options){
-        const label=(x.source||x.group)+" · "+x.name;
+      const q=search.value.toLowerCase().trim();
+      for(const x of available()){
+        if(subset.value && subset.value!==(x.source||x.group))continue;
+        const label=(x.source||x.group)+" · "+x.name+(x.owned===false?" · Missing":"");
         if(!label.toLowerCase().includes(q) || kits.some(k=>k[0]===x.id)) continue;
         const opt=add(picker,"option","",label+(x.blocked?" · unsupported":""));
         opt.disabled=!!x.blocked;
         opt.value=JSON.stringify([x.id,x.state||x.kitState]);
       }
+      picker.options[0].textContent=picker.options.length===1?"No matching pieces":(picker.options.length-1)+" choices";
     }
-    category.onchange=search.oninput=fill;
-    fill();
+    category.onchange=()=>chooseGroup();
+    subset.onchange=search.oninput=fill;
+    chooseGroup();
     picker.onchange=()=>{
       if(!picker.value) return;
       const next=kits.slice();
       next[replace.value===""?next.length:Number(replace.value)]=JSON.parse(picker.value);
       change("pieces",s.id,next,s.kits);
     };
+    const grid=add(box,"div","wd-piece-list");
+    const layers=new Map(page.layers.map(l=>[l.id,l.name]));
     kits.forEach((p,i)=>{
-      const line=add(box,"div","wd-bar");
-      add(line,"span","",replace.options[i+1].textContent.slice(10));
-      button(line,"Remove",()=>change("pieces",s.id,kits.filter((_,j)=>i!==j),s.kits)).disabled=kits.length===1;
+      const item=garments.get(p[0]),name=pieceName(s,p[0]);
+      const line=add(grid,"div","wd-bar wd-piece");
+      const details=add(line,"span");
+      add(details,"strong",item?.luxury?"wd-gold":"",name);
+      const source=page.costumes.find(x=>x.id===p[0]&&x.state===p[1])?.source;
+      const layer=layers.get(item?.layer)||item?.group||(source?"Costume · "+source:"Outfit piece");
+      const conflict=item?.layer && kits.some(([id],j)=>j!==i && garments.get(id)?.layer===item.layer);
+      add(details,"small",conflict?"danger-text":"muted",[layer,conflict?"Shared layer":"",item?(item.owned?"Owned":"Missing"):"",s.kits.some(([id,state])=>id===p[0]&&state===p[1])?"":"Pending"].filter(Boolean).join(" · "));
+      const meta=s.kitDetails?.find(k=>k.id===p[0]);
+      if(meta?.stateOptions?.length){
+        const statePick=add(details,"select");
+        statePick.setAttribute("aria-label","Style for "+name);
+        add(statePick,"option","",meta.stateLabel+" · Saved").value=meta.state;
+        for(const option of meta.stateOptions)add(statePick,"option","",option.label).value=option.value;
+        statePick.value=p[1];
+        statePick.onchange=()=>{
+          const next=kits.slice();
+          next[i]=[p[0],statePick.value];
+          change("pieces",s.id,next,s.kits);
+        };
+      }
+      button(line,"Replace",()=>{
+        replace.value=String(i);
+        category.value=item?"Wardrobe":source?.startsWith("NPC")?"NPC":"Costume";
+        search.value="";
+        chooseGroup(item?.group||"");
+        if(picker.options.length===1)chooseGroup();
+        search.focus();
+        controls.scrollIntoView({block:"nearest"});
+      }).setAttribute("aria-label","Replace "+name);
+      const remove=button(line,"Remove",()=>change("pieces",s.id,kits.filter((_,j)=>i!==j),s.kits));
+      remove.disabled=kits.length===1;
+      remove.setAttribute("aria-label","Remove "+name);
     });
   }
   function outfits() {
@@ -6061,13 +6114,15 @@ function renderWardrobe(list) {
       page.slots.find(s=>s.empty&&!s.protected&&!changedSlot(s)&&match(s.name,...s.pieces));
     let emptyImport;
     for (const s of page.slots) {
-      if (!match(s.name,...s.pieces)) continue;
+      const draft=pending("pieces",s.id);
+      const shown=draft?draft.map(([id])=>pieceName(s,id)):s.pieces;
+      if (!match("Slot "+s.number,s.name,...s.pieces,...shown)) continue;
       const row=add(body,"tr");
       add(row,"td","",s.number);
       add(row,"td","",s.name+(s.worn?" · Wearing":""));
       const details=add(add(row,"td"),"details");
-      add(details,"summary","",String(s.pieces.length));
-      for (const p of s.pieces) add(details,"p","muted",p);
+      add(details,"summary","",draft?s.pieces.length+" → "+shown.length+" pending":String(shown.length));
+      for (const p of shown) add(details,"p","muted",p);
       const cell=add(row,"td");
       const edited=changedSlot(s);
       if (s.kits?.length) button(cell,edited?"Export saved pieces":"Export pieces",()=>{
@@ -6089,7 +6144,7 @@ function renderWardrobe(list) {
         continue;
       }
       const tools=add(cell,"div","wd-bar");
-      slotTarget(button(tools,pending("pieces",s.id)?"Pieces changed":"Edit pieces",()=>{view.edit=s.id;draw();},edit===s),"pieces",s.id)
+      slotTarget(button(tools,pending("pieces",s.id)?"Pieces changed":"Edit pieces",()=>{view.edit=s.id;draw();const box=results.querySelector(".wd-compose");box?.focus();box?.scrollIntoView({block:"start"});},edit===s),"pieces",s.id)
         .disabled=!!pending("slot",s.id);
       const select=add(cell,"select");
       select.disabled=!!pending("pieces",s.id);

@@ -2,6 +2,14 @@
 
 ## Outfits / wardrobe
 
+### Saved outfit pieces and states
+
+Read each listed slot for the selected character in section d3f59a5e. Preserve the ordered garment and state pairs, outfit label and flag. Ownership, wearing a piece and including it in a saved outfit are separate facts. The editor previews the proposed list. Export pieces reads the last applied list.
+
+An alternate state must belong to this character and this exact garment in the observed or story outfit data. The engine checks a proposed substitution against the entire saved slot before offering it. Worn and unidentified outfits are protected. A state-only edit uses the strict writer. Adding or replacing a garment can also add clothing to inventory. A shared layer is a warning, since multiple pieces may intentionally occupy one layer.
+
+On the tested SARC0001, Lucia had two alternate choices and Jason three. The military belt offered Default in place of Variant 1. Observed variant means a known saved state with no verified visual name. These choices depend on the input save. In-game appearance still needs confirmation.
+
 | Resource | Role |
 |----------|------|
 | `generated/garment-labels.json` | **6047** garment hash → label |

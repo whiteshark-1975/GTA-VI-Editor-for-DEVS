@@ -43,6 +43,57 @@ def group(meta, label):
     return GROUPS.get(meta.get("cat"), "Other")
 
 
+
+def _piece_name(piece):
+    ident = piece["id"]
+    label = body_fields.piece_name(ident, piece.get("label") or garmentnames.label(ident))
+    if label == "Unidentified piece" and piece.get("slotName", ""):
+        slot = piece["slotName"].removeprefix("slotid_wardrobe_").replace("_", " ")
+        if slot and not slot.startswith("slotid"):
+            return f"Unidentified piece ({slot})"
+    return label
+
+
+def _state_name(state, fallback):
+    word = equip.STATES.get(int(state, 16))
+    if word is None:
+        return fallback
+    if word.startswith(("var_", "state_")):
+        return f"{'Variant' if word.startswith('var_') else 'State'} {int(word.split('_')[1])}"
+    return {"base": "Default", "hooddown": "Hood down", "hoodup": "Hood up", "up_helmet": "Helmet up",
+            "hatcapbackwards": "Cap backwards", "gloves_alt": "Alternate gloves"}.get(word, word.replace("_", " ").capitalize())
+
+
+def _slot_details(data, who, source, protected, seen, story, owned):
+    kits = source["kits"]
+    details = [dict(id=piece["id"], name=_piece_name(piece), state=piece["state"],
+                    stateLabel=_state_name(piece["state"], "Saved state"), stateOptions=[]) for piece in kits]
+    if protected or owned is None:
+        return details
+    if any(piece["catalog"] == "mine" and piece["id"] not in owned and int(piece["id"], 16) not in items.OWNER_ONLY
+           for piece in kits):
+        return details
+    pairs = [[piece["id"], piece["state"]] for piece in kits]
+    slot = source["slot"]
+    for index, detail in enumerate(details):
+        ident = detail["id"]
+        exact = set(seen.get(ident, ())) | story.get(ident, set())
+        verified = []
+        for candidate in sorted(exact - {detail["state"]}):
+            target = dict(kits=[*pairs[:index], [ident, candidate], *pairs[index + 1:]],
+                          label=source["label"], flag=source["flag"])
+            try:
+                if outfiteditor.check(data, {who: {"slots": {slot: target}}})[who][slot]:
+                    continue
+            except (featurelib.money.SaveError, featurelib.FeatureError):
+                continue
+            verified.append(candidate)
+        unnamed = [state for state in verified if int(state, 16) not in equip.STATES]
+        for candidate in verified:
+            fallback = f"Observed variant {unnamed.index(candidate) + 1}" if len(unnamed) > 1 and candidate in unnamed else "Observed variant"
+            detail["stateOptions"].append(dict(value=candidate, label=_state_name(candidate, fallback)))
+    return details
+
 def snapshot(data, who):
     who = who or PEOPLE[0]
     if who not in PEOPLE:
@@ -67,10 +118,15 @@ def snapshot(data, who):
     if outfit["problem"] or saved["problem"]:
         result["warning"] = "Outfit data unavailable. Clothing edits are disabled."
     else:
-        pieces = {s["slot"]: s["kits"] for s in outfit["slots"]}
+        records = {slot["slot"]: slot for slot in outfit["slots"]}
         save = featurelib.Save(data)
         appearance = save.text(equip.LOOKS)
         rowmap = equip._row_slots(equip._wardrobes(save.text(items.SEC))[who][1])
+        story = {}
+        for record in outfiteditor.STORY[who]:
+            for kit, state in record["kits"]:
+                story.setdefault(kit, set()).add(state)
+        owned = set(outfit["owned"]) if outfit.get("owned") is not None else None
         result.update(inUse=saved["inUse"], limit=outfits.LIMIT, free=saved["free"])
         for s in saved["outfitSlots"]:
             if not s["listed"]:
@@ -78,11 +134,13 @@ def snapshot(data, who):
             empty = s["empty"] or s["leftover"]
             if s["worn"]:
                 result["wornSlot"] = s["number"]
+            protected = s["worn"] or s["unknown"]
+            source = records.get(s["slot"])
+            details = _slot_details(data, who, source, protected, outfit["shown"], story, owned) if source else []
             result["slots"].append(dict(id=s["slot"], number=s["number"], empty=empty,
                 name="Empty" if empty else s["labelName"] or "Custom outfit",
-                worn=s["worn"], protected=s["worn"] or s["unknown"], look=s["has"],
-                kits=[[k["id"], k["state"]] for k in pieces.get(s["slot"], [])],
-                pieces=[k["label"] or garmentnames.label(k["id"]) or "Unidentified piece" for k in pieces.get(s["slot"], [])]))
+                worn=s["worn"], protected=protected, look=s["has"], kitDetails=details,
+                kits=[[kit["id"], kit["state"]] for kit in details], pieces=[kit["name"] for kit in details]))
         for look in saved["outfits"]:
             label = look.get("title") or look["name"] or "Custom outfit"
             if look["variant"]:
@@ -168,7 +226,7 @@ def update(editor, section, path, value, expected, error):
         editor._commit(built, section, path, "Body", before, value)
         return dict(changed=True, value=value, history=editor._history[-1])
     additions, removals, plans, before, take_off = [], {}, {}, {}, {}
-    pages, wear, custom = {}, {}, {}
+    pages, wear, custom, state_only = {}, {}, {}, {}
     for field, target in value.items():
         parts = field.split("/")
         if len(parts) != 3 or parts[0] not in PEOPLE:
@@ -209,15 +267,24 @@ def update(editor, section, path, value, expected, error):
             slot = slots[key]
             if not isinstance(target,list) or not target or who+"/slot/"+key in value:
                 raise error("bad_value","Choose a preset or edit pieces. Use Clear slot to remove an entire outfit.")
-            allowed = {(r["id"],r["kitState"]) for r in clothes.values() if r["kitState"]}
-            allowed.update((r["id"],r["state"]) for r in page["costumes"] if not r["blocked"])
-            allowed.update(map(tuple, slot["kits"]))
-            if any(not isinstance(p,list) or len(p)!=2 or not all(isinstance(x,str) for x in p)
-                   or tuple(p) not in allowed or value.get(who+"/item/"+p[0]) is False for p in target):
-                raise error("bad_value","Choose compatible pieces for this character.")
+            if any(not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(part, str) for part in pair)
+                   for pair in target) or len({piece for piece, _ in target}) != len(target):
+                raise error("bad_value", "Choose compatible pieces for this character.")
+            saved_states = dict(slot["kits"])
+            alternates = {(detail["id"], choice["value"]) for detail in slot["kitDetails"] for choice in detail["stateOptions"]}
+            allowed = {(r["id"], r["kitState"]) for r in clothes.values() if r["kitState"]}
+            allowed.update((r["id"], r["state"]) for r in page["costumes"] if not r["blocked"])
+            allowed.update(saved_states.items())
+            allowed.update(alternates)
+            changed_state = {(piece, state) for piece, state in target if piece in saved_states and saved_states[piece] != state}
+            if changed_state - alternates or any((piece, state) not in allowed or value.get(who+"/item/"+piece) is False
+                                                 for piece, state in target):
+                raise error("bad_value", "Choose compatible pieces and verified alternate states for this slot.")
             record = outfiteditor.export(data, who, key)
             before[field] = record["kits"]
-            custom.setdefault(who,dict(slots={}))["slots"][key] = dict(kits=target, allowUnwritten=True,
+            only_states = bool(changed_state) and [piece for piece, _ in target] == list(saved_states)
+            destination = state_only if only_states else custom
+            destination.setdefault(who, dict(slots={}))["slots"][key] = dict(kits=target, allowUnwritten=not only_states,
                 label=record["label"] if not slot["empty"] else f"{outfiteditor.GENERIC:08x}",
                 flag=record["flag"] if not slot["empty"] else 0)
         elif kind == "item" and key in clothes:
@@ -261,6 +328,13 @@ def update(editor, section, path, value, expected, error):
                                      for w, keys in wear.items()}, evidence=data)
     if plans:
         built, _ = outfits.apply(built, plans)
+    if state_only:
+        original = featurelib.Save(built)
+        built, _ = outfiteditor.apply(built, state_only)
+        verified = featurelib.Save(built)
+        if any(before_bytes != after_bytes for entry, before_bytes, after_bytes in
+               zip(original.ents, original.secs, verified.secs, strict=True) if entry[0] != outfiteditor.SEC):
+            raise error("write_failed", "A saved piece state edit affected another save section. No edits saved.")
     if custom:
         built, _ = outfiteditor.apply(built, custom)
     after = {who: snapshot(built, who) for who in pages}
@@ -278,8 +352,10 @@ def update(editor, section, path, value, expected, error):
                 raise error("write_failed","The outfit did not verify. No edits saved.")
             continue
         if kind == "pieces":
-            if outfiteditor.export(built,who,key)["kits"] != target:
-                raise error("write_failed","Outfit did not verify. No edits saved.")
+            record = outfiteditor.export(built, who, key)
+            planned = (state_only if key in state_only.get(who, {}).get("slots", {}) else custom)[who]["slots"][key]
+            if any(record[k] != planned[k] for k in ("kits", "label", "flag")):
+                raise error("write_failed", "Outfit did not verify. No edits saved.")
             continue
         rows = after[who]["clothes" if kind == "item" else "slots"]
         row = next((r for r in rows if r["id"] == key), None)
