@@ -4,6 +4,11 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
+## Unreleased
+
+- Stats now opens with editable columns for Total, Lucia and Jason. Select a summary card or a group shortcut to jump to the value. Compact view remains available.
+- Added 35 records covering session history, recovery, pickups, looting and other activities. The sample exposes 51 new controls. [Field guide](save-library/sections/stats/field-guide.md#all-stats)
+
 ## [Developer Preview 07](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07) · 2026-12-19
 
 - **Shooting Ranges** — Auto-set Gold and editable results across 42 difficulty records at Rodgers and Griffin. Fill missing scores, times, shots and hits, record a first finish and update linked totals. Existing finish counts and pending edits are preserved. Course access stays separate.

@@ -1124,8 +1124,7 @@ class SaveEditor:
             rows = self._completion_fields(hash_value)
             return rows or self._stat_fields(hash_value)
         if domain == "stats":
-            rows = self._records_fields(hash_value)
-            return rows or self._stat_fields(hash_value)
+            return self._records_fields(hash_value)
         if domain == "activities":
             rows = self._stunt_fields(hash_value)
             return rows or self._stat_fields(hash_value)
@@ -1341,59 +1340,51 @@ class SaveEditor:
         return rows
 
     def _records_fields(self, hash_value: str) -> list[dict[str, Any]]:
-        if hash_value.lower() != "0635cbd9":
+        import stats_records
+
+        if hash_value.lower() != "0635cbd9" or sum(entry[0] == featurelib.STATS for entry in self._save.ents) != 1:
             return []
-        index = self._section_index(hash_value)
         try:
-            groups, tables = savedit.stat_rows(self._save.secs[index])
-            names = savedit.table_names(tables)
-            raw_root = json.loads(self._save.secs[index])["$0x7a47cb05"]["$0x0635cbd9"]
-        except Exception:
+            text = self._save.text(featurelib.STATS)
+            stats = featurelib.Stats(text)
+            names = savedit.table_names(stats.tables)
+            raw_root = json.loads(text)["$0x7a47cb05"]["$0x0635cbd9"]
+            repeated = category_views.duplicate_stat_keys(stats)
+        except (featurelib.money.SaveError, ValueError, TypeError, KeyError, IndexError):
             return []
 
         rows = []
+        existing = set()
         for spec in self.records_stats:
             values = []
             base_hash = featurelib.h(spec.get("base"))
             qualifier_hash = featurelib.h(spec.get("qual") or 0)
-            owners = spec.get("owners") or [0]
-            for owner in owners:
-                owner_hash = tables["owner"][owner] if owner < len(tables["owner"]) else 0
-                found = None
-                for group_key, group in groups.items():
-                    if spec.get("group") and spec["group"] != group_key:
-                        continue
-                    for row_index, value in enumerate(group["value"]):
-                        if (
-                            tables["base"][group["base"][row_index]] == base_hash
-                            and tables["qual"][group["qual"][row_index]] == qualifier_hash
-                            and tables["owner"][group["owner"][row_index]] == owner_hash
-                        ):
-                            found = (group_key, row_index, value)
-                            break
-                    if found:
-                        break
-                if not found:
+            for index in spec.get("owners") or [0]:
+                if not 0 <= index < len(stats.tables["owner"]):
                     continue
-                group_key, row_index, value = found
-                owner_name = names["owner"][owner] if owner < len(names["owner"]) else f"Owner {owner}"
-                values.append({
-                        "path": self._stat_value_path(raw_root, group_key, row_index),
-                        "label": owner_name,
-                        "type": value_type(value),
-                        "value": value,
-                        "unit": spec.get("unit", "value"),
-                        "owner": owner_name,
-                    })
+                identity = (base_hash, qualifier_hash, stats.tables["owner"][index])
+                stat = stats.row(*identity)
+                if (identity in repeated or not stat or stat["owner"] != index or
+                        (spec.get("group") and spec["group"] != stat["group"])):
+                    continue
+                value, storage = stat["value"], stat["type"]
+                if type(value) is not {"bool": bool, "float": float}.get(storage, int):
+                    continue
+                path = self._stat_value_path(raw_root, stat["group"], stat["row"])
+                if path in existing:
+                    continue
+                existing.add(path)
+                owner = names["owner"][index] or f"Owner {index}"
+                field = dict(path=path, label=owner, owner=owner, type=value_type(value),
+                             value=str(value) if storage == "int64" else value, unit=spec.get("unit", "value"))
+                if storage != "float":
+                    field["gameType"] = storage
+                values.append(field)
             if values:
-                rows.append({
-                    "label": spec.get("label") or self._stat_base_label(spec.get("base")),
-                    "description": spec.get("unit", "value").title(),
-                    "kind": "Stat",
-                    "sectionName": "Stats",
-                    "key": spec.get("id") or spec.get("label"),
-                    "values": values,
-                })
+                rows.append(dict(label=spec.get("label") or self._stat_base_label(spec.get("base")),
+                                 description=spec.get("unit", "value").title(), kind="Stat", sectionName="Stats",
+                                 key=spec.get("id") or spec.get("label"), values=values))
+        rows.extend(stats_records.rows(stats, repeated, raw_root, self._stat_value_path, featurelib.h, existing))
         return rows
 
     def _stunt_fields(self, hash_value: str, choice: str = "") -> list[dict[str, Any]]:
@@ -2269,6 +2260,15 @@ class SaveEditor:
             if identity is None or expected != identity:
                 raise EditorError("stale_field", "The compendium entry changed after it was loaded")
             expected = identity[1]
+        if mode == "stats_record":
+            matches = [item for row in self._records_fields(hash_value) for item in row["values"]
+                       if item.get("mode") == mode and item["path"] == pointer]
+            if len(matches) != 1:
+                raise EditorError("not_editable", "Choose a verified All Stats record.")
+            field = matches[0]
+            if expected != field["expected"] or type(current) is not int or str(current) != str(field["value"]):
+                raise EditorError("stale_field", "This saved statistic changed. Reload before editing.")
+            expected = current
         if mode == "animal_stat":
             if (hash_value != "0635cbd9" or not isinstance(expected, list) or len(expected) != 3
                     or any(type(token) is not str for token in expected)):
@@ -2315,6 +2315,10 @@ class SaveEditor:
 
         if mode == "memory_flag":
             new_value = 3 if value else 1
+        elif mode == "stats_record":
+            if type(value) not in (str, int) or not re.fullmatch(r"[0-9]{1,19}", str(value)):
+                raise EditorError("bad_value", "Enter a nonnegative whole number.")
+            new_value = int(value)
         elif mode == "animal_stat":
             if field["type"] == "integer" and (type(value) not in (str, int) or not re.fullmatch(r"[0-9]{1,19}", str(value))):
                 raise EditorError("bad_value", "Enter a nonnegative whole number.")
@@ -2439,6 +2443,8 @@ class SaveEditor:
 
         if mode in ("animal_stat","kit_collected"):
             label = field["label"]
+        elif mode == "stats_record":
+            label = field["recordName"] + " · " + field["label"]
         elif mode == range_counters.MODE:
             label = f"{field['recordName']} · {field['label']}"
         elif mode == studied_fields.MODE:

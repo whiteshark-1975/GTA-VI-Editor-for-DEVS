@@ -1,5 +1,23 @@
 # Finding a saved field
 
+## All Stats
+
+Choose **Edit in place** for direct controls or **Compact view** for readable durations and totals. Select a summary card to jump to its exact value. Use the group shortcuts to jump within the page. A dash means the save has no corresponding value for that owner. Shared values are under All. Apply changes commits the draft to the working copy.
+
+The sample has 126 rows with 262 controls. The 35 additional rows expose 51 saved values across five groups. Availability depends on the loaded save.
+
+| Group | Records | Examples |
+| --- | ---: | --- |
+| Session | 7 | Manual saves, autosaves, reloads, camera times and total seconds played |
+| Recovery | 4 | Stash bag cash and items recovered, lost or impounded |
+| Other activity | 10 | Partner time, temperament events, landings, near misses and special ability use |
+| Pickups | 7 | Pickup counters by type, including armour and health |
+| Looting | 7 | People, objects, cash, wallets, trunks and undetected looting |
+
+The new controls edit historical counters. Changing Manual saves leaves the actual save slots alone. Editing a pickup count leaves the player's inventory alone. Millisecond fields use HH:MM:SS.mmm. The seconds counter stores whole seconds separately. Money uses whole dollars. Preserve 64-bit integers as decimal strings. The writer checks the base, qualifier, owner, storage type and previous value. It skips duplicate identities and refuses stale edits.
+
+See [All Stats fields](all-stats-fields.tsv) for records primarily indexed here. Fields shared with specialized views can also appear under their primary topic. The sample and editor round trips provide structural evidence. In-game consequences remain unverified.
+
 ## Travel
 
 `timesentered` counts starts of an activity or entries into a vehicle category. These are nonnegative signed 32-bit counts, independent of metres or time.

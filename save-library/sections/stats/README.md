@@ -6,6 +6,8 @@ Use the stat and qualifier together. Menu totals describe the interface. Read ac
 
 ## Guides and data
 
+- [All Stats fields](all-stats-fields.tsv)
+
 - [field-index.tsv](../../sections/stats/field-index.tsv)
 - [field-guide.md](../../sections/stats/field-guide.md)
 - [07-completion-lines.md](../../07-completion-lines.md)

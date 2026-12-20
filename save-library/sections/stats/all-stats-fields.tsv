@@ -1,0 +1,66 @@
+Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+stats/all-stats		Animals photographed	Total	0x5b5eeffe	Total	0x10d74e3f	photographed	0x3a0eb4fd	animal	u32	count	direct	Control
+stats/all-stats		Collectible cards	Total	0x5b5eeffe	Total	0x845acae3	numcollected	0x17f10552	collectiblecards	u32	count	direct	Control
+stats/all-stats		Collectibles collected	Total	0x5b5eeffe	Total	0x845acae3	numcollected	0x9e20c73c	collectibles	u32	count	direct	Control
+stats/all-stats		Complete collectible sets	Total	0x5b5eeffe	Total	0x845acae3	numcollected	0xebabe709	allsets	u32	count	direct	Control
+stats/all-stats		Discoverables found	Total	0x5b5eeffe	Total	0x03b84cfa	discoverablesfound	0x00000000		u32	count	direct	Control
+stats/all-stats		Fish caught	Total	0x5b5eeffe	Total	0x85715126	totalcaught	0x612920b7	fish	int32	count	direct	Control
+stats/all-stats		Meditations	Jason	0x25350e5c	Jason	0x75e82aea	totalmeditations	0x00000000		u32	count	direct	Control
+stats/all-stats		Meditations	Lucia	0xb3634b85	Lucia	0x75e82aea	totalmeditations	0x00000000		u32	count	direct	Control
+stats/all-stats		Meditations	Total	0x5b5eeffe	Total	0x75e82aea	totalmeditations	0x00000000		u32	count	direct	Control
+stats/all-stats		Packages fenced	Total	0x5b5eeffe	Total	0x3a9437fc	fenced	0x15f2f1f8	packages	u32	count	direct	Control
+stats/all-stats		Time played	Jason	0x25350e5c	Jason	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	direct	Control
+stats/all-stats		Time played	Lucia	0xb3634b85	Lucia	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	direct	Control
+stats/all-stats		Time played	Total	0x5b5eeffe	Total	0xfcf37417	totalplayingtimems	0x00000000		int64	ms	direct	Control
+stats/all-stats		Times busted	Total	0x5b5eeffe	Total	0x91f9a755	busted	0x00000000		int32	count	direct	Control
+stats/all-stats	Looting	Cash loot records	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x69e6cd7e	cash	int32	count	stats_record	Control
+stats/all-stats	Looting	Enemies looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x564e2ab7	enemies	int32	count	stats_record	Control
+stats/all-stats	Looting	Objects looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x60a6bcea	objects	int32	count	stats_record	Control
+stats/all-stats	Looting	People looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x1adcbf33	humans	int32	count	stats_record	Control
+stats/all-stats	Looting	Trunks looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0xb9df516f	trunks	int32	count	stats_record	Control
+stats/all-stats	Looting	Undetected looting	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0xe16a1e0e	secretly	int32	count	stats_record	Control
+stats/all-stats	Looting	Wallets looted	Total	0x5b5eeffe	Total	0xc53cd33b	looted	0x6a8967fd	wallet	int32	count	stats_record	Control
+stats/all-stats	Other activity	Free falls survived	Total	0x5b5eeffe	Total	0x403de8e8	survivedfreefalls	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Other activity	Large accidents	Total	0x5b5eeffe	Total	0xf26b06ba	largeaccidents	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Other activity	Near misses	Total	0x5b5eeffe	Total	0x8c7af024	nearmisses	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Other activity	Negative temperament events	Jason	0x25350e5c	Jason	0x1b53d367	numnegativetemperamentevents	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Negative temperament events	Lucia	0xb3634b85	Lucia	0x1b53d367	numnegativetemperamentevents	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Negative temperament events	Total	0x5b5eeffe	Total	0x1b53d367	numnegativetemperamentevents	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Plane landings	Total	0x5b5eeffe	Total	0xc8a5dae3	planelandings	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Other activity	Positive temperament events	Jason	0x25350e5c	Jason	0x08027dc6	numpositivetemperamentevents	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Positive temperament events	Lucia	0xb3634b85	Lucia	0x08027dc6	numpositivetemperamentevents	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Positive temperament events	Total	0x5b5eeffe	Total	0x08027dc6	numpositivetemperamentevents	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Rampages	Jason	0x25350e5c	Jason	0x3d2e9e77	numrampages	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Rampages	Lucia	0xb3634b85	Lucia	0x3d2e9e77	numrampages	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Rampages	Total	0x5b5eeffe	Total	0x3d2e9e77	numrampages	0x00000000		u32	count	stats_record	Control
+stats/all-stats	Other activity	Special ability activations	Total	0x5b5eeffe	Total	0xf5766408	specialabilityactivenum	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Other activity	Special ability deactivations	Total	0x5b5eeffe	Total	0x787d7bee	specialabilitydeactivenum	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Other activity	Time holding hands with partner	Total	0x5b5eeffe	Total	0xfcf37417	totalplayingtimems	0x1c857fcb	partnerhandholding	int64	ms	stats_record	Control
+stats/all-stats	Pickups	Ammo pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0x125b4637	ammo	int32	count	stats_record	Control
+stats/all-stats	Pickups	Armour pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xe8f61e78	armour	int32	count	stats_record	Control
+stats/all-stats	Pickups	Cash pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xa49d0765	money	int32	count	stats_record	Control
+stats/all-stats	Pickups	Health pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xd94afe36	health	int32	count	stats_record	Control
+stats/all-stats	Pickups	Special ability pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xadb374e6	specialability	int32	count	stats_record	Control
+stats/all-stats	Pickups	Stolen satchel item pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0x50d3c2ab	robbed_satchel_item	int32	count	stats_record	Control
+stats/all-stats	Pickups	Weapon pickups	Total	0x5b5eeffe	Total	0xee121c54	numpickedup	0xe68a4a98	weapon	int32	count	stats_record	Control
+stats/all-stats	Recovery	Cash recovered from stash bags	Jason	0x25350e5c	Jason	0x055577d5	lifetimemoneyrecovered	0x9858a1a4	stashbag	int64	money	stats_record	Control
+stats/all-stats	Recovery	Cash recovered from stash bags	Lucia	0xb3634b85	Lucia	0x055577d5	lifetimemoneyrecovered	0x9858a1a4	stashbag	int64	money	stats_record	Control
+stats/all-stats	Recovery	Cash recovered from stash bags	Total	0x5b5eeffe	Total	0x055577d5	lifetimemoneyrecovered	0x9858a1a4	stashbag	int64	money	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items impounded	Jason	0x25350e5c	Jason	0xad7c68e4	numitemsimpounded	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items impounded	Lucia	0xb3634b85	Lucia	0xad7c68e4	numitemsimpounded	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items impounded	Total	0x5b5eeffe	Total	0xad7c68e4	numitemsimpounded	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items lost	Jason	0x25350e5c	Jason	0x68cd5281	numitemslost	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items lost	Lucia	0xb3634b85	Lucia	0x68cd5281	numitemslost	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items lost	Total	0x5b5eeffe	Total	0x68cd5281	numitemslost	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items recovered	Jason	0x25350e5c	Jason	0x46a44d9d	numitemsrecovered	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items recovered	Lucia	0xb3634b85	Lucia	0x46a44d9d	numitemsrecovered	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Recovery	Stash-bag items recovered	Total	0x5b5eeffe	Total	0x46a44d9d	numitemsrecovered	0x9858a1a4	stashbag	u32	count	stats_record	Control
+stats/all-stats	Session	Autosaves	Total	0x5b5eeffe	Total	0xfcca8b27	autosaved	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Session	First-person camera time	Total	0x5b5eeffe	Total	0x1d053f1f	firstpersoncamtimems	0x00000000		int64	ms	stats_record	Control
+stats/all-stats	Session	Longest play time	Total	0x5b5eeffe	Total	0x24b5dd5e	longestplayingtimems	0x00000000		int64	ms	stats_record	Control
+stats/all-stats	Session	Manual saves	Total	0x5b5eeffe	Total	0x3d76f5fa	manualsaved	0x00000000		int32	count	stats_record	Control
+stats/all-stats	Session	Playing time in seconds	Jason	0x25350e5c	Jason	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
+stats/all-stats	Session	Playing time in seconds	Lucia	0xb3634b85	Lucia	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
+stats/all-stats	Session	Playing time in seconds	Total	0x5b5eeffe	Total	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
+stats/all-stats	Session	Third-person camera time	Total	0x5b5eeffe	Total	0xd971ee40	thirdpersoncamtimems	0x00000000		int64	ms	stats_record	Control
+stats/all-stats	Session	Times reloaded	Total	0x5b5eeffe	Total	0x50cc08d9	timesreloaded	0x00000000		u32	count	stats_record	Control

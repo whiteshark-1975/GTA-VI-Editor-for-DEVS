@@ -4,6 +4,7 @@
   "files": [
     "sections/stats/field-index.tsv",
     "sections/stats/field-guide.md",
+    "sections/stats/all-stats-fields.tsv",
     "07-completion-lines.md",
     "20-records-and-stats.md",
     "sections/stats/combat-fields.tsv",

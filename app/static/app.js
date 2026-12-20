@@ -253,6 +253,11 @@ function renderSubnav(domain) {
     button.dataset.tabId=item.id;
     list.append(button);
   }
+  if(domain.id==="stats" && list.scrollWidth>list.clientWidth){
+    const active=list.querySelector(".active");
+    if(active)list.scrollLeft+=active.getBoundingClientRect().left-list.getBoundingClientRect().left
+      -(list.clientWidth-active.offsetWidth)/2;
+  }
   markPendingTabs();
 }
 

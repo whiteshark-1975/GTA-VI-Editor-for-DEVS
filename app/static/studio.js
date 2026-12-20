@@ -2185,16 +2185,18 @@ function editStat(parent,r,v){
   }
   parent.append(control);
 }
-let selectedReader="All";
+let selectedReader="All", inlineStats=true;
 function dossier(parent,records){
   const pane=node(parent,"section","","dossier");
   const bar=row(pane);
-  node(bar,"strong","Player dossier");
-  node(bar,"small","Expand a record to edit exact values.","muted");
+  node(bar,"strong","Player stats");
+  const view=button(bar,"",()=>{inlineStats=!inlineStats;paint();});
   const people=["All","Jason","Lucia"];
   const buttons=people.map(name=>button(bar,name,()=>{selectedReader=name;paint();}));
   const content=node(pane,"div");
   function paint(){
+    view.textContent=inlineStats?"Compact view":"Edit in place";
+    pane.classList.toggle("stats-inline",inlineStats);
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(people[i]===selectedReader)));
     const who=selectedReader==="All"?"Total":selectedReader;
     const cols=who==="Total"?["Total","Lucia","Jason"]:[who];
@@ -2204,38 +2206,58 @@ function dossier(parent,records){
     for(const key of ["time_played","earned_buckme","workouts","stunts_total"]){
       const r=records.find(f=>f.key===key),v=get(r,who);
       if(!v)continue;
-      const tile=node(highlights,"div");
+      const tile=button(highlights,"",()=>{
+        const entry=Array.from(content.querySelectorAll(".dossier-entry")).find(el=>el.dataset.stat===key);
+        if(!entry)return;
+        entry.closest(".dossier-group").open=true;
+        if(!inlineStats)entry.open=true;
+        const input=entry.querySelector("input");
+        entry.scrollIntoView({block:"center"});
+        input?.focus({preventScroll:true});
+      },"stat-shortcut");
+      tile.setAttribute("aria-label","Edit "+r.label+" · "+who);
       node(tile,"small",r.label);node(tile,"strong",prettyStat(v));
     }
     const sections=new Map();
     for(const r of records){
       if(!cols.some(c=>get(r,c)))continue;
       const unit=r.values[0]?.unit;
-      const category=unit==="ms"?"Time":unit==="money"?"Money":unit==="distance"?"Distance":
+      const category=r.statGroup || (unit==="ms"?"Time":unit==="money"?"Money":unit==="distance"?"Distance":
         unit==="percent"?"Progress":/^(times_wanted|stars_|evaded_|wanted_|busted|stolen|holdups|carjackings)/.test(r.key)?"Crime":
-        /kills|shots|headshots|deaths/.test(r.key)?"Combat":"Activity";
+        /kills|shots|headshots|deaths/.test(r.key)?"Combat":"Activity");
       if(!sections.has(category))sections.set(category,[]);
       sections.get(category).push(r);
     }
     if(!sections.size)node(content,"p","No matching records for "+who+". Choose All to include shared stats.","muted");
-    for(const name of ["Time","Money","Activity","Distance","Crime","Combat","Progress"]){
+    const nav=node(content,"nav","","stat-jumps");
+    nav.setAttribute("aria-label","Jump to stat group");
+    for(const name of new Set(["Time","Money","Activity","Distance","Crime","Combat","Progress",...sections.keys()])){
       if(!sections.has(name))continue;
       const section=node(content,"details","","dossier-group");
       const items=sections.get(name);
+      const shortcut=button(nav,name,()=>{
+        section.open=true;
+        heading.scrollIntoView({block:"start"});
+        heading.focus({preventScroll:true});
+      });
+      node(shortcut,"span",String(items.length));
       const heading=node(section,"summary","","dossier-line");
       node(heading,"strong",name+" · "+items.length);
       for(const col of cols)node(heading,"span",col);
       section.open=!!state.query||sections.size===1||name==="Time";
       for(const r of items){
-        const d=node(section,"details","","dossier-entry");
-        const line=node(d,"summary","","dossier-line");
+        const d=node(section,inlineStats?"div":"details","","dossier-entry");
+        d.dataset.stat=r.key;
+        const line=inlineStats?d:node(d,"summary","","dossier-line");
         const label=node(line,"span",r.label);
-        const area=node(d,"div","","stat-inputs");
+        const unit={ms:"HH:MM:SS.mmm",money:"Dollars",percent:"Percent",distance:"Metres"}[r.values[0]?.unit];
+        if(inlineStats && unit)node(label,"small",unit);
+        const area=inlineStats?d:node(d,"div","","stat-inputs");
         for(const c of cols){
           const v=get(r,c);
-          node(line,"span",prettyStat(v));
+          if(!inlineStats)node(line,"span",prettyStat(v));
           if(v)editStat(area,r,v);
-          else node(area,"span");
+          else node(area,"span","—","stat-absent").title="No saved value for "+c;
         }
         const pending=()=>label.classList.toggle("has-change",r.values.some(v=>state.pending.has(pendingKey(v))));
         area.addEventListener("input",pending);area.addEventListener("change",pending);
