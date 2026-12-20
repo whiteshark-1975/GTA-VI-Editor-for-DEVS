@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Equipment now compares saved and selected items with the stored count. Match stored count stages the total across all 12 items before Apply changes.
+
 - Open Animal history for photography, hunting, fishing and five extra animal records. Expand or collapse the extra stats across a category.
 
 - Find finishes by part, colour or wrap in Gun setup. Inspect and edit the five shared weapon-slot cosmetics values separately.

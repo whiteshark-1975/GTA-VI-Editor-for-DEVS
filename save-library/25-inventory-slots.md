@@ -54,3 +54,9 @@ Important examples:
 ## Item limit
 
 ~4095 soft limit (`money.ITEM_LIMIT`). Oversized inventories (Lucia 4k+) can behave oddly; prefer removing junk before mass injects.
+
+## Equipment count reconciliation
+
+Equipment displays saved acquisition flags, selected flags and the editable stored count. Match stored count stages the number of selected flags across all 12 items, including rows hidden by Missing or Acquired. It requires the complete set of verified checkboxes and the stored count field. A partial search cannot set the total.
+
+Apply changes commits the draft. Changing flags alone leaves the separate count as saved. Neither action grants physical inventory or changes usage history.

@@ -4363,6 +4363,9 @@ function equipmentActions(list,body,fields){
     btn.type="button";btn.className="secondary";btn.textContent=label;
     btn.onclick=fn;bar.append(btn);return btn;
   }
+  const tally=document.createElement("output");
+  tally.className="equipment-tally";
+  bar.append(tally);
   const filters=[];
   for(const [label,test] of [["All",()=>true],["Missing",e=>e.acquired===false],["Acquired",e=>e.acquired===true]]){
     const n=entries.filter(test).length;
@@ -4375,6 +4378,18 @@ function equipmentActions(list,body,fields){
     btn.setAttribute("aria-pressed",String(!filters.length));
     filters.push(btn);
   }
+  const stored=(state.menu||[]).flatMap(f=>f.values||[]).find(v=>v.equipmentStoredCount);
+  const complete=entries.length===12 && entries.every(e=>typeof e.acquired==="boolean" && e.tick);
+  const countInput=()=>stored && [...list.querySelectorAll("input[data-path]")].find(el=>el.dataset.path===stored.path);
+  const sync=button("Match stored count",()=>{
+    const input=countInput();
+    if(!complete || !input || input.disabled)return;
+    input.value=String(entries.filter(e=>e.tick.checked).length);
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+    refresh();
+  });
+  sync.title="Use all 12 checkboxes, including rows hidden by the Missing or Acquired filter";
   const missing=()=>entries.filter(e=>!e.row.hidden && e.acquired===false && e.tick && !e.tick.disabled && !e.tick.checked);
   const stage=button("",()=>{
     const targets=missing();
@@ -4384,10 +4399,22 @@ function equipmentActions(list,body,fields){
   });
   function refresh(){
     const n=missing().length;
+    const input=countInput();
+    const selected=entries.filter(e=>e.tick?.checked).length;
+    const saved=entries.filter(e=>e.acquired===true).length;
+    sync.hidden=!complete || !input;
+    sync.disabled=!input || input.disabled || input.value===String(selected);
+    tally.textContent=complete ? "Saved "+saved+"/12  ·  Selected "+selected+"/12"+(input?"  ·  Stored count "+(input.value||"—"):"") : "Showing "+entries.length+" items · All 12 flags required to match the count";
+    tally.classList.toggle("differs",complete && !!input && !sync.disabled);
     stage.hidden=!n;
     stage.textContent="Mark "+n+" missing as acquired";
   }
   body.addEventListener("change",refresh);
+  if(stored)queueMicrotask(()=>{
+    countInput()?.addEventListener("input",refresh);
+    countInput()?.addEventListener("change",refresh);
+    refresh();
+  });
   refresh();
   list.append(bar);
 }
