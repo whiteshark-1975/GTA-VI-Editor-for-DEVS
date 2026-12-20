@@ -1355,3 +1355,15 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .gun-jumps:empty{display:none}
 .gun-jumps button{padding:7px 10px;color:#a6e5fa;font-size:13px;border:1px solid #335776;background:#162d43;border-radius:7px}
 .gun-owner h5.gun-section:focus{outline:2px solid #8ceadc;outline-offset:3px}
+
+/* Equipment · one usage field per item */
+#fieldList .equipment-count small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+#fieldList .equipment-absent output{color:var(--muted)}
+#fieldList .equipment-count input{max-width:100%;width:13rem;font-variant-numeric:tabular-nums}
+#fieldList .equipment-count .input-unit{display:none}
+#fieldList .equipment-totals{margin-top:16px}
+#fieldList .equipment-tools button:last-child{color:var(--accent)}
+@media(max-width:680px){
+ #fieldList .equipment-items tr[hidden]{display:none!important}
+ #fieldList .equipment-count .record-control{max-width:100%;min-width:0}
+}

@@ -764,6 +764,20 @@ def game_control(editor, path):
         story = story_result_control(editor._save, fields, duplicates, path)
         if story:
             return story
+        for qualifier, label in EQUIPMENT:
+            acquired = equipment_acquired_control(fields, duplicates, qualifier, label)
+            if acquired and acquired["path"] == path:
+                return acquired
+            time_used = equipment_time_control(fields, duplicates, qualifier, label)
+            if time_used and time_used["path"] == path:
+                return time_used
+        count = equipment_acquired_count(fields, duplicates)
+        if count and count["path"] == path:
+            return count
+        for qualifier, label in EQUIPMENT + EQUIPMENT_USAGE_SUMMARY:
+            usage = equipment_usage_control(fields, duplicates, qualifier, label)
+            if usage and usage["path"] == path:
+                return usage
         for row in (gym_exercise_rows(fields, duplicates) + gym_exercise_rows(fields, duplicates, times=True)
                     + gym_activity_rows(fields, duplicates)):
             for entry in row["values"]:
@@ -1341,10 +1355,82 @@ EQUIPMENT = (
 )
 
 
+# These two saved usage qualifiers have no matching acquired menu row.
+EQUIPMENT_USAGE_SUMMARY = (("armor", "Body armor"), ("uniqueequipment", "Unique equipment"))
+EQUIPMENT_TIME = frozenset(("binoculars", "flashlight", "headphones"))
+EQUIPMENT_ACQUIRED_COUNT = "Unique equipment acquired"
+
+
+def equipment_acquired_control(fields, duplicates, qualifier, label):
+    field = game_stat(fields, featurelib.STORY, duplicates, "Acquired", "acquired", "bool", qualifier)
+    if type(field["value"]) is bool:
+        return dict(field, equipmentAcquired=True, recordName=label,
+                    hint="Saved acquisition flag. The stored count is separate.")
+    return None
+
+
+def equipment_usage_control(fields, duplicates, qualifier, label):
+    field = game_stat(fields, featurelib.STORY, duplicates, "Times used", "numtimesused", "u32", qualifier)
+    value = field["value"]
+    if type(value) is int and 0 <= value <= featurelib.M32:
+        return dict(field, equipmentUsage=True, recordName=label)
+    return None
+
+
+
+def equipment_time_control(fields, duplicates, qualifier, label):
+    if qualifier not in EQUIPMENT_TIME:
+        return None
+    field = game_stat(fields, featurelib.STORY, duplicates, "Time used", "timeused", "int64", qualifier)
+    value = field["value"]
+    if type(value) is int and 0 <= value < 2**63:
+        return dict(field, value=str(value), unit="raw", equipmentUsage=True, equipmentTime=True, recordName=label,
+                    hint="Raw saved time. Units are unverified.")
+    return None
+
+
+def equipment_acquired_count(fields, duplicates):
+    field = game_stat(fields, featurelib.STORY, duplicates, "Stored count", "uniqueequipmentacquired", "u8")
+    value = field["value"]
+    if type(value) is int and 0 <= value <= 255:
+        return dict(field, unit="count", equipmentUsage=True, equipmentStoredCount=True, recordName=EQUIPMENT_ACQUIRED_COUNT,
+                    hint="Changing this counter leaves individual acquisition flags unchanged.")
+    return None
+
 def equipment_rows(editor):
+    unique = sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1
+    fields = StatFields(editor) if unique else None
+    duplicates = duplicate_stat_keys(fields.stats) if fields else set()
+    records = []
+    for qualifier, label in EQUIPMENT:
+        acquired = equipment_acquired_control(fields, duplicates, qualifier, label) if fields else None
+        usage = equipment_usage_control(fields, duplicates, qualifier, label) if fields else None
+        duration = equipment_time_control(fields, duplicates, qualifier, label) if fields else None
+        if acquired:
+            record = row(label, "Acquired", acquired["value"])
+        else:
+            record = row(label, "Acquired", None)
+            acquired = dict(label="Acquired", value="Unknown", type="string", readOnly=True,
+                            hint="No unique saved acquisition flag could be verified.")
+        records.append(attach(record, acquired, usage, duration))
+    return records
+
+
+def equipment_usage_rows(editor):
+    if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) != 1:
+        return []
     fields = StatFields(editor)
-    return [attach(row(label, "Acquired", fields.stats.value("acquired", qualifier)),
-                   fields.get("Acquired", "acquired", qualifier)) for qualifier, label in EQUIPMENT]
+    duplicates = duplicate_stat_keys(fields.stats)
+    rows = []
+    for qualifier, label in EQUIPMENT_USAGE_SUMMARY:
+        control = equipment_usage_control(fields, duplicates, qualifier, label)
+        if control is not None:
+            rows.append(dict(label=label, description="Other equipment usage", sectionName="Equipment", values=[control]))
+    count = equipment_acquired_count(fields, duplicates)
+    if count:
+        rows.append(dict(label=EQUIPMENT_ACQUIRED_COUNT, description="Independent saved counter",
+                         sectionName="Equipment", values=[count]))
+    return rows
 
 
 STORY_RESULT_FIELDS = {

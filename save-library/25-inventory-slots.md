@@ -1,5 +1,16 @@
 # 25 — Inventory slots & section
 
+## Equipment progress and usage
+
+[Equipment field identities](sections/inventory/equipment-fields.tsv) lists all 27 controls on the two reference saves. Resolve each by Story owner, base, qualifier and storage type. Missing, duplicate or wrong-type flags are unknown. Validate the original identity and value on Apply.
+
+- 12 Acquired flags describe Progress. The Missing filter and group action use only visible, verified flags. Neither action gives a physical inventory item.
+- Nine matching items record Times used (u32). Body armor and Unique equipment have separate use counts. No sum rule is established.
+- Binoculars, Flashlight and Headphones each store Time used (int64). Preserve the decimal string exactly. The unit is unverified.
+- Unique equipment acquired is a separate unqualified u8. It agreed with the 12 and 3 acquired flags on two snapshots. Those observations alone do not establish how the game synchronizes the counter. Edit it separately when needed.
+
+Browser checks covered 9,007,199,254,740,993 in Headphones, exact Stats changes, export and Undo. Group acquisition on an early copy changed nine flags and preserved the stored count of three. Console persistence remains untested.
+
 ## Section
 
 | Hash | Constant |

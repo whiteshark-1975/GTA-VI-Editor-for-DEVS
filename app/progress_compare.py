@@ -974,6 +974,12 @@ def history_changes(editor,left,right,before,after,issues):
         for row in money_history.rows(view):
             yield dict(row, values=[field for field in row["values"] if not field.get("readOnly")])
 
+    def equipment(view,raw):
+        for row in category_views.equipment_rows(view)+category_views.equipment_usage_rows(view):
+            for value in row["values"]:
+                if value.get("equipmentUsage"):
+                    yield dict(label=row["label"],values=[value])
+
     def studied(view,raw):
         for item in studied_fields.all_fields(view):
             yield dict(label=item["studiedDomain"].title(),values=[item],tab=item["studiedTab"])
@@ -1020,7 +1026,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Wanted history",lambda view,_:wanted_history.rows(view)),
                          ("Driving history",lambda view,_:driving_records.rows(view)),
                          ("Resprays",lambda view,_:driving_records.respray_rows(view)),
-                         ("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
+                         ("Equipment usage",equipment),("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
         try:
             old,missing=index(left,before,reader)
             new,incomplete=index(right,after,reader)

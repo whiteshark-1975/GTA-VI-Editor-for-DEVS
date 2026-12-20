@@ -1816,10 +1816,12 @@ class SaveEditor:
         elif domain == "robberies" and not raw:
             menu, summary = robbery_menu, robbery_summary
             menu[0]["robberyHistory"] = robbery_fields.history_rows(self._save)
+        elif domain == "equipment" and not raw:
+            menu = category_views.equipment_usage_rows(self)
         else:
             menu = [] if raw else menu_counts.progress(self, domain, subnav, choice, rows)
         menu_count = menu_counts.tab_size(domain, subnav, ANIMAL_PAGES) if subnav else menu_counts.TOTALS.get(domain)
-        if menu and domain not in ("gangs", "robberies", "challenges"):
+        if menu and domain not in ("gangs", "robberies", "challenges", "equipment"):
             menu_count = len(menu)
         elif choice or domain == "vehicles":
             menu_count = len(rows)
@@ -2304,7 +2306,7 @@ class SaveEditor:
                     range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control}[mode]
             field = lookup(self,pointer) if hash_value=="0635cbd9" else None
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
-            if field and (field.get("unit")=="ms" or field.get("weaponExtra")) and type(field["value"]) is str:
+            if field and (field.get("unit")=="ms" or field.get("weaponExtra") or field.get("equipmentTime")) and type(field["value"]) is str:
                 saved_value = str(current)
             if mode=="travel_stat" and type(current) is float:
                 saved_value = travel_history.distance_text(current)

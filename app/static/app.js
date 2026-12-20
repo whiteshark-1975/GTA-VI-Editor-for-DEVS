@@ -2126,8 +2126,11 @@ function renderFields() {
     list.append(note);
     historyMatches=renderRobberyDetails(list,menu[0].robberyDetails||[],menu[0].robberyHistory||[]);
   }
-  const hasMenu = !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
-  const matchCount = state.total + historyMatches + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
+  const equipment=state.selectedDomain==="equipment";
+  const equipmentExtras=equipment?(menu||[]).filter(r=>r.values?.some(v=>v.equipmentUsage) &&
+    [r.label,...r.values.map(v=>v.label),"Other equipment usage"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
+  const hasMenu = !equipment && !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
+  const matchCount = state.total + historyMatches + equipmentExtras.length + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
     (droneSearch && state.droneTotals && droneMatches(state.droneTotals,droneSearch)?1:0);
   $("#fieldTotal").textContent = !state.selectedSection ? "" : state.query || (state.stuntFilters && state.stuntFilter!=="all")
     ? `${matchCount.toLocaleString()} matching ${matchCount === 1 ? "record" : "records"}`
@@ -2195,7 +2198,7 @@ function renderFields() {
     globalThis.challengeCreditBanner?.(list,grouped[0].challengeCredit);
   }
   const notices = {
-    equipment: "Acquired edits the progress flag only. Inventory stays unchanged.",
+    equipment: "Acquired updates Progress only. Usage and inventory stay separate. Raw time uses the save’s original units.",
     weapons: state.selectedSubnav === "variants" ? "The photo tick controls discovery. Tick a character to give the variant and its base weapon. Unticking removes their copies and customizations, sometimes a linked award. Kit collected is separate." :
       "Discovered tracks the collection. Owned means a saved inventory entry for that character. Ammo and equip status are separate.",
     vehicles: state.selectedSubnav === "standouts" && OTHER_VEHICLE_KITS.some(group=>group.id===state.selectedTertiary) ?
@@ -2270,7 +2273,7 @@ function renderFields() {
     $(".pagination").hidden = true;
     return;
   }
-  if (!state.fields.length && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
+  if (!state.fields.length && !equipmentExtras.length && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
     const empty=document.createElement("p");
     empty.className="muted";
     empty.textContent="No fields match this filter. ";
@@ -2310,8 +2313,9 @@ function renderFields() {
     globalThis.statsScreen(records,grouped);
   } else if (state.selectedDomain==="story-recap" && grouped.length) {
     renderStoryRecords(records,grouped);
-  } else if (grouped.length) renderGroupedTable(records, grouped, robbery ? "Location" : shops ? "Shop or venue"
+  } else if (grouped.length) renderGroupedTable(records, grouped, equipment ? "Equipment" : robbery ? "Location" : shops ? "Shop or venue"
     : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : travel ? "Record" : undefined);
+  if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
   if (showBonus) {
     renderHideout(records, bonus);
@@ -3536,6 +3540,48 @@ function renderAnimalStats(label, recordName, fields, index) {
   label.append(details);
 }
 
+function equipmentActions(list,body,fields){
+  const bar=document.createElement("div");
+  bar.className="checklist-tools equipment-tools";
+  const entries=fields.map((f,i)=>({
+    row:body.children[i],name:f.label,
+    acquired:f.values.find(v=>v.label==="Acquired")?.value,
+    tick:body.children[i].querySelector('input[type="checkbox"]')
+  }));
+  function button(label,fn){
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="secondary";btn.textContent=label;
+    btn.onclick=fn;bar.append(btn);return btn;
+  }
+  const filters=[];
+  for(const [label,test] of [["All",()=>true],["Missing",e=>e.acquired===false],["Acquired",e=>e.acquired===true]]){
+    const n=entries.filter(test).length;
+    const btn=button(label+" · "+n,()=>{
+      for(const b of filters)b.setAttribute("aria-pressed",String(btn===b));
+      for(const e of entries)e.row.hidden=!test(e);
+      refresh();
+    });
+    btn.disabled=!n;
+    btn.setAttribute("aria-pressed",String(!filters.length));
+    filters.push(btn);
+  }
+  const missing=()=>entries.filter(e=>!e.row.hidden && e.acquired===false && e.tick && !e.tick.disabled && !e.tick.checked);
+  const stage=button("",()=>{
+    const targets=missing();
+    if(!targets.length || !confirm(["Mark these items acquired in Progress?",...targets.map(e=>e.name),"Usage and inventory stay unchanged. Review with Apply changes."].join("\n")))return;
+    for(const entry of targets)entry.tick.click();
+    refresh();
+  });
+  function refresh(){
+    const n=missing().length;
+    stage.hidden=!n;
+    stage.textContent="Mark "+n+" missing as acquired";
+  }
+  body.addEventListener("change",refresh);
+  refresh();
+  list.append(bar);
+}
+
 function discoveryChoice(row,cell,field,controls,animal){
   const found=controls.find(c=>c.item.mode===(animal?"animal_discovery":"vehicle_discovery"));
   const target=animal?field.discoverExamined:field.discoverDriven;
@@ -3603,7 +3649,10 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   if (wanted) table.classList.add("wanted-history-table");
   const head = document.createElement("thead");
   const headerRow = document.createElement("tr");
-  const columns = tableColumns(fields);
+  const equipmentTable=state.selectedDomain==="equipment";
+  const equipmentItems=equipmentTable && firstColumn==="Equipment";
+  const columns = equipmentTable ? (equipmentItems?["Equipment","Actual in save","Acquired","Usage"]:["Other equipment usage","Saved counter"]) : tableColumns(fields);
+  if(equipmentTable)table.classList.add(equipmentItems?"equipment-items":"equipment-totals");
   const heading=state.selectedSubnav==="racing-challenges"?trialHeading:label=>label;
   const trials=state.selectedSubnav==="racing-challenges" && columns.includes("Medal");
   if(trials)table.className+=" trial-results";
@@ -3643,6 +3692,8 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     const label = document.createElement("td");
     label.className = "record-label";
     let description = field.description === "Ms" ? "HH:MM:SS.mmm" : field.description;
+    if(state.selectedDomain==="equipment")
+      description=equipmentItems?"":"Separate counter";
     if(field.robberyHistory)description=field.values.some(v=>v.linkedTotal)?"Player edits update Total":"";
     if(moneyHistory && field.values.some(v=>v.purchaseCount))
       description=field.values.some(v=>v.linkedTotal)?"Player edits update Total unless you enter it separately":"Purchases";
@@ -3872,7 +3923,8 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     row.append(label);
     for (const column of columns.slice(1)) {
       const cell = document.createElement("td");
-      const item = field.values.find((value) => value.label === column);
+      const usage=equipmentTable && ["Usage","Saved counter"].includes(column);
+      const item = field.values.find(value=>usage?value.equipmentUsage:value.label===column);
       if(trials && ["Best time","Best score"].includes(column))
         cell.className=item?"trial-best":"trial-empty";
       if (column === "Garage parts") {
@@ -3921,7 +3973,14 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         if(state.selectedDomain==="activities" && state.selectedSubnav==="racing")
           item.raceGroup=field.editGroup||"Other";
         const control = renderRecordControl(item,recordName);
-        if (control.input) control.input.setAttribute("aria-label", recordName + " · " + heading(column));
+        if (control.input) control.input.setAttribute("aria-label", recordName + " · " + (usage?item.label:heading(column)));
+        if(usage){
+          cell.classList.add("equipment-count");
+          const unit=document.createElement("small");
+          unit.textContent=item.label==="Time used"?"Raw time":item.label;
+          cell.append(unit);
+        }
+        if(equipmentTable && column==="Actual in save" && item.value!=="Yes")cell.classList.add("equipment-absent");
         if (control.input && item.mode==="kit_collected")control.input.title=item.hint;
         if (control.input && rewardControls) rewardControls.push({...control, field:originals[index]});
         if (control.input) controls.push(control);
@@ -3976,6 +4035,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     if(field.weaponHistory?.length)weaponHistory(row,caption,field,columns.length,index);
   }
   if(visual)table.className+=" visual-records";
+  if(equipmentItems)equipmentActions(list,body,fields);
   globalThis.recordChecklist?.(list,table,body,fields,primary);
   globalThis.unlockActions?.(list,unlocks);
   table.append(body);

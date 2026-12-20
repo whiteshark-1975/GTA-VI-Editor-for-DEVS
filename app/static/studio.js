@@ -1588,6 +1588,8 @@ function review(entries){
       state.reviewTarget={session:state.session,request:fieldRequest,path:c.item.path,mode:c.item.mode||"",role:c.focusRole||c.item.role,
         wardrobeGroup:hit.wardrobeGroup};
     };
+    if(c.item.equipmentUsage)
+      button(line,"Go to equipment",()=>locate({area:"equipment",query:c.item.recordName}));
     if(c.item.storyResult && c.origin?.area==="story-recap"){
       node(line.firstElementChild,"small","Editing this result leaves mission completion unchanged.");
       button(line,"Go to story record",()=>locate({area:"story-recap",tab:c.origin.tab,query:c.item.storyTitle}));
@@ -1836,6 +1838,7 @@ function progressComparison(data,options){
       "Gun setup":["Open gun setup",{area:"weapons",tab:"guns"},"gun_setup"],
       "Gym visits":["Open visit",{area:"activities",tab:"sports"},""],
       "Gym memberships":["Open membership",{area:"activities",tab:"sports"},"gym_membership"],
+      "Equipment usage":["Open equipment",{area:"equipment",query:entry.label.split(" · ")[0]},"game_stat"],
       "Gym workouts":["Open gym record",{area:"activities",tab:"sports",sport:"Gyms"},"game_stat"],
       "Arcade access":["Open access",{area:"activities",tab:"games"},"arcade_access"],
       "Arcade save data":["Open arcade field",{area:"activities",tab:"games"},"arcade_script"],
