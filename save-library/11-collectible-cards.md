@@ -1,5 +1,13 @@
 # 11 — Collectible cards (480 / 18 sets)
 
+## World pickup research through Run 16
+
+The [shared world table](generated/card-world.tsv) contains 351 observed world records. Of these, 226 have both collectible and inventory IDs and 125 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+
+Run 17 is next. Runs 17–24 cover 117 planned stops. Run 25 revisits misses and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
+
+The goal is to suppress verified physical pickups using linked GuidData, ClearData and ExpirationData records. Rebuild references against the destination save. Check the physical pickup and map marker independently after reload, then check for respawn. The controlled Gold Badge result below does not establish that all cards or containers behave alike. Inventory edits alone leave world records unchanged.
+
 ## Find a card in the editor
 
 All teams combines the 18 sets. Saved filters distinguish missing, sold, each character's inventory and found cards with no verified holder. Sales count toward Found. An unverified inventory value does not establish an empty inventory.
@@ -8,6 +16,21 @@ Show on map uses the collectible ID and opens just that card, including its alte
 
 Pickup recorded and No pickup record filters use only paired world records. The remaining cards stay outside both filters. Finding, selling and moving a card between inventories do not rewrite world pickup evidence.
 
+
+## Map location evidence
+
+The map uses one collection entry per card. A card can have multiple candidate pickup sites. Choose a site for routing without changing the saved Found, Sold or inventory values. The location dot and the saved progress ring have different meanings.
+
+| Dot | Evidence for that location |
+|---|---|
+| Green | High confidence from at least two independent verified pickups |
+| Yellow | Medium confidence from one verified pickup |
+| Orange | Low confidence from a reported location |
+| Grey | Unverified or conflicting attribution |
+
+These are evidence grades. They do not predict spawn rates. A nearby prop does not prove which card was taken. Keep different sites separate. Repeated downloads, autosaves and persistence flags from one pickup do not count as additional observations.
+
+The Run 16 snapshot contains 480 mapped cards, 489 points and 226 matched pickups. The first matching pickup is in `generated/card-world.tsv`. Record repeat observations with separate event IDs, matched inventory IDs, pins, coordinates and evidence. Count the original event once and keep conflicting reports separate for review.
 
 ## Catalog
 

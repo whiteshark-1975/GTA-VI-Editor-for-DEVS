@@ -35,7 +35,7 @@ Read a decrypted GTA VI story save, explore its progress on the offline map and 
 | [Gangs](GUIDE.md#gangs) | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
 | [Robberies](GUIDE.md#robberies) | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
 | [Challenges](GUIDE.md#challenges) | Find individual objectives and progress across eight groups. |
-| Story Recap | Review saved results, including optional and withdrawn entries. Some records lack a completion value. |
+| Story Recap | Review results, edit mission totals and select the last mission reference. See the [mission and stage research plan](save-library/06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) for playable rollback, which is still under investigation. |
 | [Cheats](GUIDE.md#cheats) | Review menu unlocks by type. An unlock flag alone cannot establish use. |
 
 Availability varies by save. Read-only evidence, unsupported combinations and missing records can limit editing. See the [999% save’s full section index](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save) for real examples of all 16 sections.
@@ -94,7 +94,7 @@ Choose **Read my save** and open [SARC0001](save-library/sample-save/SARC0001) t
 - [Desktop source](app/) and [local save engine](save-library/engine/)
 - [Library index](save-library/README.md) and [field dictionaries](save-library/sections/stats/field-index.tsv)
 - Hash lookup ([part 1](save-library/generated/hashes-and-pairings-1.tsv) and [part 2](save-library/generated/hashes-and-pairings-2.tsv)) · run `python save-library/join_hashes.py` to recreate one verified TSV. Preserve IDs as strings.
-- [Card evidence](save-library/11-collectible-cards.md) · 226 linked pickups and 351 observed world records. A saved inventory item alone cannot prove map clearance.
+- [Card evidence](save-library/11-collectible-cards.md) · Through Run 16, 226 of 351 observed world records have both IDs paired. The remaining 125 need a full match. Inventory ownership alone cannot prove map clearance.
 
 The reader evolves as more saves are compared. Unverified mappings, some stunt units and in-game persistence need further checks. Report the tab, expected value, observed value and what happened after export and reopen. Keep personal saves and console IDs out of issues.
 

@@ -4,6 +4,8 @@
 
 Check prerequisites before writing progression or rewards.
 
+[Mission and stage playbook](../../06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) · Plan a separate playthrough and verify chapter transitions.
+
 ## Guides and data
 
 - [mission_totals.py](../../../app/mission_totals.py)
