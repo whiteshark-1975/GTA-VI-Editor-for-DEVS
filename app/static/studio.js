@@ -1854,6 +1854,7 @@ function progressComparison(data,options){
       "Travel":["Open travel record",{area:"stats",tab:"travel",query:entry.label.split(" · ").slice(0,2).join(" · ")},"travel_stat"],
       "Combat":["Open combat record",{area:"stats",tab:"combat",query:entry.label.split(" · ").slice(0,-1).join(" · ")},"combat_stat"],
       "Wanted history":["Open wanted record",{area:"stats",tab:"wanted",query:entry.label.split(" · ").slice(0,-1).join(" · ")},"wanted_stat"],
+      "Messages in Bottles":["Open message",{area:"collections",tab:"messages-in-bottles"},"game_stat"],
       "Animal history":["Open animal history",{area:"animals",tab:"other",query:"Animal history"},"game_stat"],
       "Driving stunts":["Open driving stunt",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Driving history":["Open driving record",{area:"vehicles",tab:"driving-history"},"driving_stat"],
