@@ -376,6 +376,24 @@ def memory_control(key, record, label):
             "expected": [str(key), flag], "label": label, "value": flag == 3}
 
 
+def vehicle_discovery_target(path):
+    """Resolve the two supported actions to the exact compendium key and flag."""
+    match = re.fullmatch(r"/discover(-driven)?/([0-9a-f]{8})", path) if isinstance(path, str) else None
+    if match:
+        return int(match[2], 16), 3 if match[1] else 1
+    return None
+
+
+def vehicle_memory_lists(save):
+    if sum(entry[0] == compendium.SEC for entry in save.ents) != 1:
+        raise featurelib.FeatureError("layout_changed")
+    text = save.text(compendium.SEC)
+    groups = featurelib.payload(text, compendium.SEC)[compendium.K_LIST]
+    kinds = [group[compendium.K_TYPE] for group in groups]
+    if kinds.count(compendium.T_VEHICLES) != 1 or len(set(kinds)) != len(kinds):
+        raise featurelib.FeatureError("layout_changed")
+    return compendium._lists(text)
+
 def can_discover(key, model):
     return (model in vehicles.ORDER and vehicles.grade(model) == "confirmed"
             and vehicles.key_of(model) == key)
@@ -414,6 +432,10 @@ def vehicle_rows(editor, tab, choice):
             record["values"].append({"label": "Discovered", "type": "boolean", "value": False,
                                      "section": "dbf71c51", "path": f"/discover/{key:08x}",
                                      "mode": "vehicle_discovery", "expected": False})
+            if tab != "standouts":
+                record["discoverDriven"] = dict(label="Discover + Driven", recordName=label, type="boolean", value=False,
+                                                section="dbf71c51", path=f"/discover-driven/{key:08x}",
+                                                mode="vehicle_discovery", expected=False)
         else:
             record["values"].append({"label": "Discovered", "type": "boolean", "value": False,
                                      "readOnly": True, "hint": "Individual discovery unavailable"})

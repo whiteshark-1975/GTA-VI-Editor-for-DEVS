@@ -2202,25 +2202,29 @@ class SaveEditor:
             self._commit(built, hash_value, pointer, category["label"], category["found"], meta[1])
             return {"changed":True, "value":True, "history":self._history[-1]}
         if mode == "vehicle_discovery":
-            if (hash_value != "dbf71c51" or not re.fullmatch(r"/discover/[0-9a-f]{8}", pointer)
-                    or value is not True or expected is not False):
+            target = category_views.vehicle_discovery_target(pointer)
+            if hash_value != "dbf71c51" or not target or value is not True or expected is not False:
                 raise EditorError("bad_value", "Select one undiscovered vehicle")
-            key = int(pointer[-8:], 16)
+            key, flag = target
             record = category_views.base_catalog()[0].get(key)
             if not record or not category_views.can_discover(key, record["model"]):
                 raise EditorError("not_editable", "Unsupported vehicle discovery")
             original = self.working_path.read_bytes()
-            before = compendium._lists(featurelib.Save(original).text(compendium.SEC))
-            kind = compendium.T_VEHICLES
-            if key in dict(before.get(kind, [])):
-                raise EditorError("stale_field", "Vehicle already discovered")
-            built, _ = vehicles_compendium.apply(original, {
-                "count": 1, "models": [record["model"]], "flag": 1,
-            })
-            after = compendium._lists(featurelib.Save(built).text(compendium.SEC))
-            if after != {**before, kind: before.get(kind, []) + [(key, 1)]}:
+            try:
+                before = category_views.vehicle_memory_lists(featurelib.Save(original))
+                kind = compendium.T_VEHICLES
+                if key in dict(before.get(kind, [])):
+                    raise EditorError("stale_field", "Vehicle already discovered")
+                built, _ = vehicles_compendium.apply(original, {
+                    "count": 1, "models": [record["model"]], "flag": flag,
+                })
+                after = category_views.vehicle_memory_lists(featurelib.Save(built))
+            except (featurelib.money.SaveError, KeyError, TypeError, ValueError, IndexError) as exc:
+                raise EditorError("not_editable", "The saved vehicle discovery records could not be verified.") from exc
+            if after != {**before, kind: before.get(kind, []) + [(key, flag)]}:
                 raise EditorError("write_failed", "Vehicle discovery verification failed")
-            self._commit(built, hash_value, pointer, record["name"], False, True)
+            label = f"{record['name']} · Discover + Driven" if flag == 3 else record["name"]
+            self._commit(built, hash_value, pointer, label, False, True)
             return {"changed": True, "value": True, "history": self._history[-1]}
         if mode == "scan":
             original = self.working_path.read_bytes()

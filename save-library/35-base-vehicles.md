@@ -1,5 +1,12 @@
 # 35 — Base vehicles by category
 
+### Driving at discovery
+
+A confirmed base model missing from vehicle memory can be added as discovered (flag 1) or discovered and driven (flag 3). The two choices share a single pending record. Clearing Driven leaves discovery staged. Clearing discovery cancels both. Existing flag 1 and 3 entries keep discovery when Driven changes. Count only one discovery per new model. A mixed batch uses engine order and the same page counters, checklist and tracker updates as ordinary discovery. Duplicate conflicting choices fail before writing.
+
+The filters use applied records. Found, not driven requires flag 1. In garage inventory matches model IDs including stored vehicles and shows a location when recorded. A saved car does not prove a discovery, or the reverse. Kit collection is independent. A missing standalone preset does not imply a verified base discovery action.
+
+
 Every base vehicle on the home Vehicles page, with the library hash. Standout sets are not in this list.
 
 The original rows include model hashes. Use [discovery keys](sections/vehicles/discovery-keys.tsv) for the compendium. Rental Bus, Transgressor, Streamer, Furrow and CB69 use separate keys. A model in this chapter does not guarantee a Progress entry.

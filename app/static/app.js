@@ -3465,6 +3465,45 @@ function renderAnimalStats(label, recordName, fields, index) {
   label.append(details);
 }
 
+function vehicleDriveChoice(row,cell,field,controls){
+  const found=controls.find(c=>c.item.mode==="vehicle_discovery");
+  if(!found){cell.textContent="—";return;}
+  const key=pendingKey(found.item);
+  const label=document.createElement("label");
+  label.className="drive-choice";
+  const tick=document.createElement("input");
+  tick.type="checkbox";
+  tick.className="boolean-control";
+  tick.setAttribute("aria-label",field.label+" · Discover and mark driven");
+  tick.checked=!!state.pending.get(key)?.drivePath;
+  const note=document.createElement("small");
+  label.append(tick,note);
+  cell.append(label);
+  function sync(){
+    if(!found.input.checked)tick.checked=false;
+    note.textContent=tick.checked?"Both pending":found.input.checked?"Also driven":"Also discovers";
+    const change=state.pending.get(key);
+    if(!change)return;
+    if(tick.checked){
+      change.drivePath=field.discoverDriven.path;
+      change.description="Discover and mark driven · One new vehicle";
+    }else{
+      delete change.drivePath;
+      delete change.description;
+    }
+    refreshApplyButton();
+  }
+  tick.onchange=()=>{
+    if(tick.checked&&!found.input.checked){
+      found.input.checked=true;
+      found.input.dispatchEvent(new Event("change",{bubbles:true}));
+    }else sync();
+  };
+  // The pending handler runs on the input before the row receives the event.
+  for(const name of ["input","change"])row.addEventListener(name,e=>{if(e.target===found.input)sync();});
+  sync();
+}
+
 function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   const originals = fields;
   const unlocks=[];
@@ -3776,7 +3815,18 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
           button.setAttribute("aria-haspopup","dialog");
           cell.append(button);
           button.onclick=()=>renderGarage(null,page,cars);
+          for(const car of cars){
+            const place=page.locations?.find(loc=>loc.spaces.some(space=>space.id===car.spot));
+            const space=place?.spaces.find(space=>space.id===car.spot);
+            const location=place?.label || ({storage:"Storage",impound:"Impound",exclusive:"Edition vehicle"})[car.where] || "Location unknown";
+            const detail=document.createElement("small");
+            detail.className="vehicle-location";
+            detail.textContent=[car.variant,location,space&&"Slot "+space.number,car.plate?.trim()].filter(Boolean).join(" · ");
+            cell.append(detail);
+          }
         }
+      } else if(column==="Driven" && field.discoverDriven && !item) {
+        vehicleDriveChoice(row,cell,field,controls);
       } else if (item) {
         if (field.shopCategory) Object.assign(item,{recordName,shopName:field.label});
         if (moneyHistory) Object.assign(item,{recordName,moneyName:field.label,moneyGroup:field.editGroup});
@@ -5054,9 +5104,10 @@ function buildChanges(pending){
         value:Object.fromEntries(group.map(c=>[c.item.path,c.value])),
         expected:snapshot?group[0].item.expected:Object.fromEntries(group.map(c=>[c.item.path,c.item.expected]))});
     }
-    for (const {item,input,value} of pending) {
+    for (const {item,input,value,drivePath} of pending) {
       if (["character","variant_owner","garage","wardrobe"].includes(item.mode)) continue;
-      changes.push({section:item.section||state.selectedSection,path:item.path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
+      const path=item.mode==="vehicle_discovery"&&drivePath?drivePath:item.path;
+      changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
         expected:item.mode==="studio"?item.expected:JSON.parse(input.dataset.expected),mode:item.mode||null});
     }
     return changes;

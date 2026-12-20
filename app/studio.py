@@ -59,44 +59,66 @@ def outfit_changes(before,after):
 
 
 def discover_models(stage, entries):
-    """Apply one verified discovery set and prove the page and aggregate deltas."""
-    models=category_views.base_catalog()[0]
-    requested={}
-    pages=Counter()
-    for c in entries:
-        if (c.get("section")!="dbf71c51" or not re.fullmatch(r"/discover/[0-9a-f]{8}",c.get("path",""))
-                or c.get("expected") is not False or c.get("value") is not True):
-            raise EditorError("bad_request","Invalid discovery selection")
-        key=int(c["path"][-8:],16)
-        model=models.get(key,{}).get("model")
-        if not model or not category_views.can_discover(key,model):
-            raise EditorError("not_editable","This vehicle has no verified discovery mapping.")
+    """Apply one verified discovery set and prove the page, aggregate and flag deltas."""
+    models = category_views.base_catalog()[0]
+    requested = {}
+    pages = Counter()
+    for change in entries:
+        target = category_views.vehicle_discovery_target(change.get("path"))
+        if (change.get("section") != "dbf71c51" or not target
+                or change.get("expected") is not False or change.get("value") is not True):
+            raise EditorError("bad_request", "Invalid discovery selection")
+        key, flag = target
+        model = models.get(key, {}).get("model")
+        if not model or not category_views.can_discover(key, model):
+            raise EditorError("not_editable", "This vehicle has no verified discovery mapping.")
         if key in requested:
+            if requested[key][1] != flag:
+                raise EditorError("bad_request", "Choose one discovery option for each vehicle.")
             continue
-        requested[key]=model
-        pages[vehicles.PAGE_OF[model][0]]+=1
-    original=stage.working_path.read_bytes()
-    before=vehicles.read(original)
-    prior=compendium._lists(stage._save.text(compendium.SEC))
-    kind=compendium.T_VEHICLES
-    known=dict(prior.get(kind,[]))
-    if requested.keys() & known.keys():
-        raise EditorError("stale_field","Vehicle already discovered. Refresh the checklist.")
-    built,_=vehicles.apply(original,{"count":len(requested),"models":list(requested.values()),"flag":1})
-    after=vehicles.read(built)
+        requested[key] = (model, flag)
+        pages[vehicles.PAGE_OF[model][0]] += 1
+    original = stage.working_path.read_bytes()
+    kind = compendium.T_VEHICLES
+    driven = {key for key, (_, flag) in requested.items() if flag == 3}
+    common_flag = 3 if len(driven) == len(requested) else 1
+    try:
+        before = vehicles.read(original)
+        prior = category_views.vehicle_memory_lists(stage._save)
+        if requested.keys() & dict(prior[kind]).keys():
+            raise EditorError("stale_field", "Vehicle already discovered. Refresh the checklist.")
+        built, _ = vehicles.apply(original, {"count": len(requested), "flag": common_flag,
+                                             "models": [model for model, _ in requested.values()]})
+        saved = featurelib.Save(built)
+        if driven and common_flag == 1:
+            # Keep one canonical engine append and one linked counter/tracker pass for mixed choices.
+            text, raised = compendium._raise_flags(saved.text(compendium.SEC), kind, driven, 3)
+            if raised != len(driven):
+                raise EditorError("write_failed", "The selected driven flags did not verify.")
+            saved.set_text(compendium.SEC, text)
+            built = saved.build()
+        after = vehicles.read(built)
+        observed = category_views.vehicle_memory_lists(featurelib.Save(built))
+    except (featurelib.money.SaveError, KeyError, TypeError, ValueError, IndexError) as exc:
+        raise EditorError("not_editable", "The saved vehicle discovery records could not be verified.") from exc
+
     def counters(report):
-        return {r['category']:r['value'] for r in report['pages']+report['extraPages']}
-    a,b=counters(before),counters(after)
-    if (any(type(a.get(page)) is not int or b.get(page)!=a[page]+n for page,n in pages.items())
-            or after["checklist"]["value"]!=before["checklist"]["value"]+len(requested)
-            or after["studiedVehicles"]!=before["studiedVehicles"]+len(requested)):
-        raise EditorError("write_failed","Discovery counters disagree or are already capped. No changes applied.")
-    ordered=[vehicles.key_of(m) for m in vehicles.ORDER if m in requested.values()]
-    expected={**prior,kind:prior.get(kind,[])+[(key,1) for key in ordered]}
-    if compendium._lists(featurelib.Save(built).text(compendium.SEC))!=expected:
-        raise EditorError("write_failed","Vehicle discovery verification failed.")
-    stage._commit(built,"dbf71c51","/discover","Discovered vehicles",a,b)
-    return [f"{page} · {a[page]} → {b[page]}" for page in pages]
+        return {row["category"]: row["value"] for row in report["pages"] + report["extraPages"]}
+
+    a, b = counters(before), counters(after)
+    if (any(type(a.get(page)) is not int or b.get(page) != a[page] + count for page, count in pages.items())
+            or after["checklist"]["value"] != before["checklist"]["value"] + len(requested)
+            or after["studiedVehicles"] != before["studiedVehicles"] + len(requested)):
+        raise EditorError("write_failed", "Discovery counters disagree or are already capped. No changes applied.")
+    ordered = [vehicles.key_of(model) for model in vehicles.ORDER if vehicles.key_of(model) in requested]
+    expected = {**prior, kind: prior[kind] + [(key, requested[key][1]) for key in ordered]}
+    if observed != expected:
+        raise EditorError("write_failed", "Vehicle discovery verification failed.")
+    stage._commit(built, "dbf71c51", "/discover", "Discovered vehicles", a, b)
+    effects = [f"{page} · {a[page]} → {b[page]}" for page in pages]
+    if driven:
+        effects.append(f"Marked driven · {len(driven)} newly discovered {'vehicle' if len(driven) == 1 else 'vehicles'}")
+    return effects
 
 
 def session_grant(editor,path):
@@ -650,7 +672,10 @@ def preset_verify(original, built, changes):
     import checklist
     expected = featurelib.Save(original)
     effects = []
-    keys = {int(c["path"][-8:],16) for c in changes if c["mode"]=="vehicle_discovery"}
+    discoveries = [category_views.vehicle_discovery_target(c["path"]) for c in changes if c["mode"] == "vehicle_discovery"]
+    if any(not target or target[1] != 1 for target in discoveries):
+        raise EditorError("protected", "The preset accepts only standard discoveries.")
+    keys = {target[0] for target in discoveries}
     if keys:
         models = [m for m in vehicles.ORDER if vehicles.key_of(m) in keys]
         if len(models) != len(keys):

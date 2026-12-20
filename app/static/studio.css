@@ -1328,3 +1328,10 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
   .wd-compose-controls {grid-template-columns:1fr}
   .wardrobe .wd-piece>span {flex-basis:100%}
 }
+
+/* Vehicles · one discovery, optional driving credit */
+.drive-choice{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:38px;cursor:pointer}
+.drive-choice small,.vehicle-location{display:block;color:#abc1d5;font-size:12px;line-height:1.45}
+.drive-choice:has(:checked) small{color:#67ead9}
+.vehicle-location{margin-top:5px;max-width:28ch;overflow-wrap:anywhere}
+#fieldList .drive-choice input.boolean-control{width:20px;min-width:20px;height:20px;accent-color:#5ce1cb;margin:2px;cursor:pointer}

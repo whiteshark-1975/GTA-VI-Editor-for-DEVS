@@ -3973,6 +3973,18 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
   current=option("All",()=>true);current.setAttribute("aria-pressed","true");
   option(remaining+" remaining",v=>v===false).disabled=!remaining;
   if(unknown)option(unknown+" unknown",v=>typeof v!=="boolean");
+  if(state.selectedDomain==="vehicles" && flag==="Discovered"){
+    const driven=fields.map(f=>f.values.find(v=>v.label==="Driven")?.value);
+    const garageModels=new Set(state.vehicleGarage?.cars?.map(c=>c.model));
+    const addScope=(name,match)=>{
+      const count=fields.filter(match).length;
+      if(count)option(name+" · "+count,(_,i)=>match(fields[i],i));
+    };
+    addScope("Found, not driven",(_,i)=>driven[i]===false);
+    addScope("Driven",(_,i)=>driven[i]===true);
+    addScope("In garage inventory",f=>f.garageModel&&garageModels.has(f.garageModel));
+    addScope("Missing kit",f=>f.values.some(v=>v.mode==="kit_collected"&&v.value===false));
+  }
   if(state.selectedDomain==="weapons" && fields.some(r=>r.values.some(v=>v.weaponRecord))){
     const inventory=fields.map(row=>row.values.filter(v=>v.weaponRecord));
     const addFilter=(title,match)=>{

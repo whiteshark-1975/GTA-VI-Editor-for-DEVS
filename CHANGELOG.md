@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Vehicles lets you discover a confirmed base model and mark it driven in one edit. Filter by driving status, garage inventory or missing kits and see saved locations beside the parts button.
+
 - Wardrobe now previews pending outfit contents, shows shared clothing layers, filters replacements by category and offers verified piece styles for each character.
 
 - Character now shows both players side by side on small screens. Edit Strength and Cardio sessions individually, inspect shared balances and stored counters, and manage vests when armour capacity is zero.
