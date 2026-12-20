@@ -23,6 +23,7 @@ import range_counters
 import weapon_discovery
 import studied_fields
 import challenge_counters
+import challenge_scores
 import robbery_fields
 import vehicles_compendium as vehicles
 import featurelib
@@ -968,6 +969,10 @@ def batch(editor, body, verify, preview=False):
     weapon_discovery.check_batch(editor, changes, EditorError)
     studied_fields.check_batch(editor, changes, EditorError)
     challenge_counters.check_batch(editor._save, changes, EditorError)
+    try:
+        challenge_scores.check_batch(editor._save, changes, EditorError)
+    except challenge_scores.READ_ERRORS as exc:
+        raise EditorError("not_editable", "The saved challenge scores could not be verified.") from exc
     robbery_fields.check_history_batch(editor._save, changes, EditorError)
     robbery_fields.check_bank_records_batch(editor._save, changes, EditorError)
     check_gang_totals(editor, changes)
@@ -1048,7 +1053,7 @@ def batch(editor, body, verify, preview=False):
         staged_ranges = not preset and range_counters.stage_results(stage, changes, EditorError)
         for change in ([] if staged_ranges else changes):
             mode = change.get('mode')
-            if mode=="gun_setup":
+            if mode in ("gun_setup", challenge_scores.MODE):
                 continue
             if mode in ('vehicle_discovery','animal_discovery',progress_fields.COLLECTION_TIME_MODE) or (preset and mode in ("preset_stunts","preset_medals","range_award")):
                 continue
@@ -1194,6 +1199,9 @@ def batch(editor, body, verify, preview=False):
         if grants:
             adjusted,summary=range_awards.apply(stage.working_path.read_bytes(),grants)
             stage._commit(adjusted,"range_award","/range-awards","Shooting range awards",None,summary)
+        for change in changes:
+            if change.get("mode") == challenge_scores.MODE:
+                stage.update(change["section"],change["path"],change["value"],change["expected"],challenge_scores.MODE)
         built = stage.working_path.read_bytes()
         download = download_bytes(editor,built,verify)
         memberships = [c["path"].removeprefix(gym_fields.PREFIX) for c in changes if c.get("mode")=="gym_membership"]

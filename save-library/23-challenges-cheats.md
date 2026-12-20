@@ -44,3 +44,25 @@ Player 10, Combat 11, Spawn Vehicle 21, Environment 3 and Screen Filter 16 give 
 Locked, Unlocked and Tracker differs filter the applied records. Unlock all uses visible eligible rows, leaving hidden rows and existing drafts untouched. Show sequences expands the visible controls. Spawn photos reuse 18 exact normalized vehicle names. No alias is assumed for the inflatable flamingo, Stanier G2 Taxi or Brimstone Golfer.
 
 Compare navigates to a unique saved switch. Changes to a uniquely paired tracker can open the corresponding switch for inspection without editing the tracker. Super Jump is outside the 61 and has no menu destination. Powdered Sugar links to the three C0-B8 scans. This link is navigation only.
+
+## Saved objective trackers
+
+The numbered strip jumps to any objective. Saved, staged and remaining states use separate labels. Restore pending applies to completion drafts in the displayed list. Stage skips objectives with tracker drafts. Restore tracker resets only the scores on that objective.
+
+Company Cars supplied these eleven saved fields. The challenge section stores them under pSaveParam or its saveParams children. The source reference is scoped to story000. The signature must match the category, ordinal, challenge ID, parameter type, source and underlying Stats storage. Integer, float and boolean parameter types are 3423802967, 1716046905 and 1108273321. A boolean tracker is independent of the source count and the checkbox to complete the objective.
+
+| Objective | ID | Control | Source | Stats type |
+|---|---|---|---|---|
+| Criminal 1 | `9cc2329b` | Hold-ups score | `holdups` | u32 |
+| Shopping 4 | `550fb604` | Barber spending score | `lifetimemoneyspentinshoptype.barber` | int64 |
+| Shopping 5 | `3bdf17a0` | Sidearm cosmetics score | `cosmetics.weaponslot_shortarm` | u8 |
+| Shopping 5 | `3bdf17a0` | Longarm cosmetics score | `cosmetics.weaponslot_longarm` | u8 |
+| Shopping 9 | `2903af4e` | Mod shop spending score | `lifetimemoneyspentinshoptype.modshop` | int64 |
+| Survival 2 | `42a0430b` | Largest fish score | `biggestcaught.fish` | float |
+| Survival 5 | `1862fa69` | Animal studies score | `studied.animals` | int32 |
+| Vehicle 2 | `7c793100` | Longest wheelie score | `longestdist.wheelie` | float |
+| Vehicle 6 | `3421d80f` | Fastest speed score | `fastestspeed` | float |
+| Survival 9 | `5559283c` | Atlantic Spanish mackerel tracker | `totalcaught.discoverable_name_mackerel_atlanticspanish` | int32 |
+| Vehicle 3 | `9ca97a70` | Sports car win tracker | `raceswon.sports` | u32 |
+
+Editing the tracker leaves the underlying statistic unchanged. The game can recalculate a score later. The raw speed, wheelie and fish values have no confirmed display conversion here. Apply tracker changes separately from the same objective's completion or source. Completing replaces the parameter. Fully completed saves can therefore show no tracker inputs. Unknown condition layouts, including Exploration 4's study parameters, remain unverified.

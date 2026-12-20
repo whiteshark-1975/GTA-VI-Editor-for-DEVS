@@ -4,6 +4,7 @@ import scan_records
 import category_views
 import progress_fields
 import challenge_counters
+import challenge_scores
 import menu_counts
 import garage_fields
 import compendium
@@ -29,6 +30,17 @@ import math
 def challenge_counts(save):
     for field in challenge_counters.controls(save):
         yield ("Challenge counters", field["challengeCounter"], field["path"]), field["recordName"], str(field["value"])
+
+
+def saved_challenge_scores(save):
+    for fields in challenge_scores.controls(save).values():
+        for field in fields:
+            value=field["value"]
+            if type(value) is bool:
+                value="Yes" if value else "No"
+            elif field.get("unit")=="money":
+                value="$"+format(int(value),",").replace(",",".")
+            yield ("Challenge scores",field["challengeTab"],field["path"]),field["recordName"],value
 
 
 def collections(save):
@@ -1209,6 +1221,7 @@ def compare(editor,before,after):
             ((fl.STATS,fl.INVENTORY),"Gym memberships",gym_documents),
             (fl.STATS,"Card counters",card_counts),
             ((fl.STATS, challenge_counters.ch.SEC),"Challenge counters",challenge_counts),
+            (challenge_counters.ch.SEC,"Challenge scores",saved_challenge_scores),
             (fl.STATS,"Robbery counters",robbery_counts),
             (robbery_fields.r.SEC_DISC,"Robbery flags",robbery_flags),
             (fl.STATS,"Gang and stunt totals",location_counters),
@@ -1296,7 +1309,7 @@ def compare(editor,before,after):
                     sum(k[0]=="Weapon variants" for k in records)<2*len(variant_fields.CATALOG)
                     for records in sets):
                 issues.append("Weapon variants · unverified ownership excluded")
-            elif (not old or not new or old.keys()!=new.keys()
+            elif read is not saved_challenge_scores and (not old or not new or old.keys()!=new.keys()
                   or (read is card_owners and len(old)!=len(scan_records.coll.CARDS))
                   or (read is kenton_pickups and len(old)!=45)
                   or (read is character_sales and len(old)!=4)
@@ -1386,6 +1399,8 @@ def compare(editor,before,after):
                         if ident!=gang_fields.BONUS or any(
                                 loc["id"]==ident and gang_fields.visible(loc) for loc in gangs.read(after)["locations"]):
                             change.update(tab=tab,target=f"/gang/{ident}/slot/{slot}/item")
+                    if key[0]=="Challenge scores":
+                        change.update(area="challenges",tab=key[1],target=key[2],control=challenge_scores.MODE)
                     if key[0]=="Challenge counters":
                         change.update(tab="combat" if key[1]=="overall" else key[1],target=key[2],control=challenge_counters.MODE)
                     if key[0]=="Additional bank records":

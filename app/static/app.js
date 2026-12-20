@@ -701,7 +701,7 @@ function inputFor(field) {
     input.checked = Boolean(field.value);
   } else {
     input.value =
-      field.type === "string" || field.type === "integer" || field.mode === "run_seconds" || field.mode === "travel_stat"
+      field.type === "string" || field.type === "integer" || field.mode === "run_seconds" || field.mode === "travel_stat" || field.mode === "challenge_score"
         ? String(field.value)
         : JSON.stringify(field.value);
   }
@@ -758,6 +758,11 @@ function inputFor(field) {
 }
 
 function displayValue(field, value) {
+  if(field.mode==="challenge_score" && field.type==="number"){
+    const [whole,fraction=""]=String(value).split(".");
+    const decimals=fraction.replace(/0+$/,"");
+    return whole+(decimals?"."+decimals:"");
+  }
   if(field.type==="integer" && /^[+-]?\d+$/.test(String(value)))return String(BigInt(value));
   if(field.mode==="travel_stat")return String(value);
   return field.type === "integer" || field.mode === "run_seconds" ? String(value) : JSON.stringify(value);
@@ -829,7 +834,7 @@ function parseInput(input) {
     return raw;
   }
   if (type === "number") {
-    if (input.dataset.mode === "travel_stat") {
+    if (input.dataset.mode === "travel_stat" || input.dataset.mode === "challenge_score") {
       if (!/^[0-9]{1,13}(?:\.[0-9]{1,6})?$/.test(raw)) throw Error("Enter metres with up to six decimal places.");
       const [whole, fraction = ""] = raw.split(".");
       const integer = BigInt(whole);
@@ -2552,6 +2557,9 @@ function challengeGuide(list,table,body,fields){
   table.classList.add("challenge-records");
   const rows=Array.from(body.rows);
   const controls=[];
+  const nav=document.createElement("nav");
+  nav.className="challenge-jump";
+  nav.setAttribute("aria-label","Jump to objective");
   let done=0;
   for(const [index,field] of fields.entries()){
     const row=rows[index];
@@ -2569,6 +2577,58 @@ function challengeGuide(list,table,body,fields){
     row.dataset.complete=String(completed);
     const check=row.querySelector('input[type="checkbox"]:enabled');
     if(check)controls.push(check);
+    const jump=document.createElement("button");
+    jump.type="button";
+    jump.textContent=number.textContent;
+    const caption=heading.textContent.slice(number.textContent.length);
+    const render=()=>{
+      const status=completed?"Complete":check?.checked?"Pending":"Remaining";
+      jump.dataset.status=status;
+      jump.title=jump.textContent+" · "+caption+" · "+status;
+      jump.setAttribute("aria-label",jump.title);
+      row.dataset.staged=String(status==="Pending");
+    };
+    check?.addEventListener("change",render);
+    render();
+    jump.onclick=()=>{
+      if(row.hidden)bar.querySelector("button").click();
+      (check||heading).tabIndex=check?0:-1;
+      (check||heading).focus({preventScroll:true});
+      row.scrollIntoView({block:"center"});
+    };
+    nav.append(jump);
+    if(field.challengeScores?.length){
+      const scores=document.createElement("div");
+      scores.className="challenge-scores";
+      const tip=document.createElement("small");
+      tip.textContent="Edits affect this tracker only. Completing the objective replaces it.";
+      const reset=document.createElement("button");
+      reset.type="button";reset.className="secondary";reset.textContent="Restore tracker";
+      const changed=()=>reset.hidden=!field.challengeScores.some(v=>v.path&&state.pending.has(pendingKey(v)));
+      const restore=[];
+      for(const score of field.challengeScores){
+        const c=renderRecordControl({...score},score.recordName||caption);
+        if(c.input){
+          c.input.id="objective-score-"+index+"-"+scores.childElementCount;
+          c.input.setAttribute("aria-label",caption+" · "+score.label);
+          c.control.querySelector("label").htmlFor=c.input.id;
+          bindPendingInput(c.input,c.item);
+          restore.push(()=>{
+            if(!state.pending.has(pendingKey(c.item)))return;
+            if(c.input.type==="checkbox")c.input.checked=score.value;
+            else c.input.value=c.input.dataset.expectedDisplay;
+            c.input.dispatchEvent(new Event("input",{bubbles:true}));
+          });
+        }
+        scores.append(c.control);
+      }
+      reset.onclick=()=>{for(const revert of restore)revert();changed();};
+      scores.addEventListener("input",changed);
+      scores.addEventListener("change",changed);
+      scores.append(tip,reset);
+      changed();
+      heading.parentElement.append(scores);
+    }
   }
   const bar=document.createElement("div");
   bar.className="challenge-guide";
@@ -2592,18 +2652,35 @@ function challengeGuide(list,table,body,fields){
     const left=action("Remaining · "+(rows.length-done),()=>show(true));
     show(false);
   }
+  bar.append(nav);
   if(controls.length){
-    const stage=action("",()=>{for(const input of controls)if(!input.checked&&!input.disabled)input.click();sync();});
+    const available=()=>controls.filter((input)=>{
+      if(input.checked||input.disabled)return false;
+      const row=input.closest("tr");
+      return !fields[row.sectionRowIndex]?.challengeScores?.some(v=>v.path&&state.pending.has(pendingKey(v)));
+    });
+    const stage=action("",()=>{for(const input of available())input.click();sync();});
+    const reset=action("",()=>{
+      for(const input of controls)if(input.checked&&!input.disabled)input.click();
+      sync();
+    });
     function sync(){
-      const n=controls.filter(c=>!c.checked&&!c.disabled).length;
-      stage.textContent=n?"Stage "+n+" completion"+(n===1?"":"s"):"All staged";
+      const n=available().length;
+      const skipped=controls.filter(c=>!c.checked&&!c.disabled).length-n;
+      stage.textContent=n?"Stage "+n+" completion"+(n===1?"":"s"):skipped?"Score edits pending":"All staged";
+      stage.title=skipped?"Skipping "+skipped+" objectives with pending tracker edits.":"";
       stage.disabled=!n;
+      const selected=controls.filter(c=>c.checked&&!c.disabled).length;
+      reset.hidden=!selected;
+      reset.textContent="Restore "+selected+" pending";
+      progress.textContent="Saved · "+done+" / "+rows.length+(state.query?" shown":"")+(selected?"  →  "+(done+selected)+" selected":"");
     }
+    body.addEventListener("input",sync);
     body.addEventListener("change",sync);
     sync();
   }
   const hint=document.createElement("small");
-  hint.textContent="Numbered hints follow guide order. Check the in-game objective for full conditions."+
+  hint.textContent="Choose a number to jump to an objective. Green means saved, teal means pending. Hints follow guide order. Check in-game for full conditions."+
     (done?" Completed entries lack their prior tracker. Undo restores changes made in this session.":"");
   bar.append(hint);
   list.append(bar);

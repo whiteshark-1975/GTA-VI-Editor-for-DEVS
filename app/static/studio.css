@@ -1464,6 +1464,19 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .robbery-flags output{font-size:12px;color:var(--accent)}
 
 .challenge-guide{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.challenge-jump{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;width:min(100%,560px)}
+.challenge-guide .challenge-jump button{padding:7px 0;font-variant-numeric:tabular-nums;background:#122134;border:1px solid #38516a;color:#cbd9ee}
+.challenge-guide .challenge-jump button[data-status=Complete]{color:#ccff92;background:#192e25;border-color:#629355}
+.challenge-guide .challenge-jump button[data-status=Pending]{color:#041e22;background:#61daca;border-color:#61daca}
+.challenge-guide .challenge-jump button:hover{border-color:white}
+.challenge-records tr[data-staged=true] .record-label{box-shadow:inset 3px 0 #61daca}
+.challenge-records tr:focus-within .record-label{background:#1b344c}
+@media(max-width:500px){.challenge-jump{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#fieldList .challenge-scores{display:grid;gap:6px;max-width:390px;margin-top:8px;padding:8px 10px;border-left:2px solid #498ab5;background:#0b1826}
+#fieldList .challenge-scores .record-control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#fieldList .challenge-scores label{display:block;color:#ceedff;font-size:12px}
+#fieldList .challenge-scores input{max-width:100%;width:135px}
+#fieldList .challenge-scores small{color:#aac2d6;line-height:1.45}
 .challenge-guide small{width:100%;color:#afc3d7;line-height:1.55}
 .challenge-guide button{font-size:12px;padding:7px 10px}
 .challenge-guide button[aria-pressed=true]{color:#71f6e5;border-color:#47dfd6}

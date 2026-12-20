@@ -1915,6 +1915,8 @@ def records(editor, domain, tab, choice):
         result = []
         report = challenges.read(data)
         import challenge_rewards
+        import challenge_scores
+        scores = challenge_scores.controls(editor._save, tab)
         try:
             rewards=[]
             for entry in challenge_rewards.milestones(data,report):
@@ -1937,6 +1939,8 @@ def records(editor, domain, tab, choice):
                 record["challengeCredit"] = credit
                 if not c["done"]:
                     attach(record, pf.toggle("Complete", "challenge", c, False))
+                    if c["id"] in scores:
+                        record["challengeScores"] = scores[c["id"]]
                 else:
                     record["challengeLockReason"] = challenge_counters.LOCK_REASON
                 result.append(record)

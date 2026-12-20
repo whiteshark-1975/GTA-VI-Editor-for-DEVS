@@ -62,6 +62,7 @@ import character_fields
 import garage_fields
 import wardrobe_fields
 import challenge_counters
+import challenge_scores
 import robbery_fields
 import progress_fields
 import variant_fields
@@ -2130,6 +2131,11 @@ class SaveEditor:
                 return character_fields.update(self, hash_value, pointer, value, expected, EditorError)
             except featurelib.FeatureError as exc:
                 raise EditorError("not_editable", str(exc)) from exc
+        if mode == challenge_scores.MODE:
+            try:
+                return challenge_scores.update(self, hash_value, pointer, value, expected, EditorError)
+            except challenge_scores.READ_ERRORS as exc:
+                raise EditorError("not_editable", "The saved challenge score could not be verified.") from exc
         if mode == challenge_counters.MODE:
             try:
                 return challenge_counters.update(self, hash_value, pointer, value, expected, EditorError)

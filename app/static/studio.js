@@ -1623,6 +1623,8 @@ function review(entries){
       button(line,"Go to scan",()=>locate({area:"collections",tab:"waink-locations",query:c.item.recordName}));
     if(c.item.rangeCheat)
       button(line,"Go to range reward",()=>locate({area:"activities",tab:"shooting-ranges"}));
+    if(c.item.mode==="challenge_score" && c.origin?.area==="challenges")
+      button(line,"Go to score",()=>locate({area:"challenges",tab:c.origin.tab}));
     if(c.item.challengeRewardTab)
       button(line,"Go to reward",()=>locate({area:"challenges",tab:c.item.challengeRewardTab}));
     if(c.item.cheatTab && c.item.recordName)
@@ -1888,6 +1890,7 @@ function progressComparison(data,options){
       "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
       "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Cheat trackers":["See related cheat",{area:"cheats",tab:entry.tab},"cheat"],
+      "Challenge scores":["Open score",{area:"challenges",tab:entry.tab},"challenge_score"],
       "Challenge counters":["Open saved counter",{area:"challenges",tab:entry.tab},entry.control],
       "Additional bank records":["Open bank record",{area:"robberies",tab:entry.tab},"robbery"],
       "Additional gang records":["Open additional record",{area:"gangs",tab:entry.tab},"gang"],
