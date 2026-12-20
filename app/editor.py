@@ -75,6 +75,7 @@ import vehicles_compendium  # noqa: E402
 import guns  # noqa: E402
 import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
+import animal_history
 import driving_records  # noqa: E402
 import consumption_records
 import shop_records
@@ -1990,6 +1991,7 @@ class SaveEditor:
             **({"studiedCounters": studied_counters} if studied_counters else {}),
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
+            **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
             **({"missionTotals": mission_totals.rows(self)} if domain == "story-recap" and not raw else {}),
             "menu": menu,
             "offset": offset,
@@ -2325,7 +2327,7 @@ class SaveEditor:
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
             if field and type(field["value"]) is str and (
                     field.get("unit") == "ms" or field.get("weaponExtra") or field.get("equipmentTime")
-                    or field.get("contactStat") or field.get("drivingStunt")):
+                    or field.get("contactStat") or field.get("drivingStunt") or field.get("animalHistory")):
                 saved_value = str(current)
             if mode=="travel_stat" and type(current) is float:
                 saved_value = travel_history.distance_text(current)
@@ -2376,7 +2378,8 @@ class SaveEditor:
                 raise EditorError("bad_value","Choose a known route result.")
             if field["unit"]=="percent" and not 0 <= new_value <= 100:
                 raise EditorError("out_of_range","Accuracy must be between 0 and 100.")
-            if (mode in ("driving_stat","weapon_stat") or field.get("challengeGolf") or field.get("cabinetGroup")) and field["type"]=="number" and not 0<=new_value<=3.4028234663852886e38:
+            if (mode in ("driving_stat","weapon_stat") or field.get("challengeGolf") or field.get("cabinetGroup")
+                    or field.get("animalHistory")) and field["type"]=="number" and not 0<=new_value<=3.4028234663852886e38:
                 raise EditorError("out_of_range","Enter a nonnegative distance within the saved float range.")
             if field["type"]=="number" and float(format(new_value,".6f"))!=new_value:
                 raise EditorError("bad_value","Use up to six decimal places.")

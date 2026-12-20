@@ -825,6 +825,10 @@ def game_control(editor, path):
         story = story_result_control(editor._save, fields, duplicates, path)
         if story:
             return story
+        import animal_history
+        animal_history_field = animal_history.control(fields, duplicates, path)
+        if animal_history_field:
+            return animal_history_field
         for qualifier, label in EQUIPMENT:
             acquired = equipment_acquired_control(fields, duplicates, qualifier, label)
             if acquired and acquired["path"] == path:

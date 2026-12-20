@@ -1431,6 +1431,47 @@ animals/other		Polar Bear	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	hun
 animals/other		Polar Bear	Kills	0x5b5eeffe	Total	0x9752184e	kills	0xdf47f33b	discoverable_name_polarbear	int32		animal_stat	Control
 animals/other		Polar Bear	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0xdf47f33b	discoverable_name_polarbear	u32		animal_stat	Control
 animals/other		Polar Bear	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0xdf47f33b	discoverable_name_polarbear	u32		animal_stat	Control
+animals/other	Fishing totals	Fish	Largest catch	0x5b5eeffe	Total	0xe5cfc0c8	biggestcaught	0x612920b7	fish	float	kg	game_stat	Control
+animals/other	Fishing totals	Fish	Largest catch species	0x5b5eeffe	Total	0x051410db	biggestcaughtid	0x612920b7	fish	u32		species reference	Read only
+animals/other	Fishing totals	Fish	Lost	0x5b5eeffe	Total	0x692ff164	totallost	0x612920b7	fish	u32		game_stat	Control
+animals/other	Fishing totals	Fish	Unique caught	0x5b5eeffe	Total	0x6b8c17a2	uniquecaught	0x612920b7	fish	u32		game_stat	Control
+animals/other	Hunting totals	All animals	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x3a0eb4fd	animal	int64	money	game_stat	Control
+animals/other	Hunting totals	All animals	Most profitable species	0x5b5eeffe	Total	0xcd0f9ad5		0x3a0eb4fd	animal	u32		species reference	Read only
+animals/other	Hunting totals	All animals	Most sold species	0x5b5eeffe	Total	0x84bc7e6c	huntingmostsoldanimalspecies	0x3a0eb4fd	animal	u32		species reference	Read only
+animals/other	Hunting totals	All animals	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x3a0eb4fd	animal	u32		game_stat	Control
+animals/other	Hunting totals	All animals	Unique legendary animals sold	0x5b5eeffe	Total	0x6e19e974		0x3a0eb4fd	animal	u32		game_stat	Control
+animals/other	Non-menu records	Frankenfish	Attacks on player	0x5b5eeffe	Total	0xbb21d69f	attackedby	0x6db22e99	discoverable_name_frankenfish_standard	int32		game_stat	Control
+animals/other	Non-menu records	Frankenfish	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x6db22e99	discoverable_name_frankenfish_standard	int64	money	game_stat	Control
+animals/other	Non-menu records	Frankenfish	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x6db22e99	discoverable_name_frankenfish_standard	int32		game_stat	Control
+animals/other	Non-menu records	Frankenfish	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0x6db22e99	discoverable_name_frankenfish_standard	u32		game_stat	Control
+animals/other	Non-menu records	Frankenfish	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x6db22e99	discoverable_name_frankenfish_standard	u32		game_stat	Control
+animals/other	Non-menu records	House Cat	Fed	0x5b5eeffe	Total	0x6bad79f2	feed	0xc8b62bda	discoverable_name_group_cat	u32		game_stat	Control
+animals/other	Non-menu records	House Cat	Petted	0x5b5eeffe	Total	0x24fee321	pat	0xc8b62bda	discoverable_name_group_cat	u32		game_stat	Control
+animals/other	Non-menu records	House Cat	Praised	0x5b5eeffe	Total	0xb4b91f82	praised	0xc8b62bda	discoverable_name_group_cat	u32		game_stat	Control
+animals/other	Non-menu records	House Cat	Scolded	0x5b5eeffe	Total	0x3bf7aa25	scold	0xc8b62bda	discoverable_name_group_cat	u32		game_stat	Control
+animals/other	Non-menu records	Karkinos · Non-menu record	Attacks on player	0x5b5eeffe	Total	0xbb21d69f	attackedby	0x9fa41c79	discoverable_name_crab_secrearo	int32		game_stat	Control
+animals/other	Non-menu records	Karkinos · Non-menu record	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x9fa41c79	discoverable_name_crab_secrearo	int64	money	game_stat	Control
+animals/other	Non-menu records	Karkinos · Non-menu record	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x9fa41c79	discoverable_name_crab_secrearo	int32		game_stat	Control
+animals/other	Non-menu records	Karkinos · Non-menu record	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0x9fa41c79	discoverable_name_crab_secrearo	u32		game_stat	Control
+animals/other	Non-menu records	Karkinos · Non-menu record	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x9fa41c79	discoverable_name_crab_secrearo	u32		game_stat	Control
+animals/other	Non-menu records	Tabby	Attacks on player	0x5b5eeffe	Total	0xbb21d69f	attackedby	0xd44d8182	discoverable_name_cat_feral	int32		game_stat	Control
+animals/other	Non-menu records	Tabby	Fed	0x5b5eeffe	Total	0x6bad79f2	feed	0xd44d8182	discoverable_name_cat_feral	u32		game_stat	Control
+animals/other	Non-menu records	Tabby	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0xd44d8182	discoverable_name_cat_feral	int64	money	game_stat	Control
+animals/other	Non-menu records	Tabby	Kills	0x5b5eeffe	Total	0x9752184e	kills	0xd44d8182	discoverable_name_cat_feral	int32		game_stat	Control
+animals/other	Non-menu records	Tabby	Petted	0x5b5eeffe	Total	0x24fee321	pat	0xd44d8182	discoverable_name_cat_feral	u32		game_stat	Control
+animals/other	Non-menu records	Tabby	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0xd44d8182	discoverable_name_cat_feral	u32		game_stat	Control
+animals/other	Non-menu records	Tabby	Praised	0x5b5eeffe	Total	0xb4b91f82	praised	0xd44d8182	discoverable_name_cat_feral	u32		game_stat	Control
+animals/other	Non-menu records	Tabby	Scolded	0x5b5eeffe	Total	0x3bf7aa25	scold	0xd44d8182	discoverable_name_cat_feral	u32		game_stat	Control
+animals/other	Non-menu records	Tabby	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0xd44d8182	discoverable_name_cat_feral	u32		game_stat	Control
+animals/other	Non-menu records	Two-Headed Gator	Attacks on player	0x5b5eeffe	Total	0xbb21d69f	attackedby	0x857c0438	discoverable_name_alligator_twoheaded	int32		game_stat	Control
+animals/other	Non-menu records	Two-Headed Gator	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x857c0438	discoverable_name_alligator_twoheaded	int64	money	game_stat	Control
+animals/other	Non-menu records	Two-Headed Gator	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x857c0438	discoverable_name_alligator_twoheaded	int32		game_stat	Control
+animals/other	Non-menu records	Two-Headed Gator	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0x857c0438	discoverable_name_alligator_twoheaded	u32		game_stat	Control
+animals/other	Non-menu records	Two-Headed Gator	Sold	0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x857c0438	discoverable_name_alligator_twoheaded	u32		game_stat	Control
+animals/other	Photography	All animals	Unique photographed	0x5b5eeffe	Total	0x0ef7b377	uniquephotographed	0x3a0eb4fd	animal	u32		game_stat	Control
+animals/other	Photography	Birds	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0xa0133787	bird	u32		game_stat	Control
+animals/other	Photography	Fish	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0x612920b7	fish	u32		game_stat	Control
+animals/other	Photography	Flying birds	Photos	0x5b5eeffe	Total	0x10d74e3f	photographed	0xc70bcaab	flyingbird	u32		game_stat	Control
 animals/reptiles-amphibians		American Bullfrog	Attacks on player	0x5b5eeffe	Total	0xbb21d69f	attackedby	0x413e3af9	discoverable_name_frog_americanbull	int32		animal_stat	Control
 animals/reptiles-amphibians		American Bullfrog	Hunting cash collected	0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x413e3af9	discoverable_name_frog_americanbull	int64	money	animal_stat	Control
 animals/reptiles-amphibians		American Bullfrog	Kills	0x5b5eeffe	Total	0x9752184e	kills	0x413e3af9	discoverable_name_frog_americanbull	int32		animal_stat	Control

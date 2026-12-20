@@ -104,3 +104,9 @@ On the project SARC0001, 240 menu species have five fields each. They are kills 
 ## Maintenance
 
 From the repository root, regenerate with `python save-library/tools/regen_catalogs.py --animals-only`. Run `python -m unittest discover -s demo -p 'test_animal*.py' -v` to check the writer, both page lists, reference catalog, shared hash file and edit behavior. The browser check is `python demo/check_animal_discovery.py`.
+
+## Animal history and extra records
+
+Open Animal history from any Animals category. The panel under Other groups photography, hunting, fishing and non-menu records. The reference save exposes 38 additional editable values including signed 64-bit hunting earnings, fish lost, unique catches and largest catch in kg. These records do not extend the 255 discovery slots. The five additional rows are Frankenfish, Two-Headed Gator, a separate Karkinos record, Tabby and House Cat. The sample has two distinct Karkinos identifiers. Keep their counters separate.
+
+The three saved species references identify most sold, most profitable and largest catch. Their relationship to individual species counters is unverified, so they are read-only here. Zero indicates no recorded species. The unmatched int32 base 933144c4 remains unidentified. See [field addresses](sections/animals/animals-fields.tsv).

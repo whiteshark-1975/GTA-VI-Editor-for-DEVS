@@ -509,6 +509,7 @@ async function readFields(request){
   state.total = payload.total;
   state.weaponExtras = payload.weaponExtras || [];
   state.weaponCosmetics = payload.weaponCosmetics || [];
+  state.animalHistory = payload.animalHistory || [];
   state.menu = payload.menu || [];
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
@@ -2136,7 +2137,7 @@ function renderFields() {
   list.replaceChildren();
   renderStudiedCounters(list);
   const missionHits=state.selectedDomain==="story-recap"?renderMissionTotals(list):0;
-  const extraHits=renderExtraWeaponHistory(list)+missionHits+renderSlotCosmetics(list);
+  const extraHits=renderExtraWeaponHistory(list)+missionHits+renderSlotCosmetics(list)+renderAnimalHistory(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -2448,7 +2449,7 @@ function renderFields() {
   }
 
   const end = Math.min(state.offset + state.limit, state.total);
-  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission totals":extraHits?"See weapon history":historyMatches?"See robbery history":"0 results";
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission totals":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery history":"0 results";
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
@@ -4167,6 +4168,68 @@ function weaponHistoryInputs(cell,record,entries,index,refresh){
     }
     panel.addEventListener("input",refresh);
     panel.addEventListener("change",refresh);
+}
+
+function renderAnimalHistory(list){
+  if(state.selectedDomain!=="animals")return 0;
+  if(state.selectedSubnav!=="other"){
+    const other=state.domains.find(d=>d.id==="animals")?.subnav.find(s=>s.id==="other");
+    if(other && !state.query){
+      const link=document.createElement("button");
+      link.type="button";
+      link.className="secondary";
+      link.textContent="Animal history · Shared counters & extra records";
+      link.onclick=()=>selectSubnav(other,"Animal history");
+      list.append(link);
+    }
+    return 0;
+  }
+  const terms=(state.query||"").toLowerCase().split(/\s+/).filter(Boolean);
+  const rows=(state.animalHistory||[]).filter(r=>{
+    const text=["animal history",r.label,r.animalHistoryGroup,r.description,...r.values.map(v=>v.label)].join(" ").toLowerCase();
+    return terms.every(t=>text.includes(t));
+  });
+  if(!rows.length)return 0;
+  const panel=document.createElement("details");
+  panel.className="respray-records animal-history";
+  const caption=document.createElement("summary");
+  const help=document.createElement("p");
+  help.className="muted";
+  help.textContent="Shared totals and separate saved records. Changing a value here leaves the 255 discovery entries alone.";
+  const grid=document.createElement("div");
+  grid.className="animal-history-grid";
+  panel.append(caption,help,grid);
+  list.append(panel);
+  const fields=[];
+  for(const [i,row] of rows.entries()){
+    const box=document.createElement("section");
+    const title=document.createElement("strong");
+    title.textContent=row.label;
+    const hint=document.createElement("small");
+    hint.className="muted";
+    hint.textContent=[row.animalHistoryGroup,row.description].filter(Boolean).join(" · ");
+    const group=document.createElement("div");
+    box.append(title,hint,group);
+    grid.append(box);
+    for(const [j,v] of row.values.entries()){
+      const {control,input,item}=renderRecordControl({...v,recordName:row.label},row.label);
+      group.append(control);
+      if(!input)continue;
+      input.id="animal-history-"+i+"-"+j;
+      input.setAttribute("aria-label",row.label+" · "+v.label);
+      control.querySelector("label").htmlFor=input.id;
+      bindPendingInput(input,item);
+      fields.push(item);
+    }
+  }
+  const refresh=()=>{
+    const n=fields.filter(item=>state.pending.has(pendingKey(item))).length;
+    caption.textContent="Animal history · "+fields.length+" fields"+(n?" · "+n+" pending":"");
+    return n;
+  };
+  panel.oninput=panel.onchange=refresh;
+  panel.open=!!refresh()||!!terms.length||fields.some(v=>v.path===state.reviewTarget?.path);
+  return rows.length;
 }
 
 function renderAnimalStats(label, recordName, fields, index) {

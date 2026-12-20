@@ -1851,6 +1851,7 @@ function progressComparison(data,options){
       "Travel":["Open travel record",{area:"stats",tab:"travel",query:entry.label.split(" · ").slice(0,2).join(" · ")},"travel_stat"],
       "Combat":["Open combat record",{area:"stats",tab:"combat",query:entry.label.split(" · ").slice(0,-1).join(" · ")},"combat_stat"],
       "Wanted history":["Open wanted record",{area:"stats",tab:"wanted",query:entry.label.split(" · ").slice(0,-1).join(" · ")},"wanted_stat"],
+      "Animal history":["Open animal history",{area:"animals",tab:"other",query:"Animal history"},"game_stat"],
       "Driving stunts":["Open driving stunt",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Driving history":["Open driving record",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Resprays":["Open respray counter",{area:"vehicles",tab:"driving-history"},"driving_stat"],
@@ -4117,6 +4118,21 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
   option(remaining+" remaining",v=>v===false).disabled=!remaining;
   if(unknown)option(unknown+" unknown",v=>typeof v!=="boolean");
   if(state.selectedDomain==="animals" && flag==="Discovered"){
+    const extra=Array.from(body.querySelectorAll(".animal-extra-stats"));
+    if(extra.length){
+      const toggle=document.createElement("button");
+      toggle.className="secondary";
+      toggle.type="button";
+      const update=()=>{toggle.textContent=extra.every(d=>d.open)?"Collapse extra stats":"Expand extra stats";};
+      toggle.onclick=()=>{
+        const open=extra.some(d=>!d.open);
+        for(const d of extra)d.open=open;
+        update();
+      };
+      for(const d of extra)d.addEventListener("toggle",update);
+      update();
+      bar.append(toggle);
+    }
     const states=fields.map(f=>{
       if(f.values.some(v=>v.label==="Discovered" && v.value==="Seen via variant"))return "Via variant";
       const examined=f.values.find(v=>v.label==="Examined");

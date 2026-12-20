@@ -43,28 +43,12 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x56cfd6e2	bankfleecavcia	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
 				0x5b5eeffe	Total	0x02076db6		0x16595a36	holes18	int32			No direct match
 				0x5b5eeffe	Total	0x02076db6		0xfeaaaa45	holes09	int32			No direct match
-				0x5b5eeffe	Total	0x051410db	biggestcaughtid	0x612920b7	fish	u32			No direct match
 				0x5b5eeffe	Total	0x09544ec5		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x0b275ac6		0x00000000		float			No direct match
-				0x5b5eeffe	Total	0x0ef7b377	uniquephotographed	0x3a0eb4fd	animal	u32			No direct match
-				0x5b5eeffe	Total	0x10d74e3f	photographed	0x612920b7	fish	u32			No direct match
-				0x5b5eeffe	Total	0x10d74e3f	photographed	0x6db22e99	discoverable_name_frankenfish_standard	u32			No direct match
-				0x5b5eeffe	Total	0x10d74e3f	photographed	0x857c0438	discoverable_name_alligator_twoheaded	u32			No direct match
-				0x5b5eeffe	Total	0x10d74e3f	photographed	0x9fa41c79	discoverable_name_crab_secrearo	u32			No direct match
-				0x5b5eeffe	Total	0x10d74e3f	photographed	0xa0133787	bird	u32			No direct match
-				0x5b5eeffe	Total	0x10d74e3f	photographed	0xc70bcaab	flyingbird	u32			No direct match
-				0x5b5eeffe	Total	0x10d74e3f	photographed	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x1558568c		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x2223a326	screenheight	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x24fee321	pat	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
-				0x5b5eeffe	Total	0x24fee321	pat	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x2946182e	screenwidth	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x2becc89c	gymmembershipowned	0x00000000		u8			No direct match
-				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x3a0eb4fd	animal	u32			No direct match
-				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x6db22e99	discoverable_name_frankenfish_standard	u32			No direct match
-				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x857c0438	discoverable_name_alligator_twoheaded	u32			No direct match
-				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x9fa41c79	discoverable_name_crab_secrearo	u32			No direct match
-				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x2f267fd9		0x43d760cb	tattoo	int64			No direct match
 				0x5b5eeffe	Total	0x2f267fd9		0x446d2443	clothingitems	int64			No direct match
 				0x5b5eeffe	Total	0x2f267fd9		0x5c8bc9a8	modshop	int64			No direct match
@@ -78,8 +62,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x3a9437fc	fenced	0x5aa3e93d	kentonchartercoins	u32			No direct match
 				0x5b5eeffe	Total	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
-				0x5b5eeffe	Total	0x3bf7aa25	scold	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
-				0x5b5eeffe	Total	0x3bf7aa25	scold	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x487f1411		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x4c54d4c8	lifetimeheatareaduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x4e653980	raceslost	0x00000000		u32			No direct match
@@ -101,12 +83,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x66593d26	found	0xb6c94406		bool			No direct match
 				0x5b5eeffe	Total	0x66d53921	lifetimeheatduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x685d701a	farthestdist	0x3cd8dd9f	stuntjumps	float			No direct match
-				0x5b5eeffe	Total	0x692ff164	totallost	0x612920b7	fish	u32			No direct match
-				0x5b5eeffe	Total	0x6b8c17a2	uniquecaught	0x612920b7	fish	u32			No direct match
-				0x5b5eeffe	Total	0x6bad79f2	feed	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
-				0x5b5eeffe	Total	0x6bad79f2	feed	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x6d8621f6		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x6e19e974		0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0x702d5a0c	lastmissionname	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x73cb6c05		0x6571c282	rhinotank	int32			No direct match
 				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x336165a1	allgangs	int32			No direct match
@@ -117,7 +94,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x7b4b28be	bankmoneymax	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x84362ca7	longestsurvivedfreefallfromejection	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x846c4e99		0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x84bc7e6c	huntingmostsoldanimalspecies	0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0x84c98ecb	owneddestroyed	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0x0fd29421	tool_lure_saltwater_small_001	int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0x145128d1	tool_lure_saltwater_large_001	int32			No direct match
@@ -131,10 +107,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x93df68c5	mostfavoritestation	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x953e94d3	mostheightgained	0x3cd8dd9f	stuntjumps	float			No direct match
 				0x5b5eeffe	Total	0x9752184e	kills	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x6db22e99	discoverable_name_frankenfish_standard	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x857c0438	discoverable_name_alligator_twoheaded	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x9fa41c79	discoverable_name_crab_secrearo	int32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0xd44d8182	discoverable_name_cat_feral	int32			No direct match
 				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x9b521a7c	leastfavoritestation	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xa3a357a4	longestskydive	0x00000000		float			No direct match
@@ -147,8 +119,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xb1deec32	highestjump	0x1dcf1743	mudclubairtime	float			No direct match
 				0x5b5eeffe	Total	0xb1deec32	highestjump	0x4f1f599e	hamletbackyardbmx	float			No direct match
 				0x5b5eeffe	Total	0xb1deec32	highestjump	0x5d16f293	waningsandsmx	float			No direct match
-				0x5b5eeffe	Total	0xb4b91f82	praised	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
-				0x5b5eeffe	Total	0xb4b91f82	praised	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x43d760cb	tattoo	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x446d2443	clothingitems	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x5c8bc9a8	modshop	u32			No direct match
@@ -156,10 +126,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xbaf4b822		0x973f529a	barber	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0xa6c3a1af		u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0xdc73ff17		u32			No direct match
-				0x5b5eeffe	Total	0xbb21d69f	attackedby	0x6db22e99	discoverable_name_frankenfish_standard	int32			No direct match
-				0x5b5eeffe	Total	0xbb21d69f	attackedby	0x857c0438	discoverable_name_alligator_twoheaded	int32			No direct match
-				0x5b5eeffe	Total	0xbb21d69f	attackedby	0x9fa41c79	discoverable_name_crab_secrearo	int32			No direct match
-				0x5b5eeffe	Total	0xbb21d69f	attackedby	0xd44d8182	discoverable_name_cat_feral	int32			No direct match
 				0x5b5eeffe	Total	0xc53cd33b	looted	0x8bd14e4d		int32			No direct match
 				0x5b5eeffe	Total	0xc748608f	ambientdestroyed	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0x001db47a	watercraft	u32			No direct match
@@ -169,7 +135,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xcc1794f6		0x933d5fd7	lawk9policeunit	u32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0xdd245b9c	vehicle	u32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0xf5a638b9	onfoot	u32			No direct match
-				0x5b5eeffe	Total	0xcd0f9ad5		0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0xd00e0ce4		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xd27ac355	dist	0x669041fe		float			No direct match
 				0x5b5eeffe	Total	0xd27ac355	dist	0xdde6d19d		float			No direct match
@@ -186,13 +151,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0xdc68e96e	minorityreport	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0xe5cfc0c8	biggestcaught	0x612920b7	fish	float			No direct match
 				0x5b5eeffe	Total	0xed945a73		0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x3a0eb4fd	animal	int64			No direct match
-				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x6db22e99	discoverable_name_frankenfish_standard	int64			No direct match
-				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x857c0438	discoverable_name_alligator_twoheaded	int64			No direct match
-				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0x9fa41c79	discoverable_name_crab_secrearo	int64			No direct match
-				0x5b5eeffe	Total	0xf11e63c6	huntingcashcollected	0xd44d8182	discoverable_name_cat_feral	int64			No direct match
 				0x5b5eeffe	Total	0xf9493ff6		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0xfc9aa40d		0xda956bab	pool	int32			No direct match
 				0x5b5eeffe	Total	0xfdb62852	specialabilityactivetime	0x00000000		int64			No direct match

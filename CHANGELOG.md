@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Open Animal history for photography, hunting, fishing and five extra animal records. Expand or collapse the extra stats across a category.
+
 - Find finishes by part, colour or wrap in Gun setup. Inspect and edit the five shared weapon-slot cosmetics values separately.
 
 - Review pending changes on one vehicle, jump to the original controls and restore individual settings without clearing the rest of the garage.

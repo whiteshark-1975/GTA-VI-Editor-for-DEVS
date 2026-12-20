@@ -971,6 +971,7 @@ def range_flags(save):
 
 def history_changes(editor,left,right,before,after,issues):
     """Pair typed counters by identity. Only the working copy supplies UI paths."""
+    import animal_history
     import combat_history, consumption_records, driving_records, mission_totals, money_history, shop_records, travel_history, wanted_history, weapon_records
     def weapons(view,raw):
         fields=category_views.StatFields(view)
@@ -1052,8 +1053,11 @@ def history_changes(editor,left,right,before,after,issues):
                     value="Yes" if n else "No"
                 elif v.get("unit")=="ms":
                     value=duration(int(n))
-                elif v.get("mode")=="money_stat" and not v.get("purchaseCount"):
+                elif ((v.get("mode")=="money_stat" and not v.get("purchaseCount"))
+                      or (v.get("animalHistory") and v.get("unit") == "money")):
                     value="$"+format(int(n),",").replace(",",".")
+                elif v.get("animalHistory") and v.get("unit") == "kg":
+                    value=f"{n} kg"
                 elif v.get("mode")=="travel_stat" and v.get("unit")=="m":
                     value=f"{n} m"
                 else:
@@ -1074,6 +1078,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Resprays",lambda view,_:driving_records.respray_rows(view)),
                          ("Driving stunts",lambda view,_:driving_records.stunt_rows(view)),
                          ("Weapon-slot cosmetics",lambda view,_:weapon_records.cosmetic_rows(view)),
+                         ("Animal history",lambda view,_:animal_history.rows(view, include_references=False)),
                          ("Equipment usage",equipment),("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
         try:
             old,missing=index(left,before,reader)
@@ -1096,6 +1101,8 @@ def history_changes(editor,left,right,before,after,issues):
                     change.update(area="vehicles", tab="driving-history")
                 elif group == "Weapon-slot cosmetics":
                     change.update(area="weapons", tab="guns")
+                elif group == "Animal history":
+                    change.update(area="animals", tab="other")
                 yield change
         except (ValueError,TypeError,KeyError,IndexError,OverflowError,OSError,AttributeError,fl.FeatureError):
             issues.append(group+" · named comparison unavailable")

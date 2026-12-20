@@ -1546,3 +1546,13 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .slot-cosmetics input,#fieldList .finish-filter input{width:100%;max-width:none;min-width:0}
 .finish-filter{margin:8px 0}
 .gun-parts .gun-fitting[hidden]{display:none}
+
+.animal-history>p{margin:0 12px 12px;font-size:13px}
+.animal-history-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:10px;padding:0 12px 12px}
+.animal-history-grid section{padding:12px;background:#0d1926;border:1px solid #293d51;border-radius:10px;min-width:0}
+.animal-history-grid strong,.animal-history-grid small{display:block;overflow-wrap:anywhere}
+.animal-history-grid section>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px;margin-top:8px;align-items:end}
+#fieldList .animal-history-grid .record-control{display:grid;min-width:0;gap:4px}
+#fieldList .animal-history-grid .record-control:has(.currency){grid-template-columns:auto minmax(0,1fr)}
+.animal-history-grid label{grid-column:1/-1;display:block;font-size:12px;color:#b9d1e8}
+#fieldList .animal-history-grid input{width:100%;min-width:0;max-width:none}
