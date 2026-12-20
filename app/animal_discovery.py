@@ -139,13 +139,20 @@ def _stat(stats, repeated, target, kind):
     raise fl.FeatureError("protected", "The linked animal and checklist stats contain an unsupported value.")
 
 
+def _has_other_offset(present, variant_only, other, studied, tabs):
+    # Both captures have 241 direct sightings, a counter of 240 and every
+    # standard entry. Further verified Other additions retain that difference.
+    return (not variant_only and len(present) >= 241 and studied == len(present) - 1
+            and tabs == len(present - other) == c.ANIMAL_TABS)
+
+
 def _state(raw):
     menu, other = _catalogs()
     save = fl.Save(raw)
     if any(sum(entry[0] == sec for entry in save.ents) != 1 for sec in (c.SEC, fl.STATS)):
         raise fl.FeatureError("protected", "The compendium and stats sections could not be verified.")
     memory = save.text(c.SEC)
-    present, _ = _evidence(_memory(memory), menu)
+    present, variant_only = _evidence(_memory(memory), menu)
     _animal_columns(memory)
     text = save.text(fl.STATS)
     json.loads(text, object_pairs_hook=_unique_object)
@@ -159,7 +166,8 @@ def _state(raw):
                    for line in checklist.LINES}
     for group in {stats.row(*target)["group"] for target in (STUDIED, TABS, PROGRESS, checklist.OVERALL)}:
         fl.savedit._val_span(text, group, len(stats.groups[group]["value"]))
-    if (studied != len(present) or tabs != len(present - other)
+    counts_agree = (studied, tabs) == (len(present), len(present - other))
+    if (not (counts_agree or _has_other_offset(present, variant_only, other, studied, tabs))
             or abs(progress - fl.pct32(studied, c.FOR_100["animals"])) > .0001
             or abs(overall - checklist.overall_of(percentages)) > .0001):
         raise fl.FeatureError("protected", "Animal discovery counters do not agree with the recorded sightings.")
@@ -170,14 +178,29 @@ def discrepancy(save):
     """Explain blocked discovery without treating unlisted type-1 entries as progress."""
     try:
         _, other = _catalogs()
-        present, _ = sightings(save)
+        present, variant_only = sightings(save)
         stats = fl.Stats(save.text(fl.STATS))
         main, standard = stats.value(*STUDIED), stats.value(*TABS)
-        if (len(present),len(present-other)) != (main,standard):
+        if ((len(present), len(present - other)) != (main, standard)
+                and not _has_other_offset(present, variant_only, other, main, standard)):
             return (f"Discovery paused. {len(present)} menu animals recorded, counter {main}. "
                     f"{len(present-other)} standard animals recorded, counter {standard}.")
     except READ_ERRORS:
         return "Animal records could not be verified."
+    return ""
+
+
+def other_offset_note(save):
+    """Describe the preserved offset only after the full write guard verifies."""
+    try:
+        _, _, missing, studied, _, _ = _state(save.orig)
+        menu, _ = _catalogs()
+    except READ_ERRORS:
+        return ""
+    recorded = len(menu) - len(missing)
+    if recorded == studied + 1:
+        return (f"The save records {recorded} animals and a counter of {studied}. "
+                "Adding Other animals preserves the one-sighting difference.")
     return ""
 
 

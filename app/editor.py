@@ -1860,6 +1860,11 @@ class SaveEditor:
                 import animal_discovery
                 summary += " · " + (animal_discovery.discrepancy(self._save) or
                                     "Discovery paused. Check the animal records and completion values.")
+            elif subnav == "other":
+                import animal_discovery
+                offset_note = animal_discovery.other_offset_note(self._save)
+                if offset_note:
+                    summary += " · " + offset_note
         elif domain == "weapons" and not raw:
             stats = featurelib.Stats(self._save.text(featurelib.STATS))
             studied = stats.value("studied", compendium.C_WEAPONS)

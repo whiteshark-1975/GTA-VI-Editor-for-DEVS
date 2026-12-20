@@ -6,6 +6,10 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+## [Developer Preview 08](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-08) · 2026-12-20
+
+- Animals → Other supports all 14 missing entries on the two verified 241-sighting saves. The counter starts at 240 and advances with new sightings. The existing difference of one is shown before Apply and preserved.
+
 - Edit 96 additional saved values across Stats, Driving history and Fishing. Choose radio favorites by name and follow Compare links back to each field.
 
 - Cheats adds separate Super Jump and shared access controls, visible-row locking and restore, and a Copy sequence action.
@@ -74,6 +78,15 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 - Stats now opens with editable columns for Total, Lucia and Jason. Select a summary card or a group shortcut to jump to the value. Compact view remains available.
 - Added 35 records covering session history, recovery, pickups, looting and other activities. The sample exposes 51 new controls. [Field guide](save-library/sections/stats/field-guide.md#all-stats)
+
+### Windows x64
+Download **Whiteshark-GTA-VI-Editor-Dev-Preview-20261220-08-Windows-x64.zip** under Assets. Extract the entire folder and run **Whiteshark GTA VI Editor.exe**. Keep a backup, export to a separate file and check the result in game. Tested on Windows 11. Windows 10 and console persistence remain unverified.
+
+Thanks to NotHGM for Save Garage, Skiller for hash research and XenonKing for the pre-made outfits.
+
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-08) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+
+Windows ZIP SHA-256 `801075915194eb65074561824dc71c9f7fe312b806e1ce1a00327acf9b62358e`
 
 ## [Developer Preview 07](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07) · 2026-12-19
 

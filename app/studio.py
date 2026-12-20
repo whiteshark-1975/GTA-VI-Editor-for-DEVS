@@ -1044,6 +1044,9 @@ def batch(editor, body, verify, preview=False):
             note = f"Marked examined · {len(examined)}. Species statistics stay unchanged." if examined else "Examined and species statistics stay unchanged."
             effects.append(f"{heading} · {start.value(*main)} → {end.value(*main)} of 255. "
                            f"Standard · {start.value(*standard)} → {end.value(*standard)} of 232. {note}")
+            offset_note = animal_discovery.other_offset_note(featurelib.Save(updated))
+            if offset_note:
+                effects.append(offset_note)
         if preset:
             kinds=[c["path"] for c in changes if c["mode"]=="preset_stunts"]
             if kinds:

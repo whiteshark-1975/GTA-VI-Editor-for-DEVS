@@ -110,3 +110,9 @@ From the repository root, regenerate with `python save-library/tools/regen_catal
 Open Animal history from any Animals category. The panel under Other groups photography, hunting, fishing and non-menu records. The reference save exposes 38 additional editable values including signed 64-bit hunting earnings, fish lost, unique catches and largest catch in kg. These records do not extend the 255 discovery slots. The five additional rows are Frankenfish, Two-Headed Gator, a separate Karkinos record, Tabby and House Cat. The sample has two distinct Karkinos identifiers. Keep their counters separate.
 
 The three saved species references identify most sold, most profitable and largest catch. Their relationship to individual species counters is unverified, so they are read-only here. Zero indicates no recorded species. The unmatched int32 base 933144c4 remains unidentified. See [field addresses](sections/animals/animals-fields.tsv).
+
+## Other sightings with a counter one below the recorded total
+
+Two saves had 241 direct sightings, 232 standard animals, no variant-only sightings, 14 missing Other animals and a stored overall animal counter of 240. The Animal and overall completion percentages agreed with the underlying checklist. The cause of the one-entry difference is unknown.
+
+Preview 08 accepts that specific pattern and subsequent additions with the same offset. Selecting Examined on an absent animal adds it with flag 3. Seen alone uses flag 1. Adding all 14 produces 255 direct records and a saved counter of 254. The standard count stays 232. The editor reports the difference under Other and during review. Mismatches outside this case still require investigation. Checked by export, readback and Undo on copies. Console persistence remains unverified.
