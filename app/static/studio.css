@@ -1529,3 +1529,10 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .stat-drafts>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
 .stat-drafts button{font-size:12px;padding:6px 10px;overflow-wrap:anywhere;white-space:normal;text-align:left;max-width:100%}
 .stat-drafts button:first-child{color:#9df8f2;background:transparent;border-color:transparent}
+
+.garage-review{display:grid;gap:8px;max-width:900px}
+.garage-review>div{display:flex;align-items:center;gap:8px;min-width:0}
+.garage-review button:first-child{display:grid;text-align:left;gap:4px;flex:1;min-width:0;padding:12px;white-space:normal;overflow-wrap:anywhere}
+.garage-review button span{font-variant-numeric:tabular-nums;color:#8deadf}
+.garage-review button .danger-text{color:#ffac98}
+.studio-nav button.has-change{color:#86eed9}

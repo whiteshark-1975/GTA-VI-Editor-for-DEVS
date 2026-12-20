@@ -110,3 +110,9 @@ Wyman classic cars: **never** mark via explore fill (`notes/send-explore-editor`
 
 - `data/vehicles.json` — locations / how-to for the webgame UI
 - Agent vehicle card rules: `AGENT-RULES.md`
+
+## Review one vehicle before applying
+
+Open the vehicle and choose Changes to inspect the pending edits for its record. The panel groups edits by the vehicle's saved identifier, so matching models and similar plates stay separate. Select an entry to jump back to its control, including a folded developer field. Restore replays that field's saved value through its normal control.
+
+The count on the Changes tab is for one vehicle. Apply changes commits the complete workspace draft, including edits elsewhere. The panel reports how many other edits are waiting. Parking assignments still follow the verified same-garage rules.

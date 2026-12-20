@@ -7841,11 +7841,61 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         if(e.key==="Escape"&&find.value){e.preventDefault();find.value="";showMatches();}
       };
       showMatches();
+      const changes=tab("✎","This vehicle");
+      const changeTab=nav.lastElementChild;
+      const changeLabel=changeTab.lastElementChild;
+      const summary=add(changes,"p","muted");
+      const queue=add(changes,"div","garage-review");
+      const byPath=new Map(controls.map(entry=>[entry.el.dataset.garagePath,entry]));
+      function changedFields(){
+        return [...state.pending.values()].filter(d=>d.item.mode==="garage"&&d.item.path.startsWith(c.guid+"/"));
+      }
+      function showCount(){
+        const n=changedFields().length;
+        changeLabel.textContent="Changes · "+n;
+        changeTab.classList.toggle("has-change",n>0);
+      }
+      function showChanges(){
+        const pending=changedFields();
+        const others=state.pending.size-pending.length;
+        summary.textContent=(pending.length?"Select a field to edit it or restore its saved value.":"No pending edits for this vehicle.")+
+          (others?" Apply changes also includes "+others+" other pending "+(others===1?"edit.":"edits."):"");
+        queue.replaceChildren();
+        for(const draft of pending){
+          const entry=byPath.get(draft.item.path);
+          const line=add(queue,"div");
+          const open=add(line,"button","secondary");
+          open.type="button";
+          add(open,"strong","",draft.item.label);
+          if(entry)add(open,"small","muted",entry.area);
+          const display=v=>typeof v==="boolean"?(v?"Yes":"No"):String(v??"")||"Empty";
+          add(open,"span",draft.error?"danger-text":"",draft.error||draft.description||
+            (display(entry?.display||draft.item.value)+" → "+display(draft.value)));
+          if(!entry){open.disabled=true;continue;}
+          open.onclick=()=>reveal(entry);
+          const restore=add(line,"button","secondary","Restore");
+          restore.type="button";
+          restore.setAttribute("aria-label","Restore "+entry.label);
+          restore.onclick=()=>{
+            const el=entry.el;
+            if(el.type==="checkbox")el.checked=!!draft.item.value;
+            else el.value=draft.item.value??"";
+            el.dispatchEvent(new Event("input",{bubbles:true}));
+            showCount();
+            showChanges();
+            (queue.querySelector("button")||changeTab).focus();
+          };
+        }
+      }
+      body.oninput=body.onchange=showCount;
+      changeTab.addEventListener("click",showChanges);
+      showCount();
       // Start with ordinary garage operations. Keep specialist pages last.
       const pages=Array.from(nav.children);
       const service=pages.find(b=>b.textContent.includes("Garage & service"));
       if(service){
         nav.prepend(service);
+        service.after(changeTab);
         service.click();
       }else pages[0]?.click();
       const advanced=pages.find(b=>b.textContent.includes("Saved components")||b.textContent.includes("Developer fields"));
