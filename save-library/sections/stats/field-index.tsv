@@ -1,7 +1,7 @@
 Topic	File	Stat records
 activities	sections/activities/arcade-fields.tsv	260
 activities	sections/activities/drones-fields.tsv	170
-activities	sections/activities/sports-fields.tsv	856
+activities	sections/activities/sports-fields.tsv	857
 animals	sections/animals/animals-fields.tsv	1503
 challenges	sections/challenges/challenges-fields.tsv	9
 challenges	sections/challenges/cheats-fields.tsv	1
@@ -14,8 +14,8 @@ guns	sections/guns/weapons-fields.tsv	2046
 inventory	sections/inventory/equipment-fields.tsv	27
 map	sections/map/region-visits-fields.tsv	52
 money	sections/money/history-fields.tsv	247
-racing	sections/racing/races-fields.tsv	263
-racing	sections/racing/trials-fields.tsv	26
+racing	sections/racing/races-fields.tsv	264
+racing	sections/racing/trials-fields.tsv	29
 ranges	sections/ranges/shooting-fields.tsv	563
 robberies	sections/robberies/robberies-fields.tsv	501
 stats	sections/stats/all-stats-fields.tsv	105
@@ -23,9 +23,9 @@ stats	sections/stats/combat-fields.tsv	695
 stats	sections/stats/shops-venues-fields.tsv	987
 stats	sections/stats/stats-fields.tsv	1533
 stats	sections/stats/travel-fields.tsv	285
-stats	sections/stats/unmatched-fields.tsv	168
+stats	sections/stats/unmatched-fields.tsv	158
 stats	sections/stats/wanted-fields.tsv	258
 story	sections/story/story-recap-fields.tsv	445
-stunts	sections/stunts/stunts-fields.tsv	3370
+stunts	sections/stunts/stunts-fields.tsv	3375
 vehicles	sections/vehicles/driving-fields.tsv	8346
 vehicles	sections/vehicles/vehicles-fields.tsv	347

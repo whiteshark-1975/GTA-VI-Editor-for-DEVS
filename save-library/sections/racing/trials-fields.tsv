@@ -8,10 +8,12 @@ activities/racing-challenges		Gellhorn Raceway	Medal	0x5b5eeffe	Total	0x88b7a27f
 activities/racing-challenges		Gellhorn drag strip	Best time	0x5b5eeffe	Total	0x8a04ad88	besttime	0xac802adf	gellhornracewaydragstrip	int64	ms	trial_time	Control
 activities/racing-challenges		Gellhorn drag strip	Medal	0x5b5eeffe	Total	0x88b7a27f	highestmedal	0xac802adf	gellhornracewaydragstrip	u8		race_medal	Control
 activities/racing-challenges		Hamlet BMX	Best score	0x5b5eeffe	Total	0x28c2ae44	bestscore	0x4f1f599e	hamletbackyardbmx	u32		trial_score	Control
+activities/racing-challenges		Hamlet BMX	Highest jump	0x5b5eeffe	Total	0xb1deec32	highestjump	0x4f1f599e	hamletbackyardbmx	float		game_stat	Control
 activities/racing-challenges		Hamlet BMX	Medal	0x5b5eeffe	Total	0x88b7a27f	highestmedal	0x4f1f599e	hamletbackyardbmx	u8		race_medal	Control
 activities/racing-challenges		Mount Kalaga downhill	Best time	0x5b5eeffe	Total	0x8a04ad88	besttime	0xe656ded1	mountkalagadownhillmtb	int64	ms	trial_time	Control
 activities/racing-challenges		Mount Kalaga downhill	Medal	0x5b5eeffe	Total	0x88b7a27f	highestmedal	0xe656ded1	mountkalagadownhillmtb	u8		race_medal	Control
 activities/racing-challenges		Mud Club air time	Best score	0x5b5eeffe	Total	0x28c2ae44	bestscore	0x1dcf1743	mudclubairtime	u32		trial_score	Control
+activities/racing-challenges		Mud Club air time	Highest jump	0x5b5eeffe	Total	0xb1deec32	highestjump	0x1dcf1743	mudclubairtime	float		game_stat	Control
 activities/racing-challenges		Mud Club air time	Medal	0x5b5eeffe	Total	0x88b7a27f	highestmedal	0x1dcf1743	mudclubairtime	u8		race_medal	Control
 activities/racing-challenges		Mud Club dirt track	Best time	0x5b5eeffe	Total	0x8a04ad88	besttime	0x9caae678	mudclubmxambienttimetrial	int64	ms	trial_time	Control
 activities/racing-challenges		Mud Club dirt track	Medal	0x5b5eeffe	Total	0x88b7a27f	highestmedal	0x9caae678	mudclubmxambienttimetrial	u8		race_medal	Control
@@ -24,4 +26,5 @@ activities/racing-challenges		Mud Club oval	Medal	0x5b5eeffe	Total	0x88b7a27f	hi
 activities/racing-challenges		Mud Club swamp run	Best time	0x5b5eeffe	Total	0x8a04ad88	besttime	0x51fbd5e3	mudclubswamprun	int64	ms	trial_time	Control
 activities/racing-challenges		Mud Club swamp run	Medal	0x5b5eeffe	Total	0x88b7a27f	highestmedal	0x51fbd5e3	mudclubswamprun	u8		race_medal	Control
 activities/racing-challenges		Waning Sands motocross	Best score	0x5b5eeffe	Total	0x28c2ae44	bestscore	0x5d16f293	waningsandsmx	u32		trial_score	Control
+activities/racing-challenges		Waning Sands motocross	Highest jump	0x5b5eeffe	Total	0xb1deec32	highestjump	0x5d16f293	waningsandsmx	float		game_stat	Control
 activities/racing-challenges		Waning Sands motocross	Medal	0x5b5eeffe	Total	0x88b7a27f	highestmedal	0x5d16f293	waningsandsmx	u8		race_medal	Control

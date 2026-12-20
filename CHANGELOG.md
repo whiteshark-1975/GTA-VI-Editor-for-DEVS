@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Activities adds three jump heights in Race Challenges, total race losses, the gym membership count and five editable personal records in Stunts.
+
 - Collections now has Messages in Bottles with six editable flags, an independent count and a photographed six-stop route. Open a single location or see the whole route on the map.
 
 - Equipment now compares saved and selected items with the stored count. Match stored count stages the total across all 12 items before Apply changes.

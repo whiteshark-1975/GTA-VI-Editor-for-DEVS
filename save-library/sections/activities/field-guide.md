@@ -45,7 +45,7 @@ The script holds puzzle position, heading, bitsets and randomisation, twin-stick
 
 ## Sports
 
-[Sports fields](sports-fields.tsv) contains 856 stats. Filter by Group or Record.
+[Sports fields](sports-fields.tsv) contains 857 stats. Filter by Group or Record.
 
 | Activity | Fields | Breakdown |
 |---|---:|---|
@@ -53,7 +53,7 @@ The script holds puzzle position, heading, bitsets and randomisation, twin-stick
 | Pool | 35 | Seven opponent flags and seven win counts, 17 table flags, four overall counters |
 | Mini golf | 97 | Two courses with 48 fields each and one shared course counter |
 | Golf challenges | 177 | Three courses with five course fields and 18 sets of three hole fields each |
-| Gyms | 153 | 9 visit flags, 57 personal bests, 18 equipment counts, 57 exercise times, 6 overall times and 6 workout counters |
+| Gyms | 154 | 1 stored membership count, 9 visit flags, 57 personal bests, 18 equipment counts, 57 exercise times, 6 overall times and 6 workout counters |
 | Sports gear | 168 | 24 performance stats for each of seven equipment types |
 
 Basketball uses boolean per-hoop flags and u32 area counters under the same base names. Use the qualifier and type together. Count the flags for a comparison only when every required flag is available. The Pool opponent, win count and physical table are separate records. Table `0xc99909b7` still lacks a verified venue.

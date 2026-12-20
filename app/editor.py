@@ -2386,7 +2386,7 @@ class SaveEditor:
             if field["unit"]=="percent" and not 0 <= new_value <= 100:
                 raise EditorError("out_of_range","Accuracy must be between 0 and 100.")
             if (mode in ("driving_stat","weapon_stat") or field.get("challengeGolf") or field.get("cabinetGroup")
-                    or field.get("animalHistory")) and field["type"]=="number" and not 0<=new_value<=3.4028234663852886e38:
+                    or field.get("animalHistory") or field.get("activityPerformance")) and field["type"]=="number" and not 0<=new_value<=3.4028234663852886e38:
                 raise EditorError("out_of_range","Enter a nonnegative distance within the saved float range.")
             if field["type"]=="number" and float(format(new_value,".6f"))!=new_value:
                 raise EditorError("bad_value","Use up to six decimal places.")

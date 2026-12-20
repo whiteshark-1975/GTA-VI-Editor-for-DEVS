@@ -444,6 +444,7 @@ activities/sports	Gyms	Exercising	Jason	0x25350e5c	Jason	0x51871bc9	totaltime	0x
 activities/sports	Gyms	Exercising	Lucia	0xb3634b85	Lucia	0x51871bc9	totaltime	0xb9225c23	exercising	int64	ms	game_stat	Control
 activities/sports	Gyms	Exercising	Total	0x5b5eeffe	Total	0x51871bc9	totaltime	0xb9225c23	exercising	int64	ms	game_stat	Control
 activities/sports	Gyms	Grand Majestic Gym (Majestic Hotel)	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0x133da692	grandmajestic	bool		direct	Control
+activities/sports	Gyms	Gym memberships purchased	Total	0x5b5eeffe	Total	0x2becc89c	gymmembershipowned	0x00000000		u8		game_stat	Control
 activities/sports	Gyms	Hip thrust	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xfc2a0b6f	hipthrust	u32		game_stat	Control
 activities/sports	Gyms	Hip thrust	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xfc2a0b6f	hipthrust	u32		game_stat	Control
 activities/sports	Gyms	Hip thrust	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xfc2a0b6f	hipthrust	int64	ms	game_stat	Control

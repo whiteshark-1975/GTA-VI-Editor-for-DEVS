@@ -4558,7 +4558,11 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   if(equipmentTable)table.classList.add(equipmentItems?"equipment-items":"equipment-totals");
   const heading=state.selectedSubnav==="racing-challenges"?trialHeading:label=>label;
   const trials=state.selectedSubnav==="racing-challenges" && columns.includes("Medal");
-  if(trials)table.className+=" trial-results";
+  if(trials){
+    table.className+=" trial-results";
+    const i=columns.indexOf("Highest jump");
+    if(i>0)columns.splice(i,1);
+  }
   if (stunts || (state.selectedSubnav==="shooting-ranges" && fields.some(r=>r.difficulty)) ||
       (state.selectedDomain==="weapons" && columns.length>=8)) table.className += " stacked-stats";
   else if (["sports","top-fun-drones"].includes(state.selectedSubnav) ||
@@ -4811,6 +4815,18 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       };
       row.addEventListener("change",sync);
       sync();
+    }
+    if(trials){
+      const height=field.values.find(v=>v.label==="Highest jump");
+      if(height){
+        const c=renderRecordControl(height,recordName);
+        c.control.classList.add("trial-height");
+        const title=document.createElement("small");
+        title.textContent="Highest jump"+(height.unit==="m"?" (m)":" · saved value");
+        c.control.prepend(title);
+        label.append(c.control);
+        if(c.input)controls.push(c);
+      }
     }
     if(field.collectionTime)collectionClock(label,field);
     if (field.worldRecord) {
@@ -5088,6 +5104,32 @@ function renderStuntTotals(list, totals) {
     }
     list.append(nav);
   }
+  const records=totals.filter(t=>t.counter?.activityPerformance && t.historyOnly);
+  if(records.length){
+    const panel=document.createElement("section");
+    panel.className="race-history stunt-records";
+    const title=document.createElement("strong");
+    title.textContent=state.selectedTertiary==="base"?"Skydive & freefall records":"Jump records";
+    panel.append(title);
+    for(const t of records){
+      const field=t.counter;
+      const label=document.createElement("label");
+      label.textContent=t.label+(field.unit==="m"?" (m)":"");
+      const input=inputFor(field);
+      input.setAttribute("aria-label",t.label);
+      label.append(input);
+      bindPendingInput(input,field);
+      panel.append(label);
+    }
+    const note=document.createElement("small");
+    note.textContent="Personal records are separate from individual jumps. Values without units use the original save scale.";
+    panel.append(note);
+    list.append(panel);
+    totals=totals.filter(t=>!records.includes(t));
+  }
+  const county=totals.filter(t=>t.scope==="County");
+  const overall=totals.filter(t=>t.scope==="All stunts");
+  totals=totals.filter(t=>!t.scope || t.scope==="Group");
   const panel = document.createElement("details");
   panel.className = "stunt-totals";
   const title = document.createElement("summary");
@@ -5106,10 +5148,11 @@ function renderStuntTotals(list, totals) {
   const hint = document.createElement("p");
   hint.textContent = "All saved records in this group count, including filtered rows. Individual edits leave group, county and overall counters unchanged.";
   const grid = document.createElement("div");
+  const fillable = [];
   for (const t of totals) {
     const box = document.createElement("label");
     const actual = document.createElement("span");
-    actual.textContent = t.label + " · " + (t.actual == null ? "Unknown" : t.actual + " in save");
+    actual.textContent = t.historyOnly && t.actual == null ? t.label : t.label + " · " + (t.actual == null ? "Unknown" : t.actual + " in save");
     if (t.actual != null) actual.className = "readonly-value good";
     box.append(actual);
     if (t.counter) {
@@ -5117,12 +5160,107 @@ function renderStuntTotals(list, totals) {
       const input = inputFor(t.counter);
       input.setAttribute("aria-label",t.counter.label);
       bindPendingInput(input,t.counter);
-      box.append("Counter ",input);
-      if (mismatches.includes(t)) box.className = "differs";
+      box.append(input);
+      if (mismatches.includes(t)) {
+        box.className = "differs";
+        fillable.push({input, t});
+      }
     } else box.append("No counter in save");
     grid.append(box);
   }
-  panel.append(title, hint, grid);
+  panel.append(title, hint);
+  const pending=document.createElement("p");
+  pending.className="stunt-pending-note";
+  pending.setAttribute("role","status");
+  updateStuntPendingNote(pending);
+  panel.append(pending);
+  if (fillable.length) {
+    const fill=document.createElement("button");
+    fill.type="button";
+    fill.className="par-action";
+    fill.textContent="Auto-set from saved records";
+    const info=document.createElement("p");
+    info.setAttribute("role","status");
+    info.textContent="Uses applied results across this group. Keeps pending edits, attempts and failures.";
+    fill.onclick=()=>{
+      let count=0;
+      for (const {input,t} of fillable) {
+        if(input.disabled || state.pending.has(pendingKey(t.counter))) continue;
+        input.value=t.actual;
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+        count++;
+      }
+      info.textContent=count ? "Staged "+count+" from saved results. Review before applying." : "Pending edits kept.";
+    };
+    panel.append(fill,info);
+  }
+  panel.append(grid);
+  list.append(panel);
+  if(county.length) renderStuntBreakdown(list,county,true);
+  if(overall.length) renderStuntBreakdown(list,overall,false);
+}
+
+function renderStuntBreakdown(list,items,byCounty) {
+  const panel=document.createElement("details");
+  panel.className="stunt-breakdown";
+  const add=(parent,tag,text)=>{
+    const el=document.createElement(tag);
+    el.textContent=text;
+    parent.append(el);
+    return el;
+  };
+  const title=byCounty?"County counters":"All stunts";
+  add(panel,"summary",title);
+  panel.open=items.some(t=>t.counter && state.pending.has(pendingKey(t.counter)));
+  add(panel,"p",byCounty
+    ?"County edits leave group and overall totals unchanged. Values above the location count can still be saved."
+    :"Shared across all four groups. Unique completions also appears in Stats → Completion.");
+  const bind=(parent,t)=>{
+    if(!t?.counter) { add(parent,"span","—"); return; }
+    const field=t.counter;
+    if(byCounty)field.countyCapacity=t.capacity;
+    field.sectionName=byCounty?$("#carCategories [aria-pressed=true]")?.textContent+" · Counties":title;
+    const input=inputFor(field);
+    input.setAttribute("aria-label",(byCounty?t.countyName:title)+" · "+field.label);
+    parent.append(input);
+    bindPendingInput(input,field);
+    return input;
+  };
+  if(!byCounty){
+    const grid=add(panel,"div","");
+    grid.className="stunt-shared";
+    for(const t of items) {
+      const label=add(grid,"label","");
+      add(label,"span",t.label);
+      bind(label,t);
+    }
+  }else{
+    const table=add(panel,"table","");
+    table.setAttribute("aria-label","Saved county counters");
+    const header=add(add(table,"thead",""),"tr","");
+    const metrics=[...new Set(items.map(t=>t.metric))];
+    for(const name of ["County",...metrics]) add(header,"th",name).scope="col";
+    const body=add(table,"tbody","");
+    for(const name of new Set(items.map(t=>t.countyName))){
+      const cells=items.filter(t=>t.countyName===name);
+      const row=add(body,"tr","");
+      const heading=add(row,"th",name);
+      heading.scope="row";
+      add(heading,"small",cells[0].capacity+" locations");
+      for(const metric of metrics){
+        const cell=add(row,"td","");
+        const input=bind(cell,cells.find(t=>t.metric===metric));
+        if(!input)continue;
+        const hint=add(cell,"small","");
+        const check=()=>{
+          hint.textContent=/^\d+$/.test(input.value)&&BigInt(input.value)<=32767n&&BigInt(input.value)>BigInt(cells[0].capacity)
+            ?"Above "+cells[0].capacity+" · Saves as entered":"";
+        };
+        input.addEventListener("input",check);
+        check();
+      }
+    }
+  }
   list.append(panel);
 }
 
@@ -5925,7 +6063,22 @@ function updateStuntPreview(el) {
   el.textContent = edits ? " · Completed in working copy "+saved+" → Pending "+(BigInt(saved)+BigInt(delta)) : "";
 }
 
+function updateStuntPendingNote(note){
+  const locations=new Set();
+  for(const {item} of state.pending.values()){
+    const loc=item.stuntLocation;
+    if(loc && loc.choice===state.selectedTertiary)locations.add(loc.id);
+  }
+  note.hidden=!locations.size;
+  const text=locations.size
+    ? locations.size+" "+(locations.size===1?"location has":"locations have")+" pending changes in this group. Apply first to include pending results, par times and challenges in Auto-set."
+    : "";
+  if(note.textContent!==text)note.textContent=text;
+}
+
 function refreshStuntNotice() {
+  const note=$(".stunt-pending-note");
+  if(note)updateStuntPendingNote(note);
   const preview=$(".stunt-totals [data-completed]");
   if(preview?.dataset?.completed!=null)updateStuntPreview(preview);
   const notice=$("#stuntOutside");

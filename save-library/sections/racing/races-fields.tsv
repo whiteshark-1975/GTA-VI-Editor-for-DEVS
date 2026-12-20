@@ -47,6 +47,7 @@ activities/racing		Hit 'n' Run VC	Unique races won	0x5b5eeffe	Total	0xd70bb3fc	u
 activities/racing		Racing history	Races won · Muscle	0x5b5eeffe	Total	0x2984a514	raceswon	0xba36579a	muscle	u32		game_stat	Control
 activities/racing		Racing history	Races won · Sports	0x5b5eeffe	Total	0x2984a514	raceswon	0x351391b1	sports	u32		game_stat	Control
 activities/racing		Racing history	Races won · Super	0x5b5eeffe	Total	0x2984a514	raceswon	0x9c5ee034	super	u32		game_stat	Control
+activities/racing		Racing history	Total races lost	0x5b5eeffe	Total	0x4e653980	raceslost	0x00000000		u32		game_stat	Control
 activities/racing		Racing history	Unique races completed	0x5b5eeffe	Total	0x2dba991c	uniqueracescompleted	0x00000000		u32		game_stat	Control
 activities/racing		Thrillbilly Mud Club	Cash won	0x5b5eeffe	Total	0x647a7788	cashwon	0xf45d9cda	thrillbillymudclubgroup	u32	money	direct	Control
 activities/racing		Thrillbilly Mud Club	First place reached	0x5b5eeffe	Total	0x1235c045	firstplacereached	0xf45d9cda	thrillbillymudclubgroup	u32		direct	Control

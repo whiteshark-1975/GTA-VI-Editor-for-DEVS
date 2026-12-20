@@ -98,3 +98,9 @@ For an empty best result, Auto-set values stages the displayed example through t
 Four independent unsigned 32-bit Total counters are available above both Racing views when each address is unique and present. The unqualified uniqueracescompleted field has no proven denominator. The three raceswon qualifiers are super, sports and muscle. They are separate counters, never additional race events. The sample values in display order were 4, 0, 2 and 1. Do not equate any of these with the 40 venue slots, 41 individual race records or 13 Race Challenges.
 
 A manual change uses the exact owner, base, qualifier, storage and previous value. Compare opens the matching input. Editing it leaves the venue results, individual times, checklist credit and rewards unchanged.
+
+## Race height, losses and gym membership totals
+
+Race Challenges includes separate Highest jump values for Mud Club Airtime, Hamlet Backyard BMX and Waning Sands MX. These are stored floats, independent of the best score and medal. Racing history includes Total races lost, a shared unsigned counter. It does not replace losses by venue.
+
+Sports → Gyms → Gym activity includes Gym memberships purchased. Editing this stored byte does not add a membership document. An Add membership operation already updates the count. Apply those edits in separate steps. See also the five [stunt personal records](sections/stunts/field-guide.md).

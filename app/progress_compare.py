@@ -337,9 +337,23 @@ def location_counters(save, gang_targets=None):
         return ("Yes" if value else "No") if kind=="bool" else str(value)
     for kind,(label,_) in menu_counts.STUNTS.items():
         q=menu_counts.STUNT_KEYS[kind]
-        for base,name,dtype in (("numfound","Discovered","int32"),("uniquestuntscompleted","Completed","int16"),
-                                ("stuntscompleted","Total runs","u32")):
-            yield ("Stunt counters",q,base),label+" · "+name,checked(base,q,"story000",dtype)
+        for name,base,dtype in menu_counts.STUNT_ALL:
+            title="Completed" if base=="uniquestuntscompleted" else name
+            yield ("Stunt counters",q,base,kind),label+" · "+title,checked(base,q,"story000",dtype)
+        if kind=="jumps":
+            base="stuntjumpchallengescompleted"
+            yield ("Stunt counters",q,base,kind),label+" · Challenges",checked(base,q,"story000","int16")
+        if q in menu_counts.savedit.STUNT_COUNTIES:
+            prefix,counties=menu_counts.savedit.STUNT_COUNTIES[q]
+            for county,cap in counties.items():
+                qualifier=prefix+county+"countylocations"
+                for base,title in (("uniquestuntscompleted","Completed"),("stuntjumpchallengescompleted","Challenges")):
+                    if kind!="jumps" and title=="Challenges":
+                        continue
+                    place=menu_counts.STUNT_COUNTY_NAMES[county]
+                    yield ("Stunt counters",qualifier,base,kind,cap),label+" · "+place+" · "+title,checked(base,qualifier,"story000","int16")
+    for name,base,dtype in menu_counts.STUNT_ALL:
+        yield ("Stunt counters","totalstunts",base,"jumps"),"All stunts · "+name,checked(base,"totalstunts","story000",dtype)
     labels=gang_fields.HEADER_LABELS
     group_names={k:name for k,_,name,_ in gangs.GANGS}
     if gang_targets is not None:
@@ -573,6 +587,9 @@ def trial_results(save):
             else:
                 result=str(value)
         yield ("Race challenges",key,base),name+" · "+label,result
+        if key in category_views.TRIAL_HIGHEST_JUMPS:
+            jump = category_views.activity_float_value(stats, repeated, "highestjump", q)
+            yield ("Race challenges", key, "highestjump"), name + " · Highest jump", str(jump) if jump is not None else UNVERIFIED
 
 
 def story_progress(save):
@@ -1021,6 +1038,14 @@ def history_changes(editor,left,right,before,after,issues):
         for row in money_history.rows(view):
             yield dict(row, values=[field for field in row["values"] if not field.get("readOnly")])
 
+    def stunt_performance(view,raw):
+        fields = category_views.StatFields(view)
+        duplicates = category_views.duplicate_stat_keys(fields.stats)
+        for choice in category_views.STUNT_PERFORMANCE:
+            for field in category_views.stunt_performance(fields, duplicates, choice):
+                label = menu_counts.STUNTS[choice][0] if choice == "jumps" else "All stunts"
+                yield dict(label=label, values=[field])
+
     def equipment(view,raw):
         for row in category_views.equipment_rows(view)+category_views.equipment_usage_rows(view):
             for value in row["values"]:
@@ -1059,7 +1084,7 @@ def history_changes(editor,left,right,before,after,issues):
                     value="$"+format(int(n),",").replace(",",".")
                 elif v.get("animalHistory") and v.get("unit") == "kg":
                     value=f"{n} kg"
-                elif v.get("mode")=="travel_stat" and v.get("unit")=="m":
+                elif (v.get("mode") == "travel_stat" or v.get("activityPerformance")) and v.get("unit") == "m":
                     value=f"{n} m"
                 else:
                     value=str(n)+("%" if v.get("unit")=="percent" else "")
@@ -1080,6 +1105,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Driving stunts",lambda view,_:driving_records.stunt_rows(view)),
                          ("Weapon-slot cosmetics",lambda view,_:weapon_records.cosmetic_rows(view)),
                          ("Animal history",lambda view,_:animal_history.rows(view, include_references=False)),
+                         ("Stunt performance",stunt_performance),
                          ("Messages in Bottles",lambda view,_:bottle_records.comparison_rows(view)),
                          ("Equipment usage",equipment),("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
         try:
@@ -1107,6 +1133,8 @@ def history_changes(editor,left,right,before,after,issues):
                     change.update(area="animals", tab="other")
                 elif group == "Messages in Bottles":
                     change.update(area="collections", tab=bottle_records.TAB)
+                elif group == "Stunt performance":
+                    change.update(area="activities", tab="stunts", choice="jumps" if key[1] else "base")
                 yield change
         except (ValueError,TypeError,KeyError,IndexError,OverflowError,OSError,AttributeError,fl.FeatureError):
             issues.append(group+" · named comparison unavailable")
@@ -1197,7 +1225,7 @@ def compare(editor,before,after):
                 access=progress_fields.arcade_access_fields(right)
             if read is drone_fees:
                 fees=progress_fields.drone_fee_fields(right)
-            if read in (trial_results,shooting,racing,drones,completion_counters,sports_and_games,gym_visits):
+            if read in (trial_results,shooting,racing,drones,completion_counters,sports_and_games,gym_visits,location_counters):
                 # Resolve click targets only against the working copy's own stat table.
                 view=copy.copy(editor)
                 view._save=right
@@ -1269,6 +1297,8 @@ def compare(editor,before,after):
                     if read is trial_results:
                         field=trial_fields.get("",key[2],key[1])
                         change.update(target=field["path"],control=key[2])
+                        if key[2] == "highestjump":
+                            change.update(area="activities", tab="racing-challenges", control="game_stat")
                     if read is shooting and key[0] in ("Range medal counters","Range access counters"):
                         _,base,q,owner=key
                         field=range_targets.get((fl.h(base),fl.h(q) if q else 0,fl.h(owner)))
@@ -1286,6 +1316,10 @@ def compare(editor,before,after):
                     if key[0] in ("Gang counters", "Gang partner counters") and key[1:] in gang_targets:
                         tab, target = gang_targets[key[1:]]
                         change.update(tab=tab, target=target)
+                    if key[0]=="Stunt counters":
+                        change.update(choice=key[3],target=trial_fields.get("",key[2],key[1])["path"])
+                        if len(key)==5:
+                            change["countyCapacity"]=key[4]
                     if key[0]=="Loot slots":
                         _,tab,owner,slot=key
                         ident=fl.hexid(owner)

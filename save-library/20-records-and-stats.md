@@ -57,9 +57,9 @@ Resolve rows by matching joaat(base)/joaat(qual) via `savedit.stat_rows`. Prefer
 
 | Evidence | Addresses | Meaning |
 | --- | ---: | --- |
-| Control | 23,384 | A corresponding control was found while reading the sample. This includes grouped operations. |
+| Control | 23,394 | A corresponding control was found while reading the sample. This includes grouped operations. |
 | Linked control | 26 | A character operation maintains the related stat. |
 | Read only | 182 | The editor presents a saved fact without an independent write. |
-| No direct match | 168 | See [unmatched fields](sections/stats/unmatched-fields.tsv) for remaining identities. Verify the owner and qualifier against gameplay before assigning a name. |
+| No direct match | 158 | See [unmatched fields](sections/stats/unmatched-fields.tsv) for remaining identities. Verify the owner and qualifier against gameplay before assigning a name. |
 
 This inventory covers one save's STAT section. It does not measure other script sections or prove console persistence. The 61 cheat switches, for instance, live outside this table. See [Challenges and Cheats](23-challenges-cheats.md).

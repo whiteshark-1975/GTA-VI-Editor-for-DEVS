@@ -940,6 +940,12 @@ def batch(editor, body, verify, preview=False):
     repeated_paths = {path for path, count in stats_paths.items() if count > 1}
     if repeated_paths and any(field["path"] in repeated_paths for field in category_views.race_history(editor)):
         raise EditorError("bad_request", "Choose one edit for each saved racing counter.")
+    if any(change.get("mode") == "gym_membership" for change in changes):
+        fields = category_views.StatFields(editor)
+        counter = category_views.gym_membership_counter(fields, category_views.duplicate_stat_keys(fields.stats))
+        if counter and any(change.get("section") == "0635cbd9" and change["path"] == counter["path"]
+                           for change in changes):
+            raise EditorError("bad_request", "Apply the stored gym counter separately from adding a membership.")
     range_counters.check_batch(editor, changes, EditorError)
     weapon_discovery.check_batch(editor, changes, EditorError)
     studied_fields.check_batch(editor, changes, EditorError)

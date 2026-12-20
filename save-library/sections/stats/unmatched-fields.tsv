@@ -48,7 +48,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x1558568c		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x2223a326	screenheight	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x2946182e	screenwidth	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x2becc89c	gymmembershipowned	0x00000000		u8			No direct match
 				0x5b5eeffe	Total	0x2f267fd9		0x43d760cb	tattoo	int64			No direct match
 				0x5b5eeffe	Total	0x2f267fd9		0x446d2443	clothingitems	int64			No direct match
 				0x5b5eeffe	Total	0x2f267fd9		0x5c8bc9a8	modshop	int64			No direct match
@@ -64,7 +63,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32			No direct match
 				0x5b5eeffe	Total	0x487f1411		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x4c54d4c8	lifetimeheatareaduration	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x4e653980	raceslost	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0x151fa137	cardio	int32			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0xba36579a	muscle	int32			No direct match
 				0x5b5eeffe	Total	0x583ca5b2		0x00000000		int32			No direct match
@@ -73,9 +71,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x5e5558db	timeinwater	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x61dddef7		0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x63090322	longestsurvivedfreefall	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x66d53921	lifetimeheatduration	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x685d701a	farthestdist	0x3cd8dd9f	stuntjumps	float			No direct match
 				0x5b5eeffe	Total	0x6d8621f6		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x702d5a0c	lastmissionname	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x73cb6c05		0x6571c282	rhinotank	int32			No direct match
@@ -85,7 +81,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x7afe7032	studied	0x0c2adc23		int32			No direct match
 				0x5b5eeffe	Total	0x7afe7032	studied	0x8b30431d		int32			No direct match
 				0x5b5eeffe	Total	0x7b4b28be	bankmoneymax	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x84362ca7	longestsurvivedfreefallfromejection	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0x846c4e99		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x84c98ecb	owneddestroyed	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x8c2fc9fc		0x0fd29421	tool_lure_saltwater_small_001	int32			No direct match
@@ -98,20 +93,15 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x933144c4		0x4a7f0e41	human	int32			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x6ffa9dd3	enemy	int32			No direct match
 				0x5b5eeffe	Total	0x93df68c5	mostfavoritestation	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x953e94d3	mostheightgained	0x3cd8dd9f	stuntjumps	float			No direct match
 				0x5b5eeffe	Total	0x9752184e	kills	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x9b521a7c	leastfavoritestation	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xa3a357a4	longestskydive	0x00000000		float			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0x4b7a3f97	vehdb	int64			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0xf16fb009	passvehdb	int64			No direct match
 				0x5b5eeffe	Total	0xab0e57f4		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0xb081d810		0x04044647	tank	int32			No direct match
 				0x5b5eeffe	Total	0xb081d810		0x80b814c4	copveh	int32			No direct match
 				0x5b5eeffe	Total	0xb081d810		0xdbe8d256	total	int32			No direct match
-				0x5b5eeffe	Total	0xb1deec32	highestjump	0x1dcf1743	mudclubairtime	float			No direct match
-				0x5b5eeffe	Total	0xb1deec32	highestjump	0x4f1f599e	hamletbackyardbmx	float			No direct match
-				0x5b5eeffe	Total	0xb1deec32	highestjump	0x5d16f293	waningsandsmx	float			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x43d760cb	tattoo	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x446d2443	clothingitems	u32			No direct match
 				0x5b5eeffe	Total	0xbaf4b822		0x5c8bc9a8	modshop	u32			No direct match

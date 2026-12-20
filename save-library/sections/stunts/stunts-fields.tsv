@@ -204,6 +204,9 @@ activities/stunts/base	Group counters	BASE Jumps	Completed	0x5b5eeffe	Total	0x44
 activities/stunts/base	Group counters	BASE Jumps	Discovered	0x5b5eeffe	Total	0x725ce4e1	numfound	0x28d2173e	basejumps	int32	count	direct	Control
 activities/stunts/base	Group counters	BASE Jumps	Failures	0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0x28d2173e	basejumps	u32	count	direct	Control
 activities/stunts/base	Group counters	BASE Jumps	Par times completed	0x5b5eeffe	Total	0xca453a52	partimescompleted	0x28d2173e	basejumps	u32	count	direct	Control
+activities/stunts/base	Personal records	All stunts	Longest skydive	0x5b5eeffe	Total	0xa3a357a4	longestskydive	0x00000000		float		game_stat	Control
+activities/stunts/base	Personal records	All stunts	Longest survived freefall	0x5b5eeffe	Total	0x63090322	longestsurvivedfreefall	0x00000000		float		game_stat	Control
+activities/stunts/base	Personal records	All stunts	Longest survived freefall from ejection	0x5b5eeffe	Total	0x84362ca7	longestsurvivedfreefallfromejection	0x00000000		float		game_stat	Control
 activities/stunts/base | stats/all-stats	Group counters	BASE Jumps | Base jumps	Total runs | Total	0x5b5eeffe	Total	0x278c5cfb	stuntscompleted	0x28d2173e	basejumps	u32	count	direct	Control
 activities/stunts/bridges		Under the bridge 1	Discovered	0x5b5eeffe	Total	0x66593d26	found	0x020b4d28		bool		direct	Control
 activities/stunts/bridges		Under the bridge 1	Farthest distance	0x5b5eeffe	Total	0x685d701a	farthestdist	0x020b4d28		float	m	direct	Control
@@ -3076,6 +3079,8 @@ activities/stunts/jumps	Group counters	Stunt Jumps	Completed	0x5b5eeffe	Total	0x
 activities/stunts/jumps	Group counters	Stunt Jumps	Discovered	0x5b5eeffe	Total	0x725ce4e1	numfound	0x3cd8dd9f	stuntjumps	int32	count	direct	Control
 activities/stunts/jumps	Group counters	Stunt Jumps	Failures	0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0x3cd8dd9f	stuntjumps	u32	count	direct	Control
 activities/stunts/jumps	Group counters	Stunt Jumps	Par times completed	0x5b5eeffe	Total	0xca453a52	partimescompleted	0x3cd8dd9f	stuntjumps	u32	count	direct	Control
+activities/stunts/jumps	Personal records	Stunt Jumps	Farthest distance	0x5b5eeffe	Total	0x685d701a	farthestdist	0x3cd8dd9f	stuntjumps	float	m	game_stat	Control
+activities/stunts/jumps	Personal records	Stunt Jumps	Most height gained	0x5b5eeffe	Total	0x953e94d3	mostheightgained	0x3cd8dd9f	stuntjumps	float	m	game_stat	Control
 activities/stunts/jumps | activities/stunts/bridges | activities/stunts/knife | activities/stunts/base	All stunts counters	All stunts	Attempts	0x5b5eeffe	Total	0xbc49b00d	stuntsattempted	0x0a1a8fe7	totalstunts	u32	count	direct	Control
 activities/stunts/jumps | activities/stunts/bridges | activities/stunts/knife | activities/stunts/base	All stunts counters	All stunts	Discovered	0x5b5eeffe	Total	0x725ce4e1	numfound	0x0a1a8fe7	totalstunts	int32	count	direct	Control
 activities/stunts/jumps | activities/stunts/bridges | activities/stunts/knife | activities/stunts/base	All stunts counters	All stunts	Failures	0x5b5eeffe	Total	0x656f82ea	stuntsfailed	0x0a1a8fe7	totalstunts	u32	count	direct	Control

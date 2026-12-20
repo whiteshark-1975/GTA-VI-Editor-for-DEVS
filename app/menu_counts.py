@@ -11,6 +11,7 @@ import gangs
 import robbery_fields
 import range_access
 import range_counters
+import savedit
 
 
 def medal_totals(save,tab):
@@ -87,6 +88,20 @@ STUNTS = {
 STUNT_KEYS = {"jumps":"stuntjumps", "base":"basejumps", "bridges":"underthebridge", "knife":"knifeflights"}
 
 
+STUNT_COUNTY_NAMES = {
+    "vicedale": "Vice-Dale County", "mariana": "Mariana County", "leonard": "Leonard County",
+    "lummox": "Lummox County", "kelly": "Kelly County",
+}
+STUNT_ALL = (
+    ("Discovered", "numfound", "int32"),
+    ("Unique completions", "uniquestuntscompleted", "int16"),
+    ("Total runs", "stuntscompleted", "u32"),
+    ("Attempts", "stuntsattempted", "u32"),
+    ("Failures", "stuntsfailed", "u32"),
+    ("Par times completed", "partimescompleted", "u32"),
+)
+
+
 def stunt_summary(choice, rows):
     fields = [("Discovered", "Discovered"), ("Completed", STUNTS[choice][1])]
     if choice == "jumps":
@@ -105,18 +120,83 @@ def stunt_summary(choice, rows):
 def stunt_totals(editor, choice, rows):
     """Compare all records in this category before applying search or pagination."""
     qualifier = STUNT_KEYS[choice]
-    get = cv.StatFields(editor).get
+    fields = cv.StatFields(editor)
+    stats = fields.stats
+    unique = sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1
+    duplicates = cv.duplicate_stat_keys(stats) if unique else set()
     result = []
-    for label, key, source in (
-        ("Discovered", "numfound", "Discovered"),
-        ("Completed", "uniquestuntscompleted", STUNTS[choice][1]),
-        ("Total runs", "stuntscompleted", "Times completed"),
+
+    def counter(label, base, q, storage):
+        if not unique or not range_access.unique(stats, duplicates, base, q, featurelib.STORY, storage):
+            return None
+        saved = stats.value(base, q)
+        if type(saved) is not int or not 0 <= saved <= savedit.TYPE_RANGE[storage][1]:
+            return None
+        return dict(fields.get(label + " counter", base, q), gameType=storage)
+
+    for label, key, storage, source in (
+        ("Discovered", "numfound", "int32", "Discovered"),
+        ("Completed", "uniquestuntscompleted", "int16", STUNTS[choice][1]),
+        ("Total runs", "stuntscompleted", "u32", "Times completed"),
     ):
         data = [value(r, source) for r in rows]
         actual = None
-        if data and all(type(v) is (int if key == "stuntscompleted" else bool) for v in data):
+        if unique and data and all(type(v) is (int if key == "stuntscompleted" else bool) for v in data):
             actual = str(sum(data))
-        result.append(dict(label=label, actual=actual, counter=get(label + " counter", key, qualifier)))
+        result.append(dict(label=label, actual=actual, counter=counter(label, key, qualifier, storage)))
+    for label, key in (("Attempts", "stuntsattempted"), ("Failures", "stuntsfailed")):
+        field = counter(label, key, qualifier, "u32")
+        if field is not None:
+            field.update(raceUnsigned=True)
+            result.append(dict(label=label, actual=None, historyOnly=True, counter=field))
+
+    if not unique:
+        return result
+
+    def history(label, base, q, storage, scope, actual=None, **details):
+        field = counter(label, base, q, storage)
+        if field is None:
+            return
+        group = STUNTS[choice][0]
+        if scope == "County":
+            field["recordName"] = group + " · " + details["countyName"]
+        else:
+            field["recordName"] = group if scope == "Group" else scope
+        result.append(dict(label=label, actual=actual, historyOnly=True, scope=scope, counter=field, **details))
+
+    def flag_count(base, kind, valid, counted):
+        flags = []
+        for key in savedit.STUNT_KINDS[qualifier]:
+            if not range_access.unique(stats, duplicates, base, key, featurelib.STORY, kind):
+                return None
+            flag = stats.value(base, key)
+            if not valid(flag):
+                return None
+            flags.append(flag)
+        return str(sum(flag == counted for flag in flags))
+
+    if choice == "jumps":
+        challenges = flag_count("completionstate", "u8", lambda state: type(state) is int and state in (0, 1, 3), 3)
+        history("Challenges completed", "stuntjumpchallengescompleted", qualifier, "int16", "Group",
+                challenges, metric="Challenges")
+    par = flag_count("partimecompleted", "bool", lambda flag: type(flag) is bool, True) if choice == "base" else None
+    history("Par times completed", "partimescompleted", qualifier, "u32", "Group", par, metric="Par times")
+
+    if qualifier in savedit.STUNT_COUNTIES:
+        prefix, counties = savedit.STUNT_COUNTIES[qualifier]
+        for county, capacity in counties.items():
+            q = prefix + county + "countylocations"
+            details = dict(countyName=STUNT_COUNTY_NAMES[county], capacity=capacity)
+            history("Completed", "uniquestuntscompleted", q, "int16", "County", metric="Completed", **details)
+            if choice == "jumps":
+                history("Challenges", "stuntjumpchallengescompleted", q, "int16", "County", metric="Challenges", **details)
+
+    for label, base, storage in STUNT_ALL:
+        history(label, base, "totalstunts", storage, "All stunts")
+    scope = "Group" if choice == "jumps" else "All stunts"
+    for field in cv.stunt_performance(fields, duplicates, choice):
+        field["recordName"] = STUNTS[choice][0] if choice == "jumps" else "All stunts"
+        result.append(dict(label=field["label"], counter=field, actual=None, historyOnly=True, scope=scope))
     return result
 
 

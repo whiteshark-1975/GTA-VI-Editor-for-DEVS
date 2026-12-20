@@ -1073,13 +1073,31 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .art-status select{width:auto;max-width:100%}
 .art-status .edit-groups{margin:0}
 .stunt-totals { margin:8px 0 12px; font-size:13px }
-.stunt-totals summary { cursor:pointer; color:#88ddff; padding:5px 0 }
+.stunt-totals summary,.stunt-breakdown summary { cursor:pointer; color:#88ddff; padding:5px 0 }
+.stunt-breakdown { margin:6px 0 10px; font-size:13px }
+.stunt-breakdown p { color:#acc0d3; margin:4px 0 10px }
+.stunt-breakdown table { width:100%; table-layout:fixed; border-collapse:collapse; max-width:620px }
+.stunt-breakdown th,.stunt-breakdown td { text-align:right; padding:6px 4px; border-bottom:1px solid #293d51; overflow-wrap:anywhere }
+.stunt-breakdown th:first-child { text-align:left }
+.stunt-breakdown th small { display:block; font-weight:400; color:#acc0d3 }
+.stunt-breakdown td small:not(:empty) { display:block; color:#ffd58b }
+.stunt-breakdown input { width:110px; max-width:100%; min-width:0; text-align:right; font-variant-numeric:tabular-nums }
+.stunt-shared { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:6px }
+.stunt-shared label { display:grid; align-content:space-between; gap:5px; background:#132130; padding:8px; border-radius:6px }
 .stunt-totals p { margin:4px 0 10px; color:#acc0d3 }
 .stunt-totals > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr)); gap:8px }
 .stunt-totals label { padding:8px; background:#132130; border-radius:6px; color:#c1d7ec }
 .stunt-totals .differs { color:#ffd58b }
+.stunt-totals .stunt-pending-note { color:#ffd58b; border-left:3px solid currentColor; padding:4px 8px }
 .stunt-totals label span { display:block; margin-bottom:5px }
-.stunt-totals label input { width:80px; max-width:100%; text-align:right }
+.stunt-totals label input { width:112px; max-width:100%; text-align:right; font-variant-numeric:tabular-nums }
+@media (max-width:560px) {
+  .stunt-totals > div { grid-template-columns:minmax(0,1fr); gap:4px }
+  .stunt-totals label { display:grid; grid-template-columns:minmax(0,1fr) min(112px,48%); align-items:center; gap:3px 6px }
+  .stunt-totals label span { margin:0; grid-column:1; grid-row:1 }
+  .stunt-totals label input { grid-column:2; grid-row:1; min-width:0 }
+  .stunt-totals label .race-input-error { grid-column:1 / -1 }
+}
 
 .range-next{padding:14px;margin-bottom:14px;border:1px solid #26435a;border-radius:12px;background:#101e2d}
 .range-next>small{color:#abd2e3;letter-spacing:.08em}
@@ -1570,3 +1588,8 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .bottle-locations .item-photo img {width:100%;height:100%;object-fit:cover}
 @media(max-width:850px){.bottle-flags,.bottle-locations {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.bottle-locations {grid-template-columns:1fr}}
+
+.stunt-records>strong{grid-column:1/-1;color:var(--accent,#66e0d9)}
+#fieldList .trial-results .trial-height{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+#fieldList .trial-results .trial-height small{color:#abd7ed;font-size:12px}
+#fieldList .trial-results .trial-height input{width:125px;max-width:100%;font-variant-numeric:tabular-nums}

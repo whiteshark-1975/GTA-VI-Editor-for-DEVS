@@ -217,9 +217,21 @@ def gym_exercise_rows(fields, duplicates, *, times=False):
     return [row for row in rows if row["values"]]
 
 
+def gym_membership_counter(fields, duplicates):
+    item = game_stat(fields, featurelib.STORY, duplicates, "Total", "gymmembershipowned", "u8")
+    if type(item["value"]) is int and 0 <= item["value"] <= 255:
+        return dict(item, recordName="Gym memberships purchased", gymMembershipCounter=True,
+                    sourcePath=item["path"], minimum=0, maximum=255,
+                    hint="Edits the stored counter separately from membership documents.")
+    return None
+
+
 def gym_activity_rows(fields, duplicates):
     rows = [_gym_row(fields, duplicates, label, qualifier, [(name, base, kind, owner) for name, owner in GYM_OWNERS])
             for label, base, qualifier, kind in GYM_ACTIVITY]
+    count = gym_membership_counter(fields, duplicates)
+    if count:
+        rows.append(dict(label=count["recordName"], description="Stored counter", sectionName="Gyms", values=[count]))
     return [row for row in rows if row["values"]]
 
 
@@ -571,6 +583,7 @@ RACE_STATS = (("Entered","racesplayed"), ("Completed","racescompleted"),
               ("Won","raceswon"), ("Lost","raceslost"), ("Cash won","cashwon"))
 RACE_HISTORY = (
     ("Unique races completed", "uniqueracescompleted", 0),
+    ("Total races lost", "raceslost", 0),
     ("Races won · Super", "raceswon", "super"),
     ("Races won · Sports", "raceswon", "sports"),
     ("Races won · Muscle", "raceswon", "muscle"),
@@ -675,6 +688,45 @@ def game_stat(fields, owner, duplicates, name, base, kind, qualifier=0):
     # A sibling can have the same value or move into this address after a rebuild.
     identity = [*key,kind,str(saved["value"])]
     return dict(fields.get(name,base,qualifier,owner,unit),gameType=kind,mode="game_stat",expected=identity)
+
+
+TRIAL_HIGHEST_JUMPS = {featurelib.h(q) for q in ("mudclubairtime", "hamletbackyardbmx", "waningsandsmx")}
+STUNT_PERFORMANCE = {
+    "jumps": (
+        ("Farthest distance", "farthestdist", "stuntjumps", "m"),
+        ("Most height gained", "mostheightgained", "stuntjumps", "m"),
+    ),
+    "base": (
+        ("Longest skydive", "longestskydive", 0, None),
+        ("Longest survived freefall", "longestsurvivedfreefall", 0, None),
+        ("Longest survived freefall from ejection", "longestsurvivedfreefallfromejection", 0, None),
+    ),
+}
+ACTIVITY_FLOAT_MAX = 3.4028234663852886e38
+
+
+def activity_float_value(stats, duplicates, base, qualifier):
+    identity = (featurelib.h(base), featurelib.h(qualifier), featurelib.h(featurelib.STORY))
+    row = stats.row(*identity)
+    if row and row["type"] == "float" and identity not in duplicates:
+        value = row["value"]
+        if type(value) is float and 0 <= value <= ACTIVITY_FLOAT_MAX:
+            return value
+    return None
+
+
+def activity_performance_field(fields, duplicates, name, base, qualifier, unit=None):
+    if activity_float_value(fields.stats, duplicates, base, qualifier) is None:
+        return None
+    item = game_stat(fields, featurelib.STORY, duplicates, name, base, "float", qualifier)
+    return dict(item, unit=unit, activityPerformance=True, sourcePath=item["path"])
+
+
+def stunt_performance(fields, duplicates, choice):
+    for name, base, qualifier, unit in STUNT_PERFORMANCE.get(choice, ()):
+        item = activity_performance_field(fields, duplicates, name, base, qualifier, unit)
+        if item:
+            yield item
 
 
 def _race_history(fields, duplicates):
@@ -822,6 +874,14 @@ def game_control(editor, path):
         for field in _race_history(fields, duplicates):
             if field["path"] == path:
                 return field
+        for qualifier in TRIAL_HIGHEST_JUMPS:
+            jump = activity_performance_field(fields, duplicates, "Highest jump", "highestjump", qualifier)
+            if jump and jump["path"] == path:
+                return jump
+        for choice in STUNT_PERFORMANCE:
+            for field in stunt_performance(fields, duplicates, choice):
+                if field["path"] == path:
+                    return field
         story = story_result_control(editor._save, fields, duplicates, path)
         if story:
             return story
@@ -979,6 +1039,10 @@ def activity_rows(data, tab, editor):
                 result.append(attach(row(label, "Race challenge", item["medalName"] if known else "Unknown"),
                     medal,control))
                 result[-1]["trialKey"] = featurelib.h(q)
+                if featurelib.h(q) in TRIAL_HIGHEST_JUMPS and sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
+                    jump = activity_performance_field(fields, game_duplicates, "Highest jump", "highestjump", q)
+                    if jump:
+                        result[-1]["values"].append(dict(jump, recordName=label))
                 if medal is not None:
                     medal["rewardGroup"] = TRIAL_REWARD.get(featurelib.h(q))
             elif key == "shootingranges":
