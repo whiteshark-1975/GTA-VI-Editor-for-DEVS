@@ -2308,7 +2308,7 @@ class SaveEditor:
                     range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control}[mode]
             field = lookup(self,pointer) if hash_value=="0635cbd9" else None
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
-            if field and (field.get("unit")=="ms" or field.get("weaponExtra") or field.get("equipmentTime")) and type(field["value"]) is str:
+            if field and (field.get("unit")=="ms" or field.get("weaponExtra") or field.get("equipmentTime") or field.get("contactStat")) and type(field["value"]) is str:
                 saved_value = str(current)
             if mode=="travel_stat" and type(current) is float:
                 saved_value = travel_history.distance_text(current)

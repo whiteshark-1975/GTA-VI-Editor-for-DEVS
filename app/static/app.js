@@ -2617,23 +2617,78 @@ function bindPendingInput(input, field) {
 }
 
 function renderContacts(list, contacts) {
-  for (const contact of contacts) {
-    const card = document.createElement("details");
-    card.className = "contact-card";
-    const title = document.createElement("summary");
-    title.textContent = contact.label;
-    if (contact.photo) photoTile(title, contact);
+  const grid=document.createElement("div");
+  grid.className="contact-grid";
+  const nav=document.createElement("div");
+  nav.className="contact-navigation";
+  const jump=document.createElement("select");
+  jump.setAttribute("aria-label","Jump to contact");
+  jump.add(new Option("Jump to contact…",""));
+  contacts.forEach((c,i)=>jump.add(new Option(c.label,String(i))));
+  jump.onchange=()=>{
+    if(!jump.value)return;
+    const target=grid.children[Number(jump.value)];
+    target.open=true;
+    target.querySelector("summary").focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+    jump.value="";
+  };
+  nav.append(jump);
+  for(const [text,open] of [["Expand all",true],["Collapse all",false]]){
+    const button=document.createElement("button");
+    button.type="button";button.className="secondary";button.textContent=text;
+    button.onclick=()=>{for(const card of grid.children)card.open=open;};
+    nav.append(button);
+  }
+  list.append(nav,grid);
+  let index=0;
+  for(const contact of contacts){
+    const card=document.createElement("details");
+    card.className="contact-card";
+    card.open=true;
+    const title=document.createElement("summary");
+    if(contact.photo)photoTile(title,contact);
+    title.append(contact.label);
     card.append(title);
-    card.open = true;
-    const rows = contact.values.map(item => {
-      const current = {...item, label: "Actual in save", readOnly: true};
-      if (!item.readOnly || item.tone === "good") current.tone = "good";
-      const values = [current];
-      if (!item.readOnly) values.push({...item, label: "Counter"});
-      return {label: item.label, values};
-    });
-    renderGroupedTable(card, rows);
-    list.append(card);
+    let history=false;
+    for(const entry of contact.values){
+      if(entry.contactHistory&&!history){
+        const note=document.createElement("div");
+        note.className="contact-history";
+        const heading=document.createElement("strong");
+        heading.textContent="Additional history";
+        note.append(heading,"These saved totals don’t establish which goods a contact accepts.");
+        card.append(note);
+        history=true;
+      }
+      const row=document.createElement("div");
+      row.className="contact-line";
+      const caption=document.createElement(entry.readOnly?"span":"label");
+      caption.textContent=entry.label;
+      const {control,input,item}=renderRecordControl({...entry},contact.label);
+      if(input){
+        input.id="contact-stat-"+index++;
+        input.setAttribute("aria-label",contact.label+" · "+entry.label);
+        caption.htmlFor=input.id;
+        const saved=document.createElement("small");
+        saved.id=input.id+"-saved";
+        saved.textContent="Saved · "+(entry.unit==="money"?"$":"")+formattedStat(entry.unit,entry.value);
+        caption.append(saved);
+        input.setAttribute("aria-describedby",saved.id);
+        bindPendingInput(input,item);
+      }
+      row.append(caption,control);
+      card.append(row);
+    }
+    const collections=state.domains.find(d=>d.id==="collections");
+    if(contact.label==="Kenton Rees"&&collections?.subnav?.some(t=>t.id==="kenton-treasures")){
+      const link=document.createElement("button");
+      link.type="button";link.className="secondary wreck-link";
+      link.textContent="View shipwrecks";
+      link.onclick=()=>selectDomain(collections,"kenton-treasures");
+      card.append(link);
+    }
+    grid.append(card);
   }
 }
 

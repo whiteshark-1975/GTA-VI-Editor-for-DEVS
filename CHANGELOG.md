@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Contacts adds 35 editable history fields, portrait cards, a contact jump list and a direct link to Kenton’s shipwrecks.
+
 - Activities adds ten editable Sports history fields and opt-in examples for empty results across 13 race challenges and 42 drone routes.
 
 - Collections adds All teams filters, card location previews, focused maps for individual cards and 92 named scans, and editable UTC dates on verified unique collectible records.
