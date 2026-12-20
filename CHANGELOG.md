@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Collections adds All teams filters, card location previews, focused maps for individual cards and 92 named scans, and editable UTC dates on verified unique collectible records.
+
 - Equipment puts 12 acquired flags, 11 use counts, three raw time values and the stored acquisition count in one place. Filter missing items and stage their flags together. Review usage changes in Compare.
 
 - Animals now filters Seen only, Examined and variant sightings separately. Tick Examined on a missing species to discover and examine it in one Apply. Species statistics stay independent.

@@ -1,5 +1,14 @@
 # 10 — Collectibles (Unique / Infinite / scans)
 
+## Recorded times and scan photos
+
+Open the UTC date below a found or sold unique collectible to edit its recorded time to the second. Reset time cancels the draft for that record. The reference SARC0001 has 356 editable dates across 112 Ahol pieces, five 1010 murals, 41 Kenton treasures and 198 Exploration entries. Eighteen more use the marker 1. Treat that marker as an acquisition with no recorded date.
+
+The modified engine uses collection_time with the unique collectible ID, original decimal seconds and flags. Accept 2 through 253402300799 UTC seconds on a verified layout. Do not mix a clear or a raw timestamp edit with a date edit for the same row. Keep status, linked counters and repair classifications intact. Cards and WAiNK use separate controls.
+
+The scan page links 92 named locations to matching atlas photos by exact scan ID and category. Selecting Show on map isolates one scan. The portrait tick and UTC field edit that same scan. Group-only records have no guessed individual photo or pin.
+
+
 ## Engine
 
 Module: `collectibles2.py` (`FEATURE` collectibles). 

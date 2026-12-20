@@ -37,7 +37,28 @@ def photo_key(domain, tab, row):
     return domain + "/" + slug(row["label"])
 
 
+def scan_portraits(rows):
+    # The atlas uses the exact scan ID. Never join these by label or row order.
+    try:
+        atlas = json.loads((BASE / "static/atlas/pins.json").read_text(encoding="utf8"))
+        pins = defaultdict(list)
+        for pin in atlas:
+            pins[pin["key"]].append(pin)
+    except (OSError, ValueError, TypeError, KeyError):
+        return
+    for row in rows:
+        hits = pins.get(row.get("scanPath", "").removeprefix("/scan/"), [])
+        if len(hits) != 1 or row.get("unverified") or hits[0]["group"] != row.get("scanGroup"):
+            continue
+        row["mappedScan"] = True
+        url = hits[0].get("photo")
+        if url and re.fullmatch(r"/atlas/photos/[a-zA-Z0-9._-]+", url) and (BASE / "static" / url[1:]).is_file():
+            row["photo"] = url
+
+
 def decorate(domain, tab, rows, photos=None):
+    if domain == "collections" and tab == "waink-locations":
+        scan_portraits(rows)
     photos = PHOTOS if photos is None else photos
     for row in rows:
         key = photo_key(domain, tab, row)

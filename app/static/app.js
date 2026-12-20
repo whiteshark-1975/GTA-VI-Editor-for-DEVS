@@ -1002,6 +1002,10 @@ function editGroups(list, rows, menu) {
       else if (row.editGroup) add(row.editGroup, row);
     }
     if (!query && (menu?.length || tab === "collectible-cards")) add("Overview", null);
+    if(tab==="collectible-cards"){
+      const cards=rows.flatMap(r=>r.detailRows||[]).filter(matches);
+      if(cards.length && groups.size>1)groups.set("All teams",cards);
+    }
   } else if (state.selectedDomain === "story-recap") {
     return rows;
   } else if (state.selectedDomain === "activities" && tab === "shooting-ranges" && menu?.length) {
@@ -3540,6 +3544,93 @@ function renderAnimalStats(label, recordName, fields, index) {
   label.append(details);
 }
 
+function collectionClock(label,field){
+  const item=field.collectionTime;
+  const panel=document.createElement("details");
+  panel.className="collection-clock";
+  const summary=document.createElement("summary");
+  const display=v=>v.replace("T"," ")+" UTC";
+  panel.append(summary);
+  label.append(panel);
+  if(item.readOnly){
+    summary.textContent=item.hint||"No recorded UTC time";
+    panel.replaceWith(Object.assign(document.createElement("small"),{className:"muted",textContent:summary.textContent}));
+    return;
+  }
+  item.recordName=field.label;
+  const key=pendingKey(item);
+  const input=document.createElement("input");
+  input.type="datetime-local";
+  input.min="1970-01-01T00:00:02";
+  input.max="9999-12-31T23:59:59";
+  input.step="1";
+  input.dataset.expected=JSON.stringify(item.expected);
+  input.dataset.mode=item.mode;
+  input.dataset.path=item.path;
+  input.setAttribute("aria-label",field.label+" · Recorded time (UTC)");
+  const hint=document.createElement("small");
+  const reset=document.createElement("button");
+  reset.type="button";reset.className="secondary";reset.textContent="Reset time";
+  reset.setAttribute("aria-label",field.label+" · Reset time");
+  const saved=state.pending.get(key);
+  panel.open=!!saved;
+  input.value=saved?.value??item.value;
+  const refresh=()=>{
+    const draft=state.pending.get(key);
+    summary.textContent=(draft?"Pending · ":"")+display(draft?.value||item.value);
+    hint.textContent=draft?.error||"Saved · "+display(item.value);
+    hint.className=draft?.error?"error":"muted";
+    input.setCustomValidity(draft?.error||"");
+    reset.disabled=!draft;
+  };
+  input.oninput=()=>{
+    let value=input.value;
+    if(value.length===16)value+=":00";
+    input.setCustomValidity("");
+    const error=value.length!==19||!input.validity.valid?"Enter a UTC date and whole seconds.":"";
+    if(!error && value===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,input,value,error});
+    refresh();
+    refreshApplyButton();
+  };
+  reset.onclick=()=>{input.value=item.value;input.oninput();input.focus();};
+  panel.append(input,reset,hint);
+  refresh();
+}
+
+function cardFilters(list,body,fields){
+  const toolbar=document.createElement("nav");
+  toolbar.className="checklist-tools card-filters";
+  toolbar.setAttribute("aria-label","Saved card status");
+  const cards=fields.map((f,i)=>{
+    const flags=Object.fromEntries(f.values.filter(v=>v.role).map(v=>[v.role,v.value]));
+    return {...flags,row:body.children[i],world:f.worldRecord};
+  });
+  const choices=[
+    ["All",()=>true],["Missing",v=>v.found===false],["Sold",v=>v.sold===true],
+    ["Jason",v=>v.jason===true],["Lucia",v=>v.lucia===true],
+    ["Found without holder",v=>v.found===true && v.sold===false && v.jason===false && v.lucia===false],
+    ["Pickup recorded",v=>v.world==="Pickup recorded"],
+    ["No pickup record",v=>v.world==="No pickup record"],
+    ["Unknown",v=>["found","sold","jason","lucia"].some(k=>typeof v[k]!=="boolean")]
+  ];
+  for(const [label,test] of choices){
+    const count=cards.filter(test).length;
+    if(!count)continue;
+    const b=document.createElement("button");
+    b.type="button";b.className="secondary";b.textContent=label+" · "+count;
+    b.setAttribute("aria-pressed",String(label==="All"));
+    b.onclick=()=>{
+      for(const other of toolbar.children)other.setAttribute("aria-pressed",String(b===other));
+      for(const card of cards)card.row.hidden=!test(card);
+      $("#fieldTotal").textContent=count+" of "+cards.length+" cards";
+    };
+    toolbar.append(b);
+  }
+  $("#fieldTotal").textContent=cards.length+" cards";
+  list.append(toolbar);
+}
+
 function equipmentActions(list,body,fields){
   const bar=document.createElement("div");
   bar.className="checklist-tools equipment-tools";
@@ -3860,6 +3951,8 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     }
     identity.append(caption);
     if(state.selectedDomain==="vehicles" && !field.vehicleKit)globalThis.linkVehicleSpot?.(caption,field);
+    if(field.cardKey)globalThis.linkCardSpot?.(caption,field);
+    if(field.mappedScan)globalThis.linkScanSpot?.(caption,field);
     label.append(identity);
     if (animals) {
       for (const item of field.values) if (item.mode === "animal_stat") item.recordName = recordName;
@@ -3892,6 +3985,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       row.addEventListener("change",sync);
       sync();
     }
+    if(field.collectionTime)collectionClock(label,field);
     if (field.worldRecord) {
       const evidence=document.createElement("small");
       evidence.className="muted";
@@ -3973,6 +4067,14 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         if(state.selectedDomain==="activities" && state.selectedSubnav==="racing")
           item.raceGroup=field.editGroup||"Other";
         const control = renderRecordControl(item,recordName);
+        if(tile && item.mode==="scan"){
+          const tick=control.control.querySelector('[data-role="scanTick"]');
+          tick.setAttribute("aria-label",recordName+" · Scanned");
+          tick.title="Scanned · "+recordName;
+          tile.dataset.flag="Scanned";
+          tile.append(tick);
+          control.control.querySelector('[data-role="scanTime"]').setAttribute("aria-label",recordName+" · Scan time (UTC)");
+        }
         if (control.input) control.input.setAttribute("aria-label", recordName + " · " + (usage?item.label:heading(column)));
         if(usage){
           cell.classList.add("equipment-count");
@@ -4036,6 +4138,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   }
   if(visual)table.className+=" visual-records";
   if(equipmentItems)equipmentActions(list,body,fields);
+  if(fields.length && fields.every(f=>f.cardKey))cardFilters(list,body,fields);
   globalThis.recordChecklist?.(list,table,body,fields,primary);
   globalThis.unlockActions?.(list,unlocks);
   table.append(body);
@@ -5139,6 +5242,10 @@ function pendingDetails(c) {
     return {title:name,change:"Own only · "+item.label+" · Not fitted"};
   if(item.shop && item.mode==="gun_setup")
     return {title:name,change:item.firstFit?"Add and fit "+item.label+" · Empty slot":"Add "+item.label+" · Keep current fitting"};
+  if(item.mode==="collection_time"){
+    const stamp=v=>v.replace("T"," ")+" UTC";
+    return {title:item.recordName+" · Recorded time",change:stamp(item.value)+" → "+(c.error?"Invalid time":stamp(value))};
+  }
   if(item.mode==="scan"){
     const stamp=v=>v?v.replace("T"," ")+" UTC":"Not scanned";
     return {title:name+" · Scan",change:stamp(item.value)+" → "+(c.error?"Invalid time":stamp(value))};

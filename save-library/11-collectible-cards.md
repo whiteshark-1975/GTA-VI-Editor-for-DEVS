@@ -1,5 +1,14 @@
 # 11 — Collectible cards (480 / 18 sets)
 
+## Find a card in the editor
+
+All teams combines the 18 sets. Saved filters distinguish missing, sold, each character's inventory and found cards with no verified holder. Sales count toward Found. An unverified inventory value does not establish an empty inventory.
+
+Show on map uses the collectible ID and opens just that card, including its alternate sites when available. It works for found and missing cards. A card without a dedicated picture can display its location photo with the evidence level. A reported location is a lead. It does not establish a physical pickup or respawn.
+
+Pickup recorded and No pickup record filters use only paired world records. The remaining cards stay outside both filters. Finding, selling and moving a card between inventories do not rewrite world pickup evidence.
+
+
 ## Catalog
 
 Full list (key → item → team → player → label): 

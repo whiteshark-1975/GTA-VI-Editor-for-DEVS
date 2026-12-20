@@ -198,7 +198,15 @@ async function open(tool,options={}){
     const data=tool==="compare"?await post(tool,{id:options.id,data:options.data,snapshot}):await get(tool);
     if(generation!==seq)return;
     if(tool==="compare" && snapshot!==state.snapshot)throw Error("The working copy changed. Open Compare again.");
-    if(tool==="atlas"){
+    if(tool==="atlas" && options.scanId){
+      const matches=data.filter(p=>p.tab==="waink-locations" && p.id===options.scanId);
+      if(matches.length!==1)throw Error("No unique map entry for this scan.");
+      options={...options,shortlist:true,fromScan:true};
+    }else if(tool==="atlas" && options.cardKey){
+      const matches=data.filter(p=>p.group==="Cards" && p.cardKey===options.cardKey);
+      if(matches.length!==1)throw Error("No unique map entry for this card.");
+      options={...options,card:matches[0].id,shortlist:true,fromCard:true};
+    }else if(tool==="atlas"){
       const vehicles=await vehiclePins().catch(()=>{if(generation===seq)toast("Car locations unavailable. Other map layers remain available.",true);return [];});
       if(generation!==seq)return;
       data.push(...vehicles);
@@ -1600,6 +1608,8 @@ function review(entries){
     }
     if(c.item.mode==="collection" && c.origin?.tab==="ahol-street-art")
       button(line,"Go to artwork",()=>locate({area:"collections",tab:"ahol-street-art",query:c.item.recordName}));
+    if(c.item.mode==="collection_time" && c.origin?.tab)
+      button(line,"Go to recorded time",()=>locate({area:"collections",tab:c.origin.tab,query:c.item.recordName}));
     if(c.item.mode==="scan" && c.origin?.tab==="waink-locations")
       button(line,"Go to scan",()=>locate({area:"collections",tab:"waink-locations",query:c.item.recordName}));
     if(c.item.rangeCheat)
@@ -3144,6 +3154,39 @@ function vehicleCatalog(){
   }).catch(err=>{if(vehicleCache?.stamp===stamp)vehicleCache=null;throw err;});
   vehicleCache={stamp,promise};return promise;
 }
+globalThis.linkScanSpot=(parent,row)=>{
+  const b=button(parent,"Show on map",()=>open("atlas",{scanId:row.scanPath.slice(6)}),"spot-link");
+  b.setAttribute("aria-label","Show on map · "+row.label);
+};
+let cardPhotoIndex;
+function cardLocationPhotos(){
+  // Share one lookup across teams. Retain only location metadata, never save flags.
+  if(!cardPhotoIndex)cardPhotoIndex=get("atlas").then(points=>{
+    const pins=new Map();
+    for(const p of points)if(p.group==="Cards" && p.cardKey){
+      pins.set(p.cardKey,pins.has(p.cardKey)?null:{
+        url:p.photo,sites:p.sites?.length||1,verified:p.pickupVerified,confidence:siteEvidence(p)[0]
+      });
+    }
+    return pins;
+  }).catch(()=>{cardPhotoIndex=null;return new Map();});
+  return cardPhotoIndex;
+}
+globalThis.linkCardSpot=(parent,row)=>{
+  const b=button(parent,"Show on map",()=>open("atlas",{cardKey:row.cardKey}),"spot-link");
+  b.setAttribute("aria-label","Show on map · "+row.label+" · "+row.editGroup);
+  cardLocationPhotos().then(points=>{
+    const p=points.get(row.cardKey);
+    if(!parent.isConnected || !p)return;
+    const hint=(p.verified?"Recorded pickup":"Reported location")+" · "+p.confidence+" confidence";
+    if(p.sites>1)b.textContent+=" · "+p.sites+" sites";
+    if(!row.photo && p.url?.startsWith("/atlas/photos/")){
+      const tile=photoTile(parent.parentElement,{label:row.label,description:hint,photo:p.url});
+      parent.before(tile);
+      node(parent,"small",hint,"muted card-spot-note");
+    }
+  });
+};
 globalThis.linkVehicleSpot=(parent,row)=>{
   const tab=state.selectedSubnav;
   if(!["cars","standouts"].includes(tab))return;
@@ -3163,10 +3206,10 @@ function siteEvidence(site){
   return cardEvidence[site.confidence]||cardEvidence.unknown;
 }
 function atlas(data,tool,options){
-  const target=data.find(p=>p.id===(options.card||options.vehicle));
+  const target=data.find(p=>p.id===(options.card||options.vehicle||options.scanId));
   if(options.shortlist){
-    if(!target||target.done!==false)throw Error("This discovery is no longer open.");
-    data=options.card?[target]:data.filter(p=>p.tab===target.tab&&p.label===target.label&&p.group==="Cars"&&p.done===false);
+    if(!target||(!options.fromCard && !options.fromScan && target.done!==false))throw Error("This discovery is no longer open.");
+    data=options.card||options.fromScan?[target]:data.filter(p=>p.tab===target.tab&&p.label===target.label&&p.group==="Cars"&&p.done===false);
   }
   const isPending=p=>p.discoveryKey&&state.pending.get(p.discoveryKey)?.value===true;
   const saved=!options.shortlist&&mapMemory?.working===state.working?mapMemory:null;
@@ -3209,7 +3252,7 @@ function atlas(data,tool,options){
   }
   const toolbar=row(body);
   toolbar.classList.add("atlas-filters");
-  if(options.shortlist)button(toolbar,"Back to shortlist",()=>dialog.close());
+  if(options.shortlist)button(toolbar,options.fromCard?"Back to cards":options.fromScan?"Back to scans":"Back to shortlist",()=>dialog.close());
   const hiddenGroups=new Set(saved?.hidden||[]);
   const input=search(toolbar,"Find a place or item",filter);
   const groups=[...new Set(data.map(p=>p.group))].sort();
@@ -3233,7 +3276,7 @@ function atlas(data,tool,options){
   tools.classList.add("route-tools");
   if(options.shortlist){
     tools.hidden=input.hidden=group.hidden=status.hidden=true;
-    node(toolbar,"small",options.card?target.team:"Reported spots · spawn conditions unverified");
+    node(toolbar,"small",options.card?target.team:options.fromScan?target.group:"Reported spots · spawn conditions unverified");
   }
   let returnPin=saved?.returnPin;
   const routeBtn=button(tools,"My route",()=>{
@@ -3547,7 +3590,7 @@ function atlas(data,tool,options){
       }
     }
     if(options.shortlist){
-      if(!options.card)node(popup,"p","Reported spot · spawn conditions unverified");
+      if(!options.card&&!options.fromScan)node(popup,"p","Reported spot · spawn conditions unverified");
       if(isPending(p))node(popup,"p","Discovery pending · still missing in save");
       const actions=row(popup);
       routeAction(actions,p);
@@ -3746,7 +3789,7 @@ function atlas(data,tool,options){
     (list.querySelector("button.selected")||empty.querySelector("button")||input).focus({preventScroll:true});
   }
   if(options.shortlist){
-    isolate(target.group,true);
+    isolate(target.group,!options.fromCard&&!options.fromScan);
     choose(target,true);
     toolbar.querySelector("button").focus();
   }else if(target){

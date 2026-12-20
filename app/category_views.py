@@ -1042,16 +1042,25 @@ def kenton_audit(editor):
                 ocio=sum(pieces) if None not in pieces and sum(pieces)<=10 else None)
 
 
+def _with_collection_time(record, tables, key, verified):
+    time = pf.collection_time_control(tables, key, verified)
+    if time:
+        record["collectionTime"] = dict(time, recordName=record["label"])
+    return record
+
+
 def kenton_rows(editor):
     tables = collectibles2._tables(editor._save.text(collectibles2.SEC))
+    time_verified = pf.collection_time_layout(editor._save)
     states = {0: "Not found", collectibles2.DONE: "Found", collectibles2.RETURNED: "Sold"}
     records = []
     for site, items in KENTON.items():
         for number, key in enumerate(items, 1):
             positions = tables["U"]["pos"].get(int(key, 16), [])
             flag = collectibles2._entry(tables, "U", positions[0])[1] if len(positions) == 1 else None
-            records.append(attach(row(DIVE_LABELS.get(items[key], f"Treasure {number}"), site, states.get(flag)),
-                                  pf.record_control(tables, int(key, 16)), group=site))
+            record = attach(row(DIVE_LABELS.get(items[key], f"Treasure {number}"), site, states.get(flag)),
+                            pf.record_control(tables, int(key, 16)), group=site)
+            records.append(_with_collection_time(record, tables, int(key, 16), time_verified))
     return records
 
 
@@ -1099,6 +1108,21 @@ def exploration_label(title, name, number):
     return f"{title} · {number}"
 
 
+
+def collection_time_record_name(key):
+    for pool, label in ((collectibles2.AHOL, "Ahol piece"), (collectibles2.MURALS_1010, "1010 mural")):
+        if key in pool:
+            return f"{label} {list(pool).index(key) + 1}"
+    ident = f"{key:08x}"
+    for site, items in KENTON.items():
+        if ident in items:
+            return f"{site} · {DIVE_LABELS.get(items[ident], f'Treasure {list(items).index(ident) + 1}')}"
+    for title, pool in pf.EXPLORATION.items():
+        for number, (name, ident) in enumerate(pool.items(), 1):
+            if ident == key:
+                return exploration_label(title, name, number)
+    return "Collection record"
+
 def collection_rows(editor, data, tab):
     if tab == "collectible-cards":
         return editor._card_set_rows()
@@ -1108,6 +1132,7 @@ def collection_rows(editor, data, tab):
              "ahol-street-art": ("Ahol street art", collectibles2.AHOL)}
     if tab in pools:
         tables = collectibles2._tables(editor._save.text(collectibles2.SEC))
+        time_verified = pf.collection_time_layout(editor._save)
         label, keys = pools[tab]
         result = []
         for n, key in enumerate(keys, 1):
@@ -1121,9 +1146,10 @@ def collection_rows(editor, data, tab):
                 rec = row(f"Ahol piece {n}",caption,state if control else "Unknown")
                 rec["artCandidates"] = options.split(", ")
                 rec["artFound"] = bool(found) if control else None
-                result.append(attach(rec,control))
+                result.append(_with_collection_time(attach(rec, control), tables, key, time_verified))
                 continue
-            result.append(attach(row(f"{label} {n}", "Collection record", state), pf.record_control(tables, key)))
+            record = attach(row(f"{label} {n}", "Collection record", state), pf.record_control(tables, key))
+            result.append(_with_collection_time(record, tables, key, time_verified))
         return result
     if tab == "waink-locations":
         return scan_records.rows(editor._save)
@@ -1134,6 +1160,7 @@ def collection_rows(editor, data, tab):
     result = [row(labels[g["key"]], "Identified records", g["found"], Entries=g["entries"])
               for g in groups if g["key"] in labels]
     tables = collectibles2._tables(editor._save.text(collectibles2.SEC))
+    time_verified = pf.collection_time_layout(editor._save)
     for group in result:
         title = group["label"]
         group["detailRows"] = []
@@ -1164,7 +1191,7 @@ def collection_rows(editor, data, tab):
                 if control:
                     control.update(linkedLoot=True,sectionName=label)
                 record["diff_status"]="verified" if paired else "unverified"
-                group["detailRows"].append(attach(record,control,group=title))
+                group["detailRows"].append(_with_collection_time(attach(record, control, group=title), tables, key, time_verified))
                 continue
             if title=="Magazine Styles":
                 kind=name[:-3]
@@ -1172,10 +1199,10 @@ def collection_rows(editor, data, tab):
                            control["options"][control["value"]] if control else None)
                 record.update(editGroup=title,styleInfo=style_info,diff_status="unverified" if kind=="tattoo" else "group")
                 record["description"]="No verified unlock pairing" if kind=="tattoo" else "Linked by group"
-                group["detailRows"].append(record)
+                group["detailRows"].append(_with_collection_time(record, tables, key, time_verified))
                 continue
-            group["detailRows"].append(attach(row(label, title, control["options"][control["value"]] if control else None),
-                                              control, group=title))
+            record = attach(row(label, title, control["options"][control["value"]] if control else None), control, group=title)
+            group["detailRows"].append(_with_collection_time(record, tables, key, time_verified))
     # The collection entry is independent of driving or discovering the car.
     by_name = {name: collectibles2.WYMAN[car] for car, name in WYMAN_REWARDS.values()}
     for vehicle in vehicle_rows(editor, "standouts", ""):

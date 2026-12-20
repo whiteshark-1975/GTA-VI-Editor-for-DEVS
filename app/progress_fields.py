@@ -1,6 +1,7 @@
 """Per-record progress controls. Inventory and story flow stay independent."""
 import json
 import re
+from datetime import datetime, timedelta, timezone
 
 import challenges as ch
 import collectibles2 as coll
@@ -21,6 +22,171 @@ UNIQUE = set(coll.AHOL) | set(coll.MURALS_1010) | set(coll.KENTON_ALL)
 for pool in EXPLORATION.values():
     UNIQUE.update(pool.values())
 
+
+
+COLLECTION_TIME_MODE = "collection_time"
+COLLECTION_TIME_SECTION = f"{coll.SEC:08x}"
+_COLLECTION_TIME_PATH = re.compile(r"/collection_time/([0-9a-f]{8})")
+_COLLECTION_UTC = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}")
+_UNIX_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+_MAX_UTC = 253402300799
+
+
+def _unique_collection_members(entries):
+    obj = dict(entries)
+    if len(obj) != len(entries):
+        raise fl.FeatureError("layout_changed")
+    return obj
+
+
+def collection_time_layout(save):
+    if sum(entry[0] == coll.SEC for entry in save.ents) != 1:
+        return False
+    try:
+        doc = json.loads(save.text(coll.SEC), object_pairs_hook=_unique_collection_members)
+        cols = doc[fl.CODE][fl.key(coll.SEC)][coll.K_U]
+        if any(cols[key].get("$content") != kind for key, kind in zip(
+                coll.COLS["U"], ("int_array", "int64_array", "char_array"), strict=True)):
+            return False
+        return True
+    except (fl.money.SaveError, ValueError, TypeError, KeyError, AttributeError):
+        return False
+
+
+def _utc_text(seconds):
+    return (_UNIX_EPOCH + timedelta(seconds=seconds)).isoformat(timespec="seconds")[:-6]
+
+
+def collection_time_control(tables, key, verified):
+    if not verified or key not in UNIQUE or key in coll.CARDS:
+        return None
+    field = record_control(tables, key)
+    if not field or field["value"] not in (coll.DONE, coll.RETURNED):
+        return None
+    index, = tables["U"]["pos"][key]
+    stamp, flags = coll._entry(tables, "U", index)
+    label = "Recorded time (UTC)"
+    if stamp == 1:
+        return dict(label=label, value="No recorded UTC time", type="string", readOnly=True,
+                    hint="This record has a saved acquisition marker.")
+    if not 1 < stamp <= _MAX_UTC:
+        return None
+    ident = f"{key:08x}"
+    source = f"/{fl.CODE}/{fl.key(coll.SEC)}/{coll.K_U}/{coll.K_TIME}/$data/{index}"
+    return dict(label=label, value=_utc_text(stamp), type=COLLECTION_TIME_MODE, mode=COLLECTION_TIME_MODE,
+                section=COLLECTION_TIME_SECTION, path=f"/{COLLECTION_TIME_MODE}/{ident}", sourcePath=source,
+                expected=[ident, str(stamp), flags],
+                hint="Saved collection time. Found, Sold and linked counters stay unchanged.")
+
+
+def _parse_collection_utc(value, error):
+    if type(value) is str and _COLLECTION_UTC.fullmatch(value):
+        try:
+            date = datetime.strptime(value, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+            delta = date - _UNIX_EPOCH
+            seconds = delta.days * 86400 + delta.seconds
+            if 1 < seconds <= _MAX_UTC:
+                return seconds
+        except ValueError:
+            pass
+    raise error("bad_value", "Enter a valid UTC date and time to the second.")
+
+
+def _collection_time_tables(save, error):
+    if collection_time_layout(save):
+        try:
+            return coll._tables(save.text(coll.SEC))
+        except (fl.money.SaveError, ValueError, TypeError, KeyError, IndexError):
+            pass
+    raise error("not_editable", "The collection timestamp layout could not be verified.")
+
+
+def plan_collection_times(original, changes, error):
+    timestamps = [change for change in changes if change.get("mode") == COLLECTION_TIME_MODE]
+    if not timestamps:
+        return {}
+    tables = _collection_time_tables(original, error)
+    status = {change["path"][len("/collection/"):]: change["value"] for change in changes
+              if change.get("mode") == "collection" and change.get("section") == COLLECTION_TIME_SECTION
+              and change["path"].startswith("/collection/")}
+    raw_paths = set()
+    for change in changes:
+        if change.get("mode") not in (None, "time_record") or change.get("section", "").lower() != COLLECTION_TIME_SECTION:
+            continue
+        prefix, _, index = change["path"].rpartition("/")
+        digits = index.lstrip("0") or "0"
+        if index.isdecimal() and len(digits) <= 10:
+            raw_paths.add(f"{prefix}/{int(digits)}")
+    planned = {}
+    for change in timestamps:
+        match = _COLLECTION_TIME_PATH.fullmatch(change["path"])
+        if change.get("section") != COLLECTION_TIME_SECTION or not match:
+            raise error("bad_value", "Choose a supported collection timestamp.")
+        ident = match[1]
+        key = int(ident, 16)
+        field = collection_time_control(tables, key, True)
+        if not field or field.get("readOnly"):
+            raise error("not_editable", "This collectible has no unique editable UTC time.")
+        if change.get("expected") != field["expected"]:
+            raise error("stale_field", "The collection time or status changed. Reload the record.")
+        if key in planned:
+            raise error("bad_request", "Choose one timestamp for each collectible.")
+        flags = status.get(ident, field["expected"][2])
+        if str(flags) == "0":
+            raise error("bad_request", "Apply clearing the collectible separately from editing its timestamp.")
+        if str(flags) not in (str(coll.DONE), str(coll.RETURNED)):
+            raise error("bad_request", "Choose a supported collection status.")
+        source = field["sourcePath"]
+        if any(source.replace(coll.K_TIME, col) in raw_paths for col in coll.COLS["U"]):
+            raise error("bad_request", "Choose the collection timestamp or its developer fields separately.")
+        planned[key] = (field, _parse_collection_utc(change.get("value"), error), int(flags))
+    return planned
+
+
+def _repair_evidence(tables):
+    """Keep the repair tools' shared-timestamp classifications stable."""
+    stamps = coll._stamps(tables)
+    unique = set(coll.WYMAN_SHELLS_ALL) | set(coll.MAGSTYLES.values()) | {coll.WATCHES[name] for _, name in coll.HIDEOUT_WATCHES}
+    swept = {key for key in unique if coll._swept(tables, "U", key, stamps)}
+    cards = {key for key in coll.CARDS for index in tables["I"]["pos"].get(key, ())
+             if coll._card_kind(coll._entry(tables, "I", index), stamps) == "bulk"}
+    return swept, cards
+
+
+def apply_collection_times(data, planned, error):
+    save = fl.Save(data)
+    tables = _collection_time_tables(save, error)
+    text = save.text(coll.SEC)
+    edits, review = {}, []
+    for key, (old, seconds, flags) in planned.items():
+        current = collection_time_control(tables, key, True)
+        if not current or current.get("readOnly") or current["expected"][1:] != [old["expected"][1], flags]:
+            raise error("stale_field", "The collection time or status changed before the edit could apply.")
+        if str(seconds) == old["expected"][1]:
+            continue
+        index, = tables["U"]["pos"][key]
+        edits[index] = str(seconds).encode("ascii")
+        review.append(dict(label=old["label"], path=old["path"], before=old["value"], after=_utc_text(seconds)))
+    if not edits:
+        return data, review
+    time_start, stored = tables["U"]["cols"][coll.K_TIME]
+    span, _ = fl.typed_values(text, time_start)
+    start, end = span
+    updated = coll._write(text, tables, {("U", coll.K_TIME): edits})
+    after = coll._tables(updated)
+    expected = [edits.get(index, token) for index, token in enumerate(stored)]
+    width = len(b",".join(expected))
+    if (after["U"]["cols"][coll.K_TIME][1] != expected or updated[:start] != text[:start]
+            or updated[start + width:] != text[end:]):
+        raise error("write_failed", "The collection timestamp edit did not verify.")
+    if _repair_evidence(after) != _repair_evidence(tables):
+        raise error("protected", "This date would change the shared timestamp evidence used by collection repair.")
+    save.set_text(coll.SEC, updated)
+    built = save.build()
+    reread = fl.Save(built)
+    if reread.secs != save.secs or [entry[0] for entry in reread.ents] != [entry[0] for entry in save.ents]:
+        raise error("write_failed", "The rebuilt collection timestamp edit did not verify.")
+    return built, review
 
 def record_control(tables, key):
     family = "I" if key in coll.CARDS else "U"
@@ -363,6 +529,13 @@ def update(editor, section, path, value, expected, mode, error):
     elif mode == "card" and section == "e4fcc5fa":
         built, old, value = change_card(data, int(ident, 16), value, expected, error)
         label = coll.CARD_LABEL[int(ident, 16)]
+    elif mode == COLLECTION_TIME_MODE:
+        planned = plan_collection_times(fl.Save(data), [dict(mode=mode, section=section, path=path, value=value,
+                                                            expected=expected)], error)
+        built, review = apply_collection_times(data, planned, error)
+        if not review:
+            return {"changed": False, "value": value}
+        label, old, value = review[0]["label"], review[0]["before"], review[0]["after"]
     elif mode == "collection" and section == "e4fcc5fa" and int(ident, 16) not in coll.CARDS:
         built, old, value = change_record(data, int(ident, 16), value, expected, error)
         label = "Collection record"

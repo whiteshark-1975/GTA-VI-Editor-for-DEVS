@@ -1367,3 +1367,10 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
  #fieldList .equipment-items tr[hidden]{display:none!important}
  #fieldList .equipment-count .record-control{max-width:100%;min-width:0}
 }
+
+#fieldList .collection-clock{margin-top:5px;max-width:100%;white-space:normal}
+#fieldList .collection-clock summary{cursor:pointer;color:var(--accent);font-size:12px;padding:4px 0;font-variant-numeric:tabular-nums}
+#fieldList .collection-clock input{display:block;width:100%;max-width:17rem;min-width:0;margin:6px 0;color-scheme:dark;font-size:13px}
+#fieldList .collection-clock small{display:block;margin-top:5px}
+#fieldList .editor-table tbody tr[data-card-key][hidden]{display:none!important}
+#fieldList .card-filters{flex-wrap:wrap}

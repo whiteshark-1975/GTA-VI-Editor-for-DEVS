@@ -2109,7 +2109,7 @@ class SaveEditor:
                 return character_fields.update(self, hash_value, pointer, value, expected, EditorError)
             except featurelib.FeatureError as exc:
                 raise EditorError("not_editable", str(exc)) from exc
-        if mode in ("card", "collection", "challenge", "cheat", "variant_new", "vinyl", "drone_fee", "arcade_access", *progress_fields.RACE_REWARDS):
+        if mode in ("card", "collection", progress_fields.COLLECTION_TIME_MODE, "challenge", "cheat", "variant_new", "vinyl", "drone_fee", "arcade_access", *progress_fields.RACE_REWARDS):
             try:
                 return progress_fields.update(self, hash_value, pointer, value, expected, mode, EditorError)
             except featurelib.FeatureError as exc:

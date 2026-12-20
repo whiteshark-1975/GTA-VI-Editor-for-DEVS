@@ -910,6 +910,7 @@ def batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    collection_times = progress_fields.plan_collection_times(editor._save, changes, EditorError)
     range_counters.check_batch(editor, changes, EditorError)
     weapon_discovery.check_batch(editor, changes, EditorError)
     studied_fields.check_batch(editor, changes, EditorError)
@@ -994,7 +995,7 @@ def batch(editor, body, verify, preview=False):
             mode = change.get('mode')
             if mode=="gun_setup":
                 continue
-            if mode in ('vehicle_discovery','animal_discovery') or (preset and mode in ("preset_stunts","preset_medals","range_award")):
+            if mode in ('vehicle_discovery','animal_discovery',progress_fields.COLLECTION_TIME_MODE) or (preset and mode in ("preset_stunts","preset_medals","range_award")):
                 continue
             expected = change['expected']
             if mode in ('garage', 'wardrobe'):
@@ -1053,6 +1054,16 @@ def batch(editor, body, verify, preview=False):
                 time_changes.append(dict(label=timer["label"],path=timer["path"],before=timer["value"],after=change["value"]))
                 mode=None
             stage.update(change['section'],change['path'],change['value'],expected,mode)
+        if collection_times:
+            adjusted, reviewed = progress_fields.apply_collection_times(
+                stage.working_path.read_bytes(), collection_times, EditorError)
+            if reviewed:
+                for item in reviewed:
+                    item["label"] = category_views.collection_time_record_name(int(item["path"][-8:], 16)) + " · Recorded time (UTC)"
+                time_changes.extend(reviewed)
+                stage._commit(adjusted, progress_fields.COLLECTION_TIME_SECTION, "/collection_time", "Collection timestamps",
+                              {item["path"]: item["before"] for item in reviewed},
+                              {item["path"]: item["after"] for item in reviewed})
         if fittings:
             import gun_setups
             try:
