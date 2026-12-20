@@ -1107,6 +1107,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Animal history",lambda view,_:animal_history.rows(view, include_references=False)),
                          ("Stunt performance",stunt_performance),
                          ("Messages in Bottles",lambda view,_:bottle_records.comparison_rows(view)),
+                         ("Contact totals",lambda view,_:category_views.contact_totals(view)),
                          ("Equipment usage",equipment),("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
         try:
             old,missing=index(left,before,reader)
@@ -1133,6 +1134,8 @@ def history_changes(editor,left,right,before,after,issues):
                     change.update(area="animals", tab="other")
                 elif group == "Messages in Bottles":
                     change.update(area="collections", tab=bottle_records.TAB)
+                elif group == "Contact totals":
+                    change.update(area="contacts")
                 elif group == "Stunt performance":
                     change.update(area="activities", tab="stunts", choice="jumps" if key[1] else "base")
                 yield change

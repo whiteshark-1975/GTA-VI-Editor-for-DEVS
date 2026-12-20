@@ -1593,3 +1593,8 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .trial-results .trial-height{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 #fieldList .trial-results .trial-height small{color:#abd7ed;font-size:12px}
 #fieldList .trial-results .trial-height input{width:125px;max-width:100%;font-variant-numeric:tabular-nums}
+
+.contact-card .contact-draft{color:#ffcd83;font-size:12px;flex-shrink:0}
+.contact-card .contact-restore{margin:8px 12px;max-width:calc(100% - 24px);white-space:normal}
+.contact-card summary{flex-wrap:wrap}
+.contact-totals label{overflow-wrap:anywhere}

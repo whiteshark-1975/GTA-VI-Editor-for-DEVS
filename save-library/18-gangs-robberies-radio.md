@@ -46,3 +46,9 @@ Across eleven tabs, the ten location lists contain 171 rows including the fast-f
 Use Hit, Fully hit, Register, Safe or Vault to filter saved flags. Count only verified location records in checked and unchecked totals. The No record filter includes absent flags and counters-only entries. A location marked Can add supports creation through its checkbox. Absent fast-food flags stay unavailable because synthetic records did not persist. Pending changes stay visible until Apply. Missing or ambiguous data in one section must not be used to infer values in the other.
 
 The Total owner's unsigned fully-hit counter (0x85209c63) exists on 23 qualifiers. Ten are location category counters. The remaining 13 are the ATM counter, seven extra store categories (barber, bar, clothing, deli, electronics, gun and tattoo) and five combined categories (all robberies, bank jobs, payday loans, hold-ups and smash and grabs). Open Robbery details for ATMs or Other saved robbery categories on Convenience Stores. Use the group and qualifier to select the intended record. Changing a counter leaves individual location flags intact.
+
+## Contact totals outside the ten cards
+
+Three extra unsigned 32-bit controls bring the Contacts page to 68 editable fields. Vehicles fenced uses Total and Raul as independent owners. Raul is a saved owner, not an additional contact in Progress. The third value is the Total owner's fenced item count for qualifier 0x5aa3e93d. The imported label kentonchartercoins has no verified in-game item description. Do not equate it with Kenton treasure or shipwreck progress.
+
+Search Raul to find the vehicle counters. Restore on a contact discards just that card's pending edits after confirmation. The other cards and shared totals retain their edits. See [field addresses](sections/contacts/contacts-fields.tsv).

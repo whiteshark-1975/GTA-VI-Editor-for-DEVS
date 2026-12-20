@@ -948,6 +948,10 @@ def game_control(editor, path):
                 if entry.get("path")==path and entry.get("mode")=="game_stat":
                     return entry
     if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
+        for row in _contact_total_rows(fields, duplicates):
+            for field in row["values"]:
+                if field["path"] == path:
+                    return field
         for values in _contact_counters(fields, duplicates).values():
             for field in values:
                 if field.get("path") == path and field.get("mode") == "game_stat":
@@ -1763,6 +1767,34 @@ CONTACT_STORAGE = {
     activities2.B_DECKS: "u32", "uniquehuntinganimalssold": "u32", "huntinganimalssold": "u32",
     "huntingcashcollected": "int64", "numcompleted": "int32", "lifetimemoneyearned": "int64", "fenced": "u32",
 }
+
+
+CONTACT_TOTAL_SPECS = (
+    ("Vehicles fenced", "vehicle", (("Total", "story000"), ("Raul", "raul"))),
+    ("Unidentified fenced items", "kentonchartercoins", (("Total", "story000"),)),
+)
+
+
+def _contact_total_rows(fields, duplicates):
+    rows = []
+    for label, qualifier, owners in CONTACT_TOTAL_SPECS:
+        values = []
+        for name, owner in owners:
+            field = game_stat(fields, owner, duplicates, name, "fenced", "u32", qualifier)
+            if type(field["value"]) is int and 0 <= field["value"] <= featurelib.M32:
+                values.append(dict(field, recordName=label, contactTotal=True, sourcePath=field["path"],
+                                   minimum=0, maximum=featurelib.M32))
+        if values:
+            rows.append(dict(label=label, description="", sectionName="Contact totals", values=values))
+    return rows
+
+
+def contact_totals(editor):
+    """Stored fencing counters outside the ten contact cards."""
+    if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) != 1:
+        return []
+    fields = StatFields(editor)
+    return _contact_total_rows(fields, duplicate_stat_keys(fields.stats))
 
 
 def _contact_fact(label, value="Unverified"):

@@ -510,6 +510,7 @@ async function readFields(request){
   state.weaponExtras = payload.weaponExtras || [];
   state.weaponCosmetics = payload.weaponCosmetics || [];
   state.animalHistory = payload.animalHistory || [];
+  state.contactTotals = payload.contactTotals || [];
   state.menu = payload.menu || [];
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
@@ -2395,8 +2396,36 @@ function renderFields() {
     if(groupedRows.some(f=>f.discoverExamined)) note.textContent="Tick the photo to discover. Tick Examined to do both. "+note.textContent;
     if (note.textContent) list.append(note);
   }
-  if (state.selectedDomain === "contacts" && state.fields.length && !hasMenu) {
-    renderContacts(list, state.fields);
+  if(state.selectedDomain==="contacts" && !hasMenu){
+    const query=(state.query||"").trim().toLowerCase();
+    const totals=(state.contactTotals||[]).filter(r=>["Contact totals",r.label,...r.values.map(v=>v.label)].join(" ").toLowerCase().includes(query));
+    if(totals.length){
+      const section=document.createElement("section");
+      section.className="race-history contact-totals";
+      section.setAttribute("aria-label","Contact totals");
+      for(const row of totals)for(const v of row.values){
+        const label=document.createElement("label");
+        label.textContent=row.label+" · "+v.label;
+        if(!v.readOnly){
+          const input=inputFor(v);
+          input.setAttribute("aria-label",label.textContent);
+          label.append(input);
+          bindPendingInput(input,v);
+        }else label.append(" · "+v.value);
+        section.append(label);
+      }
+      const help=document.createElement("small");
+      help.textContent="Shared sale counters are independent of contact cards. The unidentified item has no confirmed in-game name.";
+      section.append(help);
+      list.append(section);
+      if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
+    }
+    if(state.fields.length)renderContacts(list,state.fields);
+    else if(!totals.length){
+      const reset=document.createElement("button");
+      reset.type="button";reset.textContent="No matches · Clear filter";reset.onclick=clearRecordFilter;
+      list.append(reset);
+    }
     $(".pagination").hidden = true;
     return;
   }
@@ -2880,6 +2909,30 @@ function renderContacts(list, contacts) {
     const title=document.createElement("summary");
     if(contact.photo)photoTile(title,contact);
     title.append(contact.label);
+    const badge=document.createElement("small");
+    badge.className="contact-draft";
+    title.append(badge);
+    const reset=document.createElement("button");
+    reset.type="button";reset.className="secondary contact-restore";
+    const edits=()=>contact.values.filter(v=>v.path && !v.readOnly && state.pending.has(pendingKey(v)));
+    function update(){
+      const n=edits().length;
+      badge.hidden=reset.hidden=!n;
+      badge.textContent=n+" edited";
+      reset.textContent="Restore "+contact.label+" · "+n+" field"+(n===1?"":"s");
+    }
+    reset.onclick=()=>{
+      const pending=edits();
+      if(!pending.length || !confirm("Discard the pending changes for "+contact.label+"?\n"+pending.map(v=>v.label).join("\n")))return;
+      for(const v of pending)state.pending.delete(pendingKey(v));
+      refreshApplyButton();
+      const position=list.scrollTop;
+      renderFields();
+      list.scrollTop=position;
+    };
+    card.addEventListener("input",update);
+    card.addEventListener("change",update);
+    update();
     card.append(title);
     let history=false;
     for(const entry of contact.values){
@@ -2919,6 +2972,7 @@ function renderContacts(list, contacts) {
       link.onclick=()=>selectDomain(collections,"kenton-treasures");
       card.append(link);
     }
+    card.append(reset);
     grid.append(card);
   }
 }

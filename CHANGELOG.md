@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Contacts adds three sale counters, shows pending changes on each card and lets you restore one contact while keeping other edits.
+
 - Activities adds three jump heights in Race Challenges, total race losses, the gym membership count and five editable personal records in Stunts.
 
 - Collections now has Messages in Bottles with six editable flags, an independent count and a photographed six-stop route. Open a single location or see the whole route on the map.

@@ -14,6 +14,9 @@ contacts		Pete Wozniak	Drug drops completed	0xc13b3e9b	pilotpete	0x2c89e9c5	numc
 contacts		Pete Wozniak	Vehicle count (stored)	0xc13b3e9b	pilotpete	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		game_stat	Control
 contacts		Randy Kozlov	Vehicles fenced	0xc71dbe0e	randy	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		game_stat	Control
 contacts		Tyrone Russo	Vehicle count (stored)	0x909572cc	tyrone	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		game_stat	Control
+contacts		Unidentified fenced items	Total	0x5b5eeffe	Total	0x3a9437fc	fenced	0x5aa3e93d	kentonchartercoins	u32		game_stat	Control
+contacts		Vehicles fenced	Raul	0x8576521b	raul	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		game_stat	Control
+contacts		Vehicles fenced	Total	0x5b5eeffe	Total	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		game_stat	Control
 contacts		Yasmani Cabrera	Robbery tips completed	0x0907ba2d	yasmani	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32		game_stat	Control
 contacts		Yasmani Cabrera	Vehicle count (stored)	0x0907ba2d	yasmani	0x3a9437fc	fenced	0xdd245b9c	vehicle	u32		game_stat	Control
 contacts | stats/all-stats		Kenton Rees | Doubloons fenced	Doubloons sold | Total	0x5b5eeffe	Total	0x3a9437fc	fenced	0x38cf0a34	doubloons	u32	/ 99 | count	game_stat | direct	Control

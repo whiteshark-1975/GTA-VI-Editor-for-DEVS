@@ -2000,6 +2000,7 @@ class SaveEditor:
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
             **({"missionTotals": mission_totals.rows(self)} if domain == "story-recap" and not raw else {}),
+            **({"contactTotals": category_views.contact_totals(self)} if domain == "contacts" and not raw else {}),
             "menu": menu,
             "offset": offset,
             "limit": limit,

@@ -8,7 +8,7 @@ challenges	sections/challenges/cheats-fields.tsv	1
 characters	sections/characters/character-fields.tsv	50
 collectibles	sections/collectibles/bottles-fields.tsv	7
 collectibles	sections/collectibles/exploration-fields.tsv	18
-contacts	sections/contacts/contacts-fields.tsv	62
+contacts	sections/contacts/contacts-fields.tsv	65
 gangs	sections/gangs/gangs-fields.tsv	560
 guns	sections/guns/weapons-fields.tsv	2046
 inventory	sections/inventory/equipment-fields.tsv	27
@@ -23,7 +23,7 @@ stats	sections/stats/combat-fields.tsv	695
 stats	sections/stats/shops-venues-fields.tsv	987
 stats	sections/stats/stats-fields.tsv	1533
 stats	sections/stats/travel-fields.tsv	285
-stats	sections/stats/unmatched-fields.tsv	158
+stats	sections/stats/unmatched-fields.tsv	155
 stats	sections/stats/wanted-fields.tsv	258
 story	sections/story/story-recap-fields.tsv	445
 stunts	sections/stunts/stunts-fields.tsv	3375
