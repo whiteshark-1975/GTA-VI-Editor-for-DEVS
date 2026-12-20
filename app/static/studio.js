@@ -1629,7 +1629,9 @@ function review(entries){
       button(line,"Go to score",()=>locate({area:"challenges",tab:c.origin.tab}));
     if(c.item.challengeRewardTab)
       button(line,"Go to reward",()=>locate({area:"challenges",tab:c.item.challengeRewardTab}));
-    if(c.item.cheatTab && c.item.recordName)
+    if(c.item.mode==="cheat_extra")
+      button(line,"Go to additional switch",()=>locate({area:"cheats",tab:"player"}));
+    else if(c.item.cheatTab && c.item.recordName)
       button(line,"Go to cheat",()=>locate({area:"cheats",tab:c.item.cheatTab,query:c.item.recordName}));
     if(c.item.mode==="character")
       button(line,c.item.unit==="money"?"Go to wallet":"Go to field",()=>locate({area:"character"}));
@@ -1891,7 +1893,8 @@ function progressComparison(data,options){
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
       "Last mission":["Open last mission",{area:"story-recap",tab:entry.tab||"prologue"},"last_mission"],
       "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
-      "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},"cheat"],
+      "Cheat access":["Open access flag",{area:"cheats",tab:"player"},"cheat_extra"],
+      "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},entry.control==="cheat_extra"?"cheat_extra":"cheat"],
       "Cheat trackers":["See related cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Challenge scores":["Open score",{area:"challenges",tab:entry.tab},"challenge_score"],
       "Challenge counters":["Open saved counter",{area:"challenges",tab:entry.tab},entry.control],
@@ -2438,7 +2441,7 @@ globalThis.cheatContextBanner=(parent,c)=>{
   const help=c.access===false&&c.enabled>0?
     "Individual flags can be on before the story ends. The menu may still be hidden. The save cannot tell us why.":
     "Finish the story to access Cheats normally. Flags alone cannot confirm what appears in-game.";
-  node(panel,"small",help+" Story access stays unchanged.");
+  node(panel,"small",help+" Menu switches leave the shared access flag unchanged.");
 };
 globalThis.challengeCreditBanner=(parent,credit)=>{
   const panel=node(parent,"section","","credit-banner");

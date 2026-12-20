@@ -6,6 +6,7 @@ import progress_fields
 import challenge_counters
 import challenge_scores
 import last_mission
+import cheat_extras
 import menu_counts
 import garage_fields
 import compendium
@@ -750,9 +751,15 @@ def vinyl_flags(save):
 def cheat_unlocks(save):
     # Keep all 62 stored flags, including Super Jump outside the normal menu.
     ch=progress_fields.ch
-    records,_=ch._unlock_lists(save)
+    records,lists=ch._unlock_lists(save)
+    extras={f["cheatExtra"]:f for f in cheat_extras.controls(save,records,lists)}
     for key,(name,_,_,_) in ch.BY_UNLOCK.items():
-        yield ("Cheat unlocks",key),name,{0:"Locked",2:"Unlocked"}.get(records[key][2],UNVERIFIED)
+        if key == cheat_extras.SUPER_JUMP:
+            field=extras.get("super-jump")
+            value=("Unlocked" if field["value"] else "Locked") if field else UNVERIFIED
+        else:
+            value={0:"Locked",2:"Unlocked"}.get(records[key][2],UNVERIFIED)
+        yield ("Cheat unlocks",key),name,value
 
 
 def cheat_access(save):
@@ -773,12 +780,15 @@ def cheat_trackers(save):
 def cheat_menu_targets(save):
     """Point to verified menu controls, including read-only tracker navigation."""
     ch = progress_fields.ch
+    targets = {}
+    for field in cheat_extras.controls(save):
+        key = ("Cheat unlocks", cheat_extras.SUPER_JUMP) if field["cheatExtra"] == "super-jump" else ("Cheat access", "shared")
+        targets[key] = dict(area="cheats", tab="player", target=field["path"], control=cheat_extras.MODE)
     if sum(entry[0] == ch.SEC for entry in save.ents) != 1:
-        return {}
+        return targets
     rows = ch.read_cheats(save.orig)["cheats"]
     unlock_counts = Counter(row["id"] for row in rows)
     tracker_counts = Counter(row["tracker"] for row in rows)
-    targets = {}
     for row in rows:
         if row["name"] == "Super Jump" or unlock_counts[row["id"]] != 1:
             continue
@@ -1330,7 +1340,7 @@ def compare(editor,before,after):
                     label=new[key][0]
                 if key in new and new[key][0]==label and value!=new[key][1]:
                     change=dict(group=key[0],label=label,before=value,after=new[key][1])
-                    if read in (cheat_unlocks,cheat_trackers):
+                    if read in (cheat_unlocks,cheat_trackers,cheat_access):
                         if cheat_targets is None:
                             cheat_targets=cheat_menu_targets(right)
                         change.update(cheat_targets.get(key, {}))

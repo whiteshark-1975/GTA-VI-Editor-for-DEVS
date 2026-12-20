@@ -528,6 +528,7 @@ async function readFields(request){
   state.resprays = payload.resprays;
   state.drivingStunts = payload.drivingStunts;
   state.shopCategories = payload.shopCategories;
+  state.cheatExtras = payload.cheatExtras||[];
   state.cheatContext = payload.cheatContext;
   state.cheatDifferences = payload.cheatDifferences;
   // Keep the current working session and its Undo history on pre-confirmation servers.
@@ -2193,7 +2194,9 @@ function renderFields() {
   list.replaceChildren();
   renderStudiedCounters(list);
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
-  const extraHits=renderExtraWeaponHistory(list)+missionHits+renderSlotCosmetics(list)+renderAnimalHistory(list);
+  const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
+    (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
+  const extraHits=renderExtraWeaponHistory(list)+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -2362,6 +2365,33 @@ function renderFields() {
   if(grouped[0]?.styleInfo)globalThis.styleRewardPanel?.(list,grouped[0].styleInfo);
   if(state.selectedDomain==="cheats" || (state.selectedDomain==="challenges" && grouped[0]?.challengeCredit?.rewards?.some(r=>r.control)))
     globalThis.cheatContextBanner?.(list,state.cheatContext);
+  if(cheatExtras.length){
+    const panel=document.createElement("details");
+    panel.className="cheat-extras";
+    const title=document.createElement("summary");
+    title.textContent="Additional switches · Outside the 61 menu entries";
+    panel.append(title);
+    for(const f of cheatExtras){
+      const label=document.createElement("label");
+      const input=inputFor(f);
+      input.setAttribute("aria-label",f.label);
+      const text=document.createElement("span");
+      const name=document.createElement("strong");
+      name.textContent=f.label;
+      const hint=document.createElement("small");
+      hint.textContent=f.path.endsWith("story-marker")?
+        "Shared access flag only. Finish the story for normal menu access.":
+        "Separate unlock flag. In-game availability is unverified.";
+      const saved=document.createElement("small");
+      saved.className="good";saved.textContent=f.value?"Saved on":"Saved off";
+      text.append(name,hint,saved);
+      label.append(input,text);
+      panel.append(label);
+      bindPendingInput(input,f);
+      if(state.query||state.pending.has(pendingKey(f))||state.reviewTarget?.path===f.path)panel.open=true;
+    }
+    list.append(panel);
+  }
   if(state.selectedDomain==="cheats")globalThis.cheatDifferencesPanel?.(list,state.cheatDifferences);
   if(state.selectedDomain==="challenges" && grouped[0]?.challengeCredit){
     globalThis.challengeCreditBanner?.(list,grouped[0].challengeCredit);
@@ -2545,7 +2575,7 @@ function renderFields() {
   }
 
   const end = Math.min(state.offset + state.limit, state.total);
-  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission totals":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery records":"0 results";
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission records":cheatExtras.length?"See additional switches":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery records":"0 results";
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
@@ -5040,7 +5070,26 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         k.setAttribute("aria-label",token);
         keys.append(k);
       }
-      details.append(head,info,keys);
+      const copy=document.createElement("button");
+      copy.type="button";copy.className="secondary cheat-copy";
+      copy.textContent="Copy sequence";
+      copy.setAttribute("aria-label","Copy sequence · "+field.label);
+      const text=field.combo.map(t=>arrows[t]||t).join(" ");
+      const fallback=document.createElement("input");
+      fallback.type="text";fallback.readOnly=true;fallback.hidden=true;
+      fallback.setAttribute("aria-label","Button sequence · "+field.label);
+      fallback.value=text;
+      copy.onclick=async()=>{
+        try{
+          await navigator.clipboard.writeText(text);
+          copy.textContent="Copied";
+          setTimeout(()=>copy.textContent="Copy sequence",1800);
+        }catch{
+          fallback.hidden=false;fallback.focus();fallback.select();
+          copy.textContent="Select sequence";
+        }
+      };
+      details.append(head,info,keys,copy,fallback);
       caption.append(details);
       if(field.venueWins||field.qualifyingMedals){
         const panel=document.createElement("div");
@@ -5354,7 +5403,35 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       for(const row of rows)if(!row.hidden)for(const detail of row.querySelectorAll(".cheat-details"))detail.open=open;
       show.textContent=open?"Hide sequences":"Show sequences";
     };
-    filters.append(show);
+    const lock=document.createElement("button");
+    const restore=document.createElement("button");
+    for(const b of [lock,restore]){b.type="button";b.className="secondary";}
+    const selected=()=>rows.flatMap((row,i)=>{
+      const input=row.querySelector('input[data-mode="cheat"]:enabled');
+      if(!input||row.hidden||typeof flags[i]!=="boolean")return [];
+      return [{input,saved:flags[i],title:fields[i].label}];
+    });
+    const editable=()=>selected().filter(t=>t.saved&&t.input.checked);
+    const changed=()=>selected().filter(t=>t.saved!==t.input.checked);
+    const refresh=()=>{
+      const n=editable().length,total=changed().length;
+      lock.textContent="Lock visible · "+n;
+      restore.textContent="Restore visible · "+total;
+      lock.hidden=!n;restore.hidden=!total;
+    };
+    lock.onclick=()=>{
+      const group=editable();
+      if(group.length&&confirm("Stage locking "+group.length+" visible cheat flags? Tracker progress stays unchanged.\n\n"+group.map(t=>t.title).join("\n"))){
+        for(const t of group)t.input.click();
+      }
+    };
+    restore.onclick=()=>{
+      for(const t of changed())t.input.click();
+    };
+    body.addEventListener("change",refresh);
+    filters.addEventListener("click",refresh);
+    filters.append(show,lock,restore);
+    refresh();
     list.append(filters);
   }
   globalThis.recordChecklist?.(list,table,body,fields,primary);

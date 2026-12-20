@@ -43,7 +43,7 @@ Player 10, Combat 11, Spawn Vehicle 21, Environment 3 and Screen Filter 16 give 
 
 Locked, Unlocked and Tracker differs filter the applied records. Unlock all uses visible eligible rows, leaving hidden rows and existing drafts untouched. Show sequences expands the visible controls. Spawn photos reuse 18 exact normalized vehicle names. No alias is assumed for the inflatable flamingo, Stanier G2 Taxi or Brimstone Golfer.
 
-Compare navigates to a unique saved switch. Changes to a uniquely paired tracker can open the corresponding switch for inspection without editing the tracker. Super Jump is outside the 61 and has no menu destination. Powdered Sugar links to the three C0-B8 scans. This link is navigation only.
+Compare navigates to a unique saved switch. Changes to a uniquely paired tracker can open the corresponding switch for inspection without editing the tracker. Super Jump is outside the 61 and has a separate switch on Player. Powdered Sugar links to the three C0-B8 scans. This link is navigation only.
 
 ## Saved objective trackers
 
@@ -66,3 +66,11 @@ Company Cars supplied these eleven saved fields. The challenge section stores th
 | Vehicle 3 | `9ca97a70` | Sports car win tracker | `raceswon.sports` | u32 |
 
 Editing the tracker leaves the underlying statistic unchanged. The game can recalculate a score later. The raw speed, wheelie and fish values have no confirmed display conversion here. Apply tracker changes separately from the same objective's completion or source. Completing replaces the parameter. Fully completed saves can therefore show no tracker inputs. Unknown condition layouts, including Exploration 4's study parameters, remain unverified.
+
+## Additional Player switches
+
+Cheats → Player → Additional switches exposes two independent saved fields. Super Jump uses unlock 0x5469bc9c in section 0x7f587594. The shared access marker uses 0xca39875f in section 0x6df5d2cf. Each checkbox changes only mask 0x02. Clearing the marker on a packed state of 15 produces 13. Re-enabling it returns 15. Bit zero and the remaining state are preserved. Compare opens the individual switch. Super Jump's tracker remains a separate record.
+
+These two fields are excluded from the 61 menu count and bulk edits. Lock visible stages saved-on switches in the visible list. Restore visible discards pending menu switch edits for displayed rows, preserving other fields. Copy sequence copies the displayed directional sequence. If clipboard access is unavailable the sequence becomes selectable.
+
+Changing a switch does not finish the story, trigger a tracker or establish console access. Super Jump and changes to the shared marker still need console testing.

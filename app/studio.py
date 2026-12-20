@@ -25,6 +25,7 @@ import studied_fields
 import challenge_counters
 import challenge_scores
 import last_mission
+import cheat_extras
 import robbery_fields
 import vehicles_compendium as vehicles
 import featurelib
@@ -971,6 +972,7 @@ def batch(editor, body, verify, preview=False):
     studied_fields.check_batch(editor, changes, EditorError)
     challenge_counters.check_batch(editor._save, changes, EditorError)
     last_mission.check_batch(editor._save, changes, EditorError)
+    cheat_extras.check_batch(editor._save, changes, EditorError)
     try:
         challenge_scores.check_batch(editor._save, changes, EditorError)
     except challenge_scores.READ_ERRORS as exc:

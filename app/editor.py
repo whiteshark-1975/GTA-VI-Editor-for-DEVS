@@ -84,6 +84,7 @@ import shop_records
 import money_history
 import mission_totals
 import last_mission
+import cheat_extras
 import travel_history
 import region_visits
 import range_counters
@@ -1990,6 +1991,8 @@ class SaveEditor:
                if domain=="cheats" and not raw else {}),
             **({"cheatContext":category_views.cheat_context(self._save)}
                if domain in ("cheats","challenges") and not raw else {}),
+            **({"cheatExtras":cheat_extras.controls(self._save)}
+               if domain == "cheats" and subnav == "player" and not raw else {}),
             **({"playTotals":play_totals} if play_totals else {}),
             **({"gymExercises":gym_exercises} if gym_exercises else {}),
             **({"gymExerciseTimes":gym_exercise_times} if gym_exercise_times else {}),
@@ -2133,6 +2136,11 @@ class SaveEditor:
                 return character_fields.update(self, hash_value, pointer, value, expected, EditorError)
             except featurelib.FeatureError as exc:
                 raise EditorError("not_editable", str(exc)) from exc
+        if mode == cheat_extras.MODE:
+            try:
+                return cheat_extras.update(self, hash_value, pointer, value, expected, EditorError)
+            except cheat_extras.READ_ERRORS as exc:
+                raise EditorError("not_editable", "The saved extra cheat flag could not be verified.") from exc
         if mode == last_mission.MODE:
             try:
                 return last_mission.update(self, hash_value, pointer, value, expected, EditorError)

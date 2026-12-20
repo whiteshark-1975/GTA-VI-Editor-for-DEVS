@@ -1480,6 +1480,16 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .challenge-scores label{display:block;color:#ceedff;font-size:12px}
 #fieldList .challenge-scores input{max-width:100%;width:135px}
 #fieldList .challenge-scores small{color:#aac2d6;line-height:1.45}
+.cheat-extras{border:1px solid #2a4057;padding:12px 14px;border-radius:9px;margin:10px 0;background:#101e2c}
+.cheat-extras summary{color:#8cdcff;cursor:pointer;font-weight:650}
+.cheat-extras label{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding-top:10px;border-top:1px solid #2a4057;cursor:pointer}
+.cheat-extras label span{display:grid;gap:3px}
+.cheat-extras small{line-height:1.5;color:#b5cbe1}
+.cheat-extras small.good{color:#b4ff93}
+#fieldList .cheat-extras input.boolean-control{width:21px;height:21px;flex:0 0 21px;accent-color:var(--accent);scroll-margin-top:135px}
+.cheat-copy{margin:8px 0;font-size:12px}
+.cheat-details input[readonly]:not([hidden]){display:block;width:100%;max-width:320px}
+.cheat-details input[hidden],.cheat-picks button[hidden]{display:none!important}
 .challenge-guide small{width:100%;color:#afc3d7;line-height:1.55}
 .challenge-guide button{font-size:12px;padding:7px 10px}
 .challenge-guide button[aria-pressed=true]{color:#71f6e5;border-color:#47dfd6}
