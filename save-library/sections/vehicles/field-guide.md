@@ -10,7 +10,7 @@ In the reviewed late-game SARC0001, 190 vehicle preset flags and 19 modification
 
 ## Driving history
 
-[Driving fields](driving-fields.tsv) lists 8,330 saved stats. Of these, 8,093 cover 322 vehicle specifications. Another 237 are u32 respray counts (`paynsprayed`). Filter Group by Resprays to look up the owner and model on those rows. They use model qualifiers distinct from the specification records and do not set paint colours. Use the [stat lookup guide](../stats/field-guide.md) to resolve one row. Filter Record by model and variant, then match the full Qualifier32. Standard and police versions can share a model name.
+[Driving fields](driving-fields.tsv) lists 8,346 saved stats. Sixteen entries describe driving stunts across vehicles. Of these, 8,093 cover 322 vehicle specifications. Another 237 are u32 respray counts (`paynsprayed`). Filter Group by Resprays to look up the owner and model on those rows. They use model qualifiers distinct from the specification records and do not set paint colours. Use the [stat lookup guide](../stats/field-guide.md) to resolve one row. Filter Record by model and variant, then match the full Qualifier32. Standard and police versions can share a model name.
 
 Each specification has 25 recurring fields. Another 43 rows record kitscollected where present. The editor checks a known _spec qualifier against its hash and requires an owneddriveduration row. Preserve absent optional fields.
 

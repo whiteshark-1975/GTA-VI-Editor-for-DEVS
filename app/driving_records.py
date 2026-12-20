@@ -35,6 +35,17 @@ SCHEMA = (
 )
 RESPRAYS = "paynsprayed"
 RESPRAY_OWNERS = (("Total", fl.STORY), ("Jason", 0x25350e5c), ("Lucia", 0xb3634b85))
+STUNTS = {fl.h(qualifier): label for qualifier, label in (
+    ("wheelie", "Wheelie"), ("stoppie", "Stoppie"), ("twowheel", "Two-wheel driving"),
+    ("vehiclejump", "Vehicle jump"),
+)}
+STUNT_METRICS = (
+    ("Longest distance", "longestdist", "float"),
+    ("Total distance", "totaldist", "float"),
+    ("Longest time", "longesttime", "int64"),
+    ("Total time", "totaltime", "int64"),
+)
+STUNT_BASES = {fl.h(base) for _, base, _ in STUNT_METRICS}
 
 
 def _respray_values(fields, duplicates, qualifier):
@@ -79,6 +90,37 @@ def respray_rows(editor):
         record_name = " · ".join(filter(None, (row["label"], row["description"])))
         for value in row["values"]:
             value["recordName"] = record_name
+    return rows
+
+
+def _stunt_values(fields, duplicates, qualifier):
+    from category_views import game_stat
+
+    for label, base, kind in STUNT_METRICS:
+        field = game_stat(fields, fl.STORY, duplicates, label, base, kind, qualifier)
+        saved = field["value"]
+        if kind == "int64":
+            if type(saved) is not int or not 0 <= saved <= savedit.TYPE_RANGE["int64"][1]:
+                continue
+            field["value"] = str(saved)
+        elif type(saved) is not float or not 0 <= saved <= 3.4028234663852886e38:
+            continue
+        yield dict(field, mode="driving_stat", drivingStunt=True, sourcePath=field["path"],
+                   recordName=STUNTS[qualifier])
+
+
+def stunt_rows(editor):
+    """Report the exact saved values. The physical units are unverified."""
+    import category_views as cv
+    if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
+        return []
+    fields = cv.StatFields(editor)
+    duplicates = cv.duplicate_stat_keys(fields.stats)
+    rows = []
+    for qualifier, label in STUNTS.items():
+        values = list(_stunt_values(fields, duplicates, qualifier))
+        if values:
+            rows.append(dict(label=label, description="", sectionName="Driving stunts", values=values))
     return rows
 
 
@@ -136,6 +178,11 @@ def control(editor,path):
         return None
     q=fields.stats.tables["qual"][group["qual"][index]]
     base=fields.stats.tables["base"][group["base"][index]]
+    if q in STUNTS and base in STUNT_BASES:
+        if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
+            return None
+        return next((v for v in _stunt_values(fields,cv.duplicate_stat_keys(fields.stats),q)
+                     if v["path"] == path), None)
     if base==fl.h(RESPRAYS):
         if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
             return None

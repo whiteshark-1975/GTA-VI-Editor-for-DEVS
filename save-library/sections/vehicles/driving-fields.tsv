@@ -5795,6 +5795,22 @@ vehicles/driving-history	Driving	Übermacht Cypher / Standard	Lucia · Driving t
 vehicles/driving-history	Driving	Übermacht Cypher / Standard	Owned · Driving time	0x5b5eeffe	Total	0xbb210f95	owneddriveduration	0x8e053943	cypher_base_spec	int64	ms	driving_stat	Control
 vehicles/driving-history	Driving	Übermacht Cypher / Standard	Stolen · Driving time	0x5b5eeffe	Total	0x570a5bd9	stolendriveduration	0x8e053943	cypher_base_spec	int64	ms	driving_stat	Control
 vehicles/driving-history	Driving	Übermacht Cypher / Standard	Travel time	0x5b5eeffe	Total	0x89ed7597	timetraveling	0x8e053943	cypher_base_spec	int64	ms	driving_stat	Control
+vehicles/driving-history	Driving stunts	Stoppie	Longest distance	0x5b5eeffe	Total	0x55060a7a	longestdist	0x06ab5e3e	stoppie	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Stoppie	Longest time	0x5b5eeffe	Total	0xcee93e37	longesttime	0x06ab5e3e	stoppie	int64		driving_stat	Control
+vehicles/driving-history	Driving stunts	Stoppie	Total distance	0x5b5eeffe	Total	0x712fecd6	totaldist	0x06ab5e3e	stoppie	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Stoppie	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x06ab5e3e	stoppie	int64		driving_stat	Control
+vehicles/driving-history	Driving stunts	Two-wheel driving	Longest distance	0x5b5eeffe	Total	0x55060a7a	longestdist	0x69971caa	twowheel	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Two-wheel driving	Longest time	0x5b5eeffe	Total	0xcee93e37	longesttime	0x69971caa	twowheel	int64		driving_stat	Control
+vehicles/driving-history	Driving stunts	Two-wheel driving	Total distance	0x5b5eeffe	Total	0x712fecd6	totaldist	0x69971caa	twowheel	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Two-wheel driving	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x69971caa	twowheel	int64		driving_stat	Control
+vehicles/driving-history	Driving stunts	Vehicle jump	Longest distance	0x5b5eeffe	Total	0x55060a7a	longestdist	0x3b6ac10a	vehiclejump	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Vehicle jump	Longest time	0x5b5eeffe	Total	0xcee93e37	longesttime	0x3b6ac10a	vehiclejump	int64		driving_stat	Control
+vehicles/driving-history	Driving stunts	Vehicle jump	Total distance	0x5b5eeffe	Total	0x712fecd6	totaldist	0x3b6ac10a	vehiclejump	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Vehicle jump	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x3b6ac10a	vehiclejump	int64		driving_stat	Control
+vehicles/driving-history	Driving stunts	Wheelie	Longest distance	0x5b5eeffe	Total	0x55060a7a	longestdist	0x4e3b613f	wheelie	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Wheelie	Longest time	0x5b5eeffe	Total	0xcee93e37	longesttime	0x4e3b613f	wheelie	int64		driving_stat	Control
+vehicles/driving-history	Driving stunts	Wheelie	Total distance	0x5b5eeffe	Total	0x712fecd6	totaldist	0x4e3b613f	wheelie	float		driving_stat	Control
+vehicles/driving-history	Driving stunts	Wheelie	Total time	0x5b5eeffe	Total	0x51871bc9	totaltime	0x4e3b613f	wheelie	int64		driving_stat	Control
 vehicles/driving-history	Performance	'07 Bravado Buffalo / Police	Distance	0x5b5eeffe	Total	0xd27ac355	dist	0xf2ecaa9d	buffalo_police_spec	float		driving_stat	Control
 vehicles/driving-history	Performance	'07 Bravado Buffalo / Police	Fastest speed	0x5b5eeffe	Total	0xea5d9ff6	fastestspeed	0xf2ecaa9d	buffalo_police_spec	float		driving_stat	Control
 vehicles/driving-history	Performance	'07 Bravado Buffalo / Police	Owned distance	0x5b5eeffe	Total	0x095d24e4	owneddrivedistance	0xf2ecaa9d	buffalo_police_spec	float		driving_stat	Control

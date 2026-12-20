@@ -425,3 +425,9 @@ The garage file labels both ambulances Ambulance. Astra names `ambulance` Declas
 Blank Model cells preserve the source table. See the coverage audit above for the three tested model strings. Police Lowline `7fc98542` is present in vehicle discovery memory under the name `lowline_police`.
 
 Astra also has rail stock and trailers. They are not garage cars, so they are not in this table.
+
+## Driving stunts and model history
+
+Vehicles → Driving history → Driving stunts edits four shared records for Wheelie (wheelie), Stoppie (stoppie), Two-wheel driving (twowheel) and Vehicle jump (vehiclejump). Each has longestdist and totaldist as floats, longesttime and totaltime as int64. Times use whole saved units and retain full integer precision. The physical units have not been verified. See [Driving fields](sections/vehicles/driving-fields.tsv) for game addresses.
+
+Sort models by travel time, either character's driving time, distance, top speed or modifications. The Owned now filter reads the saved ownership flag. Driving time recorded checks for positive travel time or either player's positive driving time. Neither filter establishes what is parked in Garage.

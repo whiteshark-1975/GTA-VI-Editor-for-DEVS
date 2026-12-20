@@ -230,6 +230,8 @@ body:is([data-area=animals],[data-area=vehicles],[data-area=garage],[data-area=a
 .gym-exercise-records{margin-top:20px}
 .gym-exercise-records h3{margin:0 0 8px}
 .respray-records{margin-bottom:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.drive-preview{display:none!important}
+@container(max-width:480px){.drive-heading .drive-preview:not([hidden]){display:block!important;color:#83dfdc;font-variant-numeric:tabular-nums}}
 .respray-records summary{padding:10px 12px;cursor:pointer}
 .respray-records summary small{margin-inline-start:8px}
 .respray-records summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

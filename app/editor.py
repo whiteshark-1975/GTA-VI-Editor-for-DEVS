@@ -1786,7 +1786,9 @@ class SaveEditor:
         gym_exercises = None
         gym_exercise_times = None
         gym_activity = None
-        resprays = driving_records.respray_rows(self) if domain=="vehicles" and subnav=="driving-history" and not raw else []
+        driving_history = domain == "vehicles" and subnav == "driving-history" and not raw
+        resprays = driving_records.respray_rows(self) if driving_history else []
+        driving_stunts = driving_records.stunt_rows(self) if driving_history else []
         play_totals=(menu_counts.play_totals(self._save,rows,subnav)
                      if domain=="activities" and subnav in ("sports","games") and not raw else None)
         if play_totals and subnav=="sports":
@@ -1982,6 +1984,7 @@ class SaveEditor:
             **({"gymExerciseTimes":gym_exercise_times} if gym_exercise_times else {}),
             **({"gymActivity":gym_activity} if gym_activity else {}),
             **({"resprays":resprays} if resprays else {}),
+            **({"drivingStunts":driving_stunts} if driving_stunts else {}),
             **({"shopCategories":shop_categories} if shop_categories is not None else {}),
             **({"studiedCounters": studied_counters} if studied_counters else {}),
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
@@ -2318,7 +2321,9 @@ class SaveEditor:
                     mission_totals.MODE:mission_totals.control}[mode]
             field = lookup(self,pointer) if hash_value=="0635cbd9" else None
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
-            if field and (field.get("unit")=="ms" or field.get("weaponExtra") or field.get("equipmentTime") or field.get("contactStat")) and type(field["value"]) is str:
+            if field and type(field["value"]) is str and (
+                    field.get("unit") == "ms" or field.get("weaponExtra") or field.get("equipmentTime")
+                    or field.get("contactStat") or field.get("drivingStunt")):
                 saved_value = str(current)
             if mode=="travel_stat" and type(current) is float:
                 saved_value = travel_history.distance_text(current)

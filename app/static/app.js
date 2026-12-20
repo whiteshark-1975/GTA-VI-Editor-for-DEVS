@@ -522,6 +522,7 @@ async function readFields(request){
   state.gymExerciseTimes = payload.gymExerciseTimes;
   state.gymActivity = payload.gymActivity;
   state.resprays = payload.resprays;
+  state.drivingStunts = payload.drivingStunts;
   state.shopCategories = payload.shopCategories;
   state.cheatContext = payload.cheatContext;
   state.cheatDifferences = payload.cheatDifferences;
@@ -1842,7 +1843,7 @@ function renderGymExercises(list) {
   draw();
 }
 
-function renderCounterSection(list, rows, title, openKey) {
+function renderCounterSection(list, rows, title, openKey, noteText="Total, Jason and Lucia are separate saved counters. A dash means the counter could not be verified.") {
   if (!rows?.length) return;
   const details = document.createElement("details");
   details.className = "respray-records";
@@ -1867,7 +1868,7 @@ function renderCounterSection(list, rows, title, openKey) {
     panel.className = "respray-panel";
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "Total, Jason and Lucia are separate saved counters. A dash means the counter could not be verified.";
+    note.textContent = noteText;
     panel.append(note);
     renderGroupedTable(panel, rows, "Saved category");
     panel.addEventListener("input", refresh);
@@ -1901,15 +1902,22 @@ function renderDrivingHistory(list) {
     return terms.every(term=>text.includes(term));
   });
   $("#fieldTotal").textContent=state.total+" driving records"+(terms.length&&resprays.length?" · "+resprays.length+" respray "+(resprays.length===1?"category":"categories"):"");
+  const maneuvers=(state.drivingStunts||[]).filter(row=>{
+    const text=["Driving stunts",row.label,row.description,...row.values.map(v=>v.label)].join(" ").toLowerCase();
+    return terms.every(term=>text.includes(term));
+  });
+  if(maneuvers.length && terms.length)$("#fieldTotal").textContent+=" · "+maneuvers.length+" driving stunts";
+  renderCounterSection(list,maneuvers,"Driving stunts","drivingStuntsOpen",
+    "These records cover all vehicles. Times and distances show saved values. Units are unconfirmed.");
   renderCounterSection(list, resprays, "Resprays", "respraysOpen");
   const bar=add(list,"div","drive-guide");
-  add(bar,"span","muted","Choose a model to edit its statistics. Owned now is a saved flag. Manage parked cars in Garage.");
+  if(state.fields.length)add(bar,"span","muted","Sort by saved values. Open a model to edit its history. Manage parked cars in Garage.");
   if(state.query){
     const reset=add(bar,"button","secondary","Clear filter");
     reset.type="button";
     reset.onclick=clearRecordFilter;
   }
-  if(!state.fields.length && !resprays.length)add(list,"p","muted","No matching driving records or resprays.");
+  if(!state.fields.length && !resprays.length && !maneuvers.length)add(list,"p","muted","No matching vehicles, stunts or resprays.");
   if(!state.fields.length)return;
   const filters=add(list,"div","drive-filters");
   const variant=add(filters,"select","secondary");
@@ -1919,16 +1927,31 @@ function renderDrivingHistory(list) {
     variant.add(new Option(name,name));
   const scope=add(filters,"select","secondary");
   scope.setAttribute("aria-label","Driving record filter");
-  for(const [text,value] of [["All records",""],["Non-zero in save","nonzero"],["Pending edits","pending"]])
+  for(const [text,value] of [["All records",""],["Non-zero in save","nonzero"],["Owned now flag","owned"],["Driving time recorded","driven"],["Pending edits","pending"]])
     scope.add(new Option(text,value));
   const result=add(filters,"span","muted");
   result.setAttribute("role","status");
+  const sort=add(filters,"select","secondary");
+  sort.setAttribute("aria-label","Sort driving records");
+  for(const [text,key] of [["Model name",""],["Most travel time","Travel time"],["Most driving · Jason","Jason · Driving time"],
+    ["Most driving · Lucia","Lucia · Driving time"],["Longest distance","Distance"],["Fastest speed","Fastest speed"],["Most modifications","Modifications"]]){
+    sort.add(new Option(text,key));
+  }
+  filters.insertBefore(sort,result);
   const cards=[];
+  sort.onchange=()=>{
+    const score=entry=>entry.scores.get(sort.value)??-1n;
+    const sorted=cards.slice().sort((a,b)=>score(a)>score(b)?-1:score(a)<score(b)?1:a.index-b.index);
+    for(const entry of sorted){
+      entry.metric(sort.value);
+      list.append(entry.details);
+    }
+  };
   function filter(){
     let shown=0;
     for(const entry of cards){
       const visible=(!variant.value||variant.value===entry.variant) &&
-        (!scope.value||(scope.value==="nonzero"?entry.nonzero:entry.pending()>0));
+        (!scope.value||(scope.value==="pending"?entry.pending()>0:entry[scope.value]));
       entry.details.hidden=!visible;
       if(visible)shown++;
     }
@@ -1944,15 +1967,28 @@ function renderDrivingHistory(list) {
     add(title,"strong","",record.label);
     add(title,"span","drive-variant",record.description);
     const status=add(title,"small","muted");
-    const time=record.values.find(v=>v.label==="Travel time");
-    if(time?.path)add(summary,"span","drive-time",formattedStat("ms",time.value));
+    const scores=new Map(record.values.filter(v=>v.path).map(v=>[v.label,
+      v.type==="integer"?BigInt(v.value):v.value]));
+    const owned=scores.get("Owned now")===true;
+    const driven=["Jason · Driving time","Lucia · Driving time","Travel time"].some(k=>scores.get(k)>0n);
+    const stat=add(summary,"span","drive-time");
+    function metric(key){
+      const v=record.values.find(v=>v.label===(key||"Travel time"));
+      stat.textContent=v?.path?formattedStat(v.unit,v.value):"—";
+      let small=title.querySelector(".drive-preview");
+      if(!small)small=add(title,"small","drive-preview");
+      small.textContent=key?key+" · "+stat.textContent:"";
+      small.hidden=!key;
+      stat.title=(key||"Travel time")+" · Saved"+(v?.unit==="ms"?" · HH:MM:SS.mmm":"");
+    }
+    metric("");
     const pending=()=>record.values.filter(v=>v.path&&state.pending.has(pendingKey(v))).length;
     const nonzero=record.values.some(v=>v.path && (v.type==="boolean"?v.value===true:
       v.type==="integer"?BigInt(v.value)!==0n:v.type==="number"&&v.value!==0));
-    cards.push({details,variant:record.description,nonzero,pending});
+    cards.push({details,variant:record.description,nonzero,pending,owned,driven,scores,index,metric});
     function refresh(){
       const count=pending();
-      status.textContent=record.values.filter(v=>v.path).length+" fields"+(count?" · "+count+" pending":"");
+      status.textContent=record.values.filter(v=>v.path).length+" fields"+(owned?" · Owned now":"")+(count?" · "+count+" pending":"");
       status.classList.toggle("good",!!count);
     }
     let built=false;

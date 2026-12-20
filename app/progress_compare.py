@@ -1072,6 +1072,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Wanted history",lambda view,_:wanted_history.rows(view)),
                          ("Driving history",lambda view,_:driving_records.rows(view)),
                          ("Resprays",lambda view,_:driving_records.respray_rows(view)),
+                         ("Driving stunts",lambda view,_:driving_records.stunt_rows(view)),
                          ("Equipment usage",equipment),("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
         try:
             old,missing=index(left,before,reader)
@@ -1090,6 +1091,8 @@ def history_changes(editor,left,right,before,after,issues):
                     change.update(area=extra_area,recordName=extra_name,weaponExtra=True)
                 if tab:
                     change["tab"]=tab
+                if group == "Driving stunts":
+                    change.update(area="vehicles", tab="driving-history")
                 yield change
         except (ValueError,TypeError,KeyError,IndexError,OverflowError,OSError,AttributeError,fl.FeatureError):
             issues.append(group+" · named comparison unavailable")

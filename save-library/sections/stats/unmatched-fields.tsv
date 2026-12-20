@@ -88,16 +88,8 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x487f1411		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x4c54d4c8	lifetimeheatareaduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x4e653980	raceslost	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x51871bc9	totaltime	0x06ab5e3e	stoppie	int64			No direct match
-				0x5b5eeffe	Total	0x51871bc9	totaltime	0x3b6ac10a	vehiclejump	int64			No direct match
-				0x5b5eeffe	Total	0x51871bc9	totaltime	0x4e3b613f	wheelie	int64			No direct match
-				0x5b5eeffe	Total	0x51871bc9	totaltime	0x69971caa	twowheel	int64			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0x151fa137	cardio	int32			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0xba36579a	muscle	int32			No direct match
-				0x5b5eeffe	Total	0x55060a7a	longestdist	0x06ab5e3e	stoppie	float			No direct match
-				0x5b5eeffe	Total	0x55060a7a	longestdist	0x3b6ac10a	vehiclejump	float			No direct match
-				0x5b5eeffe	Total	0x55060a7a	longestdist	0x4e3b613f	wheelie	float			No direct match
-				0x5b5eeffe	Total	0x55060a7a	longestdist	0x69971caa	twowheel	float			No direct match
 				0x5b5eeffe	Total	0x583ca5b2		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x5bf45fbe		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x5e3a0c18		0x00000000		int32			No direct match
@@ -121,10 +113,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x6d8621f6		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x6e19e974		0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0x702d5a0c	lastmissionname	0x00000000		int32			No direct match
-				0x5b5eeffe	Total	0x712fecd6	totaldist	0x06ab5e3e	stoppie	float			No direct match
-				0x5b5eeffe	Total	0x712fecd6	totaldist	0x3b6ac10a	vehiclejump	float			No direct match
-				0x5b5eeffe	Total	0x712fecd6	totaldist	0x4e3b613f	wheelie	float			No direct match
-				0x5b5eeffe	Total	0x712fecd6	totaldist	0x69971caa	twowheel	float			No direct match
 				0x5b5eeffe	Total	0x73cb6c05		0x6571c282	rhinotank	int32			No direct match
 				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x7772c949		0x00000000		u32			No direct match
@@ -187,10 +175,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xcc1794f6		0xdd245b9c	vehicle	u32			No direct match
 				0x5b5eeffe	Total	0xcc1794f6		0xf5a638b9	onfoot	u32			No direct match
 				0x5b5eeffe	Total	0xcd0f9ad5		0x3a0eb4fd	animal	u32			No direct match
-				0x5b5eeffe	Total	0xcee93e37	longesttime	0x06ab5e3e	stoppie	int64			No direct match
-				0x5b5eeffe	Total	0xcee93e37	longesttime	0x3b6ac10a	vehiclejump	int64			No direct match
-				0x5b5eeffe	Total	0xcee93e37	longesttime	0x4e3b613f	wheelie	int64			No direct match
-				0x5b5eeffe	Total	0xcee93e37	longesttime	0x69971caa	twowheel	int64			No direct match
 				0x5b5eeffe	Total	0xd00e0ce4		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xd27ac355	dist	0x669041fe		float			No direct match
 				0x5b5eeffe	Total	0xd27ac355	dist	0xdde6d19d		float			No direct match
