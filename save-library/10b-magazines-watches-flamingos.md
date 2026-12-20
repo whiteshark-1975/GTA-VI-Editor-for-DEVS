@@ -29,3 +29,5 @@ Flamingos / bookswaps need `experimental` opt-in in choice.
 ## High Rollerz
 
 During card Run 18 the player reported reading High Rollerz around stop 12 (Noah Marcus, Silver). The only changed UniqueCollectibles U entry was `collectiblemagazinewealth` (`0xdbbb16b1`, engine topic `wealth`), from `(0, 0)` to `(1, 5)`. This supports the display name association. The entry does not establish a timestamp or a magazine location. All 14 new linked ClearData props were cards. Keep the magazine separate from Noah’s card GUID.
+
+The player reports that magazine markers remain visible after reading. In Run 18, no retained GUID changed its linked ClearData payload. Track **Read** from the magazine entry independently of map visibility. No magazine-specific ClearData link was observed in this comparison. Do not require a GUID to count a read, remove a marker automatically or add it to card cleanup. Other magazines may need separate evidence.
