@@ -14,9 +14,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x25350e5c	Jason	0x2fd044fc		0x00000000		u32			No direct match
 				0x25350e5c	Jason	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0x25350e5c	Jason	0x39bd984e		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0x6a2101ee	numlevelups	0xba36579a	muscle	int32			No direct match
 				0x25350e5c	Jason	0x6d8621f6		0x00000000		u32			No direct match
-				0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32			No direct match
 				0x25350e5c	Jason	0xd00e0ce4		0x00000000		u32			No direct match
 				0x25350e5c	Jason	0xd7c0a41d		0x00000000		u32			No direct match
 				0x4162581a	bankdruthers	0x0e3a164e		0x1a4b1e08		bool			No direct match
@@ -223,9 +221,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0xb3634b85	Lucia	0x2fd044fc		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0xb3634b85	Lucia	0x39bd984e		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xba36579a	muscle	int32			No direct match
 				0xb3634b85	Lucia	0x6d8621f6		0x00000000		u32			No direct match
-				0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32			No direct match
 				0xb3634b85	Lucia	0xd00e0ce4		0x00000000		u32			No direct match
 				0xb3634b85	Lucia	0xd7c0a41d		0x00000000		u32			No direct match
 				0xe6902700		0x0e3a164e		0x1a4b1e08		bool			No direct match

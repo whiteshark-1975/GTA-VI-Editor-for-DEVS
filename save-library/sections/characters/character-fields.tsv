@@ -15,26 +15,30 @@ character	Capacities	Stamina capacity	Jason · Points	0x25350e5c	Jason	0x87f41b4
 character	Capacities	Stamina capacity	Jason · Rank	0x25350e5c	Jason	0xe118b47e	rank	0xbce54899	staminamax	int32	count	character_link	Linked control
 character	Capacities	Stamina capacity	Lucia · Points	0xb3634b85	Lucia	0x87f41b44	points	0xbce54899	staminamax	int32	count	character_link	Linked control
 character	Capacities	Stamina capacity	Lucia · Rank	0xb3634b85	Lucia	0xe118b47e	rank	0xbce54899	staminamax	int32	count	character_link	Linked control
-character	Training	Cardio	Jason · Level downs	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32	count	character_link	Linked control
-character	Training	Cardio	Jason · Level ups	0x25350e5c	Jason	0x6a2101ee	numlevelups	0x151fa137	cardio	int32	count	character_link	Linked control
 character	Training	Cardio	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0x151fa137	cardio	int32	count	character_link	Linked control
-character	Training	Cardio	Lucia · Level downs	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32	count	character_link	Linked control
-character	Training	Cardio	Lucia · Level ups	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x151fa137	cardio	int32	count	character_link	Linked control
 character	Training	Cardio	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0x151fa137	cardio	int32	count	character_link	Linked control
-character	Training	Focus	Jason · Level downs	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32	count	character_link	Linked control
-character	Training	Focus	Jason · Level ups	0x25350e5c	Jason	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32	count	character_link	Linked control
 character	Training	Focus	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0xe391e9e5	focus	int32	count	character_link	Linked control
-character	Training	Focus	Lucia · Level downs	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32	count	character_link	Linked control
-character	Training	Focus	Lucia · Level ups	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32	count	character_link	Linked control
 character	Training	Focus	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0xe391e9e5	focus	int32	count	character_link	Linked control
 character	Training	Strength	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0xba36579a	muscle	int32	count	character_link	Linked control
 character	Training	Strength	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0xba36579a	muscle	int32	count	character_link	Linked control
-character	Training	Weight	Jason · Level downs	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32	count	character_link	Linked control
-character	Training	Weight	Jason · Level ups	0x25350e5c	Jason	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32	count	character_link	Linked control
 character	Training	Weight	Jason · Stat level	0x25350e5c	Jason	0x29bf0dee	currentlevel	0x9c0e774c	weight	int32	count	character_link	Linked control
-character	Training	Weight	Lucia · Level downs	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32	count	character_link	Linked control
-character	Training	Weight	Lucia · Level ups	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32	count	character_link	Linked control
 character	Training	Weight	Lucia · Stat level	0xb3634b85	Lucia	0x29bf0dee	currentlevel	0x9c0e774c	weight	int32	count	character_link	Linked control
+character	Training history	Strength level downs	Jason	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32	count	training_counter	Control
+character	Training history	Strength level downs	Lucia	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xba36579a	muscle	int32	count	training_counter	Control
+character	Training history	Strength level ups	Jason	0x25350e5c	Jason	0x6a2101ee	numlevelups	0xba36579a	muscle	int32	count	training_counter	Control
+character	Training history	Strength level ups	Lucia	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xba36579a	muscle	int32	count	training_counter	Control
+character	Training | Training history	Cardio | Cardio level downs	Jason · Level downs | Jason	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32	count	character_link | training_counter	Control
+character	Training | Training history	Cardio | Cardio level downs	Lucia · Level downs | Lucia	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x151fa137	cardio	int32	count	character_link | training_counter	Control
+character	Training | Training history	Cardio | Cardio level ups	Jason · Level ups | Jason	0x25350e5c	Jason	0x6a2101ee	numlevelups	0x151fa137	cardio	int32	count	character_link | training_counter	Control
+character	Training | Training history	Cardio | Cardio level ups	Lucia · Level ups | Lucia	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x151fa137	cardio	int32	count	character_link | training_counter	Control
+character	Training | Training history	Focus | Focus level downs	Jason · Level downs | Jason	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32	count	character_link | training_counter	Control
+character	Training | Training history	Focus | Focus level downs	Lucia · Level downs | Lucia	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0xe391e9e5	focus	int32	count	character_link | training_counter	Control
+character	Training | Training history	Focus | Focus level ups	Jason · Level ups | Jason	0x25350e5c	Jason	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32	count	character_link | training_counter	Control
+character	Training | Training history	Focus | Focus level ups	Lucia · Level ups | Lucia	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0xe391e9e5	focus	int32	count	character_link | training_counter	Control
+character	Training | Training history	Weight | Weight level downs	Jason · Level downs | Jason	0x25350e5c	Jason	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32	count	character_link | training_counter	Control
+character	Training | Training history	Weight | Weight level downs	Lucia · Level downs | Lucia	0xb3634b85	Lucia	0xbc5bfe69	numleveldowns	0x9c0e774c	weight	int32	count	character_link | training_counter	Control
+character	Training | Training history	Weight | Weight level ups	Jason · Level ups | Jason	0x25350e5c	Jason	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32	count	character_link | training_counter	Control
+character	Training | Training history	Weight | Weight level ups	Lucia · Level ups | Lucia	0xb3634b85	Lucia	0x6a2101ee	numlevelups	0x9c0e774c	weight	int32	count	character_link | training_counter	Control
 character	Wallet	Cash on hand	Jason · Pocket cash	0x25350e5c	Jason	0x6cd9e9f2	moneyownednowpocket	0x00000000		int64	money	character_link	Linked control
 character	Wallet	Cash on hand	Lucia · Pocket cash	0xb3634b85	Lucia	0x6cd9e9f2	moneyownednowpocket	0x00000000		int64	money	character_link	Linked control
 character	Wallet	Checking counter	Jason	0x25350e5c	Jason	0xf910bc27	moneyownednowbank	0x00000000		int64	money	wallet_counter	Control

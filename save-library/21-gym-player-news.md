@@ -8,7 +8,7 @@ For each player, ScriptCharacterPhysique (46f14889) stores Strength sessions (9e
 
 Verify one physique section, one Stats section, unique records and agreement with the player's currentlevel stat before writing. Missing meters, mismatched levels and counts outside the verified range remain visible where available without generating new records.
 
-The [linked field list](sections/characters/character-fields.tsv) identifies 38 linked Stats records on the shared example. A linked control edits several related values through the character writer. It does not expose a free-standing write for each mirror.
+The [linked field list](sections/characters/character-fields.tsv) identifies 38 linked Stats records on the shared example. A linked control edits several related values through the character writer. Twelve linked history values also have direct controls. This leaves 26 linked-only records.
 
 * Each capacity updates points and rank alongside both attribute slots. Current health is separate.
 * Strength, cardio, focus and weight display the stored level plus one. For cardio, focus and weight the engine increases the appropriate history counter to preserve the difference between level ups and downs. It does not apply this rule to strength.
@@ -102,3 +102,11 @@ One-way like the game. Likes are separate if present — mark-read does not inve
 
 `tools/edit_workspace/_apply_remax.py` 
 `tools/edit_workspace/_apply_changelog_pack.py` (remake + news + wanted + records + cards)
+
+## Training history for Lucia and Jason
+
+Character → Vitals & training has sixteen history controls on the sample. Each player has Level ups and Level downs for Strength, Cardio, Focus and Weight. These count past changes. Sessions measure progress toward the next level.
+
+Read the unique int32 numlevelups and numleveldowns by owner and attribute. The qualifier for Strength is muscle. Edit in the range 0 to 2,147,483,647. Missing or ambiguous addresses are skipped.
+
+Strength history is independent in this engine. For Cardio, Focus and Weight, changing a level normally grows one count until ups minus downs equals the displayed level minus one. Explicit history edits run after automatic changes. The panel warns about discrepancies. Use automatic counts removes both manual overrides for that player and attribute. Editing a count alone does not raise a character level.

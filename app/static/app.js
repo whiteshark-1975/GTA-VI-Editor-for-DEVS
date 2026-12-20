@@ -7996,7 +7996,8 @@ function renderCharacter(list) {
   const skills = Array.from({length:7}, (_, i) => "skill" + (i + 1));
   const controls = new Map();
   const trainingSessions=state.fields.flatMap(row=>row.values.map(v=>v.trainingMeter).filter(Boolean));
-  const characterRows=[...state.fields,...trainingSessions.map(v=>({label:v.recordName,values:[v]}))];
+  const histories=state.fields.flatMap(row=>row.values.flatMap(v=>v.trainingHistory||[]));
+  const characterRows=[...state.fields,...[...trainingSessions,...histories].map(v=>({label:v.recordName,values:[v]}))];
   for (const row of characterRows) for (const item of row.values) {
     if (!item.path || item.readOnly) continue;
     item.recordName=row.label;
@@ -8026,7 +8027,7 @@ function renderCharacter(list) {
     field.input.addEventListener("input", fn);
     fn();
   }
-  function mark(cell, field) {
+  function mark(cell, field, showHint=true) {
     const note = add(cell,"small","crew-change");
     watch(field, () => {
       const changed = state.pending.has(pendingKey(field.item));
@@ -8041,7 +8042,7 @@ function renderCharacter(list) {
         detail.textContent=draft && !draft.error ? capacitySummary(field.item,draft.value) : field.item.hint;
         detail.hidden=!detail.textContent;
       });
-    }else if (field.item.hint) add(cell,"small","crew-warning",field.item.hint);
+    }else if (showHint && field.item.hint) add(cell,"small","crew-warning",field.item.hint);
   }
   function action(cell, person, key, code, label, enabled) {
     const f = get(person,key);
@@ -8375,6 +8376,54 @@ function renderCharacter(list) {
     if (f?.item.available) action(cell,p,"repair",1,"Repair body",true);
     else add(cell,"small","",f?.item.known?"Body values agree":"Body check unavailable");
   });
+  for(const key of [...training,"weight"]){
+    const fields=histories.filter(h=>h.trainingAttribute===key);
+    if(!fields.length)continue;
+    const name=({muscle:"Strength",cardio:"Cardio",focus:"Focus",weight:"Weight"})[key];
+    row(main,name+" history",key==="muscle"?"Independent of level changes.":"Level changes update these counts. Manual edits override them.",(cell,person)=>{
+      const pair=add(cell,"div","crew-history");
+      const level=get(person,key);
+      const counters=["LevelUps","LevelDowns"].map((suffix,i)=>{
+        const field=get(person,key+suffix);
+        const box=add(pair,"label","",i?"Level downs":"Level ups");
+        if(!field){add(box,"small","","Unavailable");return;}
+        box.append(field.input);
+        mark(box,field,false);
+        return field;
+      });
+      if(!level||!counters.every(Boolean)||!counters[0].item.linkedLevel)return;
+      const status=add(cell,"small","history-status");
+      const reset=button(cell,"Use automatic counts",()=>{
+        for(const f of counters){
+          f.input.value=String(f.item.value);
+          f.input.dispatchEvent(new Event("input",{bubbles:true}));
+        }
+      },person+" · "+name+" · Use automatic counts");
+      reset.className="history-reset";
+      function update(){
+        const drafts=counters.map(f=>state.pending.get(pendingKey(f.item)));
+        const target=state.pending.get(pendingKey(level.item));
+        reset.hidden=!drafts.some(Boolean);
+        if(drafts.some(d=>d?.error)||target?.error){
+          status.textContent="Check the highlighted values";
+          return;
+        }
+        const desired=Number(target?.value??level.item.value)-1;
+        let [up,down]=counters.map(f=>Number(f.item.value));
+        if(target){
+          if(up-down<desired)up=desired+down;
+          else if(up-down>desired)down=up-desired;
+        }
+        up=Number(drafts[0]?.value??up);
+        down=Number(drafts[1]?.value??down);
+        const matches=up-down===desired;
+        status.classList.toggle("crew-warning",!matches);
+        status.textContent=!matches?"Counts differ from level "+(desired+1):
+          target?"After Apply · "+up+" up / "+down+" down":"Matches level "+(desired+1);
+      }
+      for(const field of [...counters,level])watch(field,update);
+    });
+  }
   group(main,"Capacity",bars,"Max bars");
   for (const [i,k] of bars.entries()) row(main,["Health bar","Stamina bar","Melee bar","Focus bar"][i],
     i===0?"Changing bar length leaves current health unchanged.":"",(cell,p)=>value(cell,p,k));

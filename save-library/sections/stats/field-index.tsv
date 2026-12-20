@@ -5,7 +5,7 @@ activities	sections/activities/sports-fields.tsv	856
 animals	sections/animals/animals-fields.tsv	1462
 challenges	sections/challenges/challenges-fields.tsv	9
 challenges	sections/challenges/cheats-fields.tsv	1
-characters	sections/characters/character-fields.tsv	46
+characters	sections/characters/character-fields.tsv	50
 collectibles	sections/collectibles/exploration-fields.tsv	18
 contacts	sections/contacts/contacts-fields.tsv	62
 gangs	sections/gangs/gangs-fields.tsv	560
@@ -22,7 +22,7 @@ stats	sections/stats/combat-fields.tsv	695
 stats	sections/stats/shops-venues-fields.tsv	987
 stats	sections/stats/stats-fields.tsv	1533
 stats	sections/stats/travel-fields.tsv	285
-stats	sections/stats/unmatched-fields.tsv	241
+stats	sections/stats/unmatched-fields.tsv	237
 stats	sections/stats/wanted-fields.tsv	258
 story	sections/story/story-recap-fields.tsv	445
 stunts	sections/stunts/stunts-fields.tsv	3370

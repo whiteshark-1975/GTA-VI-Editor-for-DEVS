@@ -16,6 +16,9 @@ import world
 SECTION = "22a87829"
 PEOPLE = ("lucia", "jason")
 TRAINING = {"muscle": "Strength", "cardio": "Cardio", "focus": "Focus"}
+TRAINING_HISTORY = {**TRAINING, "weight": "Weight"}
+LEVEL_COUNTERS = (("numlevelups", "LevelUps", "Level ups"), ("numleveldowns", "LevelDowns", "Level downs"))
+LEVEL_COUNTER_MAX = fl.savedit.TYPE_RANGE["int32"][1]
 TRAINING_SESSIONS = {"muscle": "muscleSessions", "cardio": "cardioSessions"}
 TRAINING_SESSION_MAX = 2  # levels.METER: completing the next session advances the level and resets the meter.
 ATTRIBUTES = {"meter": player.METER_SLOT, **{
@@ -44,12 +47,65 @@ WALLET_COUNTERS = {
 WALLET_COUNTER_MAX = (1 << 63) - 1
 
 
+def _level_counter(stats, duplicates, who, key, base):
+    identity = (fl.h(base), fl.h(key), fl.h(levels.OWNER[who]))
+    record = stats.row(*identity)
+    if (identity not in duplicates and record and record["type"] == "int32"
+            and type(record["value"]) is int and 0 <= record["value"] <= LEVEL_COUNTER_MAX):
+        return record
+    return None
+
+
+def training_counter_rows(data):
+    """Expose the exact saved history counters independently of the level controls."""
+    from category_views import duplicate_stat_keys
+    from editor import SaveEditor
+
+    try:
+        save = fl.Save(data)
+        if sum(entry[0] == fl.STATS for entry in save.ents) != 1:
+            return []
+        text = save.text(fl.STATS)
+        stats = fl.Stats(text)
+        duplicates = duplicate_stat_keys(stats)
+        root = fl.payload(text, fl.STATS)
+    except WALLET_READ_ERRORS:
+        return []
+
+    records = []
+    for key, title in TRAINING_HISTORY.items():
+        linked = key in levels.KEEP_COUNTS
+        for base, suffix, label in LEVEL_COUNTERS:
+            name = f"{title} {label.lower()}"
+            hint = ("An explicit edit overrides the stored counter after any level change in this Apply."
+                    if linked else "Edits the saved history counter independently of Strength.")
+            values = []
+            for who in PEOPLE:
+                record = _level_counter(stats, duplicates, who, key, base)
+                if record is None:
+                    continue
+                source = SaveEditor._stat_value_path(root, record["group"], record["row"])
+                value = record["value"]
+                values.append(dict(label=who.title(), recordName=name, trainingCounter=base, trainingAttribute=key,
+                                   linkedLevel=linked, mode="character", section=SECTION, type="integer",
+                                   gameType="int32", unit="count", path=f"/character/{who}/{key}{suffix}",
+                                   sourcePath=source, sourceSection=f"{fl.STATS:08x}", value=value, minimum=0,
+                                   maximum=LEVEL_COUNTER_MAX, expected=[base, key, who, source, value], hint=hint))
+            if values:
+                records.append(dict(label=name, description=hint, sectionName="Training history", values=values))
+    return records
+
+
 def training_records(data):
     """Keep the saved levels separate from progress, counters and appearance."""
+    from category_views import duplicate_stat_keys
+
     save, physique, stats = levels._load(data)
     looks = levels._looks(save)
+    unique_stats = sum(entry[0] == fl.STATS for entry in save.ents) == 1
+    duplicates = duplicate_stat_keys(stats) if unique_stats else set()
     for who in PEOPLE:
-        for key, title in {**TRAINING, "weight": "Weight"}.items():
+        for key, title in TRAINING_HISTORY.items():
             record = physique[who].get(key)
             if not record:
                 continue
@@ -60,11 +116,11 @@ def training_records(data):
             current = stats.value("currentlevel", key, owner)
             if type(current) is int:
                 fields["Stat level"] = current + 1
-            if key in levels.KEEP_COUNTS:
-                for stat, label in (("numlevelups", "Level ups"), ("numleveldowns", "Level downs")):
-                    value = stats.value(stat, key, owner)
-                    if type(value) is int:
-                        fields[label] = value
+            if unique_stats:
+                for stat, _, label in LEVEL_COUNTERS:
+                    counter = _level_counter(stats, duplicates, who, key, stat)
+                    if counter is not None:
+                        fields[label] = counter["value"]
             if key == "muscle":
                 fields["Body value"] = record["progress"][1]
             if who in looks and key in ("muscle","weight"):
@@ -229,6 +285,10 @@ def rows(data, *, include_wallet=True):
     for who in PEOPLE:
         cell(who, "meter", people[who]["meter"], 0, player.METER_FULL)
     meters = _training_meters(data)
+    history = {}
+    for record in training_counter_rows(data):
+        for field in record["values"]:
+            history.setdefault((field["label"].lower(), field["trainingAttribute"]), []).append(field)
     for key, title in TRAINING.items():
         row(title, "Training", "Top strength sets weight to level 1" if key == "muscle" else "Level")
         for who in PEOPLE:
@@ -240,11 +300,13 @@ def rows(data, *, include_wallet=True):
                 cell(who, key, None)
             if key in TRAINING_SESSIONS:
                 result[-1]["values"][-1]["trainingMeter"] = meters[f"/character/{who}/{TRAINING_SESSIONS[key]}"]
+            result[-1]["values"][-1]["trainingHistory"] = history.get((who, key), [])
     row("Weight", "Training", "Body weight · Excluded from Max")
     for who in PEOPLE:
         weight = bodies[who]["weight"] or {}
         cell(who, "weight", weight["value"] + 1 if weight else None, 1, training["weightMax"] + 1 if training["weightOffered"] else None,
              [weight, bodies[who]["levels"].get("muscle", {}).get("value")])
+        result[-1]["values"][-1]["trainingHistory"] = history.get((who, "weight"), [])
     row("Repair body", "Body", "Restore matching strength, body and weight records")
     for who in PEOPLE:
         body = bodies[who]["body"]
@@ -687,38 +749,40 @@ def wallet_counter_rows(data):
     return records
 
 
-def _write_wallet_counters(data, targets, before, error):
+def _write_stored_counters(data, targets, before, error, counter_rows, kind):
     try:
         save = fl.Save(data)
         text = save.text(fl.STATS)
-        current = {item["path"]: item for row in wallet_counter_rows(data) for item in row["values"]}
+        current = {item["path"]: item for row in counter_rows(data) for item in row["values"]}
         replacement = []
         for path, target in targets.items():
             field = current.get(path)
             if not field or field["expected"][:-1] != before[path]["expected"][:-1]:
-                raise fl.FeatureError("wallet_counter_layout")
+                raise fl.FeatureError("counter_layout")
+            if field.get("trainingCounter") and not field["linkedLevel"] and field["value"] != before[path]["value"]:
+                raise fl.FeatureError("counter_layout")
             if field["value"] == target:
                 continue
             *parts, index = field["sourcePath"].strip("/").split("/")
             start, _ = fl.walk(text, *parts)
             first, last = fl.elements(text, start)[int(index)]
-            if text[first:last] != field["value"].encode("ascii"):
-                raise fl.FeatureError("wallet_counter_verify")
-            replacement.append((first, last, target.encode("ascii")))
+            if text[first:last] != str(field["value"]).encode("ascii"):
+                raise fl.FeatureError("counter_verify")
+            replacement.append((first, last, str(target).encode("ascii")))
         if not replacement:
             return data
         for first, last, token in sorted(replacement, reverse=True):
             text = text[:first] + token + text[last:]
         save.set_text(fl.STATS, text)
         built = save.build()
-        checked = {item["path"]: item for row in wallet_counter_rows(built) for item in row["values"]}
+        checked = {item["path"]: item for row in counter_rows(built) for item in row["values"]}
         if current.keys() != checked.keys() or any(
                 checked[path]["expected"][:-1] != item["expected"][:-1]
                 or checked[path]["value"] != targets.get(path, item["value"]) for path, item in current.items()):
-            raise fl.FeatureError("wallet_counter_verify")
+            raise fl.FeatureError("counter_verify")
         return built
     except WALLET_READ_ERRORS:
-        raise error("write_failed", "The stored wallet counter edit did not verify.") from None
+        raise error("write_failed", f"The stored {kind} counter edit did not verify.") from None
 
 def _account_amounts(info):
     return {kind: sorted((item["inv"], item["value"]) for item in info["items"] if item["kind"] == kind)
@@ -831,6 +895,8 @@ def fields(data):
             meter = field.get("trainingMeter")
             if meter and "path" in meter:
                 controls[meter["path"]] = meter
+            for counter in field.get("trainingHistory", []):
+                controls[counter["path"]] = counter
     return controls
 
 
@@ -863,6 +929,7 @@ def update(editor, section, path, value, expected, error):
     caps, gym, person, attrs, targets, world_changes, accounts = {}, {}, {}, [], {}, {}, {}
     counters = {}
     meters = {}
+    history = {}
     for name, raw in value.items():
         cell = before[name]
         if expected[name] != cell["expected"]:
@@ -877,6 +944,8 @@ def update(editor, section, path, value, expected, error):
             continue
         if cell.get("trainingSession") and type(raw) not in (str, int):
             raise error("bad_value", "Enter a whole number of training sessions.")
+        if cell.get("trainingCounter") and type(raw) not in (str, int):
+            raise error("bad_value", "Enter a whole number for the saved training counter.")
         if type(raw) not in (str, int, float):
             raise error("bad_value", "Enter a number")
         _, _, who, key = name.split("/")
@@ -885,6 +954,9 @@ def update(editor, section, path, value, expected, error):
             raise error("out_of_range", f"Choose a value from {cell['minimum']} to {cell['maximum']}")
         if cell.get("trainingSession"):
             meters[name] = n
+            continue
+        if cell.get("trainingCounter"):
+            history[name] = n
             continue
         targets[name] = n
         if key == "cash":
@@ -1001,8 +1073,11 @@ def update(editor, section, path, value, expected, error):
         built = _write_training_meters(built, meters, before, error)
         targets.update(meters)
     if counters:
-        built = _write_wallet_counters(built, counters, before, error)
+        built = _write_stored_counters(built, counters, before, error, wallet_counter_rows, "wallet")
         targets.update(counters)
+    if history:
+        built = _write_stored_counters(built, history, before, error, training_counter_rows, "training")
+        targets.update(history)
     if built == data:
         return {"changed": False, "value": value}
     editor._commit(built, section, path, "Character", {k: before[k]["value"] for k in targets}, targets)

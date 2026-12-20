@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit 16 training history counters for Jason and Lucia, preview linked updates and restore automatic counts by attribute.
+
 - Edit 40 more Stats values across 33 rows. Jump to pending changes and restore individual drafts in either Stats view.
 
 - Racing now includes four additional editable history counters. Equipment fits intermediate window widths.
