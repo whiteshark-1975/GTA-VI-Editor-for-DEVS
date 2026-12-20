@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Documentation
 
+- Run 18 linked 13 route stops and one separate Lance pickup. Gerry Northgate remains an earlier-save check. Documented the High Rollerz magazine observation separately.
+
 - Linked all 15 Run 17 stops to world records and refreshed the editor map data. Updated the card research guide with the Run 17 totals, location confidence levels and checks for physical pickups, map markers and respawns.
 - Documented the mission and stage capture plan, including safehouse changes and the Chapter 3 rollback test. Playable rollback remains research. The research notes do not change story progression.
 

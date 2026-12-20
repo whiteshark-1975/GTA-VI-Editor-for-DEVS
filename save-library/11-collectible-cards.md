@@ -1,10 +1,10 @@
 # 11 — Collectible cards (480 / 18 sets)
 
-## World pickup research through Run 17
+## World pickup research through Run 18
 
-The [shared world table](generated/card-world.tsv) contains 366 observed world records. Of these, 241 have both collectible and inventory IDs and 125 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+The [shared world table](generated/card-world.tsv) contains 379 observed world records. Of these, 255 have both collectible and inventory IDs and 124 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
 
-Run 18 is next. Runs 18–24 cover 102 planned stops. Run 25 revisits misses and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
+Run 19 is next. Runs 19–24 cover 88 planned stops. Run 25 splits misses and earlier-save checks into booklets of up to 15 and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
 
 The goal is to suppress verified physical pickups using linked GuidData, ClearData and ExpirationData records. Rebuild references against the destination save. Check the physical pickup and map marker independently after reload, then check for respawn. The controlled Gold Badge result below does not establish that all cards or containers behave alike. Inventory edits alone leave world records unchanged.
 
@@ -185,3 +185,11 @@ All 15 stops yielded a new named world record within 10.1 metres of its pin, a c
 Kadisha (Pink) preceded Femi-Nemesis (Silver) in the save despite their route order. Match by identity, position and inventory before using timestamps. Rightwing is Right Wing in inventory. The Deep Red variants of Samuel Buono and Christian Freeman display as Red.
 
 The 17 reviewed routes contain 249 stops. Of these, 236 have a linked world pickup and 13 need review. Five were missed and eight were already collected without a confirmed standalone match. The wider pool includes five linked sites outside these route stops. Keep completed routes separate from per-site confidence.
+
+### Run 18 · Vice City
+
+Fourteen distinct additions raised the inventory from 246 to 260 different cards and from 251 to 265 total copies. Lucia gained 12 and Jason two. Stops 2–14 each matched a new world GUID, inventory gain and collectible change within 11 metres of the pin.
+
+Stop 1, Gerry Northgate (Standard), was already in Jason’s inventory. Collectible `0x4f602f8c` was unchanged. Keep it on the earlier-save list. Lance (Standard) was a separate pickup about 207 metres from Gerry’s pin and 9 metres from Lance’s own pin. It paired existing world GUID `0xc65893e382e3bb0a` with collectible `0x44dae8b3` and item `0xcadf0a03`.
+
+Stop 12, Noah Marcus (Silver), has its own GUID `0x818e77cc22e3d858`. See the separate [High Rollerz magazine observation](10b-magazines-watches-flamingos.md#high-rollerz). The 263 route stops now have 249 confirmed sites and 14 open checks. Off-route evidence contributes six more linked sites.

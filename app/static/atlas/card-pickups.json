@@ -34,6 +34,16 @@
     "x": 238.44339,
     "y": 5651.908203
   },
+  "0de8779b": {
+    "pin": "card-right-wing-027",
+    "x": 2.481951,
+    "y": -1439.808105
+  },
+  "0f292365": {
+    "pin": "card-liberty-city-wrath-017",
+    "x": 552.064209,
+    "y": -561.034912
+  },
   "0f489d54": {
     "pin": "card-liberty-city-penetrators-016",
     "x": -757.091187,
@@ -264,6 +274,11 @@
     "x": 1893.244873,
     "y": 573.440735
   },
+  "3828bd3a": {
+    "pin": "card-vice-city-club-de-futbol-019",
+    "x": -591.633911,
+    "y": -731.517639
+  },
   "39e106d7": {
     "pin": "card-los-santos-pounders-017",
     "x": 277.329559,
@@ -333,6 +348,16 @@
     "pin": "card-vice-city-narcos-017",
     "x": -6239.30127,
     "y": 3479.159424
+  },
+  "445f338f": {
+    "pin": "card-liberty-city-penetrators-013",
+    "x": -281.743652,
+    "y": -806.271057
+  },
+  "44dae8b3": {
+    "pin": "collectible-card-064",
+    "x": 2179.370117,
+    "y": -496.925537
   },
   "46288c46": {
     "pin": "card-right-wing-019",
@@ -424,6 +449,11 @@
     "x": 1437.115723,
     "y": 1007.084412
   },
+  "5b41c467": {
+    "pin": "card-liberty-city-wrath-003",
+    "x": 643.900146,
+    "y": -2162.406006
+  },
   "5bb7ec56": {
     "pin": "card-right-wing-017",
     "x": -870.292358,
@@ -443,6 +473,11 @@
     "pin": "card-right-wing-009",
     "x": -2988.625,
     "y": 4246.044922
+  },
+  "5db33c04": {
+    "pin": "card-los-santos-panic-009",
+    "x": -533.025452,
+    "y": -698.251282
   },
   "5f09452e": {
     "pin": "card-vice-city-flamingos-020",
@@ -674,6 +709,11 @@
     "x": 1474.628174,
     "y": 607.709595
   },
+  "88b7b6d9": {
+    "pin": "card-vice-city-club-de-futbol-016",
+    "x": 1185.991455,
+    "y": -1506.983154
+  },
   "89826a64": {
     "pin": "card-right-wing-010",
     "x": -5600.301758,
@@ -693,6 +733,11 @@
     "pin": "card-ed-comics-013",
     "x": -4495.078613,
     "y": 222.206284
+  },
+  "8d7539a8": {
+    "pin": "card-vice-city-manatees-028",
+    "x": 60.493443,
+    "y": -1730.201172
   },
   "8dfec2d8": {
     "pin": "card-right-wing-020",
@@ -773,6 +818,11 @@
     "pin": "card-vice-city-flamingos-025",
     "x": -3552.90918,
     "y": 839.597778
+  },
+  "9f0d8320": {
+    "pin": "card-legends-of-ratface-034",
+    "x": 550.790466,
+    "y": -1838.78186
   },
   "a059e3de": {
     "pin": "card-los-santos-corkers-025",
@@ -1049,6 +1099,11 @@
     "x": -1252.468994,
     "y": 26.133179
   },
+  "cfdb45fa": {
+    "pin": "card-vice-city-flamingos-031",
+    "x": -738.334717,
+    "y": -1266.771851
+  },
   "d0a624a5": {
     "pin": "card-vice-city-club-de-futbol-026",
     "x": -2042.481689,
@@ -1079,6 +1134,11 @@
     "x": -1125.990112,
     "y": 1351.581543
   },
+  "df3c54c5": {
+    "pin": "card-los-santos-pounders-016",
+    "x": -607.66803,
+    "y": -928.888611
+  },
   "dfdfbb20": {
     "pin": "card-liberty-city-swingers-017",
     "x": -6334.357422,
@@ -1093,6 +1153,11 @@
     "pin": "card-legends-of-ratface-018",
     "x": -3196.125488,
     "y": 4073.252441
+  },
+  "e23e1294": {
+    "pin": "card-vice-city-club-de-futbol-025",
+    "x": -194.627289,
+    "y": -38.506927
   },
   "e24d3dec": {
     "pin": "card-liberty-city-penetrators-024",
@@ -1203,5 +1268,10 @@
     "pin": "card-legends-of-ratface-020",
     "x": -117.189018,
     "y": 5257.330566
+  },
+  "fff7d795": {
+    "pin": "hidden-package-006",
+    "x": -291.656097,
+    "y": -1050.057129
   }
 }
