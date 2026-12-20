@@ -52,30 +52,117 @@ gangs/criminal		Walker Farm	Discovered (saved flag)	0xe1be0096	compoundcriminalm
 gangs/criminal		Walker Farm	Hits	0xe1be0096	compoundcriminalmushroomgrow	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
 gangs/criminal		Walker Farm	Key loot found	0xe1be0096	compoundcriminalmushroomgrow	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
 gangs/criminal	Backroom Weed Front	Locked Safe	Taken	0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Backroom Weed Front	Slot 1 / Locked Safe	Item key	0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Backroom Weed Front	Slot 2 / Empty	Item key	0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/criminal	Backroom Weed Front	Slot 2 / Empty	Taken (empty slot)	0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/criminal	Backroom Weed Front	Slot 3 / Empty	Item key	0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Backroom Weed Front	Slot 3 / Empty	Taken (empty slot)	0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Backroom Weed Front	Slot 4 / Empty	Item key	0x7fc09fac	frontcriminalbarbershopdrugs	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Backroom Weed Front	Slot 4 / Empty	Taken (empty slot)	0x7fc09fac	frontcriminalbarbershopdrugs	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Carter Mining Boathouse	Locked Safe	Taken	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Carter Mining Boathouse	Slot 1 / Locked Safe	Item key	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Carter Mining Boathouse	Slot 2 / Empty	Item key	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/criminal	Carter Mining Boathouse	Slot 2 / Empty	Taken (empty slot)	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/criminal	Carter Mining Boathouse	Slot 3 / Empty	Item key	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Carter Mining Boathouse	Slot 3 / Empty	Taken (empty slot)	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Carter Mining Boathouse	Slot 4 / Empty	Item key	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Carter Mining Boathouse	Slot 4 / Empty	Taken (empty slot)	0xd8e66f3b	compoundcriminalnarcoboatrunner	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Chatfield Storage & Logistics	Office Safe	Taken	0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/criminal	Chatfield Storage & Logistics	Progen Purple Drank Emerus	Taken	0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/criminal	Chatfield Storage & Logistics	Quarter Mile ES9 Pistol	Taken	0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Chatfield Storage & Logistics	Slot 1 / Progen Purple Drank Emerus	Item key	0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Chatfield Storage & Logistics	Slot 2 / Quarter Mile ES9 Pistol	Item key	0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/criminal	Chatfield Storage & Logistics	Slot 3 / Office Safe	Item key	0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/criminal	Chatfield Storage & Logistics	Slot 4 / Empty	Item key	0xc41c3def	compoundcriminalcartheftring	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Chatfield Storage & Logistics	Slot 4 / Empty	Taken (empty slot)	0xc41c3def	compoundcriminalcartheftring	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Cigar Import Front	Locked Safe	Taken	0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Cigar Import Front	Slot 1 / Locked Safe	Item key	0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Cigar Import Front	Slot 2 / Empty	Item key	0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/criminal	Cigar Import Front	Slot 2 / Empty	Taken (empty slot)	0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/criminal	Cigar Import Front	Slot 3 / Empty	Item key	0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Cigar Import Front	Slot 3 / Empty	Taken (empty slot)	0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Cigar Import Front	Slot 4 / Empty	Item key	0xfb08eb6e	frontcriminalcigarimport	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Cigar Import Front	Slot 4 / Empty	Taken (empty slot)	0xfb08eb6e	frontcriminalcigarimport	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Exotic Animals Front	Locked Safe	Taken	0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Exotic Animals Front	Slot 1 / Locked Safe	Item key	0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Exotic Animals Front	Slot 2 / Empty	Item key	0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/criminal	Exotic Animals Front	Slot 2 / Empty	Taken (empty slot)	0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/criminal	Exotic Animals Front	Slot 3 / Empty	Item key	0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Exotic Animals Front	Slot 3 / Empty	Taken (empty slot)	0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Exotic Animals Front	Slot 4 / Empty	Item key	0xca5c31e9	frontcriminalexoticanimals	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Exotic Animals Front	Slot 4 / Empty	Taken (empty slot)	0xca5c31e9	frontcriminalexoticanimals	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Gas Station Meth Front	Safe	Taken	0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Gas Station Meth Front	Slot 1 / Safe	Item key	0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Gas Station Meth Front	Slot 2 / Empty	Item key	0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/criminal	Gas Station Meth Front	Slot 2 / Empty	Taken (empty slot)	0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/criminal	Gas Station Meth Front	Slot 3 / Empty	Item key	0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Gas Station Meth Front	Slot 3 / Empty	Taken (empty slot)	0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Gas Station Meth Front	Slot 4 / Empty	Item key	0xaac2bafb	frontcriminalgasstationmeth	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Gas Station Meth Front	Slot 4 / Empty	Taken (empty slot)	0xaac2bafb	frontcriminalgasstationmeth	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Industrial Weed Grow	Chronic Vatra SMG	Taken	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/criminal	Industrial Weed Grow	Safe	Taken	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Industrial Weed Grow	Slot 1 / Chronic Vatra SMG	Item key	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Industrial Weed Grow	Slot 2 / Safe	Item key	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/criminal	Industrial Weed Grow	Slot 3 / Vapid Cultivator Sandking	Item key	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/criminal	Industrial Weed Grow	Slot 4 / Empty	Item key	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Industrial Weed Grow	Slot 4 / Empty	Taken (empty slot)	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Industrial Weed Grow	Vapid Cultivator Sandking	Taken	0x4b3cabc3	compoundcriminalindustrialweedgrow	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/criminal	Leonida Carrier Warehouse	Canis Gunrunner Kamacho	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
 gangs/criminal	Leonida Carrier Warehouse	Crowex Octane Midas	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/criminal	Leonida Carrier Warehouse	GRX 556 Assault Rifle	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/criminal	Leonida Carrier Warehouse	Office safe	Taken	0x5fe3c3ea	compoundcriminalweaponsexport	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Leonida Carrier Warehouse	Slot 1 / Office safe	Item key	0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Leonida Carrier Warehouse	Slot 2 / Crowex Octane Midas	Item key	0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/criminal	Leonida Carrier Warehouse	Slot 3 / GRX 556 Assault Rifle	Item key	0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/criminal	Leonida Carrier Warehouse	Slot 4 / Canis Gunrunner Kamacho	Item key	0x5fe3c3ea	compoundcriminalweaponsexport	0x6112a557		0x76fb5767		u32		gang	Read only
 gangs/criminal	Mill Station Radar Base	Hostile Super400 Shotgun	Taken	0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/criminal	Mill Station Radar Base	Locked Safe	Taken	0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Mill Station Radar Base	Slot 1 / Locked Safe	Item key	0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Mill Station Radar Base	Slot 2 / Hostile Super400 Shotgun	Item key	0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/criminal	Mill Station Radar Base	Slot 3 / Empty	Item key	0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Mill Station Radar Base	Slot 3 / Empty	Taken (empty slot)	0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Mill Station Radar Base	Slot 4 / Empty	Item key	0xc6168629	compoundcriminalgraffitilab	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Mill Station Radar Base	Slot 4 / Empty	Taken (empty slot)	0xc6168629	compoundcriminalgraffitilab	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Ocean Beach Lab	Locked safe	Taken	0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/criminal	Ocean Beach Lab	Slot 1 / Zodiac Nipper .38 Pistol	Item key	0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Ocean Beach Lab	Slot 2 / Locked safe	Item key	0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/criminal	Ocean Beach Lab	Slot 3 / Empty	Item key	0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Ocean Beach Lab	Slot 3 / Empty	Taken (empty slot)	0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Ocean Beach Lab	Slot 4 / Empty	Item key	0x865ff13b	compoundcriminalecstasygarage	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Ocean Beach Lab	Slot 4 / Empty	Taken (empty slot)	0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Ocean Beach Lab	Zodiac Nipper .38 Pistol	Taken	0x865ff13b	compoundcriminalecstasygarage	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Saved totals	Other criminals	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0xb94fc338	criminal	int32		gang	Control
+gangs/criminal	Saved totals	Other criminals	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0xb94fc338	criminal	int32		gang	Control
+gangs/criminal	Saved totals	Other criminals	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0xb94fc338	criminal	int32		gang	Control
+gangs/criminal	Saved totals	Other criminals	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0xb94fc338	criminal	int32		gang	Control
+gangs/criminal	Saved totals	Other criminals	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0xb94fc338	criminal	int32		gang	Control
+gangs/criminal	Saved totals	Other criminals	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0xb94fc338	criminal	int32	money	gang	Control
+gangs/criminal	Saved totals	Other criminals	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0xb94fc338	criminal	int32		gang	Control
+gangs/criminal	Saved totals	Other criminals	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0xb94fc338	criminal	int32		gang	Control
 gangs/criminal	Slator Towing Inc	Imponte Bloodbath Phoenix	Taken	0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/criminal	Slator Towing Inc	Office Safe	Taken	0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Slator Towing Inc	Slot 1 / Office Safe	Item key	0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Slator Towing Inc	Slot 2 / Imponte Bloodbath Phoenix	Item key	0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/criminal	Slator Towing Inc	Slot 3 / Empty	Item key	0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Slator Towing Inc	Slot 3 / Empty	Taken (empty slot)	0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Slator Towing Inc	Slot 4 / Empty	Item key	0x28173bc2	compoundcriminalvehiclechopshop	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Slator Towing Inc	Slot 4 / Empty	Taken (empty slot)	0x28173bc2	compoundcriminalvehiclechopshop	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Vespucci Mansion	Armory Safe	Taken	0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/criminal	Vespucci Mansion	Kingpin Heathen Assault Rifle	Taken	0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/criminal	Vespucci Mansion	Progen Royal Ruby Emerus	Taken	0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Vespucci Mansion	Slot 1 / Progen Royal Ruby Emerus	Item key	0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Vespucci Mansion	Slot 2 / Armory Safe	Item key	0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/criminal	Vespucci Mansion	Slot 3 / Kingpin Heathen Assault Rifle	Item key	0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/criminal	Vespucci Mansion	Slot 4 / Empty	Item key	0x4058221e	compoundcriminaldrugkingpin	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Vespucci Mansion	Slot 4 / Empty	Taken (empty slot)	0x4058221e	compoundcriminaldrugkingpin	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/criminal	Walker Farm	Locked Safe	Taken	0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/criminal	Walker Farm	Slot 1 / Locked Safe	Item key	0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/criminal	Walker Farm	Slot 2 / Empty	Item key	0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/criminal	Walker Farm	Slot 2 / Empty	Taken (empty slot)	0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/criminal	Walker Farm	Slot 3 / Empty	Item key	0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/criminal	Walker Farm	Slot 3 / Empty	Taken (empty slot)	0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/criminal	Walker Farm	Slot 4 / Empty	Item key	0xe1be0096	compoundcriminalmushroomgrow	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/criminal	Walker Farm	Slot 4 / Empty	Taken (empty slot)	0xe1be0096	compoundcriminalmushroomgrow	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/finalchapter		Biker Hideout	Cleared	0x06f093e8	frontfinalchapterbikerbar	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/finalchapter		Biker Hideout	Discovered (saved flag)	0x06f093e8	frontfinalchapterbikerbar	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/finalchapter		Biker Hideout	Hits	0x06f093e8	frontfinalchapterbikerbar	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
@@ -95,14 +182,43 @@ gangs/finalchapter		Irons Building Supply	Key loot found	0x7bdf2ca6	compoundfina
 gangs/finalchapter	Biker Hideout	LCC Monarch Avarus	Taken	0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/finalchapter	Biker Hideout	Ride Free H&L .38 Revolver	Taken	0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/finalchapter	Biker Hideout	Rob the safe	Taken	0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/finalchapter	Biker Hideout	Slot 1 / LCC Monarch Avarus	Item key	0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/finalchapter	Biker Hideout	Slot 2 / Ride Free H&L .38 Revolver	Item key	0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/finalchapter	Biker Hideout	Slot 3 / Rob the safe	Item key	0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/finalchapter	Biker Hideout	Slot 4 / Empty	Item key	0x06f093e8	frontfinalchapterbikerbar	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/finalchapter	Biker Hideout	Slot 4 / Empty	Taken (empty slot)	0x06f093e8	frontfinalchapterbikerbar	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/finalchapter	Farm Fix Meth Lab	Office Safe	Taken	0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/finalchapter	Farm Fix Meth Lab	Slot 1 / Western Searing Zombie Bobber	Item key	0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/finalchapter	Farm Fix Meth Lab	Slot 2 / Throttler Verro Shotgun	Item key	0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/finalchapter	Farm Fix Meth Lab	Slot 3 / Office Safe	Item key	0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/finalchapter	Farm Fix Meth Lab	Slot 4 / Empty	Item key	0x43cbea22	compoundfinalchaptermethfacility	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/finalchapter	Farm Fix Meth Lab	Slot 4 / Empty	Taken (empty slot)	0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/finalchapter	Farm Fix Meth Lab	Throttler Verro Shotgun	Taken	0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/finalchapter	Farm Fix Meth Lab	Western Searing Zombie Bobber	Taken	0x43cbea22	compoundfinalchaptermethfacility	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/finalchapter	Hog Stars Garage	Bravado Devil's Rope Gauntlet	Taken	0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/finalchapter	Hog Stars Garage	Final Chapter Shortstraw Shotgun	Taken	0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/finalchapter	Hog Stars Garage	Office Safe	Taken	0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/finalchapter	Hog Stars Garage	Slot 1 / Final Chapter Shortstraw Shotgun	Item key	0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/finalchapter	Hog Stars Garage	Slot 2 / Bravado Devil's Rope Gauntlet	Item key	0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/finalchapter	Hog Stars Garage	Slot 3 / Office Safe	Item key	0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/finalchapter	Hog Stars Garage	Slot 4 / Empty	Item key	0x9571600d	compoundfinalchaptercarwash	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/finalchapter	Hog Stars Garage	Slot 4 / Empty	Taken (empty slot)	0x9571600d	compoundfinalchaptercarwash	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/finalchapter	Irons Building Supply	Final Chapter KVGA-12 Shotgun	Taken	0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/finalchapter	Irons Building Supply	Safe	Taken	0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/finalchapter	Irons Building Supply	Slot 1 / Safe	Item key	0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/finalchapter	Irons Building Supply	Slot 2 / Final Chapter KVGA-12 Shotgun	Item key	0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/finalchapter	Irons Building Supply	Slot 3 / Empty	Item key	0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/finalchapter	Irons Building Supply	Slot 3 / Empty	Taken (empty slot)	0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/finalchapter	Irons Building Supply	Slot 4 / Empty	Item key	0x7bdf2ca6	compoundfinalchapterclubhouse	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/finalchapter	Irons Building Supply	Slot 4 / Empty	Taken (empty slot)	0x7bdf2ca6	compoundfinalchapterclubhouse	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/finalchapter	Saved totals	Final Chapter	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x3a6b47cb	finalchapter	int32		gang	Control
+gangs/finalchapter	Saved totals	Final Chapter	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x3a6b47cb	finalchapter	int32		gang	Control
+gangs/finalchapter	Saved totals	Final Chapter	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x3a6b47cb	finalchapter	int32		gang	Control
+gangs/finalchapter	Saved totals	Final Chapter	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x3a6b47cb	finalchapter	int32		gang	Control
+gangs/finalchapter	Saved totals	Final Chapter	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x3a6b47cb	finalchapter	int32		gang	Control
+gangs/finalchapter	Saved totals	Final Chapter	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x3a6b47cb	finalchapter	int32	money	gang	Control
+gangs/finalchapter	Saved totals	Final Chapter	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x3a6b47cb	finalchapter	int32		gang	Control
+gangs/finalchapter	Saved totals	Final Chapter	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x3a6b47cb	finalchapter	int32		gang	Control
 gangs/guardiabrothers		Casa Guardia	Cleared	0x2163727e	compoundguardiabrothersstagingpoint	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/guardiabrothers		Casa Guardia	Discovered (saved flag)	0x2163727e	compoundguardiabrothersstagingpoint	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/guardiabrothers		Casa Guardia	Hits	0x2163727e	compoundguardiabrothersstagingpoint	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
@@ -118,13 +234,35 @@ gangs/guardiabrothers		Saber Shipping Yard	Key loot found	0xf7cab3c1	compoundgua
 gangs/guardiabrothers	Casa Guardia	Benefactor Nightlight Schafter	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/guardiabrothers	Casa Guardia	Crowex Ambassador	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/guardiabrothers	Casa Guardia	Guardia Brothers FRA Assault Rifle	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
+gangs/guardiabrothers	Casa Guardia	Slot 1 / Crowex Ambassador	Item key	0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/guardiabrothers	Casa Guardia	Slot 2 / Upstairs Safe	Item key	0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/guardiabrothers	Casa Guardia	Slot 3 / Benefactor Nightlight Schafter	Item key	0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/guardiabrothers	Casa Guardia	Slot 4 / Guardia Brothers FRA Assault Rifle	Item key	0x2163727e	compoundguardiabrothersstagingpoint	0x6112a557		0x76fb5767		u32		gang	Read only
 gangs/guardiabrothers	Casa Guardia	Upstairs Safe	Taken	0x2163727e	compoundguardiabrothersstagingpoint	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/guardiabrothers	Saber Shipping Facility	B&G Ark Royal Ashore	Taken	0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/guardiabrothers	Saber Shipping Facility	Guardia Brothers VF5 SMG	Taken	0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/guardiabrothers	Saber Shipping Facility	Office Safe	Taken	0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Facility	Slot 1 / Guardia Brothers VF5 SMG	Item key	0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/guardiabrothers	Saber Shipping Facility	Slot 2 / B&G Ark Royal Ashore	Item key	0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/guardiabrothers	Saber Shipping Facility	Slot 3 / Office Safe	Item key	0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/guardiabrothers	Saber Shipping Facility	Slot 4 / Empty	Item key	0xae6567c4	compoundguardiabrothersdistributioncenter	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/guardiabrothers	Saber Shipping Facility	Slot 4 / Empty	Taken (empty slot)	0xae6567c4	compoundguardiabrothersdistributioncenter	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/guardiabrothers	Saber Shipping Yard	Dundreary Cherry Bomb Chino	Taken	0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/guardiabrothers	Saber Shipping Yard	Office Safe	Taken	0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/guardiabrothers	Saber Shipping Yard	Slot 1 / Dundreary Cherry Bomb Chino	Item key	0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/guardiabrothers	Saber Shipping Yard	Slot 2 / The Guardian ES18 Pistol	Item key	0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/guardiabrothers	Saber Shipping Yard	Slot 3 / Office Safe	Item key	0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/guardiabrothers	Saber Shipping Yard	Slot 4 / Empty	Item key	0xf7cab3c1	compoundguardiabrothersboatyard	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/guardiabrothers	Saber Shipping Yard	Slot 4 / Empty	Taken (empty slot)	0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/guardiabrothers	Saber Shipping Yard	The Guardian ES18 Pistol	Taken	0xf7cab3c1	compoundguardiabrothersboatyard	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x6ffb4018	guardiabrothers	int32		gang	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x6ffb4018	guardiabrothers	int32		gang	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x6ffb4018	guardiabrothers	int32		gang	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x6ffb4018	guardiabrothers	int32		gang	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x6ffb4018	guardiabrothers	int32		gang	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x6ffb4018	guardiabrothers	int32	money	gang	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x6ffb4018	guardiabrothers	int32		gang	Control
+gangs/guardiabrothers	Saved totals	Guardia Brothers	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x6ffb4018	guardiabrothers	int32		gang	Control
 gangs/kingfishers		Fishing Shacks	Cleared	0x2e7a0f25	compoundkingfishersfishingshacks	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/kingfishers		Fishing Shacks	Discovered (saved flag)	0x2e7a0f25	compoundkingfishersfishingshacks	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/kingfishers		Fishing Shacks	Hits	0x2e7a0f25	compoundkingfishersfishingshacks	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
@@ -138,11 +276,37 @@ gangs/kingfishers		Sunrise RV Park	Discovered (saved flag)	0x96c8a5c5	compoundki
 gangs/kingfishers		Sunrise RV Park	Hits	0x96c8a5c5	compoundkingfishersbreedingcamp	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
 gangs/kingfishers		Sunrise RV Park	Key loot found	0x96c8a5c5	compoundkingfishersbreedingcamp	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
 gangs/kingfishers	Fishing Shacks	Kingfishers W-22 Small Game Rifle	Taken	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/kingfishers	Fishing Shacks	Slot 1 / Kingfishers W-22 Small Game Rifle	Item key	0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/kingfishers	Fishing Shacks	Slot 2 / Empty	Item key	0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/kingfishers	Fishing Shacks	Slot 2 / Empty	Taken (empty slot)	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/kingfishers	Fishing Shacks	Slot 3 / Empty	Item key	0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/kingfishers	Fishing Shacks	Slot 3 / Empty	Taken (empty slot)	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/kingfishers	Fishing Shacks	Slot 4 / Empty	Item key	0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/kingfishers	Fishing Shacks	Slot 4 / Empty	Taken (empty slot)	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/kingfishers	Manatee Motel	Kingfishers Laird 350 Sniper Rifle	Taken	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/kingfishers	Manatee Motel	Motel Room Safe	Taken	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/kingfishers	Manatee Motel	Slot 1 / Motel Room Safe	Item key	0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/kingfishers	Manatee Motel	Slot 2 / Kingfishers Laird 350 Sniper Rifle	Item key	0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/kingfishers	Manatee Motel	Slot 3 / Empty	Item key	0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/kingfishers	Manatee Motel	Slot 3 / Empty	Taken (empty slot)	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/kingfishers	Manatee Motel	Slot 4 / Empty	Item key	0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/kingfishers	Manatee Motel	Slot 4 / Empty	Taken (empty slot)	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/kingfishers	Saved totals	Kingfishers	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x7f850cc4	kingfishers	int32		gang	Control
+gangs/kingfishers	Saved totals	Kingfishers	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x7f850cc4	kingfishers	int32		gang	Control
+gangs/kingfishers	Saved totals	Kingfishers	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x7f850cc4	kingfishers	int32		gang	Control
+gangs/kingfishers	Saved totals	Kingfishers	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x7f850cc4	kingfishers	int32		gang	Control
+gangs/kingfishers	Saved totals	Kingfishers	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x7f850cc4	kingfishers	int32		gang	Control
+gangs/kingfishers	Saved totals	Kingfishers	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x7f850cc4	kingfishers	int32	money	gang	Control
+gangs/kingfishers	Saved totals	Kingfishers	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x7f850cc4	kingfishers	int32		gang	Control
+gangs/kingfishers	Saved totals	Kingfishers	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x7f850cc4	kingfishers	int32		gang	Control
 gangs/kingfishers	Sunrise RV Park	Dock Warehouse Safe	Taken	0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/kingfishers	Sunrise RV Park	Kingfishers Akulus Revolver	Taken	0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/kingfishers	Sunrise RV Park	Office Safe	Taken	0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/kingfishers	Sunrise RV Park	Slot 1 / Kingfishers Akulus Revolver	Item key	0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/kingfishers	Sunrise RV Park	Slot 2 / Office Safe	Item key	0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/kingfishers	Sunrise RV Park	Slot 3 / Dock Warehouse Safe	Item key	0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/kingfishers	Sunrise RV Park	Slot 4 / Empty	Item key	0x96c8a5c5	compoundkingfishersbreedingcamp	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/kingfishers	Sunrise RV Park	Slot 4 / Empty	Taken (empty slot)	0x96c8a5c5	compoundkingfishersbreedingcamp	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/koltandassociates		Brooks Boatworks	Cleared	0x56e1500e	compoundkoltandassociatesdocks	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/koltandassociates		Brooks Boatworks	Discovered (saved flag)	0x56e1500e	compoundkoltandassociatesdocks	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/koltandassociates		Brooks Boatworks	Hits	0x56e1500e	compoundkoltandassociatesdocks	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
@@ -165,19 +329,52 @@ gangs/koltandassociates		Stash House	Hits	0x4a01380e	compoundkoltstashhouse	0x5e
 gangs/koltandassociates		Stash House	Key loot found	0x4a01380e	compoundkoltstashhouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
 gangs/koltandassociates	Brooks Boatworks	Clunker 556 Assault Rifle	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/koltandassociates	Brooks Boatworks	Office Safe	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
+gangs/koltandassociates	Brooks Boatworks	Slot 1 / Vapid Smuggler Caracara	Item key	0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/koltandassociates	Brooks Boatworks	Slot 2 / Warehouse Safe	Item key	0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/koltandassociates	Brooks Boatworks	Slot 3 / Clunker 556 Assault Rifle	Item key	0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/koltandassociates	Brooks Boatworks	Slot 4 / Office Safe	Item key	0x56e1500e	compoundkoltandassociatesdocks	0x6112a557		0x76fb5767		u32		gang	Read only
 gangs/koltandassociates	Brooks Boatworks	Vapid Smuggler Caracara	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/koltandassociates	Brooks Boatworks	Warehouse Safe	Taken	0x56e1500e	compoundkoltandassociatesdocks	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/koltandassociates	June Warehouse	Kolt & Associates Vatra SMG	Taken	0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/koltandassociates	June Warehouse	Safe	Taken	0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	June Warehouse	Slot 1 / Safe	Item key	0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/koltandassociates	June Warehouse	Slot 2 / Kolt & Associates Vatra SMG	Item key	0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/koltandassociates	June Warehouse	Slot 3 / Vapid Truth & Justice Caracara	Item key	0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/koltandassociates	June Warehouse	Slot 4 / Empty	Item key	0x3953cce8	compoundkoltworkvangarage	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/koltandassociates	June Warehouse	Slot 4 / Empty	Taken (empty slot)	0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/koltandassociates	June Warehouse	Vapid Truth & Justice Caracara	Taken	0x3953cce8	compoundkoltworkvangarage	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/koltandassociates	Kingpin Bowling	Crowex Octane 'Orca'	Taken	0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/koltandassociates	Kingpin Bowling	Gutterball Moreland 850 Shotgun	Taken	0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/koltandassociates	Kingpin Bowling	Office Safe	Taken	0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	Kingpin Bowling	Slot 1 / Office Safe	Item key	0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/koltandassociates	Kingpin Bowling	Slot 2 / Crowex Octane 'Orca'	Item key	0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/koltandassociates	Kingpin Bowling	Slot 3 / Gutterball Moreland 850 Shotgun	Item key	0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/koltandassociates	Kingpin Bowling	Slot 4 / Empty	Item key	0xab25ee93	compoundkoltbowlingalley	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/koltandassociates	Kingpin Bowling	Slot 4 / Empty	Taken (empty slot)	0xab25ee93	compoundkoltbowlingalley	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/koltandassociates	La Cascara Motel	Lieutenant Room Safe	Taken	0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/koltandassociates	La Cascara Motel	Scrapper VF5C SMG	Taken	0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/koltandassociates	La Cascara Motel	Slot 1 / Vapid Firebug Dominator	Item key	0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/koltandassociates	La Cascara Motel	Slot 2 / Scrapper VF5C SMG	Item key	0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/koltandassociates	La Cascara Motel	Slot 3 / Lieutenant Room Safe	Item key	0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/koltandassociates	La Cascara Motel	Slot 4 / Empty	Item key	0xd07a0139	compoundkoltabandonedhotel	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/koltandassociates	La Cascara Motel	Slot 4 / Empty	Taken (empty slot)	0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/koltandassociates	La Cascara Motel	Vapid Firebug Dominator	Taken	0xd07a0139	compoundkoltabandonedhotel	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x15ec0179	koltandassociates	int32		gang	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x15ec0179	koltandassociates	int32		gang	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x15ec0179	koltandassociates	int32		gang	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x15ec0179	koltandassociates	int32		gang	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x15ec0179	koltandassociates	int32		gang	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x15ec0179	koltandassociates	int32	money	gang	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x15ec0179	koltandassociates	int32		gang	Control
+gangs/koltandassociates	Saved totals	Kolt & Associates	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x15ec0179	koltandassociates	int32		gang	Control
 gangs/koltandassociates	Stash House	Closet Safe	Taken	0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/koltandassociates	Stash House	Kolt & Associates 556 Assault Rifle	Taken	0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/koltandassociates	Stash House	Slot 1 / Kolt & Associates 556 Assault Rifle	Item key	0x4a01380e	compoundkoltstashhouse	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/koltandassociates	Stash House	Slot 2 / Closet Safe	Item key	0x4a01380e	compoundkoltstashhouse	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/koltandassociates	Stash House	Slot 3 / Empty	Item key	0x4a01380e	compoundkoltstashhouse	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/koltandassociates	Stash House	Slot 3 / Empty	Taken (empty slot)	0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/koltandassociates	Stash House	Slot 4 / Empty	Item key	0x4a01380e	compoundkoltstashhouse	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/koltandassociates	Stash House	Slot 4 / Empty	Taken (empty slot)	0x4a01380e	compoundkoltstashhouse	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/lapolillanegra		Palmer Fishing Warehouse	Cleared	0xdfbba237	compoundlapolillanegrafishwarehouse	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/lapolillanegra		Palmer Fishing Warehouse	Discovered (saved flag)	0xdfbba237	compoundlapolillanegrafishwarehouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/lapolillanegra		Palmer Fishing Warehouse	Hits	0xdfbba237	compoundlapolillanegrafishwarehouse	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
@@ -189,10 +386,27 @@ gangs/lapolillanegra		Watson Bay Safehouse	Key loot found	0x70e97b95	compoundlap
 gangs/lapolillanegra	Palmer Fishing Warehouse	Crowex Octane 'Elite'	Taken	0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/lapolillanegra	Palmer Fishing Warehouse	La Polilla Negra KZ-59 Assault Rifle	Taken	0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/lapolillanegra	Palmer Fishing Warehouse	Safe	Taken	0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/lapolillanegra	Palmer Fishing Warehouse	Slot 1 / La Polilla Negra KZ-59 Assault Rifle	Item key	0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/lapolillanegra	Palmer Fishing Warehouse	Slot 2 / Crowex Octane 'Elite'	Item key	0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/lapolillanegra	Palmer Fishing Warehouse	Slot 3 / Safe	Item key	0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/lapolillanegra	Palmer Fishing Warehouse	Slot 4 / Empty	Item key	0xdfbba237	compoundlapolillanegrafishwarehouse	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/lapolillanegra	Palmer Fishing Warehouse	Slot 4 / Empty	Taken (empty slot)	0xdfbba237	compoundlapolillanegrafishwarehouse	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x0869eb84	lapolillanegra	int32		gang	Control
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x0869eb84	lapolillanegra	int32		gang	Control
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x0869eb84	lapolillanegra	int32		gang	Control
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x0869eb84	lapolillanegra	int32		gang	Control
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x0869eb84	lapolillanegra	int32		gang	Control
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x0869eb84	lapolillanegra	int32	money	gang	Control
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x0869eb84	lapolillanegra	int32		gang	Control
+gangs/lapolillanegra	Saved totals	La Polilla Negra	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x0869eb84	lapolillanegra	int32		gang	Control
 gangs/lapolillanegra	Watson Bay Safehouse	B&G Ark Royal Quantum	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/lapolillanegra	Watson Bay Safehouse	Canis Black Moth Kamacho	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/lapolillanegra	Watson Bay Safehouse	La Polilla Negra VF-G1 Assault Rifle	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x76fb5767		bool		gang linked loot	Control
 gangs/lapolillanegra	Watson Bay Safehouse	Safe	Taken	0x70e97b95	compoundlapolillanegrasafehouse	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/lapolillanegra	Watson Bay Safehouse	Slot 1 / Canis Black Moth Kamacho	Item key	0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/lapolillanegra	Watson Bay Safehouse	Slot 2 / B&G Ark Royal Quantum	Item key	0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/lapolillanegra	Watson Bay Safehouse	Slot 3 / Safe	Item key	0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/lapolillanegra	Watson Bay Safehouse	Slot 4 / La Polilla Negra VF-G1 Assault Rifle	Item key	0x70e97b95	compoundlapolillanegrasafehouse	0x6112a557		0x76fb5767		u32		gang	Read only
 gangs/m7		M7 Compound	Cleared	0x8e304ce4	compoundm7junkyard	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/m7		M7 Compound	Discovered (saved flag)	0x8e304ce4	compoundm7junkyard	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/m7		M7 Compound	Hits	0x8e304ce4	compoundm7junkyard	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
@@ -204,27 +418,71 @@ gangs/m7		Weed Grow	Key loot found	0x2c2805fa	compoundm7weedgrow	0x76e7fda9	uniq
 gangs/m7	M7 Compound	Albany Teniente Manana	Taken	0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/m7	M7 Compound	Garage Safe	Taken	0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/m7	M7 Compound	Marabunta Grande KZ-59 Assault Rifle	Taken	0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/m7	M7 Compound	Slot 1 / Garage Safe	Item key	0x8e304ce4	compoundm7junkyard	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/m7	M7 Compound	Slot 2 / Albany Teniente Manana	Item key	0x8e304ce4	compoundm7junkyard	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/m7	M7 Compound	Slot 3 / Marabunta Grande KZ-59 Assault Rifle	Item key	0x8e304ce4	compoundm7junkyard	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/m7	M7 Compound	Slot 4 / Empty	Item key	0x8e304ce4	compoundm7junkyard	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/m7	M7 Compound	Slot 4 / Empty	Taken (empty slot)	0x8e304ce4	compoundm7junkyard	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/m7	Saved totals	M7	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x9386ea4c	murabuntagrandem7	int32		gang	Control
+gangs/m7	Saved totals	M7	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x9386ea4c	murabuntagrandem7	int32		gang	Control
+gangs/m7	Saved totals	M7	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x9386ea4c	murabuntagrandem7	int32		gang	Control
+gangs/m7	Saved totals	M7	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x9386ea4c	murabuntagrandem7	int32		gang	Control
+gangs/m7	Saved totals	M7	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x9386ea4c	murabuntagrandem7	int32		gang	Control
+gangs/m7	Saved totals	M7	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x9386ea4c	murabuntagrandem7	int32	money	gang	Control
+gangs/m7	Saved totals	M7	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x9386ea4c	murabuntagrandem7	int32		gang	Control
+gangs/m7	Saved totals	M7	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x9386ea4c	murabuntagrandem7	int32		gang	Control
 gangs/m7	Weed Grow	Albany Verdant Buccaneer	Taken	0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/m7	Weed Grow	Marabunta Grande Type 9 SMG	Taken	0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/m7	Weed Grow	Rob the safe	Taken	0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/m7	Weed Grow	Slot 1 / Rob the safe	Item key	0x2c2805fa	compoundm7weedgrow	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/m7	Weed Grow	Slot 2 / Albany Verdant Buccaneer	Item key	0x2c2805fa	compoundm7weedgrow	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/m7	Weed Grow	Slot 3 / Marabunta Grande Type 9 SMG	Item key	0x2c2805fa	compoundm7weedgrow	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/m7	Weed Grow	Slot 4 / Empty	Item key	0x2c2805fa	compoundm7weedgrow	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/m7	Weed Grow	Slot 4 / Empty	Taken (empty slot)	0x2c2805fa	compoundm7weedgrow	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/ptty		Kamar Devon Community Center	Cleared	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/ptty		Kamar Devon Community Center	Discovered (saved flag)	0xcbc14f15	compoundpttyabandonedcommunitycenter	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/ptty		Kamar Devon Community Center	Hits	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
 gangs/ptty		Kamar Devon Community Center	Key loot found	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
-gangs/ptty		PTT Youngin$	Cleared	0x4f0275f5	compoundpttyillegalgoodsstore	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
-gangs/ptty		PTT Youngin$	Discovered (saved flag)	0x4f0275f5	compoundpttyillegalgoodsstore	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
-gangs/ptty		PTT Youngin$	Hits	0x4f0275f5	compoundpttyillegalgoodsstore	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
-gangs/ptty		PTT Youngin$	Key loot found	0x4f0275f5	compoundpttyillegalgoodsstore	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
 gangs/ptty		Southside Trap House	Cleared	0x889f3695	compoundpttyhouselockup	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/ptty		Southside Trap House	Discovered (saved flag)	0x889f3695	compoundpttyhouselockup	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/ptty		Southside Trap House	Hits	0x889f3695	compoundpttyhouselockup	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
 gangs/ptty		Southside Trap House	Key loot found	0x889f3695	compoundpttyhouselockup	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/ptty	Bonus hideout	Illegal Goods Store	Cleared	0x4f0275f5	compoundpttyillegalgoodsstore	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/ptty	Bonus hideout	Illegal Goods Store	Discovered (saved flag)	0x4f0275f5	compoundpttyillegalgoodsstore	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
+gangs/ptty	Bonus hideout	Illegal Goods Store	Hits	0x4f0275f5	compoundpttyillegalgoodsstore	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
+gangs/ptty	Bonus hideout	Illegal Goods Store	Key loot found	0x4f0275f5	compoundpttyillegalgoodsstore	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/ptty	Illegal Goods Store	Eris Fresh DSG SMG	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/ptty	Illegal Goods Store	Large safe	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/ptty	Illegal Goods Store	Maibatsu Tropical Manchez	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/ptty	Illegal Goods Store	Slot 1 / Large safe	Item key	0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/ptty	Illegal Goods Store	Slot 2 / Eris Fresh DSG SMG	Item key	0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/ptty	Illegal Goods Store	Slot 3 / Maibatsu Tropical Manchez	Item key	0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/ptty	Illegal Goods Store	Slot 4 / Empty	Item key	0x4f0275f5	compoundpttyillegalgoodsstore	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/ptty	Illegal Goods Store	Slot 4 / Empty	Taken (empty slot)	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/ptty	Kamar Devon Community Center	Novak Laurent Argonaut	Taken	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/ptty	Kamar Devon Community Center	PTT Youngin$ K17 Pistol	Taken	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
-gangs/ptty	PTT Youngin$	Eris Fresh DSG SMG	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
-gangs/ptty	PTT Youngin$	Large safe	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
-gangs/ptty	PTT Youngin$	Maibatsu Tropical Manchez	Taken	0x4f0275f5	compoundpttyillegalgoodsstore	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/ptty	Kamar Devon Community Center	Slot 1 / Novak Laurent Argonaut	Item key	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/ptty	Kamar Devon Community Center	Slot 2 / PTT Youngin$ K17 Pistol	Item key	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/ptty	Kamar Devon Community Center	Slot 3 / Empty	Item key	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/ptty	Kamar Devon Community Center	Slot 3 / Empty	Taken (empty slot)	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/ptty	Kamar Devon Community Center	Slot 4 / Empty	Item key	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/ptty	Kamar Devon Community Center	Slot 4 / Empty	Taken (empty slot)	0xcbc14f15	compoundpttyabandonedcommunitycenter	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/ptty	Saved totals	PTT Youngin$	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x0f9c45d3	pullthetriggeryoungins	int32		gang	Control
+gangs/ptty	Saved totals	PTT Youngin$	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x0f9c45d3	pullthetriggeryoungins	int32		gang	Control
+gangs/ptty	Saved totals	PTT Youngin$	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x0f9c45d3	pullthetriggeryoungins	int32		gang	Control
+gangs/ptty	Saved totals	PTT Youngin$	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x0f9c45d3	pullthetriggeryoungins	int32		gang	Control
+gangs/ptty	Saved totals	PTT Youngin$	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x0f9c45d3	pullthetriggeryoungins	int32		gang	Control
+gangs/ptty	Saved totals	PTT Youngin$	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x0f9c45d3	pullthetriggeryoungins	int32	money	gang	Control
+gangs/ptty	Saved totals	PTT Youngin$	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x0f9c45d3	pullthetriggeryoungins	int32		gang	Control
+gangs/ptty	Saved totals	PTT Youngin$	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x0f9c45d3	pullthetriggeryoungins	int32		gang	Control
 gangs/ptty	Southside Trap House	B&G Ark Royal Ashore	Taken	0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/ptty	Southside Trap House	Slot 1 / B&G Ark Royal Ashore	Item key	0x889f3695	compoundpttyhouselockup	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/ptty	Southside Trap House	Slot 2 / Empty	Item key	0x889f3695	compoundpttyhouselockup	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/ptty	Southside Trap House	Slot 2 / Empty	Taken (empty slot)	0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/ptty	Southside Trap House	Slot 3 / Empty	Item key	0x889f3695	compoundpttyhouselockup	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/ptty	Southside Trap House	Slot 3 / Empty	Taken (empty slot)	0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/ptty	Southside Trap House	Slot 4 / Empty	Item key	0x889f3695	compoundpttyhouselockup	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/ptty	Southside Trap House	Slot 4 / Empty	Taken (empty slot)	0x889f3695	compoundpttyhouselockup	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/san4san		Illegal Sneaker Trade	Cleared	0x8d415898	frontsan4sanrareshoes	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
 gangs/san4san		Illegal Sneaker Trade	Discovered (saved flag)	0x8d415898	frontsan4sanrareshoes	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/san4san		Illegal Sneaker Trade	Hits	0x8d415898	frontsan4sanrareshoes	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
@@ -246,13 +504,50 @@ gangs/san4san		Sound4Sound Studio	Discovered (saved flag)	0xae66d898	compoundsan
 gangs/san4san		Sound4Sound Studio	Hits	0xae66d898	compoundsan4sanrecordingstudio	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
 gangs/san4san		Sound4Sound Studio	Key loot found	0xae66d898	compoundsan4sanrecordingstudio	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
 gangs/san4san	Illegal Sneaker Trade	Locked Safe	Taken	0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	Illegal Sneaker Trade	Slot 1 / Locked Safe	Item key	0x8d415898	frontsan4sanrareshoes	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/san4san	Illegal Sneaker Trade	Slot 2 / Empty	Item key	0x8d415898	frontsan4sanrareshoes	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/san4san	Illegal Sneaker Trade	Slot 2 / Empty	Taken (empty slot)	0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/san4san	Illegal Sneaker Trade	Slot 3 / Empty	Item key	0x8d415898	frontsan4sanrareshoes	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/san4san	Illegal Sneaker Trade	Slot 3 / Empty	Taken (empty slot)	0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/san4san	Illegal Sneaker Trade	Slot 4 / Empty	Item key	0x8d415898	frontsan4sanrareshoes	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/san4san	Illegal Sneaker Trade	Slot 4 / Empty	Taken (empty slot)	0x8d415898	frontsan4sanrareshoes	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/san4san	JanJak's Garage	Declasse Pink Gin Tulip	Taken	0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/san4san	JanJak's Garage	Garage Safe	Taken	0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/san4san	JanJak's Garage	San4San KZ-59 Assault Rifle	Taken	0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
+gangs/san4san	JanJak's Garage	Slot 1 / Declasse Pink Gin Tulip	Item key	0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/san4san	JanJak's Garage	Slot 2 / Garage Safe	Item key	0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/san4san	JanJak's Garage	Slot 3 / San4San KZ-59 Assault Rifle	Item key	0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/san4san	JanJak's Garage	Slot 4 / Empty	Item key	0x0199cf00	compoundsan4sanimportgarage	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/san4san	JanJak's Garage	Slot 4 / Empty	Taken (empty slot)	0x0199cf00	compoundsan4sanimportgarage	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/san4san	La Perle Trap House	Chromium W-10 SMG	Taken	0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/san4san	La Perle Trap House	Pegassi Charred Toros	Taken	0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	La Perle Trap House	Slot 1 / Pegassi Charred Toros	Item key	0x67370147	compoundsan4sandrughouse	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/san4san	La Perle Trap House	Slot 2 / Chromium W-10 SMG	Item key	0x67370147	compoundsan4sandrughouse	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/san4san	La Perle Trap House	Slot 3 / Empty	Item key	0x67370147	compoundsan4sandrughouse	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/san4san	La Perle Trap House	Slot 3 / Empty	Taken (empty slot)	0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/san4san	La Perle Trap House	Slot 4 / Empty	Item key	0x67370147	compoundsan4sandrughouse	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/san4san	La Perle Trap House	Slot 4 / Empty	Taken (empty slot)	0x67370147	compoundsan4sandrughouse	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/san4san	Parlor Apartments	Closet Safe	Taken	0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/san4san	Parlor Apartments	San4San Gorse 425 Shotgun	Taken	0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
+gangs/san4san	Parlor Apartments	Slot 1 / San4San Gorse 425 Shotgun	Item key	0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/san4san	Parlor Apartments	Slot 2 / Closet Safe	Item key	0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/san4san	Parlor Apartments	Slot 3 / Empty	Item key	0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/san4san	Parlor Apartments	Slot 3 / Empty	Taken (empty slot)	0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/san4san	Parlor Apartments	Slot 4 / Empty	Item key	0x0c5eab74	compoundsan4santowerblock	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/san4san	Parlor Apartments	Slot 4 / Empty	Taken (empty slot)	0x0c5eab74	compoundsan4santowerblock	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/san4san	Saved totals	San4San	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x4bb8431d	san4san	int32		gang	Control
+gangs/san4san	Saved totals	San4San	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x4bb8431d	san4san	int32		gang	Control
+gangs/san4san	Saved totals	San4San	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x4bb8431d	san4san	int32		gang	Control
+gangs/san4san	Saved totals	San4San	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x4bb8431d	san4san	int32		gang	Control
+gangs/san4san	Saved totals	San4San	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x4bb8431d	san4san	int32		gang	Control
+gangs/san4san	Saved totals	San4San	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x4bb8431d	san4san	int32	money	gang	Control
+gangs/san4san	Saved totals	San4San	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x4bb8431d	san4san	int32		gang	Control
+gangs/san4san	Saved totals	San4San	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x4bb8431d	san4san	int32		gang	Control
 gangs/san4san	Sound4Sound Studio	Buckingham Bourbon Windsor	Taken	0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/san4san	Sound4Sound Studio	Safe	Taken	0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x8544f3fa		bool		gang linked loot	Control
 gangs/san4san	Sound4Sound Studio	San4San K17 Pistol	Taken	0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
+gangs/san4san	Sound4Sound Studio	Slot 1 / Buckingham Bourbon Windsor	Item key	0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x28c1baf5		u32		gang	Read only
+gangs/san4san	Sound4Sound Studio	Slot 2 / San4San K17 Pistol	Item key	0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x1a4b1e08		u32		gang	Read only
+gangs/san4san	Sound4Sound Studio	Slot 3 / Safe	Item key	0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x8544f3fa		u32		gang	Read only
+gangs/san4san	Sound4Sound Studio	Slot 4 / Empty	Item key	0xae66d898	compoundsan4sanrecordingstudio	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/san4san	Sound4Sound Studio	Slot 4 / Empty	Taken (empty slot)	0xae66d898	compoundsan4sanrecordingstudio	0x0e3a164e		0x76fb5767		bool		gang	Read only

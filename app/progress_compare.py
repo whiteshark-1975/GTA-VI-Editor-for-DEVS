@@ -269,8 +269,8 @@ def robbery_counts(save):
             if field.get("unit") == "money":
                 value = "$" + format(int(value), ",").replace(",", ".")
             yield ("Robbery history", field["path"]), " · ".join((row["description"], row["label"], field["label"])), value
-    stats=fl.Stats(save.text(fl.STATS))
-    repeated=category_views.duplicate_stat_keys(stats)
+    stats=rf.robbery_stats(save)
+    repeated=category_views.duplicate_stat_keys(stats) if stats is not None else set()
     def amount(base,q):
         value=rf.verified_counter(stats,repeated,base,q)
         if value is None:
@@ -303,13 +303,14 @@ def robbery_counts(save):
 
 def robbery_flags(save):
     rf=robbery_fields
-    flags=rf.r._flagstate(save.text(rf.r.SEC_DISC))[2]
+    location_data=rf.location_flags(save)
+    flags=location_data[2] if location_data is not None else None
     for key,tab,name,_,_ in rf.r.LOCATIONS:
         if tab not in rf.PAGES:
             continue
         label=" · ".join(filter(None,[rf.PAGES[tab][0],name,rf.DETAILS[key]]))
-        value="No location flag"
-        if key in flags:
+        value=UNVERIFIED if flags is None else "No location flag"
+        if flags is not None and key in flags:
             bits=flags[key][2]
             selected=[title for title,mask in rf.BITS.items()
                       if (mask!=rf.r.VAULT or tab in rf.r.BANK_TYPES) and bits&mask]

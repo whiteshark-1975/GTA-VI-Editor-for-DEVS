@@ -45,7 +45,7 @@ The script holds puzzle position, heading, bitsets and randomisation, twin-stick
 
 ## Sports
 
-[Sports fields](sports-fields.tsv) contains 846 stats. Filter by Group or Record.
+[Sports fields](sports-fields.tsv) contains 856 stats. Filter by Group or Record.
 
 | Activity | Fields | Breakdown |
 |---|---:|---|

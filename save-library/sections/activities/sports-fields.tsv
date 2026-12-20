@@ -1,4 +1,12 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+activities/sports		Mini golf	Challenges completed flag	0x5b5eeffe	Total	0xa1a4b648	challengescompleted	0x602f31ab	basketball	bool		game_stat	Control
+activities/sports		Mini golf	Farthest scored distance	0x5b5eeffe	Total	0xed878848		0x602f31ab	basketball	float	raw	game_stat	Control
+activities/sports		Mini golf	Rounds completed	0x5b5eeffe	Total	0x52927b07	gamescompleted	0x16595a36	holes18	int32		game_stat	Control
+activities/sports		Mini golf	Rounds completed	0x5b5eeffe	Total	0x52927b07	gamescompleted	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports		Mini golf	Rounds started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0x16595a36	holes18	int32		game_stat	Control
+activities/sports		Mini golf	Rounds started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0xfeaaaa45	holes09	int32		game_stat	Control
+activities/sports		Mini golf	With partner	0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0x16595a36	holes18	int32		game_stat	Control
+activities/sports		Mini golf	With partner	0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0xfeaaaa45	holes09	int32		game_stat	Control
 activities/sports	Basketball	Basketball hoop 1	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0x4bb47669	basketballhoop0	bool		game_stat	Control
 activities/sports	Basketball	Basketball hoop 1	Scored	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x4bb47669	basketballhoop0	bool		game_stat	Control
 activities/sports	Basketball	Basketball hoop 10	Found	0x5b5eeffe	Total	0x5fd486e5	hoopfound	0xebb63672	basketballhoop9	bool		game_stat	Control
@@ -442,9 +450,6 @@ activities/sports	Gyms	Exercising	Jason	0x25350e5c	Jason	0x51871bc9	totaltime	0x
 activities/sports	Gyms	Exercising	Lucia	0xb3634b85	Lucia	0x51871bc9	totaltime	0xb9225c23	exercising	int64	ms	game_stat	Control
 activities/sports	Gyms	Exercising	Total	0x5b5eeffe	Total	0x51871bc9	totaltime	0xb9225c23	exercising	int64	ms	game_stat	Control
 activities/sports	Gyms	Grand Majestic Gym (Majestic Hotel)	Used	0x5b5eeffe	Total	0x6d78e0a1	gymused	0x133da692	grandmajestic	bool		direct	Control
-activities/sports	Gyms	Gym exercises completed	Jason	0x25350e5c	Jason	0x0a5c48b6	numworkoutscompleted	0x00000000		u32		game_stat	Control
-activities/sports	Gyms	Gym exercises completed	Lucia	0xb3634b85	Lucia	0x0a5c48b6	numworkoutscompleted	0x00000000		u32		game_stat	Control
-activities/sports	Gyms	Gym exercises completed	Total	0x5b5eeffe	Total	0x0a5c48b6	numworkoutscompleted	0x00000000		u32		game_stat	Control
 activities/sports	Gyms	Hip thrust	Equipment uses	0x5b5eeffe	Total	0x5cc85cb8	gymequipmentused	0xfc2a0b6f	hipthrust	u32		game_stat	Control
 activities/sports	Gyms	Hip thrust	Jason best	0x25350e5c	Jason	0x5c9db8d7	gympersonalbest	0xfc2a0b6f	hipthrust	u32		game_stat	Control
 activities/sports	Gyms	Hip thrust	Jason time	0x25350e5c	Jason	0x51871bc9	totaltime	0xfc2a0b6f	hipthrust	int64	ms	game_stat	Control
@@ -669,6 +674,8 @@ activities/sports	Pool tables	White Clam	Completed	0x5b5eeffe	Total	0xfcc85334	t
 activities/sports	Pool tables	Zotico's	Completed	0x5b5eeffe	Total	0xfcc85334	tablecompleted	0x2219eac0	poolzoticos	bool		game_stat	Control
 activities/sports	Pool totals	Pool	Lost	0x5b5eeffe	Total	0x7d58eafe	gameslost	0xda956bab	pool	int32		game_stat	Control
 activities/sports	Pool totals	Pool	Started	0x5b5eeffe	Total	0x07ad549e	gamesstarted	0xda956bab	pool	int32		game_stat	Control
+activities/sports	Pool totals	Pool	Wins on break	0x5b5eeffe	Total	0x4a9631c8		0xda956bab	pool	int32		game_stat	Control
+activities/sports	Pool totals	Pool	With partner	0x5b5eeffe	Total	0x2c56ce8d	gameswithpartner	0xda956bab	pool	int32		game_stat	Control
 activities/sports	Pool totals	Pool	Won	0x5b5eeffe	Total	0x232260d0	gameswon	0xda956bab	pool	int32		game_stat	Control
 activities/sports	Shots	Basketball	Best streak	0x5b5eeffe	Total	0x8f8b4b2d	streakbest	0x7fe3deb8	basketballscore	int32		game_stat	Control
 activities/sports	Shots	Basketball	Jump shots	0x5b5eeffe	Total	0x42528a8e	timesscored	0xfb900d49	basketballshot	u32		game_stat	Control
@@ -842,6 +849,9 @@ activities/sports	Sports gear	Volleyball	Recorded possession flag	0x5b5eeffe	Tot
 activities/sports	Sports gear	Volleyball	Repeat pickups	0x5b5eeffe	Total	0x23ef963e	repickedup	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
 activities/sports	Sports gear	Volleyball	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0xc35c9bf1	weaponspec_sports_volleyball_default	int32		weapon_stat	Control
 activities/sports	Sports gear	Volleyball	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0xc35c9bf1	weaponspec_sports_volleyball_default	int64		weapon_stat	Control
+activities/sports | stats/all-stats	Gyms	Gym exercises completed | Workouts completed	Jason	0x25350e5c	Jason	0x0a5c48b6	numworkoutscompleted	0x00000000		u32	count	game_stat | direct	Control
+activities/sports | stats/all-stats	Gyms	Gym exercises completed | Workouts completed	Lucia	0xb3634b85	Lucia	0x0a5c48b6	numworkoutscompleted	0x00000000		u32	count	game_stat | direct	Control
+activities/sports | stats/all-stats	Gyms	Gym exercises completed | Workouts completed	Total	0x5b5eeffe	Total	0x0a5c48b6	numworkoutscompleted	0x00000000		u32	count	game_stat | direct	Control
 activities/sports | stats/completion		Mini golf | Mini Golf Locations Played	Course counter | Linked counter	0x5b5eeffe	Total	0xef2d00a2	golfcoursescompleted	0x00000000		int32	count	game_stat | direct	Control
 activities/sports | stats/completion	Hoop totals	All locations | Basketball Hoops	Scored counter | Linked counter	0x5b5eeffe	Total	0x41f14d28	hoopscored	0x57682bab	basketballhoopalllocations	u32	count	game_stat | direct	Control
 activities/sports | stats/completion	Pool totals	Pool | Pool Opponents Defeated	Opponents defeated | Linked counter	0x5b5eeffe	Total	0xe63546fd	opponentsdefeated	0xda956bab	pool	int32	count	game_stat | direct	Control

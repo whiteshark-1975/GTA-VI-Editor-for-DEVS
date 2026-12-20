@@ -1,4 +1,20 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+story-recap	Fence missions	Raul	Missions completed	0x8576521b	raul	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32	count	mission_total	Control
+story-recap	Mission totals	Other missions	Jason	0x25350e5c	Jason	0x2c89e9c5	numcompleted	0x4f7ef576	othermissions	int32	count	mission_total	Control
+story-recap	Mission totals	Other missions	Lucia	0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0x4f7ef576	othermissions	int32	count	mission_total	Control
+story-recap	Mission totals	Other missions	Total	0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0x4f7ef576	othermissions	int32	count	mission_total	Control
+story-recap	Mission totals	Required missions	Jason	0x25350e5c	Jason	0x2c89e9c5	numcompleted	0x00775f17	requiredmissions	int32	count	mission_total	Control
+story-recap	Mission totals	Required missions	Lucia	0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0x00775f17	requiredmissions	int32	count	mission_total	Control
+story-recap	Mission totals	Required missions	Total	0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0x00775f17	requiredmissions	int32	count	mission_total	Control
+story-recap	Mission totals	Story missions	Jason	0x25350e5c	Jason	0x2c89e9c5	numcompleted	0xb95219d4	storymissions	int32	count	mission_total	Control
+story-recap	Mission totals	Story missions	Lucia	0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0xb95219d4	storymissions	int32	count	mission_total	Control
+story-recap	Mission totals	Story missions	Total	0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0xb95219d4	storymissions	int32	count	mission_total	Control
+story-recap	Mission totals	Synthetics lab missions	Jason	0x25350e5c	Jason	0x2c89e9c5	numcompleted	0x2cc46cbe	syntheticslabmissions	int32	count	mission_total	Control
+story-recap	Mission totals	Synthetics lab missions	Lucia	0xb3634b85	Lucia	0x2c89e9c5	numcompleted	0x2cc46cbe	syntheticslabmissions	int32	count	mission_total	Control
+story-recap	Mission totals	Synthetics lab missions	Total	0x5b5eeffe	Total	0x2c89e9c5	numcompleted	0x2cc46cbe	syntheticslabmissions	int32	count	mission_total	Control
+story-recap | contacts	Fence missions	Moses Watkins	Missions completed | Fence missions completed	0x9c8cb2dc	moses	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32	count	mission_total	Control
+story-recap | contacts	Fence missions	Randy Kozlov	Missions completed | Fence missions completed	0xc71dbe0e	randy	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32	count	mission_total	Control
+story-recap | contacts	Fence missions	Tyrone Russo	Missions completed | Fence missions completed	0x909572cc	tyrone	0x2c89e9c5	numcompleted	0x32d95cb6	fencemissions	int32	count	mission_total	Control
 story-recap/chapter-1		Buck Me	Best time	0x07560abe	int_bank	0x6c7628d0	bestcompletiontime	0x00000000		int64	ms	direct	Control
 story-recap/chapter-1		Buck Me	Challenge bits	0x07560abe	int_bank	0x3a59f353	challengecompletedbits	0x00000000		u8		game_stat	Control
 story-recap/chapter-1		Buck Me	Medal code	0x07560abe	int_bank	0x88b7a27f	highestmedal	0x00000000		u8		game_stat	Control
