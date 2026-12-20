@@ -36,3 +36,11 @@ The editor compares the complete ordered ten-ID sequence per category to two obs
 The eight category counters use the set ID as qualifier. The ninth is the unqualified total. All are story000 challengescompleted signed int32 values from 0 to 2,147,483,647. Each category page offers its own counter and the shared overall counter. A direct edit updates matching unfinished tracker scores only when the identity and prior score agree. The overall counter recalculates the challenge checklist line with the 70 objective cap. Counters do not grant reward items or complete objectives.
 
 Complete uses the original engine action including linked counts. Stage completions acts only on enabled rows in the displayed list and goes through the normal Apply and reward preview. Keep counter and overlapping completion writes separate. The completed parameter no longer contains the original tracker state. Use Undo or a prior copy to recover it. Copying an incomplete parameter from another save could introduce a different baseline.
+
+## Cheat menu editing and related records
+
+Player 10, Combat 11, Spawn Vehicle 21, Environment 3 and Screen Filter 16 give 61 saved switches. Three Screen Filter rows also expose an independent partner counter when available. The switches only change their own unlock records. Story access, achievement trackers, vehicles, discovery and the partner stats stay separate. A stored switch alone cannot prove menu visibility.
+
+Locked, Unlocked and Tracker differs filter the applied records. Unlock all uses visible eligible rows, leaving hidden rows and existing drafts untouched. Show sequences expands the visible controls. Spawn photos reuse 18 exact normalized vehicle names. No alias is assumed for the inflatable flamingo, Stanier G2 Taxi or Brimstone Golfer.
+
+Compare navigates to a unique saved switch. Changes to a uniquely paired tracker can open the corresponding switch for inspection without editing the tracker. Super Jump is outside the 61 and has no menu destination. Powdered Sugar links to the three C0-B8 scans. This link is navigation only.

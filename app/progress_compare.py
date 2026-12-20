@@ -686,6 +686,26 @@ def cheat_trackers(save):
         yield ("Cheat trackers",tracker),name,"Complete" if records[tracker]["done"] else "Incomplete"
 
 
+def cheat_menu_targets(save):
+    """Point to verified menu controls, including read-only tracker navigation."""
+    ch = progress_fields.ch
+    if sum(entry[0] == ch.SEC for entry in save.ents) != 1:
+        return {}
+    rows = ch.read_cheats(save.orig)["cheats"]
+    unlock_counts = Counter(row["id"] for row in rows)
+    tracker_counts = Counter(row["tracker"] for row in rows)
+    targets = {}
+    for row in rows:
+        if row["name"] == "Super Jump" or unlock_counts[row["id"]] != 1:
+            continue
+        target = dict(area="cheats", tab=category_views.cheat_group(row), target=f"/cheat/{row['id']}")
+        targets["Cheat unlocks", int(row["id"], 16)] = dict(target, control="cheat")
+        if tracker_counts[row["tracker"]] == 1:
+            targets["Cheat trackers", int(row["tracker"], 16)] = dict(
+                target, control="cheat_tracker", navigationOnly=True)
+    return targets
+
+
 def garage_index(snapshot):
     """A garage position survives a replacement even if the car GUID changes."""
     if snapshot.get("problem"):
@@ -1075,6 +1095,7 @@ def compare(editor,before,after):
     issues=[]
     if before==after:
         return dict(rows=rows,issues=issues)
+    cheat_targets=None
     for section,name,read in (
             (tasks.SEC_COMPLETION,"Story records",story_progress),
             ((tasks.SEC_COMPLETION,tasks.SEC_AMBIENT,side.SEC_DISCOVERY),"Optional tasks",optional_progress),
@@ -1192,6 +1213,10 @@ def compare(editor,before,after):
                     label=new[key][0]
                 if key in new and new[key][0]==label and value!=new[key][1]:
                     change=dict(group=key[0],label=label,before=value,after=new[key][1])
+                    if read in (cheat_unlocks,cheat_trackers):
+                        if cheat_targets is None:
+                            cheat_targets=cheat_menu_targets(right)
+                        change.update(cheat_targets.get(key, {}))
                     if read is arcade_script:
                         change.update(target=arcade_paths[key],control="arcade_script")
                     if read is race_rewards:

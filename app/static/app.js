@@ -4469,6 +4469,12 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         }
         const hint=document.createElement("p");
         hint.textContent="Edit scans under Collections → WAiNK → Curiosities. The filter and tracker are separate. In-game trigger unverified.";
+        const link=document.createElement("button");
+        link.type="button";
+        link.className="secondary";
+        link.textContent="Open C0-B8 scans";
+        link.onclick=()=>globalThis.openSpaceScans();
+        panel.append(link);
         panel.append(hint);
         caption.append(panel);
       }
@@ -4679,6 +4685,43 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   if(fields.length && fields.every(f=>f.cardKey))cardFilters(list,body,fields);
   if(state.selectedDomain==="challenges" && fields.length && fields.every(f=>f.challengeNumber))challengeGuide(list,table,body,fields);
   if(state.selectedDomain==="robberies" && firstColumn==="Location")robberyLocationFilters(list,body,fields,columns);
+  if(state.selectedDomain==="cheats" && fields.length && fields.every(f=>f.combo?.length)){
+    table.classList.add("cheat-list","adaptive-stats");
+    const filters=document.createElement("div");
+    filters.className="checklist-tools cheat-picks";
+    const flags=fields.map(f=>f.values.find(v=>v.mode==="cheat")?.value);
+    const diff=fields.map((f,i)=>{
+      const tracker=f.values.find(v=>v.label==="Tracker complete")?.value;
+      return typeof flags[i]==="boolean" && (tracker==="Yes"||tracker==="No") && flags[i] !== (tracker==="Yes");
+    });
+    const rows=[...body.rows];
+    for(const [name,test] of [["All",()=>true],["Locked",i=>flags[i]===false],["Unlocked",i=>flags[i]===true],["Tracker differs",i=>diff[i]]]){
+      const matches=rows.filter((r,i)=>test(i)).length;
+      if(!matches)continue;
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="secondary";
+      btn.textContent=name+" · "+matches;
+      btn.setAttribute("aria-pressed",String(name==="All"));
+      btn.onclick=()=>{
+        for(const b of filters.querySelectorAll("[aria-pressed]"))b.setAttribute("aria-pressed",String(b===btn));
+        rows.forEach((row,i)=>row.hidden=!test(i));
+        show.textContent=rows.every(row=>row.hidden||row.querySelector(".cheat-details")?.open)?"Hide sequences":"Show sequences";
+      };
+      filters.append(btn);
+    }
+    const show=document.createElement("button");
+    show.className="secondary";
+    show.type="button";
+    show.textContent="Show sequences";
+    show.onclick=()=>{
+      const open=show.textContent==="Show sequences";
+      for(const row of rows)if(!row.hidden)for(const detail of row.querySelectorAll(".cheat-details"))detail.open=open;
+      show.textContent=open?"Hide sequences":"Show sequences";
+    };
+    filters.append(show);
+    list.append(filters);
+  }
   globalThis.recordChecklist?.(list,table,body,fields,primary);
   globalThis.unlockActions?.(list,unlocks);
   table.append(body);

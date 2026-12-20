@@ -1872,6 +1872,8 @@ function progressComparison(data,options){
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
       "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
+      "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},"cheat"],
+      "Cheat trackers":["See related cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Challenge counters":["Open saved counter",{area:"challenges",tab:entry.tab},entry.control],
       "Gang counters":["Open gang total",{area:"gangs",tab:entry.tab},"gang"],
       "Discovery counters":["Open discovery counter",{area:entry.area,tab:entry.tab,choice:entry.choice},"studied_stat"],
@@ -2317,6 +2319,7 @@ function creditText({records,counter,target,percent}){
   return "Saved challenge credit "+(counter??"unknown")+" / "+target+
     (match?" ("+pct+")":" · Saved rate "+pct)+" · Completed records in save "+(records??"unknown");
 }
+globalThis.openSpaceScans=()=>jump({area:"collections",tab:"waink-locations",query:"C0-B8"});
 globalThis.openCheatActivity=(panel,ranges)=>{
   button(panel,ranges?"Open Shooting Ranges":"Open race wins",()=>{
     jump({area:"activities",tab:ranges?"shooting-ranges":"racing"});

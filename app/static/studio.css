@@ -1472,3 +1472,31 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .story-identity .item-photo img{width:100%;height:100%;object-fit:cover}
 .story-heading .story-brief{color:#92d9d4;font-size:12px}
 @media(max-width:900px){.story-heading .story-identity{grid-column:2/-1}.story-identity .item-photo{width:76px;height:44px;flex-basis:76px}}
+
+.cheat-list .item-identity{align-items:flex-start}
+.cheat-list .cheat-details{margin-top:8px}
+.cheat-list .cheat-details summary{cursor:pointer;color:var(--accent)}
+.cheat-list .cheat-combo{display:flex;flex-wrap:wrap;gap:4px}
+.cheat-list .cheat-combo kbd{font:600 12px system-ui;min-width:24px;text-align:center;padding:4px 6px}
+.cheat-list .cheat-combo kbd[title=UP],.cheat-list .cheat-combo kbd[title=DOWN],.cheat-list .cheat-combo kbd[title=LEFT],.cheat-list .cheat-combo kbd[title=RIGHT]{font-size:15px;line-height:16px}
+.cheat-list tbody tr[hidden]{display:none}
+.cheat-picks{margin:8px 0;gap:6px}
+.cheat-picks .unlock-tools{margin:0}
+@media(max-width:720px){.cheat-list .item-identity{flex-wrap:wrap}.cheat-list .item-caption{min-width:0}}
+
+@container records (min-width:871px){
+ #fieldList .cheat-list :is(td,th):first-child{width:53%}
+ #fieldList .cheat-list :is(td,th):not(:first-child){width:15.66%}
+}
+@container records (max-width:870px){
+ #fieldList table.editor-table.cheat-list.adaptive-stats:not(.gallery-mode .visual-records) tbody>tr:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+ #fieldList table.editor-table.cheat-list.adaptive-stats:not(.gallery-mode .visual-records) tbody>tr>td.record-label{grid-column:1/-1;grid-row:auto;border-bottom:1px solid #293d51;padding-bottom:10px}
+ #fieldList .cheat-list.adaptive-stats .record-label .item-identity{flex-direction:row;align-items:flex-start;gap:14px;flex-wrap:nowrap}
+ #fieldList .cheat-list.adaptive-stats .record-label .item-photo{width:clamp(110px,29%,176px);flex-shrink:0}
+ #fieldList .cheat-list .item-identity>div{min-width:0}
+}
+@container records (max-width:470px){
+ #fieldList .cheat-list.adaptive-stats .record-label .item-identity{flex-direction:column;gap:8px}
+ #fieldList .cheat-list.adaptive-stats .record-label .item-photo{width:154px}
+ #fieldList table.editor-table.cheat-list.adaptive-stats:not(.gallery-mode .visual-records) tbody>tr:not([hidden]){gap:8px}
+}

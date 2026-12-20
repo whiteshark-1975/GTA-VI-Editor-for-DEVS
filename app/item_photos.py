@@ -30,6 +30,8 @@ def photo_key(domain, tab, row):
         return "standouts/" + slug(row["label"])
     if row.get("inferred") or row.get("unverified") or "Record " in row.get("description", ""):
         return None
+    if domain == "cheats" and tab == "spawn-vehicle":
+        return "vehicles/" + slug(row["label"])
     if tab == "variants":
         domain = "variants"
     if domain in ("collections", "stats") and row.get("editGroup") in TEAMS:
