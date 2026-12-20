@@ -1374,3 +1374,10 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .collection-clock small{display:block;margin-top:5px}
 #fieldList .editor-table tbody tr[data-card-key][hidden]{display:none!important}
 #fieldList .card-filters{flex-wrap:wrap}
+
+#fieldList .result-example{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+#fieldList .result-example button{font-size:12px;padding:5px 9px;color:var(--accent)}
+#fieldList .result-example small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.sport-history .record-control{flex-direction:column;align-items:flex-start;gap:6px}
+.sport-history label{font-size:12px;color:#b9d1e8}

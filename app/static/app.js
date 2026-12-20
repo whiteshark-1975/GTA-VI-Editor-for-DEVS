@@ -1428,6 +1428,25 @@ function playSummary(list,group){
       panel.insertBefore(control,note);
     }
   }
+  for(const [i,row] of (r.history||[]).entries()){
+    const bar=document.createElement("section");
+    bar.className="cabinet-totals sport-history";
+    bar.setAttribute("aria-label",key+" history · "+row.label);
+    const heading=document.createElement("strong");
+    heading.textContent=key==="Mini golf"?row.label:"All hoops";
+    bar.append(heading);
+    for(const [j,value] of row.values.entries()){
+      const {control,input,item}=renderRecordControl({...value},row.label);
+      bar.append(control);
+      if(!input)continue;
+      input.id="sport-history-"+i+"-"+j;
+      control.querySelector("label").htmlFor=input.id;
+      input.setAttribute("aria-label",row.label+" · "+value.label);
+      if(value.hint)input.title=value.hint;
+      bindPendingInput(input,item);
+    }
+    list.append(bar);
+  }
   if(key!=="Games"||!r.controls)return;
   const strip=document.createElement("section");
   strip.className="cabinet-totals";
@@ -3047,6 +3066,182 @@ function renderStoryRecords(parent,rows){
   }
 }
 
+// Observed completed Stats values, never medal cutoffs or world map times.
+const raceExamples = {
+  "2210173774": [
+    "trial_time",
+    12000
+  ],
+  "1327454622": [
+    "trial_score",
+    1500
+  ],
+  "1964819856": [
+    "trial_time",
+    27000
+  ],
+  "4056825952": [
+    "trial_time",
+    40000
+  ],
+  "2894080735": [
+    "trial_time",
+    8500
+  ],
+  "3864452817": [
+    "trial_time",
+    70000
+  ],
+  "500111171": [
+    "trial_score",
+    120
+  ],
+  "2428481898": [
+    "trial_time",
+    8500
+  ],
+  "3684483997": [
+    "trial_time",
+    25000
+  ],
+  "2628445816": [
+    "trial_time",
+    62643
+  ],
+  "1595699853": [
+    "trial_time",
+    18000
+  ],
+  "1375458787": [
+    "trial_time",
+    28000
+  ],
+  "1561784979": [
+    "trial_score",
+    900
+  ]
+};
+const droneExamples = {
+  "hamlet": {
+    "routea": 55031,
+    "routeb": 82465,
+    "routec": 112427
+  },
+  "watsonbay": {
+    "routea": 84807,
+    "routeb": 59170,
+    "routec": 53395
+  },
+  "capri": {
+    "routea": 99922,
+    "routeb": 68025,
+    "routec": 75945
+  },
+  "buckskinswamp": {
+    "routea": 50794,
+    "routeb": 62632,
+    "routec": 88071
+  },
+  "balsero": {
+    "routea": 86000,
+    "routeb": 85289,
+    "routec": 65375
+  },
+  "downtown": {
+    "routea": 94209,
+    "routeb": 86479,
+    "routec": 73976
+  },
+  "daltonisland": {
+    "routea": 107551,
+    "routeb": 73509,
+    "routec": 99189
+  },
+  "vicebeach": {
+    "routea": 88171,
+    "routeb": 46990,
+    "routec": 79142
+  },
+  "waningsands": {
+    "routea": 96898,
+    "routeb": 115065,
+    "routec": 107063
+  },
+  "ambrosia": {
+    "routea": 113721,
+    "routeb": 117647,
+    "routec": 107427
+  },
+  "portgellhorn": {
+    "routea": 59952,
+    "routeb": 69432,
+    "routec": 96708
+  },
+  "draperisland": {
+    "routea": 106835,
+    "routeb": 44267,
+    "routec": 109578
+  },
+  "moreausawmill": {
+    "routea": 59468,
+    "routeb": 69196,
+    "routec": 54890
+  },
+  "millport": {
+    "routea": 88354,
+    "routeb": 123579,
+    "routec": 63567
+  }
+};
+function resultExample(caption,field,controls,recordName){
+  const route=field.droneRouteId;
+  const [kind,amount]=route?["game_stat",droneExamples[field.droneOwner]?.[route]]:raceExamples[field.trialKey]||[];
+  const result=controls.find(c=>route?c.item.label==="Route result":c.item.mode==="race_medal");
+  const best=controls.find(c=>c.item.mode===kind && c.item.label===(kind==="trial_score"?"Best score":"Best time"));
+  const attempts=route && controls.find(c=>c.item.label==="Attempts");
+  if(!amount||!best||!result||(route&&!attempts)||field.unverified)return;
+  const target=route?"3":"4";
+  if(!result.item.options?.[target] || String(best.item.value)!=="0")return;
+  const goal=route?"Par beaten":"Gold";
+  const time=kind==="trial_score"?amount+" points":formattedStat("ms",amount);
+  const panel=document.createElement("div");
+  panel.className="result-example";
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="secondary";
+  btn.textContent="Auto-set values";
+  btn.setAttribute("aria-label","Auto-set values · "+recordName);
+  const note=document.createElement("small");
+  const example=goal+" example · "+time;
+  const sync=()=>{
+    const draft=state.pending.get(pendingKey(result.item));
+    const blocked=state.pending.has(pendingKey(best.item)) || (draft && String(draft.value)!==target) ||
+      (attempts && state.pending.has(pendingKey(attempts.item)) && !(Number(attempts.input.value)>0));
+    btn.disabled=!!blocked;
+    note.textContent=blocked?"Keeping your pending values":example;
+  };
+  btn.onclick=()=>{
+    sync();
+    if(btn.disabled)return;
+    const set=(c,value)=>{
+      if(!c||state.pending.has(pendingKey(c.item))||String(c.item.value)===String(value))return;
+      c.input.value=value;
+      c.input.dispatchEvent(new Event(c.input.tagName==="SELECT"?"change":"input",{bubbles:true}));
+    };
+    set(best,kind==="trial_score"?String(amount):formattedStat("ms",amount));
+    if(attempts&&String(attempts.item.value)==="0")set(attempts,"1");
+    set(result,target);
+    sync();
+  };
+  for(const c of [best,result,attempts].filter(Boolean)){
+    c.input.addEventListener("input",sync);
+    c.input.addEventListener("change",sync);
+  }
+  btn.title=example+(route?" · Adds one attempt if empty. Venue totals and fees stay unchanged.":" · Leaves race totals unchanged. Review linked rewards on Apply.");
+  panel.append(btn,note);
+  caption.append(panel);
+  sync();
+}
+
 function trialHeading(label){
   return ({"Medal":"Highest medal","Best time":"Saved best time","Best score":"Saved best score"})[label]||label;
 }
@@ -4120,6 +4315,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       bindPendingInput(control.input, control.item);
     }
     if (stunts && jump) bindStuntReview(row, caption, controls, jump, challenge);
+    if(trials||drone)resultExample(caption,field,controls,recordName);
     if (!field.unverified && !field.inferred) {
       for (const {input,item} of controls) {
         const medal=item.mode==="race_medal" && state.selectedSubnav==="racing-challenges"

@@ -123,6 +123,40 @@ POOL_COUNTERS = (("Started","gamesstarted"),("Won","gameswon"),("Lost","gameslos
                  ("Opponents defeated","opponentsdefeated"))
 
 
+SPORT_HISTORY = {
+    "Mini golf": tuple((label, tuple((name, base, qualifier, "int32") for name, base in (
+        ("Rounds started", "gamesstarted"), ("Rounds completed", "gamescompleted"), ("With partner", "gameswithpartner"),
+    ))) for label, qualifier in (("9 holes", "holes09"), ("18 holes", activities2.HOLES18))),
+    "Basketball": (("Basketball", (("Challenges completed flag", "challengescompleted", "basketball", "bool"),
+                                    ("Farthest scored distance", "farthestdistancescored", "basketball", "float"))),),
+    "Pool totals": (("Pool", (("With partner", "gameswithpartner", "pool", "int32"),
+                              ("Wins on break", "gameswononbreak", "pool", "int32"))),),
+}
+
+
+def sport_history_rows(fields, duplicates, group):
+    """Independent aggregate history, outside venue/activity credit."""
+    records = []
+    for label, specs in SPORT_HISTORY[group]:
+        values = []
+        for name, base, qualifier, storage in specs:
+            control = sport_stat(fields, duplicates, name, base, qualifier, storage)
+            value = control["value"]
+            if type(value) is not {"bool": bool, "float": float}.get(storage, int):
+                continue
+            if storage != "bool":
+                low, high = featurelib.savedit.TYPE_RANGE[storage]
+                if not low <= value <= high:
+                    continue
+            control.update(sportHistory=True, sportGroup=group, recordName=label)
+            if storage == "float":
+                control.update(unit="raw", hint="Saved distance. The display unit is unverified.")
+            values.append(control)
+        if values:
+            records.append(dict(label=label, description="Independent saved counters", sectionName=group,
+                                editGroup=group, values=values))
+    return records
+
 def sport_stat(fields, duplicates, label, base, qualifier, kind):
     return game_stat(fields,"story000",duplicates,label,base,kind,qualifier)
 
@@ -778,6 +812,11 @@ def game_control(editor, path):
             usage = equipment_usage_control(fields, duplicates, qualifier, label)
             if usage and usage["path"] == path:
                 return usage
+        for group in SPORT_HISTORY:
+            for row in sport_history_rows(fields, duplicates, group):
+                for entry in row["values"]:
+                    if entry["path"] == path:
+                        return entry
         for row in (gym_exercise_rows(fields, duplicates) + gym_exercise_rows(fields, duplicates, times=True)
                     + gym_activity_rows(fields, duplicates)):
             for entry in row["values"]:
@@ -959,9 +998,12 @@ def activity_rows(data, tab, editor):
         result.extend(challenge_course(fields,owner,label,game_duplicates) for owner,label in GOLF_NAMES.items())
         result.extend(basketball_rows(fields,game_duplicates))
         result.extend(pool)
-        result.append(attach(dict(label="Pool",description="Independent saved counters",sectionName="Pool totals",values=[]),
-                             *(sport_stat(fields,game_duplicates,label,base,"pool","int32")
-                               for label,base in POOL_COUNTERS),group="Pool totals"))
+        pool_totals = [sport_stat(fields, game_duplicates, label, base, "pool", "int32") for label, base in POOL_COUNTERS]
+        if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
+            pool_totals.extend(value for history in sport_history_rows(fields, game_duplicates, "Pool totals")
+                               for value in history["values"])
+        result.append(attach(dict(label="Pool", description="Independent saved counters", sectionName="Pool totals", values=[]),
+                             *pool_totals, group="Pool totals"))
         for q, venue in POOL_TABLE_LABELS.items():
             done = sport_stat(fields,game_duplicates,"Completed","tablecompleted",q,"bool")
             result.append(attach(row(venue,"Pool table",done["value"] if done["type"]=="boolean" else None),

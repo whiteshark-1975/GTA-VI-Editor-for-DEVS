@@ -184,6 +184,10 @@ def sports_and_games(save):
     for q,name in cv.POOL_TABLE_LABELS.items():
         yield from controls("Pool tables",name,[stat("Completed","tablecompleted",q,"bool")])
     yield from controls("Pool totals","Pool",[stat(label,base,"pool","int32") for label,base in cv.POOL_COUNTERS])
+    if sum(entry[0] == fl.STATS for entry in save.ents) == 1:
+        for group in cv.SPORT_HISTORY:
+            for row in cv.sport_history_rows(fields, duplicates, group):
+                yield from controls(group, row["label"], row["values"])
 
 
 def activities(editor,save):

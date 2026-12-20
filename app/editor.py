@@ -1794,6 +1794,8 @@ class SaveEditor:
                 gym_exercises=category_views.gym_exercise_rows(fields,repeated)
                 gym_exercise_times=category_views.gym_exercise_rows(fields,repeated,times=True)
                 gym_activity=category_views.gym_activity_rows(fields,repeated)
+                for group in ("Mini golf", "Basketball"):
+                    play_totals[group]["history"] = category_views.sport_history_rows(fields, repeated, group)
             counter=category_views.sport_stat(fields,repeated,
                                               "Course counter","golfcoursescompleted",0,"int32")
             if counter.get("mode")=="game_stat":

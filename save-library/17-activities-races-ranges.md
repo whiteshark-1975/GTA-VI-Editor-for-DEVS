@@ -78,3 +78,17 @@ ContentPools place record.
 - Best times must beat card par where required
 - Don’t invent ContentPool rows the game never wrote
 - Ambrosia / some venues: medal edits only after rows exist
+
+## Sports history and editable result examples
+
+In Activities > Sports the following Total (story000) Stats use the same typed game_stat editor, Compare and Undo as the other activity records. Bind only a unique field of the correct type in a single Stats section.
+
+| Sport | Qualifier | Fields |
+| --- | --- | --- |
+| Mini golf | holes09 and activities2.HOLES18 | gamesstarted, gamescompleted, gameswithpartner for each length (six int32 counters) |
+| Pool | pool | gameswithpartner and gameswononbreak (int32) alongside Started, Won, Lost and Opponents defeated |
+| Basketball | basketball | challengescompleted (boolean) and farthestdistancescored (float, raw unit unverified) |
+
+These records are independent of per-course scores, opponent and table flags, hoop records and checklist credit. ScriptSportsActivities also contained activity IDs in both samples. No history value was established for those IDs.
+
+For an empty best result, Auto-set values stages the displayed example through the normal controls. Race Challenges uses the 13 observed Gold results (10 times in milliseconds and three point scores). Top Fun uses the observed time for that exact venue and route, Par beaten and one attempt only when attempts were zero. The 42 route examples are indexed by owner and route in droneExamples in static/app.js. The examples come from a completed SARC0001 and do not establish medal cutoffs. The player can adjust them before Apply. Existing best results and conflicting drafts are preserved.
