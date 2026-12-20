@@ -1961,6 +1961,7 @@ class SaveEditor:
         total = len(rows)
         offset = max(0, offset)
         studied_counters = studied_fields.rows(self, domain, subnav, choice) if not raw else []
+        weapon_cosmetics = weapon_records.cosmetic_rows(self) if (domain, subnav) == ("weapons", "guns") and not raw else []
         weapon_extras = []
         if not raw and (domain, subnav) in weapon_records.EXTRA_ROUTES:
             weapon_extras = [row for row in weapon_records.extra_rows(self) if (row["area"], row["tab"]) == (domain, subnav)]
@@ -1988,6 +1989,7 @@ class SaveEditor:
             **({"shopCategories":shop_categories} if shop_categories is not None else {}),
             **({"studiedCounters": studied_counters} if studied_counters else {}),
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
+            **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"missionTotals": mission_totals.rows(self)} if domain == "story-recap" and not raw else {}),
             "menu": menu,
             "offset": offset,

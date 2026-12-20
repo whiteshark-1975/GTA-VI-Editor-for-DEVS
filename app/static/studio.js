@@ -1855,6 +1855,7 @@ function progressComparison(data,options){
       "Driving history":["Open driving record",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Resprays":["Open respray counter",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Sports gear":["Open sports gear",{area:"activities",tab:"sports"},"weapon_stat"],
+      "Weapon-slot cosmetics":["Open slot cosmetics",{area:"weapons",tab:"guns"},"weapon_stat"],
       "Weapon history":["Open weapon history",entry.weaponExtra?{area:entry.area,tab:entry.tab,query:entry.recordName}:{area:"weapons",tab:entry.tab},entry.control],
       "Gun setup":["Open gun setup",{area:"weapons",tab:"guns"},"gun_setup"],
       "Gym visits":["Open visit",{area:"activities",tab:"sports"},""],

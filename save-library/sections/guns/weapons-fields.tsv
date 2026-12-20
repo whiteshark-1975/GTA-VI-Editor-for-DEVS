@@ -1523,6 +1523,11 @@ weapons/guns	Tactical rifles	Wortham W-14	Purchased count	0x5b5eeffe	Total	0x2bd
 weapons/guns	Tactical rifles	Wortham W-14	Received	0x5b5eeffe	Total	0x1f53c8ef	damagereceived	0x77080f3e	weaponspec_tacrifle_hunting_default	float		weapon_stat	Control
 weapons/guns	Tactical rifles	Wortham W-14	Shots	0x5b5eeffe	Total	0xbac2b791	shots	0x77080f3e	weaponspec_tacrifle_hunting_default	int32		direct	Control
 weapons/guns	Tactical rifles	Wortham W-14	Weapon spending	0x5b5eeffe	Total	0xa7f4ef5e	spendweapons	0x77080f3e	weaponspec_tacrifle_hunting_default	int64		weapon_stat	Control
+weapons/guns	Weapon-slot cosmetics	Longarm	Saved byte	0x5b5eeffe	Total	0x2be39f79	cosmetics	0xbae82443	weaponslot_longarm	u8		weapon_stat	Control
+weapons/guns	Weapon-slot cosmetics	Melee	Saved byte	0x5b5eeffe	Total	0x2be39f79	cosmetics	0x3cd80be8	weaponslot_melee	u8		weapon_stat	Control
+weapons/guns	Weapon-slot cosmetics	Shortarm	Saved byte	0x5b5eeffe	Total	0x2be39f79	cosmetics	0xf7bff307	weaponslot_shortarm	u8		weapon_stat	Control
+weapons/guns	Weapon-slot cosmetics	Thrown	Saved byte	0x5b5eeffe	Total	0x2be39f79	cosmetics	0x7ea78d9a	weaponslot_thrown	u8		weapon_stat	Control
+weapons/guns	Weapon-slot cosmetics	Unarmed	Saved byte	0x5b5eeffe	Total	0x2be39f79	cosmetics	0x372c1581	weaponslot_unarmed	u8		weapon_stat	Control
 weapons/melee	Additional records	Baton	Accuracy	0x5b5eeffe	Total	0x9eee75df	accuracy	0x304358ed	weaponspec_melee_baton_default	float	percent	weapon_stat	Control
 weapons/melee	Additional records	Baton	Combat shots	0x5b5eeffe	Total	0x2387f7c1	shotscombat	0x304358ed	weaponspec_melee_baton_default	int32		weapon_stat	Control
 weapons/melee	Additional records	Baton	Dealt	0x5b5eeffe	Total	0x48757301	damagedealt	0x304358ed	weaponspec_melee_baton_default	float		weapon_stat	Control

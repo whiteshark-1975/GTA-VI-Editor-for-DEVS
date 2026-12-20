@@ -76,3 +76,9 @@ The inventory row and the tooltip are different records. See [05](05-hard-won.md
 
 - [Progress weapon menu](sections/guns/menu.tsv) and [ownership rules](sections/guns/ownership.md)
 - Engine: `guns.py`, `gungear.py`, `weaponunlocks.py`, `rangerewards.py`
+
+## Weapon-slot cosmetics and finish search
+
+Weapons → Guns → Weapon-slot cosmetics reads the Total owner's cosmetics record for each weaponslot qualifier. The sample stores Unarmed 0, Melee 8, Thrown 8, Longarm 50 and Shortarm 25. Each value is an unsigned byte from 0 to 255. Its visual meaning is unknown. A slot byte edit leaves the weapon kits, inventory and shop trackers alone. See [weapon fields](sections/guns/weapons-fields.tsv).
+
+For an equipped gun, open Gun setup and choose Appearance under the relevant player. Filter finish choices by part, colour or wrap. Search keeps the selected options and never stages an edit. Existing kit restrictions still apply.

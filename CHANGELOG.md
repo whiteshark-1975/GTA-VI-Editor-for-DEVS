@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Find finishes by part, colour or wrap in Gun setup. Inspect and edit the five shared weapon-slot cosmetics values separately.
+
 - Review pending changes on one vehicle, jump to the original controls and restore individual settings without clearing the rest of the garage.
 
 - Edit 16 driving stunt values and sort vehicle history by time, distance, speed or modifications. Filter by recorded time or the saved ownership flag.

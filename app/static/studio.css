@@ -1536,3 +1536,13 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .garage-review button span{font-variant-numeric:tabular-nums;color:#8deadf}
 .garage-review button .danger-text{color:#ffac98}
 .studio-nav button.has-change{color:#86eed9}
+
+.slot-cosmetics{margin-top:10px}
+.slot-cosmetics>p{margin:0 12px 10px;font-size:13px}
+.slot-cosmetics>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:10px;padding:0 12px 12px}
+.slot-cosmetics label{display:grid;min-width:0;gap:4px;font-size:13px}
+.slot-cosmetics small{color:var(--muted)}
+.slot-cosmetics .changed small{color:#ffd085}
+#fieldList .slot-cosmetics input,#fieldList .finish-filter input{width:100%;max-width:none;min-width:0}
+.finish-filter{margin:8px 0}
+.gun-parts .gun-fitting[hidden]{display:none}

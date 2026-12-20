@@ -41,6 +41,11 @@ EXTRA = {fl.h(name): (label, area, tab, group) for name, label, area, tab, group
 )}
 EXTRA_ROUTES = frozenset((area, tab) for _, area, tab, _ in EXTRA.values())
 PRIMARY = ("Kills", "Held time", "Shots", "Hits")
+COSMETICS = fl.h("cosmetics")
+COSMETIC_SLOTS = {fl.h(f"weaponslot_{slot}"): label for slot, label in (
+    ("unarmed", "Unarmed"), ("melee", "Melee"), ("thrown", "Thrown"),
+    ("longarm", "Longarm"), ("shortarm", "Shortarm"),
+)}
 
 
 def extra_rows(editor):
@@ -58,6 +63,33 @@ def extra_rows(editor):
                              editGroup=group, area=area, tab=tab, weaponExtra=True,
                              values=[value for name in PRIMARY for value in usage if value["label"] == name],
                              weaponHistory=[value for value in usage if value["label"] not in PRIMARY]))
+    return rows
+
+
+def _cosmetic_field(fields, duplicates, qualifier):
+    from category_views import game_stat
+
+    item = game_stat(fields, fl.STORY, duplicates, "Saved byte", COSMETICS, "u8", qualifier)
+    value = item["value"]
+    if type(value) is int and 0 <= value <= 255:
+        return dict(item, mode="weapon_stat", weaponCosmetic=True, recordName=COSMETIC_SLOTS[qualifier],
+                    sourcePath=item["path"], minimum=0, maximum=255)
+    return None
+
+
+def cosmetic_rows(editor):
+    """Show the saved weapon-slot bytes without interpreting them."""
+    import category_views as cv
+
+    if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
+        return []
+    fields = cv.StatFields(editor)
+    duplicates = cv.duplicate_stat_keys(fields.stats)
+    rows = []
+    for qualifier, label in COSMETIC_SLOTS.items():
+        field = _cosmetic_field(fields, duplicates, qualifier)
+        if field:
+            rows.append(dict(label=label, description="", sectionName="Weapon-slot cosmetics", values=[field]))
     return rows
 
 
@@ -119,6 +151,12 @@ def control(editor,path):
     if not group or index>=len(group["qual"]):
         return None
     q=fields.stats.tables["qual"][group["qual"][index]]
+    base=fields.stats.tables["base"][group["base"][index]]
+    if base == COSMETICS and q in COSMETIC_SLOTS:
+        if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
+            return None
+        cosmetic = _cosmetic_field(fields, cv.duplicate_stat_keys(fields.stats), q)
+        return cosmetic if cosmetic and cosmetic["path"] == path else None
     if q in EXTRA:
         if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
             return None

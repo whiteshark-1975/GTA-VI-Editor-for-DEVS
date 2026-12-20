@@ -508,6 +508,7 @@ async function readFields(request){
   }
   state.total = payload.total;
   state.weaponExtras = payload.weaponExtras || [];
+  state.weaponCosmetics = payload.weaponCosmetics || [];
   state.menu = payload.menu || [];
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
@@ -2135,7 +2136,7 @@ function renderFields() {
   list.replaceChildren();
   renderStudiedCounters(list);
   const missionHits=state.selectedDomain==="story-recap"?renderMissionTotals(list):0;
-  const extraHits=renderExtraWeaponHistory(list)+missionHits;
+  const extraHits=renderExtraWeaponHistory(list)+missionHits+renderSlotCosmetics(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -3949,10 +3950,40 @@ function gunSetup(row,caption,record,width,index){
             if(group.some(v=>v.recipe))add(box,"small","muted","Experimental · Finishes can change both coating and colour. Removing a wrap keeps the colours underneath.");
             else if(group.some(v=>!v.readOnly))add(box,"small","muted","Choose a verified option already in this kit.");
           }
+          const choices=appearance?group.filter(v=>!v.readOnly&&Object.keys(v.options||{}).length>1):[];
+          const finder=choices.length?add(box,"div","finish-filter"):null;
           const parts=add(box,"div","gun-parts");
           for(const v of group){
             if(kit.standard&&!appearance)fitField(parts,v,kit);
             else field(parts,v,kit.name);
+          }
+          if(finder){
+            const search=add(finder,"input");
+            search.type="search";
+            search.placeholder="Find a colour, finish or wrap";
+            search.setAttribute("aria-label",setup.owner+" · "+kit.name+" · Filter finishes");
+            const status=add(finder,"small","muted");
+            status.setAttribute("role","status");
+            const selects=Array.from(parts.querySelectorAll("select"));
+            const filter=()=>{
+              const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+              let n=0;
+              for(const select of selects){
+                const row=select.closest(".gun-fitting");
+                const title=row.querySelector("label").textContent;
+                let found=false;
+                for(const option of select.options){
+                  const text=(title+" "+option.text).toLowerCase();
+                  const match=terms.every(t=>text.includes(t));
+                  option.hidden=!match&&!option.selected;
+                  if(match){found=true;n++;}
+                }
+                row.hidden=!found;
+              }
+              status.textContent=terms.length?n+" matching choices · Current selections kept":"";
+            };
+            search.oninput=filter;
+            parts.addEventListener("change",filter);
           }
         }
       }
@@ -3972,6 +4003,52 @@ function gunSetup(row,caption,record,width,index){
     detail.addEventListener("change",refresh);
   };
   if(target&&all.some(v=>v.path===target))action.click();
+}
+
+function renderSlotCosmetics(list){
+  if(state.selectedDomain!=="weapons" || !state.weaponCosmetics?.length)return 0;
+  const terms=(state.query||"").toLowerCase().split(/\s+/).filter(Boolean);
+  const rows=state.weaponCosmetics.filter(r=>terms.every(t=>("weapon slot cosmetics saved byte "+r.label).toLowerCase().includes(t)));
+  if(!rows.length)return 0;
+  const box=document.createElement("details");
+  box.className="respray-records slot-cosmetics";
+  const caption=document.createElement("summary");
+  caption.textContent="Weapon-slot cosmetics";
+  const help=document.createElement("p");
+  help.className="muted";
+  help.textContent="Shared values from 0 to 255. Their visual effects are unverified. For colours and wraps, open Gun setup → Appearance on the weapon.";
+  const grid=document.createElement("div");
+  box.append(caption,help,grid);
+  list.append(box);
+  const fields=[];
+  for(const row of rows){
+    const v=row.values[0];
+    const label=document.createElement("label");
+    label.textContent=row.label;
+    const item={...v,recordName:row.label};
+    const input=inputFor(item);
+    input.inputMode="numeric";
+    input.setAttribute("aria-label",row.label+" · Saved byte");
+    bindPendingInput(input,item);
+    const saved=document.createElement("small");
+    saved.textContent="Saved "+v.value;
+    label.append(input,saved);
+    grid.append(label);
+    fields.push({item,label});
+  }
+  function refresh(){
+    let n=0;
+    for(const {item,label} of fields){
+      const changed=state.pending.has(pendingKey(item));
+      label.classList.toggle("changed",changed);
+      if(changed)n++;
+    }
+    caption.textContent="Weapon-slot cosmetics · "+rows.length+(n?" · "+n+" pending":"");
+    return n;
+  }
+  grid.oninput=grid.onchange=refresh;
+  box.open=!!refresh()||!!terms.length||fields.some(({item})=>item.path===state.reviewTarget?.path);
+  return rows.length;
 }
 
 function renderExtraWeaponHistory(list){

@@ -59,11 +59,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x24fee321	pat	0xc8b62bda	discoverable_name_group_cat	u32			No direct match
 				0x5b5eeffe	Total	0x24fee321	pat	0xd44d8182	discoverable_name_cat_feral	u32			No direct match
 				0x5b5eeffe	Total	0x2946182e	screenwidth	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x372c1581	weaponslot_unarmed	u8			No direct match
-				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x3cd80be8	weaponslot_melee	u8			No direct match
-				0x5b5eeffe	Total	0x2be39f79	cosmetics	0x7ea78d9a	weaponslot_thrown	u8			No direct match
-				0x5b5eeffe	Total	0x2be39f79	cosmetics	0xbae82443	weaponslot_longarm	u8			No direct match
-				0x5b5eeffe	Total	0x2be39f79	cosmetics	0xf7bff307	weaponslot_shortarm	u8			No direct match
 				0x5b5eeffe	Total	0x2becc89c	gymmembershipowned	0x00000000		u8			No direct match
 				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x3a0eb4fd	animal	u32			No direct match
 				0x5b5eeffe	Total	0x2e2b4701	huntinganimalssold	0x6db22e99	discoverable_name_frankenfish_standard	u32			No direct match
