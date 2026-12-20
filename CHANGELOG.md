@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Garage now searches a vehicle’s editable parts and fields, jumps to the exact control, and exposes tracker removal and repair prices inside the vehicle editor. Includes the SNOOP Dubsta option in verified empty spaces.
+
 - Vehicles lets you discover a confirmed base model and mark it driven in one edit. Filter by driving status, garage inventory or missing kits and see saved locations beside the parts button.
 
 - Wardrobe now previews pending outfit contents, shows shared clothing layers, filters replacements by category and offers verified piece styles for each character.

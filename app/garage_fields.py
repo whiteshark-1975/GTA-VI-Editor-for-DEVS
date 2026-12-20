@@ -7,6 +7,7 @@ import category_views
 import garage_studio_engine as garage
 import vehicle_parts
 import garage_records
+import garage_dubsta
 import garage_audit
 import garage_direct
 from garage_part_names import PART_NAMES, catalog_label, PART_IDENTIFIERS
@@ -46,7 +47,8 @@ def snapshot(data):
     if info.get("problem"):
         result["problem"] = "The engine could not verify this garage inventory."
         return result
-    view = garage._view(garage.fl.Save(data).text(garage.SEC_INV))
+    save = garage.fl.Save(data)
+    view = garage._view(save.text(garage.SEC_INV))
     children = {f"{guid & garage.M64:016x}": rows for guid, rows in view["kids"].items()}
     inventory = {f"{r['guid'] & garage.M64:016x}": r for r in view["vehicles"]}
     shared = {f"{r['guid'] & garage.M64:016x}" for r in view["vehicles"] if r["cols"][garage.V_OWNER] == 0}
@@ -56,6 +58,7 @@ def snapshot(data):
     wyman = restorations()
     variants.update(wyman)
     identities, _ = garage_records.inspect(data)
+    dubsta_spots = garage_dubsta.available(save, view, identities)
     clashes = {m["guid"]: m["renumber"] for group in info["numberClashes"]["groups"]
                for m in group["members"] if m["guid"]}
     eligible = {x["model"] for x in info["catalogue"] if not x["editionMissing"]}
@@ -76,8 +79,8 @@ def snapshot(data):
               and not m["noRecord"] and m["name"] and m["trunk"] is not None}
     result["models"] = dict(sorted(models.items(), key=lambda pair: pair[1].casefold()))
 
-    def control(key, label, value="", options=None):
-        result["controls"][key] = dict(label=label, value=value, options=options)
+    def control(key, label, value="", options=None, **metadata):
+        result["controls"][key] = dict(label=label, value=value, options=options, **metadata)
         return key
 
     spots = {s["id"]: s for s in info["spots"]}
@@ -87,6 +90,7 @@ def snapshot(data):
         spot=spots.get(v["spotId"])
         if spot and v["where"]=="garage" and (v["property"],v["spot"])!=(spot["property"],spot["index"]):
             conflicts.add(v["spotId"])
+    result["dubsta"] = dict(value=garage_dubsta.VALUE, name=garage_dubsta.NAME, available=False)
     standard = {p["id"] for p in info["properties"] if p["kind"] == "garage"}
     for index, p in enumerate(info["properties"], 1):
         if not p["garages"]:
@@ -111,6 +115,9 @@ def snapshot(data):
             space = dict(id=s["id"], number=s["index"]+1, outdoor=s["ambient"], free=s["free"])
             if s["free"] and s["id"] not in conflicts and not s["experimental"] and p["owned"]:
                 space["add"] = control("add/"+s["id"], "Add vehicle", "", "models")
+                if s["id"] in dubsta_spots:
+                    space["dubsta"] = True
+                    result["dubsta"]["available"] = True
             place["spaces"].append(space)
         result["locations"].append(place)
 
@@ -163,8 +170,10 @@ def snapshot(data):
                     name = PART_NAMES.get(f'{child["item"] & garage.M32:08x}', "Installed · name unknown")
                     installed[slot_id] = name if slot_id not in installed else "Multiple entries"
 
-        def edit(action, label, value=False, options=None):
-            car["edits"].append(control(guid+"/"+action, label, value, options))
+        def edit(action, label, value=False, options=None, **metadata):
+            path = control(guid+"/"+action, label, value, options, **metadata)
+            car["edits"].append(path)
+            return path
 
         vehicle_parts.detail(car,identity,v,edit)
         garage_audit.inspect(car,inventory[guid],children.get(guid,[]),identity,v,edit)
@@ -282,6 +291,9 @@ def update(editor, section, path, value, expected, error):
     before = {}
     replacements = {}
     rope = {}
+    dubsta = None
+    dubsta_controls = {space["add"] for loc in page["locations"] for space in loc["spaces"] if space.get("dubsta")}
+
     def install(spot, target, ref=None):
         model, _, preset = target.partition(":")
         if preset:
@@ -301,6 +313,8 @@ def update(editor, section, path, value, expected, error):
         opts = cell["options"]
         if opts == "models":
             opts = set(page["models"]) | {r["value"] for r in page["wyman"] if r["available"]}
+            if field in dubsta_controls:
+                opts.add(garage_dubsta.VALUE)
         if opts is not None and target not in opts:
             raise error("bad_value", "Unavailable garage option")
         before[field] = cell["value"]
@@ -311,7 +325,12 @@ def update(editor, section, path, value, expected, error):
             planned = next((s for s in page["planned"] if s["add"] == field), None)
             if planned and not value.get(planned["unlock"]):
                 raise error("bad_value", "Unlock this garage before adding a car.")
-            install(action, target)
+            if target == garage_dubsta.VALUE:
+                if dubsta is not None:
+                    raise error("bad_value", "Choose one space for Dre’Quan’s Widebody Dubsta.")
+                dubsta = action
+            else:
+                install(action, target)
         else:
             grouped[guid][action] = target
     touched = set()
@@ -394,6 +413,11 @@ def update(editor, section, path, value, expected, error):
         if upgrades:
             request["upgrades"].append(dict(key=key, add=upgrades))
     built = data
+    if dubsta is not None:
+        try:
+            built = garage_dubsta.add(built, dubsta)
+        except garage_dubsta.ERRORS:
+            raise error("write_failed", "The SNOOP Dubsta add did not verify. Garage unchanged.") from None
     if "properties" in request and "shared" in request:
         # A restoration can only be installed in a garage already present on read.
         # Rebuild in memory and commit both changes in one verified undo step.
@@ -420,6 +444,13 @@ def update(editor, section, path, value, expected, error):
     if checked.get("problem"):
         raise error("write_failed", "Garage verification failed")
     garage_records.verify(data, built, value, error)
+    if dubsta is not None:
+        try:
+            save = garage.fl.Save(built)
+            view = garage._view(save.text(garage.SEC_INV))
+            garage_dubsta.verify_target(save, view, garage_records.inspect(built)[0], dubsta, garage_dubsta.recipe())
+        except garage_dubsta.ERRORS:
+            raise error("write_failed", "The SNOOP Dubsta add did not verify. Garage unchanged.") from None
     if rope:
         cars_by_spot={c["spot"]:c for c in snapshot(built)["cars"] if c["spot"] in rope}
         for spot,extra in rope.items():

@@ -6354,6 +6354,8 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     return;
   }
   const spaces = owned.flatMap(p => p.spaces).filter(s => !s.outdoor);
+  const destinations = new Map(owned.flatMap(p => p.spaces.filter(s=>s.add).map(s =>
+    [s.add,{...s,place:p.label,kind:p.kind}])));
   const query = $("#fieldSearch").value.trim().toLowerCase();
   const matches = (...words) => words.join(" ").toLowerCase().includes(query);
   const bar = add(root,"div","garage-bar");
@@ -6373,12 +6375,16 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   reset.type="button";
   reset.onclick=()=>discardScope("garage","garage");
   const free = spaces.filter(s=>s.free).length;
-  add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor spaces in use · ${free} free. Outdoor parking is listed separately. Garage edits are experimental.`);
+  const usable=spaces.filter(s=>s.add).length;
+  add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor spaces occupied or reserved · ${usable} available to add${free>usable?" · "+(free-usable)+" empty but unsupported":""}. Outdoor parking is listed separately. Garage edits are experimental.`);
   function field(parent,path,standard=false) {
     const spec = page.controls[path];
     const item = {mode:"garage",section:"d3f59a5e",path,expected:page.expected,label:spec.label,value:spec.value};
     const [vehicleId,kind,part]=path.split("/");
     const vehicle=page.cars.find(c=>c.guid===vehicleId);
+    const destination=destinations.get(path);
+    const snoop=destination?.dubsta && page.dubsta?.available;
+    if(destination) item.sectionName=destination.place+" · Space "+destination.number;
     if(vehicle) item.sectionName=[vehicle.variant,vehicle.name,vehicle.plate].filter(Boolean).join(" · ");
     if(kind==="shop" || kind==="direct" || kind==="tireSet"){
       const car=page.cars.find(c=>c.guid===vehicleId);
@@ -6398,6 +6404,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         const [guid,kind,slot]=path.split("/");
         const actual=kind==="mod" && page.cars.find(c=>c.guid===guid)?.installed?.[slot];
         add(input,"option","",actual || (spec.value ? "Installed · name unknown" : "Keep as saved")).value=spec.value;
+      }
+      if (snoop) {
+        const group=add(input,"optgroup");
+        group.label="Mission vehicles";
+        add(group,"option","",page.dubsta.name).value=page.dubsta.value;
       }
       if (spec.options==="models" && standard) {
         const group=add(input,"optgroup");
@@ -6424,6 +6435,30 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       input.maxLength=path.includes("/bytes/") ? spec.value.length : path.endsWith("/append") ? 1152 : path.includes("/column/") ? 21 : 8;
       input.value=current;
     }
+    const priceHelp=kind==="repairCost"?add(label,"small","muted"):null;
+    function checkPrice(){
+      if(!priceHelp)return "";
+      const valid=/^(0|[1-9]\d{0,5})$/.test(input.value)&&BigInt(input.value)<=100000n;
+      const message=valid?"":"Enter whole dollars from 0 to 100,000.";
+      priceHelp.textContent=message||"Saved price only. Zero clears the cost and leaves damage unchanged.";
+      priceHelp.className=message?"danger-text":"muted";
+      input.setCustomValidity(message);
+      return message;
+    }
+    if(priceHelp){
+      input.removeAttribute("maxlength");
+      input.inputMode="numeric";
+      input.setAttribute("aria-label","Repair cost in dollars");
+      checkPrice();
+    }
+    const presetNote=snoop?add(label,"small","garage-preset-note"):null;
+    function showPreset(){
+      if(!presetNote)return;
+      presetNote.hidden=input.value!==page.dubsta.value;
+      presetNote.textContent="Mall Rats · Registered · SNOOP plate · No tracker. Adds base discovery if needed."+
+        (destination.kind==="edition"?" Edition garage. Check the ’55 Stanier after reloading.":destination.kind==="safehouse"?" Penthouse parking. Verify after reloading.":"");
+    }
+    showPreset();
     const note=kind==="plate"?add(label,"small","muted"):null;
     function validatePlate(){
       if(!note)return "";
@@ -6446,16 +6481,37 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     label.classList.toggle("changed",state.pending.has(key));
     input.oninput=()=>{
       const value=tick ? input.checked : input.value;
-      const error=validatePlate();
+      if(snoop && value===page.dubsta.value){
+        const other=[...destinations.keys()].find(p=>p!==path && pendingGarage(p)?.value===value);
+        if(other){
+          const prior=pendingGarage(other);
+          if(!confirm("The SNOOP Dubsta is pending at "+prior.item.sectionName+". Move that pending addition to "+item.sectionName+"?")){
+            input.value=pendingGarage(path)?.value??spec.value;
+            showPreset();
+            return;
+          }
+          state.pending.delete(pendingKey(prior.item));
+          for(const el of body.querySelectorAll("select[data-garage-path]")){
+            if(el.dataset.garagePath===other){
+              el.value=page.controls[other].value;
+              el.dispatchEvent(new Event("input"));
+            }
+          }
+        }
+      }
+      showPreset();
+      const error=validatePlate()||checkPrice();
       if (value === spec.value || (note && !error && platePositions(value)===spec.value)) state.pending.delete(key);
       else {
         const change={item,input,value,error};
+        if(priceHelp&&!error)change.description="$"+spec.value+" → $"+value+" · Repair price only";
         if(note && !error)change.description=plateCaption(spec.value)+" → "+plateCaption(platePositions(value));
         if(options){
           const saved=Array.from(input.options).find(o=>o.value===String(spec.value));
           const from=saved?.textContent||"Saved setting";
           const to=input.selectedOptions[0]?.textContent||"Unknown option";
           change.description=from+" → "+to;
+          if(snoop && value===page.dubsta.value) change.description+=" · "+presetNote.textContent;
           if(kind==="mod"){
             const linked=spec.catalogItems?.[value];
             const effect=linked===false||!value ? "Removes any attached shop item in this slot." :
@@ -6478,13 +6534,13 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     const options=[...empty,...page.planned.map(s=>({...s,standard:true}))];
     const count=options.filter(s=>pendingGarage(s.add)).length;
     add(box,"summary","",count ? "Add vehicle · "+count+" pending" : "+ Add vehicle");
-    add(box,"p","muted","Only empty spaces are offered. Unlocking a property changes the property count. Reference layouts may not appear in-game.");
+    add(box,"p","muted","Choose a space first, then a vehicle. Unlocking a property changes the property count. Reference layouts may not appear in-game.");
     if (!options.length) {add(box,"p","","No eligible indoor spaces.");return;}
     const slots=add(box,"select");
     slots.setAttribute("aria-label","Destination space");
     add(slots,"option","","Choose an empty space…").value="";
     for (const s of options) {
-      const label=(s.unlock?"Unlock · ":"")+s.label+" · Space "+s.number+(s.reference?" · Reference layout":"");
+      const label=(s.unlock?"Unlock · ":"")+s.label+" · Space "+s.number+(s.reference?" · Reference layout":"")+(s.dubsta && page.dubsta?.available?" · SNOOP available":"");
       add(slots,"option","",label).value=s.add;
     }
     const controls=add(box,"div","garage-controls");
@@ -6508,6 +6564,9 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     const dlg=add(document.body,"dialog","garage studio");
     dlg.setAttribute("aria-label","Vehicle editor");
     const header=add(dlg,"header","studio-top");
+    const portrait=add(header,"img","garage-portrait");
+    portrait.alt="";
+    portrait.onerror=()=>{portrait.hidden=true;};
     const identity=add(header,"div");
     add(identity,"small","studio-kicker","WHITESHARK  /  VEHICLE EDITOR");
     const name=add(identity,"h2");
@@ -6538,6 +6597,8 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     dlg.oncancel=e=>{e.preventDefault();exit();};
     apply.addEventListener("click",exit,true);
     function draw(c) {
+      portrait.hidden=!c.photo;
+      if(c.photo)portrait.src=c.photo;
       name.textContent=c.variant || c.name;
       where.textContent=location(c);
       nav.replaceChildren();
@@ -6698,6 +6759,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         facts(panel,{"Body kit":parts.body_kit,"Seats":parts.seats});
       });
       const panel=tab("⌂","Garage & service");
+      const finder=add(panel,"section","garage-finder");
       garageActions(panel,c);
       if (c.audit) tab("≡","Saved components",null,wrap=>{
         const {components,children,inventory,slots}=c.audit;
@@ -6778,6 +6840,75 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
           }
         };
       });
+      // Link to the live controls. Never duplicate a field or its pending edit.
+      const normalize=text=>text.toLowerCase().replace(/tyres?|tires?/g,"tire").replace(/liveries|livery/g,"vinyl")
+        .replace(/armour/g,"armor").replace(/colours?/g,"color").replace(/windows?/g,"glass");
+      const controls=[];
+      for(const section of body.querySelectorAll(".studio-page")){
+        const area=section.querySelector("h3").textContent;
+        const advanced=area==="Developer fields";
+        for(const el of section.querySelectorAll("[data-garage-path]")){
+          const spec=page.controls[el.dataset.garagePath];
+          if(!spec)continue;
+          const saved=typeof spec.value==="boolean"?(spec.value?"Yes":"No"):
+            (el.options?Array.from(el.options).find(o=>o.value===String(spec.value))?.text:null)??spec.value;
+          const display=saved==null||saved===""?"":String(saved);
+          const label=spec.label;
+          const origin=advanced?"Developer":el.dataset.garagePath.includes("/component/")?"Direct component":
+            el.dataset.garagePath.includes("/mod/")?"Workshop":"";
+          controls.push({section,el,area,advanced,label,display,origin,search:normalize([area,label,origin,display].join(" "))});
+        }
+      }
+      const find=add(finder,"input");
+      find.type="search";
+      find.placeholder="Find a part or field on this vehicle";
+      find.setAttribute("aria-label",find.placeholder);
+      const chips=add(finder,"div","garage-shortcuts");
+      const status=add(finder,"small","muted");
+      status.setAttribute("role","status");
+      const matches=add(finder,"div","garage-hits");
+      function reveal(entry){
+        const {el,section}=entry;
+        section.activateTab();
+        const details=el.closest("details");
+        if(details){
+          const filter=section.querySelector('input[type="search"]');
+          if(filter?.value){filter.value="";filter.dispatchEvent(new Event("input"));}
+          details.open=true;
+        }
+        el.focus({preventScroll:true});
+        el.scrollIntoView({block:"center",inline:"nearest"});
+      }
+      function showMatches(){
+        const q=normalize(find.value.trim()).split(/\s+/);
+        matches.replaceChildren();
+        if(!q[0]){
+          const raw=controls.filter(x=>x.advanced).length;
+          status.textContent=(controls.length-raw)+" vehicle controls · "+raw+" developer fields";
+          return;
+        }
+        const results=controls.filter(entry=>q.every(word=>entry.search.includes(word)));
+        status.textContent=results.length?results.length+" matches · Select a field to edit it":"No matching controls for this vehicle";
+        for(const entry of results){
+          const hit=add(matches,"button");
+          hit.type="button";
+          add(hit,"strong","",entry.label);
+          add(hit,"small","",[entry.area,entry.origin,entry.display&&"Saved · "+entry.display].filter(Boolean).join(" · "));
+          hit.onclick=()=>reveal(entry);
+        }
+      }
+      for(const text of ["Tyres","Glass","Vinyl","Plate","Tracker","Repair"]){
+        if(!controls.some(x=>x.search.includes(normalize(text))))continue;
+        const chip=add(chips,"button","secondary",text);
+        chip.type="button";
+        chip.onclick=()=>{find.value=text;showMatches();find.focus();};
+      }
+      find.oninput=showMatches;
+      find.onkeydown=e=>{
+        if(e.key==="Enter"){e.preventDefault();matches.querySelector("button")?.click();}
+        if(e.key==="Escape"&&find.value){e.preventDefault();find.value="";showMatches();}
+      };
+      showMatches();
       // Start with ordinary garage operations. Keep specialist pages last.
       const pages=Array.from(nav.children);
       const service=pages.find(b=>b.textContent.includes("Garage & service"));
@@ -6858,7 +6989,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     if(c.audit) {
       const info=add(panel,"div","studio-facts");
       for (const [label,value] of Object.entries({"Last radio station":c.radio,"Last used flag":c.lastUsed?"Yes":"No",
-        "Equipped flag":c.equipped?"Yes":"No","Repair cost":"$"+c.repairCost.toLocaleString("en-US"),
+        "Equipped flag":c.equipped?"Yes":"No","Saved repair cost":c.repairCostControl?"$"+c.repairCost.toLocaleString("en-US"):"Price unverified",
         "Red tag":c.tagged?"Present":"Absent","Record link":c.linked?"Verified":"Unverified"})){
         const item=add(info,"div");
         add(item,"small","muted",label);
@@ -6875,6 +7006,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       for (const k of c.edits.filter(k=>/\/(move|replace|remove|renumber)$/.test(k))) {
         field(tools,k,standard);
       }
+      if(!tools.childElementCount)tools.remove();
       if (c.edits.some(k=>k.endsWith("/replace"))) {
         add(panel,"p","danger-text","Replace and Remove discard this car’s custom parts and trunk contents. Replacements get a new record and retain the owner. Apply one action per car.");
       }
@@ -6895,6 +7027,18 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       add(panel,"p","",facts.filter(Boolean).join(" · "));
       if (c.capacity != null) add(panel,"p","","Trunk · "+(c.cargo.join(", ") || "Empty"));
       const controls=add(panel,"div","garage-controls");
+      const trackerPath=c.guid+"/untrack";
+      if(c.edits.includes(trackerPath)){
+        const action=field(controls,trackerPath);
+        action.setAttribute("aria-label","Remove tracker");
+        action.addEventListener("input",()=>{
+          const outer=root?.querySelector('[data-garage-path="'+trackerPath+'"]');
+          if(outer){
+            outer.checked=!action.checked;
+            outer.dispatchEvent(new Event("change",{bubbles:true}));
+          }
+        });
+      }
       for (const k of c.edits) {
         if (isPart(k) || /\/(move|remove|replace|renumber|untrack|preset|extraArmor)$/.test(k)) continue;
         field(controls,k);

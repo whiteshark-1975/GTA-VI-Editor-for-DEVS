@@ -49,10 +49,30 @@ def shop_items(prefix):
     return dict(sorted(pairs,key=lambda x:x[1]))
 
 
+
+REPAIR_COST = "repairCost"
+REPAIR_COST_COLUMN = f"column/0/{g.V_REPAIR}"
+
+
+def repair_price(record, row, view):
+    """The known price form of the column, including zero for no saved cost."""
+    if not record["linked"] or row["list"] != 2:
+        return None
+    col = view["invs"][0][g.K_VEH][g.V_REPAIR]
+    value = row["cols"][g.V_REPAIR]
+    if (not isinstance(col, dict) or col.get("$content") != "int_array"
+            or type(value) is not int or (value != 0 and g.vst.repair_cost(value) is None)):
+        return None
+    return value
+
 def describe(car, record, row, children, view, edit, mods):
     raw = record["raw"] if record["linked"] else None
     raw_fields = car["developer"] = []
     car["shopFields"]={}
+    price = repair_price(record, row, view)
+    if price is not None:
+        car["repairCostControl"] = edit(REPAIR_COST, "Repair cost", str(price), unit="money", minimum=0,
+                                        maximum=g.vst.REPAIR_COST_MAX)
     for ix,r in enumerate([row,*children]):
         if ix:
             for kind,prefix in (("tyre","vehiclemod_tyre_preset_"),("glass","vehiclemod_mf_window_")):
@@ -114,7 +134,7 @@ def describe(car, record, row, children, view, edit, mods):
     car["audit"]["recordHex"]=raw.hex()
 
 
-DIRECT=("direct/","component/","resist/","word/","bytes/","column/","shop/","append")
+DIRECT=("direct/","component/","resist/","word/","bytes/","column/","shop/","append",REPAIR_COST)
 
 
 def write(data, grouped, error):
@@ -139,6 +159,13 @@ def write(data, grouped, error):
         extra=[]
         for action,value in edits.items():
             kind,*fields=action.split("/")
+            if kind == REPAIR_COST:
+                check(REPAIR_COST_COLUMN not in edits, "Choose either Repair cost or its developer column on this vehicle.")
+                check(repair_price(base[guid], row, view) is not None, "No verified repair price on this vehicle.")
+                check(type(value) is str and re.fullmatch(r"(?:0|[1-9][0-9]{0,5})", value)
+                      and int(value) <= g.vst.REPAIR_COST_MAX,
+                      f"Enter whole dollars from 0 to {g.vst.REPAIR_COST_MAX:,}.")
+                kind, fields = "column", ["0", g.V_REPAIR]
             if kind=="shop":
                 child=fields[1]
                 check(f"column/{child}/{g.I}" not in edits,"Choose the installed item or its raw ID, not both.")
@@ -195,7 +222,7 @@ def write(data, grouped, error):
                     check(index not in touched,"Choose either the dropdown or raw edit for the same component.")
                     touched.add(index)
                     words[index]=int(value,16) if value else None
-        if original and any(not k.startswith(("column/","shop/")) for k in edits):
+        if original and any(k != REPAIR_COST and not k.startswith(("column/", "shop/")) for k in edits):
             final=[w for w in words if w is not None]+extra
             raw,_=g.record_set_words(bytes(modified),final)
             idx=next(i for i,rec in enumerate(records) if rec[g.K_REC_ID]&g.M32==base[guid]["key"])

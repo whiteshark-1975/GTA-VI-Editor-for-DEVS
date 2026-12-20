@@ -1335,3 +1335,17 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .drive-choice:has(:checked) small{color:#67ead9}
 .vehicle-location{margin-top:5px;max-width:28ch;overflow-wrap:anywhere}
 #fieldList .drive-choice input.boolean-control{width:20px;min-width:20px;height:20px;accent-color:#5ce1cb;margin:2px;cursor:pointer}
+
+/* Search across the active vehicle's live fields */
+.studio .garage-portrait{width:clamp(90px,13vw,180px);height:78px;object-fit:contain;background:#101926;border-radius:10px}
+.garage-finder{padding:14px;background:#111f30;border:1px solid #2e465f;border-radius:12px;margin:0 0 16px}
+.garage-finder input{width:100%;min-width:0;background:#08121f;border:1px solid #385573;color:#fff;padding:10px;border-radius:7px}
+.garage-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.garage-shortcuts button{padding:5px 11px;font-size:13px}
+.garage-hits{max-height:34vh;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:7px}
+.garage-hits:not(:empty){padding:8px 2px}
+.garage-hits button{display:grid;gap:3px;padding:10px;text-align:left;background:#182d42;color:#fff;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.garage-hits small{color:#bbdaea;font-weight:400}
+.garage-hits button:is(:hover,:focus-visible){background:#21435b;outline:1px solid #61e3dc}
+.studio .garage-field:focus-within{box-shadow:0 0 0 2px #64e7da;border-radius:8px}
+@media(max-width:700px){.studio .garage-portrait{display:none}.garage-finder{padding:9px}.studio .studio-top h2{font-size:18px}}

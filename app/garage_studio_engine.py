@@ -5368,7 +5368,9 @@ def _plan(req, v, ctx):
                 raise fl.FeatureError('bad_spot')
             g = gs[0]
             if a.get('standout') and (g['kind'] != 'garage' or g['row'] is None):
-                raise fl.FeatureError('bad_spot', _standout_spot_why(pid, given=g['kind'] == 'garage'))
+                from garage_dubsta import allows_special
+                if not allows_special(a, g, k, v, gs):
+                    raise fl.FeatureError('bad_spot', _standout_spot_why(pid, given=g['kind'] == 'garage'))
             if k is None:
                 if not sh and not a.get('slot_model') and g['row'] is not None and any(r['parent_guid'] == g['row']['guid'] and same_car(r, a)
                                                 for r in v['vehicles']):

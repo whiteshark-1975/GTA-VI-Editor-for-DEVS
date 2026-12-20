@@ -1,5 +1,19 @@
 # 15 — Vehicles (base + standouts)
 
+## Garage search and repair cost
+
+Garage & service searches the current vehicle's named and developer controls. Results link to the original input and show the applied value. Tyres and tires, livery and vinyl, window and glass are search aliases. The location, stored vehicle, garage preset and compendium discovery are separate records. The tracker removal control appears in the vehicle editor when the vehicle supports it.
+
+The repair price uses the inventory vehicle row's RepairCosts integer column. Require a linked record and a verified integer array. Accept whole dollars 1–100,000 or zero to clear the price. Values outside that range have no verified price meaning. This edit does not repair damage or move money. Use either the price control or its underlying developer column in one edit. Apply workshop operations separately for that vehicle.
+
+## Dre’Quan’s Widebody Dubsta · 20 December 2026
+
+The editor adds a new vehicle with model `462fe277`, preset `25520c8f`, build checksum `3a8ddbc6` and an eight-byte plate containing three spaces followed by SNOOP. Verify the registration child, absence of the tracker, destination, preset and original vehicles after export. An existing matching preset or matching build prevents another addition. A standard Dubsta can coexist with the mission build.
+
+Use an owned, uniquely identified indoor garage with an empty space. Two additional layouts qualify after checking capacity and occupancy. Port Gellhorn Station (`6b73f22b`) has index 0 and Billionaire Penthouse (`01c675fb`) has indices 0–2. Preserve all occupants. A reservation, outdoor space or planned property unlock does not qualify. The editor also records base discovery if absent and sets an existing false Boolean `ownednow / dubsta_base_spec` for Story. Discovery alone cannot establish ownership.
+
+Export and Undo passed for the station, two free penthouse spaces and a standard garage. Persistence at each special property still needs individual console checks. See [the verified writer](../app/garage_dubsta.py).
+
 ## Vinyl unlock candidates · 17 December 2026
 
 These vehicle mod IDs use the unlock lists, independent of discovery. Match each ID in the section's `c17a88eb` array with the same position in `d681b464`. Positions vary. The test sets each listed source state to 15 and preserves states 14 and 15. The test save and standalone repair matched byte for byte. Shop availability and display labels await in-game verification.
