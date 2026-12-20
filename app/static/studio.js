@@ -1602,6 +1602,8 @@ function review(entries){
     };
     if(c.item.equipmentUsage)
       button(line,"Go to equipment",()=>locate({area:"equipment",query:c.item.recordName}));
+    if(c.item.missionTotal)
+      button(line,"Go to mission total",()=>locate({area:"story-recap",tab:c.origin?.tab||"prologue"}));
     if(c.item.storyResult && c.origin?.area==="story-recap"){
       node(line.firstElementChild,"small","Editing this result leaves mission completion unchanged.");
       button(line,"Go to story record",()=>locate({area:"story-recap",tab:c.origin.tab,query:c.item.storyTitle}));
@@ -1869,6 +1871,7 @@ function progressComparison(data,options){
       "Drone routes":["Open route",{area:"activities",tab:"top-fun-drones"},"game_stat"],
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
+      "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
       "Challenge counters":["Open saved counter",{area:"challenges",tab:entry.tab},entry.control],
       "Gang counters":["Open gang total",{area:"gangs",tab:entry.tab},"gang"],
       "Discovery counters":["Open discovery counter",{area:entry.area,tab:entry.tab,choice:entry.choice},"studied_stat"],

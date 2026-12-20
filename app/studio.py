@@ -15,6 +15,7 @@ import checklist
 import compendium
 import discovery
 import progress_fields
+import mission_totals
 import preset_stunts
 import preset_medals
 import range_awards
@@ -922,13 +923,18 @@ def batch(editor, body, verify, preview=False):
                 or (change.get("mode")!="studio" and not isinstance(change.get("section"),str))):
             raise EditorError("bad_request","Incomplete edit. Reload the save before trying again.")
         if change.get("mode") in ("card","collection","robbery","scan","stunt_run_value","kit_collected",
-                                   gang_fields.DISCOVERY_MODE,region_visits.MODE,range_counters.MODE,weapon_discovery.MODE):
+                                   gang_fields.DISCOVERY_MODE,region_visits.MODE,range_counters.MODE,weapon_discovery.MODE,
+                                   mission_totals.MODE):
             target=(change["mode"],change["section"].lower(),change["path"].lower())
             if target in record_targets:
                 raise EditorError("bad_request","This record has multiple changes to the same field. Choose one value.")
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    mission_paths = {c["path"] for c in changes if c.get("mode") == mission_totals.MODE}
+    if any(c.get("mode") != mission_totals.MODE and c.get("section", "").lower() == "0635cbd9"
+           and c["path"] in mission_paths for c in changes if c.get("mode") != "studio"):
+        raise EditorError("bad_request", "Choose one edit for each saved mission total.")
     collection_times = progress_fields.plan_collection_times(editor._save, changes, EditorError)
     range_counters.check_batch(editor, changes, EditorError)
     weapon_discovery.check_batch(editor, changes, EditorError)
@@ -1113,7 +1119,7 @@ def batch(editor, body, verify, preview=False):
             offers.extend(watch_rewards.offers(original,stage,changes,EditorError))
             import gang_rewards
             offers.extend(gang_rewards.offers(editor._save,stage,changes,effects))
-        linked_edits=[c["expected"] for c in changes if c.get("mode") in ("weapon_stat","consumption_stat")
+        linked_edits=[c["expected"] for c in changes if c.get("mode") in ("weapon_stat","consumption_stat",mission_totals.MODE)
                       or (c.get("mode")=="money_stat" and c["expected"][0]==featurelib.h("numpurchased"))]
         if linked_edits:
             import weapon_records
@@ -1123,6 +1129,9 @@ def batch(editor, body, verify, preview=False):
             if links:
                 from progress_compare import duration
                 labels={}
+                if mission_paths:
+                    labels.update({v["path"]:(r["label"], "count") for r in mission_totals.rows(editor)
+                                   for v in r["values"] if v["label"] == "Total"})
                 if any(c[0]==featurelib.h("numpurchased") for c in linked_edits):
                     import money_history
                     labels.update({v["path"]:(r["label"],"purchase count") for r in money_history.rows(editor)

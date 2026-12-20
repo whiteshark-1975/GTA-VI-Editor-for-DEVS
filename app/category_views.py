@@ -1687,6 +1687,12 @@ def _contact_counters(fields, duplicates):
                      sourcePath=field["path"])
         if history:
             field.update(contactHistory=True, hint="Saved history. Changing it does not record a sale or change available offers.")
+        if base == "numcompleted" and qualifier == "fencemissions":
+            import mission_totals
+            if featurelib.h(owner) in mission_totals.CONTACTS:
+                if value < 0:
+                    return _contact_fact(label, "Unavailable")
+                field.update(mode=mission_totals.MODE, missionTotal=True, missionGroup="Fence missions")
         return field
 
     def jobs(owner, label):

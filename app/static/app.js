@@ -494,6 +494,7 @@ async function readFields(request){
     $("#fieldList").textContent = "This server returned raw vehicle data. Restart the editor to load vehicle names.";
     return;
   }
+  state.missionTotals = payload.missionTotals || [];
   state.fields = payload.fields;
   state.vehicleGarage = null;
   if (state.selectedDomain === "vehicles" && state.fields.some(f=>f.garageModel)) {
@@ -2082,7 +2083,8 @@ function renderFields() {
   }
   list.replaceChildren();
   renderStudiedCounters(list);
-  const extraHits=renderExtraWeaponHistory(list);
+  const missionHits=state.selectedDomain==="story-recap"?renderMissionTotals(list):0;
+  const extraHits=renderExtraWeaponHistory(list)+missionHits;
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -2394,7 +2396,7 @@ function renderFields() {
   }
 
   const end = Math.min(state.offset + state.limit, state.total);
-  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : extraHits?"See weapon history":historyMatches?"See robbery history":"0 results";
+  $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission totals":extraHits?"See weapon history":historyMatches?"See robbery history":"0 results";
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
@@ -3197,6 +3199,73 @@ function progressRow(row) {
   return {...row, values};
 }
 
+function renderMissionTotals(parent){
+  const query=(state.query||"").trim().toLowerCase();
+  const rows=(state.missionTotals||[]).filter(r=>[r.missionGroup,r.label,r.description,...r.values.map(v=>v.label)]
+    .join(" ").toLowerCase().includes(query));
+  if(!rows.length)return 0;
+  const add=(to,tag,text="",cls="")=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    node.className=cls;
+    to.append(node);
+    return node;
+  };
+  const panel=add(parent,"details","","mission-totals");
+  add(panel,"summary","Mission totals · All chapters");
+  panel.open=!!query || rows.some(r=>r.values.some(v=>v.path &&
+    (state.pending.has(pendingKey(v)) || state.reviewTarget?.path===v.path)));
+  add(panel,"p","These counters are shared across chapters. Editing them leaves mission completion, medals and story progress unchanged.","muted");
+  const field=(to,row,v)=>{
+    const label=add(to,"label");
+    add(label,"span",row.missionGroup==="Fence missions"?row.label:v.label);
+    if(!v.path||v.readOnly){add(label,"span","Unavailable","muted");return;}
+    const input=inputFor(v);
+    input.setAttribute("aria-label",row.label+" · "+v.label);
+    label.append(input);
+    bindPendingInput(input,v);
+    return input;
+  };
+  for(const row of rows.filter(r=>r.missionGroup==="Mission totals")){
+    const line=add(panel,"div","","mission-line");
+    const caption=add(line,"div");
+    add(caption,"strong",row.label);
+    const note=add(caption,"small","","muted");
+    note.setAttribute("role","status");
+    const total=row.values.find(v=>v.label==="Total");
+    const owners=["Jason","Lucia"].map(name=>row.values.find(v=>v.label===name));
+    const totalInput=total && field(line,row,total);
+    for(const v of owners)if(v)field(line,row,v);
+    const reset=add(caption,"button","Reset total","secondary");
+    reset.type="button";
+    reset.setAttribute("aria-label","Reset total · "+row.label);
+    reset.title="Remove the manual total and keep both character edits.";
+    reset.onclick=()=>{
+      if(!totalInput)return;
+      totalInput.value=String(total.value);
+      totalInput.dispatchEvent(new Event("input",{bubbles:true}));
+      totalInput.focus();
+    };
+    const preview=()=>{
+      reset.hidden=!totalInput || !state.pending.has(pendingKey(total));
+      const auto=total?.path && !state.pending.has(pendingKey(total)) &&
+        owners.every(v=>v?.linkedTotal) && owners.some(v=>state.pending.has(pendingKey(v)));
+      note.textContent=projectedShared(total,owners,auto?"Pending total · ":"Total · ") || "Partial records";
+      note.classList.toggle("caution",!!auto);
+    };
+    preview();
+    line.addEventListener("input",preview);
+    line.addEventListener("change",preview);
+  }
+  const fences=rows.filter(r=>r.missionGroup==="Fence missions");
+  if(fences.length){
+    add(panel,"h4","Fence missions completed");
+    const grid=add(panel,"div","","mission-fences");
+    for(const row of fences)for(const v of row.values)field(grid,row,v);
+  }
+  return rows.length;
+}
+
 function renderStoryRecords(parent,rows){
   const add=(to,tag,cls,text)=>{
     const el=document.createElement(tag);
@@ -3205,7 +3274,36 @@ function renderStoryRecords(parent,rows){
     to.append(el);
     return el;
   };
+  const bar=add(parent,"div","story-find");
   const host=add(parent,"div","story-ledger");
+  const choices=[
+    ["All",()=>true],
+    ["Editable results",r=>r.values.some(v=>v.path&&!v.readOnly)],
+    ["Incomplete",r=>r.values.some(v=>v.label==="Actual in save" && v.value==="No")],
+    ["Multiple tasks",r=>r.storyRecords?.length>1],
+    ["Without results",r=>!r.values.some(v=>v.path&&!v.readOnly)]
+  ];
+  for(const [name,test] of choices){
+    const count=rows.filter(test).length;
+    if(!count)continue;
+    const pick=add(bar,"button","secondary",name+" · "+count);
+    pick.type="button";
+    pick.setAttribute("aria-pressed",String(name==="All"));
+    pick.onclick=()=>{
+      for(const b of bar.querySelectorAll("[aria-pressed]"))b.setAttribute("aria-pressed",String(b===pick));
+      rows.forEach((row,i)=>host.children[i].hidden=!test(row));
+    };
+  }
+  const expand=add(bar,"button","secondary","Expand results");
+  expand.type="button";
+  expand.onclick=()=>{
+    const open=expand.textContent==="Expand results";
+    for(const panel of host.querySelectorAll("details.story-item:not([hidden])")){
+      panel.open=open;
+      for(const info of panel.querySelectorAll("details.story-code"))info.open=open;
+    }
+    expand.textContent=open?"Collapse results":"Expand results";
+  };
   const active=item=>item&&(state.pending.has(pendingKey(item)) ||
     (state.reviewTarget?.mode===item.mode && state.reviewTarget.path===item.path));
   for(const field of rows){
@@ -3215,9 +3313,17 @@ function renderStoryRecords(parent,rows){
     const count=records.filter(r=>r.recorded).length;
     const panel=add(host,records.length?"details":"div","story-item");
     const heading=add(panel,records.length?"summary":"div","story-heading");
-    const title=add(heading,"span","story-title");
+    const identity=add(heading,"span","story-identity");
+    if(field.photo)photoTile(identity,field);
+    const title=add(identity,"span","story-title");
     add(title,"strong","",field.label);
     add(title,"small","muted",field.description);
+    const medals=field.values.filter(v=>v.storyResult==="medal");
+    const flags=field.values.filter(v=>v.storyResult==="bits");
+    const summary=[];
+    if(medals.length)summary.push(medals.length===1?"Medal code "+medals[0].value:medals.length+" medal codes");
+    if(flags.length)summary.push(flags.reduce((n,v)=>n+Number(v.value).toString(2).replaceAll("0","").length,0)+" flags set");
+    if(summary.length)add(title,"small","story-brief",summary.join(" · "));
     add(heading,"span",saved==="Yes"?"good":"muted",saved==="Yes"?"Completed":saved==="No"?"Incomplete":saved);
     add(heading,"span","story-count",count?count+(count===1?" record":" records"):records.length?(saved==="No completion record"?"Results only":"No completion record"):"No task details");
     add(heading,"span","story-time",times.length===1?formattedStat("ms",times[0].value):
@@ -3487,7 +3593,7 @@ function projectedShared(total,owners,title){
   const format=n=>formattedStat(total.unit,String(n));
   if(direct)return title+format(direct.value)+" · Manual total";
   const sum=edits=>owners.reduce((n,v,i)=>n+BigInt(edits[i]?.value??v.value),0n);
-  if(sum([])!==BigInt(total.value))return title+format(total.value)+" · Saved separately";
+  if(sum([])!==BigInt(total.value) || (total.missionTotal && !owners.every(v=>v.linkedTotal)))return title+format(total.value)+" · Saved separately";
   const next=sum(personal);
   if(next>(total.unit==="ms"?9223372036854775807n:2147483647n))return title+"Combined value exceeds limit";
   return title+format(next)+" · Lucia + Jason";
@@ -5664,6 +5770,14 @@ $("#downloadLink").addEventListener("click",async event=>{
 
 function pendingDetails(c) {
   const {item, value} = c;
+  if(item.missionTotal && !c.error){
+    const manual=[...state.pending.values()].some(p=>p.item.missionTotal &&
+      p.item.recordName===item.recordName && p.item.label==="Total");
+    const delta=BigInt(value)-BigInt(item.value);
+    const effect=item.linkedTotal&&!manual?" · Total "+(delta>0n?"+":"")+delta:
+      item.label==="Total"?" · Manual total":"";
+    return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+effect};
+  }
   if(item.hideoutLoot && c.description)
     return {title:(item.recordName||"Hideout")+" · Key loot",change:c.description};
   const name = item.stuntLocation?.name || item.raceVenue || item.recordName ||

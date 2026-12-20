@@ -79,6 +79,7 @@ import driving_records  # noqa: E402
 import consumption_records
 import shop_records
 import money_history
+import mission_totals
 import travel_history
 import region_visits
 import range_counters
@@ -1983,6 +1984,7 @@ class SaveEditor:
             **({"shopCategories":shop_categories} if shop_categories is not None else {}),
             **({"studiedCounters": studied_counters} if studied_counters else {}),
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
+            **({"missionTotals": mission_totals.rows(self)} if domain == "story-recap" and not raw else {}),
             "menu": menu,
             "offset": offset,
             "limit": limit,
@@ -2306,12 +2308,13 @@ class SaveEditor:
             if field is None or field["path"] != pointer or field["expected"] != expected:
                 raise EditorError("stale_field", "This animal statistic changed. Reload before editing.")
             expected = current
-        if mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE,studied_fields.MODE):
+        if mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE,studied_fields.MODE,mission_totals.MODE):
             lookup={"consumption_stat":consumption_records.control,"driving_stat":driving_records.control,"weapon_stat":weapon_records.control,
                     "game_stat":category_views.game_control,"shop_stat":shop_records.control,
                     "money_stat":money_history.control,"travel_stat":travel_history.control,"combat_stat":combat_history.control,
                     "wanted_stat":wanted_history.control,"kit_collected":category_views.kit_collected_control,
-                    range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control}[mode]
+                    range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control,
+                    mission_totals.MODE:mission_totals.control}[mode]
             field = lookup(self,pointer) if hash_value=="0635cbd9" else None
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
             if field and (field.get("unit")=="ms" or field.get("weaponExtra") or field.get("equipmentTime") or field.get("contactStat")) and type(field["value"]) is str:
@@ -2353,7 +2356,7 @@ class SaveEditor:
             new_value = self._coerce(value, current)
         elif mode == "travel_stat" and field["type"] == "number":
             new_value = travel_history.distance_value(value, EditorError)
-        elif mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE,studied_fields.MODE):
+        elif mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE,studied_fields.MODE,mission_totals.MODE):
             if field["type"]=="integer" and (type(value) not in (str,int) or not re.fullmatch(r"[0-9]{1,19}",str(value))):
                 raise EditorError("bad_value","Enter a nonnegative whole number.")
             if field["type"]=="boolean" and type(value) is not bool:
@@ -2450,7 +2453,7 @@ class SaveEditor:
             if mode in ("game_stat","driving_stat","weapon_stat","arcade_script","travel_stat") and type(new_value) is float:
                 replacement = format(new_value,".6f").encode("ascii")
             updated = featurelib.splice(text, start, end, replacement)
-            if (mode in ("weapon_stat","consumption_stat") or
+            if (mode in ("weapon_stat","consumption_stat",mission_totals.MODE) or
                     (mode=="money_stat" and field.get("purchaseCount"))) and not getattr(self,"_staging",False):
                 links=weapon_records.linked_totals(self,updated,[field["expected"]],set(),EditorError)
                 for linked,old,new in links:
@@ -2471,7 +2474,7 @@ class SaveEditor:
 
         if mode in ("animal_stat","kit_collected"):
             label = field["label"]
-        elif mode == "stats_record":
+        elif mode in ("stats_record", mission_totals.MODE):
             label = field["recordName"] + " · " + field["label"]
         elif mode == range_counters.MODE:
             label = f"{field['recordName']} · {field['label']}"

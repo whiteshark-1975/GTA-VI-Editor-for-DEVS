@@ -46,3 +46,11 @@ Checklist % can read 100% while the game still treats content as unfinished. Fix
 | Fishing | non-zero biggest per landed species |
 
 Community how-it-works: `notes/reference/how-it-works.md`. Explore fill: `notes/send-explore-editor/`.
+
+## Story Recap field coverage and chapter filters
+
+Three saves each exposed 143 owner records with three result fields per owner. Best completion time uses milliseconds. Highest medal and challenge flags are individual unsigned bytes. Show the medal code until its grade is verified. Individual bits 0 through 7 remain editable without guessing objective names. Saved completion is separate from results. Several tasks may share a title. Unassigned records keep their own identity.
+
+The chapter filters count displayed rows, not unique missions or objectives. Editable results requires a writable result path. Without results covers rows without a writable result. Incomplete requires an explicit No. An absent record alone does not establish failure. Expand results opens just the visible rows. Mission images appear where matched.
+
+The shared panel has up to 16 unique counters across all chapters. Required, synthetic lab, other and story missions each have Total, Jason and Lucia. Individual edits adjust a verified matching total unless explicitly overridden. Reset total clears that override. Raul, Tyrone Russo, Moses Watkins and Randy Kozlov have fence counters. A shared path in Contacts points to the same draft. No counter creates a mission result or advances the story.

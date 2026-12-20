@@ -1445,3 +1445,30 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .challenge-records .record-label .objective-number{font-variant-numeric:tabular-nums;color:#78e6dc;font-weight:650;margin-right:8px}
 .challenge-counters .record-control{flex-direction:column;align-items:stretch}
 .challenge-counters p{grid-column:1/-1;margin:0;font-size:12px}
+
+.mission-totals { margin:6px 0 14px; padding:10px 14px; border:1px solid #2c455d; background:#101e2c; border-radius:9px }
+.mission-totals summary { cursor:pointer; font-weight:700; color:#88ddff }
+.mission-totals p,.mission-totals h4 { margin:10px 0 }
+.mission-line,.mission-fences { display:grid; gap:10px; align-items:start; border-top:1px solid #2c4056; padding:10px 0 }
+.mission-line { grid-template-columns:minmax(155px,2fr) repeat(3,minmax(0,1fr)) }
+.mission-line small { display:block; margin-top:5px }
+.mission-fences { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.mission-totals label { display:grid; gap:5px; font-size:12px; color:#bad1e7; overflow-wrap:anywhere }
+.mission-totals input { width:100%; min-width:0; max-width:142px; text-align:right; font-variant-numeric:tabular-nums }
+@media(max-width:720px){
+  .mission-line { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+  .mission-line>div { grid-column:1/-1 }
+  .mission-fences { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .mission-totals { padding:9px }
+}
+
+.story-find{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.story-find button{padding:6px 10px;font-size:12px}
+.story-find button[aria-pressed=true]{color:#091d24;background:#63e2da;border-color:#63e2da}
+.story-find .secondary:last-child{margin-left:auto}
+.story-ledger .story-item[hidden]{display:none}
+.story-heading .story-identity{display:flex;gap:12px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.story-identity .item-photo{width:88px;height:50px;flex:0 0 88px;border-radius:6px;overflow:hidden}
+.story-identity .item-photo img{width:100%;height:100%;object-fit:cover}
+.story-heading .story-brief{color:#92d9d4;font-size:12px}
+@media(max-width:900px){.story-heading .story-identity{grid-column:2/-1}.story-identity .item-photo{width:76px;height:44px;flex-basis:76px}}

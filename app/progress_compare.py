@@ -945,7 +945,7 @@ def range_flags(save):
 
 def history_changes(editor,left,right,before,after,issues):
     """Pair typed counters by identity. Only the working copy supplies UI paths."""
-    import combat_history, consumption_records, driving_records, money_history, shop_records, travel_history, wanted_history, weapon_records
+    import combat_history, consumption_records, driving_records, mission_totals, money_history, shop_records, travel_history, wanted_history, weapon_records
     def weapons(view,raw):
         fields=category_views.StatFields(view)
         duplicates=category_views.duplicate_stat_keys(fields.stats)
@@ -1042,6 +1042,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Money history",money),
                          ("Travel",lambda view,_:travel_history.rows(view)),
                          ("Combat",lambda view,_:combat_history.rows(view)),
+                         ("Mission totals",lambda view,_:mission_totals.rows(view)),
                          ("Wanted history",lambda view,_:wanted_history.rows(view)),
                          ("Driving history",lambda view,_:driving_records.rows(view)),
                          ("Resprays",lambda view,_:driving_records.respray_rows(view)),

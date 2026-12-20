@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Story Recap shows photos, times, saved flags and medal codes. Filter editable results, expand visible tasks and manage 16 shared mission counters.
+
 - Challenges adds numbered objective hints, Remaining and Stage controls, eight category counters and a shared overall counter with linked checklist credit.
 
 - Robberies adds 13 editable fully-hit counters, searchable details and location filters that distinguish unchecked flags from missing records.
