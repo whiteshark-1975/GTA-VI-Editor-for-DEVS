@@ -356,9 +356,9 @@ def location_counters(save, gang_targets=None):
         yield ("Stunt counters","totalstunts",base,"jumps"),"All stunts · "+name,checked(base,"totalstunts","story000",dtype)
     labels=gang_fields.HEADER_LABELS
     group_names={k:name for k,_,name,_ in gangs.GANGS}
+    root=fl.payload(stats.txt,fl.STATS)
+    unique=sum(e[0]==fl.STATS for e in save.ents)==1
     if gang_targets is not None:
-        root=fl.payload(stats.txt,fl.STATS)
-        unique=sum(e[0]==fl.STATS for e in save.ents)==1
         for tab,q in gang_fields.QUAL.items():
             for key,label in labels.items():
                 item=gang_fields.header_field(stats,repeated,root,unique,tab,key,label)
@@ -374,12 +374,30 @@ def location_counters(save, gang_targets=None):
         yield ("Gang partner counters", gang_fields.PARTNER_OWNER, key), gang_fields.PARTNER_LABEL + " · " + labels[key], value
     for q,title in [(gangs.ALL,"All gangs")]+[(q,name) for _,q,name,_ in gangs.GANGS]:
         for key,base in gangs.PER_GANG:
-            if key in labels:
+            if key in labels and (q!=gangs.ALL or key=="cleared"):
                 yield ("Gang counters",q,base),title+" · "+labels[key],checked(base,q,gangs.STORY,"int32")
+    for key, base in gangs.PER_GANG:
+        if key in labels and key!="cleared":
+            saved=gang_fields.verified_total(stats,repeated,base,gangs.ALL) if unique else None
+            yield ("Additional gang records",f"/gang/all/{key}"),"All gangs · "+labels[key],str(saved["value"]) if saved else UNVERIFIED
+    owner=int(gang_fields.STILT_ID,16)
+    title=gang_fields.STILT_LABEL
+    for key,(base,kind,label) in gang_fields.STILT_SCALARS.items():
+        saved=gang_fields.verified_total(stats,repeated,base,0,kind,owner=owner) if unique else None
+        value=checked(base,0,owner,kind) if saved else UNVERIFIED
+        yield ("Additional gang records",f"/gang/{gang_fields.STILT_ID}/{key}"),title+" · "+label,value
+    for slot in range(1,len(gang_fields.SLOT_KEYS)+1):
+        pair=gang_fields.slot_pair(stats,repeated,owner,slot) if unique else None
+        caption=f"{title} · Slot {slot}"
+        path=f"/gang/{gang_fields.STILT_ID}/slot/{slot}"
+        yield ("Additional gang records",path+"/item"),caption+" · Item key",str(pair[0]["value"]) if pair else UNVERIFIED
+        yield ("Additional gang records",path+"/taken"),caption+" · Taken",("Yes" if pair[1]["value"] else "No") if pair else UNVERIFIED
     for name,gang,_,_,_ in gangs.LOCATIONS:
         if not gang:
             continue
         owner=gangs._owner(name)
+        if fl.hexid(owner)==gang_fields.STILT_ID:
+            continue
         label=gangs._MAP[owner][1] if owner in gangs._MAP else gangs._NOT[owner][0]
         title=group_names[gang]+" · "+label
         for base,key,dtype in (("ganglocationdiscovered","discovered","bool"),("ganglocationcleared","cleared","bool"),
@@ -1319,6 +1337,17 @@ def compare(editor,before,after):
                     if key[0] in ("Gang counters", "Gang partner counters") and key[1:] in gang_targets:
                         tab, target = gang_targets[key[1:]]
                         change.update(tab=tab, target=target)
+                    if key[0]=="Additional gang records":
+                        target=key[1]
+                        change.update(area="gangs",tab=gang_fields.STILT_TAB,target=target,control="gang")
+                        slot=gang_fields.SLOT_ITEM_PATH.fullmatch(target)
+                        if slot:
+                            owner,number=slot.groups()
+                            for direction in ("before","after"):
+                                item=int(change[direction])
+                                change[direction]=gang_fields.loot_name(int(owner,16),item,int(number))[0] if item else "Empty"
+                            if change["before"]==change["after"]:
+                                change["after"]+=" (different item key)"
                     if key[0]=="Stunt counters":
                         change.update(choice=key[3],target=trial_fields.get("",key[2],key[1])["path"])
                         if len(key)==5:

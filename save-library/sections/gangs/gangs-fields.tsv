@@ -283,6 +283,10 @@ gangs/kingfishers		Sunrise RV Park	Cleared	0x96c8a5c5	compoundkingfishersbreedin
 gangs/kingfishers		Sunrise RV Park	Discovered (saved flag)	0x96c8a5c5	compoundkingfishersbreedingcamp	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang_discovered	Control
 gangs/kingfishers		Sunrise RV Park	Hits	0x96c8a5c5	compoundkingfishersbreedingcamp	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
 gangs/kingfishers		Sunrise RV Park	Key loot found	0x96c8a5c5	compoundkingfishersbreedingcamp	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/kingfishers	Extra record	Kingfishers Stilt House	Key loot found	0x0cd52291	compoundkingfishersstilthouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32		gang	Control
+gangs/kingfishers	Extra record	Kingfishers Stilt House	Saved cleared flag	0x0cd52291	compoundkingfishersstilthouse	0x7b9f9321	ganglocationcleared	0x00000000		bool		gang	Control
+gangs/kingfishers	Extra record	Kingfishers Stilt House	Saved discovered flag	0x0cd52291	compoundkingfishersstilthouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool		gang	Control
+gangs/kingfishers	Extra record	Kingfishers Stilt House	Successful hits	0x0cd52291	compoundkingfishersstilthouse	0x5ed90554	successfulhits	0x00000000		int32		gang	Control
 gangs/kingfishers	Fishing Shacks	Kingfishers W-22 Small Game Rifle	Taken	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/kingfishers	Fishing Shacks	Slot 1 / Kingfishers W-22 Small Game Rifle	Item key	0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x28c1baf5		u32		gang	Read only
 gangs/kingfishers	Fishing Shacks	Slot 2 / Empty	Item key	0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x1a4b1e08		u32		gang	Control
@@ -291,6 +295,14 @@ gangs/kingfishers	Fishing Shacks	Slot 3 / Empty	Item key	0x2e7a0f25	compoundking
 gangs/kingfishers	Fishing Shacks	Slot 3 / Empty	Taken (empty slot)	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x8544f3fa		bool		gang	Read only
 gangs/kingfishers	Fishing Shacks	Slot 4 / Empty	Item key	0x2e7a0f25	compoundkingfishersfishingshacks	0x6112a557		0x76fb5767		u32		gang	Control
 gangs/kingfishers	Fishing Shacks	Slot 4 / Empty	Taken (empty slot)	0x2e7a0f25	compoundkingfishersfishingshacks	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/kingfishers	Kingfishers Stilt House	Slot 1	Item key	0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x28c1baf5		u32		gang	Control
+gangs/kingfishers	Kingfishers Stilt House	Slot 1	Taken	0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x28c1baf5		bool		gang	Read only
+gangs/kingfishers	Kingfishers Stilt House	Slot 2	Item key	0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x1a4b1e08		u32		gang	Control
+gangs/kingfishers	Kingfishers Stilt House	Slot 2	Taken	0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x1a4b1e08		bool		gang	Read only
+gangs/kingfishers	Kingfishers Stilt House	Slot 3	Item key	0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x8544f3fa		u32		gang	Control
+gangs/kingfishers	Kingfishers Stilt House	Slot 3	Taken	0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x8544f3fa		bool		gang	Read only
+gangs/kingfishers	Kingfishers Stilt House	Slot 4	Item key	0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x76fb5767		u32		gang	Control
+gangs/kingfishers	Kingfishers Stilt House	Slot 4	Taken	0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x76fb5767		bool		gang	Read only
 gangs/kingfishers	Manatee Motel	Kingfishers Laird 350 Sniper Rifle	Taken	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x1a4b1e08		bool		gang linked loot	Control
 gangs/kingfishers	Manatee Motel	Motel Room Safe	Taken	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x28c1baf5		bool		gang linked loot	Control
 gangs/kingfishers	Manatee Motel	Slot 1 / Motel Room Safe	Item key	0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x28c1baf5		u32		gang	Read only
@@ -299,6 +311,13 @@ gangs/kingfishers	Manatee Motel	Slot 3 / Empty	Item key	0x0043448f	compoundkingf
 gangs/kingfishers	Manatee Motel	Slot 3 / Empty	Taken (empty slot)	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x8544f3fa		bool		gang	Read only
 gangs/kingfishers	Manatee Motel	Slot 4 / Empty	Item key	0x0043448f	compoundkingfishersseedymotel	0x6112a557		0x76fb5767		u32		gang	Control
 gangs/kingfishers	Manatee Motel	Slot 4 / Empty	Taken (empty slot)	0x0043448f	compoundkingfishersseedymotel	0x0e3a164e		0x76fb5767		bool		gang	Read only
+gangs/kingfishers	Overall totals	All gangs	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x336165a1	allgangs	int32		gang	Control
+gangs/kingfishers	Overall totals	All gangs	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x336165a1	allgangs	int32		gang	Control
+gangs/kingfishers	Overall totals	All gangs	Key loot found	0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x336165a1	allgangs	int32		gang	Control
+gangs/kingfishers	Overall totals	All gangs	Members killed	0x5b5eeffe	Total	0x9752184e	kills	0x336165a1	allgangs	int32		gang	Control
+gangs/kingfishers	Overall totals	All gangs	Operation goods stolen	0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x336165a1	allgangs	int32	money	gang	Control
+gangs/kingfishers	Overall totals	All gangs	Successful hits	0x5b5eeffe	Total	0x5ed90554	successfulhits	0x336165a1	allgangs	int32		gang	Control
+gangs/kingfishers	Overall totals	All gangs	Unique hideouts hit	0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32		gang	Control
 gangs/kingfishers	Saved totals	Kingfishers	Encounters	0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x7f850cc4	kingfishers	int32		gang	Control
 gangs/kingfishers	Saved totals	Kingfishers	Hideouts cleared	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x7f850cc4	kingfishers	int32		gang	Control
 gangs/kingfishers	Saved totals	Kingfishers	Hideouts discovered	0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x7f850cc4	kingfishers	int32		gang	Control

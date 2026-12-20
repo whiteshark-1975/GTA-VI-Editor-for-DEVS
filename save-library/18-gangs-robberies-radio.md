@@ -52,3 +52,9 @@ The Total owner's unsigned fully-hit counter (0x85209c63) exists on 23 qualifier
 Three extra unsigned 32-bit controls bring the Contacts page to 68 editable fields. Vehicles fenced uses Total and Raul as independent owners. Raul is a saved owner, not an additional contact in Progress. The third value is the Total owner's fenced item count for qualifier 0x5aa3e93d. The imported label kentonchartercoins has no verified in-game item description. Do not equate it with Kenton treasure or shipwreck progress.
 
 Search Raul to find the vehicle counters. Restore on a contact discards just that card's pending edits after confirmation. The other cards and shared totals retain their edits. See [field addresses](sections/contacts/contacts-fields.tsv).
+
+## Gang totals and the Stilt House
+
+Use the location shortcuts for saved loot counts and direct access to a hideout. The expandable All gangs section shows seven editable counters shared across the tabs. Edit the overall cleared count in Stats → Completion. A linked hideout edit and an explicit override of the same total cannot be applied together.
+
+Kingfishers has three checklist locations. Stilt House is an extra STAT owner outside that checklist. It stores discovered and cleared flags, successful hits, key loot found and four item number / Taken pairs. A zero item number leaves Taken unavailable. Apply an item before marking it taken. To replace a taken item, clear Taken and apply first. Slot contents and in-game visibility still need confirmation. Compare can reopen the exact changed field. See [field addresses](sections/gangs/gangs-fields.tsv).

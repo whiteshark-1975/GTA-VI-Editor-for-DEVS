@@ -1711,6 +1711,9 @@ function review(entries){
       node(line.firstElementChild,"small","Saved counter only · Individual discoveries stay unchanged.");
       button(line,"Go to discovery counter",()=>locate({area:c.item.studiedDomain,tab:c.item.studiedTab,choice:c.item.studiedChoice}));
     }
+    if(c.item.operationScope && c.origin?.area){
+      button(line,"Go to saved record",()=>locate({area:c.origin.area,tab:c.origin.tab}));
+    }
     if(c.item.partnerSummary && c.origin?.area==="gangs"){
       node(line.firstElementChild,"small","With partner · All gangs");
       button(line,"Go to partner total",()=>locate({area:"gangs",tab:c.origin.tab}));
@@ -1886,6 +1889,7 @@ function progressComparison(data,options){
       "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Cheat trackers":["See related cheat",{area:"cheats",tab:entry.tab},"cheat"],
       "Challenge counters":["Open saved counter",{area:"challenges",tab:entry.tab},entry.control],
+      "Additional gang records":["Open additional record",{area:"gangs",tab:entry.tab},"gang"],
       "Gang counters":["Open gang total",{area:"gangs",tab:entry.tab},"gang"],
       "Discovery counters":["Open discovery counter",{area:entry.area,tab:entry.tab,choice:entry.choice},"studied_stat"],
       "Loot slots":["Open loot slot",{area:"gangs",tab:entry.tab},"gang"],

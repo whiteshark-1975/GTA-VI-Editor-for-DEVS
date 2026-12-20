@@ -834,6 +834,8 @@ def check_gang_totals(editor, changes):
     slot_edits=set()
     slot_operations=set()
     partner_edits=set()
+    stilt_edits=set()
+    recount=False
     refresh_progress=False
     for edit in changes:
         path=edit["path"]
@@ -847,12 +849,12 @@ def check_gang_totals(editor, changes):
                 continue
         if edit["mode"]!="gang":
             continue
-        slot_match=gang_fields.SLOT_ITEM_PATH.fullmatch(path)
+        slot_match=(gang_fields.SLOT_ITEM_PATH.fullmatch(path) or gang_fields.STILT_TAKEN_PATH.fullmatch(path))
         if slot_match:
             owner,slot=slot_match.groups()
             identity=(owner,int(slot))
             if identity in slot_edits:
-                raise EditorError("bad_request","This hideout slot has multiple item key edits.")
+                raise EditorError("bad_request","Apply one edit at a time to a saved item key and its paired Taken flag.")
             slot_edits.add(identity)
             continue
         if not path.startswith("/gang/") or path.count("/")!=3:
@@ -864,12 +866,20 @@ def check_gang_totals(editor, changes):
             if key in partner_edits:
                 raise EditorError("bad_request", "Choose one edit for each saved partner counter.")
             partner_edits.add(key)
+        elif who=="all" and key in bases and key!="cleared":
+            direct.append((engine.ALL,key))
+        elif who==gang_fields.STILT_ID:
+            if key in gang_fields.STILT_SCALARS:
+                if key in stilt_edits:
+                    raise EditorError("bad_request", "Choose one edit for each saved Stilt House record.")
+                stilt_edits.add(key)
         elif who in gang_fields.QUAL and key in bases:
             direct.append((gang_fields.QUAL[who],key))
             linked.add((engine.ALL,key))
             refresh_progress |= key=="cleared"
         elif who in locations and key=="clear":
             # The legacy helper recounts five totals across all gangs.
+            recount=True
             linked.update((qual,name) for qual in (*gang_fields.QUAL.values(),engine.ALL)
                           for name in gang_fields.TOTAL_LABELS)
             refresh_progress=True
@@ -881,12 +891,20 @@ def check_gang_totals(editor, changes):
             refresh_progress |= key=="hideout"
     if any(owner in slot_operations for owner,_ in slot_edits):
         raise EditorError("bad_request","Apply the saved item key separately from linked loot changes at this hideout.")
-    if raw and (linked or direct or slot_edits or slot_operations or partner_edits):
+    if recount and stilt_edits:
+        raise EditorError("bad_request", "Apply the Stilt House record separately from the hideout recount.")
+    if raw and (linked or direct or slot_edits or slot_operations or partner_edits or stilt_edits):
         fields=category_views.StatFields(editor)
         for key in partner_edits:
             field = fields.get("", bases[key], engine.ALL, gang_fields.PARTNER_OWNER)
             if field and field["path"] in raw:
                 raise EditorError("bad_request", "Apply this partner counter separately from its raw or Cheats control.")
+        stilt_keys=gang_fields.STILT_SCALARS if recount else stilt_edits
+        for key in stilt_keys:
+            base=gang_fields.STILT_SCALARS[key][0]
+            field=fields.get("",base,0,int(gang_fields.STILT_ID,16))
+            if field and field["path"] in raw:
+                raise EditorError("bad_request", "Apply the raw Stilt House record separately from its direct edit or the hideout recount.")
         slots=slot_edits | {(owner,slot) for owner in slot_operations
                             for slot in range(1,len(gang_fields.SLOT_KEYS)+1)}
         for owner,slot in slots:

@@ -122,6 +122,16 @@ QUAL = {key: q for key, q, _, _ in gangs.GANGS}
 # The engine iterates qualifiers by hash, not by the numbered task slot.
 SLOT_KEYS = tuple(fl.h(f"enterprisetaskslot{i}") for i in range(1, 5))
 SLOT_ITEM_PATH = re.compile(r"/gang/([0-9a-f]{8})/slot/([1-4])/item")
+STILT_ID = "0cd52291"
+STILT_TAB = "kingfishers"
+STILT_LABEL = "Kingfishers Stilt House"
+STILT_TAKEN_PATH = re.compile(rf"/gang/({STILT_ID})/slot/([1-4])/taken")
+STILT_SCALARS = {
+    "discovered": ("ganglocationdiscovered", "bool", "Saved discovered flag"),
+    "cleared": ("ganglocationcleared", "bool", "Saved cleared flag"),
+    "hits": ("successfulhits", "int32", "Successful hits"),
+    "itemsFound": ("uniqueitemsfound", "int32", "Key loot found"),
+}
 
 
 def field(label, key, value, kind="integer", **more):
@@ -271,6 +281,8 @@ def verified_total(stats, duplicates, base, qualifier, kind="int32", *, owner=ga
     if not saved or saved["type"] != kind:
         return None
     amount = saved["value"]
+    if kind == "bool" and type(amount) is bool:
+        return saved
     if kind == "int32" and type(amount) is int and 0 <= amount <= savedit.TYPE_RANGE[kind][1]:
         return saved
     if kind == "float" and type(amount) is float and math.isfinite(amount):
@@ -310,6 +322,55 @@ def partner_field(stats, duplicates, root, unique_stats, key, label):
     return item
 
 
+def extra_totals(stats, duplicates, root, unique_stats):
+    totals = []
+    for key, label in HEADER_LABELS.items():
+        saved = verified_total(stats, duplicates, GANG_TOTAL_BASES[key], gangs.ALL) if unique_stats else None
+        amount = saved["value"] if saved else None
+        if key == "cleared":
+            item = dict(label=label, recordName="All gangs", type="integer", value=amount, readOnly=True,
+                        hint="The overall cleared counter is editable in Stats → Completion.")
+            if amount is None:
+                item.update(type="string", value="Unavailable")
+        else:
+            item = field(label, f"all/{key}", amount, recordName="All gangs", gameType="int32",
+                         unit="money" if key == "goodsStolen" else None, expected=amount)
+        if saved:
+            item["sourcePath"] = source_path(root, saved)
+        totals.append(item)
+    return totals
+
+
+def stilt_fields(stats, duplicates, root, unique_stats):
+    owner = int(STILT_ID, 16)
+    values = []
+    for key, (base, kind, label) in STILT_SCALARS.items():
+        saved = verified_total(stats, duplicates, base, 0, kind, owner=owner) if unique_stats else None
+        value = saved["value"] if saved else None
+        item = field(label, f"{STILT_ID}/{key}", value, "boolean" if kind == "bool" else "integer",
+                     recordName=STILT_LABEL, gameType=kind)
+        if saved:
+            item.update(expected=value, sourcePath=source_path(root, saved))
+        values.append(item)
+    records = slot_records(stats, duplicates, root, unique_stats,
+                           dict(id=STILT_ID, mapName=None, label=STILT_LABEL))
+    for record in records:
+        slot = record["slot"]
+        pair = slot_pair(stats, duplicates, owner, slot) if unique_stats else None
+        item = record["item"]
+        item["developerOnly"] = True
+        taken = field("Taken", f"{STILT_ID}/slot/{slot}/taken", record["taken"], "boolean",
+                      recordName=f"{STILT_LABEL} · Slot {slot}", gameType="bool")
+        if pair:
+            saved, flag = pair
+            taken.update(expected=item["expected"], sourcePath=source_path(root, flag))
+            if not saved["value"] and not flag["value"]:
+                taken.update(readOnly=True, hint="Set and apply an item key before marking this slot Taken.")
+        record["takenControl"] = taken
+    return dict(label=STILT_LABEL, description="Saved Stats records. This location is outside the hideout checklist.",
+                values=values, slotRecords=records)
+
+
 def discovery_field(stats, duplicates, root, loc):
     owner = int(loc["id"], 16)
     if (fl.h(DISCOVERY_BASE), 0, owner) in duplicates:
@@ -342,6 +403,9 @@ def page(data, tab):
                             for key, label in TOTAL_LABELS.items()]
     header["partnerTotals"] = [partner_field(stats, duplicates, root, unique_stats, key, label)
                                for key, label in HEADER_LABELS.items()]
+    header["extraTotals"] = extra_totals(stats, duplicates, root, unique_stats)
+    if tab == STILT_TAB:
+        header["stiltHouse"] = stilt_fields(stats, duplicates, root, unique_stats)
     header["clearanceIssue"] = clearance_issue(report)
     rows = []
     for loc in report["locations"]:
@@ -484,7 +548,8 @@ def update_slot(editor, save, report, stats, path, match, value, expected, error
 
     ident, slot_text = match.groups()
     owner, slot = int(ident, 16), int(slot_text)
-    matches = [loc for loc in report["locations"] if loc["id"] == ident and visible(loc) and loc["gang"]]
+    matches = [loc for loc in report["locations"]
+               if loc["id"] == ident and (ident == STILT_ID or visible(loc)) and loc["gang"]]
     if len(matches) != 1 or sum(entry[0] == fl.STATS for entry in save.ents) != 1:
         raise error("not_editable", "This path does not match a unique saved hideout slot.")
     duplicates = duplicate_stat_keys(stats)
@@ -495,29 +560,38 @@ def update_slot(editor, save, report, stats, path, match, value, expected, error
     if (type(expected) is not list or [type(value) for value in expected] != [str, int, int, bool]
             or expected != [ident, slot, current, taken]):
         raise error("stale_field", "Reload the hideout to check the item key and Taken flag.")
-    if type(value) not in (str, int) or re.fullmatch(r"[0-9]+", str(value)) is None:
-        raise error("bad_value", "Enter an unsigned whole number.")
-    if len(str(value)) > 10 or int(value) > fl.M32:
-        raise error("out_of_range", "Enter an item key from 0 to 4294967295.")
-    new = int(value)
-    if current == new:
+    taken_edit = STILT_TAKEN_PATH.fullmatch(path) is not None
+    if taken_edit:
+        if type(value) is not bool:
+            raise error("bad_value", "Use the Taken checkbox.")
+        if value and not current and not taken:
+            raise error("not_editable", "Set and apply an item key before marking this slot Taken.")
+        old, new, kind, base = taken, value, "Taken", gangs.B_SLOT_TAKEN
+    else:
+        if type(value) not in (str, int) or re.fullmatch(r"[0-9]+", str(value)) is None:
+            raise error("bad_value", "Enter an unsigned whole number.")
+        if len(str(value)) > 10 or int(value) > fl.M32:
+            raise error("out_of_range", "Enter an item key from 0 to 4294967295.")
+        old, new, kind, base = current, int(value), "Item key", gangs.B_SLOT_ITEM
+        if taken and old != new:
+            raise error("not_editable", "Uncheck Taken and apply that change before editing this item key.")
+    if old == new:
         return {"changed": False, "value": new}
-    if taken:
-        raise error("not_editable", "Uncheck Taken and apply that change before editing this item key.")
     loc = matches[0]
-    label = (loc["mapName"] or loc["label"]) + f" · Slot {slot} · Item key"
-    if not stats.set(gangs.B_SLOT_ITEM, SLOT_KEYS[slot - 1], new, label, owner):
-        raise error("not_editable", "Missing saved item key.")
+    label = (STILT_LABEL if ident == STILT_ID else loc["mapName"] or loc["label"]) + f" · Slot {slot} · {kind}"
+    if not stats.set(base, SLOT_KEYS[slot - 1], new, label, owner):
+        raise error("not_editable", "Missing saved slot record.")
     text, log = stats.apply()
-    if len(log) != 1:
-        raise error("write_failed", "Unexpected change while writing the item key.")
+    if len(log) != 1 or log[0]["what"] != "stat":
+        raise error("write_failed", "Unexpected change while writing the slot record.")
     save.set_text(fl.STATS, text)
     built = save.build()
     verified = fl.Stats(fl.Save(built).text(fl.STATS))
     after = slot_pair(verified, duplicate_stat_keys(verified), owner, slot)
-    if not after or after[0]["value"] != new or after[1]["value"] is not taken:
+    wanted = (current, new) if taken_edit else (new, taken)
+    if not after or tuple(record["value"] for record in after) != wanted:
         raise error("write_failed", "The item key or its paired Taken flag could not be verified.")
-    editor._commit(built, SECTION, path, label, current, new)
+    editor._commit(built, SECTION, path, label, old, new)
     return {"changed": True, "value": new, "history": editor._history[-1]}
 
 
@@ -526,7 +600,7 @@ def update(editor, section, path, value, expected, error):
     report = gangs.read(data)
     save = fl.Save(data)
     stats = fl.Stats(save.text(fl.STATS))
-    slot_match = SLOT_ITEM_PATH.fullmatch(path) if section == SECTION else None
+    slot_match = (SLOT_ITEM_PATH.fullmatch(path) or STILT_TAKEN_PATH.fullmatch(path)) if section == SECTION else None
     if slot_match:
         return update_slot(editor, save, report, stats, path, slot_match, value, expected, error)
     parts = path.split("/")
@@ -537,7 +611,7 @@ def update(editor, section, path, value, expected, error):
     loc = next((x for x in report["locations"] if visible(x) and x["id"] == owner), None)
     changes = {}
     cleared_total_edit = False
-    partner_total_edit = False
+    isolated_stat_edit = False
     from category_views import duplicate_stat_keys
     duplicates = duplicate_stat_keys(stats)
     unique_stats = sum(entry[0] == fl.STATS for entry in save.ents) == 1
@@ -639,6 +713,24 @@ def update(editor, section, path, value, expected, error):
         current = dict(cleared=loc["cleared"], count=loc["itemsFound"], taken=before,
                        progress=current["progress"])
         new["progress"] = progress
+    elif (owner == "all" and key in HEADER_LABELS and key != "cleared"
+          or owner == STILT_ID and key in STILT_SCALARS):
+        if owner == "all":
+            base, kind, label = GANG_TOTAL_BASES[key], "int32", "All gangs / " + HEADER_LABELS[key]
+            qualifier, stat_owner = gangs.ALL, gangs.STORY
+        else:
+            base, kind, name = STILT_SCALARS[key]
+            qualifier, stat_owner, label = 0, int(STILT_ID, 16), STILT_LABEL + " / " + name
+        saved = verified_total(stats, duplicates, base, qualifier, kind, owner=stat_owner) if unique_stats else None
+        if not saved:
+            raise error("not_editable", "The saved gang record could not be verified.")
+        current = saved["value"]
+        check(current)
+        if kind == "bool" and type(value) is not bool:
+            raise error("bad_value", "Use the saved flag checkbox.")
+        new = value if kind == "bool" else number(value)
+        changes[base, qualifier, stat_owner] = new
+        isolated_stat_edit = True
     elif owner == "partner" and key in HEADER_LABELS:
         base = GANG_TOTAL_BASES[key]
         saved = verified_total(stats, duplicates, base, gangs.ALL, owner=PARTNER_OWNER) if unique_stats else None
@@ -649,7 +741,7 @@ def update(editor, section, path, value, expected, error):
         new = number(value)
         label = PARTNER_LABEL + " / " + HEADER_LABELS[key]
         changes[base, gangs.ALL, PARTNER_OWNER] = new
-        partner_total_edit = True
+        isolated_stat_edit = True
     elif owner in QUAL and key in HEADER_LABELS:
         base = GANG_TOTAL_BASES[key]
         saved = verified_total(stats, duplicates, base, QUAL[owner])
@@ -729,8 +821,8 @@ def update(editor, section, path, value, expected, error):
         if not stats.set("totalprogressmade", gangs.ALL, fl.pct32(total, gangs.OF), label) or checklist.refresh_overall(stats) is None:
             raise error("not_editable", "Missing checklist progress")
     text, log = stats.apply()
-    if partner_total_edit and (len(log) != 1 or log[0]["what"] != "stat"):
-        raise error("write_failed", "The partner total affected another saved stat.")
+    if isolated_stat_edit and (len(log) != 1 or log[0]["what"] != "stat"):
+        raise error("write_failed", "The gang record affected another saved stat.")
     save.set_text(fl.STATS, text)
     built = save.build()
     verified = fl.Stats(fl.Save(built).text(fl.STATS))

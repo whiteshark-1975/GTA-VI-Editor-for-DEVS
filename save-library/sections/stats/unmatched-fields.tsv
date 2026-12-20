@@ -1,16 +1,4 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
-				0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x1a4b1e08		bool			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x28c1baf5		bool			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x76fb5767		bool			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x0e3a164e		0x8544f3fa		bool			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x5ed90554	successfulhits	0x00000000		int32			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x1a4b1e08		u32			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x28c1baf5		u32			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x76fb5767		u32			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x6112a557		0x8544f3fa		u32			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x76e7fda9	uniqueitemsfound	0x00000000		int32			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0x7b9f9321	ganglocationcleared	0x00000000		bool			No direct match
-				0x0cd52291	compoundkingfishersstilthouse	0xc0e2f2f6	ganglocationdiscovered	0x00000000		bool			No direct match
 				0x25350e5c	Jason	0x2fd044fc		0x00000000		u32			No direct match
 				0x25350e5c	Jason	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0x25350e5c	Jason	0x39bd984e		0x00000000		u32			No direct match
@@ -58,7 +46,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x2fd044fc		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x358351b9	numconsumed	0xec34dd35	mission_task_grocery_coffee	int32			No direct match
 				0x5b5eeffe	Total	0x39bd984e		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x39e665be	uniqueencounters	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x487f1411		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x4c54d4c8	lifetimeheatareaduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x53ccc733		0x151fa137	cardio	int32			No direct match
@@ -67,13 +54,11 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x5bf45fbe		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x5e3a0c18		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x5e5558db	timeinwater	0x00000000		int64			No direct match
-				0x5b5eeffe	Total	0x5ed90554	successfulhits	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x61dddef7		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x66d53921	lifetimeheatduration	0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0x6d8621f6		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x702d5a0c	lastmissionname	0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0x73cb6c05		0x6571c282	rhinotank	int32			No direct match
-				0x5b5eeffe	Total	0x76e7fda9	uniqueitemsfound	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x7772c949		0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0x7772c949		0x6ffa9dd3	enemy	u32			No direct match
 				0x5b5eeffe	Total	0x7afe7032	studied	0x0c2adc23		int32			No direct match
@@ -91,8 +76,6 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0x933144c4		0x4a7f0e41	human	int32			No direct match
 				0x5b5eeffe	Total	0x933144c4		0x6ffa9dd3	enemy	int32			No direct match
 				0x5b5eeffe	Total	0x93df68c5	mostfavoritestation	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0x9752184e	kills	0x336165a1	allgangs	int32			No direct match
-				0x5b5eeffe	Total	0x9a32aa0a	uniquehits	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0x9b521a7c	leastfavoritestation	0x00000000		u32			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0x4b7a3f97	vehdb	int64			No direct match
 				0x5b5eeffe	Total	0xa53d61fe		0xf16fb009	passvehdb	int64			No direct match
@@ -129,9 +112,7 @@ Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Quali
 				0x5b5eeffe	Total	0xd65ca49e		0x00000000		u8			No direct match
 				0x5b5eeffe	Total	0xd7314e14		0xdd245b9c	vehicle	u32			No direct match
 				0x5b5eeffe	Total	0xd7c0a41d		0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xda2d2c14	ganglocationsdiscovered	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0xdc68e96e	minorityreport	0x00000000		u32			No direct match
-				0x5b5eeffe	Total	0xdc6cb343	valuestolen	0x336165a1	allgangs	int32			No direct match
 				0x5b5eeffe	Total	0xed945a73		0x00000000		int32			No direct match
 				0x5b5eeffe	Total	0xf9493ff6		0x00000000		int64			No direct match
 				0x5b5eeffe	Total	0xfc9aa40d		0xda956bab	pool	int32			No direct match

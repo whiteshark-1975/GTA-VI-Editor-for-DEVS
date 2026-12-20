@@ -1598,3 +1598,17 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .contact-card .contact-restore{margin:8px 12px;max-width:calc(100% - 24px);white-space:normal}
 .contact-card summary{flex-wrap:wrap}
 .contact-totals label{overflow-wrap:anywhere}
+
+.hideout-jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:7px;margin:12px 0}
+.hideout-jump button{display:grid;align-content:center;gap:4px;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.hideout-jump small{color:#abd7ed;font-size:12px}
+.hideout:focus{outline:2px solid #6be4db;outline-offset:-2px}
+
+.operation-record{margin:12px 0 0;padding-top:10px;border-top:1px solid #293d51}
+.operation-record summary{color:var(--accent);font-weight:650;cursor:pointer}
+.operation-record small{display:block;color:#abc1d5;line-height:1.55;margin-top:12px}
+.operation-slots>div{display:grid;grid-template-columns:1fr minmax(120px,1fr) minmax(62px,auto);align-items:center;gap:12px;padding:8px 0;border-top:1px solid #293d51}
+#fieldList .operation-slots .record-control{display:grid;justify-items:start;gap:4px;min-width:0}
+#fieldList .operation-slots input:not([type=checkbox]){width:100%;max-width:180px}
+#fieldList .operation-record input[type=checkbox]{width:20px;height:20px}
+@container records (max-width:540px){.operation-slots>div{grid-template-columns:minmax(0,1fr) auto}.operation-slots strong{grid-column:1/-1}}

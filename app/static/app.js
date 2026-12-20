@@ -2033,6 +2033,49 @@ function renderDrivingHistory(list) {
   filter();
 }
 
+function savedOperation(parent,title,hint,fields,slots=[],scope="gang"){
+  const panel=document.createElement("details");
+  panel.className="operation-record";
+  const caption=document.createElement("summary");
+  caption.textContent=title;
+  const note=document.createElement("p");
+  note.className="muted";note.textContent=hint;
+  const grid=document.createElement("div");
+  grid.className="partner-summary-grid";
+  panel.append(caption,note,grid);
+  function add(parent,field,name){
+    if(!field)return;
+    const c=renderRecordControl({...field,operationScope:scope},name);
+    if(c.input){
+      const label=name+" · "+field.label;
+      c.input.setAttribute("aria-label",label);
+      bindPendingInput(c.input,c.item);
+      if(state.pending.has(pendingKey(c.item))||state.reviewTarget?.path===field.path)panel.open=true;
+    }
+    parent.append(c.control);
+  }
+  for(const f of fields)add(grid,f,title);
+  if(slots.length){
+    const help=document.createElement("small");
+    help.textContent="Slot IDs are saved numbers. Zero means empty. Apply a nonzero item before marking it taken. To replace a taken item, clear Taken and apply first.";
+    panel.append(help);
+    const rows=document.createElement("div");rows.className="operation-slots";
+    for(const slot of slots){
+      const line=document.createElement("div");
+      const heading=document.createElement("strong");
+      const name="Slot "+slot.slot;
+      heading.textContent=name+(slot.name?" · "+slot.name:"");
+      line.append(heading);
+      add(line,slot.item,title+" · "+name);
+      add(line,slot.takenControl,title+" · "+name);
+      rows.append(line);
+    }
+    panel.append(rows);
+  }
+  if(state.query && [title,...fields.map(f=>f.label)].join(" ").toLowerCase().includes(state.query.toLowerCase()))panel.open=true;
+  parent.append(panel);
+}
+
 function renderGangTotals(list, header) {
   const panel = document.createElement("section");
   panel.className = "gang-summary";
@@ -2053,6 +2096,8 @@ function renderGangTotals(list, header) {
   hint.className = "muted";
   hint.textContent = "Edits here also adjust All gangs by the same amount. Cleared affects checklist progress. Individual hideouts stay unchanged.";
   panel.append(title, grid, hint);
+  if(header.extraTotals?.length)savedOperation(panel,"All gangs · Overall totals",
+    "These values span all nine groups. Review linked changes before editing the same total separately.",header.extraTotals);
   if(header.partnerTotals?.length){
     const partner=document.createElement("details");
     partner.className="partner-summary";
@@ -2076,6 +2121,10 @@ function renderGangTotals(list, header) {
     }
     partner.append(caption,info,counters);
     panel.append(partner);
+  }
+  if(header.stiltHouse){
+    const r=header.stiltHouse;
+    savedOperation(panel,r.label+" · Extra save record",r.description,r.values,r.slotRecords);
   }
   const sites = document.createElement("h3");
   sites.textContent = "Hideouts";
@@ -2477,6 +2526,7 @@ function renderFields() {
     renderHideout(records, bonus);
     if (state.query) $("#fieldTotal").textContent = state.total + " matching records + 1 bonus";
   }
+  if(state.selectedDomain==="gangs")hideoutNavigation(list,showBonus?[...grouped,bonus]:grouped);
   const standard = state.fields.filter((field) => !field.values);
   if (state.selectedDomain !== "advanced" && standard.length) {
     renderStandardTable(list, standard);
@@ -2989,6 +3039,46 @@ function hideoutDisclosure(row) {
     hint: "Saved loot labels with Taken unchecked. Unknown map entries are excluded." +
       (names.length ? " " + names.join(" · ") : "")
   };
+}
+
+function hideoutNavigation(list,rows){
+  const cards=[...list.querySelectorAll("section.hideout")];
+  if(!cards.length || cards.length!==rows.length)return;
+  const nav=document.createElement("nav");
+  nav.className="hideout-jump";
+  nav.setAttribute("aria-label","Jump to hideout");
+  const targets=[];
+  rows.forEach((row,i)=>{
+    const card=cards[i];
+    const button=document.createElement("button");
+    button.type="button";button.className="secondary";
+    const name=document.createElement("strong");
+    name.textContent=row.label;
+    const caption=document.createElement("small");
+    const slots=row.values.find(v=>Array.isArray(v.loot))?.loot;
+    const saved=slots?.filter(s=>s.taken===true).length;
+    const missing=slots?.filter(s=>s.taken===false)||[];
+    const status=row.values.find(v=>v.label==="Actual in save")?.value;
+    caption.textContent=slots?.length?saved+"/"+slots.length+" taken":status||"No loot record";
+    if(missing.length)button.title="Still available in this record · "+missing.map(s=>s.name).join(", ");
+    button.append(name,caption);
+    button.onclick=()=>{
+      card.tabIndex=-1;
+      card.focus({preventScroll:true});
+      card.scrollIntoView({block:"start"});
+    };
+    if(missing.length)targets.push(button);
+    nav.append(button);
+  });
+  if(targets.length && targets.length<cards.length){
+    const select=document.createElement("button");
+    select.type="button";select.className="secondary";
+    select.textContent="Next with loot left · "+targets.length;
+    let next=0;
+    select.onclick=()=>targets[next++%targets.length].click();
+    nav.prepend(select);
+  }
+  cards[0].before(nav);
 }
 
 function renderHideout(list, row) {
@@ -4412,7 +4502,10 @@ function cardFilters(list,body,fields){
 function renderBottlePanel(list,fields,menu){
   function edit(v,name){
     const c=renderRecordControl(v,name);
-    if(c.input)bindPendingInput(c.input,v);
+    if(c.input){
+      c.input.setAttribute("aria-label",name+" · "+v.label);
+      bindPendingInput(c.input,v);
+    }
     return c.control;
   }
   const block=document.createElement("section");
@@ -4878,6 +4971,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         const title=document.createElement("small");
         title.textContent="Highest jump"+(height.unit==="m"?" (m)":" · saved value");
         c.control.prepend(title);
+        if(c.input)c.input.setAttribute("aria-label",recordName+" · "+title.textContent);
         label.append(c.control);
         if(c.input)controls.push(c);
       }
