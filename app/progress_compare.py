@@ -3,6 +3,7 @@ import featurelib as fl
 import scan_records
 import category_views
 import progress_fields
+import challenge_counters
 import menu_counts
 import garage_fields
 import compendium
@@ -23,6 +24,11 @@ import sidemissions as side
 from collections import Counter
 import copy
 import math
+
+
+def challenge_counts(save):
+    for field in challenge_counters.controls(save):
+        yield ("Challenge counters", field["challengeCounter"], field["path"]), field["recordName"], str(field["value"])
 
 
 def collections(save):
@@ -1084,6 +1090,7 @@ def compare(editor,before,after):
             (fl.STATS,"Gym visits",gym_visits),
             ((fl.STATS,fl.INVENTORY),"Gym memberships",gym_documents),
             (fl.STATS,"Card counters",card_counts),
+            ((fl.STATS, challenge_counters.ch.SEC),"Challenge counters",challenge_counts),
             (fl.STATS,"Robbery counters",robbery_counts),
             (robbery_fields.r.SEC_DISC,"Robbery flags",robbery_flags),
             (fl.STATS,"Gang and stunt totals",location_counters),
@@ -1238,6 +1245,8 @@ def compare(editor,before,after):
                         if ident!=gang_fields.BONUS or any(
                                 loc["id"]==ident and gang_fields.visible(loc) for loc in gangs.read(after)["locations"]):
                             change.update(tab=tab,target=f"/gang/{ident}/slot/{slot}/item")
+                    if key[0]=="Challenge counters":
+                        change.update(tab="combat" if key[1]=="overall" else key[1],target=key[2],control=challenge_counters.MODE)
                     if key[0]=="Robbery totals":
                         change.update(tab=key[1],target=f"/robbery/{key[1]}/{key[2]}")
                     if key[0]=="Robbery history":

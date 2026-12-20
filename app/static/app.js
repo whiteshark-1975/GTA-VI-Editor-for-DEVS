@@ -2243,6 +2243,26 @@ function renderFields() {
   if(state.selectedDomain==="cheats")globalThis.cheatDifferencesPanel?.(list,state.cheatDifferences);
   if(state.selectedDomain==="challenges" && grouped[0]?.challengeCredit){
     globalThis.challengeCreditBanner?.(list,grouped[0].challengeCredit);
+    const counters=grouped[0].challengeCredit.counters||[];
+    if(counters.length){
+      const grid=document.createElement("section");
+      grid.className="cabinet-totals challenge-counters";
+      for(const [i,entry] of counters.entries()){
+        const {control,input,item}=renderRecordControl({...entry},entry.recordName||"Challenge counters");
+        if(input){
+          input.id="challenge-counter-"+i;
+          input.setAttribute("aria-label",entry.label);
+          control.querySelector("label").htmlFor=input.id;
+          bindPendingInput(input,item);
+        }
+        grid.append(control);
+      }
+      const note=document.createElement("p");
+      note.className="muted";
+      note.textContent="Edit counters separately from completions. The overall counter also updates checklist credit.";
+      grid.append(note);
+      list.append(grid);
+    }
   }
   const notices = {
     equipment: "Acquired updates Progress only. Usage and inventory stay separate. Raw time uses the save’s original units.",
@@ -2252,7 +2272,7 @@ function renderFields() {
       "These kits are outside the Standout count. Kit collected changes only the collection flag. It leaves garage ownership and discovery unchanged. In-game names are unverified." :
       state.selectedSubnav === "standouts" && grouped.some(row=>row.values.some(v=>v.mode==="kit_collected")) ?
         "Kit collected changes only the collection flag. Garage ownership, Discovered, Driven and totals stay unchanged." : "",
-    challenges: "Complete updates progress and counters. Completed records have no supported reset. The counter alone leaves challenge history unchanged.",
+    challenges: "Complete updates progress and counters. Counters alone leave completed objectives unchanged.",
     cheats: "Each switch changes one saved menu flag. Using a cheat in-game disables saving and trophies for that session.",
     "story-recap": "Expand a mission to see its tasks and saved results. A shared title can have several records. Editing results leaves story progress unchanged.",
     activities: state.selectedSubnav === "racing-challenges" ? "Finishing a gold set previews its reward before applying. Both unlocks were confirmed in-game. Look for Red Headlights under Front Tint → Red LEDs." :
@@ -2383,6 +2403,67 @@ function renderFields() {
 function hasSavedLocationFlag(row){
   return row.hasLocationFlag===undefined?!row.description?.includes("No location flag"):row.hasLocationFlag===true;
 }
+function challengeGuide(list,table,body,fields){
+  table.classList.add("challenge-records");
+  const rows=Array.from(body.rows);
+  const controls=[];
+  let done=0;
+  for(const [index,field] of fields.entries()){
+    const row=rows[index];
+    const heading=row.querySelector(".record-label strong");
+    const number=document.createElement("span");
+    number.className="objective-number";
+    number.textContent=String(field.challengeNumber).padStart(2,"0");
+    if(field.orderHint){
+      heading.textContent=field.description;
+      heading.nextElementSibling.textContent=field.label;
+    }
+    heading.prepend(number);
+    const completed=field.values.some(v=>v.label==="Actual in save"&&v.value==="Yes");
+    if(completed)done++;
+    row.dataset.complete=String(completed);
+    const check=row.querySelector('input[type="checkbox"]:enabled');
+    if(check)controls.push(check);
+  }
+  const bar=document.createElement("div");
+  bar.className="challenge-guide";
+  const progress=document.createElement("strong");
+  progress.textContent="Completed · "+done+" / "+rows.length+(state.query?" shown":"");
+  bar.append(progress);
+  const action=(text,handler)=>{
+    const button=document.createElement("button");
+    button.type="button";button.className="secondary";button.textContent=text;
+    button.onclick=handler;
+    bar.append(button);
+    return button;
+  };
+  if(done&&done<rows.length){
+    const show=remaining=>{
+      for(const row of rows)row.hidden=remaining&&row.dataset.complete==="true";
+      all.setAttribute("aria-pressed",String(!remaining));
+      left.setAttribute("aria-pressed",String(remaining));
+    };
+    const all=action("All",()=>show(false));
+    const left=action("Remaining · "+(rows.length-done),()=>show(true));
+    show(false);
+  }
+  if(controls.length){
+    const stage=action("",()=>{for(const input of controls)if(!input.checked&&!input.disabled)input.click();sync();});
+    function sync(){
+      const n=controls.filter(c=>!c.checked&&!c.disabled).length;
+      stage.textContent=n?"Stage "+n+" completion"+(n===1?"":"s"):"All staged";
+      stage.disabled=!n;
+    }
+    body.addEventListener("change",sync);
+    sync();
+  }
+  const hint=document.createElement("small");
+  hint.textContent="Numbered hints follow guide order. Check the in-game objective for full conditions."+
+    (done?" Completed entries lack their prior tracker. Undo restores changes made in this session.":"");
+  bar.append(hint);
+  list.append(bar);
+}
+
 function robberyLocationFilters(list,body,fields,columns){
   const flags=["Fully hit","Hit","Register","Safe","Vault"].filter(k=>columns.includes(k));
   if(!flags.length)return;
@@ -4490,6 +4571,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   if(visual)table.className+=" visual-records";
   if(equipmentItems)equipmentActions(list,body,fields);
   if(fields.length && fields.every(f=>f.cardKey))cardFilters(list,body,fields);
+  if(state.selectedDomain==="challenges" && fields.length && fields.every(f=>f.challengeNumber))challengeGuide(list,table,body,fields);
   if(state.selectedDomain==="robberies" && firstColumn==="Location")robberyLocationFilters(list,body,fields,columns);
   globalThis.recordChecklist?.(list,table,body,fields,primary);
   globalThis.unlockActions?.(list,unlocks);

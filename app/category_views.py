@@ -7,6 +7,7 @@ from collections import Counter
 import activities
 import activities2
 import money
+import challenge_counters
 import challenges
 import collectibles2
 import compendium
@@ -1791,6 +1792,7 @@ def records(editor, domain, tab, choice):
             rewards=[]
         credit = dict(rewards=rewards,records=report["done"], counter=report["checklist"]["value"],
                       target=report["checklist"]["of"], percent=report["percent"])
+        credit["counters"] = challenge_counters.controls(editor._save, tab)
         for group in report["categories"]:
             if group["key"] != tab:
                 continue
@@ -1799,7 +1801,11 @@ def records(editor, domain, tab, choice):
                 record["challengeCredit"] = credit
                 if not c["done"]:
                     attach(record, pf.toggle("Complete", "challenge", c, False))
+                else:
+                    record["challengeLockReason"] = challenge_counters.LOCK_REASON
                 result.append(record)
+            import challenge_guide
+            challenge_guide.enrich(result, group)
         return result
     if domain == "cheats":
         return cheat_rows(editor,data,tab)

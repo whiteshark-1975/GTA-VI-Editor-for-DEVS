@@ -61,6 +61,7 @@ import gang_fields
 import character_fields
 import garage_fields
 import wardrobe_fields
+import challenge_counters
 import robbery_fields
 import progress_fields
 import variant_fields
@@ -2111,6 +2112,11 @@ class SaveEditor:
                 return character_fields.update(self, hash_value, pointer, value, expected, EditorError)
             except featurelib.FeatureError as exc:
                 raise EditorError("not_editable", str(exc)) from exc
+        if mode == challenge_counters.MODE:
+            try:
+                return challenge_counters.update(self, hash_value, pointer, value, expected, EditorError)
+            except challenge_counters.READ_ERRORS as exc:
+                raise EditorError("not_editable", "The saved challenge counters could not be verified.") from exc
         if mode in ("card", "collection", progress_fields.COLLECTION_TIME_MODE, "challenge", "cheat", "variant_new", "vinyl", "drone_fee", "arcade_access", *progress_fields.RACE_REWARDS):
             try:
                 return progress_fields.update(self, hash_value, pointer, value, expected, mode, EditorError)

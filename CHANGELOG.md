@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Challenges adds numbered objective hints, Remaining and Stage controls, eight category counters and a shared overall counter with linked checklist credit.
+
 - Robberies adds 13 editable fully-hit counters, searchable details and location filters that distinguish unchecked flags from missing records.
 
 - Gangs adds eight partner counters, individual hideout maps with saved loot and stricter checks for ambiguous loot slots.

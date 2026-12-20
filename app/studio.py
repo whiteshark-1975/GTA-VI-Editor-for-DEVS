@@ -21,6 +21,7 @@ import range_awards
 import range_counters
 import weapon_discovery
 import studied_fields
+import challenge_counters
 import robbery_fields
 import vehicles_compendium as vehicles
 import featurelib
@@ -932,6 +933,7 @@ def batch(editor, body, verify, preview=False):
     range_counters.check_batch(editor, changes, EditorError)
     weapon_discovery.check_batch(editor, changes, EditorError)
     studied_fields.check_batch(editor, changes, EditorError)
+    challenge_counters.check_batch(editor._save, changes, EditorError)
     robbery_fields.check_history_batch(editor._save, changes, EditorError)
     check_gang_totals(editor, changes)
     edited_discovery = {c["path"].rsplit("/", 1)[0] for c in changes if c["mode"] == gang_fields.DISCOVERY_MODE}

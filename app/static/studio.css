@@ -1433,3 +1433,15 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .robbery-table .saved-location[data-flag=true]{color:#98ebc3;background:#123630}
 .robbery-table .saved-location[data-flag=false]{color:#ffd4a2;background:#372822}
 .robbery-flags output{font-size:12px;color:var(--accent)}
+
+.challenge-guide{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.challenge-guide small{width:100%;color:#afc3d7;line-height:1.55}
+.challenge-guide button{font-size:12px;padding:7px 10px}
+.challenge-guide button[aria-pressed=true]{color:#71f6e5;border-color:#47dfd6}
+#fieldList .challenge-records tbody tr[hidden]{display:none!important}
+#fieldList .challenge-records .record-label{width:65%}
+#fieldList .challenge-records .record-label strong{font-size:14px}
+#fieldList .challenge-records .record-label span{white-space:normal;line-height:1.4}
+#fieldList .challenge-records .record-label .objective-number{font-variant-numeric:tabular-nums;color:#78e6dc;font-weight:650;margin-right:8px}
+.challenge-counters .record-control{flex-direction:column;align-items:stretch}
+.challenge-counters p{grid-column:1/-1;margin:0;font-size:12px}

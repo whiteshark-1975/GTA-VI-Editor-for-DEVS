@@ -1869,6 +1869,7 @@ function progressComparison(data,options){
       "Drone routes":["Open route",{area:"activities",tab:"top-fun-drones"},"game_stat"],
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
+      "Challenge counters":["Open saved counter",{area:"challenges",tab:entry.tab},entry.control],
       "Gang counters":["Open gang total",{area:"gangs",tab:entry.tab},"gang"],
       "Discovery counters":["Open discovery counter",{area:entry.area,tab:entry.tab,choice:entry.choice},"studied_stat"],
       "Loot slots":["Open loot slot",{area:"gangs",tab:entry.tab},"gang"],
