@@ -4,7 +4,9 @@
 
 Read discovery, found, sold and each inventory separately.
 
-[World pickup research](../../11-collectible-cards.md#world-pickup-research-through-run-18) · Distinguish inventory changes from cleared locations.
+[World pickup research](../../11-collectible-cards.md#world-pickup-research-through-run-22) · Distinguish inventory changes from cleared locations.
+
+[Matched GUIDs and cards](../../generated/card-guid-pairings.tsv)
 
 ## Guides and data
 

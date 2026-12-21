@@ -6,6 +6,12 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+### Cards and hash library
+
+- Added [312 matched card GUIDs](save-library/generated/card-guid-pairings.tsv) through Run 22, including a separate Gold Badge test. The export identifies the 15 matches that rely on route order.
+- Added pickup instructions for 359 map locations and restored three missing photos. Alternate sites show their own directions.
+- Imported the four-column hashmap with 37,848 new source IDs. Kept both names for 15 additional conflicts and included the [offline English decoder](save-library/sections/hashes/english-row965.md).
+
 ### Documentation
 
 - Run 18 linked 13 route stops and one separate Lance pickup. Gerry Northgate remains an earlier-save check. Documented the High Rollerz magazine observation separately.

@@ -1665,3 +1665,10 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .operation-slots input:not([type=checkbox]){width:100%;max-width:180px}
 #fieldList .operation-record input[type=checkbox]{width:20px;height:20px}
 @container records (max-width:540px){.operation-slots>div{grid-template-columns:minmax(0,1fr) auto}.operation-slots strong{grid-column:1/-1}}
+
+.card-popup-directions{clear:both;margin:8px 0;padding-top:8px;border-top:1px solid #30475b}
+.card-pickup-clue{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere;line-height:1.45}
+.card-directions{margin-top:7px;min-width:0;font-size:13px}
+.card-directions>summary{cursor:pointer;color:#9beede}
+.card-directions ol{margin:6px 0 0;padding:0;list-style:none}
+.card-directions li+li{margin-top:7px}

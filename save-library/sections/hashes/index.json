@@ -3,6 +3,8 @@
   "entry": "sections/hashes/README.md",
   "files": [
     "generated/hashes-and-pairings-1.tsv",
+    "tools/decode_english_row965.py",
+    "sections/hashes/english-row965.md",
     "generated/hashes-and-pairings-2.tsv",
     "sections/hashes/lookup.md",
     "sections/hashes/PAIRED-HASHES.md",

@@ -1648,7 +1648,7 @@ def atlas(e):
             point=observation or pin
             site=dict(id=f"card-site-{c['cardKey']}-{index}" if conflict and not observation else ident,
                       x=point['x'],y=point['y'],photo=pin.get('photo') or None,pickupVerified=bool(observation),
-                      observations=count,
+                      directions=pin.get("directions",""), observations=count,
                       confidence="high" if count>=2 else "medium" if count else "unknown" if unresolved else "low",
                       worldRecord=c.get("worldRecord") if observation and ident==legacy else None)
             sites.append(site)

@@ -6,6 +6,8 @@ Search both TSV parts below. Use ID and namespace together. Preserve leading zer
 
 ## Guides and data
 
+- [English text format and decoder](english-row965.md)
+
 - Hash lookup ([part 1](../../generated/hashes-and-pairings-1.tsv) and [part 2](../../generated/hashes-and-pairings-2.tsv))
 - [lookup.md](../../sections/hashes/lookup.md)
 - [PAIRED-HASHES.md](../../sections/hashes/PAIRED-HASHES.md)

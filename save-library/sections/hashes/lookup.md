@@ -1,6 +1,6 @@
 # Single-file lookup
 
-Hash lookup ([part 1](../../generated/hashes-and-pairings-1.tsv) and [part 2](../../generated/hashes-and-pairings-2.tsv)). Read with a UTF-8 TSV parser, preserving ID as text. Match the complete ID and namespace. Decimal indexes are separate from Hash32 and Hash64.
+Hash lookup ([part 1](../../generated/hashes-and-pairings-1.tsv) and [part 2](../../generated/hashes-and-pairings-2.tsv)). The public tables retain IDs and symbolic names. Full game text stays local. Use the [English decoder](english-row965.md) with your own resource for display strings. Read with a UTF-8 TSV parser, preserving ID as text. Match the complete ID and namespace. Decimal indexes are separate from Hash32 and Hash64.
 
 | Status | Meaning |
 |---|---|

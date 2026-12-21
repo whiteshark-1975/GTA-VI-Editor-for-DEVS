@@ -2917,6 +2917,7 @@ function cardHunt(parent,track){
           else if(!c.pin)node(text,"small",atlas.length?"No matching map pin":"Map unavailable");
           else{
             if(c.pin.sites?.length>1)node(text,"small",c.pin.sites.length+" sites · choose on the map");
+            showCardDirections(text,c.name,cardDirections(c.pin));
             const go=button(item,c.pin.pickupVerified?"Recorded pickup location":"Reported location",()=>{
               shortlistMap(go,{card:c.pin.id});
             });
@@ -3282,6 +3283,28 @@ globalThis.linkScanSpot=(parent,row)=>{
   const b=button(parent,"Show on map",()=>open("atlas",{scanId:row.scanPath.slice(6)}),"spot-link");
   b.setAttribute("aria-label","Show on map · "+row.label);
 };
+function cardSiteDirections(pin,site=null){
+  const directions=value=>typeof value==="string"?value.trim():"";
+  return directions(site?.directions)||(!site||site===pin.sites?.[0]?directions(pin.directions):"");
+}
+function cardDirections(pin){
+  return pin.sites?.length?pin.sites.map(site=>cardSiteDirections(pin,site)):[cardSiteDirections(pin)];
+}
+function showCardDirections(parent,label,directions){
+  if(!directions.some(Boolean))return;
+  const details=node(parent,"details","","card-directions");
+  node(details,"summary","Where to look").setAttribute("aria-label","Where to look · "+label);
+  if(directions.length===1){
+    node(details,"p",directions[0],"card-pickup-clue");
+    return;
+  }
+  const sites=node(details,"ol");
+  for(const [i,clue] of directions.entries()){
+    const item=node(sites,"li");
+    node(item,"strong","Site "+(i+1));
+    node(item,"p",clue||"Pickup directions unavailable.","card-pickup-clue");
+  }
+}
 let cardPhotoIndex;
 function cardLocationPhotos(){
   // Share one lookup across teams. Retain only location metadata, never save flags.
@@ -3289,7 +3312,7 @@ function cardLocationPhotos(){
     const pins=new Map();
     for(const p of points)if(p.group==="Cards" && p.cardKey){
       pins.set(p.cardKey,pins.has(p.cardKey)?null:{
-        url:p.photo,sites:p.sites?.length||1,verified:p.pickupVerified,confidence:siteEvidence(p)[0]
+        url:p.photo,sites:p.sites?.length||1,verified:p.pickupVerified,confidence:siteEvidence(p)[0],directions:cardDirections(p)
       });
     }
     return pins;
@@ -3309,6 +3332,7 @@ globalThis.linkCardSpot=(parent,row)=>{
       parent.before(tile);
       node(parent,"small",hint,"muted card-spot-note");
     }
+    showCardDirections(parent,row.label,p.directions);
   });
 };
 globalThis.linkVehicleSpot=(parent,row)=>{
@@ -3566,6 +3590,8 @@ function atlas(data,tool,options){
   const recover=button(view,"Pins outside view · Show pins",fit,"atlas-recover");
   recover.hidden=true;
   const credit=node(body,"p","Gold = open · Mint = complete · Grey = unknown. Unmapped objectives stay in their checklists. BASE requires par, stunts require the challenge. Locations from the local GTABase catalogue. ","atlas-credit");
+  const guideCredit=node(credit,"a","Card research and photos · Informant");guideCredit.href="https://map.informant.gg/";guideCredit.target="_blank";guideCredit.rel="noopener";
+  credit.append(" · ");
   const link=node(credit,"a","GTA VI Map Tiles © GTADB.ORG and contributors");link.href="https://map.gtadb.org";link.target="_blank";link.rel="noopener";
   const license=node(credit,"a"," · CC BY 4.0");license.href="https://creativecommons.org/licenses/by/4.0/";license.target="_blank";license.rel="noopener";
   node(credit,"span"," · Local subset with progress overlay.");
@@ -3715,6 +3741,12 @@ function atlas(data,tool,options){
     node(popup,"p",[p.group,stage||(p.done===true?doneLabel:p.done===false?"Open":"Unknown"),detail].filter(Boolean).join(" · "));
     if(p.group==="Cards"){
       const location=p.site||p;
+      const clue=cardSiteDirections(p,p.site||(p.sites?.length===1?p.sites[0]:null));
+      if(clue){
+        const directions=node(popup,"div","","card-popup-directions");
+        node(directions,"strong","Where to look");
+        node(directions,"p",clue,"card-pickup-clue");
+      }
       const [level,tint]=siteEvidence(location);
       const confidence=node(popup,"p","● "+level+" location confidence","card-confidence");
       confidence.style.color=tint;

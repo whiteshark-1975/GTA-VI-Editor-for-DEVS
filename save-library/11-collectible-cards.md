@@ -1,10 +1,12 @@
 # 11 — Collectible cards (480 / 18 sets)
 
-## World pickup research through Run 18
+[Developer TSV with 312 matched world GUIDs](generated/card-guid-pairings.tsv) covers 311 matches from Runs 1–22 and one separate Gold Badge test. Filter out `batch_route_order` in MatchMethod to exclude the 15 order-dependent matches. Keep the 64-bit IDs as hexadecimal text.
 
-The [shared world table](generated/card-world.tsv) contains 379 observed world records. Of these, 255 have both collectible and inventory IDs and 124 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+## World pickup research through Run 22
 
-Run 19 is next. Runs 19–24 cover 88 planned stops. Run 25 splits misses and earlier-save checks into booklets of up to 15 and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
+The [shared world table](generated/card-world.tsv) contains 436 observed world records. Of these, 312 have both collectible and inventory IDs and 124 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+
+Run 23 is next. Runs 23–24 cover 29 planned stops. Run 25 splits misses and earlier-save checks into booklets of up to 15 and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
 
 The goal is to suppress verified physical pickups using linked GuidData, ClearData and ExpirationData records. Rebuild references against the destination save. Check the physical pickup and map marker independently after reload, then check for respawn. The controlled Gold Badge result below does not establish that all cards or containers behave alike. Inventory edits alone leave world records unchanged.
 

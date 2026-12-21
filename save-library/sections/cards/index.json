@@ -3,6 +3,7 @@
   "entry": "sections/cards/README.md",
   "files": [
     "11-collectible-cards.md",
+    "generated/card-guid-pairings.tsv",
     "generated/card-world.tsv",
     "generated/carddata-catalog.json",
     "generated/collectible-cards.json",

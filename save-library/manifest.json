@@ -16,8 +16,8 @@
     "sha256": "bdc35256652129b2b0dde360d220d3596bb5fb6b3ea3350657ba03ebc15ed1fe"
   },
   "06-completion-dead-angles.md": {
-    "bytes": 3341,
-    "sha256": "9da8b53b22da38749f005213b231d2b5c50c2bce449d2e7c5a97786f8666bbbf"
+    "bytes": 9574,
+    "sha256": "c69e018aa42e343143252a5860be3f3b704ebe7cb4ffc6e5e86ac06de28fbfcb"
   },
   "07-completion-lines.md": {
     "bytes": 3715,
@@ -28,72 +28,72 @@
     "sha256": "ed21461f214ab551122fc78225379ef9d46dad187870a3e696e5ebe856a70fd3"
   },
   "10-collectibles.md": {
-    "bytes": 4720,
-    "sha256": "96e6a05244344319d67491336ac6b62e3e7448113247474fe45773a8193b1ea7"
+    "bytes": 6838,
+    "sha256": "62beb0e6301a0e5aa5e316e2861b70e20770645ae938cc11ed34cc49881de557"
   },
   "10b-magazines-watches-flamingos.md": {
-    "bytes": 980,
-    "sha256": "cefa148ec60796b37a8da49fd2481cf97697833713ed1a018a16329b11e2db4b"
+    "bytes": 2587,
+    "sha256": "8199aab8d270a1cb75cda0bc8cb90775367ac14cda83243bfd2b1c0f82e3487c"
   },
   "11-collectible-cards.md": {
-    "bytes": 16200,
-    "sha256": "d15eb9115236ce07d1217f46449efecdc9cbc7d07fac17f2736673f655229524"
+    "bytes": 21548,
+    "sha256": "80e41a465d2c5f5d5eb1fc163087e21c647231456c5e259e4178f847176efcea"
   },
   "12-animals.md": {
-    "bytes": 9671,
-    "sha256": "925a58b0ce32b17c93436abfe7233f64e45ee97d5fee6709c4b328c940a87484"
+    "bytes": 13820,
+    "sha256": "67794ba3d3a39aab604be24d109e4975bf445ea3d98e04d2659d1cb71ff3d7f3"
   },
   "13-weapons-discovery.md": {
-    "bytes": 2866,
-    "sha256": "640de47b6a8e6894a4f04233be005eef61696d9cdad32d3c418d2ba21e034404"
+    "bytes": 5386,
+    "sha256": "596f7c1f1eba734708232bc75cba407cda51d89066c154f311c7797f38525c11"
   },
   "14-discovery-map.md": {
     "bytes": 1035,
     "sha256": "b45b9913c97d2ca00905f2664f2b699e286aca398b38423ff0fa6cbd88a90f98"
   },
   "15-vehicles.md": {
-    "bytes": 5814,
-    "sha256": "394d3fd3900e141f57f1fcca89d2f907a1c648a9bb06edab192222975bfaddce"
+    "bytes": 8490,
+    "sha256": "54cde345cc77d1e6fa28d8aadd9a28071c7d994088b7d3c5f12847c0cd2e8a14"
   },
   "16-stunts-jumps-flights.md": {
     "bytes": 3827,
     "sha256": "571461271f32352dd6dc262f51219bab80ee5d6de74f5ea386e9c89840ce6205"
   },
   "17-activities-races-ranges.md": {
-    "bytes": 4378,
-    "sha256": "3d88e5404a7e37640595ea31e678fe83f6c4ce94713e36bfa579fe4694ab15eb"
+    "bytes": 7248,
+    "sha256": "dcfd0c635e615462808b5ae41c1dde51e04266a33d766b4aa5551cbc8f0c8f74"
   },
   "18-gangs-robberies-radio.md": {
-    "bytes": 365,
-    "sha256": "f045ded6001a8c8485d36b572a107cd110c33f116030e1fbd9369b4ce8adafdf"
+    "bytes": 7078,
+    "sha256": "4b322c3f25e0aa6aaaac30033d02d0cf8aaf2e51ff7662a777239125abfe4784"
   },
   "19-unique-unidentified-pool.md": {
     "bytes": 1781,
     "sha256": "66832269dbaf803babd71d7e4ac7ca84e406d586c319b79fc0bb7a88627c1007"
   },
   "20-records-and-stats.md": {
-    "bytes": 1531,
-    "sha256": "fc293b3ef68040e7839de0d884ab8ae13b4973f5de9c64603b77a83408000b22"
+    "bytes": 3814,
+    "sha256": "4c8fa6424a2628627fd4cbc326d47fc78b34df324e9b90f2d7c29f56af4d719b"
   },
   "21-gym-player-news.md": {
-    "bytes": 3382,
-    "sha256": "6e924fee02dc33e3eed53a352aa216cf3c83422194ee96a6552d700f5708411b"
+    "bytes": 7488,
+    "sha256": "d640a3d2c48266a4eb92381d390790e81c37c6c1d33d0e11c6852cdd9940c352"
   },
   "22-outfits-tattoos-styles.md": {
-    "bytes": 2993,
-    "sha256": "52a8b870c6abf0ae6fc446324512021dca973bed859087cc2ade1b15a2a78a59"
+    "bytes": 5005,
+    "sha256": "b5252e95ff236eea43ee85cecb30b695e76b173cf4de34856754cb2315cf8f5a"
   },
   "23-challenges-cheats.md": {
-    "bytes": 1040,
-    "sha256": "e56ef18406b6db39cea44aa432e756285cce1ea2f10936686998e65bd140ad2d"
+    "bytes": 6884,
+    "sha256": "67ebc0461f9a8b3c603c7b9ba540581fce839ca583afe0afcfcdb4865da53a21"
   },
   "24-fog-of-war.md": {
     "bytes": 1341,
     "sha256": "97937423f8e176bc31def15aaccfe4ac3f46733e59c993eb4a9b4c71f3788afc"
   },
   "25-inventory-slots.md": {
-    "bytes": 1532,
-    "sha256": "a055fdd50223b0fe4690718acf3e041545d90887211db5333768a47621be81b0"
+    "bytes": 3263,
+    "sha256": "6931224f023c5e6a8f5aefdcc32715b4604e176b7d6b569e5091cff2c0bfcb40"
   },
   "26-social-missed-events.md": {
     "bytes": 1125,
@@ -128,8 +128,8 @@
     "sha256": "96b3b68810793107f991f353dba8e4321c9cf3078631dde5ade006dc613b35dd"
   },
   "35-base-vehicles.md": {
-    "bytes": 17336,
-    "sha256": "efa519958c234a8a76565af483785b3970360835f69b426ac00668b0cad77b91"
+    "bytes": 18994,
+    "sha256": "4ce30e0def06ff24a3765bf7f75b1dff8f90c22ebd4203913e1119215e3971f1"
   },
   "AGENTS.md": {
     "bytes": 1458,
@@ -748,8 +748,8 @@
     "sha256": "86af1b785a0396b0bd97d3ab87f584cd1a298fe4ef8f8bd5e7a2931d9480700c"
   },
   "generated/card-world.tsv": {
-    "bytes": 78680,
-    "sha256": "7c23a70eb6171bee3e840c70a16d2654af324e2751c20c7aa2552c891c522afd"
+    "bytes": 99948,
+    "sha256": "df31ac8a2e29ec5c4dc87edec65aac6a3b3f163c80d71a1cf106f86af321de84"
   },
   "generated/carddata-catalog.json": {
     "bytes": 778,
@@ -992,12 +992,12 @@
     "sha256": "0937de5cf1c9c39bbd78bb976908997b8a3468fd774dcc647a337dc7b366615d"
   },
   "generated/hashes-and-pairings-1.tsv": {
-    "bytes": 75916138,
-    "sha256": "7158c514a35eaebef6b8586ecb9c2dfa2e629ca27d5decb413856065d2909b5c"
+    "bytes": 79541858,
+    "sha256": "74d89b854c3bfcaff5e536aecf847a44b3ef560c4455d495bf6b6c9caba4352f"
   },
   "generated/hashes-and-pairings-2.tsv": {
-    "bytes": 75915833,
-    "sha256": "29ff05200e37f2f96ad9cd1586f6616ee324cd2a4359ddbc891c4a80947cf136"
+    "bytes": 90753061,
+    "sha256": "e515cd68dc4616da7d0be7714be5b26cb94c5c39e94e5646031af9ff9bf2ac80"
   },
   "generated/hashmap-07bcec962e7d-additions.tsv": {
     "bytes": 1165690,
@@ -3472,8 +3472,8 @@
     "sha256": "965611fc97bd209b25f1c676c1d2c0905b503f7053996af74b9ea63a708a4c25"
   },
   "sections/activities/arcade-fields.tsv": {
-    "bytes": 34154,
-    "sha256": "13fdf726e25d4a15fda2a845ae9e4c4c271b175ddda601d8aa4326a6df2433cb"
+    "bytes": 46840,
+    "sha256": "c6c69229dc532558dd26a0cd463c27c6bb306039948d9c56474bffdf8f51a014"
   },
   "sections/activities/arcade-script.tsv": {
     "bytes": 2781,
@@ -3484,8 +3484,8 @@
     "sha256": "2211e68bafddead50beb26d3138721b714b01d323c53f16189cd2f5f81188979"
   },
   "sections/activities/field-guide.md": {
-    "bytes": 9117,
-    "sha256": "e1d9164a111d6616d9b614b844e0f690bc3955a78eed6e8ed31b3eb679b235d0"
+    "bytes": 9144,
+    "sha256": "1d5f910344c4946ee8593f6d1bb5b457a52706baf86e7fc1148e6f0f1f5b88eb"
   },
   "sections/activities/index.json": {
     "bytes": 4025,
@@ -3500,8 +3500,8 @@
     "sha256": "153e4b63d260f15e59eedf3e4d0611e0e55e26491d286334a9c01221c8ca9fb4"
   },
   "sections/activities/sports-fields.tsv": {
-    "bytes": 130946,
-    "sha256": "fdbbb15347e570e867c5bb006c6444e0dd89c0d5b402252e04283e458e8a6bfd"
+    "bytes": 132638,
+    "sha256": "44c4f929379bc5e55df87015e0b1a231fb953afb6e9ea733b8aea1f503bbe8a8"
   },
   "sections/activities/upstream-1.65.md": {
     "bytes": 873,
@@ -3532,52 +3532,52 @@
     "sha256": "fd2896e14e3834427e77bccf1b59c2ba7bb3e4df638f75339c40037971bfb1ac"
   },
   "sections/animals/animals-fields.tsv": {
-    "bytes": 231434,
-    "sha256": "748be6490de5baf27f382e84467130ccee9ba7f9b6e03410abd3e1a0819e3401"
+    "bytes": 239122,
+    "sha256": "06c74431c8b5e4d949aae4b413baf5405b532a5dc18b6c681684c326d9ce73c6"
   },
   "sections/animals/index.json": {
-    "bytes": 415,
-    "sha256": "6eb350d3b52e0bd3f4abc1d7d453c46d4f88f1abc2f470c9665c1481b8a8f67c"
+    "bytes": 454,
+    "sha256": "ab324a1493f0e967c25658a3c30e7f24b4de7c3878476856b579331c9e6d940e"
   },
   "sections/animals/README.md": {
-    "bytes": 736,
-    "sha256": "c3904d9300c2ebd22c0f2f6cdc0000ce8b88f4a263f936e2485727b92b0e0402"
+    "bytes": 818,
+    "sha256": "1ef18495cd796e53baa564821b86fdb8c1c31b9096a0c01591aa6b0eb528b45f"
   },
   "sections/cards/index.json": {
-    "bytes": 472,
-    "sha256": "76d9fc2344348c35064e0ecf6716e17e385d3fc69740913322dd18962f5fc749"
+    "bytes": 513,
+    "sha256": "f0390d63a5805d06033549462c694a9cf0e0271ca215036b024a67fc4275f141"
   },
   "sections/cards/README.md": {
-    "bytes": 827,
-    "sha256": "ff3a1de5185ed15ee2560c9fda54560cdfa241612fe9bd4c16792aca3f4e3f43"
+    "bytes": 1048,
+    "sha256": "d2aa9d1ed49b94d215b0ecd356a267ac894af6fb88ca24b1993166f2765d6eb4"
   },
   "sections/challenges/challenges-fields.tsv": {
-    "bytes": 1083,
-    "sha256": "8fed810ec6ae5aeccfa970b0600bb4ba4cda2dea2b3ddd0e545b2622bd78c04d"
+    "bytes": 1771,
+    "sha256": "7dd85bca883163bc4d7b9ed0badd97e85992d3babf09de4b81cafbc56acae17d"
   },
   "sections/challenges/cheats-fields.tsv": {
-    "bytes": 553,
-    "sha256": "96baaf578a23c6e2c09249f05bbb5ea3f4758fb45958457f436a53871b52d153"
+    "bytes": 265,
+    "sha256": "4bf8b2297f512de6acdaf11f48e4adaccf308b1815fceccae8f088d960d8a60c"
   },
   "sections/challenges/index.json": {
-    "bytes": 1185,
-    "sha256": "0068ad92a8cb438da214ee606ef13b06a8157a90eb4882c4cf0b833514a3e511"
+    "bytes": 1256,
+    "sha256": "14a0ec4a4a52e24bd1b9f6026c5686e6047ee067f9bd0cb572a05d61b5ddc20d"
   },
   "sections/challenges/progress-counts.json": {
     "bytes": 108,
     "sha256": "cc1c3a9978b05f3dd2c1f95fa7d84d9232933ecd6eca74ce2ae0c2786f22bd33"
   },
   "sections/challenges/README.md": {
-    "bytes": 1939,
-    "sha256": "b48d62ba7c313e97199119842e072955d88d6c66469d3aa4ff71eddcd583e504"
+    "bytes": 2059,
+    "sha256": "cb32e2f84acfcbbbf5196c6d2ccd6a7508e4166b0add1a06fae00d1d3103d53e"
   },
   "sections/characters/index.json": {
-    "bytes": 1909,
-    "sha256": "312ad7771aeab9f7b48b8585028a1c58ed300e409a46c8003ba2481976690da7"
+    "bytes": 1958,
+    "sha256": "8e1ce792c8ac4a95da88ebccf58a090323d36e2b7b9baea8427f36de5dc27450"
   },
   "sections/characters/README.md": {
-    "bytes": 3176,
-    "sha256": "318f42e5041cdcd47e9484403074ed12816640965e54902ee2f73f90f0f3b079"
+    "bytes": 3250,
+    "sha256": "89abc3603dd4ebe031e2589c11f733b420c0bd222458b5a8a9686ce9db6726b6"
   },
   "sections/clothing/field-guide.md": {
     "bytes": 2259,
@@ -3616,16 +3616,16 @@
     "sha256": "4633e28a4129925e7938786b2b74d6420868a72524e50a085b139d9eaeb1115a"
   },
   "sections/contacts/contacts-fields.tsv": {
-    "bytes": 5728,
-    "sha256": "a64652de0ae2c5602588984ffcdac463507edfbdedb65394d7a4f45a831398cc"
+    "bytes": 13195,
+    "sha256": "71af75c992a1d580978c00fa600f67f8d4d8b4a31e15d4e6be1258b8eab5cf06"
   },
   "sections/contacts/index.json": {
     "bytes": 1103,
     "sha256": "a9430cff545611370d4df0147cb07abd4fae0f0bb615153718cfb185a389ec84"
   },
   "sections/contacts/progress-contacts.py.txt": {
-    "bytes": 3399,
-    "sha256": "6a3fe9ea784fc652ae52167a28b945b6ed0ba392941a5f51a445357b8de9c260"
+    "bytes": 6714,
+    "sha256": "047ad8ded23927fd904f8615c7a08466af51f6078e03aefe74edcb2f0ab6c20c"
   },
   "sections/contacts/README.md": {
     "bytes": 1828,
@@ -3664,8 +3664,8 @@
     "sha256": "1ff843a434afaecd08968095e1591da2b2365753781f3516f79352cf1d70f201"
   },
   "sections/gangs/gangs-fields.tsv": {
-    "bytes": 40015,
-    "sha256": "94896ad259744b7b11deab628097dfb043140b1879a63470d40f7239d7ed5830"
+    "bytes": 89015,
+    "sha256": "7d19f5a9381fb798dcf20fbd4bffe7cea7b0f373fe3a295e6e699e69b7b61439"
   },
   "sections/gangs/index.json": {
     "bytes": 1519,
@@ -3728,28 +3728,28 @@
     "sha256": "cc5a0dd3c202369b73d4bc69add5b9a8013b7e74ec9a0a63c1360725b4cddfba"
   },
   "sections/guns/weapons-fields.tsv": {
-    "bytes": 319372,
-    "sha256": "7a713794cbe213294db7d4d46852f678f5fe244392f78e4efc51d4fa56c7787e"
+    "bytes": 332418,
+    "sha256": "00c522f0a310936de828f9672cfcdea57d87f196172ea00b8e4314a3c3910d30"
   },
   "sections/hashes/index.json": {
-    "bytes": 1296,
-    "sha256": "0064059fa35791689ac52bab7c0de36a5977204213526a3ad8e7b16fe0929e19"
+    "bytes": 1377,
+    "sha256": "8250e37ad3276bd285af7d979fbf241ae51558f49ed96d43329afc500f6ee0ac"
   },
   "sections/hashes/lookup.md": {
-    "bytes": 1541,
-    "sha256": "5ef699712b8c4d9b1de14ef9bfd3bbb51eacedaffb67ec5989cc7174afaff108"
+    "bytes": 1707,
+    "sha256": "913bacb77b982a386b3a03e5e412d6a6df53d839090ea95911a9c4e297cab4e8"
   },
   "sections/hashes/PAIRED-HASHES.md": {
     "bytes": 762,
     "sha256": "17e3d2033bfb7e7d4e9aa3413e1c21efbfa9aa31988d5b27281179ec94128c20"
   },
   "sections/hashes/README.md": {
-    "bytes": 2211,
-    "sha256": "cb59853e51e830f5137635c48524c7c37043191281753eb6a982a6f6dc888e27"
+    "bytes": 2269,
+    "sha256": "9f11f5a53ba33e4982f70d978b803512a040d82f305ad77de93b7e187d7fb3ca"
   },
   "sections/inventory/equipment-fields.tsv": {
-    "bytes": 1446,
-    "sha256": "a0a55d4381f2b4f7c5ac13c756827e2465d09b119b2edf3d93add29b0004baa3"
+    "bytes": 3609,
+    "sha256": "cb8704b92f523798418e414b46b38970190f04b7331ee07f537c8b5f8a9eefe0"
   },
   "sections/inventory/equipment.tsv": {
     "bytes": 393,
@@ -3776,8 +3776,8 @@
     "sha256": "733284b0cd2ae39e9bae3ca2953e442f9f88e98174fe1754f6ac4bea8f02c32e"
   },
   "sections/money/history-fields.tsv": {
-    "bytes": 36855,
-    "sha256": "cb755a08b1e8fca7b31b3a8eef5c2a98316de5d2f2ed12cb08490c904fd71885"
+    "bytes": 41329,
+    "sha256": "3b29ac2d407def37ff18643f2731ddfd3de86fd2964ce10180677a924688d21b"
   },
   "sections/money/index.json": {
     "bytes": 855,
@@ -3796,8 +3796,8 @@
     "sha256": "b0260852753ac035549e38b31f94e49bf6ec49568cf8e1b35f1df0c207537bea"
   },
   "sections/racing/races-fields.tsv": {
-    "bytes": 32906,
-    "sha256": "415b938c8d57a2d1933008878f8b31f7f248d380e79dc83f0f4e65fadd53fbba"
+    "bytes": 33565,
+    "sha256": "56eb46c369df297611e1211530c51cfae47b2c7ac107329cfe9876511afde5cd"
   },
   "sections/racing/README.md": {
     "bytes": 888,
@@ -3808,8 +3808,8 @@
     "sha256": "c05c5c5c60b0eedf30ddf4f9a704dadd938817f4875f8cffb8194c85fbcc2245"
   },
   "sections/racing/trials-fields.tsv": {
-    "bytes": 4110,
-    "sha256": "221b961c401ffac17dd1b626725779d615ff6c318fed67522759ad89ec29ee1f"
+    "bytes": 4566,
+    "sha256": "44c7b4eba4a0b59b6a51423849d0077dfa5861af1cc1930c414eef30fe2ab179"
   },
   "sections/radio/index.json": {
     "bytes": 329,
@@ -3860,36 +3860,36 @@
     "sha256": "62a28698a53b7e6d41ba927abc22775c367d3fdd21676492f03301ada67a2db8"
   },
   "sections/robberies/robberies-fields.tsv": {
-    "bytes": 64843,
-    "sha256": "c868fe2178ff76caa3a432d33401393c023150ced5070310d1e83d0165de9af4"
+    "bytes": 78919,
+    "sha256": "7bd2ff7bf31bef75b1d437136c929b57dc3f956013fa946b64e8efae29874f2f"
   },
   "sections/stats/category-results.csv": {
     "bytes": 5686,
     "sha256": "51e0b49c6a4ef06d0562d4454fce536c2fc7bebe671d9eaa6e99e8685ed6dd9f"
   },
   "sections/stats/combat-fields.tsv": {
-    "bytes": 89079,
-    "sha256": "ad00a2251c2d1c7a7abaf25ca47c9d2b9a0416c18df2512f0b0f3a706af9e64f"
+    "bytes": 104051,
+    "sha256": "8ff477891fb287c704b558176116caf3f40c5979c7922b60fd56e7a5fc427a46"
   },
   "sections/stats/field-guide.md": {
-    "bytes": 8231,
-    "sha256": "c574f446d30dc9ee36e59488c5c8ad90bc29d721041d38ffb4497d6cc869a1ea"
+    "bytes": 11045,
+    "sha256": "0d003dcaca02779287466c3d74bfd628e38c3729be7d53da5fcfdbcf43bc5a80"
   },
   "sections/stats/field-index.tsv": {
-    "bytes": 1329,
-    "sha256": "daa0b0ed520294db36b39a4f62c14ef9863ce2226e8db9f03616b10c2d2d00ad"
+    "bytes": 1483,
+    "sha256": "fb541cbf9501b51826b4ba16625ff17ff5f51b3c835944e61a2d5ae98f293016"
   },
   "sections/stats/index.json": {
-    "bytes": 2088,
-    "sha256": "5872917f50df8cc3338f2e94662a6b77c89d40188b2bd54732fc683293b41d5b"
+    "bytes": 2237,
+    "sha256": "39b8cff625d07a39281c9728ef5c2e3b31667ab153c01964d8ffcb434f41c7b8"
   },
   "sections/stats/menu-totals.json": {
     "bytes": 175,
     "sha256": "13dd6b008569762b10fa9a3f759af052e1df7033bfd6b9ecf015f3a3663f2e7a"
   },
   "sections/stats/README.md": {
-    "bytes": 3477,
-    "sha256": "a32c7aef5f3b20b6e869a53c849d3c8360b11e56f858bab9676fbd16103e9609"
+    "bytes": 3700,
+    "sha256": "a8d85900bda97fea5e9c0f3adea8b382972e3c2f631d32f875fd9d40fd3f3511"
   },
   "sections/stats/shop_categories.json": {
     "bytes": 16153,
@@ -3900,48 +3900,48 @@
     "sha256": "bdddc61916734713163037afe6e4cb52c68ef5e1e9936234453e56bf0b7c2156"
   },
   "sections/stats/stats-fields.tsv": {
-    "bytes": 229852,
-    "sha256": "f0b6bb220a7d4d1283f5ed7a6c03ca087c7ff1dd381b5eb1f1d66f4315b844b5"
+    "bytes": 249698,
+    "sha256": "84df491c85918b6fa5bb6070a243894b734f747d3469b0e9b6f0520d5607ad5f"
   },
   "sections/stats/travel-fields.tsv": {
-    "bytes": 26843,
-    "sha256": "0a2ddacc1cebbb45e3a753b4587d2a00a250bd1f251814b379cb23e869884d38"
+    "bytes": 42346,
+    "sha256": "0524cbe5e8bf845cb6894d55f0fa25c64c428c3aef9f3614e937bb5c8d6b5697"
   },
   "sections/stats/unmatched-fields.tsv": {
-    "bytes": 123610,
-    "sha256": "471737ec6ad1dc92d2bc27b93e193e2c29b1e34a5329759990da16f03c612e8b"
+    "bytes": 126,
+    "sha256": "7516ef4c6b8b55e7a8c7ed4d727ccc8cdcd834eaf70106c0b9882a007beef926"
   },
   "sections/stats/wanted-fields.tsv": {
-    "bytes": 36642,
-    "sha256": "99ed19d8bdc86235e564c7e3a729d09b5d24e8b3627478bf29bd3420da681f65"
+    "bytes": 40595,
+    "sha256": "cb62451fe4ef9a8d9b927955a8e31a800aa05f73da544f192b2646c50925da4e"
   },
   "sections/story/field-guide.md": {
     "bytes": 1808,
     "sha256": "98c33e23a08aafc117a59ca922edc749de979a8fa1a1b922aaadcd3b7f338612"
   },
   "sections/story/index.json": {
-    "bytes": 1966,
-    "sha256": "b2c54fde029626f7f20e691a3961f1e7e46cf408712cf7040dc01a65d479acbd"
+    "bytes": 1998,
+    "sha256": "cf5279bc2a0623da3809715d8343cf6a70ee90882df1ee4f6de768425f9df190"
   },
   "sections/story/README.md": {
-    "bytes": 3169,
-    "sha256": "4b7358ce41ee5149d7add25ef304c064e3c8c2226677e5080010b5f3cdd5a46c"
+    "bytes": 3406,
+    "sha256": "e5fe9d9d6114d1ecb6cbd8f3d6356becffbbfe2c84c9ace32ee5011e4dfcec72"
   },
   "sections/story/story-order.json": {
     "bytes": 1219,
     "sha256": "64c92d40954a7fe12d543b2846c90efebc84b8513ec340ba96bd862ae14ae38e"
   },
   "sections/story/story-recap-fields.tsv": {
-    "bytes": 58809,
-    "sha256": "692ddb1dd1b92b6342ad586a0a1d923a6eddc2a2df9113a8d456ca8f30377ab3"
+    "bytes": 61544,
+    "sha256": "323ded6dee5bcd9c6ac7e81a4fe3b5d6c354296d7db4219763e331182ccb15b3"
   },
   "sections/stunts/base-jumps.tsv": {
     "bytes": 3673,
     "sha256": "afcdb27185e6fbbf24064b5376557d070625ea003cc78bb01f9840f40fe61978"
   },
   "sections/stunts/field-guide.md": {
-    "bytes": 869,
-    "sha256": "a3174df790fb1b1b584fd1bb39e697bf786d0576c1ee2a6b9a9e9f3908da73da"
+    "bytes": 1248,
+    "sha256": "0c691d7633a403dd9000187f2c0b09fcb80dbab92113d300e35821454c8517de"
   },
   "sections/stunts/index.json": {
     "bytes": 711,
@@ -3956,8 +3956,8 @@
     "sha256": "1b44ae3c6ac032fc767e03da84ac0670345900e7c3989457b21c39d3ab242e77"
   },
   "sections/stunts/stunts-fields.tsv": {
-    "bytes": 447848,
-    "sha256": "ee6a0f3c9f5cdaa09d1bce213a32b0f36d50a95c3566a52150fcd39244949dd8"
+    "bytes": 479510,
+    "sha256": "a4f81795311f9683edd4414857d34671084971af18bc8bbbcec32ec663bbcb61"
   },
   "sections/topics.json": {
     "bytes": 4132,
@@ -3968,12 +3968,12 @@
     "sha256": "8cfb5256d850cf64d00fd50078cf68b743dab509e9f7985846028ad09cbaec89"
   },
   "sections/vehicles/driving-fields.tsv": {
-    "bytes": 1497386,
-    "sha256": "e917f44fcccb1c287a0e8adc47a7cb2cb06dd5c9597e1d13c7669236d061a4ba"
+    "bytes": 1500800,
+    "sha256": "3853ebaf98e2658d449179ce71af7208c126febd64dd1a4f02b4374aaa94b49d"
   },
   "sections/vehicles/field-guide.md": {
-    "bytes": 3097,
-    "sha256": "c05673d6310dcb246db1865b1925946dd8ebb58a4c2fdb8a500ce96f83d9ebbd"
+    "bytes": 3154,
+    "sha256": "2da76cb449fdf9c3580abdf9fabc848d5f81f6b7facc661f4c49634ae45b823e"
   },
   "sections/vehicles/index.json": {
     "bytes": 1863,
@@ -4000,8 +4000,8 @@
     "sha256": "ea91e70ff6bdbd4cbeaecdfe34b760d90141d3e1a2463382421b97d57dbb6a4b"
   },
   "sections/vehicles/vehicles-fields.tsv": {
-    "bytes": 45303,
-    "sha256": "3e74942e45f04e51d0415e560bb9fdbc39901f389556ac80749005fd09dcd114"
+    "bytes": 51919,
+    "sha256": "7573cf0d6a3f28dbf4a80022ccf9b300566fd9fb94c5b45f863da746100520e6"
   },
   "sections/waink/index.json": {
     "bytes": 753,
@@ -4018,5 +4018,29 @@
   "VARIANT-OWNERSHIP.md": {
     "bytes": 2153,
     "sha256": "bab0ace25bd5b40594cff8a02e4a3319c395115fbce545deda8b24d4582f30e0"
+  },
+  "sections/characters/character-fields.tsv": {
+    "bytes": 8202,
+    "sha256": "ad05139628cf6ad8b7fb7976a45903ca816aacd4e79c0c75bbe17630778c0b8c"
+  },
+  "sections/collectibles/bottles-fields.tsv": {
+    "bytes": 989,
+    "sha256": "27075366b645f9b3fa9c08ca15b0c03036297565e1f6e95d96f4fd7a578e5e56"
+  },
+  "sections/stats/all-stats-fields.tsv": {
+    "bytes": 21825,
+    "sha256": "91ef232933d71e36dec0c71476eaeb548e1edebc41273883b2fab1b5d4181342"
+  },
+  "generated/card-guid-pairings.tsv": {
+    "bytes": 109064,
+    "sha256": "4547d3232fee529e440d627a71e3e4bccf4c2b39126442abb8f46f4ce1dea571"
+  },
+  "sections/hashes/english-row965.md": {
+    "bytes": 3009,
+    "sha256": "c5f163808da92a98c220d1b941e262487e3e74b524e97c05ba805ad845c11ebc"
+  },
+  "tools/decode_english_row965.py": {
+    "bytes": 5038,
+    "sha256": "880f5df32d9149721a4fa3e347b965620e59c084f6d7ea9f3cbe0eefa1d9545d"
   }
 }
