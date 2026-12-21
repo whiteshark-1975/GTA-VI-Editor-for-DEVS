@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from editor import EditorError, DEMO_ROOT, valid_atlas_pin
+import activities2
 import ammo
 import category_views
 import checklist
@@ -1311,7 +1312,8 @@ def batch(editor, body, verify, preview=False):
                 timer=time_records.validate(stage,change['section'],change['path'],change['value'])
                 time_changes.append(dict(label=timer["label"],path=timer["path"],before=timer["value"],after=change["value"]))
                 mode=None
-            stage.update(change['section'],change['path'],change['value'],expected,mode)
+            stage.update(change['section'],change['path'],change['value'],expected,mode,
+                         expected_map_best=change.get("expectedMapBest"))
         robbery_fields.stage_location_bulk(stage,robbery_bulk,EditorError)
         category_views.stage_story_results(stage,story_bulk,EditorError)
         story_events.stage(stage,original,story_reoffers,EditorError)
@@ -1453,6 +1455,20 @@ def batch(editor, body, verify, preview=False):
         if editor.working_path.read_bytes() != original:
             raise EditorError('stale_field')
         if preview:
+            if any(c.get("mode") in ("trial_time", "trial_score") for c in changes):
+                import race_results
+                before_map = race_results.trial_map_records(featurelib.Save(original))
+                after_map = race_results.trial_map_records(stage._save)
+                for key, description in activities2.RACE_CHALLENGES:
+                    qualifier = featurelib.h(key)
+                    if qualifier in before_map and qualifier in after_map:
+                        before, after = before_map[qualifier][2], after_map[qualifier][2]
+                        if before != after:
+                            score = qualifier in category_views.SCORE_TRIALS
+                            label = category_views.activity_label(category_views.RACE_TRIALS,
+                                                                  activities2._name(key), description)
+                            unit = "points" if score else "ms"
+                            effects.append(f"{label} · Map best {'score' if score else 'time'} · {before} → {after} {unit}")
             if not preset and all(c.get("mode") in ("range_medal","race_medal") for c in changes):
                 if any(c.get("mode")=="range_medal" for c in changes):
                     effects.append("Range medals update linked medal counts. Completion credit, award history and finishes stay unchanged.")

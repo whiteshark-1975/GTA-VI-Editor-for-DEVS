@@ -237,6 +237,8 @@ Choose Hit ’n’ Run VC, Animal Crackers, Gellhorn International Raceway, Boon
 
 ### Race challenges
 
+Race Challenges now show the saved map result beside Progress. Editing a best score or time updates its existing map record. Use **Sync map to Progress** to repair an older mismatch without changing Progress or the medal. Select **Apply changes** to commit the staged repair. If no map record can be verified, only Progress is updated.
+
 Open one of the 13 events. Choose its medal and enter the supported best time or score. Review **Coal Roll** for the six Mud Club events and **Red Headlights** for the remaining seven. Inspect the reward flag after Apply. For a compatible car, look under Front Tint → Red LEDs.
 
 ### Shooting ranges

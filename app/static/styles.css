@@ -1087,3 +1087,9 @@ footer {padding: 10px 24px;color:var(--muted);font-size:13px}
 footer a,dialog a{color:var(--accent)}
 dialog {max-width:min(90vw,540px);color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
 dialog::backdrop {background:#0009}
+
+.trial-map-result {display:grid;justify-items:start;gap:5px;margin-top:6px;color:#a6bdd1;font-size:12px;font-variant-numeric:tabular-nums}
+.trial-map-result.differs span {color:#ffd48b}
+.trial-map-result button {padding:5px 9px;font-size:12px;color:#071923;background:#71efe3;border-color:#337575}
+.trial-map-result button:hover {background:#a2fff5;color:#071923}
+.trial-map-result button[hidden] {display:none}

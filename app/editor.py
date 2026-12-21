@@ -75,6 +75,7 @@ import tasks  # noqa: E402
 import guns  # noqa: E402
 import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
+import race_results
 import animal_history
 import animal_stat_creation
 import bottle_records
@@ -2161,6 +2162,8 @@ class SaveEditor:
         value: Any,
         expected: Any,
         mode: str | None = None,
+        *,
+        expected_map_best: Any = None,
     ) -> dict[str, Any]:
         if mode == weapon_discovery.MODE:
             try:
@@ -2369,6 +2372,7 @@ class SaveEditor:
         index = self._section_index(hash_value)
         tokens = pointer_tokens(pointer)
         text = self._save.secs[index]
+        map_edit = None
         try:
             parsed = json.loads(text)
             current = walk_value(parsed, tokens)
@@ -2505,15 +2509,24 @@ class SaveEditor:
             candidates = []
             for key in category_views.TRIAL_REWARD:
                 label,metric,best = category_views.trial_best(fields.stats,repeated,key)
-                if metric==base and best is not None:
-                    candidates.append(fields.get(label,base,key)["path"])
-            if hash_value!="0635cbd9" or candidates.count(pointer)!=1:
+                if metric==base and best is not None and fields.get(label,base,key)["path"] == pointer:
+                    candidates.append(key)
+            if hash_value!="0635cbd9" or len(candidates)!=1:
                 raise EditorError("stale_field","This field is not a verified Race Challenge result.")
             if type(value) not in (str,int):
                 raise EditorError("bad_value","Enter a whole number for this result.")
             new_value = self._coerce(value,current)
             if not 0 <= new_value <= (2**63-1 if mode=="trial_time" else 2**32-1):
                 raise EditorError("out_of_range","Enter a nonnegative result within the saved range.")
+            record = race_results.trial_map_records(self._save).get(candidates[0])
+            map_best = record[2] if record else None
+            if expected_map_best is not None and not (
+                (type(expected_map_best) is int and map_best == expected_map_best)
+                or (type(expected_map_best) is str and map_best is not None and str(map_best) == expected_map_best)
+            ):
+                raise EditorError("stale_field", "The map result changed. Reload before editing.")
+            if record and map_best != new_value and (current != new_value or expected_map_best is not None):
+                map_edit = record
         elif mode == "race_medal":
             new_value = self._coerce(value, current)
             if hash_value != "0635cbd9" or type(current) is not int or new_value not in category_views.MEDALS:
@@ -2554,9 +2567,11 @@ class SaveEditor:
                 lo, hi = STAT_TYPE_RANGES[stat_type]
                 if not lo <= new_value <= hi:
                     raise EditorError("out_of_range", f"Allowed range: {lo} to {hi}")
-        if current == new_value:
+        if current == new_value and map_edit is None:
             return {"changed": False, "value": new_value}
 
+        map_index = self._save.index(activities2.SCRIPT_PERSISTENT) if map_edit else None
+        map_text = self._save.secs[map_index] if map_edit else None
         try:
             start, end = self._locate(text, tokens)
             replacement = json.dumps(
@@ -2564,7 +2579,7 @@ class SaveEditor:
             ).encode("utf-8")
             if mode in ("game_stat","driving_stat","weapon_stat","arcade_script","travel_stat","combat_stat") and type(new_value) is float:
                 replacement = format(new_value,".6f").encode("ascii")
-            updated = featurelib.splice(text, start, end, replacement)
+            updated = featurelib.splice(text, start, end, replacement) if current != new_value else text
             if (mode in ("weapon_stat","consumption_stat",mission_totals.MODE) or
                     (mode=="money_stat" and field.get("purchaseCount"))) and not getattr(self,"_staging",False):
                 links=weapon_records.linked_totals(self,updated,[field["expected"]],set(),EditorError)
@@ -2575,14 +2590,21 @@ class SaveEditor:
                     updated=featurelib.splice(updated,a,b,str(new).encode())
             json.loads(updated)
             self._save.secs[index] = updated
+            if map_edit:
+                map_start, map_end, map_best = map_edit
+                self._save.secs[map_index] = featurelib.splice(map_text, map_start, map_end, replacement)
             built = self._save.build()
-            featurelib.Save(built)
+            verified = featurelib.Save(built)
+            if map_edit and verified.secs != self._save.secs:
+                raise EditorError("write_failed", "The map result did not survive the save rebuild.")
         except EditorError:
-            self._save.secs[index] = text
             raise
         except Exception as exc:
-            self._save.secs[index] = text
             raise EditorError("write_failed", str(exc)) from exc
+        finally:
+            self._save.secs[index] = text
+            if map_edit:
+                self._save.secs[map_index] = map_text
 
         if mode in ("animal_stat","kit_collected"):
             label = field["label"]
@@ -2594,7 +2616,10 @@ class SaveEditor:
             label = field["recordName"] + " · Studied" if not field["recordName"].endswith(" studied") else field["recordName"]
         else:
             label = match["label"] if mode=="arcade_script" else self._named_field_label(hash_value, pointer) or self._label(tokens)
-        self._commit(built, hash_value, pointer, label, current, new_value)
+        if map_edit and current == new_value:
+            self._commit(built, hash_value, pointer, label + " · Map", map_best, new_value)
+        else:
+            self._commit(built, hash_value, pointer, label, current, new_value)
         display = new_value
         if mode == "memory_flag":
             display = new_value == 3

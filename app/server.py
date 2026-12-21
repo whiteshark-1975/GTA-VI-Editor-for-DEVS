@@ -411,6 +411,7 @@ class Handler(BaseHTTPRequestHandler):
                     body.get("value"),
                     body.get("expected"),
                     body.get("mode"),
+                    expected_map_best=body.get("expectedMapBest"),
                 )
                 json_response(self, 200, result)
                 return

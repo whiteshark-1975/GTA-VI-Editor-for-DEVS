@@ -8552,6 +8552,8 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         if (control.input && rewardControls) rewardControls.push({...control, field:originals[index]});
         if (control.input) controls.push(control);
         cell.append(control.control);
+        if (control.input && ["trial_time","trial_score"].includes(item.mode))
+          showTrialMap(cell,control.input,item,recordName);
         if (moneyHistory && item.moneySource) {
           const route = item.moneySource;
           const action = document.createElement("button");
@@ -10149,8 +10151,50 @@ $("#downloadLink").addEventListener("click",async event=>{
   finally{state.downloading=false;}
 });
 
+function hasTrialMap(item){
+  return Number.isSafeInteger(item.mapBest) ||
+    (typeof item.mapBest==="string" && /^\d+$/.test(item.mapBest));
+}
+function showTrialMap(cell,input,item,recordName){
+  const box=document.createElement("div");
+  box.className="trial-map-result";
+  cell.append(box);
+  if(!hasTrialMap(item)){
+    box.textContent="No verified map result · Progress only";
+    return;
+  }
+  const key=pendingKey(item);
+  const label=document.createElement("span");
+  label.setAttribute("aria-live","polite");
+  const button=document.createElement("button");
+  button.type="button";
+  box.append(label,button);
+  const differs=String(item.value)!==String(item.mapBest);
+  function refresh(){
+    const draft=state.pending.get(key);
+    label.textContent="Map · "+formattedStat(item.unit,item.mapBest);
+    if(draft && !draft.error)label.textContent+=" → "+formattedStat(item.unit,draft.value);
+    box.classList.toggle("differs",differs&&!draft);
+    button.hidden=!differs||!!(draft&&!draft.mapRepair);
+    button.textContent=draft?.mapRepair?"Cancel sync":"Sync map to Progress";
+    button.setAttribute("aria-label",button.textContent+" · "+recordName);
+  }
+  button.onclick=()=>{
+    const draft=state.pending.get(key);
+    if(draft?.mapRepair)state.pending.delete(key);
+    else if(!draft)state.pending.set(key,{item:{...item,recordName},input,value:String(item.value),mapRepair:true});
+    refreshApplyButton();
+    refresh();
+  };
+  // The table binds its draft handler after constructing the cells.
+  input.addEventListener("input",()=>queueMicrotask(refresh));
+  input.addEventListener("change",()=>queueMicrotask(refresh));
+  refresh();
+}
+
 function pendingDetails(c) {
   const {item, value} = c;
+  if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
   if(item.mode==="studio"&&item.path==="card-world-transfer")return {title:item.label,change:c.description};
   if(item.countyCapacity && !c.error && BigInt(value)>BigInt(item.countyCapacity))
     return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+" · Above "+item.countyCapacity+" locations. Saves as entered."};
@@ -10312,6 +10356,7 @@ function buildChanges(pending){
       const path=(vehicleDiscoveryModes.has(item.mode)||item.mode==="animal_discovery")&&drivePath?drivePath:item.path;
       changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
         expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null,
+        ...(["trial_time","trial_score"].includes(item.mode)&&hasTrialMap(item)?{expectedMapBest:item.mapBest}:{}),
         ...(item.bulkCollection?{collectionBulk:true}:{}),
         ...(item.activityAuto&&item.stuntLocation?{stuntAuto:true}:{}),
         ...(item.challengeBulk?{challengeBulk:true}:{}),

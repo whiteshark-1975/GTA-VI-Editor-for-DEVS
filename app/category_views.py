@@ -25,6 +25,7 @@ import storyblock
 import tasks
 import scan_records
 import progress_fields as pf
+import race_results
 import vehicles_compendium as vehicles
 
 
@@ -1110,6 +1111,7 @@ def activity_rows(data, tab, editor):
     stat = fields.get
     trials = {activities2._name(q): q for q, _ in activities2.RACE_CHALLENGES}
     verified = verified_trial_medals(fields) if tab=="racing-challenges" else {}
+    map_results = race_results.trial_map_records(editor._save) if tab=="racing-challenges" else {}
     pool = {activities2._name(q): q for q in activities2.POOL_VENUES}
     lines = {"sports": ("minigolf", "pool"), "racing": ("races",),
              "racing-challenges": ("racechallenges",), "shooting-ranges": ("shootingranges",),
@@ -1136,6 +1138,8 @@ def activity_rows(data, tab, editor):
                          if best is not None else dict(label=title,value="Unknown",readOnly=True,type="string"))
                 if best is not None:
                     control["mode"]="trial_time" if base=="besttime" else "trial_score"
+                map_result = map_results.get(featurelib.h(q))
+                control["mapBest"] = map_result[2] if map_result else None
                 result.append(attach(row(label, "Race challenge", item["medalName"] if known else "Unknown"),
                     medal,control))
                 result[-1]["trialKey"] = featurelib.h(q)

@@ -20,6 +20,23 @@ PLACES = {a.FIRST: "First", a.SECOND: "Second", a.THIRD: "Third", a.FINISHED: "F
 MILESTONES = {**PLACES, fl.h("dnf"): "DNF", fl.h("failed"): "Failed"}
 VC_BEST_KEYS = frozenset(a.VC_BEST)
 
+# ScriptPersistent.RaceChallenge score_key entries in the save-library hash catalog.
+TRIAL_MAP_KEYS = {fl.h(qualifier): key for qualifier, key in (
+    ("mudclubmudovalambienttimetrial", 0xa3ca2e98),   # acrc_tmc_oval
+    ("hamletambienttimetrial", 0x6366ba65),           # acrc_ham_track
+    ("ambrosiaambienttimetrial", 0xa12fb8e9),         # acrc_amb_track
+    ("mudclubmxambienttimetrial", 0xaad39990),        # acrc_tmc_mx
+    ("gellhornracewayambienttimetrial", 0x3740a1c1),  # acrc_gr_track
+    ("gellhornracewaydragstrip", 0x88bf5d7b),         # acrc_gr_drag
+    ("mountkalagadownhillmtb", 0x64b79a65),          # acrc_mk_dwn
+    ("hamletbackyardbmx", 0xc3de0511),               # acrc_ham_bmx
+    ("waningsandsmx", 0x0cd2f333),                   # acrc_ws_track
+    ("mudclubairtime", 0x889230e4),                  # acrc_tmc_jump
+    ("mudclubhillclimb", 0xfbf1d0c7),                # acrc_tmc_hill
+    ("mudclubswamprun", 0x588d7b11),                 # acrc_tmc_swmp
+    ("mudclubdragstrip", 0x20d51907),                # acrc_tmc_drag
+)}
+
 
 class _Missing(KeyError):
     pass
@@ -102,16 +119,44 @@ def _milestones(text, offset, pool):
     return records
 
 
-def _vc_best(save):
+def _persistent_int_rows(save):
     text = _section(save, a.SCRIPT_PERSISTENT)
     root = _member(text, 0, fl.key(0x24d043f2))[0]
     block = _member(text, root, fl.key(a.SCRIPT_PERSISTENT))[0]
     persistent = _member(text, block, fl.key(0x45a134ec))[0]
     array = _member(text, persistent, fl.key(0x0924889d))[0]
-    results = defaultdict(list)
     for offset, _ in fl.elements(text, array):
         key_start, _ = _member(text, offset, fl.key(0x6098a50e))
         key = _hex(text, _member(text, key_start, "$data"))
+        yield text, offset, key
+
+
+def _trial_map_records(save):
+    qualifiers = {key: qualifier for qualifier, key in TRIAL_MAP_KEYS.items()}
+    records = defaultdict(list)
+    for text, offset, key in _persistent_int_rows(save):
+        if key in qualifiers:
+            records[qualifiers[key]].append(_read(_trial_map_record, text, offset)[1])
+    return {qualifier: matches[0] for qualifier, matches in records.items()
+            if len(matches) == 1 and matches[0] is not None}
+
+
+def _trial_map_record(text, offset):
+    start, end = _member(text, offset, fl.key(0xf4e53011))
+    value = json.loads(text[start:end])
+    if type(value) is not int or not 0 <= value < 2**63:
+        raise ValueError("Invalid map trial best")
+    return start, end, value
+
+
+def trial_map_records(save):
+    """Verified existing score or time integers, with byte spans for edits."""
+    return _read(_trial_map_records, save)[1] or {}
+
+
+def _vc_best(save):
+    results = defaultdict(list)
+    for text, offset, key in _persistent_int_rows(save):
         if key in VC_BEST_KEYS:
             state, value = _read(_best_place, text, offset)
             results[key].append((state, value))

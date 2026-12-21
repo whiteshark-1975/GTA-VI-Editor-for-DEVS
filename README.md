@@ -1,6 +1,6 @@
 # GTA VI Editor for DEVS
 
-**Whiteshark Gaming · Windows x64 · Developer Preview 10**
+**Whiteshark Gaming · Windows x64 · Developer Preview 10.1 (local candidate)**
 
 [All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Download Preview 10](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10)
 

@@ -39,6 +39,16 @@ UI helpers: `notes/race-times.html`, `notes/range-score-corrector.html`
 
 [Open ranges](sections/ranges/records.md#race-challenges)
 
+### Map results and Progress
+
+Race Challenges now show the saved map result beside Progress. Editing a best score or time updates its existing map record. Use **Sync map to Progress** to repair an older mismatch without changing Progress or the medal.
+
+The editor pairs each Stats qualifier with one score key in ScriptContentPersistent `c5c89169`, under `24d043f2 / c5c89169 / 45a134ec / 0924889d`. Match `6098a50e.$data`, then edit the existing integer `f4e53011`. See `TRIAL_MAP_KEYS` in the editor’s race_results.py for all 13 pairings. Ten store milliseconds and three store points. Waning Sands uses qualifier `5d16f293` and map key `0cd2f333`. Its medal key `472b6791` is separate. Editing the score leaves the medal alone.
+
+The map value is checked against the preview before writing. A missing, invalid or duplicated target leaves the map untouched. A local export test confirmed 900 → 3935 in both Waning Sands records and byte-exact Undo. Confirm the in-game tooltip after reloading on PS5.
+
+Shooting ranges use ContentPools for course medal unlocks. Across 77 saves with positive range results, no second exact score or time was identified in ContentPools or ScriptContentPersistent. Keep best and recent results separate pending a controlled before-and-after capture.
+
 ## Shooting Ranges menu and course hashes
 
 [Open ranges](sections/ranges/records.md#shooting-ranges-menu-and-course-hashes)
