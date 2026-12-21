@@ -10621,6 +10621,8 @@ function renderWardrobe(list) {
     return control;
   }
   const pending=(kind,id)=>state.pending.get(pendingKey(field(kind,id)))?.value;
+  const copyTarget=id=>page.slots.find(s=>pending("copy",s.id)===id);
+  const copying=id=>pending("copy",id)||copyTarget(id);
   function change(kind,id,value,original) {
     const item=field(kind,id), key=pendingKey(item);
     if (JSON.stringify(value)===JSON.stringify(original)) state.pending.delete(key);
@@ -10638,6 +10640,10 @@ function renderWardrobe(list) {
         const ordered=original.filter(([id])=>draft.has(id));
         const moved=value.filter(([id])=>saved.has(id)).some(([id],i)=>ordered[i]?.[0]!==id);
         description=[added&&"Add "+added,removed&&"Remove "+removed,styled&&"Restyle "+styled,moved&&"Reorder pieces"].filter(Boolean).join(" · ");
+      }
+      else if(kind==="copy"){
+        const from=page.slots.find(s=>s.id===value);
+        description="Copy "+from.number+" · "+from.name+" to slot "+slot.number+" with all "+from.kits.length+" pieces";
       }
       else if(kind==="body")description=value.restore?"Restore original look":
         (page.body?.options.find(x=>x.id===value.preset)?.name||"Body preset")+" · "+value.parts.join(", ");
@@ -10774,6 +10780,7 @@ function renderWardrobe(list) {
     for (const name of Object.keys(areas)) button(filters,name,()=>{view.area=name;draw();},name===(view.area||"All"));
     button(filters,"Owned only",()=>{view.onlyOwned=!view.onlyOwned;draw();},!!view.onlyOwned);
     const body=table(["Layer","Actual in save","Change to"]);
+    body.parentElement.className+=" wd-wearing";
     for (const layer of [...page.layers].sort((a,b)=>b.worn.length-a.worn.length)) {
       const current=layer.worn[0]||"";
       const area=areas[view.area];
@@ -10804,6 +10811,14 @@ function renderWardrobe(list) {
       for (const r of options)
         add(sel,"option","",(r.owned?"":"Give + wear · ")+(r.story?"Story · ":"")+r.name).value=r.id;
       stage(sel,"wear",layer,current);
+      const preview=add(cell,"small","wd-wear-preview");
+      const updateWear=sel.onchange;
+      const showWear=()=>{
+        preview.hidden=sel.value===current;
+        preview.textContent=preview.hidden?"":sel.selectedOptions?.[0]?.textContent||garments.get(sel.value)?.name||"Take off";
+      };
+      sel.onchange=()=>{updateWear();showWear();};
+      showWear();
       const next=button(bar,"›",()=>cycle(1));
       next.setAttribute("aria-label","Next "+layer.name);
       prev.disabled=next.disabled=!options.length;
@@ -10864,7 +10879,7 @@ function renderWardrobe(list) {
       sel.setAttribute("aria-label","Add "+x.name+" to outfit");
       add(sel,"option","","Choose slot…").value="";
       for(const s of page.slots){
-        if(s.protected || pending("slot",s.id) || pending("catalogue",s.id) || (s.empty && !page.free)) continue;
+        if(s.protected || copying(s.id) || pending("slot",s.id) || pending("catalogue",s.id) || (s.empty && !page.free)) continue;
         const kits=pending("pieces",s.id)??s.kits;
         const present=kits.some(k=>k[0]===x.id);
         const option=add(sel,"option","",s.number+" · "+s.name+(present?" · Included":""));
@@ -10959,7 +10974,7 @@ function renderWardrobe(list) {
       add(sel,"option","","Choose slot…").value="";
       const current=page.slots.find(s=>pending("catalogue",s.id)===x.id);
       for(const s of page.slots){
-        if(s.protected||pending("slot",s.id)||pending("pieces",s.id)||(s.empty&&!page.free)) continue;
+        if(s.protected||copying(s.id)||pending("slot",s.id)||pending("pieces",s.id)||(s.empty&&!page.free)) continue;
         const opt=add(sel,"option","",s.number+" · "+s.name);
         opt.value=s.id;
         opt.disabled=!!pending("catalogue",s.id)&&current!==s;
@@ -10994,7 +11009,7 @@ function renderWardrobe(list) {
       sel.setAttribute("aria-label","Destination for "+x.name);
       add(sel,"option","","Choose slot…").value="";
       const active=page.slots.find(s=>pending("slot",s.id)===x.id);
-      for(const s of page.slots) if(!s.protected && (!s.empty || page.free>0) && !pending("pieces",s.id) && !pending("catalogue",s.id))
+      for(const s of page.slots) if(!s.protected && !copying(s.id) && (!s.empty || page.free>0) && !pending("pieces",s.id) && !pending("catalogue",s.id))
         add(sel,"option","",s.number+" · "+s.name).value=s.id;
       if(active){sel.value=active.id;tr.className="changed";}
       sel.onchange=()=>{
@@ -11146,26 +11161,36 @@ function renderWardrobe(list) {
     });
   }
   function outfits() {
-    add(results,"p","muted","Experimental · Replacing an outfit can also add its missing clothing. Only listed slots are shown. Worn and unidentified slots are protected.");
-    const edit=page.slots.find(s=>s.id===view.edit && !s.protected && !pending("slot",s.id) && !pending("catalogue",s.id));
+    add(results,"p","muted","Choose Copy in the destination menu to duplicate a saved outfit. Replacing an outfit can add missing clothing. Worn and unidentified slots are protected.");
+    const edit=page.slots.find(s=>s.id===view.edit && !s.protected && !copying(s.id) && !pending("slot",s.id) && !pending("catalogue",s.id));
     if(edit) pieces(edit);
     const body=table(["Slot","Saved outfit","Pieces","Action"]);
-    const changedSlot=s=>["pieces","slot","catalogue"].some(kind=>pending(kind,s.id));
+    body.parentElement.className+=" wd-outfits";
+    const changedSlot=s=>["pieces","slot","catalogue","copy"].some(kind=>pending(kind,s.id));
     const empty=page.free>page.slots.filter(s=>s.empty&&changedSlot(s)).length &&
       page.slots.find(s=>s.empty&&!s.protected&&!changedSlot(s)&&match(s.name,...s.pieces));
     let emptyImport;
     for (const s of page.slots) {
       const draft=pending("pieces",s.id);
-      const shown=draft?draft.map(([id])=>pieceName(s,id)):s.pieces;
-      if (!match("Slot "+s.number,s.name,...s.pieces,...shown)) continue;
+      const source=page.slots.find(other=>other.id===pending("copy",s.id));
+      const shown=source?source.pieces:draft?draft.map(([id])=>pieceName(s,id)):s.pieces;
+      if (!match("Slot "+s.number,s.name,source?.name||"",...s.pieces,...shown)) continue;
       const row=add(body,"tr");
       add(row,"td","",s.number);
-      add(row,"td","",s.name+(s.worn?" · Wearing":""));
+      add(row,"td","",source?s.name+" → "+source.name:s.name+(s.worn?" · Wearing":""));
       const details=add(add(row,"td"),"details");
-      add(details,"summary","",draft?s.pieces.length+" → "+shown.length+" pending":String(shown.length));
+      add(details,"summary","",draft||source?s.pieces.length+" → "+shown.length:String(shown.length));
       for (const p of shown) add(details,"p","muted",p);
       const cell=add(row,"td");
       const edited=changedSlot(s);
+      const dest=copyTarget(s.id);
+      if(source||dest){
+        row.classList.add("changed");
+        add(cell,"span","wd-count",source?"Pending · "+source.number+" "+source.name+" → "+s.number+" · "+source.kits.length+" pieces":"Source for slot "+dest.number+" · kept unchanged");
+        const discard=button(cell,"Discard copy",()=>change("copy",(dest||s).id,"",""));
+        if(source)slotTarget(discard,"copy",s.id);
+        continue;
+      }
       if (s.kits?.length) button(cell,edited?"Export saved pieces":"Export pieces",()=>{
         if(!edited||confirm("Export the last applied pieces for outfit "+s.number+"? Pending changes will be excluded."))
           globalThis.outfitIO?.(who,s);
@@ -11193,13 +11218,26 @@ function renderWardrobe(list) {
       slotTarget(select,"slot",s.id);
       add(select,"option","","Keep as saved").value="";
       if (!s.empty) add(select,"option","","Clear slot").value="clear";
+      if(!edited&&(!s.empty||empty)){
+        const sources=page.slots.filter(other=>other!==s&&!other.empty&&!other.protected&&other.kits?.length&&!changedSlot(other)&&!copying(other.id));
+        if(sources.length){
+          const copies=add(select,"optgroup");
+          copies.label="Copy outfit from another slot";
+          for(const other of sources)add(copies,"option","","Copy "+other.number+" · "+other.name+" ("+other.kits.length+" pieces)").value="copy/"+other.id;
+        }
+      }
       if (!s.empty || page.free>0) {
         for (const [id,label] of Object.entries(page.looks))
           add(select,"option","",(s.empty?"Add · ":"Replace · ")+label).value=id;
       }
       stage(select,"slot",s,"");
       const update=select.onchange;
-      select.onchange=()=>{update();draw();};
+      select.onchange=()=>{
+        if(select.value.startsWith("copy/")){
+          change("copy",s.id,select.value.slice(5),"");
+          results.querySelector('[data-path="'+field("copy",s.id).path+'"]')?.focus();
+        }else{update();draw();}
+      };
     }
     if (!body.children.length) add(results,"p","muted","No matching outfits.");
   }

@@ -2079,7 +2079,7 @@ function review(entries){
     }
     if(c.item.mode==="gang" && c.item.hideoutLoot)
       node(line.firstElementChild,"small","Hideout loot · Any available inventory rewards are reviewed separately.");
-    if(c.item.mode==="wardrobe" && /^(lucia|jason)\/(pieces|slot|catalogue)\//.test(c.item.path))
+    if(c.item.mode==="wardrobe" && /^(lucia|jason)\/(pieces|slot|catalogue|copy)\//.test(c.item.path))
       button(line,"Go to outfit",()=>{
         Object.assign(state.wardrobeView,{group:"Saved outfits",edit:null});
         locate({area:"wardrobe",tab:c.item.path.split("/")[0]});

@@ -267,3 +267,11 @@ Bulk acquisition previews the total across all 12 flags, including pending edits
 Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review the projected changes before applying. Higher values and pending edits are preserved. The names are inferred, and raising a value may have unwanted effects.
 
 ![Choose individual attributes for both characters](character-attribute-selection.png)
+
+## Copy saved outfits between slots
+
+In Saved outfits, open the destination menu and choose Copy from another slot for the same character. Check the name and piece count before Apply changes. Discard copy cancels just that edit. On phones, outfit actions and worn layer choices now have their own rows.
+
+![Review the destination and piece count](wardrobe-copy.png)
+
+![Full-width layer choices](wardrobe-wearing.png)

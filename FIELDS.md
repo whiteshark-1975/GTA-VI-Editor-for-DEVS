@@ -70,6 +70,8 @@ Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review
 
 ## Wardrobe
 
+In Saved outfits, open the destination menu and choose Copy from another slot for the same character. Check the name and piece count before Apply changes. Discard copy cancels just that edit. On phones, outfit actions and worn layer choices now have their own rows. [Field notes](save-library/sections/clothing/README.md)
+
 [Clothing ownership](save-library/sections/clothing/README.md) includes 2,489 Lucia and 2,339 Jason entries. Review individual styles or bulk additions separately from equipped pieces.
 
 ### Lucia wardrobe · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/wardrobe.md)

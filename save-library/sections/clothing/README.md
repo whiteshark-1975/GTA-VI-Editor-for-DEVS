@@ -173,3 +173,11 @@ Mission clothing and luxury watches have separate opt-ins because they can affec
 The four-save audit counted 2,489 entries in 14 categories for Lucia and 2,339 in 15 for Jason. Owned counts were 0/42, 2,437/2,334 (release v1.0.2), 179/171 and 1,106/1,345 respectively. Counts include experimental entries. The early save gained 4,054 garments across both owners. A second save gained 1,963 while retaining all 20 filled outfits. Jason’s fifth outfit gained choices for two pieces. Both exports reopened, and Undo restored the original bytes. Console persistence remains untested.
 
 Bulk additions use owner-specific inventory space and preserve pending edits. Only the matching garment unlocks may rise with these additions. Worn items without verified inventory rows, ambiguous ownership and pending body changes require separate review.
+
+## Copy saved outfits between slots
+
+In Saved outfits, open the destination menu and choose Copy from another slot for the same character. Check the name and piece count before Apply changes. Discard copy cancels just that edit. On phones, outfit actions and worn layer choices now have their own rows.
+
+Direct copies use the applied source label, flag and ordered piece/state pairs. A source must be a filled, identified slot. Worn or unknown slots, conflicting drafts, removed items, stale revisions and invalid combinations are rejected. Pieces-only imports can reuse a matching state from the character’s saved outfits when it is missing from the picker. They still use the strict writer and do not transfer the source label and flag.
+
+On the test fixture, Lucia's slot 5 Jumpsuit copied into slot 1 with all five pairs, including the Gold Large Hoop Earrings. Verified an additional nonzero flag on slot 10. Only the destination record changed. Export, source preservation and Undo passed. Verify clothing appearance and persistence after an in-game reload.

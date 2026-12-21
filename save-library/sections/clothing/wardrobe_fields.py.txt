@@ -314,7 +314,8 @@ def update(editor, section, path, value, expected, error):
     additions, removals, plans, before, take_off = [], {}, {}, {}, {}
     bulk = []
     extras = 0
-    pages, wear, custom, state_only, reorders = {}, {}, {}, {}, {}
+    pages, wear, custom, state_only, reorders, strict = {}, {}, {}, {}, {}, {}
+    slot_kinds = ("slot", "catalogue", "pieces", "copy")
     for field, target in value.items():
         parts = field.split("/")
         if len(parts) != 3 or parts[0] not in PEOPLE:
@@ -325,6 +326,8 @@ def update(editor, section, path, value, expected, error):
             pages[who] = ({r["id"]: r for r in page["clothes"]}, {r["id"]: r for r in page["slots"]}, page)
         clothes, slots, page = pages[who]
         looks = page["looks"]
+        if kind in slot_kinds and sum(f"{who}/{other}/{key}" in value for other in slot_kinds) > 1:
+            raise error("bad_value", "Choose one change per saved outfit slot.")
         if kind == "wear":
             layer = next((x for x in page["layers"] if x["id"] == key), None)
             if not layer or len(layer["worn"]) > 1 or not isinstance(target,str):
@@ -342,8 +345,6 @@ def update(editor, section, path, value, expected, error):
                 take_off.setdefault(who, []).append(old)
         elif kind == "catalogue" and key in slots and not slots[key]["protected"]:
             import outfit_browser
-            if any(who+"/"+other+"/"+key in value for other in ("pieces","slot")):
-                raise error("bad_value","Choose one change per saved outfit slot.")
             if slots[key]["empty"] and not page["free"]:
                 raise error("bad_value","No free saved outfit slots.")
             entry = outfit_browser.selection(who,target)
@@ -351,9 +352,23 @@ def update(editor, section, path, value, expected, error):
                 raise error("bad_value","A selected piece is marked for removal.")
             before[field] = slots[key]["name"]
             custom.setdefault(who,dict(slots={}))["slots"][key] = entry
+        elif kind == "copy" and key in slots and not slots[key]["protected"]:
+            source = slots.get(target) if isinstance(target, str) else None
+            if not source or source["empty"] or source["protected"] or target == key:
+                raise error("bad_value", "Choose another saved outfit from this character.")
+            if any(f"{who}/{other}/{target}" in value for other in slot_kinds):
+                raise error("bad_value", "Copy from a saved outfit without pending slot edits.")
+            if slots[key]["empty"] and not page["free"]:
+                raise error("bad_value", "No free saved outfit slots.")
+            record = outfiteditor.export(data, who, target)
+            if any(value.get(f"{who}/item/{piece}") is False for piece, _ in record["kits"]):
+                raise error("bad_value", "A selected piece is marked for removal.")
+            before[field] = slots[key]["name"]
+            strict.setdefault(who, dict(slots={}))["slots"][key] = {
+                name: record[name] for name in ("kits", "label", "flag")}
         elif kind == "pieces" and key in slots and not slots[key]["protected"]:
             slot = slots[key]
-            if not isinstance(target,list) or not target or who+"/slot/"+key in value:
+            if not isinstance(target,list) or not target:
                 raise error("bad_value","Choose a preset or edit pieces. Use Clear slot to remove an entire outfit.")
             if any(not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(part, str) for part in pair)
                    for pair in target) or len({piece for piece, _ in target}) != len(target):
@@ -365,14 +380,16 @@ def update(editor, section, path, value, expected, error):
             allowed.update(saved_states.items())
             allowed.update(alternates)
             changed_state = {(piece, state) for piece, state in target if piece in saved_states and saved_states[piece] != state}
-            if changed_state - alternates or any((piece, state) not in allowed or value.get(who+"/item/"+piece) is False
-                                                 for piece, state in target):
+            needs_evidence = (set(map(tuple, target)) - allowed) | (changed_state - alternates)
+            observed = {tuple(pair) for source in slots.values() if not source["empty"] and not source["protected"]
+                        for pair in source["kits"]} if needs_evidence else set()
+            if needs_evidence - observed or any(value.get(f"{who}/item/{piece}") is False for piece, _ in target):
                 raise error("bad_value", "Choose compatible pieces and verified alternate states for this slot.")
             record = outfiteditor.export(data, who, key)
             before[field] = record["kits"]
             only_order = Counter(map(tuple, target)) == Counter(map(tuple, record["kits"]))
             only_states = bool(changed_state) and [piece for piece, _ in target] == list(saved_states)
-            destination = reorders if only_order else state_only if only_states else custom
+            destination = reorders if only_order else strict if needs_evidence else state_only if only_states else custom
             destination.setdefault(who, dict(slots={}))["slots"][key] = dict(kits=target, allowUnwritten=destination is custom,
                 label=record["label"] if only_order or not slot["empty"] else f"{outfiteditor.GENERIC:08x}",
                 flag=record["flag"] if only_order or not slot["empty"] else 0)
@@ -408,6 +425,8 @@ def update(editor, section, path, value, expected, error):
                 plan["place"][target] = key
         else:
             raise error("bad_value", "Unknown or protected wardrobe entry")
+    if strict and any(problems for slots in outfiteditor.check(data, strict).values() for problems in slots.values()):
+        raise error("not_editable", "The saved outfit could not be verified for this slot.")
     built = data
     if take_off:
         built, _ = equip.apply(built, {w: dict(unequip=sorted(set(keys)), takeOffKept=True, acknowledgeUnverified=True)
@@ -435,6 +454,15 @@ def update(editor, section, path, value, expected, error):
             raise error("write_failed", "A saved piece state edit affected another save section. No edits saved.")
     if custom:
         built, _ = outfiteditor.apply(built, custom)
+    if strict:
+        original = featurelib.Save(built)
+        if any(problems for slots in outfiteditor.check(built, strict).values() for problems in slots.values()):
+            raise error("not_editable", "The saved outfit no longer verifies with the other changes.")
+        built, _ = outfiteditor.apply(built, strict)
+        verified = featurelib.Save(built)
+        if any(a != b for entry, a, b in zip(original.ents, original.secs, verified.secs, strict=True)
+               if entry[0] != outfiteditor.SEC):
+            raise error("write_failed", "The saved outfit edit affected another save section. No edits saved.")
     if reorders:
         built = _reorder_saved_kits(built, reorders, error)
     after = {who: snapshot(built, who) for who in pages}
@@ -452,9 +480,9 @@ def update(editor, section, path, value, expected, error):
             if any(saved[k]!=custom[who]["slots"][key][k] for k in ("kits","label","flag")):
                 raise error("write_failed","The outfit did not verify. No edits saved.")
             continue
-        if kind == "pieces":
+        if kind in ("pieces", "copy"):
             record = outfiteditor.export(built, who, key)
-            planned = next(plan[who]["slots"][key] for plan in (reorders, state_only, custom)
+            planned = next(plan[who]["slots"][key] for plan in (reorders, state_only, custom, strict)
                            if key in plan.get(who, {}).get("slots", {}))
             if any(record[k] != planned[k] for k in ("kits", "label", "flag")):
                 raise error("write_failed", "Outfit did not verify. No edits saved.")
@@ -464,7 +492,7 @@ def update(editor, section, path, value, expected, error):
         if not row or not (row["owned"] == target if kind in ("item","bulkItem") else
                            row["empty"] if target == "clear" else row["look"] == target):
             raise error("write_failed", "Wardrobe verification failed. Check outfit conflicts or space. No edits saved.")
-    if reorders and built == data:
+    if (reorders or strict) and built == data:
         return dict(changed=False, value=value)
     editor._commit(built, section, path, "Wardrobe", before, value)
     return dict(changed=True, value=value, history=editor._history[-1])

@@ -2543,3 +2543,25 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .crew-skill-all {font-weight:700}
 .crew-skill-choices + .crew-skill-preview {min-height:60px;max-height:28dvh}
 @media(max-width:480px){.crew-skill-option{font-size:12px;padding:5px}.crew-skill-dialog[open]{gap:9px}.crew-skill-dialog .crew-skill-preview{max-height:21dvh}}
+.wardrobe .wd-outfits tbody td:last-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;text-align:left}
+.wardrobe .wd-outfits td:last-child>.wd-bar{margin:0}
+.wardrobe .wd-outfits td:last-child button,.wardrobe .wd-wearing .wd-bar button{padding:7px 10px;min-height:34px;background:#17283b;border:1px solid #35485d;border-radius:8px;color:#daeafb;font-size:12px}
+.wardrobe .wd-outfits td:last-child button:hover,.wardrobe .wd-wearing .wd-bar button:hover{border-color:var(--wd);color:var(--wd)}
+.wardrobe .wd-outfits td:last-child select{flex:1 1 190px;min-width:0;max-width:100%}
+.wardrobe .wd-outfits summary{cursor:pointer;color:var(--wd)}
+.wardrobe .wd-wearing .wd-bar {display:grid;grid-template-columns:34px minmax(0,1fr) 34px;margin:0}
+.wardrobe .wd-wearing .wd-bar select{min-width:0;width:100%}
+.wardrobe .wd-wear-preview{color:var(--wd);text-align:left;overflow-wrap:anywhere}
+.wardrobe .wd-wear-preview[hidden]{display:none}
+@media(max-width:900px){
+ #fieldList .wardrobe :is(.wd-wearing,.wd-outfits) :is(tbody,td){display:block;width:auto;min-width:0;padding:0;border:0;text-align:left}
+ #fieldList .wardrobe :is(.wd-wearing,.wd-outfits) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #fieldList .wardrobe :is(.wd-wearing,.wd-outfits) tr{display:grid;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #283c52}
+ #fieldList .wardrobe .wd-outfits tbody tr{grid-template-columns:30px 1fr minmax(70px,auto)}
+ #fieldList .wardrobe .wd-outfits tbody td:first-child{border-radius:8px;background:#21324a;color:var(--wd);text-align:center;padding:5px}
+ #fieldList .wardrobe .wd-outfits summary::after{content:" pieces"}
+ #fieldList .wardrobe .wd-outfits td:has(details[open]){grid-column:1/-1}
+ #fieldList .wardrobe .wd-outfits tbody td:last-child{display:flex;grid-column:1/-1}
+ #fieldList .wardrobe .wd-wearing tbody tr{grid-template-columns:1fr 2fr}
+ #fieldList .wardrobe .wd-wearing tbody td:last-child{grid-column:1/-1}
+}
