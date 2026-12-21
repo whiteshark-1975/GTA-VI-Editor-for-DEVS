@@ -1749,6 +1749,8 @@ def stage_story_results(editor, edits, error):
     """Use the verified replay fields and keep the save rebuild atomic for a whole chapter."""
     if not edits:
         return
+    from editor import pointer_tokens
+
     save = featurelib.Save(editor.working_path.read_bytes())
     if not all(sum(entry[0] == section for entry in save.ents) == 1
                for section in (featurelib.STATS, tasks.SEC_COMPLETION)):
@@ -1757,9 +1759,11 @@ def stage_story_results(editor, edits, error):
     owners = dict(records), {key for key, count in Counter(key for key, _ in records).items() if count > 1}
     fields = StatFields(editor)
     stats = fields.stats
+    text = stats.txt
     duplicates = duplicate_stat_keys(stats)
     seen, changes = set(), {}
     before, after = {}, {}
+    spans = {}
     for edit in edits:
         if edit["section"] != "0635cbd9" or edit["path"] in seen:
             raise error("bad_value", "Choose one edit for each saved story result.")
@@ -1778,18 +1782,22 @@ def stage_story_results(editor, edits, error):
         if value == prior:
             continue
         base, qualifier, owner = control["expected"][:3]
-        if not stats.set(base, qualifier, value, control["label"], owner):
-            raise error("not_editable", "The story result is unavailable.")
+        start, end = editor._locate(text,pointer_tokens(path))
+        if (start, end) in spans or text[start:end] != str(prior).encode("ascii"):
+            raise error("stale_field", "The saved story result address changed.")
+        spans[start, end] = str(value).encode("ascii")
         changes[base, qualifier, owner] = value
         before[path], after[path] = prior, value
     if not changes:
         return
-    text, log = stats.apply()
+    # Story bytes are unsigned, including masks with bit 7 set. Preserve each exact numeric token.
+    for (start, end), value in sorted(spans.items(), reverse=True):
+        text = featurelib.splice(text, start, end, value)
     save.set_text(featurelib.STATS, text)
     built = save.build()
     verified = featurelib.Save(built)
     stored = featurelib.Stats(verified.text(featurelib.STATS))
-    if (verified.secs != save.secs or len(log) != len(changes)
+    if (verified.secs != save.secs or len(spans) != len(changes)
             or any(stored.value(*identity) != value for identity, value in changes.items())):
         raise error("write_failed", "The saved results could not be verified.")
     editor._commit(built, "0635cbd9", "/story-recap/results", "Story replay results", before, after)

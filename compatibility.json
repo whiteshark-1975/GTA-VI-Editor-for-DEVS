@@ -10,8 +10,8 @@
       },
       "library": {
         "version": "1.0.0",
-        "commit": "14c6f57b78fb9d23b1bcdeb1679ac1d1fe8429bc",
-        "manifest_sha256": "2e916e8949bc5ff356e01561ffc9103e5afcb11b9a3858a6a643dc61a9e02119"
+        "commit": "302b173005e0f5b7242991e3d1d204cf191c89a5",
+        "manifest_sha256": "af02b93d3cb4ca3a77689dbe7be9f6db2e4712e8e45188cf96d34a50e99b0f48"
       }
     },
     "bundled_library_manifest_sha256": "9c6eab1f5a3a3ebd249189c0bff42562b732e65235375408f1da4d3386c8f2e3",
