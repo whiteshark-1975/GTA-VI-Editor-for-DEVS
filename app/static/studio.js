@@ -3939,10 +3939,10 @@ function atlas(data,tool,options){
     const source=state.sourceIdentity?.sha256;
     const lines=items.flatMap(({pin,missing},index)=>{
       if(missing)return [(index+1)+". [?] "+(pin?pin.group+" / "+pin.label:"Unavailable location"),"   Saved route site unavailable."];
-      const marker=pin.done===true?"[x]":pin.done===false?"[ ]":"[?]";
+      const marker=pin.worldSite?"[site]":pin.done===true?"[x]":pin.done===false?"[ ]":"[?]";
       const site=pin.site||pin.sites?.[0]||pin;
       const evidence=pin.group==="Cards"?
-        [(site.pickupVerified?"Recorded pickup":"Reported location"),"Confidence "+siteEvidence(site)[0],
+        [(site.pickupVerified?"Location verified on a research run":"Reported location"),"Confidence "+siteEvidence(site)[0],
           Number.isInteger(site.observations)?site.observations+" confirmed pickup(s)":""].filter(Boolean).join(" · "):
         pin.group==="Cars"?"Reported vehicle location":"Mapped location";
       const directions=pin.group==="Cards"?cardSiteDirections(pin,pin.site||pin.sites?.[0]):pin.directions;
@@ -3953,7 +3953,8 @@ function atlas(data,tool,options){
         directions?"   Where to look: "+directions:""].filter(Boolean);
     });
     saveAs("Leonida-checklist.txt",["Source: "+state.sourceName, "Source ID: "+(source||"Unavailable"),
-      "Applied progress · "+items.length+" locations", "Stop order and map coordinates", "",...lines].join("\r\n"));
+      (items.some(({pin})=>pin?.worldSite)?"Mapped stops":"Applied progress")+" · "+items.length+" locations",
+      "Stop order and map coordinates", "",...lines].join("\r\n"));
   });
   const clear=button(tools,"Clear route",()=>{
     route.clear();routeData.sites.clear();unavailable.clear();routeOnly=false;hideCompleted=false;returnPin=undefined;

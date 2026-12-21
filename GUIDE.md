@@ -287,3 +287,5 @@ Keep an original and an export. Open the export as a fresh session. Compare the 
 ## Card map modes
 
 Choose Cards on the map. Collection shows which cards the save marks found. World pickups checks individual locations, including alternate sites. Filter by recorded pickups, sites with no matching record or sites without a known link. A missing record doesn’t guarantee the card is there.
+
+A world stop in a downloaded checklist carries `[site]`. The location line describes the research run. The separate “World pickup in this save” line reports evidence from the open save. Two sites for the same card can have different results.
