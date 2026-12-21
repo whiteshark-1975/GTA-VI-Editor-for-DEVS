@@ -240,6 +240,8 @@ The ten progress contacts are Bret Vogel, Brian Heder, Donnie Carter, Dunk Porte
 
 ## Gangs
 
+Jump to hideouts using a photo or map thumbnail. Edit hideouts in bulk lets you select the current filter, one gang, all gangs or individual locations. Setting a discovery flag changes Stats only. Taking identified loot updates linked tasks and counters. Clearing an eligible location also changes completion progress. Review the skips and any linked rewards before applying.
+
 Choose **Kingfishers**, **Kolt & Associates**, **M7**, **La Polilla Negra**, **Final Chapter**, **San4San**, **PTT Youngin$**, **Guardia Brothers** or **Other criminals**. Review encounters, kills and goods stolen alongside the hideouts.
 
 **Cleared** sets all listed loot for a hideout. Unchecking resets linked pickups. Use individual **Taken** controls for partial results. A safe can be open with its contents left inside. Two safes sharing one flag contribute one increment. Edits update matched tasks and counts. Check the linked reward review for weapons, watches and vehicles. A vehicle needs an empty indoor garage space. Collection history alone cannot prove current possession.

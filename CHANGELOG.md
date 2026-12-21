@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Review hideout edits by location](docs/hideout-navigation.png) · Select hideouts and review discovery, loot and clearance separately.
+
 - [Edit contact progress and fencing history](docs/contacts-progress.png) · Compare both of Bret’s deck counters and edit six additional fields for Raul.
 
 - [Choose challenge objectives across categories](docs/challenge-selection.png) · Review challenge completions and linked counters across eight categories.

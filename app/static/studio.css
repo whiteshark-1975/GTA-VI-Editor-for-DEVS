@@ -1948,47 +1948,47 @@ dialog.crew-skill-dialog {width:min(670px,94vw);margin:auto;box-sizing:border-bo
 .wardrobe .wd-table input[type=checkbox]{cursor:pointer;width:20px;height:20px}
 .wardrobe .wd-bar .wd-bulk-open,.wardrobe .wd-bulk-open{color:#08171d;background:var(--wd);font-weight:750;border:1px solid transparent}
 .wardrobe .wd-bulk-open:hover{filter:brightness(1.1)}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog){box-sizing:border-box;width:min(760px,96vw);max-height:92dvh;background:#101d2c;color:#ecf5ff;border:1px solid #405672;border-radius:16px;padding:20px;overflow:auto;overscroll-behavior:contain}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog)::backdrop{background:#050a14bf}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) :is(h2,h3,p){margin:0 0 12px}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) :is(p,label,summary){font-size:13px;line-height:1.45}
-:is(.wd-bulk-controls,.animal-bulk-controls,.collection-bulk-controls,.activity-auto-controls,.challenge-bulk-controls,.contact-bulk-controls),.wd-bulk-options,:is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:12px 0}
-:is(.wd-bulk-controls,.animal-bulk-controls,.collection-bulk-controls,.activity-auto-controls,.challenge-bulk-controls,.contact-bulk-controls) select{display:block;width:100%;margin-top:5px;padding:9px;color:#eff8ff;background:#091322;border:1px solid #466079;border-radius:7px}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) input[type=checkbox]{accent-color:#66e8d6;width:18px;height:18px;vertical-align:middle}
-.wd-bulk-options label,:is(.wd-bulk-pick,.animal-bulk-pick,.collection-bulk-pick,.activity-auto-pick,.challenge-bulk-pick,.contact-bulk-pick){background:#192c40;padding:9px;border-radius:7px;cursor:pointer;overflow-wrap:anywhere}
-.wd-bulk-options label:has(:checked),:is(.wd-bulk-pick,.animal-bulk-pick,.collection-bulk-pick,.activity-auto-pick,.challenge-bulk-pick,.contact-bulk-pick):has(:checked){box-shadow:inset 3px 0 #67e6d5}
-:is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices){max-height:25dvh;overflow:auto}
-:is(.wd-bulk-count,.animal-bulk-count,.collection-bulk-count,.activity-auto-count,.challenge-bulk-count,.contact-bulk-count){background:#10343c;color:#87f4dd;font-weight:700;font-variant-numeric:tabular-nums;padding:12px;border-radius:8px;margin:10px 0}
-:is(.wd-bulk-details,.animal-bulk-details,.collection-bulk-details,.activity-auto-details,.challenge-bulk-details,.contact-bulk-details){overflow-wrap:anywhere;color:#c5d5e8;max-height:25dvh;overflow:auto}
-:is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions),:is(.wd-bulk-selection,.animal-bulk-selection,.collection-bulk-selection,.activity-auto-selection,.challenge-bulk-selection,.contact-bulk-selection){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-:is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions){position:sticky;bottom:-20px;background:#101d2c;padding:12px 0;justify-content:flex-end}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog){box-sizing:border-box;width:min(760px,96vw);max-height:92dvh;background:#101d2c;color:#ecf5ff;border:1px solid #405672;border-radius:16px;padding:20px;overflow:auto;overscroll-behavior:contain}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog)::backdrop{background:#050a14bf}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) :is(h2,h3,p){margin:0 0 12px}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) :is(p,label,summary){font-size:13px;line-height:1.45}
+:is(.wd-bulk-controls,.animal-bulk-controls,.collection-bulk-controls,.activity-auto-controls,.challenge-bulk-controls,.contact-bulk-controls,.gang-bulk-controls),.wd-bulk-options,:is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices,.gang-bulk-choices){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:12px 0}
+:is(.wd-bulk-controls,.animal-bulk-controls,.collection-bulk-controls,.activity-auto-controls,.challenge-bulk-controls,.contact-bulk-controls,.gang-bulk-controls) select{display:block;width:100%;margin-top:5px;padding:9px;color:#eff8ff;background:#091322;border:1px solid #466079;border-radius:7px}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) input[type=checkbox]{accent-color:#66e8d6;width:18px;height:18px;vertical-align:middle}
+.wd-bulk-options label,:is(.wd-bulk-pick,.animal-bulk-pick,.collection-bulk-pick,.activity-auto-pick,.challenge-bulk-pick,.contact-bulk-pick,.gang-bulk-pick){background:#192c40;padding:9px;border-radius:7px;cursor:pointer;overflow-wrap:anywhere}
+.wd-bulk-options label:has(:checked),:is(.wd-bulk-pick,.animal-bulk-pick,.collection-bulk-pick,.activity-auto-pick,.challenge-bulk-pick,.contact-bulk-pick,.gang-bulk-pick):has(:checked){box-shadow:inset 3px 0 #67e6d5}
+:is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices,.gang-bulk-choices){max-height:25dvh;overflow:auto}
+:is(.wd-bulk-count,.animal-bulk-count,.collection-bulk-count,.activity-auto-count,.challenge-bulk-count,.contact-bulk-count,.gang-bulk-count){background:#10343c;color:#87f4dd;font-weight:700;font-variant-numeric:tabular-nums;padding:12px;border-radius:8px;margin:10px 0}
+:is(.wd-bulk-details,.animal-bulk-details,.collection-bulk-details,.activity-auto-details,.challenge-bulk-details,.contact-bulk-details,.gang-bulk-details){overflow-wrap:anywhere;color:#c5d5e8;max-height:25dvh;overflow:auto}
+:is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions,.gang-bulk-actions),:is(.wd-bulk-selection,.animal-bulk-selection,.collection-bulk-selection,.activity-auto-selection,.challenge-bulk-selection,.contact-bulk-selection,.gang-bulk-selection){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions,.gang-bulk-actions){position:sticky;bottom:-20px;background:#101d2c;padding:12px 0;justify-content:flex-end}
 @media(max-width:760px){
  .wardrobe :is(.wd-main,.wd-categories){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px;margin:6px 0}
  .wardrobe :is(.wd-main,.wd-categories)>*{flex:none;white-space:nowrap;min-height:36px}
  #fieldList .wardrobe>.wd-bar:first-child{padding:7px;gap:6px 10px;font-size:12px}
- :is(.wd-bulk-controls,.animal-bulk-controls,.collection-bulk-controls,.activity-auto-controls,.challenge-bulk-controls,.contact-bulk-controls),.wd-bulk-options,:is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices){grid-template-columns:minmax(0,1fr)}
- :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog){padding:12px}
- :is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions){bottom:-12px}
+ :is(.wd-bulk-controls,.animal-bulk-controls,.collection-bulk-controls,.activity-auto-controls,.challenge-bulk-controls,.contact-bulk-controls,.gang-bulk-controls),.wd-bulk-options,:is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices,.gang-bulk-choices){grid-template-columns:minmax(0,1fr)}
+ :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog){padding:12px}
+ :is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions,.gang-bulk-actions){bottom:-12px}
 }
 @media(max-width:760px){
  .desk:has(.wardrobe) .toolbelt:not(:has(details[open])),body:has(.wardrobe) .top-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-block:4px;max-width:100%;min-width:0}
  .desk:has(.wardrobe) .toolbelt>*,body:has(.wardrobe) .top-actions>*{flex:none;white-space:nowrap}
  .wardrobe .wd-main .active{box-shadow:inset 0 -2px var(--wd)}
 }
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) [hidden]{display:none}
-:is(.wd-bulk-selection,.animal-bulk-selection,.collection-bulk-selection,.activity-auto-selection,.challenge-bulk-selection,.contact-bulk-selection):not([hidden]){display:block}
-:is(.wd-bulk-picker-pages,.animal-bulk-picker-pages,.collection-bulk-picker-pages,.activity-auto-picker-pages,.challenge-bulk-picker-pages,.contact-bulk-picker-pages){display:flex;justify-content:space-between;align-items:center}
-.wd-bulk-options label,:is(.wd-bulk-pick,.animal-bulk-pick,.collection-bulk-pick,.activity-auto-pick,.challenge-bulk-pick,.contact-bulk-pick){display:flex;align-items:flex-start;gap:7px}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) input[type=checkbox]{flex:none;margin:1px 0}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) input[type=search]{width:100%;margin-top:5px}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) :is(.wd-bulk-count,.animal-bulk-count,.collection-bulk-count,.activity-auto-count,.challenge-bulk-count,.contact-bulk-count){margin:12px 0}
-:is(.wd-bulk-details,.animal-bulk-details,.collection-bulk-details,.activity-auto-details,.challenge-bulk-details,.contact-bulk-details) summary{cursor:pointer;color:#81eee2;padding:6px 0}
-:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) button.secondary{background:#203349;color:#cfe4fa;border:1px solid #425871}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) [hidden]{display:none}
+:is(.wd-bulk-selection,.animal-bulk-selection,.collection-bulk-selection,.activity-auto-selection,.challenge-bulk-selection,.contact-bulk-selection,.gang-bulk-selection):not([hidden]){display:block}
+:is(.wd-bulk-picker-pages,.animal-bulk-picker-pages,.collection-bulk-picker-pages,.activity-auto-picker-pages,.challenge-bulk-picker-pages,.contact-bulk-picker-pages,.gang-bulk-picker-pages){display:flex;justify-content:space-between;align-items:center}
+.wd-bulk-options label,:is(.wd-bulk-pick,.animal-bulk-pick,.collection-bulk-pick,.activity-auto-pick,.challenge-bulk-pick,.contact-bulk-pick,.gang-bulk-pick){display:flex;align-items:flex-start;gap:7px}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) input[type=checkbox]{flex:none;margin:1px 0}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) input[type=search]{width:100%;margin-top:5px}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) :is(.wd-bulk-count,.animal-bulk-count,.collection-bulk-count,.activity-auto-count,.challenge-bulk-count,.contact-bulk-count,.gang-bulk-count){margin:12px 0}
+:is(.wd-bulk-details,.animal-bulk-details,.collection-bulk-details,.activity-auto-details,.challenge-bulk-details,.contact-bulk-details,.gang-bulk-details) summary{cursor:pointer;color:#81eee2;padding:6px 0}
+:is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) button.secondary{background:#203349;color:#cfe4fa;border:1px solid #425871}
 @media(max-width:520px){
- :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) :is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices){max-height:20dvh}
- :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) .wd-bulk-options{gap:5px}
- :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) .wd-bulk-options label{padding:7px}
- :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog) :is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions){position:static;padding-bottom:0}
+ :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) :is(.wd-bulk-choices,.animal-bulk-choices,.collection-bulk-choices,.activity-auto-choices,.challenge-bulk-choices,.contact-bulk-choices,.gang-bulk-choices){max-height:20dvh}
+ :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) .wd-bulk-options{gap:5px}
+ :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) .wd-bulk-options label{padding:7px}
+ :is(.wd-bulk-dialog,.animal-bulk-dialog,.collection-bulk-dialog,.activity-auto-dialog,.challenge-bulk-dialog,.contact-bulk-dialog,.gang-bulk-dialog) :is(.wd-bulk-actions,.animal-bulk-actions,.collection-bulk-actions,.activity-auto-actions,.challenge-bulk-actions,.contact-bulk-actions,.gang-bulk-actions){position:static;padding-bottom:0}
 }
 /* Player stats: distinguish shortcuts from saved-value editors */
 .dossier .stat-shortcut{--tile:#69e5d6;overflow:hidden;background:linear-gradient(115deg,color-mix(in srgb,var(--tile) 11%,#0e1929),#0e1929);border-color:color-mix(in srgb,var(--tile) 25%,#19283a)}
@@ -2155,3 +2155,31 @@ body[data-area=collections] #fieldList .card-filters{display:flex;align-items:ce
 .contact-raul-history[open]::details-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(204px,30%)),1fr));gap:10px;grid-column:1/-1}
 .contact-raul-history label{margin-block:3px}
 
+#fieldList .hideout-jump{grid-template-columns:repeat(auto-fit,minmax(min(223px,100%),1fr));gap:8px}
+#fieldList .hideout-jump button{min-height:64px;border:1px solid #354b5f;padding:8px 10px;align-items:center}
+#fieldList .hideout-jump button:has(.hideout-preview){grid-template-columns:72px minmax(0,1fr);column-gap:10px}
+.hideout-preview{grid-row:1/3;width:72px;height:46px;object-fit:cover;border-radius:5px}
+#fieldList .hideout-jump .cleared small{color:#b4ed9e}
+#fieldList .hideout-jump button:is(:hover,[aria-current]){border-color:#5ae7d7;background:#18394a}
+#fieldList .hideout:focus{outline:2px solid #5ae7d7;outline-offset:-2px}
+#fieldList .gang-summary{margin-bottom:4px}
+#fieldList .gang-summary h3{margin-bottom:8px}
+#fieldList .gang-summary-grid{gap:8px 12px}
+
+#fieldList .gang-bulk-open{color:#061925;background:#63e2d3;font-weight:700}
+#fieldList .gang-bulk-open:hover{background:#99f4e8}
+.gang-bulk-details ul{list-style:none;padding-inline-start:4px}
+.gang-bulk-details li{padding:5px 0;border-bottom:1px solid #263951}
+.hideout-preview.site-map{position:relative;display:grid;place-items:center;overflow:hidden}
+.hideout-preview.site-map img{transform:translate(-12px,-6px)}
+.hideout-preview.site-map:after{font-size:8px}
+@media(max-width:600px){
+ #fieldList .hideout-heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}
+ #fieldList .hideout-heading :is(.item-photo,.site-map){width:min(100%,98px);height:60px}
+ #fieldList .hideout-name{grid-column:span 2;min-width:0;overflow-wrap:anywhere}
+ #fieldList .hideout-heading details,#fieldList .hideout-heading>small{grid-column:1/-1}
+ #fieldList .hideout-heading .hideout-stat input{max-width:100%}
+}
+.gang-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.gang-shortcuts button{flex:1 1 auto}
+@media(min-width:700px){.gang-shortcuts button{flex:0 1 auto}}

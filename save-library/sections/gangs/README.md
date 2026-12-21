@@ -47,3 +47,9 @@ Identify loot by hideout and label. Taken, task progress, Resolved, map disclosu
 - [hideoutwatches__LOCATION_GARMENT.json](../../generated/named/full/hideoutwatches__LOCATION_GARMENT.json)
 - [hideoutwatches__STORY_WATCHES.json](../../generated/named/full/hideoutwatches__STORY_WATCHES.json)
 - [items__WHO_CODE.json](../../generated/named/full/items__WHO_CODE.json)
+
+## Review hideout edits by location
+
+Jump to hideouts using a photo or map thumbnail. Edit hideouts in bulk lets you select the current filter, one gang, all gangs or individual locations. Setting a discovery flag changes Stats only. Taking identified loot updates linked tasks and counters. Clearing an eligible location also changes completion progress. Review the skips and any linked rewards before applying.
+
+The early fixture proposed loot changes at three locations, clearance at five and discovery at 33 when previewed separately. The verified v1.0.2 fixture required no changes. Its 39 standard hideouts have 94 taken slots. The Ultimate Edition Illegal Goods Store contributes one additional cleared record and three taken slots outside the standard list. A pickup flag alone does not establish ownership, respawn or removal of the world object.

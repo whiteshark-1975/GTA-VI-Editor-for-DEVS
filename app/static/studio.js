@@ -3292,6 +3292,7 @@ globalThis.linkHideoutSpot=async(header,name,record)=>{
       map.append(img);
     }
   }
+  header.dispatchEvent(new Event("hideoutmapready",{bubbles:true}));
 };
 globalThis.linkScanSpot=(parent,row)=>{
   const b=button(parent,"Show on map",()=>open("atlas",{scanId:row.scanPath.slice(6)}),"spot-link");

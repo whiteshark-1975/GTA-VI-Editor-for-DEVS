@@ -2862,7 +2862,11 @@ function renderFields() {
     renderHideout(records, bonus);
     if (state.query) $("#fieldTotal").textContent = state.total + " matching records + 1 bonus";
   }
-  if(state.selectedDomain==="gangs")hideoutNavigation(list,showBonus?[...grouped,bonus]:grouped);
+  if(state.selectedDomain==="gangs"){
+    const hideouts=showBonus?[...grouped,bonus]:grouped;
+    if(state.domains.find(domain=>domain.id==="gangs")?.subnav?.some(tab=>!tab.legacy))renderGangBulk(list,hideouts);
+    hideoutNavigation(list,hideouts);
+  }
   const standard = state.fields.filter((field) => !field.values);
   if (state.selectedDomain !== "advanced" && standard.length) {
     renderStandardTable(list, standard);
@@ -3890,9 +3894,30 @@ function hideoutNavigation(list,rows){
     const missing=slots?.filter(s=>s.taken===false)||[];
     const status=row.values.find(v=>v.label==="Actual in save")?.value;
     caption.textContent=slots?.length?saved+"/"+slots.length+" taken":status||"No loot record";
-    if(missing.length)button.title="Still available in this record · "+missing.map(s=>s.name).join(", ");
+    if(missing.length)button.title="Not marked taken · "+missing.map(s=>s.name).join(", ");
+    const photo=card.querySelector(".hideout-heading .item-photo img");
+    if(photo){
+      const thumb=photo.cloneNode(false);
+      thumb.removeAttribute("id");
+      thumb.alt="";
+      thumb.className="hideout-preview";
+      button.append(thumb);
+    }else card.addEventListener("hideoutmapready",()=>{
+      const map=document.createElement("span");
+      map.className="hideout-preview site-map";
+      map.setAttribute("aria-hidden","true");
+      for(const tile of card.querySelectorAll(".site-map img")){
+        const copy=tile.cloneNode(false);
+        copy.onerror=()=>copy.remove();
+        map.append(copy);
+      }
+      button.prepend(map);
+    },{once:true});
+    if(status==="cleared")button.classList.add("cleared");
     button.append(name,caption);
     button.onclick=()=>{
+      nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
+      button.setAttribute("aria-current","location");
       card.tabIndex=-1;
       card.focus({preventScroll:true});
       card.scrollIntoView({block:"start"});
@@ -3909,6 +3934,192 @@ function hideoutNavigation(list,rows){
     nav.prepend(select);
   }
   cards[0].before(nav);
+}
+
+function planGangBulk(rows, operation, pending){
+  const edits=[...pending.values()].map(({item})=>item);
+  return rows.map(row=>{
+    const context=row.gangBulk;
+    const result={name:row.label,gang:row.sectionName};
+    const skip=reason=>({...result,reason});
+    const discovery=operation==="discovery";
+    const clear=operation==="clear";
+    const item=discovery?row.values.find(value=>value.mode==="gang_discovered"):row.master;
+    if(!item?.path||!context)return skip("No verified saved field for this action");
+    const prefix=item.path.slice(0,item.path.lastIndexOf("/"))+"/";
+    if(edits.some(edit=>edit.path?.startsWith(prefix)||item.sourcePath&&edit.path===item.sourcePath))
+      return skip("This hideout already has a pending edit");
+    const stage=(value, description)=>({...result,key:pendingKey(item),description,
+      change:{item:{...item,recordName:row.label,hideoutLoot:!discovery},value,expected:item.expected,description,
+        origin:{area:"gangs",tab:context.tab}}});
+    if(discovery){
+      if(item.value)return skip("Saved discovery flag already set");
+      const mismatch=[item.mapDiscovered,item.operationDiscovered].includes(false);
+      return stage(true,"Saved discovery flag · Off → On"+(mismatch?" · Map or operation flag would differ":""));
+    }
+    if(clear&&item.value)return skip("Already cleared");
+    const loot=row.values.find(value=>Array.isArray(value.loot));
+    if(!loot||item.readOnly)return skip("Needs a discovered, synchronized hideout with verified loot slots");
+    if(clear&&context.clearanceIssue)return skip(context.clearanceIssue);
+    if(clear&&!context.clearanceReady)return skip("Linked clearance or checklist counters unavailable");
+    if(edits.some(edit=>[
+      "/gang/all/itemsFound",`/gang/${context.tab}/itemsFound`,`/gang/${context.tab}/cleared`,
+    ].includes(edit.path)||edit.mode==="gang"&&edit.path?.endsWith("/clear")||
+      !edit.mode&&String(edit.section).toLowerCase()==="0635cbd9"))
+      return skip("Apply the pending gang counter, clearance recount or raw Stats edit first");
+    const unknown=slot=>slot.inferred||slot.name.startsWith("Unidentified loot ");
+    const untaken=loot.loot.filter(slot=>!slot.taken);
+    if(clear&&untaken.some(unknown))return skip("Contains unidentified or inferred untaken loot");
+    const newLoot=untaken.filter(slot=>!unknown(slot));
+    if(!clear&&!newLoot.length)return skip(untaken.length?"Only unidentified or inferred loot remains":"All linked loot already taken");
+    if(newLoot.length&&!context.lootReady)return skip("Linked loot counters unavailable");
+    const after=BigInt(loot.value)+BigInt(newLoot.length);
+    if(after>2147483647n)return skip("Key loot count would exceed the saved range");
+    const taken=loot.loot.map(slot=>slot.taken||!unknown(slot));
+    if(!clear&&item.value&&!taken.every(Boolean))return skip("Would change the saved cleared flag");
+    const details=newLoot.map(slot=>slot.name+" · Taken");
+    if(newLoot.length)details.unshift("Key loot found "+loot.value+" → "+after);
+    if(clear)details.unshift("Mark cleared · Updates gang and checklist progress");
+    if(newLoot.some(slot=>["Watch","Weapon","Vehicle"].includes(slot.kind)))details.push("Review any inventory offers on Apply");
+    if(!clear&&untaken.length!==newLoot.length)details.push("Unidentified loot stays untaken");
+    return stage({master:clear?true:null,taken},details.join(" · "));
+  });
+}
+
+function renderGangBulk(list,current){
+  const add=(parent,tag,text="",className="")=>{
+    const element=document.createElement(tag);
+    element.textContent=text;
+    if(className)element.className=className;
+    parent.append(element);
+    return element;
+  };
+  const title="Edit hideouts in bulk";
+  const open=add(list,"button",title,"secondary gang-bulk-open");
+  const summary=list.querySelector(".gang-summary");
+  if(summary){
+    const shortcuts=add(list,"div","","gang-shortcuts");
+    summary.before(shortcuts);
+    shortcuts.append(open);
+    if(current.length){
+      const jump=add(shortcuts,"button","Jump to hideouts ↓","secondary");
+      jump.type="button";
+      jump.onclick=()=>{
+        const nav=list.querySelector(".hideout-jump");
+        nav?.querySelector("button")?.focus({preventScroll:true});
+        nav?.scrollIntoView({block:"start"});
+      };
+    }
+  }
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const controller=new AbortController();
+    const revision=state.revision;
+    const tab=state.selectedSubnav;
+    const section=state.selectedSection;
+    const gangTabs=state.domains.find(domain=>domain.id==="gangs").subnav;
+    const selected=new Set();
+    const fetched=new Map();
+    const dialog=add(document.body,"dialog","","gang-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    const help=add(dialog,"p","","muted");
+    const controls=add(dialog,"div","","gang-bulk-controls");
+    function select(label, options){
+      const field=add(add(controls,"label",label+" "),"select");
+      for(const [key,name] of options)add(field,"option",name).value=key;
+      return field;
+    }
+    const operation=select("Action",[["loot","Mark identified loot taken"],["clear","Mark eligible hideouts cleared"],
+      ["discovery","Set saved discovery flags"]]);
+    const scope=select("Scope",[["current","Current filter"],["gang","Current gang"],["all","All gangs"],["selected","Pick hideouts"]]);
+    const choices=add(dialog,"div","","gang-bulk-choices");
+    const count=add(dialog,"p","","gang-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","","gang-bulk-details");
+    add(detail,"summary","Review changes and skips");
+    const lines=add(detail,"ul");
+    const actions=add(dialog,"div","","gang-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], generation=0, loading=true;
+    const plan=()=>planGangBulk(rows.filter(row=>scope.value!=="selected"||selected.has(row.master.path)),operation.value,state.pending);
+    function preview(){
+      help.textContent={loot:"Mark identified loot as taken and update linked tasks and counters. Cleared flags stay as saved.",
+        clear:"Clear eligible hideouts, mark their linked loot taken and update checklist progress. Hit history stays as saved.",
+        discovery:"Set the saved Stats flags. Map, operation and aggregate discovery records stay as saved. A mismatch can block linked edits."}[operation.value];
+      if(loading)return;
+      const result=plan();
+      const ready=result.filter(row=>row.change).length;
+      count.textContent=ready+" to change · "+(result.length-ready)+" skipped";
+      stage.disabled=!ready;
+      lines.replaceChildren();
+      if(detail.open)for(const row of result)add(lines,"li",row.name+" — "+(row.reason||row.description),row.reason?"muted":"");
+    }
+    function drawChoices(){
+      for(const row of rows){
+        const label=add(choices,"label","","gang-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=selected.has(row.master.path);
+        add(label,"span",row.label+" · "+row.sectionName);
+        tick.onchange=()=>{
+          if(tick.checked)selected.add(row.master.path);
+          else selected.delete(row.master.path);
+          preview();
+        };
+      }
+    }
+    function read(id){
+      if(!fetched.has(id))fetched.set(id,api(`/api/fields?section=${encodeURIComponent(section)}&domain=gangs&subnav=${encodeURIComponent(id)}&limit=100`,
+        {signal:controller.signal}).then(payload=>{
+        if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total)throw Error("The saved hideouts could not be loaded.");
+        return payload.menu?.[0]?.bonus?[...payload.fields,payload.menu[0].bonus]:payload.fields;
+      }).catch(error=>{fetched.delete(id);throw error;}));
+      return fetched.get(id);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      choices.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading hideouts…";
+      preview();
+      try{
+        const data=scope.value==="current"?current:scope.value==="gang"?await read(tab):
+          (await Promise.all(gangTabs.map(gang=>read(gang.id)))).flat();
+        if(controller.signal.aborted||request!==generation)return;
+        rows=data;
+        loading=false;
+        if(!choices.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    operation.onchange=detail.ontoggle=preview;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".gang-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
 }
 
 function renderHideout(list, row) {
@@ -8212,7 +8423,11 @@ function renderGangLoot(item, panel, action, master) {
     for (const tick of ticks) tick.checked = bulk;
     stage("master");
   });
-  stage();
+  if(pending?.origin?.area==="gangs"){
+    master.checked=bulk??master.checked;
+    count.value=String(BigInt(item.value)+BigInt(ticks.filter(tick=>tick.checked).length-original));
+    state.pending.set(key,{...pending,item:target,input:count});
+  }else stage();
   return {control};
 }
 

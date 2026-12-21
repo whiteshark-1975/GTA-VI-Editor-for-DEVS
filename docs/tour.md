@@ -143,3 +143,11 @@ Use Jump to contact to reach one of ten illustrated cards. Compare Bret’s pers
 ![Contact details and shared counters](contacts-progress.png)
 
 ![Preview the selected targets](contacts-auto.png)
+
+## Review hideout edits by location
+
+Jump to hideouts using a photo or map thumbnail. Edit hideouts in bulk lets you select the current filter, one gang, all gangs or individual locations. Setting a discovery flag changes Stats only. Taking identified loot updates linked tasks and counters. Clearing an eligible location also changes completion progress. Review the skips and any linked rewards before applying.
+
+![Jump to a hideout by photo or map](hideout-navigation.png)
+
+![Review eligible hideouts and skipped locations](gangs-clear.png)

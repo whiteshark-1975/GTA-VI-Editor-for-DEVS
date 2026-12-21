@@ -297,6 +297,11 @@ def verified_clearance_progress(stats, duplicates):
                 for line in checklist.LINES))
 
 
+def counters_ready(stats, duplicates, tab, base):
+    return all(verified_total(stats, duplicates, base, qualifier)
+               for qualifier in (QUAL[tab], gangs.ALL))
+
+
 def header_field(stats, duplicates, root, unique_stats, tab, key, label):
     base = GANG_TOTAL_BASES[key]
     saved = verified_total(stats, duplicates, base, QUAL[tab]) if unique_stats else None
@@ -419,6 +424,7 @@ def page(data, tab):
     if tab == STILT_TAB:
         header["stiltHouse"] = stilt_fields(stats, duplicates, root, unique_stats)
     header["clearanceIssue"] = clearance_issue(report)
+    has_clear_progress = unique_stats and verified_clearance_progress(stats, duplicates)
     rows = []
     for loc in report["locations"]:
         if not visible(loc) or loc["gang"] != tab:
@@ -453,6 +459,11 @@ def page(data, tab):
                    master=master,
                    taskRows=task_table, valueLabel=" ".join(titles + [x["name"] for x in loot]), values=values,
                    slotRecords=slot_records(stats, duplicates, root, unique_stats, loc))
+        row["gangBulk"] = dict(tab=tab, bonus=ident == BONUS, clearanceIssue=header["clearanceIssue"],
+                               clearanceReady=bool(has_clear_progress and counters_ready(
+                                   stats, duplicates, tab, "ganglocationscleared")),
+                               lootReady=bool(unique_stats and counters_ready(
+                                   stats, duplicates, tab, "uniqueitemsfound")))
         if ident in PHOTOS["sites"]:
             row["photo"] = PHOTOS["sites"][ident]
         if ident == BONUS:
