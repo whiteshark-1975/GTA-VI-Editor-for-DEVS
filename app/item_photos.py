@@ -64,6 +64,9 @@ def decorate(domain, tab, rows, photos=None):
     photos = PHOTOS if photos is None else photos
     for row in rows:
         key = photo_key(domain, tab, row)
+        if domain == "cheats" and tab == "spawn-vehicle" and key and key not in photos:
+            # Some spawn names identify standouts rather than base vehicles.
+            key = "standouts/" + slug(row["label"])
         if domain == "weapons" and tab != "variants" and row.get("weaponKey"):
             specific = "weapons/id-" + row["weaponKey"]
             if specific in photos:

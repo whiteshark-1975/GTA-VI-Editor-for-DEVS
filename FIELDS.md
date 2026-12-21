@@ -578,6 +578,8 @@ Review challenge completions and linked counters across eight categories. [Field
 
 ## Cheats
 
+Choose menu cheats across categories and compare unlocks with saved trackers. [Field notes](save-library/sections/challenges/README.md)
+
 ### Player · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/cheats-01.md)
 
 **Record fields** — Actual in save, Tracker complete, Unlocked

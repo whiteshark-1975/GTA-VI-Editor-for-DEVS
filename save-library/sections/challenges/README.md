@@ -46,3 +46,9 @@ Distinguish challenge counters from the underlying records.
 Start with the numbered objectives. Choose Review completions to preview the current filters, a whole category, all eight categories or a selection. The preview shows which counters will increase, which trackers completion clears and which objectives are skipped. Apply changes offers eligible rewards. Use Counters & rewards to edit the saved counts separately.
 
 Across three fixtures, 80 objectives and nine independently editable counters were present. Incomplete tracker controls varied from zero to eleven, including two booleans. A mixed export applied one tracker alongside 77 completions. A separate high-counter check kept existing offsets with Combat 25 → 34 and overall 150 → 228. The early fixture held two completed objectives. The all-category preview listed 78 additions and two skips. The eight category counters and overall count are stored separately from objective flags. The completion checklist uses a 70-credit target while the individual list contains 80 objectives. On the fifth Combat objective we verified Cancel, accepting the Speeder 700 GT reward, exporting the menu flag and byte-exact Undo.
+
+## Choose cheats across all five categories
+
+Choose Unlock cheats in bulk to review the current filter, one category, all 61 menu entries or selected cheats. Already unlocked entries and pending edits are skipped. Tracker results, the shared access switch and additional switches remain separate. Use Show sequences to see the button combinations.
+
+The early fixture held zero enabled flags and no completed trackers. The Chapter 4 copy held four enabled flags and 23 completed trackers, with 19 mismatches. The verified v1.0.2 copy had all 61 enabled and all 61 trackers complete. These fields cannot establish activation in a play session. Of 21 vehicle entries, 19 have matched photos including the exact standout name Brimstone Golfer. The other two use icons.

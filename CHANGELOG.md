@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Choose cheats across all five categories](docs/cheats-bulk.png) · Choose menu cheats across categories and compare unlocks with saved trackers.
+
 - [Review robbery locations across categories](docs/robberies-review.png) · Review multiple location flags or set minimum robbery and visit counts.
 
 - [Review hideout edits by location](docs/hideout-navigation.png) · Select hideouts and review discovery, loot and clearance separately.

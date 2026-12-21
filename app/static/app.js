@@ -2856,6 +2856,7 @@ function renderFields() {
     }
   }
   if(state.selectedDomain==="challenges"&&!grouped.length)renderChallengeBulk(list,[],()=>true);
+  if(state.selectedDomain==="cheats"&&!grouped.length)renderCheatBulk(list,()=>[]);
 
   if (state.selectedDomain === "stats" && state.selectedSubnav === "wanted") {
     renderCounterSection(records, grouped.filter(row=>row.lifetimeCrime), "Lifetime crimes", "lifetimeCrimesOpen");
@@ -2919,6 +2920,141 @@ function renderFields() {
   $(".pagination").hidden = state.total <= state.limit;
   $("#prevPage").disabled = state.offset === 0;
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
+}
+
+function planCheatBulk(rows,pending){
+  const raw=[...pending.values()].filter(edit=>!edit.item.mode).map(edit=>edit.item);
+  const pathParts=path=>path.split("/").map(part=>/^\d+$/.test(part)?part.replace(/^0+(?=\d)/,""):part);
+  const overlaps=(left,right)=>{
+    const a=pathParts(left),b=pathParts(right);
+    return a.slice(0,Math.min(a.length,b.length)).every((part,index)=>part===b[index]);
+  };
+  return rows.map(row=>{
+    const base={name:row.label};
+    const item=row.values.find(value=>value.mode==="cheat");
+    if(!item?.path||item.readOnly||typeof item.value!=="boolean")return {...base,reason:"No verified saved unlock flag"};
+    const key=pendingKey(item);
+    if(pending.has(key))return {...base,reason:"Already has a pending edit"};
+    if(item.value)return {...base,reason:"Already unlocked"};
+    if(raw.some(edit=>String(edit.section).toLowerCase()===item.unlockSection&&edit.path&&
+      [item.sourcePath,item.sourceIdPath].some(path=>path&&overlaps(path,edit.path))))
+      return {...base,reason:"Apply the pending raw unlock record edit first"};
+    const description="Unlock flag · Off → On";
+    return {...base,key,description,change:{item:{...item,recordName:row.label,cheatTab:row.cheatTab},
+      value:true,expected:false,description,origin:{area:"cheats",tab:row.cheatTab}}};
+  });
+}
+
+function renderCheatBulk(container,visibleRows){
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(className)node.className=className;
+    parent.append(node);
+    return node;
+  };
+  const title="Unlock cheats in bulk";
+  const open=add(container,"button",title,"secondary cheat-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const revision=state.revision;
+    const tab=state.selectedSubnav;
+    const section=state.selectedSection;
+    const categories=state.domains.find(domain=>domain.id==="cheats").subnav;
+    const controller=new AbortController();
+    const selected=new Set();
+    const pages=new Map();
+    const dialog=add(document.body,"dialog","","cheat-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    add(dialog,"p","Stage menu unlock flags. Trackers, gameplay stats, and the shared access switch stay as saved.","muted");
+    const controls=add(dialog,"div","","cheat-bulk-controls");
+    const scope=add(add(controls,"label","Scope "),"select");
+    for(const [key,name] of [["current","Current filter"],["category","Current category"],
+      ["all","All menu cheats"],["selected","Pick cheats"]])add(scope,"option",name).value=key;
+    const choices=add(dialog,"div","","cheat-bulk-choices");
+    const count=add(dialog,"p","","cheat-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","","cheat-bulk-details");
+    add(detail,"summary","Review changes and skips");
+    const lines=add(detail,"ul");
+    const actions=add(dialog,"div","","cheat-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], generation=0, loading=true;
+    const plan=()=>planCheatBulk(rows.filter(row=>scope.value!=="selected"||selected.has(row.label)),state.pending);
+    function preview(){
+      if(loading)return;
+      const result=plan();
+      const ready=result.filter(row=>row.change).length;
+      count.textContent=ready+" to unlock · "+(result.length-ready)+" skipped";
+      stage.disabled=!ready;
+      lines.replaceChildren();
+      if(detail.open)for(const row of result)add(lines,"li",row.name+" · "+(row.reason||row.description),row.reason?"muted":"");
+    }
+    function drawChoices(){
+      for(const row of rows){
+        const label=add(choices,"label","","cheat-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=selected.has(row.label);
+        add(label,"span",row.label);
+        tick.onchange=()=>{
+          if(tick.checked)selected.add(row.label);
+          else selected.delete(row.label);
+          preview();
+        };
+      }
+    }
+    function read(id){
+      if(!pages.has(id))pages.set(id,api(`/api/fields?section=${encodeURIComponent(section)}&domain=cheats&subnav=${encodeURIComponent(id)}&limit=100`,
+        {signal:controller.signal}).then(payload=>{
+        if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total)throw Error("The saved cheat flags could not be loaded.");
+        return payload.fields;
+      }).catch(error=>{pages.delete(id);throw error;}));
+      return pages.get(id);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      choices.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading cheat flags…";
+      try{
+        const data=scope.value==="current"?visibleRows():scope.value==="category"?await read(tab):
+          (await Promise.all(categories.map(category=>read(category.id)))).flat();
+        if(controller.signal.aborted||request!==generation)return;
+        rows=data;
+        loading=false;
+        if(!choices.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    detail.ontoggle=preview;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".cheat-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
 }
 
 function hasSavedLocationFlag(row){
@@ -7495,6 +7631,23 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   if(state.selectedDomain==="robberies" && firstColumn==="Location")robberyLocationFilters(list,body,fields,columns);
   if(state.selectedDomain==="cheats" && fields.length && fields.every(f=>f.combo?.length)){
     table.classList.add("cheat-list","adaptive-stats");
+    const symbols={
+      "Inflatable Flamingo":"M14 13Q11 10 14 7Q16 3 12 3Q9 3 9 6L6 8L10 8M14 13Q20 13 21 9Q23 19 13 19H6Q1 19 2 15Q3 12 8 13ZM6 16H16",
+      "Vapid Stanier G2 Taxi":"M3 11 6 6H18L21 11V18H3ZM3 11H21M9 6V3H15V6M5 18V21M19 18V21M6 14H8M16 14H18M11 16H13"
+    };
+    fields.forEach((field,i)=>{
+      const path=symbols[field.label];
+      const cell=body.rows[i]?.querySelector(".record-label");
+      if(!path||!cell||cell.querySelector("img"))return;
+      const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      icon.setAttribute("viewBox","0 0 24 24");
+      icon.setAttribute("aria-label",field.label+" icon");
+      icon.setAttribute("class","spawn-symbol");
+      const stroke=document.createElementNS(icon.namespaceURI,"path");
+      stroke.setAttribute("d",path);
+      icon.append(stroke);
+      cell.prepend(icon);
+    });
     const filters=document.createElement("div");
     filters.className="checklist-tools cheat-picks";
     const flags=fields.map(f=>f.values.find(v=>v.mode==="cheat")?.value);
@@ -7555,6 +7708,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     body.addEventListener("change",refresh);
     filters.addEventListener("click",refresh);
     filters.append(show,lock,restore);
+    renderCheatBulk(filters,()=>fields.filter((_,index)=>!rows[index].hidden));
     refresh();
     list.append(filters);
   }

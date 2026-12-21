@@ -1507,6 +1507,7 @@ def cheat_differences(save):
 
 def cheat_rows(editor,data,tab):
     report=challenges.read_cheats(data)
+    unlocks,_=challenges._unlock_lists(editor._save) if report["cheats"] else ({},{})
     stats=StatFields(editor)
     scores=saved_tracker_scores(editor._save,stats.stats) if report["cheats"] and tab in ("screen-filter","player","combat") else {}
     import menu_counts, range_access
@@ -1522,9 +1523,15 @@ def cheat_rows(editor,data,tab):
     for c in report["cheats"]:
         if c["name"]=="Super Jump" or cheat_group(c)!=tab:
             continue
-        record=attach(row(c["name"],c["condition"],c["unlocked"],**{"Tracker complete":c["trackerDone"]}),
-                      pf.toggle("Unlocked","cheat",c,c["unlocked"]))
-        record.update(combo=c["buttons"],effect=c["effect"])
+        control=pf.toggle("Unlocked","cheat",c,c["unlocked"])
+        section,pos,_=unlocks[int(c["id"],16)]
+        physical=editor._save.ents[section][0]
+        root=f"/{featurelib.CODE}/{featurelib.key(physical)}"
+        control.update(unlockSection=featurelib.hexid(physical),
+                       sourcePath=f"{root}/{challenges.K_UNLOCK_STATES}/$data/{pos}",
+                       sourceIdPath=f"{root}/{challenges.K_UNLOCK_IDS}/$data/{pos}")
+        record=attach(row(c["name"],c["condition"],c["unlocked"],**{"Tracker complete":c["trackerDone"]}),control)
+        record.update(combo=c["buttons"],effect=c["effect"],cheatTab=tab)
         if c["tracker"] in scores:
             record["savedTracker"]=scores[c["tracker"]]
         if (c["id"],c["tracker"])==("d0a22d4c","9a79a2b4"):

@@ -161,3 +161,11 @@ Choose a business category and open Edit robbery locations in bulk. Review one f
 ![Optional creation of mapped locations on mobile](robberies-create.png)
 
 ![Store counters and locations](robberies-summary.png)
+
+## Choose cheats across all five categories
+
+Choose Unlock cheats in bulk to review the current filter, one category, all 61 menu entries or selected cheats. Already unlocked entries and pending edits are skipped. Tracker results, the shared access switch and additional switches remain separate. Use Show sequences to see the button combinations.
+
+![Unlock all preview on mobile](cheats-bulk.png)
+
+![Spawn vehicle photos and icons](cheats-spawn.png)
