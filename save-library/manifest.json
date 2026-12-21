@@ -4032,8 +4032,8 @@
     "sha256": "51e0b49c6a4ef06d0562d4454fce536c2fc7bebe671d9eaa6e99e8685ed6dd9f"
   },
   "sections/stats/category_views.py.txt": {
-    "bytes": 116215,
-    "sha256": "f09a62ac8d0e16c70da977987006fbc53b2389ec145653c7cde10d6fe3a33865"
+    "bytes": 116331,
+    "sha256": "f87d5fdb0ede1b9901eb554e5a27001035629c8c400d765f7481913b0e909998"
   },
   "sections/stats/combat-fields.tsv": {
     "bytes": 107852,
@@ -4116,8 +4116,8 @@
     "sha256": "616838a51854e0027738d39a73ab67ffc753aa64eaca9f59cb3428163525d8da"
   },
   "sections/story/README.md": {
-    "bytes": 5012,
-    "sha256": "df619edc2bf574f57e30eb702608e6857da45f0a250ddbb15312797b7864b275"
+    "bytes": 5830,
+    "sha256": "253fb6b71b4d521f0833194a40eb23119c658f839829d614170849a2041155d6"
   },
   "sections/story/story-order.json": {
     "bytes": 1219,
@@ -4126,6 +4126,10 @@
   "sections/story/story-recap-fields.tsv": {
     "bytes": 61544,
     "sha256": "323ded6dee5bcd9c6ac7e81a4fe3b5d6c354296d7db4219763e331182ccb15b3"
+  },
+  "sections/story/story_events.py.txt": {
+    "bytes": 5171,
+    "sha256": "a2d31a4a7b43732eb0ed7dfa3638821649092db2052c870ae1d2f494b595953c"
   },
   "sections/stunts/base-jumps.tsv": {
     "bytes": 3673,

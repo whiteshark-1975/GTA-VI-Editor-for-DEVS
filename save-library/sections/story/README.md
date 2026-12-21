@@ -75,3 +75,9 @@ Three fixtures each exposed 143 result records and 429 individual editable value
 Open **Story Recap → Story state & events** to check the saved chapter tags, last title, story completion records and script activity. Expand an available event, read what it changes and stage it for Apply. The 1010 x Grotti Collab action marks Lucia’s existing post as read. It does not award the car or garage. No Paws Clause and Raul’s call are experimental and require explicit opt-in. Bad Driver shows status only.
 
 A chapter tag, highest completed chapter tag and recorded mission result are distinct. Commands can represent conditions or timers. Their count cannot establish which mission will start next. No general chapter rewind is established. Use the [capture guide](capture-guide.md) and [15-row worksheet](mission-captures.tsv) to isolate transitions.
+
+## Follow heist progress and compare mission results
+
+Choose **Story Recap → Story state & events → Heist preparation** to see both heists, Hidden Charges tower progress and Monty’s intel. Use the chapter picker to jump to a title in the current filter. Compare opens the changed time, medal code or first changed challenge bit.
+
+A replay time, medal code and challenge mask can exist without a completion entry. Slam Dunk in the Moses baseline and Lawyer Up in Company Cars now appear in their verified chapters 2 and 4. Unknown chapters stay Unassigned. Three fixtures exposed all 429 controls exactly once. Heist evidence comes from one ScriptHeist section. Recorded requirements do not prove that a particular mission can launch. No change to heist flags or story progression is made by viewing this panel.

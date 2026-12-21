@@ -5222,6 +5222,30 @@ function renderStoryEvidence(parent){
   }
   if(data.storyTypes)add(panel,"small","Completion records by type · Type 1 "+data.storyTypes[0]+" · Type 3 "+data.storyTypes[1],"muted");
   add(panel,"p","Flow commands can include timers and conditions. These counts do not identify the next playable mission.","muted");
+  if(data.boards?.length){
+    const heists=add(panel,"details","","heist-progress");
+    add(heists,"summary","Heist preparation · "+data.boards.filter(b=>b.state==="done").length+" of "+data.boards.length+" completed");
+    const grid=add(heists,"div","","heist-boards");
+    const stages={not_started:"Not started",started:"Started",active:"Active",done:"Completed"};
+    for(const board of data.boards){
+      const card=add(grid,"section");
+      add(card,"strong",board.name);
+      add(card,"span",stages[board.state]||"Unknown",board.state==="done"?"good":"muted");
+      const list=add(card,"dl");
+      const item=(title,value)=>{
+        const pair=add(list,"div");
+        add(pair,"dt",title);
+        add(pair,"dd",value);
+      };
+      const saved=value=>value?"Recorded":"Not recorded";
+      for(const step of board.steps){
+        item("Prep "+step.number+(step.required?"":" · Optional"),saved(step.recorded));
+        if(step.number===1 && board.towers!=null)item("Hidden Charges · Towers",board.towers+" / "+board.total);
+      }
+      if(board.intel!=null)item("Monty’s intel",saved(board.intel));
+      item("Finale requirements",board.finale?"Met":"Not all recorded");
+    }
+  }
   const events=add(panel,"div","","story-event-list");
   const statuses={missed:"Missed",unopened:"Unopened",done:"Completed",open:"Open",not_reached:"Not reached",
     no_sign:"No stalled call detected",stuck:"Stalled call detected",armed:"Call ready",unknown:"Unverified"};
@@ -5593,6 +5617,35 @@ function renderStoryRecords(parent,rows){
   };
   const bar=add(parent,"div","story-find");
   const host=add(parent,"div","story-ledger");
+  const nav=add(bar,"div","story-jump");
+  const jump=add(nav,"select","");
+  jump.setAttribute("aria-label","Jump to mission or task");
+  const status=add(nav,"span","muted");
+  status.setAttribute("aria-live","polite");
+  const refreshJump=()=>{
+    jump.replaceChildren(new Option("Jump to mission or task…",""));
+    const counts=new Map();
+    rows.forEach((row,i)=>{
+      if(host.children[i].hidden)return;
+      const saved=row.values.find(v=>v.label==="Actual in save")?.value;
+      const label=saved==="Yes"?"Completed":saved==="No"?"Incomplete":saved||"Unknown";
+      counts.set(label,(counts.get(label)||0)+1);
+      jump.add(new Option(row.label+" · "+label,String(i)));
+    });
+    status.textContent=Array.from(counts,([name,n])=>name+" "+n).join(" · ");
+    jump.disabled=jump.length===1;
+  };
+  jump.onchange=()=>{
+    if(jump.value==="")return;
+    const row=host.children[Number(jump.value)];
+    if(row.hidden)return;
+    if(row.matches("details"))row.open=true;
+    const title=row.querySelector(".story-heading");
+    if(!title.matches("summary"))title.tabIndex=-1;
+    title.focus({preventScroll:true});
+    row.scrollIntoView({block:"start"});
+    jump.value="";
+  };
   const choices=[
     ["All",()=>true],
     ["Editable results",r=>r.values.some(v=>v.path&&!v.readOnly)],
@@ -5609,6 +5662,7 @@ function renderStoryRecords(parent,rows){
     pick.onclick=()=>{
       for(const b of bar.querySelectorAll("[aria-pressed]"))b.setAttribute("aria-pressed",String(b===pick));
       rows.forEach((row,i)=>host.children[i].hidden=!test(row));
+      refreshJump();
     };
   }
   const expand=add(bar,"button","secondary","Expand results");
@@ -5680,7 +5734,7 @@ function renderStoryRecords(parent,rows){
       const line=add(panel,"div","story-result");
       const label=add(line,"div","story-title");
       const recordName=field.label+" · Record "+(index+1);
-      add(label,"strong","",rec.recorded?"Record "+(index+1):"Task");
+      add(label,"strong","",rec.recorded||rec.timeLabel?"Record "+(index+1):"Task");
       add(label,"small","muted",rec.kind?rec.kind[0].toUpperCase()+rec.kind.slice(1):"No completion record");
       const time=rec.timeLabel && times.find(v=>v.label===rec.timeLabel);
       if(time){
@@ -5688,7 +5742,7 @@ function renderStoryRecords(parent,rows){
         if(input){
           input.setAttribute("aria-label",recordName+" · Best time");
           bindPendingInput(input,time);
-          if(state.pending.has(pendingKey(time)))panel.open=true;
+          if(active(time))panel.open=true;
         }
         line.append(control);
       }else add(line,"span","muted","No saved time");
@@ -5745,6 +5799,7 @@ function renderStoryRecords(parent,rows){
       }
     });
   }
+  refreshJump();
 }
 
 // Observed completed Stats values, never medal cutoffs or world map times.

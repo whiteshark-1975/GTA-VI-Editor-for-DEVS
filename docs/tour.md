@@ -347,3 +347,11 @@ Open **Cheats → Player → Additional switches** for Super Jump. Review the li
 ![Super Jump and saved tracker values](jump-guide.png)
 
 ![Mobile sequence guide](jump-mobile.png)
+
+## Follow heist progress and compare mission results
+
+Choose **Story Recap → Story state & events → Heist preparation** to see both heists, Hidden Charges tower progress and Monty’s intel. Use the chapter picker to jump to a title in the current filter. Compare opens the changed time, medal code or first changed challenge bit.
+
+![Bank and airport status on the Company Cars save](heist-boards.png)
+
+![Mobile heist evidence](heist-mobile.png)

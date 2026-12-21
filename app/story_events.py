@@ -1,6 +1,7 @@
 """Saved story evidence and the engine's individually verified event recipes."""
 
 import featurelib as fl
+import heistprep
 import last_mission
 import socialposts as social
 import storyfixes as fixes
@@ -58,7 +59,18 @@ def evidence(save):
         events.append(dict(key=key, name=name, state=state, offered=offer,
                            experimental=key in ("noPawsClause", "raulCall"),
                            restored=event.get("alreadyOn", False) if key == "noPawsClause" else False))
-    return dict(chapter=tags[0] if tags else None, completed=tags[1] if tags else None,
+    report = _read(heistprep.read, save.orig) if unique(heistprep.SEC) else None
+    boards = []
+    if report and not report.get("problem"):
+        for board in report["heists"]:
+            entry = dict(name=board["name"], state=board["state"], finale=board["finaleReady"],
+                         steps=[dict(number=s["n"], required=s["required"], recorded=s["done"])
+                                for s in board["steps"] if s["key"] != "towers"])
+            if board["key"] == "bank":
+                entry.update(towers=report["towers"]["count"], total=report["towers"]["of"],
+                             intel=report["intel"]["have"])
+            boards.append(entry)
+    return dict(boards=boards, chapter=tags[0] if tags else None, completed=tags[1] if tags else None,
                 storyCount=len({owner for owner, kind in records if kind in (1, 3)}) if records is not None else None,
                 storyTypes=[len({owner for owner, kind in records if kind == code}) for code in (1, 3)] if records is not None else None,
                 active=len(flow[2]) if flow else None, finished=len(flow[3]) if flow else None,

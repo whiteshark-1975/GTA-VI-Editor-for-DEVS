@@ -1173,6 +1173,13 @@ def history_changes(editor,left,right,before,after,issues):
         for item in studied_fields.all_fields(view):
             yield dict(label=item["studiedDomain"].title(),values=[item],tab=item["studiedTab"])
 
+    def story_replays(view, raw):
+        for tab in (*category_views.STORY_ORDER, "unassigned"):
+            for record in category_views.story_rows(view, raw, tab):
+                for item in record["values"]:
+                    if item.get("storyResult"):
+                        yield dict(label=item["recordName"], values=[item], tab=tab)
+
     def index(save,raw,reader):
         view=copy.copy(editor)
         view._save=save
@@ -1212,6 +1219,8 @@ def history_changes(editor,left,right,before,after,issues):
                     location.update(area=v["weaponExtraArea"], weaponExtra=True, recordName=v["recordName"])
                 if v.get("consumptionHistory"):
                     location.update(area="stats", consumptionHistory=True, recordName=v["recordName"])
+                if v.get("storyResult"):
+                    location.update(area="story-recap", storyTitle=v["storyTitle"], storyResult=v["storyResult"])
                 if v.get("mode") == favorite_records.MODE:
                     location.update(area="stats", favoriteCategory=v["favoriteCategory"],
                                     favoriteOwner=v["favoriteOwner"], favoriteField=v["favoriteField"],
@@ -1234,6 +1243,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Driving stunts",lambda view,_:driving_records.stunt_rows(view)),
                          ("Weapon-slot cosmetics",lambda view,_:weapon_records.cosmetic_rows(view)),
                          ("Animal history",lambda view,_:animal_history.rows(view, include_references=False)),
+                         ("Story replay results",story_replays),
                          ("Stunt performance",stunt_performance),
                          ("Messages in Bottles",lambda view,_:bottle_records.comparison_rows(view)),
                          ("Contact totals",lambda view,_:category_views.contact_totals(view)),
@@ -1259,6 +1269,9 @@ def history_changes(editor,left,right,before,after,issues):
                     change.update(area="weapons", tab="guns")
                 elif group == "Animal history":
                     change.update(area="animals", tab="other")
+                elif group == "Story replay results" and change["storyResult"] == "bits":
+                    mask = int(change["before"]) ^ int(change["after"])
+                    change["role"] = f"bit-{(mask & -mask).bit_length() - 1}"
                 elif group == "Messages in Bottles":
                     change.update(area="collections", tab=bottle_records.TAB)
                 elif group == "Contact totals":

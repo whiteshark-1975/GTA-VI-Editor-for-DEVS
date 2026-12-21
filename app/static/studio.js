@@ -2210,6 +2210,7 @@ function progressComparison(data,options){
       "Combat":["Open combat record",{area:"stats",tab:"combat",query:entry.label.split(" · ").slice(0,-1).join(" · ")},"combat_stat"],
       "Additional Stats":["Open statistic",{area:entry.area,tab:entry.tab},"additional_stat"],
       "Last mission":["Open last mission",{area:"story-recap",tab:entry.tab||"prologue"},"last_mission"],
+      "Story replay results":["Open replay result",{area:"story-recap",tab:entry.tab},entry.control,entry.role],
       "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
       "Stunt counters":["Open stunt counter",{area:"activities",tab:"stunts",choice:entry.choice},""],
       "Stunt performance":["Open stunt record",{area:"activities",tab:"stunts",choice:entry.choice},"game_stat"],

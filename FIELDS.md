@@ -578,6 +578,8 @@ Review challenge completions and linked counters across eight categories. [Field
 
 ## Story recap
 
+Locate replay results by chapter even without a completion record. Compare opens individual changes. [Field notes](save-library/sections/story/README.md)
+
 A chapter tag, highest completed chapter tag and recorded mission result are distinct. Commands can represent conditions or timers. Their count cannot establish which mission will start next. No general chapter rewind is established. Use the [capture guide](save-library/sections/story/capture-guide.md) and [15-row worksheet](save-library/sections/story/mission-captures.tsv) to isolate transitions.
 
 Review replay results by chapter and return to the correct tab for staged changes. [Field notes](save-library/sections/story/README.md)

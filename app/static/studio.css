@@ -2639,3 +2639,16 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .jump-guide dd{margin:4px 0 0;font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}
 .jump-guide textarea{width:100%;color:inherit;background:#091522}
 @media(max-width:520px){.jump-guide{margin-left:0}}
+.story-jump{display:flex;flex:1 0 100%;min-width:0;gap:8px 14px;align-items:center;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #284253;margin-bottom:3px}
+.story-jump select{flex:1 1 270px;min-width:0;max-width:100%;min-height:36px;text-overflow:ellipsis}
+.story-jump .muted{font-size:12px;font-variant-numeric:tabular-nums}
+.story-ledger .story-item{scroll-margin-block-start:48px}
+.story-heading:focus{outline:2px solid #52dfd0;outline-offset:-2px;border-radius:8px}
+.heist-progress{margin-block:12px}
+.heist-boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px;margin-top:8px}
+.heist-boards section{padding:12px;border:1px solid #274159;border-radius:8px;background:#0b1521}
+.heist-boards section>span{display:block;font-size:13px;margin:4px 0 10px}
+.heist-boards dl{margin:0;font-size:13px}
+.heist-boards dl>div{display:flex;gap:12px;justify-content:space-between;padding:7px 0;border-top:1px solid #23364a}
+.heist-boards dd{text-align:right;margin:0;font-weight:600}
+.heist-boards dt{color:#bed0e5}

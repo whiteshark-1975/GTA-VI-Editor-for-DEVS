@@ -1972,6 +1972,13 @@ def story_rows(editor, data, tab):
     titles = tasks._titles()
     side = sidemissions.read(data)["tasks"]
     side_ids = {int(task["id"], 16) for task in side}
+    result_only = set()
+    if unique_sections:
+        medal_base = featurelib.h("highestmedal")
+        result_only = {owner for base, qualifier, owner in fields.stats.where
+                       if base == medal_base and qualifier == 0 and owner not in completed
+                       and owner not in side_ids and owner not in sidemissions.SMD.TASKS
+                       and _story_owner(owner, completed, repeated, fields, stats_duplicates)}
     result = []
     if tab == "unassigned":
         for n, (key, kind) in enumerate(completed.items(), 1):
@@ -1979,29 +1986,27 @@ def story_rows(editor, data, tab):
                 continue
             result.append(mission(row(clean(titles.get(key), f"Unnamed completion {n}"),
                               tasks.TYPES.get(kind, "Unknown").title() + " · chapter unknown", True), [key]))
-        if unique_sections:
-            medal_base = featurelib.h("highestmedal")
-            unmatched = sorted(owner for base, qual, owner in fields.stats.where
-                               if base == medal_base and qual == 0 and owner not in completed and owner not in side_ids
-                               and owner not in sidemissions.SMD.TASKS
-                               and _story_owner(owner, completed, repeated, fields, stats_duplicates))
-            for n, owner in enumerate(unmatched, 1):
-                result.append(mission(row(clean(titles.get(owner), f"Unnamed task {n}"),
-                                          "Saved results · chapter unknown", "No completion record"), [owner]))
+        for n, owner in enumerate(sorted(result_only - STORY_CHAPTER.keys()), 1):
+            result.append(mission(row(clean(titles.get(owner), f"Unnamed task {n}"),
+                                      "Saved results · chapter unknown", "No completion record"), [owner]))
         return result
-    counts = Counter()
+    story = defaultdict(list)
     for ident in STORY_ORDER.get(tab, []):
         key = int(ident, 16)
-        if completed.get(key) in (1, 3):
-            counts[titles[key]] += 1
-    for title, count in counts.items():
-        owners = [int(i, 16) for i in STORY_ORDER[tab] if titles.get(int(i, 16)) == title and completed.get(int(i, 16)) in (1, 3)]
-        result.append(mission(row(title, "Story mission", True, **{"Completion records": count}), owners))
+        if completed.get(key) in (1, 3) or key in result_only:
+            story[titles[key]].append(key)
+    for title, owners in story.items():
+        count = sum(owner in completed for owner in owners)
+        if count:
+            record = row(title, "Story mission", True, **{"Completion records": count})
+        else:
+            record = row(title, "Saved results", "No completion record")
+        result.append(mission(record, owners))
     if tab == "prologue":
         return result
     chapter = int(tab.split("-")[-1])
     for block in storyblock.read(data)["missions"]:
-        if block["chapter"] == chapter and block["title"] not in counts:
+        if block["chapter"] == chapter and block["title"] not in story:
             if any(task["title"] == block["title"] for task in side):
                 continue
             result.append(row(block["title"], "Story mission", block["done"]))
