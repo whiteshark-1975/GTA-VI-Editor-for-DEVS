@@ -2313,3 +2313,48 @@ body[data-area=collections] #fieldList .card-filters{display:flex;align-items:ce
  #studio.atlas .route-tools small{width:100%;line-height:1.3;font-size:12px}
  #studio.atlas .atlas-frame{margin-top:7px}
 }
+/* Save health: actionable findings first, with review and status kept distinct. */
+#studio.health .health-controls{
+ display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;
+ position:sticky;top:-16px;z-index:3;background:#0b1522;border-bottom:1px solid var(--border)
+}
+#studio.health .health-controls button{border-radius:8px;padding:7px 12px;font-size:13px;min-height:36px}
+#studio.health .health-controls [aria-pressed=true]{color:#87fff0;background:#12343b;border-color:#50cdca}
+#studio.health .health-counts{font-variant-numeric:tabular-nums;line-height:1.45}
+#studio.health .health-grid{grid-template-columns:repeat(auto-fit,minmax(min(314px,100%),1fr));align-items:stretch}
+#studio.health .health-grid>.s-card{min-width:0;padding:14px;scroll-margin-block-start:90px}
+#studio.health .health-grid>.s-card h3{line-height:1.35;letter-spacing:-.012em}
+#studio.health .health-grid>.s-card p{font-size:14px;line-height:1.45;margin:6px 0 12px}
+#studio.health .health-grid>.s-card button{max-width:100%;white-space:normal;min-height:36px;font-size:13px;margin:2px 4px 2px 0;padding:7px 10px}
+#studio.health .health-grid .health-suggestion{border-color:#705337;border-left:3px solid #ffc06d;background:linear-gradient(115deg,#28252a,#111d2c 80%)}
+#studio.health .health-grid .health-review-only{border-left:3px solid #d5abfc}
+#studio.health .health-grid .health-fix-preview{background:#0b1522;border:1px solid #334455;border-radius:8px;padding:10px;font-size:13px;line-height:1.5;margin:10px 0}
+#studio.health .health-grid .health-stage:not(:disabled){background:#6be5d6;color:#082023;border-color:#6be5d6}
+#studio.health .health-grid .health-stage:not(:disabled):hover{background:#9df6e8}
+#studio.health .health-stage-status{display:block;color:#a6e7dc;font-size:13px;line-height:1.45}
+#studio.health .health-stage-status:empty{display:none}
+@media(max-width:760px){
+ #studio.health>header{padding:9px 12px}
+ #studio.health #toolTitle{font-size:20px}
+ #studio.health .health-controls{top:-10px;gap:4px;padding-block:6px}
+ #studio.health .health-controls button{padding-inline:7px;font-size:12px}
+ #studio.health .health-grid>.s-card{padding:11px;scroll-margin-block-start:120px}
+}
+#studio.health .health-group>h2{font-size:17px;margin:14px 0 0;color:#cadbee}
+#studio.health .health-group-fix>h2{color:#ffd096}
+#studio.health .health-vehicle-links{list-style:none;padding:0;margin:6px 0}
+#studio.health .health-vehicle-links button{width:100%;text-align:left}
+#studio.health .health-counts{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#studio.health .health-fix-preview ul{margin:8px 0 0;padding-inline-start:18px}
+#studio.health .health-group[data-count="0"]{padding-bottom:3px}
+#studio.health .health-controls:has([aria-pressed=true]:first-child)~.health-group[data-count="0"]{display:none}
+@media(max-width:600px){
+ #studio.health .health-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studio.health .health-controls button{padding-inline:3px}
+ #studio.health .health-grid>.s-card{scroll-margin-block-start:100px}
+}
+#studio.health .health-grid>.health-suggestion{display:grid;grid-template-columns:1.13fr 1fr;gap:6px;align-content:start}
+#studio.health .health-grid>.health-suggestion>:not(button){grid-column:1/-1;margin-block:0}
+#studio.health .health-grid>.health-suggestion>button{margin:0;line-height:1.25}
+#studio.health .health-grid>.health-suggestion>.health-fix-preview{margin:4px 0}
+#studio.health .health-grid .health-stage-status:not([hidden]){color:#8ee7d9}

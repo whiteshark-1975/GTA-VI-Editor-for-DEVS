@@ -1361,10 +1361,10 @@ globalThis.outfitIO=(who,s,stage,source)=>{
 function health(data){
   const seq=generation, snapshot=state.snapshot, session=state.session;
   let variants, lookup=0;
-  async function checkOwners(){
+  async function checkOwners(message="The save changed. Reload before checking ownership."){
     const {editor}=await api("/api/status?brief=1");
-    if(editor?.snapshot!==snapshot || state.snapshot!==snapshot || state.session!==session)
-      throw Error("The save changed. Reload before checking ownership.");
+    if(editor?.snapshot!==snapshot || editor.session!==session || state.snapshot!==snapshot || state.session!==session)
+      throw Error(message);
   }
   async function loadOwners(){
     const records=await api("/api/fields?section=d3f59a5e&domain=weapons&subnav=variants&limit=500");
@@ -1458,26 +1458,116 @@ function health(data){
       }
     };
   }
-  const checks=data.filter(x=>x.status==="check").length;
-  node(body,"strong",checks?checks+" checks need attention":"No warnings in the checks below");
-  node(body,"p","These checks cover saved links and unlocks. Equipability and shop visibility still need in-game testing.");
-  const grid=node(body,"div","","s-grid");
-  for(const x of data){
-    const c=node(grid,"article","","s-card "+x.status);
-    if(x.repair){
-      details(c,"Repair preview",x.preview);
-      button(c,"Stage inventory repair",()=>stageTool("repair",x.repair,"Inventory repair · "+x.repair));
-    }
-    node(c,"h3",x.title);node(c,"p",x.detail);
-    if(x.area==="activities" && x.tab==="racing-challenges" && ["Coal Roll","Red Headlights"].includes(x.title)){
-      button(c,"Review "+x.title,()=>{
-        jump({...x,query:x.title});
-        state.reviewTarget={session,request:fieldRequest,reward:x.title};
-      });
-    }else button(c,x.status==="check"?"Review record":"Open "+x.area,()=>jump(x));
-    if(x.area==="weapons" && x.tab==="variants" && /^(Lucia|Jason) · Variants$/.test(x.title))
-      ownerList(c,x.title.split(" ")[0]);
+  const options=[
+    ["fix","Fix available",x=>!!(x.repair||x.rewardFix)],
+    ["review","Review only",x=>x.status==="check"&&!(x.repair||x.rewardFix)],
+    ["info","Information",x=>x.status!=="check"&&!(x.repair||x.rewardFix)]
+  ];
+  const controls=node(body,"div","","health-controls");
+  const counts=node(body,"p","","health-counts");
+  counts.setAttribute("role","status");
+  node(body,"p","Save health checks saved links and unlocks. Equipability and shop visibility need in-game testing.");
+  const sections=new Map();
+  const tabs=new Map();
+  const stageButtons=[];
+  function inventoryChanges(preview){
+    return [["rows",["Remove one exact duplicate inventory row","Remove {} exact duplicate inventory rows"]],
+      ["items",["Remove one repeated item-list entry","Remove {} repeated item-list entries"]],
+      ["orphans",["Remove one item row whose container is absent","Remove {} item rows whose containers are absent"]],
+      ["reparented",["Reconnect one item row to its verified container","Reconnect {} item rows to their verified containers"]]]
+      .filter(([key])=>preview?.[key]>0)
+      .map(([key,[single,multiple]])=>preview[key]===1?single:multiple.replace("{}",String(preview[key])));
   }
+  function repairAction(card,finding){
+    const reward=finding.rewardFix;
+    const path=reward?"health-reward/"+reward.mode:"repair/"+finding.repair;
+    const name=reward?reward.label:finding.repair.charAt(0).toUpperCase()+finding.repair.slice(1);
+    const item={mode:"studio",section:"studio",path,label:reward?"Unlock "+name:"Repair "+name+"’s inventory",expected:state.revision};
+    const key=pendingKey(item);
+    const changes=reward?["Unlock "+name+" in the saved reward list","Keep medals and race statistics as saved"]:inventoryChanges(finding.preview);
+    const preview=node(card,"details","","health-fix-preview");
+    node(preview,"summary",reward?"Review unlock changes":"Review inventory changes");
+    const list=node(preview,"ul");
+    for(const text of changes)node(list,"li",text);
+    const note=node(card,"p","","health-stage-status");
+    note.setAttribute("role","status");
+    const stage=button(card,reward?"Stage unlock · "+name:"Stage inventory repair · "+name,async()=>{
+      if(stage.disabled)return;
+      stage.disabled=true;
+      try{
+        await checkOwners("The save changed. Open Save health again before staging a fix.");
+        if(seq!==generation || !dialog.open || !card.isConnected)return;
+        if(reason())return;
+        state.pending.set(key,{item,value:reward?reward.mode:finding.repair,description:changes.join(" · ")});
+        refreshApplyButton();
+      }finally{
+        update();
+      }
+    },"secondary health-stage");
+    function reason(){
+      if(state.pending.has(key))return "Staged · Review changes and use Apply.";
+      if(reward){
+        if(state.pending.has(pendingKey(reward)))return "An edit to this reward is already pending.";
+        if([...state.pending.values()].some(draft=>draft.item.mode==="race_medal" &&
+          (!draft.item.rewardGroup||draft.item.rewardGroup===reward.mode) && String(draft.value)!=="4"))
+          return "Pending medal edits would remove a required gold.";
+      }else if([...state.pending.values()].some(draft=>draft.item.mode==="studio" &&
+        draft.item.path==="repair"&&draft.value===finding.repair)){
+        return "An inventory repair for this character is already pending.";
+      }
+      return "";
+    }
+    function update(){
+      const message=reason();
+      note.textContent=message;
+      note.hidden=!message;
+      stage.disabled=!!message||state.applying||state.historyBusy;
+    }
+    stageButtons.push(update);
+    update();
+  }
+  function show(key){
+    for(const [id,panel] of sections)panel.hidden=!!key&&id!==key;
+    for(const [id,tab] of tabs)tab.setAttribute("aria-pressed",String(id===key));
+    for(const update of stageButtons)update();
+    counts.textContent=key?options.find(([id])=>id===key)[1]+" · "+sections.get(key).dataset.count:
+      options.map(([id,label])=>sections.get(id).dataset.count+" "+label.toLowerCase()).join(" · ");
+  }
+  tabs.set("",button(controls,"All · "+data.length,()=>show("")));
+  for(const [key,label,test] of options){
+    const items=data.filter(test);
+    tabs.set(key,button(controls,label+" · "+items.length,()=>show(key)));
+    const section=node(body,"section","","health-group health-group-"+key);
+    section.dataset.count=String(items.length);
+    sections.set(key,section);
+    node(section,"h2",label);
+    if(!items.length){node(section,"p","No findings in this group.","muted");continue;}
+    const grid=node(section,"div","","s-grid health-grid");
+    for(const x of items){
+      const c=node(grid,"article","","s-card "+x.status+(key==="fix"?" health-suggestion":key==="review"?" health-review-only":""));
+      node(c,"h3",x.title);node(c,"p",x.detail);
+      if(key==="fix")repairAction(c,x);
+      if(x.area==="activities" && x.tab==="racing-challenges" && ["Coal Roll","Red Headlights"].includes(x.title)){
+        button(c,"Review "+x.title,()=>{
+          jump({...x,query:x.title});
+          state.reviewTarget={session,request:fieldRequest,reward:x.title};
+        });
+      }else if(!x.unlinkedVehicles)button(c,x.status==="check"?"Review record":"Open "+x.area,()=>jump(x));
+      if(x.unlinkedVehicles){
+        const links=node(c,"ul","","health-vehicle-links");
+        for(const vehicle of x.unlinkedVehicles){
+          const entry=node(links,"li");
+          button(entry,"Review "+[vehicle.label,vehicle.plate].filter(Boolean).join(" · "),async()=>{
+            await checkOwners("The save changed. Open Save health again before reviewing the vehicle.");
+            if(seq===generation&&dialog.open&&entry.isConnected)jump({area:"garage",garageGuid:vehicle.guid});
+          });
+        }
+      }
+      if(x.area==="weapons" && x.tab==="variants" && /^(Lucia|Jason) · Variants$/.test(x.title))
+        ownerList(c,x.title.split(" ")[0]);
+    }
+  }
+  show("");
 }
 function browse(data,tool,openResult=jump){
   const stock=tool==="inventory";

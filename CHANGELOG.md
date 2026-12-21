@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Save health](docs/repairs.png) · Save health separates proposed repairs from records needing inspection. Stage individual earned race unlocks or per-character inventory repairs before Apply.
+
 - [Map routes](docs/hunt.png) · Keep an ordered route per original save and take a checklist into the game.
 
 - Distinguish same-name saves and jump to a record. See [mobile layout](docs/save-identity.png).

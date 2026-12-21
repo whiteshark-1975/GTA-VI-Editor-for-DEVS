@@ -8,6 +8,10 @@ These are the field labels returned for the [999% release](https://github.com/wh
 
 Open **Combat** to inspect deaths by cause alongside the overall count. In **Travel**, a taxi ride and a taxi purchase have separate counters. In **Consumption history**, a character edit can update a matching total when both character values already add up to it. An explicit total takes precedence. [See the field guide](save-library/sections/stats/field-guide.md).
 
+## Save health
+
+A race reward suggestion requires all 13 known result rows, the group’s full gold count (6 for Coal Roll or 7 for Red Headlights), one reward section and a locked state of 13. Apply rechecks the reward against both original and staged results. An inventory repair targets one character and compares the proposed structural changes again before applying. An unlinked garage record is a review finding. Missing weapon ownership, ammunition and sold cards alone do not prove damage.
+
 ## Stats
 
 [Deaths by cause](docs/death-history.png) combines 14 rows and 36 editable values. The same saved counters appear in several views.

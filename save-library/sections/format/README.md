@@ -60,3 +60,7 @@ Work on a copy. Check expected values, rebuild, parse and compare unrelated fiel
 - [savedit__STUNT_RECORD.json](../../generated/named/full/savedit__STUNT_RECORD.json)
 - [savedit__STUNT_RUN_BASES.json](../../generated/named/full/savedit__STUNT_RUN_BASES.json)
 - [world__K.json](../../generated/named/full/world__K.json)
+
+## Review and stage individual save repairs
+
+A race reward suggestion requires all 13 known result rows, the group’s full gold count (6 for Coal Roll or 7 for Red Headlights), one reward section and a locked state of 13. Apply rechecks the reward against both original and staged results. An inventory repair targets one character and compares the proposed structural changes again before applying. An unlinked garage record is a review finding. Missing weapon ownership, ammunition and sold cards alone do not prove damage.

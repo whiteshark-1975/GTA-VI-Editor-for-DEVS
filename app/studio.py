@@ -1152,6 +1152,7 @@ def batch(editor, body, verify, preview=False):
                 adjusted,summary=preset_medals.apply(stage.working_path.read_bytes(),medals)
                 stage._commit(adjusted,"0635cbd9","/medals","Activity medals",None,summary)
         time_changes=[]
+        health_rewards=[]
         fittings=[c for c in changes if c.get("mode")=="gun_setup"]
         robbery_bulk=[c for c in changes if c.get("mode")=="robbery" and c.get("robberyBulk") is True]
         story_bulk=[c for c in changes if c.get("mode")=="game_stat" and c.get("storyBulk") is True]
@@ -1234,10 +1235,22 @@ def batch(editor, body, verify, preview=False):
                 elif path=='fog' and value=='known':
                     built,log=fog.apply(data,value)
                     if fog.read(built)['missing']: raise EditorError('write_failed')
-                elif path=='repair' and value in ('lucia','jason'):
+                elif path.startswith("health-reward/"):
+                    if type(value) is not str or value not in progress_fields.RACE_REWARDS or path != "health-reward/"+value or value in health_rewards:
+                        raise EditorError("bad_request","Choose one verified race reward at a time.")
+                    health_rewards.append(value)
+                    continue
+                elif value in ('lucia','jason') and path in ("repair", "repair/"+value):
+                    if path != "repair":
+                        before_repair=next(c for c in invrepair.read(original)["characters"] if c["key"]==value)
+                        now=next(c for c in invrepair.read(data)["characters"] if c["key"]==value)
+                        if before_repair["state"]!="repairable" or now!=before_repair:
+                            raise EditorError("stale_field","The inventory repair changed. Review Save health again.")
                     built,log=invrepair.apply(data,{'characters':[value]})
                     if not any(x['key']==value and x['state']=='ok' for x in invrepair.read(built)['characters']):
                         raise EditorError('write_failed')
+                    stage._commit(built,'studio',path,"Inventory repair · "+value.title(),None,log)
+                    continue
                 else: raise EditorError('bad_request')
                 stage._commit(built,'studio',path,path,None,log)
                 continue
@@ -1249,6 +1262,14 @@ def batch(editor, body, verify, preview=False):
             stage.update(change['section'],change['path'],change['value'],expected,mode)
         robbery_fields.stage_location_bulk(stage,robbery_bulk,EditorError)
         category_views.stage_story_results(stage,story_bulk,EditorError)
+        if health_rewards:
+            original_rewards=health_race_rewards(editor)
+            current_rewards=health_race_rewards(stage)
+            for mode in health_rewards:
+                grant=current_rewards.get(mode)
+                if not grant or grant!=original_rewards.get(mode):
+                    raise EditorError("stale_field","The saved gold results or reward changed. Review Save health again.")
+                stage.update(grant["section"],grant["path"],grant["value"],grant["expected"],mode)
         if kits:
             apply_kit_flags(stage,kits)
         if base_grants:
@@ -1559,6 +1580,22 @@ def fields(e,area,tab=''):
     return e.fields(section,limit=500,domain=area,subnav=tab)
 
 
+def health_race_rewards(e, page=None):
+    """Offer one existing unlock only when all 13 known result rows were read."""
+    page=fields(e,"activities","racing-challenges") if page is None else page
+    rows=page["fields"]
+    if len(rows)!=13:
+        return {}
+    counts=category_views.race_medal_counts(rows)
+    rewards={}
+    for mode,(key,section,name,group,needed,_) in progress_fields.RACE_REWARDS.items():
+        if (counts.get(mode)==needed and progress_fields.reward_state(e._save,mode)==13
+                and sum(entry[0]==int(section,16) for entry in e._save.ents)==1):
+            rewards[mode]=dict(section=section,path=f"/{mode}/{key:08x}",mode=mode,label=name,
+                               value=progress_fields.REWARD_TARGET[mode],expected=13,group=group,gold=needed)
+    return rewards
+
+
 def health(e):
     data=e.working_path.read_bytes()
     checks=[]
@@ -1580,14 +1617,23 @@ def health(e):
         ordinary=[x['label'] for x in c.get('missing',[]) if not x['special'] and not x['nonLethal']]
         add(c['name']+' · Ammunition','Absent ordinary types: '+', '.join(ordinary) if ordinary else
             c.get('problem') or 'No ordinary types missing','weapons','info','guns')
-    for r in fields(e,'activities','racing-challenges')['menu']:
+    races=fields(e,'activities','racing-challenges')
+    rewards=health_race_rewards(e,races)
+    for r in races['menu']:
         medals,status=[v['value'] for v in r['values'][:2]]
         add(r['label'],medals+' gold · '+status,'activities',
-            'ok' if status=='Unlocked' else 'check' if ' / ' in medals and len(set(medals.split(' / ')))==1 else 'info','racing-challenges')
+            'ok' if status=='Unlocked' else 'check' if status=='Unverified' or medals=='Unknown' or
+            ' / ' in medals and len(set(medals.split(' / ')))==1 else 'info','racing-challenges')
+        control=next((v for v in r["values"] if v.get("mode") in rewards),None)
+        if control:
+            checks[-1]["rewardFix"]=rewards[control["mode"]]
     garage=fields(e,'garage')['fields'][0]
-    issues=[x['name'] for x in garage['cars'] if not x['linked']]
-    add('Garage registration',f"{len(garage['cars'])} vehicles · "+('Check '+', '.join(issues) if issues else 'All records linked'),
+    issues=[dict(label=x.get("variant") or x["name"],plate=x.get("plate"),guid=x["guid"])
+            for x in garage["cars"] if not x["linked"]]
+    add('Garage registration',f"{len(garage['cars'])} vehicles · "+(f'{len(issues)} unlinked' if issues else 'All records linked'),
         'garage','check' if issues else 'ok')
+    if issues:
+        checks[-1]["unlinkedVehicles"]=issues
     cards=[c for r in fields(e,'collections','collectible-cards')['fields'] for c in r['detailRows']]
     for role in ('found','sold'):
         values=[next((v["value"] for v in c["values"] if v.get("role")==role),None) for c in cards]
