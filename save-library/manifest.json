@@ -36,8 +36,8 @@
     "sha256": "8199aab8d270a1cb75cda0bc8cb90775367ac14cda83243bfd2b1c0f82e3487c"
   },
   "11-collectible-cards.md": {
-    "bytes": 21548,
-    "sha256": "80e41a465d2c5f5d5eb1fc163087e21c647231456c5e259e4178f847176efcea"
+    "bytes": 22057,
+    "sha256": "0aac91c53c773e847b182f22a13f472c4d6ec43e56de4de55ed18b36bd420dce"
   },
   "12-animals.md": {
     "bytes": 13820,
@@ -748,12 +748,12 @@
     "sha256": "86af1b785a0396b0bd97d3ab87f584cd1a298fe4ef8f8bd5e7a2931d9480700c"
   },
   "generated/card-guid-pairings.tsv": {
-    "bytes": 109064,
-    "sha256": "4547d3232fee529e440d627a71e3e4bccf4c2b39126442abb8f46f4ce1dea571"
+    "bytes": 113427,
+    "sha256": "e211609c1a6346d76105cc094c122fe384466f36816356b2db51ad66b1f14464"
   },
   "generated/card-world.tsv": {
-    "bytes": 99948,
-    "sha256": "df31ac8a2e29ec5c4dc87edec65aac6a3b3f163c80d71a1cf106f86af321de84"
+    "bytes": 102983,
+    "sha256": "1a0fbfe6f8878b59e4f1849eb80633792764f3eee4e2839ca502023ccece227d"
   },
   "generated/carddata-catalog.json": {
     "bytes": 778,
@@ -3585,11 +3585,11 @@
   },
   "sections/cards/README.md": {
     "bytes": 1422,
-    "sha256": "7d96cac950c96b3c4e24a4acf899b43011cf668eec1b1a674ebaf7ca7f220b1f"
+    "sha256": "e103a5c5b260e47f3ae570abb0df1584c0332c430bed380e5628a1f3e23229dd"
   },
   "sections/cards/world-pickups.md": {
-    "bytes": 6362,
-    "sha256": "0b5ad684a9dc49cc9c9bf18d5211abae0a0a32626f916d24dfa1f4a5b056bceb"
+    "bytes": 6550,
+    "sha256": "1a3cf37136c35150256407a156f7a2c18856430a3729c64b98805d54c192694c"
   },
   "sections/challenges/challenge_counters.py.txt": {
     "bytes": 12163,

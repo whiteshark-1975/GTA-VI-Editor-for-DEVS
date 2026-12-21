@@ -4,7 +4,7 @@
 
 Read discovery, found, sold and each inventory separately.
 
-[World pickup research](../../11-collectible-cards.md#world-pickup-research-through-run-22) · Distinguish inventory changes from cleared locations.
+[World pickup research](../../11-collectible-cards.md#world-pickup-research-through-run-23) · Distinguish inventory changes from cleared locations.
 
 [Matched GUIDs and cards](../../generated/card-guid-pairings.tsv)
 
@@ -38,4 +38,4 @@ Read discovery, found, sold and each inventory separately.
 
 ## World pickups
 
-[Pickup evidence and cleanup tests](world-pickups.md) cover the shared Run 22 pool, earlier saves and separate safe, chest and card checks.
+[Pickup evidence and cleanup tests](world-pickups.md) cover the shared Run 23 pool, earlier saves and separate safe, chest and card checks.

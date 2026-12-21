@@ -4,6 +4,10 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
+## Unreleased
+
+- Run 23 adds 12 card locations to the atlas and developer table, bringing the pool to 324 associations. Captain Krueks (Maroon) and Leroy Rook (Silver) remain in cleanup.
+
 ## [Developer Preview 10](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10) · 2026-12-21
 
 [Illustrated tour](docs/tour.md) · [Weapon variants](docs/windows-variants.png) · [Heist progress](docs/windows-boards.png)

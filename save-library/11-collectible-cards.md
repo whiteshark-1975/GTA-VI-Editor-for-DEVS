@@ -1,12 +1,16 @@
 # 11 — Collectible cards (480 / 18 sets)
 
-[Developer TSV with 312 matched world GUIDs](generated/card-guid-pairings.tsv) covers 311 matches from Runs 1–22 and one separate Gold Badge test. Filter out `batch_route_order` in MatchMethod to exclude the 15 order-dependent matches. Keep the 64-bit IDs as hexadecimal text.
+[Developer TSV with 324 matched world GUIDs](generated/card-guid-pairings.tsv) covers 323 matches from Runs 1–23 and one separate Gold Badge test. Filter out `batch_route_order` in MatchMethod to exclude the 15 order-dependent matches. Keep the 64-bit IDs as hexadecimal text.
 
-## World pickup research through Run 22
+## World pickup research through Run 23
 
-The [shared world table](generated/card-world.tsv) contains 436 observed world records. Of these, 312 have both collectible and inventory IDs and 124 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+The [shared world table](generated/card-world.tsv) contains 448 observed world records. Of these, 324 have both collectible and inventory IDs and 124 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
 
-Run 23 is next. Runs 23–24 cover 29 planned stops. Run 25 splits misses and earlier-save checks into booklets of up to 15 and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
+### Run 23 · Central Leonida
+
+Jason gained 13 cards, bringing the contributor’s total from 103 to 116. Stops 3–14 produced 12 new matching world records within 4.2–12.5 metres of their pins. Retry Captain Krueks (Maroon) at the Corsair Key rest stop. Neither save showed a pickup there. Leroy Rook (Silver) entered inventory without a matching card or safe record within 50 metres. Revisit Apollo Aggregates on an earlier save and record the safe and pickup separately if possible. No safe interaction was inferred.
+
+Run 24 is next with 15 planned stops. Run 25 splits misses and earlier-save checks into booklets of up to 15 and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
 
 The goal is to suppress verified physical pickups using linked GuidData, ClearData and ExpirationData records. Rebuild references against the destination save. Check the physical pickup and map marker independently after reload, then check for respawn. The controlled Gold Badge result below does not establish that all cards or containers behave alike. Inventory edits alone leave world records unchanged.
 

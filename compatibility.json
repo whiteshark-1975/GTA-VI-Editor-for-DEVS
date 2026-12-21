@@ -16,5 +16,23 @@
     },
     "bundled_library_manifest_sha256": "ae8a7432559075993a2cccd38ea4d2da5f6a27b35d75b0d7c15dd867273f7700",
     "joined_lookup_sha256": "15fceb281e1714ad1b0e0f48866239fb4545ceb549907f34738b9bc1c2d2279e"
+  },
+  "dev-preview-11": {
+    "status": "unreleased",
+    "engine": "e1f0ca41f154f00d6a1c93226c72dcc6c43cc7fd",
+    "research_inputs": {
+      "dataset": {
+        "version": "1.0.0",
+        "commit": "c36f04fa0f7b6044b931cf950e0d5fa5b607ce23",
+        "manifest_sha256": "47fa6f335aeb697d04528238a1259ea0dcc358a871342d8fddbe16875ae1a0c1"
+      },
+      "library": {
+        "version": "1.0.0",
+        "commit": "d2af1f47a98b81f8f1160c47fb3a9fd148a35288",
+        "manifest_sha256": "afd66730a471015694fcd41b315899413a2544d22275a2d9ce699be85c24f7ec"
+      }
+    },
+    "bundled_library_manifest_sha256": "6ce2a867ee6a2f7279f4921843e844f82b0ce43a4bca4e37eb20c95fdd3bb590",
+    "joined_lookup_sha256": "15fceb281e1714ad1b0e0f48866239fb4545ceb549907f34738b9bc1c2d2279e"
   }
 }
