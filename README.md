@@ -47,7 +47,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 | [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. [Preview results](docs/activity-auto.png) for ranges, race challenges, stunts and drone routes. |
 | [Contacts](GUIDE.md#contacts) | [Check contact progress](docs/contacts-progress.png), review Raul’s sales and set minimum targets. |
 | [Gangs](GUIDE.md#gangs) | [Pick hideouts](docs/gangs-clear.png) across gangs or follow a location thumbnail. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
-| [Robberies](GUIDE.md#robberies) | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
+| [Robberies](GUIDE.md#robberies) | [Review multiple locations](docs/robberies-review.png) across business categories. Check individual registers, safes and vaults alongside location totals. |
 | [Challenges](GUIDE.md#challenges) | [Pick objectives](docs/challenge-selection.png) across eight groups and preview counters, skips and tracker changes. |
 | Story Recap | Review results, edit mission totals and select the last mission reference. See the [mission and stage research plan](save-library/06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) for playable rollback, which is still under investigation. |
 | [Cheats](GUIDE.md#cheats) | Review menu unlocks by type. An unlock flag alone cannot establish use. |

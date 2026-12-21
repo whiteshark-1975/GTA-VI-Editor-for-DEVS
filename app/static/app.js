@@ -2544,6 +2544,27 @@ function renderFields() {
   let historyMatches=0;
   if (robbery) {
     renderGroupedTable(list, menu, "Category");
+    const category=list.querySelector("tbody .record-label strong");
+    if(category){
+      const tab=state.domains.find(d=>d.id==="robberies")?.subnav?.find(t=>t.id===state.selectedSubnav);
+      const icons={
+        atm:"M3 4h18v7H3z M6 8h12 M7 8v12h10V8 M12 12v4",
+        bank:"M2 9l10-6 10 6H2z M5 12v7m5-7v7m4-7v7m5-7v7M2 21h20",
+        store:"M4 3h16l2 7a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2z M4 14v7h16v-7 M10 21v-5h4v5",
+        jewelry:"M2 9l5-6h10l5 6-10 12z M2 9h20M12 21 8 9l4-6 4 6z"
+      };
+      const type=icons[state.selectedSubnav]?state.selectedSubnav:
+        ["fleeca","shorefront","lombank","otherbank","payday"].includes(state.selectedSubnav)?"bank":"store";
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox","0 0 24 24");
+      svg.setAttribute("aria-hidden","true");
+      const path=document.createElementNS(svg.namespaceURI,"path");
+      path.setAttribute("d",icons[type]);
+      svg.append(path);
+      category.classList.add("robbery-identity");
+      category.textContent=tab?.title||category.textContent;
+      category.prepend(svg);
+    }
     const note = document.createElement("p");
     note.className = "muted";
     note.textContent = state.selectedSubnav === "atm" ? "Only category counters are mapped for ATMs."
@@ -3202,9 +3223,175 @@ function challengeGuide(list,table,body,fields){
   list.append(bar);
 }
 
+function planRobberyBulk(rows, operation, threshold, pending){
+  const flag=operation.type==="flag";
+  return rows.map(row=>{
+    const result={name:row.label, note:row.description};
+    const item=row.values.find(value=>value.label===operation.label);
+    if(!item?.path||item.readOnly)return {...result,reason:"No verified saved field for this action"};
+    const newLocation=flag&&!hasSavedLocationFlag(row);
+    if(newLocation&&(!operation.create||!operation.value||row.inferred))
+      return {...result,reason:row.inferred?"Inferred branch · Bulk creation unavailable":"No saved location record"};
+    const key=pendingKey(item);
+    if(pending.has(key))return {...result,reason:"Already has a pending edit"};
+    if(!flag&&threshold===null)return {...result,reason:"Enter a minimum count"};
+    if(!flag&&BigInt(item.value)>=BigInt(threshold))return {...result,reason:"Saved count kept · "+item.value};
+    const value=flag?operation.value:threshold;
+    if(item.value===value)return {...result,reason:value?"Already checked":"Already unchecked"};
+    const show=x=>flag?x?"On":"Off":String(x);
+    const description=(newLocation?"Add location record · ":"")+operation.label+" · "+show(item.value)+" → "+show(value);
+    return {...result,description,key,change:{item:{...item,recordName:row.label,robberyBulk:true,robberyCreate:newLocation},value,
+      expected:item.value,description,origin:{area:"robberies",tab:row.robberyKey.split("/")[0]}}};
+  });
+}
+
+function renderRobberyBulk(container,visibleRows){
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(className)node.className=className;
+    parent.append(node);
+    return node;
+  };
+  const title="Edit robbery locations in bulk";
+  const open=add(container,"button",title,"secondary robbery-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const controller=new AbortController();
+    const revision=state.revision;
+    const tab=state.selectedSubnav;
+    const section=state.selectedSection;
+    const categories=state.domains.find(domain=>domain.id==="robberies").subnav;
+    const selected=new Set();
+    const pages=new Map();
+    const dialog=add(document.body,"dialog","","robbery-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    const help=add(dialog,"p","","muted");
+    const controls=add(dialog,"div","","robbery-bulk-controls");
+    function select(label, options){
+      const field=add(add(controls,"label",label+" "),"select");
+      for(const [key,name] of options)add(field,"option",name).value=key;
+      return field;
+    }
+    const field=select("Field",["Fully hit","Hit","Register","Safe","Vault","Robberies","Visits"].map(name=>[name,name]));
+    const action=select("Action",[["on","Check"],["off","Uncheck"]]);
+    const scope=select("Scope",[["current","Current filter"],["category","Current category"],
+      ["all","All categories"],["selected","Pick locations"]]);
+    const minimum=add(controls,"label","Minimum count ");
+    const input=add(minimum,"input");
+    input.type="text";
+    input.inputMode="numeric";
+    const creating=add(controls,"label");
+    const create=add(creating,"input");
+    create.type="checkbox";
+    add(creating,"span","Add verified missing location records");
+    const choices=add(dialog,"div","","robbery-bulk-choices");
+    const count=add(dialog,"p","","robbery-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const details=add(dialog,"details","","robbery-bulk-details");
+    add(details,"summary","Review changes and skips");
+    const lines=add(details,"ul");
+    const actions=add(dialog,"div","","robbery-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], generation=0, loading=true;
+    const threshold=()=>{
+      const raw=input.value.trim();
+      return /^\d{1,10}$/.test(raw)&&BigInt(raw)<=4294967295n?Number(raw):null;
+    };
+    const flag=()=>!['Robberies','Visits'].includes(field.value);
+    const allowCreate=()=>flag()&&action.value==="on";
+    const plan=()=>planRobberyBulk(rows.filter(row=>scope.value!=="selected"||selected.has(row.robberyKey)),
+      {label:field.value,type:flag()?"flag":"count",value:action.value==="on",create:allowCreate()&&create.checked},threshold(),state.pending);
+    function preview(){
+      action.parentElement.hidden=!flag();
+      creating.hidden=!allowCreate();
+      minimum.hidden=flag();
+      help.textContent=flag()?"Change only the selected flag. Adding records is optional and available for verified branches. The game may treat a new record differently from playing the location. Other flags and counters stay as saved.":
+        "Raise matching branch counts to the minimum you enter. Higher counts, location flags, and category totals stay as saved.";
+      if(loading)return;
+      const valid=flag()||threshold()!==null;
+      const result=plan();
+      const ready=result.filter(row=>row.change).length;
+      count.textContent=valid?ready+" to change · "+(result.length-ready)+" skipped":"Enter a whole number from 0 to 4,294,967,295.";
+      stage.disabled=!valid||!ready;
+      lines.replaceChildren();
+      if(details.open)for(const row of result)add(lines,"li",[row.name,row.note,row.reason||row.description].filter(Boolean).join(" · "),row.reason?"muted":"");
+    }
+    function drawChoices(){
+      for(const row of rows){
+        const label=add(choices,"label","","robbery-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=selected.has(row.robberyKey);
+        add(label,"span",[row.label,row.description||row.sectionName].filter(Boolean).join(" · "));
+        tick.onchange=()=>{
+          if(tick.checked)selected.add(row.robberyKey);
+          else selected.delete(row.robberyKey);
+          preview();
+        };
+      }
+    }
+    function read(id){
+      if(!pages.has(id))pages.set(id,api(`/api/fields?section=${encodeURIComponent(section)}&domain=robberies&subnav=${encodeURIComponent(id)}&limit=200`,
+        {signal:controller.signal}).then(payload=>{
+        if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total||payload.fields.some(row=>!row.robberyKey))
+          throw Error("The saved robbery locations could not be loaded.");
+        return payload.fields;
+      }).catch(error=>{pages.delete(id);throw error;}));
+      return pages.get(id);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      choices.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading robbery locations…";
+      preview();
+      try{
+        const data=scope.value==="current"?visibleRows():scope.value==="category"?await read(tab):
+          (await Promise.all(categories.map(category=>read(category.id)))).flat();
+        if(controller.signal.aborted||request!==generation)return;
+        rows=data;
+        loading=false;
+        if(!choices.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    field.onchange=action.onchange=create.onchange=input.oninput=details.ontoggle=preview;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".robbery-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
+}
+
 function robberyLocationFilters(list,body,fields,columns){
   const flags=["Fully hit","Hit","Register","Safe","Vault"].filter(k=>columns.includes(k));
-  if(!flags.length)return;
+  if(!flags.length){
+    if(fields.some(row=>row.robberyKey))renderRobberyBulk(list,()=>fields);
+    return;
+  }
   const panel=document.createElement("section");
   panel.className="robbery-flags";
   panel.setAttribute("aria-label","Saved location flags");
@@ -3236,13 +3423,15 @@ function robberyLocationFilters(list,body,fields,columns){
       actions.replaceChildren();
       const cells=()=>rows.flatMap((row,i)=>{
         const tick=row.cells[column]?.querySelector("input[type=checkbox]:enabled");
-        return !row.hidden && tick && data[i]!==null?[{tick,saved:data[i]}]:[];
+        const item=fields[i].values.find(v=>v.label===key);
+        return !row.hidden && tick && data[i]!==null?[{tick,saved:data[i],item}]:[];
       });
       const tools=[];
       for(const [caption,value] of [["Check",true],["Uncheck",false],["Restore",null]]){
         const b=document.createElement("button");
         b.className="secondary";b.type="button";
-        const candidates=()=>cells().filter(({tick,saved})=>tick.checked!==(value??saved));
+        const candidates=()=>cells().filter(({tick,saved,item})=>tick.checked!==(value??saved)&&
+          (value===null||!state.pending.has(pendingKey(item))));
         b.onclick=()=>{
           const edits=candidates();
           if(!edits.length || !confirm(caption+" "+key+" for "+edits.length+" visible saved locations? Other flags and category counters stay unchanged. Review before applying."))return;
@@ -3285,6 +3474,7 @@ function robberyLocationFilters(list,body,fields,columns){
   body.addEventListener("change",count);
   count();
   panel.append(tabs,filters,actions,note,draft);
+  if(fields.some(row=>row.robberyKey))renderRobberyBulk(panel,()=>fields.filter((_,index)=>!rows[index].hidden));
   tabs.firstChild.click();
   list.append(panel);
 }
@@ -8966,7 +9156,9 @@ function buildChanges(pending){
         expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null,
         ...(item.bulkCollection?{collectionBulk:true}:{}),
         ...(item.activityAuto&&item.stuntLocation?{stuntAuto:true}:{}),
-        ...(item.challengeBulk?{challengeBulk:true}:{})});
+        ...(item.challengeBulk?{challengeBulk:true}:{}),
+        ...(item.robberyBulk?{robberyBulk:true}:{}),
+        ...(item.robberyCreate?{robberyCreate:true}:{})});
     }
     return changes;
 }

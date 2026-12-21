@@ -29,3 +29,9 @@ Fast Food reached 23/23 at West Vice-Dale Marbles. Convenience Stores reached 72
 - [robberies__STICKUP_TYPES.json](../../generated/named/full/robberies__STICKUP_TYPES.json)
 - [robberies__TYPES.json](../../generated/named/full/robberies__TYPES.json)
 - [robberies__VAULT_BANKS.json](../../generated/named/full/robberies__VAULT_BANKS.json)
+
+## Review robbery locations across categories
+
+Choose a business category and open Edit robbery locations in bulk. Review one flag or set a minimum robbery or visit count. Use current filters, a category, all categories or hand-picked locations. Check the preview for missing records and pending edits. To create missing records, choose Check and enable Add verified missing location records. The preview labels each addition. Location flags and category counters are independent.
+
+Across three fixtures the location list contained 171 rows, 171 robbery counters and 35 visit counters. The section also exposed 43 category counters, 205 detail counters, 47 history counters and three bank record groups. The early save had no saved location flags. Company Cars had 19 and the completed fixture had 167. ATMs expose category counters only. A 72/72 counter for convenience stores can coexist with 71 mapped branches. The Safe preview on the early fixture proposed 148 additions with creation enabled. No missing branch identity is inferred.

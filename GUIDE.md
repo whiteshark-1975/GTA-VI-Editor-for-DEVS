@@ -248,6 +248,8 @@ Choose **Kingfishers**, **Kolt & Associates**, **M7**, **La Polilla Negra**, **F
 
 ## Robberies
 
+Choose a business category and open Edit robbery locations in bulk. Review one flag or set a minimum robbery or visit count. Use current filters, a category, all categories or hand-picked locations. Check the preview for missing records and pending edits. To create missing records, choose Check and enable Add verified missing location records. The preview labels each addition. Location flags and category counters are independent.
+
 Pick Convenience Stores, Liquor Stores, Fast Food Joints, Jewelry Stores, Pawn Shops, ATMs, Payday Loans, Fleeca Banks, ShoreFront Banks, Lombanks or Independent Banks. ATMs expose counters for marked bills and total robberies. For other types, filter to the business. Inspect **Hit**, **Fully hit**, visit or robbery counts and each available register, safe or vault. A location can lack a full-hit flag. In detailed loot records, clear Taken and apply before changing a taken key. A key alone does not grant inventory.
 
 ## Challenges

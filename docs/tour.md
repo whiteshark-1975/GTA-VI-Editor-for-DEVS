@@ -151,3 +151,13 @@ Jump to hideouts using a photo or map thumbnail. Edit hideouts in bulk lets you 
 ![Jump to a hideout by photo or map](hideout-navigation.png)
 
 ![Review eligible hideouts and skipped locations](gangs-clear.png)
+
+## Review robbery locations across categories
+
+Choose a business category and open Edit robbery locations in bulk. Review one flag or set a minimum robbery or visit count. Use current filters, a category, all categories or hand-picked locations. Check the preview for missing records and pending edits. To create missing records, choose Check and enable Add verified missing location records. The preview labels each addition. Location flags and category counters are independent.
+
+![Review individual location flag changes](robberies-review.png)
+
+![Optional creation of mapped locations on mobile](robberies-create.png)
+
+![Store counters and locations](robberies-summary.png)

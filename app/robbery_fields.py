@@ -554,12 +554,13 @@ def fields(save, tab):
             values.append(cell(f"{h:08x}/{mask}", label, value, (None, h, mask)))
         values.extend(branch_counts(h))
         rows.append(dict(label=name, description=desc, sectionName=title, values=values,
-                         inferred="inferred" in tags, hasLocationFlag=bool(entry)))
+                         inferred="inferred" in tags, hasLocationFlag=bool(entry), robberyKey=f"{tab}/{h:08x}"))
     mapped = len(rows)
     story = int(tab in r.MONTAGE)
     if story:
         h, name = r.MONTAGE[tab]
-        rows.append(dict(label=name, description="Story event", sectionName=title, values=branch_counts(h), hasLocationFlag=False))
+        rows.append(dict(label=name, description="Story event", sectionName=title, values=branch_counts(h),
+                         hasLocationFlag=False, robberyKey=f"{tab}/{h:08x}"))
     summary = ""
     if total:
         counter = amount(r.FULLYHIT, qual)
@@ -632,6 +633,71 @@ def update(editor, section, path, value, expected, error):
         raise error("write_failed", "Robbery verification failed")
     editor._commit(built, section, path, label, current, value)
     return {"changed": True, "value": value, "history": editor._history[-1]}
+
+
+def stage_location_bulk(editor, edits, error):
+    """Apply verified branch flags and rising counts in one save rebuild."""
+    if not edits:
+        return
+    original = editor.working_path.read_bytes()
+    save = fl.Save(original)
+    locations = location_flags(save)
+    flags = locations[2] if locations is not None else {}
+    stats = robbery_stats(save)
+    targets, flag_values, stat_values, before, after = {}, {}, {}, {}, {}
+    touched_bits = set()
+    create_allowed = {owner for owner, tab, _, _, tags in r.LOCATIONS if tab in r.TYPES and "inferred" not in tags}
+    for edit in edits:
+        path, value, expected = (edit[key] for key in ("path", "value", "expected"))
+        match = re.fullmatch(r"/robbery/([^/]+)/[0-9a-f]{8}/(count|visits|\d+)", path)
+        if edit["section"] != "940e954d" or not match or match[1] not in PAGES or path in before:
+            raise error("bad_value", "Choose a verified robbery location field once.")
+        tab = match[1]
+        if tab not in targets:
+            targets[tab] = fields(save, tab)[3]
+        if path not in targets[tab]:
+            raise error("not_editable", "The saved robbery location field is unavailable.")
+        target, current, label = targets[tab][path]
+        if type(expected) != type(current) or expected != current:
+            raise error("stale_field", "Reload the robbery locations before applying.")
+        if target[0] is None:
+            _, owner, mask = target
+            if type(value) is not bool or (owner, mask) in touched_bits:
+                raise error("bad_value", "Choose one Boolean value for each saved location flag.")
+            if owner not in flags and (edit.get("robberyCreate") is not True or owner not in create_allowed or not value):
+                raise error("not_editable", "Confirm creating a verified location record before setting its flags.")
+            touched_bits.add((owner, mask))
+            bits = flag_values.get(owner, flags.get(owner, (0, 0, 0))[2])
+            flag_values[owner] = bits | mask if value else bits & ~mask
+        else:
+            if type(value) is not int or not current <= value <= 4294967295:
+                raise error("bad_value", "Use a branch count from the saved value to 4,294,967,295.")
+            if not stats or target in stat_values or not stats.set(*target, value, label):
+                raise error("not_editable", "Choose one edit for each saved branch count.")
+            stat_values[target] = value
+        before[path], after[path] = current, value
+    if flag_values:
+        text = save.text(r.SEC_DISC)
+        additions = [r._entry(owner, bits) for owner, bits in flag_values.items() if owner not in flags]
+        if additions:
+            end = locations[1] - 1
+            text = text[:end] + (b"," if flags else b"") + b",".join(additions) + text[end:]
+        spans = sorted((flags[owner][:2], bits) for owner, bits in flag_values.items() if owner in flags)
+        for (start, end), bits in reversed(spans):
+            text = text[:start] + str(bits).encode("ascii") + text[end:]
+        save.set_text(r.SEC_DISC, text)
+    if stat_values:
+        save.set_text(fl.STATS, stats.apply()[0])
+    if before == after:
+        return
+    built = save.build()
+    checked = fl.Save(built)
+    current_flags = location_flags(checked)[2] if flag_values else {}
+    current_stats = robbery_stats(checked) if stat_values else None
+    if (checked.secs != save.secs or any(current_flags[owner][2] != bits for owner, bits in flag_values.items())
+            or any(current_stats.value(*target) != value for target, value in stat_values.items())):
+        raise error("write_failed", "The robbery location batch could not be verified.")
+    editor._commit(built, "940e954d", "/robbery/locations", "Robbery locations", before, after)
 
 
 def _standalone_edit(event):

@@ -410,6 +410,8 @@ Select hideouts and review discovery, loot and clearance separately. [Field note
 
 ## Robberies
 
+Review multiple location flags or set minimum robbery and visit counts. [Field notes](save-library/sections/robberies/README.md)
+
 ### Convenience Stores · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/robberies-01.md)
 
 **Overview** — Cash stolen, Locations fully hit / 72, Total robberies
