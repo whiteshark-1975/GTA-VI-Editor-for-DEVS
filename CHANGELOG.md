@@ -47,7 +47,7 @@ Download **Whiteshark-GTA-VI-Editor-Dev-Preview-20261220-09-Windows-x64.zip** un
 
 Thanks to NotHGM for Save Garage, Skiller for hash research and XenonKing for the pre-made outfits.
 
-[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-09) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-09) · [Engine snapshot](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
 
 Windows ZIP SHA-256 `12686ad646cb6725a8cd5ce6d10620c90aaa61821da34cc940b709c94085cab5`
 
@@ -129,7 +129,7 @@ Download **Whiteshark-GTA-VI-Editor-Dev-Preview-20261220-08-Windows-x64.zip** un
 
 Thanks to NotHGM for Save Garage, Skiller for hash research and XenonKing for the pre-made outfits.
 
-[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-08) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-08) · [Engine snapshot](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
 
 Windows ZIP SHA-256 `801075915194eb65074561824dc71c9f7fe312b806e1ce1a00327acf9b62358e`
 
@@ -141,7 +141,7 @@ Windows ZIP SHA-256 `801075915194eb65074561824dc71c9f7fe312b806e1ce1a00327acf9b6
 
 Extract the full Windows x64 ZIP and run **Whiteshark GTA VI Editor.exe**. Use a decrypted story save and keep a backup. Suggested results come from a completed reference save. In-game persistence and Windows 10 compatibility still need confirmation.
 
-[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-07) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-07) · [Engine snapshot](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
 
 Windows ZIP SHA-256 `08da3514236a8d43b77570ee5b9e41d517b5b5fc0e29660e2b291c24464cf94f`
 
@@ -154,7 +154,7 @@ Windows ZIP SHA-256 `08da3514236a8d43b77570ee5b9e41d517b5b5fc0e29660e2b291c24464
 
 Tested on Windows 11 with decrypted saves. In-game equipment and Windows 10 compatibility still need confirmation.
 
-[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-06) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-06) · [Engine snapshot](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
 
 Windows ZIP SHA-256 `846294d35265ebe9c71a847ec6773b1112139f70be3eebcb6b4b553c2bf7a329`
 
@@ -165,6 +165,6 @@ Windows ZIP SHA-256 `846294d35265ebe9c71a847ec6773b1112139f70be3eebcb6b4b553c2bf
 - Open a saved range counter from Compare, preview edits and undo changes on a working copy.
 - Some stunt units and kit names still need in-game confirmation.
 
-[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-05) · [Engine snapshot](https://github.com/whiteshark-1975/save-garage/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
+[Editor source](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/tree/dev-preview-05) · [Engine snapshot](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/3e7a4f2817b2e505beff3918ad7ff2e444c77b48/engine)
 
 Windows ZIP SHA-256 `84452a4d56be599c438cd65b109722315a26b8317277a7acc8b0746573884356`
