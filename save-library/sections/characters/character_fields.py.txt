@@ -338,7 +338,7 @@ def rows(data, *, include_wallet=True):
                 result[-1]["values"][-1]["capacityCopies"] = copies
                 if key=="healthmax":
                     result[-1]["values"][-1]["activeHealth"] = current["health"]
-    row("Special meter", "Capacities", "Current charge")
+    row("Attribute 24", "Capacities", "Possible health regeneration · effect unconfirmed")
     for who in PEOPLE:
         cell(who, "meter", people[who]["meter"], 0, player.METER_FULL)
     meters = _training_meters(data)
@@ -380,8 +380,12 @@ def rows(data, *, include_wallet=True):
         c = people[who]
         cell(who, "profileLevel", c["profileLevel"], player.PROFILE_LEVEL_MIN, player.PROFILE_LEVEL_MAX,
              [c["profile"], c["profileLevel"]])
-    for i in range(1, len(player.SKILL_SLOTS)+1):
-        row(f"Skill {i}", "Skills", "Individual skill name unverified")
+    # Named 37-value export aligned to the known capacity and body slots.
+    # The names are candidates. Keep the existing paths and engine slot order.
+    candidates = {9:"Hunger", 10:"Fatigue", 13:"Body heat", 15:"Overfed",
+                  19:"Attribute strength", 20:"Grit", 35:"Shooting skill"}
+    for i, slot in enumerate(player.SKILL_SLOTS, 1):
+        row(f"Skill {i} · {candidates[slot]}", "Skills", "Candidate name from the attribute order")
         for who in PEOPLE:
             skills = people[who]["skills"]
             cell(who, f"skill{i}", skills[i-1] if skills else None, 0, player.SKILL_MAX)

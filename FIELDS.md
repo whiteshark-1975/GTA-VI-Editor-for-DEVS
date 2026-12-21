@@ -50,9 +50,11 @@ A race reward suggestion requires all 13 known result rows, the group’s full g
 
 ## Character
 
+Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review the projected changes before applying. Higher values and pending edits are preserved. The names are inferred, and raising a value may have unwanted effects. [Field notes](save-library/sections/characters/README.md)
+
 ### Character · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/character-01.md)
 
-**Readings and actions** — Love, Health, Armour, Health capacity, Stamina capacity, Melee stamina capacity, Focus capacity, Special meter, Strength, Cardio, Focus, Weight, Repair body, Criminal profile, Breaking points, Skill 1, Skill 2, Skill 3, Skill 4, Skill 5, Skill 6, Skill 7, Vest, individual stored armour (0–150), Cash on hand
+**Readings and actions** — Love, Health, Armour, Health capacity, Stamina capacity, Melee stamina capacity, Focus capacity, Attribute 24 (effect unconfirmed), Strength, Cardio, Focus, Weight, Repair body, Criminal profile, Breaking points, Skill 1, Skill 2, Skill 3, Skill 4, Skill 5, Skill 6, Skill 7, Vest, individual stored armour (0–150), Cash on hand
 
 ## Garage
 

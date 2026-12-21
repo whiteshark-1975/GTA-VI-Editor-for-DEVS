@@ -3616,16 +3616,16 @@
     "sha256": "ad05139628cf6ad8b7fb7976a45903ca816aacd4e79c0c75bbe17630778c0b8c"
   },
   "sections/characters/character_fields.py.txt": {
-    "bytes": 60257,
-    "sha256": "b396eec57b09846e5f5c4e1d056d18b7bb5169ab4525c6b3819f1ce6b01df692"
+    "bytes": 60630,
+    "sha256": "a4cd6b87569a5f41528e6dfb84016d7b2182cb8f10ddcec4c6bdabfe4dff6208"
   },
   "sections/characters/index.json": {
     "bytes": 1958,
     "sha256": "8e1ce792c8ac4a95da88ebccf58a090323d36e2b7b9baea8427f36de5dc27450"
   },
   "sections/characters/README.md": {
-    "bytes": 4015,
-    "sha256": "82968ca05e3e6e941aadc6db948b037cb3bc1a318660a72c493397bb6ace9e1a"
+    "bytes": 5318,
+    "sha256": "95f00ed027e96d980195ae2f7c5212828bc5c495a48255845636795a99f3bbd0"
   },
   "sections/clothing/clothing-display-names.json": {
     "bytes": 461428,

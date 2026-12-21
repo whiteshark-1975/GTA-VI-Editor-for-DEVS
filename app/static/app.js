@@ -12630,7 +12630,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
 function planCharacterSkills(rows, target, pending) {
   if(!Number.isInteger(target)||target<1||target>99) return [];
   return rows.map(({person,key,field})=>{
-    const result={person,key,label:"Skill "+key.slice(5)};
+    const result={person,key,label:field?.row?.label||"Skill "+key.slice(5)};
     const item=field?.item;
     if(!item||item.readOnly||typeof item.value!=="number"||target>item.maximum)
       return {...result,reason:"No verified edit at this target"};
@@ -12687,10 +12687,10 @@ function renderCharacter(list) {
   function max(person, keys) {
     for (const k of keys) if (get(person,k)) set(person,k,get(person,k).item.maximum);
   }
-  const skillPlan=(owners,target)=>planCharacterSkills(owners.flatMap(person=>skills.map(key=>
+  const skillPlan=(owners,target,keys=skills)=>planCharacterSkills(owners.flatMap(person=>keys.map(key=>
     ({person,key,field:get(person,key)}))),target,state.pending);
-  function raiseSkills(owners,target) {
-    const plan=skillPlan(owners,target).filter(entry=>entry.to!==undefined);
+  function raiseSkills(owners,target,keys=skills) {
+    const plan=skillPlan(owners,target,keys).filter(entry=>entry.to!==undefined);
     for (const {person,key,to} of plan) set(person,key,to);
     return plan.length;
   }
@@ -12794,6 +12794,7 @@ function renderCharacter(list) {
   }
   const core = panel("Vitals & training");
   const talent = panel("Skills");
+  add(talent,"p","crew-foot","Experimental attributes · Names are inferred. Higher values may have unwanted effects.");
   const gear = panel("Profile & gear");
   const wallet = panel("Wallet");
   const wallets=add(wallet,"div","wallet-grid");
@@ -13002,7 +13003,7 @@ function renderCharacter(list) {
     max(p,[...training,...bars,"meter"]);
     raiseSkills([p],99);
     if(canMaxProfile(p))professional(p);
-  },"Max training, bars, charge and skills. Set Professional for supported profiles and weight 1. Excludes vest and shared values.");
+  },"Max training, bars, attribute 24 and seven experimental attributes. Set Professional for supported profiles and weight 1. Excludes vest and shared values.");
   group(main,"Training · Experimental",training,"Max training");
   for (const [i,k] of training.entries()) {
     const name=["Strength","Cardio","Focus"][i];
@@ -13103,11 +13104,11 @@ function renderCharacter(list) {
   group(main,"Capacity",bars,"Max bars");
   for (const [i,k] of bars.entries()) row(main,["Health bar","Stamina bar","Melee bar","Focus bar"][i],
     i===0?"Changing bar length leaves current health unchanged.":"",(cell,p)=>value(cell,p,k));
-  row(main,"Special meter","Current charge",(cell,p)=>{
+  row(main,"Attribute 24","Possibly health regeneration. Effect unconfirmed.",(cell,p)=>{
     const line=value(cell,p,"meter");
-    if (get(p,"meter")) button(line,"Fill",()=>max(p,["meter"]),p+" · Fill special meter");
+    if (get(p,"meter")) button(line,"Max",()=>max(p,["meter"]),p+" · Max attribute 24");
   });
-  add(core,"p","crew-foot","Max everything also raises skills and sets Professional for supported profiles. Shared values and vest actions stay separate.");
+  add(core,"p","crew-foot","Max everything also raises seven experimental attributes and sets Professional for supported profiles. Higher values may have unwanted effects. Shared values and vests stay separate.");
   const linked=[...training,"weight",...bars].filter(key=>people.some(p=>get(p,key)?.item.linkedStats?.length));
   if(linked.length){
     const details=add(core,"details","crew-links");
@@ -13131,7 +13132,7 @@ function renderCharacter(list) {
     const dialog=add(document.body,"dialog","crew-skill-dialog");
     dialog.setAttribute("aria-label","Auto Set skills");
     add(dialog,"h2","","Auto Set skills");
-    add(dialog,"p","muted","Raises only skills below your target. Higher values and pending edits are kept.");
+    add(dialog,"p","muted","Names are inferred. Higher values may have unwanted effects. Existing higher values and pending edits are kept.");
     const settings=add(dialog,"div","crew-skill-settings");
     const owners=add(add(settings,"label","","Character "),"select");
     for(const choice of ["Both characters",...people]) add(owners,"option","",choice).value=choice;
@@ -13141,6 +13142,30 @@ function renderCharacter(list) {
     target.max="99";
     target.step="1";
     target.value="99";
+    const choices=add(dialog,"fieldset","crew-skill-choices");
+    add(choices,"legend","","Skills to raise");
+    function skillCheck(parent,caption,className){
+      const label=add(parent,"label",className);
+      const tick=add(label,"input");
+      tick.type="checkbox";
+      tick.checked=true;
+      add(label,"span","",caption);
+      return tick;
+    }
+    const all=skillCheck(choices,"All skills","crew-skill-option crew-skill-all");
+    const options=add(choices,"div","crew-skill-options");
+    const ticks=skills.map((key,i)=>{
+      const label=people.map(person=>get(person,key)?.row.label).find(Boolean)||"Skill "+(i+1);
+      const tick=skillCheck(options,label,"crew-skill-option");
+      tick.value=key;
+      tick.onchange=draw;
+      return tick;
+    });
+    const selectedKeys=()=>ticks.filter(tick=>tick.checked).map(tick=>tick.value);
+    all.onchange=()=>{
+      for(const tick of ticks)tick.checked=all.checked;
+      draw();
+    };
     const listed=add(dialog,"ul","crew-skill-preview");
     const count=add(dialog,"p","crew-skill-count");
     count.setAttribute("aria-live","polite");
@@ -13151,16 +13176,20 @@ function renderCharacter(list) {
         count.textContent="The working save changed. Close this review and open it again.";
         return;
       }
-      if(raiseSkills(selectedOwners(),Number(target.value))) dialog.close();
+      if(raiseSkills(selectedOwners(),Number(target.value),selectedKeys())) dialog.close();
       else draw();
     });
     const selectedOwners=()=>owners.value==="Both characters"?people:[owners.value];
     function draw(){
       const desired=Number(target.value);
       const valid=Number.isInteger(desired)&&desired>=1&&desired<=99;
-      const plan=valid?skillPlan(selectedOwners(),desired):[];
+      const keys=selectedKeys();
+      all.checked=keys.length===skills.length;
+      all.indeterminate=keys.length>0&&!all.checked;
+      const plan=valid?skillPlan(selectedOwners(),desired,keys):[];
       const ready=plan.filter(entry=>entry.to!==undefined).length;
-      count.textContent=valid ? ready+" to raise · "+(plan.length-ready)+" kept" : "Choose a whole number from 1 to 99.";
+      count.textContent=!valid ? "Choose a whole number from 1 to 99." :
+        !keys.length ? "Choose at least one skill." : ready+" to raise · "+(plan.length-ready)+" kept";
       stage.disabled=!ready;
       listed.replaceChildren();
       for(const row of plan) add(listed,"li",row.reason?"muted":"",row.person+" · "+row.label+" — "+
@@ -13189,8 +13218,11 @@ function renderCharacter(list) {
     button(line,"Raise",()=>raise(+target.value));
     for (const n of [60,99]) button(line,String(n),()=>raise(n));
   });
-  for (const [i,k] of skills.entries()) row(skillRows,"Skill "+(i+1),"",(cell,p)=>value(cell,p,k));
-  add(talent,"p","crew-foot","The seven skill names are still unverified. Numbers follow save order.");
+  for (const [i,k] of skills.entries()) {
+    const name=people.map(person=>get(person,k)?.row.label).find(Boolean);
+    row(skillRows,name||"Skill "+(i+1),"",(cell,p)=>value(cell,p,k));
+  }
+  add(talent,"p","crew-foot","Names are inferred from the attribute order. Skill 5 is separate from training Strength.");
   const profiles=table(gear,"Criminal profile","Professional",professional,"Professional");
   row(profiles,"Preset","Professional sets +4 and clears breaking points.",(cell,p)=>{
     const score=get(p,"profile"), level=get(p,"profileLevel");

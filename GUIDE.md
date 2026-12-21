@@ -54,13 +54,15 @@ Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths*
 
 ## Character
 
+Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review the projected changes before applying. Higher values and pending edits are preserved. The names are inferred, and raising a value may have unwanted effects.
+
 In **Vitals**, check who is active before changing current health. A stored vest can hold 150 armour while the character wears something else. Edit either stored amount independently. Wearing the vest is a separate outfit change.
 
 In **Skills**, choose **Auto Set skills**, select one or both characters and pick a target from 1 to 99. Review each increase before adding it to your changes. Higher scores and pending edits stay intact.
 
 Select Lucia or Jason before changing personal values. Review the shared relationship score, **Max Love**, active health and combined armour separately. The current health reading can exceed the health bar capacity.
 
-- Edit health, stamina, melee stamina and focus capacities independently. Special meter is the current charge.
+- Edit health, stamina, melee stamina and focus capacities independently. Attribute 24 has conflicting interpretations. Its effect needs testing.
 - Strength, cardio, focus and weight have character-specific limits. Check linked body changes before using a maximum. Inspect **Repair body** when the saved values disagree.
 - Look at the seven skill values, criminal profile and breaking points. Review vest state separately from stored armour and use the wallet control for cash on hand.
 

@@ -261,3 +261,9 @@ Bulk acquisition previews the total across all 12 flags, including pending edits
 ![Match the acquisition count](equipment-count-review.png)
 
 ![Saved inventory by character](equipment-owner.png)
+
+## Choose individual character attributes
+
+Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review the projected changes before applying. Higher values and pending edits are preserved. The names are inferred, and raising a value may have unwanted effects.
+
+![Choose individual attributes for both characters](character-attribute-selection.png)

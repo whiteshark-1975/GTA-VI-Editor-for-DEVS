@@ -65,3 +65,21 @@ In **Vitals**, check who is active before changing current health. A stored vest
 In **Skills**, choose **Auto Set skills**, select one or both characters and pick a target from 1 to 99. Review each increase before adding it to your changes. Higher scores and pending edits stay intact.
 
 Only offer amount edits for an unambiguous supported vest record. An absent vest has no stored reading. Never use action defaults as values. Across five saves the character view returned 54 to 59 paths, with zero, one or two editable vests. The single-vest test wrote 104.123456 for Lucia and preserved Jason. The seven skill names remain unverified.
+
+## Choose individual character attributes
+
+Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review the projected changes before applying. Higher values and pending edits are preserved. The names are inferred, and raising a value may have unwanted effects.
+
+The named 37-member attribute set lines up with the capacity and body anchors. Runtime symbols confirm the names exist but do not prove their array positions. The available examples have identical values across the seven entries per character, so they cannot distinguish permutations. Keep the existing paths. Attribute 24 is labelled HealthRegeneration by the named export, conflicting with the earlier special charge interpretation. The Max everything action still includes this field.
+
+| Control | Array position | Candidate symbol |
+|---|---:|---|
+| Skill 1 | 9 | SA_Hunger |
+| Skill 2 | 10 | SA_Fatigued |
+| Skill 3 | 13 | SA_BodyHeat |
+| Skill 4 | 15 | SA_Overfed |
+| Skill 5 | 19 | MTR_Strength |
+| Skill 6 | 20 | MTR_Grit |
+| Skill 7 | 35 | PA_ShootingSkill |
+
+Compare before and after a single measurable change per attribute, with the same active character. For position 24 compare separate pairs for health recovery and for ability use. Record the HUD and elapsed time. Training Strength remains independent.

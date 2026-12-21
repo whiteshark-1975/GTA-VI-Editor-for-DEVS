@@ -2533,3 +2533,13 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .equipment-bulk-dialog .equipment-bulk-match:has(:checked) {background:#123338;border-color:#51cabb;color:#aeffed}
 .equipment-bulk-dialog .equipment-bulk-match:has(:disabled) {opacity:.7;cursor:default}
 .equipment-bulk-dialog .equipment-bulk-match + p {margin:6px 0 0;font-size:13px;font-variant-numeric:tabular-nums}
+.crew-skill-choices {min-inline-size:0;margin:0;padding:8px;border:1px solid #33495e;border-radius:10px}
+.crew-skill-choices legend {padding:0 6px;font-size:13px;font-weight:650;color:#c3d6e8}
+.crew-skill-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.crew-skill-option {display:flex;align-items:center;gap:7px;min-height:34px;padding:5px 8px;cursor:pointer;font-size:13px;line-height:1.35;color:#c2d3e6;background:#101d2c;border:1px solid transparent;border-radius:7px}
+.crew-skill-option input {flex:none;margin:0;accent-color:#66ead6;width:16px;height:16px}
+.crew-skill-option:has(:checked) {background:#123335;color:#a8f7e9}
+.crew-skill-option:is(:hover,:focus-within) {border-color:#60dfd0}
+.crew-skill-all {font-weight:700}
+.crew-skill-choices + .crew-skill-preview {min-height:60px;max-height:28dvh}
+@media(max-width:480px){.crew-skill-option{font-size:12px;padding:5px}.crew-skill-dialog[open]{gap:9px}.crew-skill-dialog .crew-skill-preview{max-height:21dvh}}
