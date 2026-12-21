@@ -1154,6 +1154,7 @@ def batch(editor, body, verify, preview=False):
         time_changes=[]
         fittings=[c for c in changes if c.get("mode")=="gun_setup"]
         robbery_bulk=[c for c in changes if c.get("mode")=="robbery" and c.get("robberyBulk") is True]
+        story_bulk=[c for c in changes if c.get("mode")=="game_stat" and c.get("storyBulk") is True]
         staged_ranges = not preset and range_counters.stage_results(stage, changes, EditorError)
         import collection_bulk
         try:
@@ -1174,6 +1175,8 @@ def batch(editor, body, verify, preview=False):
             if mode in ("gun_setup", challenge_scores.MODE):
                 continue
             if mode=="robbery" and change.get("robberyBulk") is True:
+                continue
+            if mode=="game_stat" and change.get("storyBulk") is True:
                 continue
             if change["path"] in bulk_collections and change.get("collectionBulk") is True:
                 continue
@@ -1245,6 +1248,7 @@ def batch(editor, body, verify, preview=False):
                 mode=None
             stage.update(change['section'],change['path'],change['value'],expected,mode)
         robbery_fields.stage_location_bulk(stage,robbery_bulk,EditorError)
+        category_views.stage_story_results(stage,story_bulk,EditorError)
         if kits:
             apply_kit_flags(stage,kits)
         if base_grants:

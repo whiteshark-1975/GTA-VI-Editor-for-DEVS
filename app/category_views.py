@@ -1680,8 +1680,9 @@ def equipment_usage_rows(editor):
 
 
 STORY_RESULT_FIELDS = {
-    featurelib.h("highestmedal"): ("Medal code", "medal"),
-    featurelib.h("challengecompletedbits"): ("Challenge bits", "bits"),
+    featurelib.h("highestmedal"): ("Medal code", "medal", "u8"),
+    featurelib.h("challengecompletedbits"): ("Challenge bits", "bits", "u8"),
+    featurelib.h("bestcompletiontime"): ("Best time", "time", "int64"),
 }
 
 
@@ -1697,8 +1698,7 @@ def _story_owner(owner, completed, repeated, fields, duplicates):
         return True
     # Before completion, identify a result-only task by its full unqualified
     # record signature. An isolated medal (for example, at a range) cannot qualify.
-    for base, kind in (*((base, "u8") for base in STORY_RESULT_FIELDS),
-                       (featurelib.h("bestcompletiontime"), "int64")):
+    for base, (_, _, kind) in STORY_RESULT_FIELDS.items():
         saved = fields.stats.row(base, 0, owner)
         if ((base, 0, owner) in duplicates or saved is None or saved["type"] != kind
                 or type(saved["value"]) is not int):
@@ -1707,43 +1707,96 @@ def _story_owner(owner, completed, repeated, fields, duplicates):
 
 
 def _story_result_field(fields, duplicates, base, owner):
-    label, result = STORY_RESULT_FIELDS[base]
-    item = game_stat(fields, owner, duplicates, label, base, "u8")
+    label, result, kind = STORY_RESULT_FIELDS[base]
+    item = game_stat(fields, owner, duplicates, label, base, kind)
     value = item["value"]
-    if type(value) is int and 0 <= value <= 255:
+    if result == "time" and type(value) is int and 0 <= value <= 9223372036854775807:
+        return dict(item, storyResult=result, unit="ms", trialTime=True, value=str(value))
+    if result != "time" and type(value) is int and 0 <= value <= 255:
         return dict(item, storyResult=result)
     return None
 
 
-def story_result_control(save, fields, duplicates, path):
+def story_result_control(save, fields, duplicates, path, result_owners=None):
     parts = path.split("/")
     if len(parts) not in (6, 7) or not parts[-1].isdigit():
         return None
     group = fields.stats.groups.get(parts[3])
     index = int(parts[-1])
-    if group is None or group["type"] != "u8" or index >= len(group["value"]):
+    if group is None or index >= len(group["value"]):
         return None
     base = fields.stats.tables["base"][group["base"][index]]
     qualifier = fields.stats.tables["qual"][group["qual"][index]]
-    if base not in STORY_RESULT_FIELDS or qualifier != 0:
+    if base not in STORY_RESULT_FIELDS or qualifier != 0 or group["type"] != STORY_RESULT_FIELDS[base][2]:
         return None
-    if sum(entry[0] == tasks.SEC_COMPLETION for entry in save.ents) != 1:
-        return None
-    try:
-        records = tasks.records(save)
-    except (featurelib.money.SaveError, ValueError, TypeError, IndexError, KeyError):
-        return None
-    repeated = {key for key, count in Counter(key for key, _ in records).items() if count > 1}
+    if result_owners is None:
+        if sum(entry[0] == tasks.SEC_COMPLETION for entry in save.ents) != 1:
+            return None
+        try:
+            records = tasks.records(save)
+        except (featurelib.money.SaveError, ValueError, TypeError, IndexError, KeyError):
+            return None
+        result_owners = dict(records), {key for key, count in Counter(key for key, _ in records).items() if count > 1}
+    completed, repeated = result_owners
     owner = fields.stats.tables["owner"][group["owner"][index]]
-    if not _story_owner(owner, dict(records), repeated, fields, duplicates):
+    if not _story_owner(owner, completed, repeated, fields, duplicates):
         return None
     item = _story_result_field(fields, duplicates, base, owner)
     return item if item and item["path"] == path else None
 
 
+def stage_story_results(editor, edits, error):
+    """Use the verified replay fields and keep the save rebuild atomic for a whole chapter."""
+    if not edits:
+        return
+    save = featurelib.Save(editor.working_path.read_bytes())
+    if not all(sum(entry[0] == section for entry in save.ents) == 1
+               for section in (featurelib.STATS, tasks.SEC_COMPLETION)):
+        raise error("not_editable", "The saved story result sections could not be verified.")
+    records = tasks.records(save)
+    owners = dict(records), {key for key, count in Counter(key for key, _ in records).items() if count > 1}
+    fields = StatFields(editor)
+    stats = fields.stats
+    duplicates = duplicate_stat_keys(stats)
+    seen, changes = set(), {}
+    before, after = {}, {}
+    for edit in edits:
+        if edit["section"] != "0635cbd9" or edit["path"] in seen:
+            raise error("bad_value", "Choose one edit for each saved story result.")
+        path = edit["path"]
+        seen.add(path)
+        control = story_result_control(save, fields, duplicates, path, owners)
+        if not control or control["expected"] != edit["expected"]:
+            raise error("stale_field", "Reload the story result before editing.")
+        raw = edit["value"]
+        if type(raw) not in (int, str) or not re.fullmatch(r"[0-9]{1,19}", str(raw)):
+            raise error("bad_value", "Enter a nonnegative whole number.")
+        value = int(raw)
+        prior = int(control["value"])
+        if value > (9223372036854775807 if control["gameType"] == "int64" else 255):
+            raise error("out_of_range", "The story result exceeds its saved field range.")
+        if value == prior:
+            continue
+        base, qualifier, owner = control["expected"][:3]
+        if not stats.set(base, qualifier, value, control["label"], owner):
+            raise error("not_editable", "The story result is unavailable.")
+        changes[base, qualifier, owner] = value
+        before[path], after[path] = prior, value
+    if not changes:
+        return
+    text, log = stats.apply()
+    save.set_text(featurelib.STATS, text)
+    built = save.build()
+    verified = featurelib.Save(built)
+    stored = featurelib.Stats(verified.text(featurelib.STATS))
+    if (verified.secs != save.secs or len(log) != len(changes)
+            or any(stored.value(*identity) != value for identity, value in changes.items())):
+        raise error("write_failed", "The saved results could not be verified.")
+    editor._commit(built, "0635cbd9", "/story-recap/results", "Story replay results", before, after)
+
+
 def story_rows(editor, data, tab):
     fields = StatFields(editor)
-    stat = fields.get
     stats_duplicates = duplicate_stat_keys(fields.stats)
     records = tasks.records(editor._save)
     completed = dict(records)
@@ -1756,17 +1809,19 @@ def story_rows(editor, data, tab):
         record["storyRecords"] = []
         for n, owner in enumerate(owners, 1):
             suffix = f" {n}" if len(owners) > 1 else ""
-            clock = stat("Best time" + suffix, "bestcompletiontime", 0, owner, "ms")
-            medal = bits = None
+            clock = medal = bits = None
             if unique_sections and _story_owner(owner, completed, repeated, fields, stats_duplicates):
-                medal, bits = (_story_result_field(fields, stats_duplicates, base, owner) for base in STORY_RESULT_FIELDS)
-                for item in (medal, bits):
+                medal, bits, clock = (_story_result_field(fields, stats_duplicates, base, owner) for base in STORY_RESULT_FIELDS)
+                if clock:
+                    clock["label"] += suffix
+                for item in (medal, bits, clock):
                     if item:
                         item.update(storyTitle=record["label"], recordName=f"{record['label']} · Record {n}")
             record["storyRecords"].append(dict(
                 recorded=owner in completed,
                 kind=tasks.TYPES.get(completed.get(owner), "Unknown") if owner in completed else None,
                 timeLabel=clock["label"] if clock else None,
+                timePath=clock["path"] if clock else None,
                 medalPath=medal["path"] if medal else None,
                 medalCode=str(medal["value"]) if medal else None,
                 bitsPath=bits["path"] if bits else None))

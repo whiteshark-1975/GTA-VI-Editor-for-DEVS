@@ -260,6 +260,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Expand a title to inspect its saved results. Choose a chapter, use the current filters or pick individual results. Review proposed best times, medal codes or challenge bits before applying. These edits affect replay results. They do not rewind the story, select alternate choices or change a safehouse.
+
 Select the Prologue, Chapters 1–5 or Unassigned. Expand a title to distinguish separate tasks and completion records. Inspect best time, medal code and challenge bits 7 through 0 where supported. Editing an existing result leaves story progression unchanged. A withdrawn or unoffered row is different from a failed mission.
 
 ## Cheats

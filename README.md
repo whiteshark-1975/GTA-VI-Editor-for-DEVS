@@ -49,7 +49,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 | [Gangs](GUIDE.md#gangs) | [Pick hideouts](docs/gangs-clear.png) across gangs or follow a location thumbnail. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
 | [Robberies](GUIDE.md#robberies) | [Review multiple locations](docs/robberies-review.png) across business categories. Check individual registers, safes and vaults alongside location totals. |
 | [Challenges](GUIDE.md#challenges) | [Pick objectives](docs/challenge-selection.png) across eight groups and preview counters, skips and tracker changes. |
-| Story Recap | Review results, edit mission totals and select the last mission reference. See the [mission and stage research plan](save-library/06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) for playable rollback, which is still under investigation. |
+| Story Recap | [Review replay results](docs/story-results.png), edit mission totals and select the last mission reference. See the [mission and stage research plan](save-library/06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) for playable rollback, which is still under investigation. |
 | [Cheats](GUIDE.md#cheats) | [Preview menu unlocks](docs/cheats-bulk.png) by type or across all five categories. An unlock flag alone cannot establish use. |
 
 Availability varies by save. Read-only evidence, unsupported combinations and missing records can limit editing. See the [999% save’s full section index](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save) for real examples of all 16 sections.

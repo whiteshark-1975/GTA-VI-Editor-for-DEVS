@@ -548,6 +548,8 @@ Review challenge completions and linked counters across eight categories. [Field
 
 ## Story recap
 
+Review replay results by chapter and return to the correct tab for staged changes. [Field notes](save-library/sections/story/README.md)
+
 ### Prologue · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/story-recap-01.md)
 
 **Record fields** — Actual in save, Completion records, Best time 2, Medal code, Challenge bits

@@ -63,3 +63,9 @@ Check prerequisites before writing progression or rewards.
 ## Additional references
 
 - [mission-layout-leads.tsv](mission-layout-leads.tsv)
+
+## Review saved replay results by chapter
+
+Expand a title to inspect its saved results. Choose a chapter, use the current filters or pick individual results. Review proposed best times, medal codes or challenge bits before applying. These edits affect replay results. They do not rewind the story, select alternate choices or change a safehouse.
+
+Three fixtures each exposed 143 result records and 429 individual editable values. The released v1.0.2 save lists 442 mission and task rows across seven tabs. The 143 replay results contain 129 positive times and 14 zero times. Medal codes are numeric. Grades and the gameplay meaning of individual bits need controlled before and after comparisons.

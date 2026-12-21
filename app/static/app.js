@@ -2,12 +2,13 @@ class PendingEdits extends Map {
   set(key,edit){
     if(edit.item && !["studio","time_record","region_visit"].includes(edit.item.mode) && state.selectedDomain){
       const page=edit.input?.closest?.(".crew-panel")?.dataset?.page;
-      edit.origin={area:state.selectedDomain,tab:state.selectedSubnav,page,choice:state.selectedTertiary,
+      edit.origin??={area:state.selectedDomain,tab:state.selectedSubnav,page,choice:state.selectedTertiary,
         wardrobe:edit.item.mode==="wardrobe"?state.wardrobeView?.group:undefined,
         garage:state.selectedDomain==="garage"?state.garageTab||0:undefined,
         section:state.selectedDomain==="advanced"?state.selectedSection:undefined};
-      edit.listFilter=$("#fieldSearch")?.value?.trim()||"";
-      edit.listOffset=state.offset;
+      const current=edit.origin.area===state.selectedDomain&&edit.origin.tab===state.selectedSubnav;
+      edit.listFilter??=current?$("#fieldSearch")?.value?.trim()||"":"";
+      edit.listOffset??=current?state.offset:0;
     }
     return super.set(key,edit);
   }
@@ -2857,6 +2858,7 @@ function renderFields() {
   }
   if(state.selectedDomain==="challenges"&&!grouped.length)renderChallengeBulk(list,[],()=>true);
   if(state.selectedDomain==="cheats"&&!grouped.length)renderCheatBulk(list,()=>[]);
+  if(state.selectedDomain==="story-recap"&&!grouped.length)renderStoryBulk(list,()=>[]);
 
   if (state.selectedDomain === "stats" && state.selectedSubnav === "wanted") {
     renderCounterSection(records, grouped.filter(row=>row.lifetimeCrime), "Lifetime crimes", "lifetimeCrimesOpen");
@@ -4884,6 +4886,205 @@ function renderMissionTotals(parent){
   return rows.length;
 }
 
+function storyBulkEntries(rows,tab){
+  return rows.flatMap(row=>{
+    const records=row.storyRecords?.length?row.storyRecords:[{}];
+    return records.map((rec,index)=>{
+      const fields={};
+      for(const type of ["time","medal","bits"])fields[type]=row.values.find(value=>value.path&&value.path===rec[type+"Path"]);
+      const title=records.length>1?row.label+" · Record "+(index+1):row.label;
+      return {title,tab,fields};
+    });
+  });
+}
+
+function planStoryBulk(entries, operation, limit, bit, enabled, pending){
+  const paths=new Set([...pending.values()].filter(edit=>edit.item.section==="0635cbd9").map(edit=>edit.item.path));
+  const seen=new Set();
+  return entries.map(({title,tab,fields})=>{
+    const record={title,tab};
+    const item=fields[operation];
+    const skip=reason=>({...record,reason});
+    if(!item?.path||item.readOnly||!item.expected)return {...skip("No verified saved field for this action"),unavailable:true};
+    if(seen.has(item.path))return skip("Same saved result shown elsewhere");
+    seen.add(item.path);
+    if(paths.has(item.path))return skip("Already has a pending edit");
+    if(operation!=="bits"&&limit===null)return skip("Enter a result value");
+    const old=BigInt(item.value);
+    let updated,description;
+    if(operation==="time"){
+      if(old===0n)return skip("No positive best time recorded");
+      if(old<=limit)return skip("Saved time already meets the limit");
+      updated=limit;
+      description="Best time · "+formattedStat("ms",old)+" → "+formattedStat("ms",updated);
+    }else if(operation==="medal"){
+      if(old===limit)return skip("Medal code already set");
+      updated=limit;
+      description="Medal code · "+old+" → "+updated;
+    }else{
+      const mask=1n<<BigInt(bit);
+      updated=enabled?old|mask:old&~mask;
+      if(updated===old)return skip("Bit "+bit+(enabled?" already set":" already clear"));
+      description="Bit "+bit+(enabled?" set":" cleared")+" · "+old.toString(2).padStart(8,"0")+" → "+updated.toString(2).padStart(8,"0");
+    }
+    return {...record,key:pendingKey(item),description,change:{item:{...item,recordName:title,storyBulk:true},value:String(updated),
+      expected:item.expected,description,origin:{area:"story-recap",tab},listFilter:"",listOffset:0}};
+  });
+}
+
+function renderStoryBulk(container,current){
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(className)node.className=className;
+    parent.append(node);
+    return node;
+  };
+  const title="Edit saved results in bulk";
+  const open=add(container,"button",title,"secondary story-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const revision=state.revision;
+    const tab=state.selectedSubnav;
+    const section=state.selectedSection;
+    const chapters=state.domains.find(domain=>domain.id==="story-recap").subnav;
+    const controller=new AbortController();
+    const selected=new Set();
+    const pages=new Map();
+    const dialog=add(document.body,"dialog","","story-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    const help=add(dialog,"p","","muted");
+    const controls=add(dialog,"div","","story-bulk-controls");
+    function select(parent,label,options){
+      const input=add(add(parent,"label",label+" "),"select");
+      input.setAttribute("aria-label",label);
+      for(const [key,name] of options)add(input,"option",name).value=key;
+      return input;
+    }
+    const operation=select(controls,"Field",[["time","Limit recorded best times"],["medal","Set medal codes"],["bits","Set or clear a challenge bit"]]);
+    const scope=select(controls,"Scope",[["current","Current filter"],["chapter","Current chapter"],
+      ["all","All chapters and unassigned"],["selected","Pick results"]]);
+    const inputLabel=add(controls,"label");
+    const inputTitle=add(inputLabel,"span");
+    const input=add(inputLabel,"input");
+    input.type="text";
+    const bits=add(controls,"div","","story-bulk-bits");
+    const bit=select(bits,"Challenge bit",Array.from({length:8},(_,index)=>[String(index),"Bit "+index]));
+    const setting=select(bits,"Value",[["on","Set bit"],["off","Clear bit"]]);
+    const choices=add(dialog,"div","","story-bulk-choices");
+    const count=add(dialog,"p","","story-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const details=add(dialog,"details","","story-bulk-details");
+    add(details,"summary","Review changes and skips");
+    const lines=add(details,"ul");
+    const actions=add(dialog,"div","","story-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], generation=0, loading=true;
+    function target(){
+      if(operation.value==="bits")return null;
+      input.dataset.type="integer";
+      input.dataset.unit=operation.value==="time"?"ms":"";
+      input.dataset.gameType=operation.value==="time"?"int64":"u8";
+      input.dataset.trialTime=operation.value==="time"?"1":"";
+      try{
+        const value=BigInt(parseInput(input));
+        return operation.value==="time"&&value===0n?null:value;
+      }catch{return null;}
+    }
+    const plan=()=>planStoryBulk(rows.filter(row=>scope.value!=="selected"||selected.has(row)),
+      operation.value,target(),bit.value,setting.value==="on",state.pending);
+    function preview(){
+      const field=operation.value;
+      const time=field==="time";
+      bits.hidden=field!=="bits";
+      inputLabel.hidden=field==="bits";
+      inputTitle.textContent=time?"Maximum best time ":"Medal code ";
+      input.placeholder=time?"00:05:00.000":"0–255";
+      input.inputMode=time?"text":"numeric";
+      help.textContent={time:"Reduce longer saved times. Faster times, zeros, and missing records stay as saved.",
+        medal:"Set an exact saved medal code. Grade names are unverified.",
+        bits:"Change one saved bit and keep the other seven. Objective names are unverified."}[field]+" Story progress stays as saved.";
+      if(loading)return;
+      const valid=field==="bits"||target()!==null;
+      const result=plan();
+      const ready=result.filter(row=>row.change);
+      const unavailable=result.filter(row=>row.unavailable);
+      const skipped=result.filter(row=>!row.change&&!row.unavailable);
+      count.textContent=valid?ready.length+" to change · "+skipped.length+" skipped · "+unavailable.length+" without results":time?
+        "Enter a positive time as HH:MM:SS.mmm or whole milliseconds.":"Enter a whole medal code from 0 to 255.";
+      stage.disabled=!valid||!ready.length;
+      lines.replaceChildren();
+      if(details.open)for(const row of [...ready,...skipped,...unavailable])add(lines,"li",row.title+" · "+(row.reason||row.description),row.reason?"muted":"");
+    }
+    function drawChoices(){
+      for(const row of rows){
+        const label=add(choices,"label","","story-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=selected.has(row);
+        add(label,"span",row.title+" · "+(chapters.find(chapter=>chapter.id===row.tab)?.title||"Story Recap"));
+        tick.onchange=()=>{
+          if(tick.checked)selected.add(row);
+          else selected.delete(row);
+          preview();
+        };
+      }
+    }
+    function read(id){
+      if(!pages.has(id))pages.set(id,api("/api/fields?section="+encodeURIComponent(section)+"&domain=story-recap&subnav="+encodeURIComponent(id)+"&limit=200",
+        {signal:controller.signal}).then(payload=>{
+        if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total)throw Error("The saved story results could not be loaded.");
+        return storyBulkEntries(payload.fields,id);
+      }).catch(error=>{pages.delete(id);throw error;}));
+      return pages.get(id);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      choices.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading story results…";
+      preview();
+      try{
+        const data=scope.value==="current"?storyBulkEntries(current(),tab):scope.value==="chapter"?await read(tab):
+          (await Promise.all(chapters.map(chapter=>read(chapter.id)))).flat();
+        if(controller.signal.aborted||request!==generation)return;
+        rows=data;
+        loading=false;
+        if(!choices.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    operation.onchange=()=>{input.value="";preview();};
+    input.oninput=bit.onchange=setting.onchange=details.ontoggle=preview;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".story-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
+}
+
 function renderStoryRecords(parent,rows){
   const add=(to,tag,cls,text)=>{
     const el=document.createElement(tag);
@@ -4922,6 +5123,7 @@ function renderStoryRecords(parent,rows){
     }
     expand.textContent=open?"Collapse results":"Expand results";
   };
+  renderStoryBulk(bar,()=>rows.filter((_,index)=>!host.children[index].hidden));
   const active=item=>item&&(state.pending.has(pendingKey(item)) ||
     (state.reviewTarget?.mode===item.mode && state.reviewTarget.path===item.path));
   for(const field of rows){
@@ -9315,7 +9517,8 @@ function buildChanges(pending){
         ...(item.activityAuto&&item.stuntLocation?{stuntAuto:true}:{}),
         ...(item.challengeBulk?{challengeBulk:true}:{}),
         ...(item.robberyBulk?{robberyBulk:true}:{}),
-        ...(item.robberyCreate?{robberyCreate:true}:{})});
+        ...(item.robberyCreate?{robberyCreate:true}:{}),
+        ...(item.storyBulk?{storyBulk:true}:{})});
     }
     return changes;
 }

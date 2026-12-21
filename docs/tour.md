@@ -169,3 +169,11 @@ Choose Unlock cheats in bulk to review the current filter, one category, all 61 
 ![Unlock all preview on mobile](cheats-bulk.png)
 
 ![Spawn vehicle photos and icons](cheats-spawn.png)
+
+## Review saved replay results by chapter
+
+Expand a title to inspect its saved results. Choose a chapter, use the current filters or pick individual results. Review proposed best times, medal codes or challenge bits before applying. These edits affect replay results. They do not rewind the story, select alternate choices or change a safehouse.
+
+![An expanded mission and saved best time](story-results.png)
+
+![Replay review on mobile](story-bulk.png)
