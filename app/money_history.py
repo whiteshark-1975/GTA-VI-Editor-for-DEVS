@@ -20,7 +20,7 @@ CONTACTS = {
     "moses": ("Moses Watkins", {"soldfence"}),
     "pilotpete": ("Pete Wozniak", set()),
     "randy": ("Randy Kozlov", {"soldfence"}),
-    "raul": ("Raul", set()),
+    "raul": ("Raul", {"solddrugs", "soldjewelry", "soldcash", "soldvehicles", "soldfence"}),
     "tyrone": ("Tyrone Russo", {"solddrugs", "soldjewelry", "soldcash", "soldfence"}),
     "yasmani": ("Yasmani Cabrera", {"solddrugs", "soldjewelry", "soldcash", "soldfence"}),
 }

@@ -3683,6 +3683,10 @@
     "bytes": 5571,
     "sha256": "ccb6f049f079a2d39f097d94072dcc82c72b7b6f5ed18487920f853372a029fb"
   },
+  "sections/contacts/contact_progress.py.txt": {
+    "bytes": 4441,
+    "sha256": "9f5c27d5c16d233810b7e7fda1daeb02b25fe0f525b7d6eee6bfd908b818d810"
+  },
   "sections/contacts/contacts-fields.tsv": {
     "bytes": 13195,
     "sha256": "71af75c992a1d580978c00fa600f67f8d4d8b4a31e15d4e6be1258b8eab5cf06"
@@ -3696,8 +3700,8 @@
     "sha256": "047ad8ded23927fd904f8615c7a08466af51f6078e03aefe74edcb2f0ab6c20c"
   },
   "sections/contacts/README.md": {
-    "bytes": 1828,
-    "sha256": "b17f8fd53bfc8e9ddabfeb2d5fc9df9cb6b7148129f489a5826c88f11b11fe71"
+    "bytes": 2649,
+    "sha256": "b0bb4066ec27111f315dd81c5f0e7ca2b80cf20cefdbc6cd3f115f55708ecd40"
   },
   "sections/fishing/index.json": {
     "bytes": 127,

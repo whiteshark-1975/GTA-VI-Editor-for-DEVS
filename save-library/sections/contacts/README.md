@@ -36,3 +36,9 @@ Progress contacts and phone contacts have different scopes.
 - [socialposts__NP_BOOLS.json](../../generated/named/full/socialposts__NP_BOOLS.json)
 - [socialposts__NP_EMPTY.json](../../generated/named/full/socialposts__NP_EMPTY.json)
 - [socialposts__NP_FLOW_DONE.json](../../generated/named/full/socialposts__NP_FLOW_DONE.json)
+
+## Edit contact progress and fencing history
+
+Use Jump to contact to reach one of ten illustrated cards. Compare Bret’s personal and overall target-deck counts or check Raul’s separate sales history. Auto-set can raise supported counters to a minimum. Review skipped records, pending edits and totals before applying.
+
+The verified v1.0.2 copy exposes 70 values on ten progress cards and nine additional sales fields. The three original shared fields are total vehicles fenced, Raul’s vehicles and an unidentified item count. Raul’s six further rows cover fence missions and five proceeds counters. Stored history does not prove which items a buyer accepts. Bret’s two deck counters are distinct. Auto-set targets at least 15 for each and updates linked checklist credit without inventing individual missions.

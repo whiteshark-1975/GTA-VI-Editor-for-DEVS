@@ -135,3 +135,11 @@ Start with the numbered objectives. Choose Review completions to preview the cur
 ![Select objectives from any category](challenge-selection.png)
 
 ![Counter changes and skips on mobile](challenge-mobile.png)
+
+## Edit contact progress and fencing history
+
+Use Jump to contact to reach one of ten illustrated cards. Compare Bret’s personal and overall target-deck counts or check Raul’s separate sales history. Auto-set can raise supported counters to a minimum. Review skipped records, pending edits and totals before applying.
+
+![Contact details and shared counters](contacts-progress.png)
+
+![Preview the selected targets](contacts-auto.png)

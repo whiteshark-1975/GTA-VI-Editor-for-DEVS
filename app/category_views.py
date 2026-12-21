@@ -1846,8 +1846,16 @@ def _contact_total_rows(fields, duplicates):
             if type(field["value"]) is int and 0 <= field["value"] <= featurelib.M32:
                 values.append(dict(field, recordName=label, contactTotal=True, sourcePath=field["path"],
                                    minimum=0, maximum=featurelib.M32))
+                if owner == "raul":
+                    values[-1]["contactBulkKind"] = "vehicles"
         if values:
             rows.append(dict(label=label, description="", sectionName="Contact totals", values=values))
+    history = [_contact_counter(fields,duplicates,label,base,qualifier,"raul",history=True)
+               for label,base,qualifier in CONTACT_HISTORY if base!="fenced"]
+    history = [dict(field,recordName="Raul · Fencing history") for field in history if field.get("path")]
+    if history:
+        rows.append(dict(label="Raul · Fencing history",description="Saved history",sectionName="Contact totals",
+                         values=history,contactHistoryPanel=True))
     return rows
 
 
@@ -1863,27 +1871,34 @@ def _contact_fact(label, value="Unverified"):
     return dict(label=label, type="string", readOnly=True, value=value)
 
 
-def _contact_counters(fields, duplicates):
-    def counter(label, base, qualifier, owner="story000", *, unit=None, history=False):
-        if not fields:
-            return _contact_fact(label, "Unavailable")
-        storage = CONTACT_STORAGE[base]
-        field = game_stat(fields, owner, duplicates, label, base, storage, qualifier)
-        value = field["value"]
-        if base == "lifetimemoneyearned" or base == "huntingcashcollected":
-            unit = "money"
-        low, high = featurelib.savedit.TYPE_RANGE[storage]
-        if type(value) is not int or not low <= value <= high:
-            return _contact_fact(label, "Unavailable")
-        field.update(value=str(value) if storage == "int64" else value, unit=unit, contactStat=True,
-                     sourcePath=field["path"])
-        if history:
-            field.update(contactHistory=True, hint="Saved history. Changing it does not record a sale or change available offers.")
-        if base == "numcompleted" and owner in ("moses", "randy", "tyrone"):
+def _contact_counter(fields, duplicates, label, base, qualifier, owner="story000", *, unit=None, history=False):
+    if not fields:
+        return _contact_fact(label, "Unavailable")
+    storage = CONTACT_STORAGE[base]
+    field = game_stat(fields, owner, duplicates, label, base, storage, qualifier)
+    value = field["value"]
+    if base in ("lifetimemoneyearned","huntingcashcollected"):
+        unit = "money"
+    low, high = featurelib.savedit.TYPE_RANGE[storage]
+    if type(value) is not int or not low <= value <= high:
+        return _contact_fact(label, "Unavailable")
+    field.update(value=str(value) if storage == "int64" else value, unit=unit, contactStat=True,
+                 sourcePath=field["path"])
+    if history:
+        field.update(contactHistory=True, hint="Saved history. Changing it does not record a sale or change available offers.")
+    if (base,qualifier)==("numcompleted","fencemissions"):
+        field["contactBulkKind"] = "missions"
+        if owner in ("moses", "randy", "tyrone"):
             import mission_totals
-            # The same saved fence mission control is already offered in Story Recap.
             field.update(mode=mission_totals.MODE, missionTotal=True, missionGroup="Fence missions")
-        return field
+    elif (base,qualifier)==("fenced","vehicle"):
+        field["contactBulkKind"] = "vehicles"
+    return field
+
+
+def _contact_counters(fields, duplicates):
+    def counter(*args, **kwargs):
+        return _contact_counter(fields,duplicates,*args,**kwargs)
 
     def jobs(owner, label):
         return counter(label, "numcompleted", "fencemissions", owner)
@@ -1900,6 +1915,7 @@ def _contact_counters(fields, duplicates):
 
     cards = {
         "Bret Vogel": [counter("Target decks completed", activities2.B_DECKS, activities2.BRET, unit="/ 15"),
+                       counter("Overall target decks completed", activities2.B_DECKS, 0, unit="/ 15"),
                        counter("Species sold", "uniquehuntinganimalssold", "animal"),
                        counter("Animals sold", "huntinganimalssold", activities2.BRET),
                        counter("Cash earned", "huntingcashcollected", activities2.BRET)],
@@ -1947,12 +1963,15 @@ def contact_rows(editor):
     species_key = (featurelib.h("huntingmostsoldanimalspecies"), featurelib.h("animal"), featurelib.h(featurelib.STORY))
     species_name = (gamelabels.QUALIFIER_LABELS.get(species["value"]) if species and species_key not in duplicates
                     and species["type"] == "u32" and type(species["value"]) is int else None)
-    cards["Bret Vogel"].insert(3, dict(_contact_fact("Most sold species", species_name or "Unknown"),
+    cards["Bret Vogel"].insert(4, dict(_contact_fact("Most sold species", species_name or "Unknown"),
                                       tone="good" if species_name else None))
     cards["Kenton Rees"].insert(0, wrecks)
     cards["Randy Kozlov"].insert(0, _contact_fact("Export list completed"))
     cards["Tyrone Russo"].insert(0, _contact_fact("Kitty Litter operation shut down"))
-    return [dict(label=name, sectionName="Contacts", values=values,
+    from contact_progress import bret_control
+    bret = bret_control(editor._save,fields,duplicates) if fields else None
+    return [dict(label=name,sectionName="Contacts",values=values,
+                 **({"bretAuto":bret} if name=="Bret Vogel" and bret else {}),
                  description=" / ".join(item["label"] for item in values)) for name, values in cards.items()]
 
 

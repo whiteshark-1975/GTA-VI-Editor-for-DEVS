@@ -16,6 +16,7 @@ import compendium
 import discovery
 import progress_fields
 import challenge_counters
+import contact_progress
 import challenge_scores
 import last_mission
 import cheat_extras
@@ -1023,6 +1024,10 @@ def batch(editor, body, verify, preview=False):
     robbery_fields.check_history_batch(editor._save, changes, EditorError)
     robbery_fields.check_bank_records_batch(editor._save, changes, EditorError)
     challenge_counters.check_batch(editor._save, changes, EditorError)
+    try:
+        contact_progress.check_batch(editor,changes,EditorError)
+    except contact_progress.READ_ERRORS as exc:
+        raise EditorError("not_editable", "The target deck counters could not be verified.") from exc
     last_mission.check_batch(editor._save, changes, EditorError)
     cheat_extras.check_batch(editor._save, changes, EditorError)
     additional_stats.check_batch(changes, EditorError)

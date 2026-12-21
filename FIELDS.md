@@ -302,27 +302,35 @@ Preview editable scores and times for four activities and track range reward thr
 
 ## Contacts
 
+Compare both of Bret’s deck counters and edit six additional fields for Raul. [Field notes](save-library/sections/contacts/README.md)
+
 ### Contacts · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/contacts-01.md)
 
-**Bret Vogel** — Target decks completed, Species sold, Animals sold, Most sold species, Cash earned
+**Bret Vogel** — Target decks completed, Overall target decks completed, Species sold, Animals sold, Most sold species (read-only), Cash earned
 
-**Brian Heder** — Jobs completed, Cash from drop-offs
+**Brian Heder** — Jobs completed, Cash from drop-offs, Vehicle count (stored), Narcotics proceeds, Jewelry proceeds, Marked bill proceeds, Vehicle proceeds
 
-**Donnie Carter** — Lost drug signals tracked, Cash from drop-offs
+**Donnie Carter** — Lost drug signals tracked, Cash from drop-offs, Vehicle count (stored), Narcotics proceeds, Jewelry proceeds, Marked bill proceeds, Vehicle proceeds
 
-**Dunk Porter** — Tips completed, Narcotics fenced, Jewelry fenced, Marked bills fenced, Cash earned
+**Dunk Porter** — Tips completed, Narcotics fenced, Jewelry fenced, Marked bills fenced, Cash earned, Vehicle count (stored), Vehicle proceeds
 
-**Kenton Rees** — Shipwrecks cleared, Meteorites sold, Doubloons sold, Cash earned
+**Kenton Rees** — Shipwrecks cleared (read-only), Meteorites sold, Doubloons sold, Cash earned, Jason · Treasure proceeds, Lucia · Treasure proceeds
 
-**Moses Watkins** — Vehicles fenced, Cash earned
+**Moses Watkins** — Vehicles fenced, Cash earned, Fence missions completed, Narcotics proceeds, Jewelry proceeds, Marked bill proceeds, Vehicle proceeds
 
-**Pete Wozniak** — Drug drops completed
+**Pete Wozniak** — Drug drops completed, Vehicle count (stored), Narcotics proceeds, Jewelry proceeds, Marked bill proceeds, Vehicle proceeds, Total fencing proceeds
 
-**Randy Kozlov** — Export list completed, Vehicles fenced, Cash earned
+**Randy Kozlov** — Export list completed (read-only), Vehicles fenced, Cash earned, Fence missions completed, Narcotics proceeds, Jewelry proceeds, Marked bill proceeds, Vehicle proceeds
 
-**Tyrone Russo** — Kitty Litter operation shut down, Narcotics fenced, Jewelry fenced, Marked bills fenced, Cash earned
+**Tyrone Russo** — Kitty Litter operation shut down (read-only), Narcotics fenced, Jewelry fenced, Marked bills fenced, Cash earned, Fence missions completed, Vehicle count (stored), Vehicle proceeds
 
-**Yasmani Cabrera** — Robbery tips completed, Narcotics fenced, Jewelry fenced, Marked bills fenced, Cash earned
+**Yasmani Cabrera** — Robbery tips completed, Narcotics fenced, Jewelry fenced, Marked bills fenced, Cash earned, Vehicle count (stored), Vehicle proceeds
+
+**Vehicles fenced** — Total, Raul
+
+**Unidentified fenced items** — Total
+
+**Raul · Fencing history** — Fence missions completed, Narcotics proceeds, Jewelry proceeds, Marked bill proceeds, Vehicle proceeds, Total fencing proceeds
 
 ## Gangs
 

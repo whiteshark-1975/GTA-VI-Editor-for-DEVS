@@ -45,7 +45,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 | [Equipment](GUIDE.md#equipment) | [Review 12 tools](docs/equipment.png), compare character inventories and edit usage independently. |
 | [Collections](GUIDE.md#collections) | [Give unheld cards](docs/collection-review.png) and compare ownership with pickup evidence. Explore street art, murals and underwater discoveries. |
 | [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. [Preview results](docs/activity-auto.png) for ranges, race challenges, stunts and drone routes. |
-| [Contacts](GUIDE.md#contacts) | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
+| [Contacts](GUIDE.md#contacts) | [Check contact progress](docs/contacts-progress.png), review Raul’s sales and set minimum targets. |
 | [Gangs](GUIDE.md#gangs) | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
 | [Robberies](GUIDE.md#robberies) | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
 | [Challenges](GUIDE.md#challenges) | [Pick objectives](docs/challenge-selection.png) across eight groups and preview counters, skips and tracker changes. |

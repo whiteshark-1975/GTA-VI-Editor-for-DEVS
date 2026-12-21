@@ -79,6 +79,7 @@ import category_views  # noqa: E402
 import animal_history
 import animal_stat_creation
 import bottle_records
+import contact_progress
 import driving_records  # noqa: E402
 import consumption_records
 import mission_totals
@@ -2203,6 +2204,11 @@ class SaveEditor:
                 return challenge_scores.update(self, hash_value, pointer, value, expected, EditorError)
             except challenge_scores.READ_ERRORS as exc:
                 raise EditorError("not_editable", "The saved challenge score could not be verified.") from exc
+        if mode == contact_progress.MODE:
+            try:
+                return contact_progress.update(self,hash_value,pointer,value,expected,EditorError)
+            except contact_progress.READ_ERRORS as exc:
+                raise EditorError("not_editable", "The target deck counters could not be verified.") from exc
         if mode == challenge_counters.MODE:
             try:
                 return challenge_counters.update(self, hash_value, pointer, value, expected, EditorError)

@@ -126,6 +126,7 @@ async function openEditor(resuming=false) {
   state.collectionSelection=new Set();
   state.activityAutoSelection=new Set();
   state.challengeSelection=new Set();
+  state.contactSelection=new Set();
   state.cardStatusFilter="All";
   state.equipmentSelection=new Set();
   state.equipmentFilter="all";
@@ -2768,20 +2769,33 @@ function renderFields() {
   if(state.selectedDomain==="contacts" && !hasMenu){
     const query=(state.query||"").trim().toLowerCase();
     const totals=(state.contactTotals||[]).filter(r=>["Contact totals",r.label,...r.values.map(v=>v.label)].join(" ").toLowerCase().includes(query));
+    renderContactBulk(list,contactBulkRows(state.fields,totals));
     if(totals.length){
       const section=document.createElement("section");
       section.className="race-history contact-totals";
       section.setAttribute("aria-label","Contact totals");
-      for(const row of totals)for(const v of row.values){
-        const label=document.createElement("label");
-        label.textContent=row.label+" · "+v.label;
-        if(!v.readOnly){
-          const input=inputFor(v);
-          input.setAttribute("aria-label",label.textContent);
-          label.append(input);
-          bindPendingInput(input,v);
-        }else label.append(" · "+v.value);
-        section.append(label);
+      for(const row of totals){
+        let parent=section;
+        if(row.contactHistoryPanel){
+          parent=document.createElement("details");
+          parent.className="contact-raul-history";
+          parent.open=!!query||row.values.some(v=>state.pending.has(pendingKey(v)));
+          const summary=document.createElement("summary");
+          summary.textContent=row.label;
+          parent.append(summary);
+          section.append(parent);
+        }
+        for(const v of row.values){
+          const label=document.createElement("label");
+          label.textContent=row.contactHistoryPanel?v.label+(v.unit==="money"?" ($)":""):row.label+" · "+v.label;
+          if(!v.readOnly){
+            const input=inputFor(v);
+            input.setAttribute("aria-label",row.label+" · "+v.label);
+            label.append(input);
+            bindPendingInput(input,v);
+          }else label.append(" · "+v.value);
+          parent.append(label);
+        }
       }
       const help=document.createElement("small");
       help.textContent="Shared sale counters are independent of contact cards. The unidentified item has no confirmed in-game name.";
@@ -3583,6 +3597,163 @@ function bindPendingInput(input, field) {
       }
     });
   }
+}
+
+function contactBulkRows(cards, totals){
+  const raul=totals.flatMap(row=>row.contactHistoryPanel?row.values:row.values.filter(v=>v.label==="Raul")
+    .map(v=>({...v,label:row.label})));
+  return raul.length?[...cards,{label:"Raul · Fencing history",values:raul}]:cards;
+}
+
+function planContactBulk(rows, operation, threshold, pending){
+  return rows.map(row=>{
+    const result={name:row.label};
+    const item=operation==="bret"?row.bretAuto:row.values.find(v=>v.contactBulkKind===operation);
+    if(!item?.path||item.readOnly)return {...result,reason:"No verified saved field for this action"};
+    const key=pendingKey(item);
+    if(pending.has(key))return {...result,reason:"Already has a pending edit"};
+    const make=(value, description)=>({...result,key,description,change:{item:{...item,contactBulk:true,recordName:row.label},
+      value,expected:item.expected??item.value,description,origin:{area:"contacts",tab:null}}});
+    if(operation==="bret"){
+      if([...pending.values()].some(edit=>item.sourcePaths.includes(edit.item.path)))
+        return {...result,reason:"Apply the pending deck counter or credit edit separately"};
+      const desired=item.value.map(saved=>Math.max(saved,item.target));
+      if(desired.every((value,i)=>value===item.value[i]))return {...result,reason:"Both deck counts already meet the target"};
+      return make(true,"Contact count "+item.value[0]+" → "+desired[0]+" · Overall count "+item.value[1]+" → "+desired[1]);
+    }
+    if(threshold==null)return {...result,reason:"Enter a minimum count"};
+    if(!/^\d+$/.test(String(item.value)))return {...result,reason:"Saved count unavailable"};
+    if(BigInt(item.value)>=threshold)return {...result,reason:"Saved value kept · "+item.value};
+    return make(String(threshold),item.label+" · "+item.value+" → "+threshold);
+  });
+}
+
+function renderContactBulk(list,current){
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(className)node.className=className;
+    parent.append(node);
+    return node;
+  };
+  const title="Auto-set contact progress";
+  const open=add(list,"button",title,"secondary contact-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const revision=state.revision;
+    const controller=new AbortController();
+    state.contactSelection??=new Set();
+    const dialog=add(document.body,"dialog","","contact-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    const help=add(dialog,"p","","muted");
+    const controls=add(dialog,"div","","contact-bulk-controls");
+    function select(label, options){
+      const field=add(add(controls,"label",label+" "),"select");
+      for(const [key,text] of options)add(field,"option",text).value=key;
+      return field;
+    }
+    const operation=select("Action",[["missions","Raise fence mission counts"],["vehicles","Raise vehicles fenced"],["bret","Bret’s target decks · 15"]]);
+    const scope=select("Scope",[["current","Current filter"],["all","All contacts"],["selected","Pick contacts"]]);
+    const minimum=add(controls,"label","Minimum count ");
+    const entered=add(minimum,"input");
+    entered.type="text";
+    entered.inputMode="numeric";
+    entered.autocomplete="off";
+    const manual=add(dialog,"section","","contact-bulk-selection");
+    const choices=add(manual,"div","","contact-bulk-choices");
+    const count=add(dialog,"p","","contact-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","","contact-bulk-details");
+    add(detail,"summary","Review changes and skips");
+    const lines=add(detail,"ul");
+    const actions=add(dialog,"div","","contact-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], all, generation=0, loading=true;
+    const maximum=()=>operation.value==="missions"?2147483647n:4294967295n;
+    const getMinimum=()=>{
+      const raw=entered.value.trim();
+      return /^\d{1,10}$/.test(raw)&&BigInt(raw)<=maximum()?BigInt(raw):null;
+    };
+    const plan=()=>planContactBulk(rows.filter(row=>scope.value!=="selected"||state.contactSelection.has(row.label)),
+      operation.value,getMinimum(),state.pending);
+    function preview(){
+      const decks=operation.value==="bret";
+      minimum.hidden=decks;
+      help.textContent=decks?"Raise both deck counters to at least 15 and update checklist credit. Individual decks stay separate.":
+        "Raise matching saved counts to the minimum you enter. Higher counts, sales and shared totals are kept.";
+      if(loading)return;
+      const valid=decks||getMinimum()!=null;
+      const result=plan();
+      const ready=result.filter(r=>r.change).length;
+      count.textContent=valid?ready+" to change · "+(result.length-ready)+" skipped":
+        "Enter a whole number from 0 to "+maximum().toLocaleString("en-US")+".";
+      stage.disabled=!valid||!ready;
+      lines.replaceChildren();
+      if(detail.open)for(const r of result)add(lines,"li",r.name+" — "+(r.reason||r.description),r.reason?"muted":"");
+    }
+    function drawChoices(){
+      choices.replaceChildren();
+      for(const row of rows){
+        const label=add(choices,"label","","contact-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=state.contactSelection.has(row.label);
+        add(label,"span",row.label);
+        tick.onchange=()=>{
+          if(tick.checked)state.contactSelection.add(row.label);
+          else state.contactSelection.delete(row.label);
+          preview();
+        };
+      }
+    }
+    async function read(){
+      const payload=await api("/api/fields?section=0635cbd9&domain=contacts&limit=500",{signal:controller.signal});
+      if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total)throw Error("The saved contact records could not be loaded.");
+      return contactBulkRows(payload.fields,payload.contactTotals||[]);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      manual.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading contact records…";
+      preview();
+      try{
+        const data=scope.value==="current"?current:await (all??=read().catch(error=>{all=null;throw error;}));
+        if(controller.signal.aborted||request!==generation)return;
+        rows=data;
+        loading=false;
+        if(!manual.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    operation.onchange=entered.oninput=detail.ontoggle=preview;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".contact-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
 }
 
 function renderContacts(list, contacts) {
@@ -8842,7 +9013,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
