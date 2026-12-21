@@ -12,6 +12,10 @@ SECTION = f"{guns.SEC:08x}"
 BATCH = "/base_weapon_grant/batch"
 PATH = re.compile(r"/base_weapon_grant/(jason|lucia)/([0-9a-f]{8})")
 READ_ERRORS = (fl.FeatureError, fl.money.SaveError, KeyError, TypeError, ValueError, IndexError)
+EXPERIMENTAL_GRANTS = {
+    0xcecd88ab: "weaponspec_special_flaregun_default",
+    0xed6e6008: "weaponspec_melee_machete_default",
+}
 
 
 def inventory(save):
@@ -25,11 +29,16 @@ def offer(who, key, revision, state, count):
         return {"reason":"Inventory could not be verified"}
     if count:
         return {"reason":"Already owned"}
-    recipe = items.GUNS.get(key)
-    if recipe is None or items.ITEMS.get(key,{}).get("k") != "weapon":
-        return {"reason":"No verified inventory recipe"}
-    if recipe.get("u") and recipe.get("ammo") and items._h(recipe["ammo"][0]) in state.ammo:
-        return {"reason":"Ammo already stored without a weapon row"}
+    spec = EXPERIMENTAL_GRANTS.get(key)
+    if spec is not None:
+        if spec not in guns.EXPERIMENTAL[who] or guns.J(spec) != key:
+            return {"reason":"No verified inventory recipe"}
+    else:
+        recipe = items.GUNS.get(key)
+        if recipe is None or items.ITEMS.get(key,{}).get("k") != "weapon":
+            return {"reason":"No verified inventory recipe"}
+        if recipe.get("u") and recipe.get("ammo") and items._h(recipe["ammo"][0]) in state.ammo:
+            return {"reason":"Ammo already stored without a weapon row"}
     return dict(mode=MODE,section=SECTION,path=f"/base_weapon_grant/{who}/{key:08x}",expected=revision,
                 label=who.title(),value=False,type="boolean")
 
@@ -45,7 +54,7 @@ def update(editor, section, path, value, expected, error, covered=()):
         raise error("not_editable","The weapon inventory is ambiguous.")
     text, inventories = inventory(save)
     revision = hashlib.sha256(text).hexdigest()
-    states, counts, targets, labels = {}, {}, [], []
+    states, counts, targets, experimental, labels = {}, {}, [], {}, []
     for key, wanted in value.items():
         match = PATH.fullmatch(key)
         if not match or wanted is not True:
@@ -62,19 +71,27 @@ def update(editor, section, path, value, expected, error, covered=()):
             raise error("not_editable",proposed["reason"])
         if key in covered:
             continue
-        targets.append(dict(owner=who,item=ident))
+        if item in EXPERIMENTAL_GRANTS:
+            experimental.setdefault(who, []).append(ident)
+        else:
+            targets.append(dict(owner=who,item=ident))
         counts[who][item] += 1
         labels.append(who.title()+" · "+items._gun_name(item))
-    if not targets:
+    if not labels:
         return {"changed":False}
-    changed, _ = items.apply(raw,{"add":targets})
+    # Keep only inventory between engine calls, since each also updates discovery and unlocks.
+    changed = raw
+    if experimental:
+        result, _ = guns.apply(raw, {"experimental":experimental})
+        save.set_text(guns.SEC,fl.Save(result).text(guns.SEC))
+        changed = save.build()
+    if targets:
+        changed, _ = items.apply(changed,{"add":targets})
     new_text, new_inv = inventory(fl.Save(changed))
     for who, desired in counts.items():
         rows = guns._view(new_inv[guns.NTH[who]],who)["rows"]
         if Counter(row["item"] for row in rows if row["list"]==3) != desired:
             raise error("write_failed","The requested weapons did not all appear in inventory.")
-    # items.apply also refreshes discovery and general unlocks by default.
-    # Its validated inventory is the only section included in this operation.
     save.set_text(guns.SEC,new_text)
     built = save.build()
     if built==raw or fl.Save(built).secs != save.secs:

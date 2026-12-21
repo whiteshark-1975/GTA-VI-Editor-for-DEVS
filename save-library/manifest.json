@@ -3807,6 +3807,10 @@
     "bytes": 1877,
     "sha256": "4b275b81cd281ae6ed549964c7273cfc15844103ea4476b252f47f2070f23db2"
   },
+  "sections/guns/base_weapon_grants.py.txt": {
+    "bytes": 5020,
+    "sha256": "be0cbeddbe08d24bf4b0aeea3369f669364ffa36fbdabec35a718b876804ac46"
+  },
   "sections/guns/build-coverage.tsv": {
     "bytes": 7427,
     "sha256": "515d8917e9d163f0be434b9ee52d4c89e6e6974a3c5989b711cba54b662f010d"
@@ -3844,8 +3848,8 @@
     "sha256": "5e80ff32d05830efdab4fd09b9f26ca3642296a2ac29a88f00069e1f87d725f1"
   },
   "sections/guns/README.md": {
-    "bytes": 7172,
-    "sha256": "10aacd58a437001bf9a0eadc53dfe82272b61022c8aa14cfa358e639704ccbea"
+    "bytes": 8340,
+    "sha256": "f92e38122e0a922295c3726843573acd831c4ed01f8cf79b1aa6d0e45bce00df"
   },
   "sections/guns/weapon-builds.tsv": {
     "bytes": 780685,

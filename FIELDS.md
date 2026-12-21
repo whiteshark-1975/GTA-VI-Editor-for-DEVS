@@ -126,6 +126,8 @@ A race reward suggestion requires all 13 known result rows, the group’s full g
 
 ## Weapons
 
+Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progress, expand a skip reason to see the affected weapons and characters. Discovery stays separate. The Pipe Wrench and Candy Suxxx Bat use labelled illustrations alongside 209 verified images. [Field notes](save-library/sections/guns/README.md)
+
 [Character grants](docs/weapon-grants.png) · [Fitted kit preview](docs/weapon-kits.png) · [Inventory and discovery rules](save-library/sections/guns/README.md)
 
 ### Guns · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/weapons-01.md)

@@ -4606,6 +4606,38 @@ function lootSlotDetails(row) {
   return box;
 }
 
+function weaponIllustration(parent,field){
+  if(state.selectedDomain!=="weapons" || !["e107d85a","6267136c"].includes(field.weaponKey))return null;
+  const wrench=field.weaponKey==="e107d85a";
+  const tile=document.createElement("span");
+  tile.className="item-photo weapon-illustration";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 128 64");
+  svg.setAttribute("role","img");
+  tile.title=field.label+" · Illustration";
+  svg.setAttribute("aria-label",tile.title);
+  const shape=(d,fill)=>{
+    const path=document.createElementNS(svg.namespaceURI,"path");
+    path.setAttribute("d",d);
+    path.setAttribute("fill",fill);
+    path.setAttribute("transform","rotate(-14 64 32)");
+    svg.append(path);
+  };
+  if(wrench){
+    shape("M75 26H102V13H83V7H107Q111 7 111 11V36H76Z","#a7bfce");
+    shape("M14 29H74L83 21H95V40H80L74 36H14Q7 32 14 29Z","#f08058");
+    shape("M21 31H71V34H21ZM82 26H91V37H82ZM97 28H109V37H97Z","#7d4037");
+    shape("M78 19H95V24H78ZM99 29H107V31H99ZM99 33H107V35H99Z","#d3dfeb");
+  }else{
+    shape("M11 28H16V30Q38 30 55 27L105 23Q116 23 116 32Q116 41 105 41L55 37Q37 34 16 34V36H11Z","#e3af79");
+    shape("M17 29H41V35H17ZM67 26L73 26L67 38H61ZM78 25L84 25L77 39H71ZM89 24L95 24L87 39H81Z","#ca5485");
+    shape("M52 29L106 25Q111 25 112 28L55 31Z","#ffe2bd");
+  }
+  tile.append(svg);
+  parent.append(tile);
+  return tile;
+}
+
 function photoTile(parent, field) {
   const tile = document.createElement("span");
   tile.className = "item-photo";
@@ -6834,6 +6866,32 @@ function equipmentActions(list,body,fields){
   list.append(bar);
 }
 
+function weaponReason(reason){
+  if(reason==="No verified inventory recipe")return "Adding this weapon is unverified";
+  if(reason==="Missing base item recipe")return "The base weapon needs a verified inventory entry";
+  if(reason?.endsWith(" has no supported owned inventory slot for this variant."))
+    return reason.split(" has no supported")[0]+" needs an owned slot for this variant";
+  return reason;
+}
+
+function drawBulkSkips(add,reasons,planRows){
+  reasons.replaceChildren();
+  const grouped=new Map();
+  for(const row of planRows){
+    if(!row.reason)continue;
+    if(!grouped.has(row.reason))grouped.set(row.reason,[]);
+    grouped.get(row.reason).push(row);
+  }
+  for(const [reason,items] of grouped){
+    const group=add(reasons,"details");
+    const heading=add(group,"summary");
+    add(heading,"strong",String(items.length));
+    add(heading,"span",reason);
+    const list=add(group,"ul");
+    for(const row of items)add(list,"li",[row.name,row.owner,row.tab].filter(Boolean).join(" · "));
+  }
+}
+
 const vehicleBulkTabs=new Set(["cars","bikes","watercraft","aircraft","service","standouts"]);
 const vehicleDiscoveryModes=new Set(["vehicle_discovery","standout_discovery"]);
 
@@ -6945,7 +7003,7 @@ function renderVehicleBulk(list) {
     const choices=add(manual,"div","","vehicle-bulk-choices");
     const count=add(dialog,"p","","vehicle-bulk-count");
     count.setAttribute("aria-live","polite");
-    const reasons=add(dialog,"div","","vehicle-skip-summary");
+    const reasons=add(dialog,"div","","vehicle-skip-summary bulk-skip-summary");
     const review=add(dialog,"details","","vehicle-bulk-details");
     add(review,"summary","Review changes and skips");
     const lines=add(review,"ul");
@@ -6996,21 +7054,7 @@ function renderVehicleBulk(list) {
       const selected=scope.value==="selected" ? planRows.length+" selected · " : "";
       count.textContent=selected+ready+" to change · "+(planRows.length-ready)+" skipped";
       stage.disabled=!ready;
-      reasons.replaceChildren();
-      const grouped=new Map();
-      for(const row of planRows){
-        if(!row.reason)continue;
-        if(!grouped.has(row.reason))grouped.set(row.reason,[]);
-        grouped.get(row.reason).push(row);
-      }
-      for(const [reason,items] of grouped){
-        const group=add(reasons,"details");
-        const heading=add(group,"summary");
-        add(heading,"strong",String(items.length));
-        add(heading,"span",reason);
-        const list=add(group,"ul");
-        for(const row of items)add(list,"li",row.name+" · "+row.tab);
-      }
+      drawBulkSkips(add,reasons,planRows);
       lines.replaceChildren();
       for(const row of planRows)
         add(lines,"li",row.name+" · "+row.tab+" — "+(row.reason||row.change.description),row.reason?"muted":"");
@@ -7095,7 +7139,7 @@ function planWeaponBulk(rows, operation, owners, pending) {
     if(!weaponBulkApplies(operation,tabId)) return [];
     return (operation==="discover"?[""]:owners).map(owner=>{
       const result={name:row.label,tab,owner};
-      const skip=reason=>({...result,reason});
+      const skip=reason=>({...result,reason:weaponReason(reason)});
       const field=row.values.find(v=>v.label===(owner||"Discovered"));
       if(!field) return skip("No verified record in this save");
       const item=!owner||variants?field:field.grant;
@@ -7162,6 +7206,7 @@ function renderWeaponBulk(list) {
     const choices=add(manual,"div","","weapon-bulk-choices");
     const count=add(dialog,"p","","weapon-bulk-count");
     count.setAttribute("aria-live","polite");
+    const reasons=add(dialog,"div","","weapon-skip-summary bulk-skip-summary");
     const detail=add(dialog,"details","","weapon-bulk-details");
     add(detail,"summary","Review changes and skips");
     const preview=add(detail,"ul");
@@ -7185,6 +7230,7 @@ function renderWeaponBulk(list) {
       const selected=scope.value==="selected"?(" · "+candidates().filter(row=>state.weaponSelection.has(identity(row))).length+" selected"):"";
       count.textContent=ready+" to change · "+(rows.length-ready)+" skipped"+selected;
       stage.disabled=!ready;
+      drawBulkSkips(add,reasons,rows);
       preview.replaceChildren();
       for(const row of rows)
         add(preview,"li",[row.name,row.owner,row.tab].filter(Boolean).join(" · ")+" — "+(row.description||row.reason),
@@ -7238,6 +7284,7 @@ function renderWeaponBulk(list) {
       stage.disabled=true;
       manual.hidden=scope.value!=="selected";
       count.textContent="Loading weapon records…";
+      reasons.replaceChildren();
       preview.replaceChildren();
       choices.replaceChildren();
       try{
@@ -7592,7 +7639,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     }
     const identity = document.createElement("div");
     identity.className = "item-identity";
-    const tile = field.photo ? photoTile(identity, field) : null;
+    const tile = field.photo ? photoTile(identity, field) : weaponIllustration(identity,field);
     const main = primary && field.values.find(v => v.label === primary);
     if (main) {
       const bound = renderRecordControl(main, field.label);
@@ -9174,7 +9221,7 @@ function renderRecordControl(item, recordName) {
     if ((item.mode === "variant_owner" || item.stack) && item.hint) {
       const note = document.createElement("small");
       note.className = "variant-note";
-      note.textContent = item.hint;
+      note.textContent = item.mode==="variant_owner" ? weaponReason(item.hint) : item.hint;
       control.append(note);
     }
     return { control, input: null, item, lockedTick: tick };
@@ -9207,6 +9254,12 @@ function renderRecordControl(item, recordName) {
       toggle.append(tick,"Give");
       control.append(toggle);
       bindPendingInput(tick,grant);
+    }
+    if(item.inventoryCount===0 && item.grant?.reason){
+      const why=document.createElement("small");
+      why.className="variant-note grant-reason";
+      why.textContent=weaponReason(item.grant.reason);
+      control.append(why);
     }
     if(item.value==="Unknown" && item.hint && state.selectedDomain==="weapons"){
       const note=document.createElement("small");

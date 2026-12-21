@@ -105,6 +105,14 @@ The four Weapons lists contain 57 guns, 20 melee entries, four explosives and 13
 
 Base grants require an inventory recipe, the character's current inventory revision and an absent weapon. A throwable with existing ammo but no weapon row needs separate verification. If a variant supplies a missing parent, create that parent once. Preserve existing rows, customizations, attached kits and award links. A base grant alone keeps compendium progress separate. A missing discovery uses its own counter rules.
 
-On the early test save the browser applied 140 base and 246 variant grants in one transaction for both characters. A separate discovery test added 198 records. Both restored the source bytes on Undo. These are counts of edits on that save, including extended records. The public v1.0.2 file has all 260 variant ownership records. One required kit has no independent removal action.
+On the early test save the browser applied 144 base and 246 variant grants in one transaction for both characters. A separate discovery test added 198 records. Both restored the source bytes on Undo. These are counts of edits on that save, including extended records. The public v1.0.2 file has all 260 variant ownership records. One required kit has no independent removal action.
 
 Use the saved weapon identity for the three similarly named shovel entries. The editor checks 209 images across 211 rows. No exact image is assigned to Pipe Wrench or Candy Suxxx Bat. The four inspected saves had 9, 403, 163 and 336 gun kit records respectively, all with a matched setup thumbnail.
+
+## Give the Arras Flasher and Machete to either character
+
+Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progress, expand a skip reason to see the affected weapons and characters. Discovery stays separate. The Pipe Wrench and Candy Suxxx Bat use labelled illustrations alongside 209 verified images.
+
+Arras Flasher (cecd88ab) and Machete (ed6e6008) use the engine's experimental inventory writer. Verify the specification against the requested character and item, keep only the inventory section, then verify every requested copy. Export and Undo passed on file copies. In-game use still needs checking.
+
+The early fixture offered 191 additions for Jason and 199 for Lucia. Fourteen were already owned. Five ordinary entries per character still need evidence for creation (Baseball Bat, Golf Club, Hammer, Pipe Wrench and Switchblade). A bare Baseball Bat leaves Candy Suxxx ownership unresolved. Capture before and after the first bat and first Candy kit. Jason's Klose K17 is in an unowned slot on this save. To verify the six related variants, compare that same inventory before and after acquiring an owned copy and its first variant.
