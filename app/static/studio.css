@@ -1651,6 +1651,12 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .wardrobe .wd-table button.wd-related:hover{border-color:#72e5df}
 .gun-parts .gun-fitting[hidden]{display:none}
 
+.ocio-pickups{border:1px solid #2a4356;background:#0e1a29;border-radius:10px;padding:12px;margin:6px 0 12px}
+.ocio-pickups summary{color:#7aeee1;font-weight:700;cursor:pointer}
+.ocio-pickups p,.ocio-pickups small{color:#b4c8db;font-size:12px}
+.ocio-pickups>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:8px}
+.ocio-pickups section{display:grid;gap:6px;padding:10px;border-radius:7px;background:#16293b}
+#fieldList .ocio-pickups select{width:100%;max-width:none;min-height:36px}
 .animal-history>p{margin:0 12px 12px;font-size:13px}
 .animal-history-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 12px 12px}
 .animal-history-filters:empty,.animal-history-grid section[hidden]{display:none}

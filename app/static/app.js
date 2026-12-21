@@ -550,6 +550,7 @@ async function readFields(request){
   state.raceTotals = payload.raceTotals;
   state.stuntFilters = payload.stuntFilters;
   state.artStatus = payload.artStatus;
+  state.ocioPickups = payload.ocioPickups || [];
   if(payload.stuntFilters)state.offset=payload.offset;
   state.droneTotals = payload.droneTotals;
   state.playTotals = payload.playTotals;
@@ -2660,7 +2661,10 @@ function renderFields() {
     grouped=filterScans(list,grouped);
   if(state.artStatus && state.selectedSubnav==="ahol-street-art")
     grouped=filterStreetArt(list,grouped,state.artStatus);
-  if(state.selectedDomain==="collections")renderCollectionBulk(list,grouped);
+  if(state.selectedDomain==="collections"){
+    if(state.selectedSubnav==="kenton-treasures")renderOcioPickups(list);
+    renderCollectionBulk(list,grouped);
+  }
   if(state.selectedDomain==="activities"&&["racing-challenges","top-fun-drones","stunts","shooting-ranges"].includes(state.selectedSubnav)&&
      (state.selectedSubnav!=="shooting-ranges"||grouped[0]?.difficulty))
     renderActivityAutoSet(list,state.selectedSubnav,activityAutoEntries(grouped,menu,state.selectedSubnav));
@@ -6551,6 +6555,53 @@ function renderCardWorldTransfer(list,add){
   };
 }
 
+function renderOcioPickups(list){
+  const rows=state.ocioPickups||[];
+  if(!rows.length)return;
+  const panel=document.createElement("details");
+  panel.className="ocio-pickups";
+  const caption=document.createElement("summary");
+  const hint=document.createElement("p");
+  hint.textContent="Separate from the seven dive sites. Only observed amounts are offered. Zero clears the pickup and its time. New pickups use the save time. Existing times are shown in UTC.";
+  const grid=document.createElement("div");
+  panel.append(caption,hint,grid);
+  const inputs=[];
+  for(const row of rows){
+    const box=document.createElement("section");
+    const name=document.createElement("strong");
+    name.textContent=row.label;
+    const status=document.createElement("small");
+    status.textContent=row.timestamp?row.timestamp.replace("T"," ").replace(/Z$/," UTC"):row.status;
+    box.append(name,status);
+    const item=row.values[0];
+    if(item){
+      item.recordName="N.S. del Ocio · "+row.label;
+      const input=inputFor(item);
+      input.setAttribute("aria-label",item.recordName+" · Doubloons");
+      bindPendingInput(input,item);
+      inputs.push([item,input]);
+      box.append(input);
+    }else{
+      const value=document.createElement("span");
+      value.textContent=row.quantity==null?"Unknown quantity":row.quantity+" doubloons";
+      box.append(value);
+    }
+    grid.append(box);
+  }
+  function refresh(){
+    const count=inputs.filter(([item])=>state.pending.has(pendingKey(item))).length;
+    const sum=rows.reduce((n,r)=>n+r.quantity,0);
+    const total=rows.some(r=>r.quantity==null)||sum>10?"Unknown":sum;
+    const change=inputs.reduce((n,[item,input])=>n+Number(input.value)-item.value,0);
+    const projected=count&&typeof total==="number"?" → "+(total+change):"";
+    caption.textContent="N.S. del Ocio · "+total+projected+" / 10 doubloons"+(count?" · "+count+" pending":" · Pickup details");
+    return count;
+  }
+  panel.oninput=panel.onchange=refresh;
+  panel.open=!!refresh()||inputs.some(([item])=>item.path===state.reviewTarget?.path);
+  list.append(panel);
+}
+
 function renderCollectionBulk(list,currentRows){
   const tab=state.selectedSubnav;
   const cards=tab==="collectible-cards", scans=tab==="waink-locations", exploration=tab==="exploration";
@@ -6593,6 +6644,10 @@ function renderCollectionBulk(list,currentRows){
       scans?[["found","Record verified scans"]]:exploration?[["found","Mark collection records found"],["meditation","Mark meditation spots complete"],
         ["map","Discover map locations"]]:[["found","Mark records found"]];
     const operation=select("Action",actions);
+    if(exploration && visible.length){
+      if(visible.every(({row})=>row.editGroup==="Meditation"))operation.value="meditation";
+      else if(group==="Map discoveries"||visible.every(({row})=>!row.editGroup))operation.value="map";
+    }
     const scope=select("Scope",[["current","Current group and filters"],...(group?[["group","Whole group · "+group]]:[]),
       ["all","Entire tab"],["selected","Pick records"]]);
     const manual=add(dialog,"section","","collection-bulk-selection");

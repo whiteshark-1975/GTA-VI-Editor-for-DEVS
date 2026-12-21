@@ -1266,13 +1266,26 @@ def ocio_pickups(tables):
         positions = tables["I"]["pos"].get(key, [])
         pieces = None
         if len(positions) == 1:
-            record = collectibles2._entry(tables,"I",positions[0])
-            stamp, flag, found, sold = record
-            if not any(record):
-                pieces = 0
-            elif flag == collectibles2.DONE and 0 < stamp <= 253402300799 and 1 <= found <= 3 and sold == 0:
-                pieces = found
+            pieces = pf.ocio_quantity(collectibles2._entry(tables, "I", positions[0]))
         yield key, pieces
+
+
+def ocio_rows(editor):
+    tables = pf.ocio_tables(editor._save)
+    quantities = dict(ocio_pickups(tables)) if tables else {}
+    rows = []
+    for number, key in enumerate(collectibles2.DOUBLOONS_OCIO, 1):
+        record = pf.ocio_record(tables, key)
+        quantity = quantities.get(key) if record is not None else None
+        timestamp = pf._utc_text(record[0]) + "Z" if quantity and record[0] > 1 else None
+        label = f"Pickup {number}"
+        control = pf.ocio_control(key, record)
+        if control:
+            control["recordName"] = f"N.S. del Ocio · {label}"
+        rows.append(dict(label=label, quantity=quantity, timestamp=timestamp,
+                         status="Unknown" if quantity is None else "Found" if quantity else "Not found",
+                         values=[control] if control else []))
+    return rows
 
 
 def kenton_audit(editor):

@@ -289,3 +289,11 @@ Open **Animals → Animal history** to filter photography, hunting, fishing and 
 ![Shared animal totals](animals-totals.png)
 
 ![Filter history on a phone](animals-phone.png)
+
+## Inspect individual Ocio pickups
+
+Open **Collections → Kenton Treasures → N.S. del Ocio** to inspect four pickups, see their UTC times and preview a change to the doubloon total. Pick a recorded amount and use the global **Apply changes**. Zero clears that pickup and its time. New pickups use the save time. In Exploration the bulk dialog now starts on the action for the group you opened.
+
+![An individual change from ten to eight doubloons](ocio-details.png)
+
+![Adding a pickup on the early save](ocio-mobile.png)

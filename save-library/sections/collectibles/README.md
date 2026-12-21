@@ -75,3 +75,9 @@ Choose a team or category and open its bulk review. Use the current filters, the
 Card history, inventory and world pickup evidence are separate. A missing pickup record does not prove a card is still on the map. Scan review skips unverified pairings and records without a usable save time.
 
 Four fixtures exposed 480 distinct cards per save. Count all rows, including read-only stacks. The Company Cars copy started with 480 found, 474 unheld, two held by Jason and four by Lucia. Giving Jason the 474 unheld cards preserved every existing holder and quantity, including the ×99 stack. On an empty collection, the 480-card grant offered the Bubblegum reward. Declining it still delivered the cards. Both browser exports retained the original world pickup section and Undo restored the input bytes. Release v1.0.2 already held all 480 cards, split 466 and 14.
+
+## Inspect individual Ocio pickups
+
+Open **Collections → Kenton Treasures → N.S. del Ocio** to inspect four pickups, see their UTC times and preview a change to the doubloon total. Pick a recorded amount and use the global **Apply changes**. Zero clears that pickup and its time. New pickups use the save time. In Exploration the bulk dialog now starts on the action for the group you opened.
+
+The four pickup records are separate from the 41 treasures at seven dive sites. The development, earlier and empty fixtures show 3/3/3/1, 3/1/3/1 and 0/0/0/0 respectively. Pickup numbers use the engine order and do not imply geographic locations. Editing a positive amount preserves its recorded time. Browser checks cover individual edits on empty and full saves, export and Undo. Console persistence still needs a game reload.

@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Inspect individual Ocio pickups](docs/ocio-details.png) · Review four Ocio pickups individually and open Exploration bulk actions on the selected task.
+
 - [Filter animal history and edit three shared totals](docs/animals-totals.png) · Edit photo, catch and species sales totals from Animals and review named sightings separately.
 
 - [Identify 31 additional Stats fields](docs/stats-water.png) · Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft.

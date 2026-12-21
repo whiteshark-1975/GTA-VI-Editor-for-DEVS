@@ -2064,6 +2064,8 @@ class SaveEditor:
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
+            **({"ocioPickups": category_views.ocio_rows(self)}
+               if (domain, subnav) == ("collections", "kenton-treasures") and not raw else {}),
             **({"consumptionHistory": consumption_history} if consumption_history else {}),
             **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save),
                 "storyEvidence": story_events.evidence(self._save)}
@@ -2239,7 +2241,7 @@ class SaveEditor:
                 return challenge_counters.update(self, hash_value, pointer, value, expected, EditorError)
             except challenge_counters.READ_ERRORS as exc:
                 raise EditorError("not_editable", "The saved challenge counters could not be verified.") from exc
-        if mode in ("card", "collection", progress_fields.COLLECTION_TIME_MODE, "challenge", "cheat", "variant_new",
+        if mode in ("card", "collection", progress_fields.COLLECTION_TIME_MODE, progress_fields.OCIO_MODE, "challenge", "cheat", "variant_new",
                     "vinyl", "drone_fee", "arcade_access", *progress_fields.RACE_REWARDS):
             try:
                 return progress_fields.update(self, hash_value, pointer, value, expected, mode, EditorError)

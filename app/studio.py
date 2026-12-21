@@ -1026,7 +1026,7 @@ def batch(editor, body, verify, preview=False):
                 or "expected" not in change or "value" not in change
                 or (change.get("mode")!="studio" and not isinstance(change.get("section"),str))):
             raise EditorError("bad_request","Incomplete edit. Reload the save before trying again.")
-        if change.get("mode") in ("card","collection","robbery","scan","stunt_run_value","kit_collected",
+        if change.get("mode") in ("card","collection",progress_fields.OCIO_MODE,"robbery","scan","stunt_run_value","kit_collected",
                                    gang_fields.DISCOVERY_MODE,region_visits.MODE,range_counters.MODE,weapon_discovery.MODE,
                                    "mission_total",animal_stat_creation.MODE):
             target=(change["mode"],change["section"].lower(),change["path"].lower())
@@ -1049,6 +1049,7 @@ def batch(editor, body, verify, preview=False):
             if canonical in kit_paths:
                 raise EditorError("bad_request","Choose either the kit flag or its raw stat edit.")
     collection_times = progress_fields.plan_collection_times(editor._save, changes, EditorError)
+    progress_fields.check_ocio_batch(editor._save, changes, EditorError)
     stats_paths = Counter(c["path"] for c in changes if c.get("section") == "0635cbd9")
     repeated_paths = {path for path, count in stats_paths.items() if count > 1}
     if repeated_paths and any(field["path"] in repeated_paths for field in category_views.race_history(editor)):

@@ -218,6 +218,8 @@ Bulk acquisition previews the total across all 12 flags, including pending edits
 
 ## Collections
 
+Review four Ocio pickups individually and open Exploration bulk actions on the selected task. [Field notes](save-library/sections/collectibles/README.md)
+
 Give unheld cards to a character or mark records found without clearing world pickups. [Field notes](save-library/sections/collectibles/README.md)
 
 ### Collectible Cards · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/collections-01.md)

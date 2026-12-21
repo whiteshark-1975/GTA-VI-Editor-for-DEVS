@@ -27,6 +27,10 @@ for pool in EXPLORATION.values():
 
 COLLECTION_TIME_MODE = "collection_time"
 COLLECTION_TIME_SECTION = f"{coll.SEC:08x}"
+OCIO_MODE = "ocio_pickup"
+# The four records have been observed empty, at the engine's full quantities,
+# and with one doubloon in the second record in the 8/10 saves.
+_OCIO_QUANTITIES = dict(zip(coll.DOUBLOONS_OCIO, ((0, 3), (0, 1, 3), (0, 3), (0, 1)), strict=True))
 _COLLECTION_TIME_PATH = re.compile(r"/collection_time/([0-9a-f]{8})")
 _COLLECTION_UTC = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}")
 _UNIX_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
@@ -56,6 +60,114 @@ def collection_time_layout(save):
 
 def _utc_text(seconds):
     return (_UNIX_EPOCH + timedelta(seconds=seconds)).isoformat(timespec="seconds")[:-6]
+
+
+def ocio_tables(save):
+    if sum(entry[0] == coll.SEC for entry in save.ents) != 1:
+        return None
+    try:
+        text = save.text(coll.SEC)
+        doc = json.loads(text, object_pairs_hook=_unique_collection_members)
+        cols = doc[fl.CODE][fl.key(coll.SEC)][coll.K_I]
+        kinds = ("int_array", "int64_array", "char_array", "int_array", "int_array")
+        if all(cols[key].get("$content") == kind for key, kind in zip(coll.COLS["I"], kinds, strict=True)):
+            return coll._tables(text)
+    except (fl.money.SaveError, ValueError, TypeError, KeyError, IndexError, AttributeError):
+        pass
+    return None
+
+
+def ocio_quantity(record):
+    stamp, flag, found, sold = record
+    if not any(record):
+        return 0
+    if flag == coll.DONE and 0 < stamp <= _MAX_UTC and 1 <= found <= max(coll.OCIO_COUNTS) and sold == 0:
+        return found
+    return None
+
+
+def ocio_record(tables, key):
+    if tables and key in _OCIO_QUANTITIES:
+        positions = tables["I"]["pos"].get(key, [])
+        if len(positions) == 1 and not tables["U"]["pos"].get(key):
+            return coll._entry(tables, "I", positions[0])
+    return None
+
+
+def ocio_control(key, record):
+    if record is None or ocio_quantity(record) is None or record[0] == 1:
+        return None
+    options = dict.fromkeys((*_OCIO_QUANTITIES[key], record[2]))
+    return dict(section=COLLECTION_TIME_SECTION, path=f"/{OCIO_MODE}/{key:08x}", label="Doubloons",
+                mode=OCIO_MODE, type="integer", value=record[2],
+                options={str(count): str(count) for count in sorted(options)}, expected=[str(record[0]), *record[1:]])
+
+
+def check_ocio_batch(save, changes, error):
+    counts = [change for change in changes if change.get("mode") == OCIO_MODE]
+    raw = [change for change in changes if change.get("mode") in (None, "time_record")
+           and str(change.get("section", "")).lower().removeprefix("0x") == COLLECTION_TIME_SECTION]
+    if not counts or not raw or (tables := ocio_tables(save)) is None:
+        return
+    prefix = ("", fl.CODE, fl.key(coll.SEC), coll.K_I)
+    aliases = [tuple((part.lstrip("0") or "0") if part.isascii() and part.isdecimal() else part
+                     for part in change["path"].split("/")) for change in raw]
+    for edit in counts:
+        ident = edit["path"].removeprefix(f"/{OCIO_MODE}/")
+        if not re.fullmatch(r"[0-9a-f]{8}", ident):
+            continue
+        indices = tables["I"]["pos"].get(int(ident, 16), [])
+        for index in indices:
+            for col in coll.COLS["I"]:
+                path = (*prefix, col, "$data", str(index))
+                if any(alias == path[:len(alias)] or path == alias[:len(path)] for alias in aliases):
+                    raise error("bad_request", "Choose either the Ocio pickup count or its raw fields.")
+
+
+def change_ocio_pickup(data, key, value, expected, error):
+    save = fl.Save(data)
+    tables = ocio_tables(save)
+    record = ocio_record(tables, key)
+    control = ocio_control(key, record)
+    if not control:
+        raise error("not_editable", "The Ocio pickup record could not be verified.")
+    if type(expected) is not list or [type(part) for part in expected] != [str, int, int, int] or expected != control["expected"]:
+        raise error("stale_field", "Reload the saved Ocio pickup.")
+    if type(value) not in (int, str) or str(value) not in control["options"]:
+        raise error("bad_value", "Choose a verified quantity for this pickup.")
+    count = int(value)
+    old = record[2]
+    if old == count:
+        return data, old, count
+    if count:
+        try:
+            stamp = record[0] or coll._save_time(save)
+        except (fl.money.SaveError, KeyError, ValueError, TypeError, IndexError) as exc:
+            raise error("not_editable", "The save time is unavailable for this pickup.") from exc
+        if not 1 < stamp <= _MAX_UTC:
+            raise error("not_editable", "The save time is unavailable for this pickup.")
+        target = (stamp, coll.DONE, count, 0)
+    else:
+        target = (0, 0, 0, 0)
+    index, = tables["I"]["pos"][key]
+    edits = {("I", col): {index: str(new).encode("ascii")}
+             for col, before, new in zip(coll.COLS["I"][1:], record, target, strict=True) if before != new}
+    text = save.text(coll.SEC)
+    updated = coll._write(text, tables, edits)
+    after = coll._tables(updated)
+    for family, table in tables.items():
+        for col, (_, before) in table["cols"].items():
+            replacements = edits.get((family, col), {})
+            if after[family]["cols"][col][1] != [replacements.get(i, part) for i, part in enumerate(before)]:
+                raise error("write_failed", "The saved Ocio pickup edit did not verify.")
+    if _repair_evidence(after) != _repair_evidence(tables):
+        raise error("protected", "This pickup would change shared timestamp evidence used by collection repair.")
+    save.set_text(coll.SEC, updated)
+    built = save.build()
+    checked = fl.Save(built)
+    if checked.secs != save.secs or ocio_record(ocio_tables(checked), key) != target:
+        raise error("write_failed", "The rebuilt Ocio pickup edit did not verify.")
+    return built, old, count
 
 
 def collection_time_control(tables, key, verified):
@@ -537,6 +649,10 @@ def update(editor, section, path, value, expected, mode, error):
         if not review:
             return {"changed": False, "value": value}
         label, old, value = review[0]["label"], review[0]["before"], review[0]["after"]
+    elif mode == OCIO_MODE and section == COLLECTION_TIME_SECTION:
+        key = int(ident, 16)
+        built, old, value = change_ocio_pickup(data, key, value, expected, error)
+        label = f"N.S. del Ocio · Pickup {coll.DOUBLOONS_OCIO.index(key) + 1}"
     elif mode == "collection" and section == "e4fcc5fa" and int(ident, 16) not in coll.CARDS:
         built, old, value = change_record(data, int(ident, 16), value, expected, error)
         label = "Collection record"
