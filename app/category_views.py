@@ -1997,8 +1997,10 @@ def records(editor, domain, tab, choice):
             for c in group["challenges"]:
                 record = row(c["title"], c.get("description") or group["label"], c["done"])
                 record["challengeCredit"] = credit
+                record["challengeKey"] = c["id"]
+                record["challengeNumber"] = c["n"]
                 if not c["done"]:
-                    attach(record, pf.toggle("Complete", "challenge", c, False))
+                    attach(record, dict(pf.toggle("Complete", "challenge", c, False),challengeTab=tab))
                     if c["id"] in scores:
                         record["challengeScores"] = scores[c["id"]]
                 else:

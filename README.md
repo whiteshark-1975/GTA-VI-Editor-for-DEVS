@@ -48,7 +48,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 | [Contacts](GUIDE.md#contacts) | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
 | [Gangs](GUIDE.md#gangs) | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
 | [Robberies](GUIDE.md#robberies) | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
-| [Challenges](GUIDE.md#challenges) | Find individual objectives and progress across eight groups. |
+| [Challenges](GUIDE.md#challenges) | [Pick objectives](docs/challenge-selection.png) across eight groups and preview counters, skips and tracker changes. |
 | Story Recap | Review results, edit mission totals and select the last mission reference. See the [mission and stage research plan](save-library/06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) for playable rollback, which is still under investigation. |
 | [Cheats](GUIDE.md#cheats) | Review menu unlocks by type. An unlock flag alone cannot establish use. |
 

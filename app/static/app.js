@@ -125,6 +125,7 @@ async function openEditor(resuming=false) {
   state.animalSelection=new Set();
   state.collectionSelection=new Set();
   state.activityAutoSelection=new Set();
+  state.challengeSelection=new Set();
   state.cardStatusFilter="All";
   state.equipmentSelection=new Set();
   state.equipmentFilter="all";
@@ -2819,6 +2820,7 @@ function renderFields() {
       list.append(renderFieldRow(field));
     }
   }
+  if(state.selectedDomain==="challenges"&&!grouped.length)renderChallengeBulk(list,[],()=>true);
 
   if (state.selectedDomain === "stats" && state.selectedSubnav === "wanted") {
     renderCounterSection(records, grouped.filter(row=>row.lifetimeCrime), "Lifetime crimes", "lifetimeCrimesOpen");
@@ -2851,6 +2853,26 @@ function renderFields() {
   if (state.selectedDomain !== "advanced" && standard.length) {
     renderStandardTable(list, standard);
   }
+  if(state.selectedDomain==="challenges" && grouped[0]?.challengeCredit){
+    const panels=list.querySelectorAll(".cheat-context,.credit-banner,.challenge-counters");
+    if(panels.length){
+      const link=document.createElement("button");
+      link.type="button";
+      link.className="secondary challenge-shortcut";
+      link.textContent="Counters & rewards ↓";
+      panels[0].before(link);
+      const section=document.createElement("section");
+      section.className="challenge-extras";
+      section.tabIndex=-1;
+      section.setAttribute("aria-label","Challenge counters and rewards");
+      const back=link.cloneNode();
+      back.textContent="Back to objectives ↑";
+      back.onclick=()=>link.focus();
+      link.onclick=()=>{section.focus({preventScroll:true});section.scrollIntoView({block:"start"});};
+      section.append(back,...panels);
+      list.append(section);
+    }
+  }
   if(allStats)list.append(statsExtras);
 
   const end = Math.min(state.offset + state.limit, state.total);
@@ -2863,6 +2885,182 @@ function renderFields() {
 function hasSavedLocationFlag(row){
   return row.hasLocationFlag===undefined?!row.description?.includes("No location flag"):row.hasLocationFlag===true;
 }
+function planChallengeBulk(entries,pending) {
+  const drafts=[...pending.values()].filter(c=>c.item.mode==="challenge"&&c.value===true);
+  const extra=new Map();
+  const tally=tab=>drafts.filter(c=>(c.item.challengeTab||c.origin?.tab)===tab).length;
+  const seen=new Set();
+  let newCount=0;
+  return entries.map(({row,tab,category})=>{
+    const name=row.orderHint?row.description:row.label;
+    const info={row,tab,category,name};
+    const counters=row.challengeCredit?.counters||[];
+    const overall=counters.find(c=>c.challengeCounter==="overall");
+    const local=counters.find(c=>c.challengeCounter===tab);
+    const target=row.values.find(f=>f.mode==="challenge");
+    if(row.values.some(f=>f.label==="Actual in save"&&f.value==="Yes"))return {...info,reason:"Already completed"};
+    if(!target?.path||target.readOnly||!row.challengeKey)return {...info,reason:"No verified completion control"};
+    const key=pendingKey(target);
+    if(pending.has(key))return {...info,reason:"Already pending"};
+    if(row.challengeScores?.some(f=>f.path&&pending.has(pendingKey(f))))return {...info,reason:"Pending tracker edit kept"};
+    if(!overall||!local)return {...info,reason:"Linked saved counter unavailable"};
+    if([overall,local].some(f=>pending.has(pendingKey(f))))return {...info,reason:"Apply the pending counter edit separately"};
+    if(seen.has(key))return {...info,reason:"Duplicate selection"};
+    const reserved=extra.get(tab)||0;
+    const max=2147483647;
+    if(overall.value+drafts.length+newCount>=max||local.value+tally(tab)+reserved>=max)
+      return {...info,reason:"Linked counter has no room for another completion"};
+    seen.add(key);
+    newCount++;
+    extra.set(tab,reserved+1);
+    return {...info,key,change:{item:{...target,recordName:name,challengeBulk:true},value:true,expected:false,
+      description:"Complete objective",origin:{area:"challenges",tab}}};
+  });
+}
+
+function renderChallengeBulk(parent,currentRows,include){
+  const add=(node,tag,text="",className="")=>{
+    const child=document.createElement(tag);
+    child.textContent=text;
+    if(className)child.className=className;
+    node.append(child);
+    return child;
+  };
+  const title="Review completions";
+  const open=add(parent,"button",title,"secondary challenge-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const revision=state.revision;
+    const tabs=state.domains.find(domain=>domain.id==="challenges")?.subnav||[];
+    const current=tabs.find(tab=>tab.id===state.selectedSubnav);
+    if(!current)return;
+    const visible=currentRows.filter(include).map(row=>({row,tab:current.id,category:current.title}));
+    const abort=new AbortController();
+    state.challengeSelection??=new Set();
+    const dialog=add(document.body,"dialog","","challenge-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    add(dialog,"p","Completing an objective clears its saved tracker and adds one to the linked counts. You can review eligible rewards when applying.","muted");
+    const controls=add(dialog,"div","","challenge-bulk-controls");
+    const scope=add(add(controls,"label","Scope "),"select");
+    for(const [key,text] of [["current","Current category and filters"],["category","Whole category · "+current.title],
+      ["all","All challenge categories"],["selected","Pick objectives"]])add(scope,"option",text).value=key;
+    const manual=add(dialog,"section","","challenge-bulk-selection");
+    const search=add(add(manual,"label","Find objectives to select "),"input");
+    search.type="search";
+    const choices=add(manual,"div","","challenge-bulk-choices");
+    const count=add(dialog,"p","","challenge-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const totals=add(dialog,"div","","challenge-bulk-totals");
+    const review=add(dialog,"details","","challenge-bulk-details");
+    add(review,"summary","Review changes and skips");
+    const lines=add(review,"ul");
+    const actions=add(dialog,"div","","challenge-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{abort.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], generation=0, loading=true;
+    const requests=new Map();
+    const plan=()=>planChallengeBulk(scope.value==="selected"?rows.filter(({row})=>state.challengeSelection.has(row.challengeKey)):rows,
+      state.pending);
+    const name=row=>row.orderHint?row.description:row.label;
+    function preview(){
+      if(loading)return;
+      const all=plan();
+      const changes=all.filter(entry=>entry.change);
+      count.textContent=changes.length+" to complete · "+(all.length-changes.length)+" skipped";
+      stage.disabled=!changes.length;
+      lines.replaceChildren();
+      if(review.open)for(const item of all)
+        add(lines,"li",item.category+" · "+item.row.challengeNumber+" · "+item.name+" — "+(item.reason||"Complete objective"),item.reason?"muted":"");
+      totals.replaceChildren();
+      if(!changes.length)return;
+      const queued=[...state.pending.values()].filter(c=>c.item.mode==="challenge"&&c.value===true);
+      const groups=new Map();
+      for(const entry of changes){
+        if(!groups.has(entry.tab))groups.set(entry.tab,[]);
+        groups.get(entry.tab).push(entry);
+      }
+      for(const [tab, group] of groups){
+        const old=group[0].row.challengeCredit.counters.find(c=>c.challengeCounter===tab).value;
+        const n=queued.filter(c=>(c.item.challengeTab||c.origin?.tab)===tab).length;
+        add(totals,"div",group[0].category+" count · "+old+" → "+(old+n+group.length)+(n?" · "+n+" already pending":""));
+      }
+      const base=changes[0].row.challengeCredit.counters.find(c=>c.challengeCounter==="overall").value;
+      add(totals,"div","Overall count · "+base+" → "+(base+queued.length+changes.length)+(queued.length?" · Includes pending":""));
+    }
+    function drawChoices(){
+      choices.replaceChildren();
+      const term=search.value.trim().toLowerCase();
+      const matches=rows.filter(({row,category})=>[name(row),row.label,row.description,category].join(" ").toLowerCase().includes(term));
+      for(const {row,category} of matches){
+        const label=add(choices,"label","","challenge-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=state.challengeSelection.has(row.challengeKey);
+        add(label,"span",category+" · "+row.challengeNumber+" · "+name(row));
+        tick.onchange=()=>{
+          if(tick.checked)state.challengeSelection.add(row.challengeKey);
+          else state.challengeSelection.delete(row.challengeKey);
+          preview();
+        };
+      }
+      if(!matches.length)add(choices,"p","No matching objectives.","muted");
+    }
+    function read(tab){
+      if(!requests.has(tab.id)){
+        const params=new URLSearchParams({section:tab.section,domain:"challenges",subnav:tab.id,limit:500});
+        requests.set(tab.id,api("/api/fields?"+params,{signal:abort.signal}).then(response=>{
+          if(!Array.isArray(response.fields)||response.fields.length!==response.total||response.fields.some(r=>!r.challengeKey))
+            throw Error("Challenge records could not be loaded.");
+          return response.fields.map(row=>({row,tab:tab.id,category:tab.title}));
+        }).catch(error=>{requests.delete(tab.id);throw error;}));
+      }
+      return requests.get(tab.id);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      manual.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      totals.replaceChildren();
+      count.textContent="Reading challenge records…";
+      try{
+        const selected=scope.value==="current"?visible:scope.value==="category"?await read(current):(await Promise.all(tabs.map(read))).flat();
+        if(abort.signal.aborted||request!==generation)return;
+        rows=selected;
+        loading=false;
+        if(!manual.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!abort.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    search.oninput=drawChoices;
+    review.ontoggle=preview;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".challenge-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
+}
+
 function challengeGuide(list,table,body,fields){
   table.classList.add("challenge-records");
   const rows=Array.from(body.rows);
@@ -2963,23 +3161,13 @@ function challengeGuide(list,table,body,fields){
     show(false);
   }
   bar.append(nav);
+  renderChallengeBulk(bar,fields,row=>!rows[fields.indexOf(row)]?.hidden);
   if(controls.length){
-    const available=()=>controls.filter((input)=>{
-      if(input.checked||input.disabled)return false;
-      const row=input.closest("tr");
-      return !fields[row.sectionRowIndex]?.challengeScores?.some(v=>v.path&&state.pending.has(pendingKey(v)));
-    });
-    const stage=action("",()=>{for(const input of available())input.click();sync();});
     const reset=action("",()=>{
       for(const input of controls)if(input.checked&&!input.disabled)input.click();
       sync();
     });
     function sync(){
-      const n=available().length;
-      const skipped=controls.filter(c=>!c.checked&&!c.disabled).length-n;
-      stage.textContent=n?"Stage "+n+" completion"+(n===1?"":"s"):skipped?"Score edits pending":"All staged";
-      stage.title=skipped?"Skipping "+skipped+" objectives with pending tracker edits.":"";
-      stage.disabled=!n;
       const selected=controls.filter(c=>c.checked&&!c.disabled).length;
       reset.hidden=!selected;
       reset.textContent="Restore "+selected+" pending";
@@ -8391,7 +8579,8 @@ function buildChanges(pending){
       changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
         expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null,
         ...(item.bulkCollection?{collectionBulk:true}:{}),
-        ...(item.activityAuto&&item.stuntLocation?{stuntAuto:true}:{})});
+        ...(item.activityAuto&&item.stuntLocation?{stuntAuto:true}:{}),
+        ...(item.challengeBulk?{challengeBulk:true}:{})});
     }
     return changes;
 }

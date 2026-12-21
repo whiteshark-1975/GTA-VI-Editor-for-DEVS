@@ -466,6 +466,8 @@ Preview editable scores and times for four activities and track range reward thr
 
 ## Challenges
 
+Review challenge completions and linked counters across eight categories. [Field notes](save-library/sections/challenges/README.md)
+
 ### Combat · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/challenges-01.md)
 
 **Overview** — Actual in save, Counter

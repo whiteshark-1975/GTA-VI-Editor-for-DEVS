@@ -127,3 +127,11 @@ Open Auto-set in Race Challenges, Shooting Ranges, Stunts or Top Fun Drones. Cho
 ![Review shooting range results](activity-auto.png)
 
 ![Range reward thresholds](range-meters.png)
+
+## Choose challenge objectives across categories
+
+Start with the numbered objectives. Choose Review completions to preview the current filters, a whole category, all eight categories or a selection. The preview shows which counters will increase, which trackers completion clears and which objectives are skipped. Apply changes offers eligible rewards. Use Counters & rewards to edit the saved counts separately.
+
+![Select objectives from any category](challenge-selection.png)
+
+![Counter changes and skips on mobile](challenge-mobile.png)

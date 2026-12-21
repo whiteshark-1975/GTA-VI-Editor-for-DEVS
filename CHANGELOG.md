@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Choose challenge objectives across categories](docs/challenge-selection.png) · Review challenge completions and linked counters across eight categories.
+
 - [Preview activity scores and times](docs/activity-auto.png) · Preview editable scores and times for four activities and track range reward thresholds.
 
 - [Review collection progress in bulk](docs/collection-review.png) · Give unheld cards to a character or mark records found without clearing world pickups.

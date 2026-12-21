@@ -1159,6 +1159,10 @@ def batch(editor, body, verify, preview=False):
             staged_stunts = activity_auto.stage_stunts(stage,changes,EditorError)
         except (featurelib.FeatureError,ValueError,TypeError,KeyError,IndexError) as exc:
             raise EditorError("not_editable", "The stunt reference results could not be verified.") from exc
+        try:
+            staged_challenges = challenge_counters.stage_completions(stage,changes,EditorError)
+        except challenge_counters.READ_ERRORS as exc:
+            raise EditorError("not_editable", "The challenge completion records could not be verified.") from exc
         for change in ([] if staged_ranges else changes):
             mode = change.get('mode')
             if mode in ("gun_setup", challenge_scores.MODE):
@@ -1166,6 +1170,8 @@ def batch(editor, body, verify, preview=False):
             if change["path"] in bulk_collections and change.get("collectionBulk") is True:
                 continue
             if change["path"] in staged_stunts and change.get("stuntAuto") is True:
+                continue
+            if change["path"] in staged_challenges and change.get("challengeBulk") is True:
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue

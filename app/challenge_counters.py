@@ -1,5 +1,5 @@
 """Saved challenge completion counters and their verified tracker mirrors."""
-from collections import Counter
+from collections import Counter, defaultdict
 import math
 import re
 
@@ -94,6 +94,68 @@ def verify_completion(save, ident):
     rows = (_counter(stats, repeated, 0), _counter(stats, repeated, pick["set"]))
     if _credit(stats, repeated) is None or any(row is None or row["value"] == MAX_COUNT for row in rows):
         raise fl.FeatureError("Challenge counters are missing, ambiguous or full.")
+
+
+def stage_completions(editor, changes, error):
+    """Use the established writer once and verify every completion and mirror."""
+    edits = [c for c in changes if c.get("challengeBulk") is True]
+    if not edits:
+        return set()
+    if any(c.get("mode")!="challenge" or c.get("section")!=fl.hexid(ch.SEC)
+           or not re.fullmatch(r"/challenge/[0-9a-f]{8}",c["path"]) or c["value"] is not True
+           or c["expected"] is not False for c in edits):
+        raise error("bad_value", "Select incomplete, verified challenge records.")
+    raw_prefix = f"/{fl.CODE}/{fl.key(ch.SEC)}/{ch.K_SETS}/"
+    if any(c.get("mode") is None and str(c.get("section") or "").lower().removeprefix("0x")==fl.hexid(ch.SEC)
+           and c["path"].startswith(raw_prefix) for c in changes):
+        raise error("bad_request", "Apply raw challenge table edits separately from completion changes.")
+    raw = editor.working_path.read_bytes()
+    before = fl.Save(raw)
+    text, records = _record_context(before)
+    wanted = {int(c["path"][-8:],16) for c in edits}
+    targets = [r for r in records if r["id"] in wanted and r["set"] in ch.CATEGORY_OF and not r["done"]]
+    if len(targets)!=len(edits):
+        raise error("stale_field", "A selected challenge changed. Reload before completing it.")
+    stats, repeated = _stat_context(before)
+    amounts = Counter(r["set"] for r in targets)
+    amounts[0] = len(targets)
+    credit = _credit(stats,repeated)
+    if credit is None:
+        raise error("not_editable", "The linked challenge credit could not be verified.")
+    numbers, groups = {}, defaultdict(dict)
+    for qual, count in amounts.items():
+        counter = _counter(stats,repeated,qual)
+        if counter is None or counter["value"] > MAX_COUNT-count:
+            raise error("out_of_range", "A linked challenge count is missing, unverified or full.")
+        old = counter["value"]
+        numbers[qual] = (old,old+count)
+        groups[counter["group"]][counter["row"]] = old+count
+    new_credit = fl.pct32(numbers[0][1],ch.FOR_100)
+    if not fl.savedit._same("float",credit["value"],new_credit):
+        groups[credit["group"]][credit["row"]] = float(fl.savedit._fmt("float",new_credit))
+
+    patches = []
+    for record in records:
+        if record["id"] in wanted:
+            patches.extend(((*record["done_span"],b"true"),(*record["param"],ch.EMPTY_PARAM)))
+        elif not record["done"]:
+            for start,end,(base,qual,owner) in ch._scores(text,*record["param"]):
+                if base==ch.B_COUNTER and owner==ch.STORY and qual in numbers:
+                    old,new = numbers[qual]
+                    if text[start:end]==str(old).encode("ascii"):
+                        patches.append((start,end,str(new).encode("ascii")))
+    expected = text
+    for start,end,token in sorted(patches,reverse=True):
+        expected = fl.splice(expected,start,end,token)
+    built, _ = ch.apply(raw,{"challenges":[c["path"][-8:] for c in edits]})
+    after = fl.Save(built)
+    final,_ = _stat_context(after)
+    if (after.text(ch.SEC)!=expected or final.tables!=stats.tables or any(final.groups[key]!={**group,
+            "value":[groups[key].get(i,v) for i,v in enumerate(group["value"])]} for key,group in stats.groups.items())
+            or any(a!=b for entry,a,b in zip(before.ents,before.secs,after.secs,strict=True) if entry[0] not in (ch.SEC,fl.STATS))):
+        raise error("write_failed", "The selected challenges or linked totals did not verify.")
+    editor._commit(built,fl.hexid(ch.SEC),"/challenge-bulk","Challenge completions",[],[ch._label(r) for r in targets])
+    return {c["path"] for c in edits}
 
 
 def _number(value, error):
