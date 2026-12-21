@@ -5,13 +5,13 @@
     "research_inputs": {
       "dataset": {
         "version": "1.0.0",
-        "commit": "a811e72afcb0aebd763a944b68844b1718bd55d8",
-        "manifest_sha256": "4f2c78aea14d61db37a9ca318b655d1a06f53f8d8c09ae084849be1f2c075299"
+        "commit": "68c279f7ad46c4dc51ef8e06110c9c89b8e124d6",
+        "manifest_sha256": "365a60aeab036aaaf05bbcad879e3e57a11d1b1759a758e9b9e07c871e63733b"
       },
       "library": {
         "version": "1.0.0",
-        "commit": "b9295828bbafe6df82205ef11b20a8ade6b0436f",
-        "manifest_sha256": "5a537e796d0cb9677ca66eddd84c3c85f23ade769a5059b456f8ef69e5b5557b"
+        "commit": "048963dc44f54d1311d567682b4bbd890309d3d5",
+        "manifest_sha256": "cf2e8fedcc6f5838ce38221d1a490ff8f3f8e0ec9c79315924f77bff947c1317"
       }
     },
     "bundled_library_manifest_sha256": "e2253cd7742cb80e6817d5c6e73a3ea2c7476da3f2179837270bda9ec53a6714",

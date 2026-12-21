@@ -16,6 +16,8 @@ Want to change a finish without rebuilding the whole gun? Match compatible parts
 
 The Windows download above is Preview 09. The tour shows the newer source checkout.
 
+[Save Library](https://github.com/whiteshark-1975/GTA-VI-Save-Library) · [Dataset](https://github.com/whiteshark-1975/GTA-VI-Dataset) · [Engine](https://github.com/whiteshark-1975/GTA-VI-Engine)
+
 ## Feature guides
 
 [Complete user manual](GUIDE.md) · [Field reference by section](FIELDS.md) · [Leonida map, presets, compare and recovery](GUIDE.md#tools-and-map)
