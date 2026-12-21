@@ -3756,8 +3756,8 @@
     "sha256": "1ff843a434afaecd08968095e1591da2b2365753781f3516f79352cf1d70f201"
   },
   "sections/gangs/gang_fields.py.txt": {
-    "bytes": 47740,
-    "sha256": "9e4a90e31c64c875dcbdf6f3d064cc6aae5c620ce2b09222e82a55a7bedbdf39"
+    "bytes": 48248,
+    "sha256": "64387effe5c14a7f89c4c88f42a1706db19d181c8988230d362c387442b99c74"
   },
   "sections/gangs/gangs-fields.tsv": {
     "bytes": 89015,
@@ -3772,8 +3772,8 @@
     "sha256": "85ca58bf4941bf7ff79564d2c304531605494c5d6a1b4c66cad4753e0e62fb15"
   },
   "sections/gangs/README.md": {
-    "bytes": 3342,
-    "sha256": "876f26730505dcd8b42bc8b34e2a9767b48a9ba5a7f75537148e07f3c296abf5"
+    "bytes": 4209,
+    "sha256": "00c95ba9c715d66d7347592e6edd18df513739a8b3412fecdb75dd615dc41747"
   },
   "sections/gangs/records.md": {
     "bytes": 5887,

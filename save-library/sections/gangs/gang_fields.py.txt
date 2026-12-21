@@ -459,6 +459,8 @@ def page(data, tab):
                    master=master,
                    taskRows=task_table, valueLabel=" ".join(titles + [x["name"] for x in loot]), values=values,
                    slotRecords=slot_records(stats, duplicates, root, unique_stats, loc))
+        if hits_ok and recovery_recorded(loc):
+            row["recoveryRecorded"] = True
         row["gangBulk"] = dict(tab=tab, bonus=ident == BONUS, clearanceIssue=header["clearanceIssue"],
                                clearanceReady=bool(has_clear_progress and counters_ready(
                                    stats, duplicates, tab, "ganglocationscleared")),
@@ -472,6 +474,15 @@ def page(data, tab):
         else:
             rows.append(row)
     return rows, [header]
+
+
+def recovery_recorded(loc):
+    """Report historical timestamps only. They do not prove an active timer."""
+    record = loc.get("enterprise")
+    return (isinstance(record, dict) and record.get("recovering") is True
+            and record.get("hit") is False and record.get("cleared") is False
+            and loc.get("cleared") is False and type(loc.get("hits")) is int
+            and loc["hits"] > 0)
 
 
 def update_discovery(editor, section, path, value, expected, error):

@@ -268,6 +268,8 @@ The ten progress contacts are Bret Vogel, Brian Heder, Donnie Carter, Dunk Porte
 
 ## Gangs
 
+Choose **Gangs → Find loot** to search all nine groups and the bonus hideout by item, location or gang. Filter by kind or saved status. **Not taken** includes only recorded untaken items. Choose **All** for locations without records. Select an item to open its checkbox or the corresponding hideout. Pending edits are shown separately.
+
 Jump to hideouts using a photo or map thumbnail. Edit hideouts in bulk lets you select the current filter, one gang, all gangs or individual locations. Setting a discovery flag changes Stats only. Taking identified loot updates linked tasks and counters. Clearing an eligible location also changes completion progress. Review the skips and any linked rewards before applying.
 
 Choose **Kingfishers**, **Kolt & Associates**, **M7**, **La Polilla Negra**, **Final Chapter**, **San4San**, **PTT Youngin$**, **Guardia Brothers** or **Other criminals**. Review encounters, kills and goods stolen alongside the hideouts.

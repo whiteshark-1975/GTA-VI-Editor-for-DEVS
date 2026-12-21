@@ -323,3 +323,11 @@ Randy Kozlov’s export list and Tyrone Russo’s Kitty Litter task now show sav
 ![Export list in progress](contact-randy.png)
 
 ![Shared hunting sales draft](contact-bret.png)
+
+## Find loot across all gangs
+
+Choose **Gangs → Find loot** to search all nine groups and the bonus hideout by item, location or gang. Filter by kind or saved status. **Not taken** includes only recorded untaken items. Choose **All** for locations without records. Select an item to open its checkbox or the corresponding hideout. Pending edits are shown separately.
+
+![Weapon results across gangs](gang-loot-search.png)
+
+![Historical recovery evidence](gang-recovery.png)

@@ -2211,6 +2211,25 @@ body[data-area=collections] #fieldList .card-filters{display:flex;align-items:ce
 }
 .gang-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .gang-shortcuts button{flex:1 1 auto}
+.hideout-recovery{display:block;color:#ffce85;line-height:1.45;max-width:38ch}
+.loot-finder-controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.loot-finder-controls label{display:grid;gap:4px;min-width:0;color:#bed3e9}
+.loot-finder-controls :is(input,select){width:100%;min-width:0;min-height:36px}
+.loot-finder .loot-finder-count{color:#8eebdb;margin:10px 0}
+.loot-finder-results{list-style:none;padding:0;margin:0 0 12px;max-height:48vh;overflow:auto;scrollbar-gutter:stable}
+.loot-finder-result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:10px;border-bottom:1px solid #293d51}
+.loot-finder-result:focus-within,.loot-finder-result:hover{background:#14283a}
+.loot-finder .loot-finder-jump{justify-self:start;text-align:left;background:transparent;color:#9ef5e8;border:none;padding:4px 0;white-space:normal;overflow-wrap:anywhere}
+.loot-finder-jump:hover{text-decoration:underline}
+.loot-finder-location{grid-column:1;grid-row:2;font-size:12px;color:#bed3e9}
+.loot-finder-status{grid-column:2;grid-row:1;font-size:12px}
+.loot-finder-pending,.loot-finder-inferred{font-size:12px;color:#ffce85}
+@media(max-width:600px){
+  .loot-finder-controls{grid-template-columns:1fr 1fr}
+  .loot-finder-controls label:first-child{grid-column:1/-1}
+  .loot-finder-result{padding:8px 4px;gap:4px}
+  .loot-finder-status{max-width:10ch}
+}
 @media(min-width:700px){.gang-shortcuts button{flex:0 1 auto}}
 
 #fieldList .robbery-bulk-open{color:#061925;background:#63e2d3;font-weight:700}

@@ -358,6 +358,8 @@ Compare both of Bret’s deck counters and edit six additional fields for Raul. 
 
 ## Gangs
 
+Search recorded loot across gangs and distinguish saved status, pending edits and historical recovery. [Field notes](save-library/sections/gangs/README.md)
+
 Select hideouts and review discovery, loot and clearance separately. [Field notes](save-library/sections/gangs/README.md)
 
 ### Kingfishers · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/gangs-01.md)

@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Find loot across all gangs](docs/gang-loot-search.png) · Search recorded loot across gangs and distinguish saved status, pending edits and historical recovery.
+
 - [Check contact tasks and open shared hunting totals](docs/contact-randy.png) · See Randy and Tyrone’s task states and carry one draft between Bret and Animals.
 
 - [Jump by objective name and compare tracker scores](docs/challenge-jumps.png) · Four new tracker controls show the saved Stats value alongside challenge progress.

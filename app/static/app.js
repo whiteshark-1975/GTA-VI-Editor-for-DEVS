@@ -4337,6 +4337,8 @@ function hideoutDisclosure(row) {
 }
 
 function hideoutNavigation(list,rows){
+  const shortcuts=list.querySelector(".gang-shortcuts");
+  if(shortcuts)renderLootFinder(shortcuts);
   const cards=[...list.querySelectorAll("section.hideout")];
   if(!cards.length || cards.length!==rows.length)return;
   const nav=document.createElement("nav");
@@ -4345,6 +4347,19 @@ function hideoutNavigation(list,rows){
   const targets=[];
   rows.forEach((row,i)=>{
     const card=cards[i];
+    const review=state.reviewTarget;
+    if(review?.lootFinder && review.path===row.master?.path &&
+        review.request===fieldRequest && review.session===state.session){
+      const editable=[...card.querySelectorAll("input[data-path]:enabled")].some(input=>
+        input.dataset.path===review.path && input.dataset.mode===review.mode && input.dataset.role===review.role);
+      if(!editable){
+        review.role="hideout-card";
+        card.dataset.path=review.path;
+        card.dataset.mode=review.mode;
+        card.dataset.role=review.role;
+        card.tabIndex=-1;
+      }
+    }
     const button=document.createElement("button");
     button.type="button";button.className="secondary";
     const name=document.createElement("strong");
@@ -4395,6 +4410,136 @@ function hideoutNavigation(list,rows){
     nav.prepend(select);
   }
   cards[0].before(nav);
+}
+
+function renderLootFinder(shortcuts){
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    node.className=className;
+    parent.append(node);
+    return node;
+  };
+  const open=add(shortcuts,"button","Find loot","secondary loot-finder-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=async()=>{
+    const tabs=state.domains.find(domain=>domain.id==="gangs")?.subnav?.filter(tab=>!tab.legacy)||[];
+    const controller=new AbortController();
+    const {revision,session}=state;
+    const stale=()=>state.revision!==revision||state.session!==session||state.selectedDomain!=="gangs";
+    const dialog=add(document.body,"dialog","","gang-bulk-dialog loot-finder");
+    dialog.setAttribute("aria-label","Find loot");
+    add(dialog,"h2","Find loot");
+    const filters=add(dialog,"div","","loot-finder-controls");
+    const search=add(add(filters,"label","Search loot "),"input");
+    search.type="search";
+    const kinds=add(add(filters,"label","Loot kind "),"select");
+    add(kinds,"option","All kinds").value="";
+    const status=add(add(filters,"label","Saved status "),"select");
+    for(const [key,name] of [["not-taken","Not taken"],["taken","Taken"],["all","All"]])
+      add(status,"option",name).value=key;
+    const count=add(dialog,"p","Reading hideouts…","loot-finder-count");
+    count.setAttribute("aria-live","polite");
+    const results=add(dialog,"ul","","loot-finder-results");
+    const actions=add(dialog,"div","","gang-bulk-actions");
+    const close=add(actions,"button","Close","secondary");
+    close.type="button";
+    close.onclick=()=>dialog.close();
+    dialog.onclose=()=>{
+      controller.abort();
+      dialog.remove();
+      if(open.isConnected)open.focus();
+    };
+    let rows;
+    const statusNames={"not-taken":"Not taken",taken:"Taken",unverified:"Unverified",unrecorded:"Unrecorded"};
+    function jump(entry){
+      if(stale()||state.applying||state.historyBusy){
+        results.replaceChildren();
+        count.textContent="The working save changed. Close this finder and reopen it.";
+        return;
+      }
+      const {tab,target,role}=entry;
+      controller.abort();
+      dialog.close();
+      selectSubnav(tab);
+      state.reviewTarget={session,request:fieldRequest,path:target.path,mode:target.mode||"",role,lootFinder:true};
+    }
+    function draw(){
+      if(!rows)return;
+      results.replaceChildren();
+      if(stale()){
+        count.textContent="The working save changed. Close this finder and reopen it.";
+        return;
+      }
+      const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const shown=rows.filter(entry=>{
+        const words=[entry.name,entry.kind,entry.location,entry.tab.title,entry.bonus,statusNames[entry.saved]].join(" ").toLowerCase();
+        return (!kinds.value||kinds.value===entry.kind) &&
+          (status.value==="all"||status.value===entry.saved) && terms.every(term=>words.includes(term));
+      });
+      const unrecorded=rows.filter(entry=>entry.saved==="unrecorded").length;
+      count.textContent=shown.length ? shown.length+" matching "+(shown.length===1?"record":"records") : "No matching loot";
+      if(unrecorded&&status.value!=="all"&&!terms.length&&!kinds.value)
+        count.textContent+=" · "+unrecorded+" locations without loot records. Choose All to inspect them.";
+      for(const entry of shown){
+        const result=add(results,"li","","loot-finder-result");
+        result.dataset.status=entry.saved;
+        const name=entry.saved==="unrecorded" ? entry.location : entry.name;
+        const button=add(result,"button",name,"loot-finder-jump");
+        button.type="button";
+        button.onclick=()=>jump(entry);
+        add(result,"span",[entry.saved==="unrecorded"?"":entry.location,entry.tab.title,entry.kind,entry.bonus]
+          .filter(Boolean).join(" · "),"loot-finder-location");
+        add(result,"span","Saved · "+statusNames[entry.saved],"loot-finder-status");
+        if(entry.inferred)add(result,"span","Inferred label","loot-finder-inferred");
+        const draft=state.pending.get(pendingKey(entry.target));
+        if(Number.isInteger(entry.index) && draft){
+          const taken=draft.value?.taken?.[entry.index];
+          if(JSON.stringify(draft.item.expected)!==JSON.stringify(entry.target.expected))
+            add(result,"span","Pending loot edit needs review","loot-finder-pending");
+          else if(typeof taken==="boolean" && taken!==(entry.saved==="taken"))
+            add(result,"span","Pending · "+(taken?"Taken":"Not taken"),"loot-finder-pending");
+        }
+        if(entry.itemKey && state.pending.has(pendingKey(entry.itemKey)))
+          add(result,"span","Pending item key edit","loot-finder-pending");
+      }
+    }
+    search.oninput=kinds.onchange=status.onchange=draw;
+    dialog.showModal();
+    search.focus();
+    try{
+      const groups=await Promise.all(tabs.map(async tab=>{
+        const params=new URLSearchParams({section:tab.section,domain:"gangs",subnav:tab.id,limit:"100"});
+        const payload=await api("/api/fields?"+params,{signal:controller.signal});
+        if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total)
+          throw Error("The saved hideouts could not be loaded.");
+        const bonus=payload.menu?.[0]?.bonus;
+        return (bonus?[...payload.fields,bonus]:payload.fields).flatMap(row=>{
+          const field=row.values.find(value=>Array.isArray(value.loot));
+          const target=row.master||field;
+          if(!target?.path)return [];
+          const context={tab,target,location:row.label,bonus:row.gangBulk?.bonus?"Ultimate Edition bonus":""};
+          const flags=taken=>typeof taken==="boolean"?(taken?"taken":"not-taken"):"unverified";
+          if(field?.loot.length)return field.loot.map((slot,index)=>({...context,index,name:slot.name,
+            itemKey:row.slotRecords?.find(record=>record.slot===slot.slot)?.item,
+            kind:slot.kind||"Other",inferred:slot.inferred,saved:flags(slot.taken),
+            role:!field.readOnly&&!target.readOnly?"loot-"+index:"hideout-card"}));
+          const slots=(row.slotRecords||[]).filter(slot=>slot.item?.path && String(slot.item.value)!=="0");
+          if(slots.length)return slots.map(slot=>({...context,name:slot.name,kind:"Other",itemKey:slot.item,
+            inferred:slot.inferred,saved:flags(slot.taken),role:"hideout-card"}));
+          return [{...context,name:"No recorded loot",saved:"unrecorded",role:"hideout-card"}];
+        });
+      }));
+      if(controller.signal.aborted||!dialog.open)return;
+      rows=groups.flat();
+      for(const kind of [...new Set(rows.map(entry=>entry.kind).filter(Boolean))].sort())
+        add(kinds,"option",kind).value=kind;
+      draw();
+    }catch(error){
+      if(dialog.open&&!controller.signal.aborted)count.textContent=error.message;
+    }
+  };
 }
 
 function planGangBulk(rows, operation, pending){
@@ -4605,6 +4750,12 @@ function renderHideout(list, row) {
     name.append(badge);
   }
   header.append(name);
+  if(row.recoveryRecorded){
+    const note=document.createElement("small");
+    note.className="hideout-recovery";
+    note.textContent="Recovery recorded after a hit. Current timer unknown.";
+    name.append(note);
+  }
   if(row.master)globalThis.linkHideoutSpot?.(header,name,row);
   const master = document.createElement("input");
   master.type = "checkbox";

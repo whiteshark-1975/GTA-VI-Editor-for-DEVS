@@ -53,3 +53,9 @@ Identify loot by hideout and label. Taken, task progress, Resolved, map disclosu
 Jump to hideouts using a photo or map thumbnail. Edit hideouts in bulk lets you select the current filter, one gang, all gangs or individual locations. Setting a discovery flag changes Stats only. Taking identified loot updates linked tasks and counters. Clearing an eligible location also changes completion progress. Review the skips and any linked rewards before applying.
 
 The early fixture proposed loot changes at three locations, clearance at five and discovery at 33 when previewed separately. The verified v1.0.2 fixture required no changes. Its 39 standard hideouts have 94 taken slots. The Ultimate Edition Illegal Goods Store contributes one additional cleared record and three taken slots outside the standard list. A pickup flag alone does not establish ownership, respawn or removal of the world object.
+
+## Find loot across all gangs
+
+Choose **Gangs → Find loot** to search all nine groups and the bonus hideout by item, location or gang. Filter by kind or saved status. **Not taken** includes only recorded untaken items. Choose **All** for locations without records. Select an item to open its checkbox or the corresponding hideout. Pending edits are shown separately.
+
+The early fixture showed five taken and five untaken items plus 34 locations without loot records. The verified 999% v1.0.2 copy showed 97 taken slots, including the three bonus slots. Browser checks covered search, focus, pending flags, discovery isolation, linked edits, export and Undo. Recovery recorded requires a positive verified hit count, both recovery timestamps, no active hit and no clearance. Observed on Gas Station Meth Front. Neither timer activity nor world respawn is inferred.
