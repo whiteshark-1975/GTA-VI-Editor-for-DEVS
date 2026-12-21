@@ -1,10 +1,20 @@
 # GTA VI Editor for DEVS
 
-**Whiteshark Gaming · Windows x64 · Developer Preview 09**
+**Whiteshark Gaming · Windows x64 · Developer Preview 10 · Unreleased source**
 
 [All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Preview 09](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-09)
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
+
+## Try Preview 10 locally
+
+[Open the illustrated tour](docs/tour.md) · [Check the exact data and engine revisions](compatibility.json)
+
+Want to change a finish without rebuilding the whole gun? Match compatible parts in **Gun setup**, then fine-tune each one. Looking for a specific race? **Individual races** brings all five course counters together. For a garage swap, compare the fitted part with the proposed replacement before you apply.
+
+![Garage part comparison](docs/garage-parts.png)
+
+The Windows download above is Preview 09. The tour shows the newer source checkout.
 
 ## Feature guides
 

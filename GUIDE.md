@@ -1,6 +1,6 @@
-# GTA VI Editor for DEVS · Preview 07 manual
+# GTA VI Editor for DEVS · Preview 10 (unreleased) manual
 
-[Start here](README.md) · [Download for Windows](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-07) · [Field reference](FIELDS.md) · [Example save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save)
+[Start here](README.md) · [Download for Windows](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) · [Field reference](FIELDS.md) · [Example save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save)
 
 **Read a save** → [Workspace](#workspace) · [Tools and map](#tools-and-map) · [Stats](#stats) · [Character](#character)
 
@@ -34,6 +34,8 @@
 
 ## Stats
 
+Open **Combat** to inspect deaths by cause alongside the overall count. In **Travel**, a taxi ride and a taxi purchase have separate counters. In **Consumption history**, a character edit can update a matching total when both character values already add up to it. An explicit total takes precedence. [See the field guide](save-library/sections/stats/field-guide.md).
+
 **All Stats** puts the shared value beside Lucia and Jason when present. Check the unit before entering amounts, durations or distances. **Completion** pairs checklist credit with record counts and linked counters. Expand an objective to find the remaining tasks. Editing a displayed percentage or team counter alone cannot create missing pickups.
 
 - **Consumption** tracks calories, character and shared counts and the last recorded consumption value. **Shops & venues** separates visits from robberies.
@@ -49,6 +51,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 - Look at the seven skill values, criminal profile and breaking points. Review vest state separately from stored armour and use the wallet control for cash on hand.
 
 ## Garage
+
+Compare the installed part with a candidate for the same model and slot. The picker covers 505 combinations across 169 models. Check fit in game. [See the controls](docs/tour.md#find-a-replacement-by-name).
 
 **Find a car.** Open its property and space or check personal storage. Compare owner, active status, edition assignment, registration, tracker and condition. The garage list describes vehicles stored in this file. For compendium progress go to [Vehicles](#vehicles).
 
@@ -73,6 +77,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 **Saved components** lists component groups, unresolved entries and locked slots. Direct choices can span multiple models. Apply them separately from workshop edits on that vehicle. **Developer fields** includes Record bytes, Ordered components, Vehicle inventory and Attached items. Preserve saved byte order. Item IDs use unsigned decimal and other editable integers use signed decimal. Structural links are locked. Use an expendable copy for experimental combinations.
 
 ## Wardrobe
+
+Give or remove individual styles. Back to results returns to the list you were browsing. [See the controls](docs/tour.md#compare-styles-of-one-garment).
 
 [Full outfit editor and body changer instructions](README.md#outfit-editor-and-body-changer) cover **Wearing now**, **Body**, **Saved outfits**, **Outfit library**, **XENO catalogue**, **NPC pieces** and individual ownership. Select the character first. Protect a favourite outfit by choosing another eligible destination. Face-only edits, whole looks and wardrobe ownership affect different records.
 
@@ -100,6 +106,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 **Weapon history** expands the basic kills, held time, shots and hits with available combat counters, accuracy, headshots, incapacitations, deaths and raw distance readings. Compare fields with the same scope before changing totals.
 
 ## Gun setup
+
+Choose a common finish for compatible parts, then adjust the frame or attachments individually. [See the controls](docs/tour.md#match-a-finish-across-a-weapon).
 
 1. In **Weapons → Guns**, expand **Gun setup** on a supported row. Match the owner and copy number. An unowned slot can contain retained data.
 2. Select **Active kit**. Switching keeps each setup. A fixed variant uses its own parts. Choose the standard kit for editable attachments.
@@ -146,6 +154,8 @@ World pickups have separate evidence. A card can be held while a location is sti
 - **Kenton Treasures** groups finds by wreck or dive site. Compare each saved history entry with the set count. Check inferred locations against the game before relying on an exact pin.
 
 ## Activities
+
+Select one of 41 courses to see its five counters together. The venue has separate totals. [See the controls](docs/tour.md#edit-a-single-race).
 
 ### Sports
 

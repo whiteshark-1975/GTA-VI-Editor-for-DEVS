@@ -1,0 +1,63 @@
+Name	Page	Spec32	Family	Internal models	Build rows	Presets	Component slots	Component models	Surfaces	Registry name	Registry status
+AdB FRA	guns	d20c3144	autorifle	w_ar_adb_01	188	13	19	39	22	weaponspec_autorifle_battle_default	Documented
+AdB M350	guns	d1882243	heavy	w_mg_adb_01	57	4	17	22	9	weaponspec_heavy_combatmg_default	Documented
+AdB PD-90	guns	78f78bad	smg	w_smg_adb_01	100	9	14	25	0	weaponspec_smg_assault_default	Documented
+BZI Vatra	guns	5ea6e528	smg	w_smg_bzi_01	189	14	18	31	28	weaponspec_smg_heavy_default	Documented
+Deever Tech DSG	guns	3b209582	smg	w_smg_deever_01	160	15	16	27	15	weaponspec_smg_tactical_default	Documented
+Deever Tech GLR40	guns	7115d13a	launched	w_lr_deever_01	12	2	6	6	3	weaponspec_launched_grenade_default	Documented
+Duke 1922	guns	63701876	pistol	w_pi_duke_01	482	45	15	28	59	weaponspec_pistol_service_default	Documented
+Duke 556	guns	298d4e30	autorifle	w_ar_duke_01	1079	72	21	67	112	weaponspec_autorifle_carbine_default	Documented
+Duke Mustang .357	guns	63900e61	revolver	w_rv_duke_01	98	12	11	16	21	weaponspec_revolver_magnum_default	Documented
+FLASH GRENADE	explosives	82ace2d4	thrown	w_ex_flashbang_01	3	1	3	3	0	weaponspec_thrown_flashbang_default	Documented
+Fairview FF-50	guns	f6f083a9	sniper	w_sr_fairview_02	41	3	15	17	11	weaponspec_sniper_heavy_default	Documented
+Fairview FF-SR	guns	2f824957	sniper	w_sr_fairview_01	107	8	17	21	7	weaponspec_sniper_service_default	Documented
+Fairview Kalinga .50	guns	29eb8ae0	pistol	w_pi_fairview_01	85	7	14	18	29	weaponspec_pistol_fiftycal_default	Documented
+Fortune & Son Gorse 425	guns	73c0e6bd	shotgun	w_sg_fortune_01	184	15	18	24	23	weaponspec_shotgun_pumpaction_short	Documented
+Fortune & Son Laird 350	guns	13a8dc79	sniper	w_sr_fortune_01	129	14	12	21	18	weaponspec_sniper_country_default	Documented
+Fortune & Son Moreland 850	guns	f238661c	shotgun	w_sg_fortune_01	343	27	22	41	25	weaponspec_shotgun_pumpaction_default	Documented
+Frag Grenade	explosives	c24e18bf	thrown	w_ex_grenade_01	3	1	3	3	0	weaponspec_thrown_grenade_default	Documented
+GIRARDI ES9	guns	362c337e	pistol	w_pi_girardi_01	223	21	15	27	20	weaponspec_pistol_military_default	Documented
+Girardi AZ1200	guns	2e40179c	shotgun	w_sg_girardi_01	144	11	17	26	10	weaponspec_shotgun_semiauto_default	Documented
+Girardi ES18	guns	b46f4efe	pistol	w_pi_girardi_01	49	4	13	17	8	weaponspec_pistol_military_burst	Documented
+Girardi Super400	guns	a4c51aae	shotgun	w_sg_girardi_01	161	11	19	28	14	weaponspec_shotgun_combat_default	Documented
+Girardi Verro	guns	218cbd7d	shotgun	w_sg_girardi_01	110	8	19	22	8	weaponspec_shotgun_semiauto_short	Documented
+Goodwin Comshot 12	guns	8a47693c	shotgun	w_sg_goodwin_01	77	5	17	20	16	weaponspec_shotgun_assault_default	Documented
+Goodwin LMG 6	guns	f2fb85f4	heavy	w_mg_goodwin_01	49	4	14	17	15	weaponspec_heavy_gpmg_default	Documented
+Hauners H-AT	Additional	5ddf8e20	launched	w_lr_hauners_01	3	1	3	3	0	weaponspec_launched_rpg_homing	Documented
+Hauners H-AT	guns	1fef3cbd	launched	w_lr_hauners_01	12	4	3	3	3	weaponspec_launched_rpg_default	Documented
+Hawk & Little .38	guns	b0942fb7	revolver	w_rv_hawklittle_01	71	9	10	16	25	weaponspec_revolver_civilian_default	Documented
+Hawk & Little Mediator	guns	e685e32f	tacrifle	w_tr_hawklittle_01	84	6	18	27	13	weaponspec_tacrifle_carbine_default	Documented
+Hawk & Little Morgan	guns	796a1f2a	revolver	w_rv_hawklittle_02	26	3	10	12	4	weaponspec_revolver_long_default	Documented
+Hillinger Boomer	guns	9a605b86	launched	w_lr_hillinger_01	16	3	6	7	0	weaponspec_launched_compactgl_default	Documented
+Hillinger Heathen	guns	1cdd313e	autorifle	w_ar_hillinger_01	148	10	17	36	22	weaponspec_autorifle_bullpup_default	Documented
+Hillinger M306	guns	acbf3e81	tacrifle	w_tr_hillinger_01	119	10	13	20	2	weaponspec_tacrifle_marksman_default	Documented
+Hillinger M306 TMR	guns	cf339c0d	tacrifle	w_tr_hillinger_01	61	4	17	22	7	weaponspec_tacrifle_marksman_adv	Documented
+Klose K17	guns	5875b5dc	pistol	w_pi_klose_01	571	57	15	31	79	weaponspec_pistol_polymer_default	Documented
+Klose K17 MCD	guns	58a6daa2	pistol	w_pi_klose_01	92	8	16	27	11	weaponspec_pistol_polymer_auto	Documented
+Kozlov Hind	guns	01b42dd9	autorifle	w_ar_kozlov_01	160	11	17	28	28	weaponspec_autorifle_assault_short	Documented
+Kozlov KVGA-12	guns	62315124	shotgun	w_sg_kozlov_01	103	7	17	31	7	weaponspec_shotgun_auto_default	Documented
+Kozlov KZ-59	guns	5dd5e66d	autorifle	w_ar_kozlov_01	611	42	20	55	106	weaponspec_autorifle_assault_default	Documented
+Mason & Keen Longshot	guns	6ee185ac	shotgun	w_sg_masonkeen_01	43	7	7	8	5	weaponspec_shotgun_double_default	Documented
+Mason & Keen Shortstraw	guns	dd26fa33	shotgun	w_sg_masonkeen_01	23	4	8	9	4	weaponspec_shotgun_double_short	Documented
+Molotov	explosives	517ab3f0	thrown	w_ex_molotov_01	3	3	1	1	0	weaponspec_thrown_molotov_default	Documented
+Schlamm DRX	guns	9fcad864	pistol	w_pi_schlamm_01	179	16	13	26	22	weaponspec_pistol_tactical_default	Documented
+Schlamm DW-9	guns	42a2194a	smg	w_smg_schlamm_01	221	16	19	37	20	weaponspec_smg_combatpdw_default	Documented
+Scorpio Akulus	guns	a96d4140	revolver	w_rv_scorpio_01	70	8	11	18	12	weaponspec_revolver_heavy_default	Documented
+Scorpio Nipper .38	guns	a0f6d6a7	pistol	w_pi_scorpio_01	243	24	12	26	48	weaponspec_pistol_civilian_default	Documented
+Shrewsbury Drifter	guns	3a7f4de1	shotgun	w_sg_shrewsbury_01	56	8	11	14	17	weaponspec_shotgun_sbs_default	Documented
+Shrewsbury Hobo	guns	f6a49c8c	shotgun	w_sg_shrewsbury_01	33	6	8	8	12	weaponspec_shotgun_sbs_short	Documented
+Shrewsbury SM-69	guns	3db03763	sniper	w_sr_shrewsbury_01	90	10	11	17	22	weaponspec_sniper_hunter_default	Documented
+Shrewsbury SMS-01	guns	c4e9d4ed	sniper	w_sr_shrewsbury_01	66	7	10	16	9	weaponspec_sniper_hunter_adv	Documented
+VOM FEUER VF-G1	guns	b371b958	autorifle	w_ar_vomfeuer_01	180	12	19	38	5	weaponspec_autorifle_special_default	Documented
+Vom Feuer VF5	guns	9b877501	smg	w_smg_vomfeuer_01	292	19	20	38	29	weaponspec_smg_compact_default	Documented
+Vom Feuer VF5C	guns	edda1bf8	smg	w_smg_vomfeuer_01	163	11	19	33	18	weaponspec_smg_compact_short	Documented
+Wortham W-10	guns	241c85a2	smg	w_smg_wortham_01	209	21	15	22	47	weaponspec_smg_micro_default	Documented
+Wortham W-14	guns	77080f3e	tacrifle	w_tr_wortham_02	78	6	13	18	36	weaponspec_tacrifle_hunting_default	Documented
+Wortham W-22	guns	5694b416	tacrifle	w_tr_wortham_01	104	9	14	20	5	weaponspec_tacrifle_sporting_default	Documented
+Wortham WCR1	guns	40c2bfb8	revolver	w_rv_wortham_01	56	8	7	11	18	weaponspec_revolver_compact_default	Documented
+Zhang Wu Type 9	guns	817f229b	smg	w_smg_zhangwu_01	149	14	14	21	35	weaponspec_smg_machine_default	Documented
+weaponspec_autorifle_special_arcade_topdown	Outside menu	a13bcf8e		w_ar_vomfeuer_01	14	1	14	14	0	weaponspec_autorifle_special_arcade_topdown	Source candidate
+weaponspec_pistol_fiftycal_arcade_topdown	Outside menu	7f0243fe		w_pi_fairview_01	14	1	14	14	0	weaponspec_pistol_fiftycal_arcade_topdown	Source candidate
+weaponspec_shotgun_assault_arcade_topdown	Outside menu	e33bf980		w_sg_goodwin_01	17	1	17	17	0	weaponspec_shotgun_assault_arcade_topdown	Source candidate
+weaponspec_sports_american_football_default	Outside menu	300aea9f		w_sports_football_01, w_sports_football_02, w_sports_football_03	3	3	1	1	2	weaponspec_sports_american_football_default	Imported
+weaponspec_sports_basketball_default	Outside menu	665a20b5		w_sports_basketball_01	9	9	1	1	8	weaponspec_sports_basketball_default	Source candidate

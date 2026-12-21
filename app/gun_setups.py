@@ -1,5 +1,7 @@
 """Fitted gun kits, parts, and verified shop edits."""
 from collections import defaultdict, Counter
+import json
+from pathlib import Path
 import re
 import compendium
 import featurelib as fl
@@ -8,6 +10,11 @@ from gun_setup_catalog import OBSERVED
 import variant_fields
 import k17_appearance
 from gun_labels import NAMES
+
+try:
+    BUILD_REFERENCE = json.loads(Path(__file__).with_name("gun-build-reference.json").read_bytes())
+except (OSError, ValueError):
+    BUILD_REFERENCE = {}
 
 SECTION="d3f59a5e"
 SLOTS={"barrel":"Barrel","bolt":"Bolt","mag":"Magazine","pgrip":"Pistol grip",
@@ -306,6 +313,9 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                           location=location if len(copies)>1 or row["slot"]!=gg.items.OWNED else "",
                           shop=shop_fields(gun,owner,prefix,quantities))
                 cards[weapon].append(card)
+                reference = BUILD_REFERENCE.get(f"{weapon:08x}")
+                if reference:
+                    card["buildReference"] = reference
                 for kit in gun.kits:
                     scope=(owner,gun_id,str(row["guid"]),str(kit["guid"]),fl.hexid(kit["item"]))
                     if appearance is not None and kit is gun.std:

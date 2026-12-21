@@ -30,6 +30,7 @@
     "generated/named/full/meanings__OWNER.json",
     "generated/named/full/meanings__QUALIFIER.json",
     "generated/named/full/textlabels__SUFFIX_TEXT.json",
-    "generated/named/full/textlabels__TEXT.json"
+    "generated/named/full/textlabels__TEXT.json",
+    "sections/hashes/triaged-names.tsv"
   ]
 }

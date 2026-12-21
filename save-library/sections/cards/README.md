@@ -29,3 +29,9 @@ Read discovery, found, sold and each inventory separately.
 
 - [carddata__CARDS.json](../../generated/named/full/carddata__CARDS.json)
 - [carddata__TEAM_NAMES.json](../../generated/named/full/carddata__TEAM_NAMES.json)
+
+## Additional references
+
+- [card-family-definitions-without-exported-point.tsv](card-family-definitions-without-exported-point.tsv)
+- [card-family-world-points.tsv](card-family-world-points.tsv)
+- [card-retest-leads.tsv](card-retest-leads.tsv)

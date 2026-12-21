@@ -1,6 +1,7 @@
 """Named story and character combat counters outside specialized record tables."""
 import category_views
 import featurelib as fl
+import travel_history
 
 
 OWNERS = {fl.h(fl.STORY): "Total", fl.h("charjason"): "Jason", fl.h("charlucia"): "Lucia"}
@@ -8,6 +9,15 @@ METRICS = {
     "kills": "Kills", "shots": "Shots", "hits": "Hits", "headshots": "Headshots",
     "knockouts": "Knockouts", "incapacitations": "Incapacitations", "killsorknockouts": "Kills or knockouts",
     "killsknockoutsorincapacitations": "Kills, knockouts or incapacitations", "deaths": "Deaths",
+    "hitsreceived": "Hits received", "explosivedamageshots": "Explosive damage shots",
+    "explosivedamagehits": "Explosive damage hits", "streakbest": "Best streak", "hitsmission": "Mission hits",
+    "hitspeds": "Hits on characters", "hitspedsvehicles": "Hits on characters and vehicles",
+    "meleecounters": "Melee counters", "litonfire": "Targets set on fire", "killspree": "Kill spree",
+    "tirespoppedbygunshot": "Tires shot out", "furthestkill": "Farthest kill · raw",
+    "selfdamagereceived": "Self-damage received", "damagereceived": "Damage received", "damagedealt": "Damage dealt",
+    "timeaimingdownsights": "Time aiming down sights · raw", "timeincombat": "Time in combat · raw",
+    "weaponaccuracy": "Weapon accuracy", "weaponswitches": "Weapon switches",
+    "purchased": "Purchases", "kitscollected": "Kits collected", "nummods": "Modifications",
 }
 BASES = {fl.h(base): base for base in METRICS}
 TARGETS = {
@@ -53,7 +63,47 @@ AMMO = {
     "sporting": "Sporting ammo", "thrown_bomb": "Thrown bombs", "thrown_flashbang": "Thrown flashbangs",
     "thrown_grenade": "Thrown grenades", "turret": "Turret ammo",
 }
-GROUPS = ("Overview", "Targets", "Combat methods", "Weapon classes", "Ammunition", "Deaths")
+GROUPS = ("Overview", "Targets", "Combat methods", "Weapon classes", "Ammunition", "Deaths",
+          "Damage", "Streaks", "Combat time", "Weapon totals")
+
+# Each new entry binds an exact base, qualifier, storage type and supported owner set.
+# The unidentified streak records remain separate by their stable saved qualifiers.
+_ALL = tuple(OWNERS)
+_TOTAL = _ALL[:1]
+EXTRA = {(base, 0): (group, "Overall", kind, _ALL) for group, kind, bases in (
+    ("Overview", "u32", ("hitsreceived", "hitsmission", "hitspeds", "hitspedsvehicles")),
+    ("Overview", "int32", ("explosivedamageshots", "meleecounters")),
+    ("Damage", "float", ("furthestkill", "selfdamagereceived")),
+    ("Combat time", "int64", ("timeaimingdownsights", "timeincombat")),
+) for base in bases}
+EXTRA.update({(base, 0): (group, "Overall", kind, _TOTAL) for base, group, kind in (
+    ("explosivedamagehits", "Overview", "u32"), ("tirespoppedbygunshot", "Combat methods", "int32"),
+    ("damagereceived", "Damage", "float"), ("damagedealt", "Damage", "float"),
+)})
+EXTRA.update({("hitsreceived", fl.h(q)): ("Weapon classes", label, "u32", _TOTAL)
+              for q, label in CLASS.items() if q.startswith("group_")})
+EXTRA.update({("explosivedamageshots", fl.h(q)): ("Weapon classes", label, "int32", _TOTAL)
+              for q, label in CLASS.items() if q.startswith("weaponslot_")})
+EXTRA.update({(base, fl.h(q)): ("Combat methods", METHODS[q], "int32", _TOTAL)
+              for base in ("hitspeds", "hitspedsvehicles") for q in ("vehdb", "passvehdb")})
+EXTRA.update({("litonfire", fl.h(q)): ("Targets", TARGETS[q], "int32", _TOTAL)
+              for q in ("animal", "human", "enemy")})
+EXTRA.update({("damagedealt", fl.h(q)): ("Damage", label, "float", _TOTAL)
+              for q, label in (("poison", "Poison"), ("bleed", "Bleeding"))})
+EXTRA.update({("streakbest", fl.h(q)): ("Streaks", label, "int32", _TOTAL) for q, label in (
+    ("hit", "Hits"), ("sameweaponkill", "Kills with the same weapon"), ("headshot", "Headshots"), ("kills", "Kills"),
+    ("oneshotkills", "One-shot kills"), (0x835ab535, "Unidentified streak 1"), (0xb224946f, "Unidentified streak 2"),
+)})
+EXTRA.update({("killspree", fl.h(q)): ("Streaks", label, "int32", _TOTAL)
+              for q, label in (("ped", "Characters"), ("player", "Player"), ("cop", "Police officers"))})
+EXTRA["explosivedamagehits", fl.h("enemy")] = ("Targets", TARGETS["enemy"], "u32", _TOTAL)
+EXTRA["weaponaccuracy", 0] = ("Weapon totals", "Overall", "float", _ALL)
+EXTRA["weaponswitches", 0] = ("Weapon totals", "Overall", "u32", _TOTAL)
+EXTRA["kitscollected", fl.h("weapon")] = ("Weapon totals", "Weapons", "u8", _TOTAL)
+EXTRA["nummods", fl.h("weapon")] = ("Weapon totals", "Weapons", "int32", _TOTAL)
+EXTRA.update({("purchased", fl.h(q)): ("Weapon totals", label, "u8", _TOTAL)
+              for q, label in CLASS.items() if q.startswith("weaponslot_")})
+EXTRA_BASES = {base for base, _ in EXTRA}
 
 
 def _named(mapping):
@@ -69,6 +119,9 @@ BODY_HITS = {0, *map(fl.h, BODY)}
 
 
 def _record(base, qualifier):
+    if base in EXTRA_BASES:
+        entry = EXTRA.get((base, qualifier))
+        return entry[:2] if entry else None
     if base == "deaths":
         return ("Deaths", DEATH_BY_HASH[qualifier]) if qualifier in DEATH_BY_HASH else None
     if qualifier == 0:
@@ -78,11 +131,25 @@ def _record(base, qualifier):
 
 def _cell(fields, duplicates, base, qualifier, owner, record):
     group, category = record
-    kind = "u32" if base == "hits" and qualifier in BODY_HITS else "int32"
+    extra = EXTRA.get((base, qualifier))
+    if extra:
+        _, _, kind, owners = extra
+        if owner not in owners:
+            return None
+    else:
+        kind = "u32" if base == "hits" and qualifier in BODY_HITS else "int32"
     cell = category_views.game_stat(fields, owner, duplicates, OWNERS[owner], base, kind, qualifier)
     value = cell["value"]
-    if type(value) is not int or not 0 <= value <= fl.savedit.TYPE_RANGE[kind][1]:
+    maximum = 255 if kind == "u8" else fl.savedit.TYPE_RANGE[kind][1]
+    if type(value) is not (float if kind == "float" else int) or not 0 <= value <= maximum:
         return None
+    if kind == "float":
+        text = travel_history.distance_text(value)
+        if float(text) != value:
+            return None
+        cell["value"] = text
+    elif kind == "int64":
+        cell.update(value=str(value), hint="Raw saved time. Its unit has not been verified.")
     return dict(cell, mode="combat_stat", combatGroup=group, recordName=f"{METRICS[base]} · {category}")
 
 
@@ -101,7 +168,7 @@ def rows(editor):
         if values:
             group, category = record
             found.append(dict(label=f"{METRICS[base]} · {category}", description="", sectionName="Combat",
-                              editGroup=group, values=values))
+                              editGroup=group, tab="combat", values=values))
     return sorted(found, key=lambda row: (GROUPS.index(row["editGroup"]), row["label"].casefold()))
 
 

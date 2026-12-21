@@ -72,6 +72,11 @@
     "generated/named/full/weaponawards__AWARDS.json",
     "generated/named/full/weapontypes__KITS.json",
     "generated/named/full/weapontypes__TYPES.json",
-    "generated/named/full/weapontypes__WEAPONS.json"
+    "generated/named/full/weapontypes__WEAPONS.json",
+    "sections/guns/build-coverage.tsv",
+    "sections/guns/build-parts.tsv",
+    "sections/guns/gun-build-reference.json",
+    "sections/guns/open.tsv",
+    "sections/guns/weapon-builds.tsv"
   ]
 }

@@ -1,0 +1,496 @@
+Vehicle	Model32	Control	Part	Part32	Service	Configurations	Editor option	Evidence status	Local record source
+Airport Bus	4c80eb0e	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 2	Truck 001	Seen on this model	local factory build
+Airtug	5d0aac8f	Tyre model	Tyre Dump 1	b2144570	Other	0 1 2 3 4 5 6 7 8 9 10 11 12 13	Dump 001 · candidate	Seen on this model	local factory build
+Aleutian	fdaebf27	Tyre model	Tyre Truck 1	56da48e9	police	0 2 3 6 7	Truck 001	Seen on this model	local factory build
+Aleutian	fdaebf27	Tyre model	Tyre Car 1	56544852	police	1 4 5 8	Car 001	No matching local build	
+Allander	e8ee6ce3	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5	Car 001	Seen on this model	saved donor
+Alvino V1	2d6d913b	Tyre model	Tyre Motorbike American 1	63f59c43	Other	2 3 4 12	Motorbike American 001 · candidate	No matching local build	
+Ambulance	45d56ada	Tyre model	Tyre Truck 1	56da48e9	EMS · FR ambulance	0 1 2 3 4 5	Truck 001	Seen on this model	local factory build
+Ambulance	d09e6bcd	Tyre model	Tyre Truck 1	56da48e9	EMS · ambulance	0 1	Truck 001	Seen on this model	local factory build
+Animus	b98738f8	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16	Car 001	Seen on this model	local factory build
+APC	2189d250	Tyre model	Tyre Offroad 1	14d06071	police	0 1 3 4 5	Offroad 001 · candidate	Seen on this model	local factory build
+Aphid	afca1a4f	Tyre model	Tyre Motorbike 1	33bc8b03	Other	1	Motorbike 001 · candidate	No matching local build	
+'93 Arcturus	32f45821	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7	Car 001	Seen on this model	local factory build
+Asterope GZ	d3d366b1	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4	Car 001	Seen on this model	local factory build
+Astron	258c9364	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 4	Low Profile 001	No matching local build	
+Astron	258c9364	Tyre model	Tyre Offroad 1	14d06071	Other	6	Offroad 001 · candidate	No matching local build	
+Bale Trailer	e82ae656	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0	Truck 001	No matching local build	
+Baller	08852855	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26	Car 001	Seen on this model	local factory build, saved donor
+Baller ST-D	cc8a305c	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 8 9 10 11 12 13 14 15 16 17 18	Car 001	Seen on this model	saved donor
+Baller ST-D	cc8a305c	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	19	Offroad2D 001 · candidate	No matching local build	
+'77 Bandito	0b6cd7a4	Tyre model	Tyre Monster 2	d651eac4	Other	3	Monster 002 · candidate	No matching local build	
+Banshee	c1e908d2	Tyre model	Tyre Track 2	8f161808	Other	0 1 8 13 17	Track 002	No matching local build	
+Banshee	c1e908d2	Tyre model	Tyre Race 2	a240ea58	Other	2 3	Race 002	No matching local build	
+Banshee	c1e908d2	Tyre model	Tyre Lowpro 1	e00aa295	Other	4 5 7 9 11 12 14 15 16 19	Low Profile 001	Seen on this model	local factory build, saved donor
+Banshee	c1e908d2	Tyre model	Tyre Car 1	56544852	Other	10	Car 001	No matching local build	
+'97 Benson	7a61b330	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 2 3 4 5 6 7 8 9 10 11 12 13	Truck 001	Seen on this model	local factory build
+'73 Injection	44546439	Tyre model	Tyre Offroad 2	a70104d4	Other	0 4 8 9	Offroad 002	No matching local build	
+'73 Injection	44546439	Tyre model	Tyre Quad Offroad 5	c2a89517	Other	1	Quad Offroad 005	No matching local build	
+'73 Injection	44546439	Tyre model	Tyre Offroad 1	14d06071	Other	2 3	Offroad 001 · candidate	No matching local build	
+'73 Injection	44546439	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	5	Offroad2D 001 · candidate	No matching local build	
+Biff	32b91ae8	Tyre model	Tyre Truck 1	56da48e9	police	0 1 2 3 4 5 6	Truck 001	Seen on this model	local factory build
+Bison	fefd644f	Tyre model	Tyre Car 1	56544852	Utility candidate	0 1 3 5 7 8 10 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 30 33 34	Car 001	Seen on this model	local factory build
+Bison	fefd644f	Tyre model	Tyre Offroad2d 1	33ab00cf	Utility candidate	2 4 6 31 32	Offroad2D 001 · candidate	No matching local build	
+Bison	fefd644f	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	9 11 29	Truck 001	No matching local build	
+Bison 1800	17b17bf8	Rear tyre model	Tires (Rear) 25	949020c4	coastguard / police	0	Drift 002	No matching local build	
+Bison 1800	17b17bf8	Tyre model	Tyre Offroad2d 1	33ab00cf	coastguard / police	0 2 9 18 27	Offroad2D 001 · candidate	No matching local build	
+Bison 1800	17b17bf8	Tyre model	Tyre Truck 1	56da48e9	coastguard / police	1 10 11 14 15 16 19 23 30 32	Truck 001	Seen on this model	local factory build
+Bison 1800	17b17bf8	Tyre model	Tyre Quad American 1	9cd63c42	coastguard / police	3 24	Quad American 001	No matching local build	
+Bison 1800	17b17bf8	Tyre model	Tyre Car 1	56544852	coastguard / police	4 7 8 17 22 29	Car 001	No matching local build	
+Bison 1800	17b17bf8	Tyre model	Tyre Offroad 2	a70104d4	coastguard / police	5 6 12 26 31	Offroad 002	No matching local build	
+Bison 1800	17b17bf8	Tyre model	Tyre Offroad 1	14d06071	coastguard / police	20 21	Offroad 001 · candidate	No matching local build	
+Bison 1800	17b17bf8	Tyre model	Tyre Quad Offroad 1	786b0099	coastguard / police	25	Quad Offroad 001 · candidate	No matching local build	
+Bison 3800	50a8bee2	Tyre model	Tyre Car 1	56544852	Utility candidate	11 12	Car 001	No matching local build	
+Bison 3800	50a8bee2	Tyre model	Tyre Quad American 1	9cd63c42	Utility candidate	16	Quad American 001	No matching local build	
+'95 Bison	a5be6c3c	Tyre model	Tyre Offroad 2	a70104d4	Utility candidate	0 2 3 4 5	Offroad 002	Seen on this model	local factory build
+'95 Bison 900	ab092c04	Tyre model	Tyre Car 1	56544852	police	1 2 18 19 27 35 39	Car 001	No matching local build	
+'95 Bison 900	ab092c04	Tyre model	Tyre Quad American 1	9cd63c42	police	3 8	Quad American 001	No matching local build	
+'95 Bison 900	ab092c04	Tyre model	Tyre Offroad 2	a70104d4	police	4 28 29	Offroad 002	No matching local build	
+'95 Bison 900	ab092c04	Tyre model	Tyre Truck 1	56da48e9	police	6 10 11 12 13 14 23 24 30 33 40	Truck 001	No matching local build	
+'95 Bison 900	ab092c04	Tyre model	Tyre Quad Offroad 1	786b0099	police	36	Quad Offroad 001 · candidate	No matching local build	
+'95 Bison 900	ab092c04	Tyre model	Tyre Mud 1	d79b0f83	police	37	Mud 001 · candidate	No matching local build	
+Blast	194c4397	Tyre model	Tyre Offroad 2	a70104d4	police	0 3 5 6 7 8 9 10 12 13 14 15 17 18 20	Offroad 002	Seen on this model	local factory build
+Blast	194c4397	Tyre model	Tyre Quad American 1	9cd63c42	police	1 4	Quad American 001	No matching local build	
+Blast	194c4397	Tyre model	Tyre Quad Offroad 1	786b0099	police	2 19	Quad Offroad 001 · candidate	No matching local build	
+Blast	194c4397	Tyre model	Tyre Offroad 1	14d06071	police	11 16	Offroad 001 · candidate	No matching local build	
+'85 Blista	3dee5eda	Tyre model	Tyre Track 2	8f161808	Other	17	Track 002	No matching local build	
+'85 Blista	3dee5eda	Rear tyre model	Tires (Rear) 19	64063b63	Other	18	Offroad 001	No matching local build	
+'84 Bobcat XL	3fc5d440	Tyre model	Tyre Car 1	56544852	Other	0 2 4 5 7 14 15 16 17 18 19 20 24 25 28 29 33	Car 001	Seen on this model	local factory build
+'84 Bobcat XL	3fc5d440	Tyre model	Tyre Muscle 1	2ef6707a	Other	8 26	Muscle 001 · candidate	No matching local build	
+'84 Bobcat XL	3fc5d440	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	21	Offroad2D 001 · candidate	No matching local build	
+'84 Bobcat XL	3fc5d440	Tyre model	Tyre Offroad 2	a70104d4	Other	22 32	Offroad 002	No matching local build	
+'84 Bobcat XL	3fc5d440	Tyre model	Tyre Quad American 1	9cd63c42	Other	23	Quad American 001	No matching local build	
+Bogan	ff2cd77b	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 9 10 11 12	Car 001	Seen on this model	local factory build
+Boxville	898eccea	Tyre model	Tyre Offroad2d 1	33ab00cf	Utility candidate	4 5 6	Offroad2D 001 · candidate	No matching local build	
+Brigade	5a9ec131	Tyre model	Tyre Offroad2d 1	33ab00cf	Utility candidate	0	Offroad2D 001 · candidate	No matching local build	
+'65 Buccaneer	d756460c	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 7	Car 001	No matching local build	
+'65 Buccaneer	d756460c	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	5 13	Offroad2D 001 · candidate	No matching local build	
+'65 Buccaneer	d756460c	Tyre model	Tyre Muscle 1	2ef6707a	Other	6 8 12 15	Muscle 001 · candidate	No matching local build	
+'07 Buffalo	edd516c6	Tyre model	Tyre Car 1	56544852	police	0 1 2 3 6 7 8 9 10 11 12 13 14 15	Car 001	Seen on this model	local factory build
+'07 Buffalo	edd516c6	Tyre model	Tyre Muscle 1	2ef6707a	police	4 5 16	Muscle 001 · candidate	No matching local build	
+'19 Buffalo	36f2d2cf	Tyre model	Tyre Race 1	93184c07	Police · reserve Buffalo	1 2	Race 001 · candidate	No matching local build	
+'19 Buffalo	36f2d2cf	Tyre model	Tyre Drift 5	1b521fa9	Police · reserve Buffalo	9	Drift 005	No matching local build	
+'98 Burrito	afbb2ca4	Tyre model	Tyre Truck 1	56da48e9	police	10 12 13 23 33 35 36 40 43 48 55 57 64 65 66 73 74 75	Truck 001	No matching local build	
+'98 Burrito	afbb2ca4	Tyre model	Tyre Lowpro 1	e00aa295	police	72	Low Profile 001	No matching local build	
+Bus	f57463bb	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1	Truck 001	Seen on this model	local factory build
+'82 Caddy	dff0594c	Tyre model	Tyre Lowrider 1	99efa6cc	Utility candidate	2	Lowrider 001 · candidate	No matching local build	
+Caracara 4x4	f3a5f200	Tyre model	Tyre Offroad 2	a70104d4	Other	1 4 12 14 15 21 22 25 29 30	Offroad 002	Seen on this model	saved donor
+Carbonizzare	7b8ab45f	Tyre model	Tyre Lowpro 1	e00aa295	Other	0 1 2 3 4 5 6 7 9 11 12 14 15 16 17 19 20	Low Profile 001	Seen on this model	local factory build
+Carbonizzare	7b8ab45f	Rear tyre model	Tires (Rear) 15	79ca7716	Other	6 7 9	Low Profile 001	No matching local build	
+Carbonizzare	7b8ab45f	Tyre model	Tyre Track 2	8f161808	Other	10 13 18	Track 002	No matching local build	
+Carbon RS	00abb0c0	Tyre model	Tyre Motorbike American 1	63f59c43	Other	3 4	Motorbike American 001 · candidate	No matching local build	
+Cargobob	fcfcb68b	Tyre model	Tyre Aircraft 1	cb364a52	Other	0 1 2 3 4	Aircraft 001 · candidate	Seen on this model	local factory build
+Cavalcade XL	c29f8f4e	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 11	Low Profile 001	Seen on this model	saved donor
+Chavos XS	16186345	Tyre model	Tyre Rally 1	7edd9473	Other	10	Rally 001 · candidate	No matching local build	
+'95 Cheetah	0d4e5f4d	Tyre model	Tyre Race 2	a240ea58	Other	9	Race 002	No matching local build	
+'65 Chino	14d69010	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 5 7 8 9 10 11 12 14	Car 001	No matching local build	
+'65 Chino	14d69010	Tyre model	Tyre Muscle 1	2ef6707a	Other	6 21	Muscle 001 · candidate	No matching local build	
+'65 Chino	14d69010	Tyre model	Tyre Offroad 2	a70104d4	Other	16	Offroad 002	No matching local build	
+'65 Chino	14d69010	Tyre model	Tyre Vintage 1	e03b3294	Other	17 19 24	Vintage 001	No matching local build	
+'65 Chino	14d69010	Tyre model	Tyre Muscle 2	05381cfe	Other	18	Muscle 002 · candidate	No matching local build	
+'65 Chino	14d69010	Tyre model	Tyre Drag 1	168c3d09	Other	20	Drag 001 · candidate	No matching local build	
+Dashound	84718d34	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2 3 4	Truck 001	Seen on this model	local factory build
+Comet S2	440851d8	Tyre model	Tyre Lowpro 1	e00aa295	Other	0 7 8 14	Low Profile 001	No matching local build	
+Comet S2	440851d8	Rear tyre model	Tires (Rear) 17	3fc4f01e	Other	5	Race 002	No matching local build	
+Comet S2	440851d8	Tyre model	Tyre Track 2	8f161808	Other	9	Track 002	No matching local build	
+Contender	28b67aca	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0 1 3 4 13 14 16	Offroad2D 001 · candidate	Seen on this model	saved donor
+Contender	28b67aca	Tyre model	Tyre Truck 1	56da48e9	Other	2	Truck 001	No matching local build	
+Contender	28b67aca	Tyre model	Tyre Quad American 1	9cd63c42	Other	5	Quad American 001	No matching local build	
+Contender	28b67aca	Tyre model	Tyre Offroad 2	a70104d4	Other	6 8 9 10 11 12	Offroad 002	Seen on this model	local factory build
+Contender	28b67aca	Tyre model	Tyre Quad Offroad 1	786b0099	Other	7	Quad Offroad 001 · candidate	No matching local build	
+Contender	28b67aca	Tyre model	Tyre Offroad 1	14d06071	Other	15	Offroad 001 · candidate	No matching local build	
+Coquette	067bc037	Tyre model	Tyre Track 2	8f161808	Other	0 1 6	Track 002	No matching local build	
+Coquette	067bc037	Tyre model	Tyre Lowpro 1	e00aa295	Other	2 5 7 9 10 11	Low Profile 001	Seen on this model	local factory build
+Coquette	067bc037	Tyre model	Tyre Car 1	56544852	Other	3 4 8	Car 001	No matching local build	
+'64 Coquette	3c4e2113	Tyre model	Tyre Track 2	8f161808	Other	6 7 9	Track 002	No matching local build	
+Coquette D10	98f65a5e	Tyre model	Tyre Track 2	8f161808	Other	0 9 10 14	Track 002	No matching local build	
+Coquette D10	98f65a5e	Tyre model	Tyre Race 1	93184c07	Other	2 3 4	Race 001 · candidate	No matching local build	
+Coquette D10	98f65a5e	Tyre model	Tyre Car 1	56544852	Other	1 12	Car 001	No matching local build	
+Coquette D10	98f65a5e	Tyre model	Tyre Rally 1	7edd9473	Other	13	Rally 001 · candidate	No matching local build	
+'82 Crawler	cf37bcc3	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0 1 4 7 8 9	Offroad2D 001 · candidate	No matching local build	
+'82 Crawler	cf37bcc3	Tyre model	Tyre Quad American 1	9cd63c42	Other	10	Quad American 001	No matching local build	
+'82 Crawler	cf37bcc3	Tyre model	Tyre Mud 1	d79b0f83	Other	11	Mud 001 · candidate	No matching local build	
+'82 Crawler	cf37bcc3	Tyre model	Tyre Vintage 1	e03b3294	Other	13	Vintage 001	No matching local build	
+Cruiser	1aba13b5	Tyre model	Tyre Bicycle Hybrid 1	e75ef7af	Other	0 1 3	Bicycle Hybrid 001 · candidate	Seen on this model	local factory build
+Crusher	20898aff	Tyre model	Tyre Bicycle Bmx 1	13aa41ed	Other	0	Bicycle Bmx 001 · candidate	Seen on this model	local factory build
+Cypher	68a5d1ef	Tyre model	Tyre Lowpro 1	e00aa295	Other	3 4 5 6 8 16 18	Low Profile 001	No matching local build	
+Cypher	68a5d1ef	Tyre model	Tyre Rally 1	7edd9473	Other	13	Rally 001 · candidate	No matching local build	
+'55 Bobcat 500	0443b4f4	Tyre model	Tyre Car 1	56544852	Other	0 2	Car 001	No matching local build	
+'59 Devanity	fa9d4065	Tyre model	Tyre Car 1	56544852	Other	0 1 2 6	Car 001	No matching local build	
+'59 Devanity	fa9d4065	Tyre model	Tyre Muscle 1	2ef6707a	Other	3	Muscle 001 · candidate	No matching local build	
+'59 Devanity	fa9d4065	Tyre model	Tyre Offroad 2	a70104d4	Other	5	Offroad 002	Seen on this model	local factory build
+'72 Deviant	4c3fff49	Tyre model	Tyre Car 1	56544852	Other	0 2	Car 001	Seen on this model	local factory build
+Dominator	04ce68ac	Tyre model	Tyre Track 2	8f161808	Other	0	Track 002	No matching local build	
+Dominator	04ce68ac	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 2 6 7	Low Profile 001	No matching local build	
+Dominator	04ce68ac	Tyre model	Tyre Muscle 1	2ef6707a	Other	3 4 5 8	Muscle 001 · candidate	No matching local build	
+Dominator ASP	196f9418	Tyre model	Tyre Car 1	56544852	Other	0 1 4 5 6	Car 001	No matching local build	
+Dominator GT	e5b3aca1	Tyre model	Tyre Track 2	8f161808	Other	0 2 3	Track 002	Seen on this model	local factory build
+Dominator GT	e5b3aca1	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 4	Low Profile 001	No matching local build	
+'67 Dominator Buggy	fe6d9e0b	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0	Offroad2D 001 · candidate	No matching local build	
+'67 Dominator Buggy	fe6d9e0b	Tyre model	Tyre Tractor 1	18c4f848	Other	1 4	Tractor 001 · candidate	Seen on this model	saved donor
+'67 Dominator Buggy	fe6d9e0b	Tyre model	Tyre Offroad 2	a70104d4	Other	2 3	Offroad 002	No matching local build	
+'65 Dominator	e2234987	Tyre model	Tyre Car 1	56544852	Other	0 2 3 4 5 8	Car 001	Seen on this model	local factory build
+'65 Dominator	e2234987	Tyre model	Tyre Muscle 1	2ef6707a	Other	1	Muscle 001 · candidate	No matching local build	
+'65 Dominator	e2234987	Tyre model	Tyre Muscle 2	05381cfe	Other	6	Muscle 002 · candidate	No matching local build	
+Dorado '00	d2389392	Tyre model	Tyre Car 1	56544852	Other	0 13	Car 001	No matching local build	
+Dorado '00	d2389392	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	1 7 10	Offroad2D 001 · candidate	Seen on this model	local factory build
+Dorado '00	d2389392	Tyre model	Tyre Offroad 1	14d06071	Other	3 12	Offroad 001 · candidate	No matching local build	
+8F Drafter	28eab80f	Tyre model	Tyre Car 1	56544852	Other	0 3 4 5 6	Car 001	No matching local build	
+8F Drafter	28eab80f	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 7	Low Profile 001	No matching local build	
+8F Drafter	28eab80f	Tyre model	Tyre Race 1	93184c07	Other	2	Race 001 · candidate	Seen on this model	local factory build
+FAN-E	015e402d	Tyre model	Tyre Motorbike 1	33bc8b03	Other	0 1 2	Motorbike 001 · candidate	Seen on this model	local factory build
+'90 Elegy	0bba2261	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	7	Offroad2D 001 · candidate	No matching local build	
+'90 Elegy	0bba2261	Tyre model	Tyre Car 1	56544852	Other	8	Car 001	No matching local build	
+'90 Elegy	0bba2261	Tyre model	Tyre Track 1	c50b83f2	Other	17	Track 001	No matching local build	
+Emerus	4ee74355	Tyre model	Tyre Race 2	a240ea58	Other	6 7	Race 002	No matching local build	
+'85 Emperor	d7278283	Tyre model	Tyre Car 1	56544852	Other	0 2 3 4 5 6 7 8 10 12 13 14 15	Car 001	Seen on this model	local factory build
+'85 Emperor	d7278283	Tyre model	Tyre Muscle 1	2ef6707a	Other	1 11	Muscle 001 · candidate	No matching local build	
+'85 Emperor	d7278283	Tyre model	Tyre Offroad 1	14d06071	Other	9	Offroad 001 · candidate	No matching local build	
+'72 Enduro	6882fa73	Tyre model	Tyre Offroad 2	a70104d4	Other	12	Offroad 002	No matching local build	
+Erode	7324e3d9	Tyre model	Tyre Bicycle Hybrid 1	e75ef7af	Other	0	Bicycle Hybrid 001 · candidate	No matching local build	
+Esskey	794cb30c	Tyre model	Tyre Motorbike American 1	63f59c43	Other	0	Motorbike American 001 · candidate	No matching local build	
+Esskey	794cb30c	Tyre model	Tyre Motorbike 1	33bc8b03	Other	1 2 3 4	Motorbike 001 · candidate	No matching local build	
+FCR 1000	25676eaf	Tyre model	Tyre Motorbike American 1	63f59c43	Other	1	Motorbike American 001 · candidate	No matching local build	
+'98 Feroci	3a196cea	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 10 11 12	Car 001	Seen on this model	local factory build
+'98 Feroci	3a196cea	Tyre model	Tyre Lowpro 1	e00aa295	Other	9	Low Profile 001	No matching local build	
+Pumper	65bca221	Tyre model	Tyre Truck 1	56da48e9	Fire · FR Pumper	0	Truck 001	No matching local build	
+Lifta	58e49664	Tyre model	Tyre Dump 1	b2144570	Other	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19	Dump 001 · candidate	Seen on this model	local factory build
+FR36	e43c11e5	Tyre model	Tyre Car 1	56544852	Other	0 1 2 4	Car 001	Seen on this model	local factory build
+FR36	e43c11e5	Tyre model	Tyre Track 1	c50b83f2	Other	3	Track 001	No matching local build	
+FR36	e43c11e5	Tyre model	Tyre Track 2	8f161808	Other	5	Track 002	No matching local build	
+FR36	e43c11e5	Tyre model	Tyre Drift 3	2de5c4d0	Other	6	Drift 003	No matching local build	
+Freight Trailer	d1abb666	Tyre model	Wheel Set 12	2235db34	Other	0 1 2 3		Outside existing selector	local factory build
+Furia	3944d5a0	Tyre model	Tyre Track 2	8f161808	Other	0 2	Track 002	No matching local build	
+Furia	3944d5a0	Tyre model	Tyre Lowpro 2	ad823d7d	Other	4 5	Low Profile 002	No matching local build	
+Furrow TC 2350	375e35b9	Tyre model	Tyre Tractor 1	18c4f848	Other	0 1	Tractor 001 · candidate	Seen on this model	local factory build
+'85 Futo	7836ce2f	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 6 7 8 9 10 13 14 15	Car 001	Seen on this model	local factory build
+'85 Futo	7836ce2f	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	5 11	Offroad2D 001 · candidate	No matching local build	
+'70 Ganado	cb84df29	Tyre model	Tyre Muscle 1	2ef6707a	Other	6	Muscle 001 · candidate	No matching local build	
+'70 Ganado	cb84df29	Tyre model	Tyre Race 2	a240ea58	Other	12	Race 002	No matching local build	
+Gauntlet Hellfire	734c5e50	Tyre model	Tyre Track 2	8f161808	police	0 11	Track 002	Seen on this model	local factory build
+Gauntlet Hellfire	734c5e50	Tyre model	Tyre Drag 2	e03cd06b	police	1 10 13	Drag 002 · candidate	No matching local build	
+Gauntlet Hellfire	734c5e50	Tyre model	Tyre Muscle 2	05381cfe	police	4 5 17	Muscle 002 · candidate	No matching local build	
+Gauntlet Hellfire	734c5e50	Rear tyre model	Tires (Rear) 8	8705f01c	police	10	Drag 001	No matching local build	
+'69 Gauntlet Custom	817afaad	Tyre model	Tyre Drag 1	168c3d09	Other	0 7	Drag 001 · candidate	No matching local build	
+'32 Golfer	77f52591	Tyre model	Tyre Car 1	56544852	Other	0 1 2	Car 001	Seen on this model	local factory build
+Grain Trailer	3cc7f596	Tyre model	Tyre Offroad 1	14d06071	Other	0	Offroad 001 · candidate	Seen on this model	local factory build
+Granger	9628879c	Tyre model	Tyre Car 1	56544852	police	0 1 2 3 4 5 6	Car 001	Seen on this model	local factory build
+Granger 3600LX	1677cbb9	Tyre model	Tyre Car 1	56544852	coastguard	0 1 2 3 4 5 6 7 8 9 10 11 12 13	Car 001	Seen on this model	local factory build
+Gresley XT	d7c7b446	Tyre model	Tyre Car 1	56544852	Other	0 1 2	Car 001	Seen on this model	local factory build
+Greta	edb3aebd	Tyre model	Tyre Car 1	56544852	Other	0 2 6	Car 001	Seen on this model	saved donor
+Greta	edb3aebd	Tyre model	Tyre Truck 1	56da48e9	Other	1 4 5 7	Truck 001	No matching local build	
+Greta	edb3aebd	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	3	Offroad2D 001 · candidate	No matching local build	
+Greta	edb3aebd	Tyre model	Tyre Lowpro 1	e00aa295	Other	8	Low Profile 001	No matching local build	
+Growler	4dc079d7	Tyre model	Tyre Rally 1	7edd9473	Other	4 25	Rally 001 · candidate	No matching local build	
+Growler	4dc079d7	Tyre model	Tyre Race 1	93184c07	Other	5 6	Race 001 · candidate	Seen on this model	saved donor
+Growler	4dc079d7	Tyre model	Tyre Race 2	a240ea58	Other	23 24	Race 002	No matching local build	
+Hauler	5a82f9ae	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 2 3 4	Truck 001	Seen on this model	local factory build
+'95 Hellion	ea6a047f	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0 1 5 6 13	Offroad2D 001 · candidate	No matching local build	
+'95 Hellion	ea6a047f	Tyre model	Tyre Car 1	56544852	Other	3 4 10	Car 001	Seen on this model	local factory build
+'95 Hellion	ea6a047f	Tyre model	Tyre Truck 1	56da48e9	Other	2 7 8 11	Truck 001	No matching local build	
+'95 Hellion	ea6a047f	Tyre model	Tyre Offroad 2	a70104d4	Other	9 14 15 16	Offroad 002	No matching local build	
+'95 Hellion	ea6a047f	Rear tyre model	Tires (Rear) 25	949020c4	Other	2 12	Drift 002	No matching local build	
+'95 Hellion	ea6a047f	Tyre model	Tyre Drag 2	e03cd06b	Other	12	Drag 002 · candidate	No matching local build	
+'50 Hermes	00e83c17	Tyre model	Tyre Car 1	56544852	Other	0 1 3	Car 001	Seen on this model	local factory build
+'32 Hustler	23ca25f2	Tyre model	Tyre Muscle 1	2ef6707a	Other	0 2 7	Muscle 001 · candidate	Seen on this model	local factory build
+'32 Hustler	23ca25f2	Rear tyre model	Tires (Rear) 5	a27f0d4b	Other	3 4	Drag 002	No matching local build	
+'32 Hustler	23ca25f2	Tyre model	Tyre Vdrag 2	273dd8e8	Other	3	Vdrag 002	No matching local build	
+'32 Hustler	23ca25f2	Tyre model	Tyre Drag 1	168c3d09	Other	4	Drag 001 · candidate	No matching local build	
+'32 Hustler	23ca25f2	Tyre model	Tyre Car 1	56544852	Other	5 6	Car 001	No matching local build	
+'32 Hustler	23ca25f2	Rear tyre model	Tires (Rear) 12	a33ba191	Other	5	Vdrag 002	No matching local build	
+'95 Impaler SZ	e3788bb1	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 9 10 11 12 13 14 15 17	Car 001	No matching local build	
+'95 Impaler SZ	e3788bb1	Rear tyre model	Tires (Rear) 5	a27f0d4b	Other	16	Drag 002	No matching local build	
+'95 Impaler SZ	e3788bb1	Tyre model	Tyre Drag 1	168c3d09	Other	16	Drag 001 · candidate	No matching local build	
+'80 Impaler	f55d2f7a	Tyre model	Tyre Car 1	56544852	Other	0 2 3 4 5 6 7 8 10 11 12 13	Car 001	Seen on this model	local factory build, saved donor
+'80 Impaler	f55d2f7a	Tyre model	Tyre Muscle 1	2ef6707a	Other	1	Muscle 001 · candidate	No matching local build	
+'80 Impaler	f55d2f7a	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	9	Offroad2D 001 · candidate	No matching local build	
+'80 Impaler	f55d2f7a	Tyre model	Tyre Lowrider 1	99efa6cc	Other	14	Lowrider 001 · candidate	No matching local build	
+'96 Infernus	ac33179c	Tyre model	Tyre Car 1	56544852	Other	0	Car 001	No matching local build	
+'96 Infernus	ac33179c	Tyre model	Tyre Rally 1	7edd9473	Other	8 9	Rally 001 · candidate	No matching local build	
+Intruder	34dd8aa1	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 9 10 11 12 13	Car 001	Seen on this model	local factory build
+Iota	2954a08a	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2 3 4 5 6 7 8 9 10	Truck 001	Seen on this model	local factory build
+Itali RSX	bb78956a	Tyre model	Tyre Drift 3	2de5c4d0	Other	17	Drift 003	No matching local build	
+015A	8e6971d3	Tyre model	Tyre Aircraft 1	cb364a52	Other	1 2 3	Aircraft 001 · candidate	No matching local build	
+'78 Journey	f8d48e7a	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2 5 6 8	Truck 001	Seen on this model	local factory build
+'78 Journey	f8d48e7a	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	3 4	Offroad2D 001 · candidate	No matching local build	
+'78 Journey	f8d48e7a	Tyre model	Tyre Car 1	56544852	Other	7 9 10 11	Car 001	No matching local build	
+Jubilee	1b8165d3	Tyre model	Tyre Car 1	56544852	Other	3 4 5 6 7 10 11 12 13 14 15 16 17	Car 001	No matching local build	
+Jubilee	1b8165d3	Tyre model	Tyre Lowpro 1	e00aa295	Other	9 18	Low Profile 001	No matching local build	
+Jugular	f38c4245	Tyre model	Tyre Car 1	56544852	Other	0 1 3 4 8 13	Car 001	Seen on this model	local factory build
+Jugular	f38c4245	Tyre model	Tyre Lowpro 1	e00aa295	Other	6 9 10 12	Low Profile 001	No matching local build	
+Jugular	f38c4245	Tyre model	Tyre Drift 2	4046e992	Other	7	Drift 002 · candidate	No matching local build	
+Jugular	f38c4245	Tyre model	Tyre Drift 4	1c882215	Other	14	Drift 004	No matching local build	
+Kamacho	f8c2e0e7	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0 5 7 8	Offroad2D 001 · candidate	No matching local build	
+Landstalker XL	ce0b9f22	Tyre model	Tyre Car 1	56544852	police	0 1 2 3 4 5 7 11 13	Car 001	Seen on this model	local factory build
+Landstalker XL	ce0b9f22	Tyre model	Tyre Drift 2	4046e992	police	6	Drift 002 · candidate	No matching local build	
+Landstalker XL	ce0b9f22	Tyre model	Tyre Truck 1	56da48e9	police	8 9 10	Truck 001	No matching local build	
+Landstalker XL	ce0b9f22	Tyre model	Tyre Offroad2d 1	33ab00cf	police	12	Offroad2D 001 · candidate	No matching local build	
+'90 Lasso	2a083060	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8	Car 001	Seen on this model	local factory build
+P-996 LAZER	b39b0ae6	Tyre model	Tyre Aircraft 1	cb364a52	Other	0 1 2	Aircraft 001 · candidate	Seen on this model	local factory build
+Lombike	4ec25b53	Tyre model	Tyre Bicycle Road 1	b3445731	Other	0	Bicycle Road 001 · candidate	Seen on this model	local factory build
+'64 Mamba GT	63171d46	Tyre model	Tyre Lowrider 1	99efa6cc	Other	0	Lowrider 001 · candidate	No matching local build	
+'64 Mamba GT	63171d46	Rear tyre model	Wheel 39	4debbe5c	Other	0	Track 001	No matching local build	
+'64 Mamba GT	63171d46	Tyre model	Tyre Drag 1	168c3d09	Other	1	Drag 001 · candidate	No matching local build	
+'64 Mamba GT	63171d46	Tyre model	Tyre Car 1	56544852	Other	2 3 6 7 8 9 12 15 16	Car 001	Seen on this model	local factory build, saved donor
+'64 Mamba GT	63171d46	Tyre model	Tyre Muscle 1	2ef6707a	Other	4	Muscle 001 · candidate	No matching local build	
+'64 Mamba GT	63171d46	Rear tyre model	Tires (Rear) 18	ef62ccb8	Other	7	Race 001	No matching local build	
+'64 Mamba GT	63171d46	Tyre model	Tyre Drag 2	e03cd06b	Other	5 10 11 14	Drag 002 · candidate	No matching local build	
+'77 Manana	81634188	Tyre model	Tyre Vintage 1	e03b3294	Other	2 3 4 13	Vintage 001	No matching local build	
+'77 Manana	81634188	Tyre model	Tyre Muscle 1	2ef6707a	Other	8	Muscle 001 · candidate	No matching local build	
+Manchez	a5325278	Tyre model	Tyre Offroad 2	a70104d4	Other	25 26 27 28 29 30	Offroad 002	No matching local build	
+MB2-10	9c46d824	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2 3	Truck 001	Seen on this model	local factory build
+'20 Impaler	8a6354b8	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7	Car 001	Seen on this model	local factory build
+Mesa	36848602	Tyre model	Tyre Offroad 2	a70104d4	Other	0 3 4 8 9 10 11	Offroad 002	No matching local build	
+Mesa	36848602	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	1 2	Offroad2D 001 · candidate	No matching local build	
+Mesa	36848602	Tyre model	Tyre Car 1	56544852	Other	5 6 7	Car 001	Seen on this model	local factory build
+Sojourn	ed7eada4	Tyre model	Tyre Truck 1	56da48e9	Other	0 7 10 13	Truck 001	Seen on this model	local factory build
+Sojourn	ed7eada4	Tyre model	Tyre Car 1	56544852	Other	1 2 3 4 5 6 8 9 11 12 14 15 16 17	Car 001	No matching local build	
+Montagne	e1b7c320	Tyre model	Tyre Car 1	56544852	Police · FR Montagne base	0 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21	Car 001	Seen on this model	saved donor
+Montagne	e1b7c320	Tyre model	Tyre Truck 1	56da48e9	Police · FR Montagne base	1 2 6 7 8	Truck 001	No matching local build	
+Montagne	e1b7c320	Tyre model	Tyre Drift 5	1b521fa9	Police · FR Montagne base	5	Drift 005	No matching local build	
+Montagne Pickup	4e393796	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	No matching local build	
+Montagne Pickup	4e393796	Tyre model	Tyre Car 1	56544852	Other	1 2 3 4 6 7	Car 001	No matching local build	
+Montagne Pickup	4e393796	Tyre model	Tyre Offroad 2	a70104d4	Other	5	Offroad 002	Seen on this model	local factory build
+Montagne Pickup	4e393796	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	8	Offroad2D 001 · candidate	No matching local build	
+Montagne XL	16c43d15	Tyre model	Tyre Car 1	56544852	Other	0 3 5 6 8 9 10 11 14	Car 001	Seen on this model	local factory build
+Montagne XL	16c43d15	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	1 2 12 13	Offroad2D 001 · candidate	No matching local build	
+Montagne XL	16c43d15	Tyre model	Tyre Offroad 2	a70104d4	Other	4 7 15	Offroad 002	No matching local build	
+'83 Moocher	3e5dc117	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0 1	Offroad2D 001 · candidate	No matching local build	
+Mucker	07f1287f	Tyre model	Tyre Tractor 1	18c4f848	Other	0 1 4	Tractor 001 · candidate	No matching local build	
+Mule	35ed670b	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 2 3 4 5 6 7 8 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 43 44 45 46 47 48 49 50 51 52	Truck 001	Seen on this model	local factory build
+Mule	35ed670b	Rear tyre model	Tires (Rear) 14	a2d9c794	Utility candidate	9 10 11	Track 002	No matching local build	
+Mule	35ed670b	Tyre model	Tyre Track 1	c50b83f2	Utility candidate	9 10 11	Track 001	No matching local build	
+Mule	35ed670b	Tyre model	Tyre Car 1	56544852	Utility candidate	42	Car 001	No matching local build	
+Neon	91ca96ee	Tyre model	Tyre Track 2	8f161808	Other	0 1 7 8	Track 002	No matching local build	
+Neon	91ca96ee	Tyre model	Tyre Lowpro 1	e00aa295	Other	2 3 5 6 9	Low Profile 001	Seen on this model	local factory build
+Nightblade	4b70d427	Tyre model	Tyre Motorbike Vintage 1	d2d6d515	Other	3 4	Motorbike Vintage 001 · candidate	No matching local build	
+Nimbe	a91f52d1	Tyre model	Tyre Motorbike 1	33bc8b03	Other	0	Motorbike 001 · candidate	Seen on this model	local factory build
+Nimbe	a91f52d1	Tyre model	Tyre Motorbike Offroad 1	9fdfdd32	Other	1	Motorbike Offroad 001	No matching local build	
+Outlaw	185e2ff3	Tyre model	Tyre Offroad 2	a70104d4	Other	0 4 5 6 8 12	Offroad 002	Seen on this model	local factory build
+Outlaw	185e2ff3	Tyre model	Tyre Mud 1	d79b0f83	Other	1	Mud 001 · candidate	No matching local build	
+Outlaw	185e2ff3	Tyre model	Tyre Quad Offroad 1	786b0099	Other	3 13	Quad Offroad 001 · candidate	No matching local build	
+Outlaw	185e2ff3	Tyre model	Tyre Quad American 1	9cd63c42	Other	7	Quad American 001	No matching local build	
+Packer	21eee87d	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21	Truck 001	Seen on this model	local factory build
+Packer	21eee87d	Tyre model	Tyre Car 1	56544852	Utility candidate	2	Car 001	No matching local build	
+Paragon	e550775b	Tyre model	Tyre Car 1	56544852	Other	0 1 2 10 11 17	Car 001	No matching local build	
+Paragon	e550775b	Tyre model	Tyre Track 2	8f161808	Other	19	Track 002	No matching local build	
+Paragon	e550775b	Rear tyre model	Tires (Rear) 25	949020c4	Other	19	Drift 002	No matching local build	
+'71 Parkland	615872f5	Tyre model	Tyre Muscle 1	2ef6707a	Other	0 2	Muscle 001 · candidate	No matching local build	
+'71 Parkland	615872f5	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	1	Offroad2D 001 · candidate	No matching local build	
+'71 Parkland	615872f5	Tyre model	Tyre Car 1	56544852	Other	3 4 6 7	Car 001	No matching local build	
+'71 Parkland	615872f5	Tyre model	Tyre Offroad 2	a70104d4	Other	8	Offroad 002	No matching local build	
+'92 Patriot	d80f4a44	Tyre model	Tyre Offroad 2	a70104d4	Other	0 1 11 13 14	Offroad 002	No matching local build	
+'92 Patriot	d80f4a44	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	2 3 4 5 6 7 8 9 10 12	Offroad2D 001 · candidate	Seen on this model	local factory build
+'97 Penumbra FF	d3be5f0c	Tyre model	Tyre Car 1	56544852	Other	0 1 3 5	Car 001	No matching local build	
+'97 Penumbra FF	d3be5f0c	Tyre model	Tyre Drift 2	4046e992	Other	2	Drift 002 · candidate	No matching local build	
+'97 Penumbra FF	d3be5f0c	Tyre model	Tyre Track 2	8f161808	Other	8	Track 002	No matching local build	
+'81 Phantom Custom	0a90ed5c	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18	Truck 001	Seen on this model	local factory build
+'77 Phoenix	831a21d5	Tyre model	Tyre Muscle 1	2ef6707a	Other	0 5 11 12	Muscle 001 · candidate	No matching local build	
+'77 Phoenix	831a21d5	Tyre model	Tyre Offroad 2	a70104d4	Other	6	Offroad 002	No matching local build	
+'77 Phoenix	831a21d5	Tyre model	Tyre Drag 1	168c3d09	Other	7	Drag 001 · candidate	No matching local build	
+'77 Phoenix	831a21d5	Tyre model	Tyre Drag 2	e03cd06b	Other	10	Drag 002 · candidate	Seen on this model	local factory build
+'72 Picador	59e0fbf3	Tyre model	Tyre Muscle 1	2ef6707a	Other	1	Muscle 001 · candidate	No matching local build	
+'72 Picador	59e0fbf3	Tyre model	Tyre Drag 1	168c3d09	Other	2	Drag 001 · candidate	No matching local build	
+'72 Picador	59e0fbf3	Tyre model	Tyre Muscle 2	05381cfe	Other	14	Muscle 002 · candidate	No matching local build	
+'72 Picador	59e0fbf3	Tyre model	Tyre Offroad 2	a70104d4	Other	18	Offroad 002	No matching local build	
+PMP 700	20fe4623	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 9 10 11	Car 001	No matching local build	
+Primo	bb6b404f	Tyre model	Tyre Muscle 1	2ef6707a	Other	0	Muscle 001 · candidate	No matching local build	
+Primo	bb6b404f	Tyre model	Tyre Car 1	56544852	Other	1 2 3 4 5 6 7 9 10 11 12 13 14 15 17 18 19 20	Car 001	Seen on this model	local factory build
+Primo	bb6b404f	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	8	Offroad2D 001 · candidate	No matching local build	
+Primo	bb6b404f	Tyre model	Tyre Lowrider 1	99efa6cc	Other	16	Lowrider 001 · candidate	No matching local build	
+Pulsebike	0535315e	Tyre model	Tyre Motorbike 1	33bc8b03	Other	0 1	Motorbike 001 · candidate	Seen on this model	local factory build
+Quad Trailer	8ba251f2	Tyre model	Tyre Car 1	56544852	Utility candidate	0 3	Car 001	Seen on this model	local factory build
+Quad Trailer	8ba251f2	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	2	Truck 001	No matching local build	
+Ragno	8a7c7ac3	Tyre model	Tyre Motorbike Vintage 1	d2d6d515	Other	0	Motorbike Vintage 001 · candidate	Seen on this model	local factory build
+Ragno	8a7c7ac3	Tyre model	Tyre Motorbike 1	33bc8b03	Other	1 2 3 4	Motorbike 001 · candidate	No matching local build	
+Raiden	a4d99b7d	Tyre model	Tyre Car 1	56544852	Other	0 1 2	Car 001	Seen on this model	local factory build
+'86 Rancher	52db01e0	Tyre model	Tyre Muscle 1	2ef6707a	Other	1	Muscle 001 · candidate	No matching local build	
+'86 Rancher	52db01e0	Tyre model	Tyre Offroad 1	14d06071	Other	10 12 27 28 33 35	Offroad 001 · candidate	No matching local build	
+'86 Rancher	52db01e0	Tyre model	Tyre Offroad 2	a70104d4	Other	11 29 32	Offroad 002	No matching local build	
+'86 Rancher	52db01e0	Tyre model	Tyre Tractor 1	18c4f848	Other	20	Tractor 001 · candidate	No matching local build	
+'86 Rancher	52db01e0	Tyre model	Tyre Quad Offroad 1	786b0099	Other	21 22	Quad Offroad 001 · candidate	No matching local build	
+'86 Rancher	52db01e0	Tyre model	Tyre Quad American 1	9cd63c42	Other	23	Quad American 001	No matching local build	
+'86 Rancher	52db01e0	Tyre model	Tyre Monster 1	c81d4e5b	Other	24	Monster 001 · candidate	No matching local build	
+'86 Rancher	52db01e0	Tyre model	Tyre Vintage 1	e03b3294	Other	34	Vintage 001	No matching local build	
+'84 Rebel	b802dd46	Tyre model	Tyre Offroad 2	a70104d4	Other	2 3 4 6 13 22 23 24 27 29 30	Offroad 002	No matching local build	
+'84 Rebel	b802dd46	Rear tyre model	Tires (Rear) 22	16dd61c7	Other	3 4	Offroad 002	No matching local build	
+'84 Rebel	b802dd46	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	5 8 10 14 15 17 18 26 28 32	Offroad2D 001 · candidate	Seen on this model	local factory build
+'84 Rebel	b802dd46	Tyre model	Tyre Truck 1	56da48e9	Other	7 9 11 12 16 19 31	Truck 001	No matching local build	
+'84 Rebel	b802dd46	Tyre model	Tyre Quad Offroad 2	421e1400	Other	25	Quad Offroad 002 · candidate	No matching local build	
+'84 Rebel	b802dd46	Tyre model	Tyre Mud 1	d79b0f83	Other	33 34	Mud 001 · candidate	No matching local build	
+'84 Rebel	b802dd46	Tyre model	Tyre Monster 1	c81d4e5b	Other	35	Monster 001 · candidate	No matching local build	
+'84 Rebel	b802dd46	Tyre model	Tyre Quad Offroad 1	786b0099	Other	36	Quad Offroad 001 · candidate	No matching local build	
+Rebla GTS	d77e5276	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 9	Car 001	Seen on this model	local factory build
+Rebla GTS	d77e5276	Tyre model	Tyre Track 2	8f161808	Other	10 11 12 13 14 15	Track 002	No matching local build	
+Reclaimer	39dd8bb8	Tyre model	Tyre Car 1	56544852	lifeguard / coastguard	1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 23 24	Car 001	Seen on this model	local factory build
+Rental Bus	be819c63	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2 3 4 5 6	Truck 001	Seen on this model	local factory build
+Riata	a4a4e453	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0 1	Offroad2D 001 · candidate	Seen on this model	local factory build
+'70 Riata	457926d1	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0 1	Offroad2D 001 · candidate	No matching local build	
+Ridgway	45990315	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	0	Offroad2D 001 · candidate	Seen on this model	local factory build
+Ridgway	45990315	Tyre model	Tyre Offroad 2	a70104d4	Other	1	Offroad 002	No matching local build	
+Police Riot	b822a1aa	Tyre model	Tyre Truck 1	56da48e9	Police · Riot	0 1 2 3 4 5 6 7	Truck 001	Seen on this model	local factory build
+Ripley	cd935ef9	Tyre model	Tyre Dump 1	b2144570	Utility candidate	0 1	Dump 001 · candidate	Seen on this model	local factory build
+Ripley	cd935ef9	Tyre model	Tyre Offroad2d 1	33ab00cf	Utility candidate	2	Offroad2D 001 · candidate	No matching local build	
+Rubble	9a5b1dcc	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 2 3 4 5 6 7 8 9 10 11 12 13	Truck 001	Seen on this model	local factory build
+'82 Ruiner	f26ceff9	Tyre model	Tyre Lowpro 1	e00aa295	Other	0	Low Profile 001	Seen on this model	local factory build
+'82 Ruiner	f26ceff9	Tyre model	Tyre Car 1	56544852	Other	1 4 5 6 7 10	Car 001	No matching local build	
+'82 Ruiner	f26ceff9	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	2	Offroad2D 001 · candidate	No matching local build	
+'82 Ruiner	f26ceff9	Tyre model	Tyre Muscle 2	05381cfe	Other	3	Muscle 002 · candidate	No matching local build	
+'82 Ruiner	f26ceff9	Tyre model	Tyre Vintage 1	e03b3294	Other	8	Vintage 001	No matching local build	
+Rumpo	4543b74d	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 6 7 8 9 10 11 12 13 14 15 16	Car 001	No matching local build	
+Sandking XL	ddc0337e	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	No matching local build	
+Sandking XL	ddc0337e	Tyre model	Tyre Offroad 2	a70104d4	Other	2 4 5 8	Offroad 002	Seen on this model	saved donor
+Sandking XL	ddc0337e	Tyre model	Tyre Quad American 1	9cd63c42	Other	6	Quad American 001	No matching local build	
+Sandking XT	5255a737	Tyre model	Tyre Truck 1	56da48e9	Other	0 4 5 6 7 8 12	Truck 001	Seen on this model	local factory build
+Sandking XT	5255a737	Tyre model	Tyre Car 1	56544852	Other	2	Car 001	No matching local build	
+Schafter V12	a774b5a6	Tyre model	Tyre Car 1	56544852	Other	0 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23	Car 001	Seen on this model	local factory build
+Schafter V12	a774b5a6	Tyre model	Tyre Lowpro 1	e00aa295	Other	3 4	Low Profile 001	No matching local build	
+Schafter S	cff986eb	Tyre model	Tyre Car 1	56544852	Other	0 3 5 6 7 8 9 10 11	Car 001	No matching local build	
+Schafter S	cff986eb	Tyre model	Tyre Drift 5	1b521fa9	Other	1	Drift 005	No matching local build	
+Schutzen	34cfa6fa	Tyre model	Tyre Track 2	8f161808	Other	0	Track 002	Seen on this model	local factory build
+Scorcher	f4e1aa15	Tyre model	Tyre Bicycle Mountain 1	35864086	Other	0 2 3 4	Bicycle Mountain 001 · candidate	Seen on this model	local factory build
+'85 Sentinel	fc878c91	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 5	Car 001	Seen on this model	local factory build
+'85 Sentinel	fc878c91	Tyre model	Tyre Drift 3	2de5c4d0	Other	4	Drift 003	No matching local build	
+'85 Sentinel	fc878c91	Tyre model	Tyre Drift 2	4046e992	Other	6	Drift 002 · candidate	No matching local build	
+Shifter	ae679517	Tyre model	Tyre Truck 1	56da48e9	Other	7 13 14 15 21 22	Truck 001	No matching local build	
+Shuttle	875550ce	Tyre model	Tyre Car 1	56544852	Other	0 1	Car 001	Seen on this model	local factory build
+'56 Slamvan	2b7f9de3	Tyre model	Tyre Car 1	56544852	Other	0 6	Car 001	No matching local build	
+'56 Slamvan	2b7f9de3	Rear tyre model	Tires (Rear) 5	a27f0d4b	Other	2 3 4	Drag 002	No matching local build	
+'56 Slamvan	2b7f9de3	Tyre model	Tyre Vdrag 2	273dd8e8	Other	3	Vdrag 002	No matching local build	
+'56 Slamvan	2b7f9de3	Tyre model	Tyre Drag 2	e03cd06b	Other	4	Drag 002 · candidate	No matching local build	
+'56 Slamvan	2b7f9de3	Tyre model	Tyre Muscle 1	2ef6707a	Other	5	Muscle 001 · candidate	No matching local build	
+Speedo	cfb3870c	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 7 8 9 10 11 12 13 15 17 18 21 22 24 25 26 27 28	Car 001	Seen on this model	local factory build
+Speedo	cfb3870c	Tyre model	Tyre Vintage 1	e03b3294	Other	6	Vintage 001	No matching local build	
+Speedo	cfb3870c	Tyre model	Tyre Truck 1	56da48e9	Other	14 16 19 20 23	Truck 001	No matching local build	
+Sprayer	3a23b2a1	Tyre model	Wheel 44	ff386b0f	Other	2		Outside existing selector	
+Sprayer	3a23b2a1	Tyre model	Tyre Tractor 1	18c4f848	Other	0 1	Tractor 001 · candidate	Seen on this model	local factory build
+Spritz	5f1cde43	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2	Truck 001	Seen on this model	local factory build
+Spritz	5f1cde43	Tyre model	Tyre Car 1	56544852	Other	3 4 5	Car 001	No matching local build	
+'68 Stallion	a6a7128a	Tyre model	Tyre Vintage 1	e03b3294	Other	0	Vintage 001	No matching local build	
+'68 Stallion	a6a7128a	Tyre model	Tyre Car 1	56544852	Other	1	Car 001	No matching local build	
+'68 Stallion	a6a7128a	Tyre model	Tyre Muscle 2	05381cfe	Other	5 7	Muscle 002 · candidate	No matching local build	
+'98 Stanier	a7ede74d	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 17 18 19 20 21 22 23 24	Car 001	Seen on this model	saved donor
+'98 Stanier	a7ede74d	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	16	Offroad2D 001 · candidate	No matching local build	
+'55 Stanier	2bd3b846	Tyre model	Tyre Car 1	56544852	Other	0	Car 001	No matching local build	
+'55 Stanier	2bd3b846	Tyre model	Tyre Drag 1	168c3d09	Other	1	Drag 001 · candidate	No matching local build	
+'99 Stockade	6827cf72	Tyre model	Tyre Truck 1	56da48e9	police	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14	Truck 001	No matching local build	
+Sugoi	3adb9758	Tyre model	Tyre Car 1	56544852	Other	0 2 3	Car 001	Seen on this model	local factory build
+Sugoi	3adb9758	Tyre model	Tyre Drift 1	d3688fd7	Other	4	Drift 001 · candidate	No matching local build	
+Sugoi	3adb9758	Tyre model	Tyre Track 2	8f161808	Other	5	Track 002	No matching local build	
+Sultan	39da2754	Tyre model	Tyre Track 2	8f161808	Other	0 6 7 13	Track 002	No matching local build	
+Sultan	39da2754	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 5 12	Low Profile 001	No matching local build	
+Sultan	39da2754	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	3	Offroad2D 001 · candidate	No matching local build	
+Sultan	39da2754	Tyre model	Tyre Rally 2	8d7c31b0	Other	8 9 10 11	Rally 002 · candidate	Seen on this model	local factory build
+'61 Sungrazer	cc891feb	Tyre model	Tyre Car 1	56544852	Other	0 1 7 8 9	Car 001	No matching local build	
+'61 Sungrazer	cc891feb	Tyre model	Tyre Vintage 1	e03b3294	Other	2 6	Vintage 001	No matching local build	
+'61 Sungrazer	cc891feb	Tyre model	Tyre Rally 2	8d7c31b0	Other	4	Rally 002 · candidate	Seen on this model	local factory build
+Swamp Blaster	12516aec	Tyre model	Tyre Tractor 1	18c4f848	Other	0 1	Tractor 001 · candidate	Seen on this model	local factory build
+Swamp Blaster	12516aec	Tyre model	Tyre Monster 2	d651eac4	Other	2 3 4 5	Monster 002 · candidate	No matching local build	
+Swift	ebc24df2	Tyre model	Tyre Aircraft 1	cb364a52	Other	0 1 2 3 4 5 6 7	Aircraft 001 · candidate	Seen on this model	local factory build
+Taco Van	744ca80d	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	Seen on this model	local factory build
+Tailgater S	b5d306a4	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3 4 5 6	Car 001	No matching local build	
+Tailgater S	b5d306a4	Tyre model	Tyre Rally 2	8d7c31b0	Other	7 8 9 10	Rally 002 · candidate	No matching local build	
+Tailgater S	b5d306a4	Tyre model	Tyre Lowpro 1	e00aa295	Other	11	Low Profile 001	Seen on this model	local factory build
+TH42 Telehandler	5dbbf4ba	Tyre model	Tyre Tractor 1	18c4f848	Utility candidate	0	Tractor 001 · candidate	Seen on this model	local factory build
+Tempesta	1044926f	Tyre model	Tyre Race 1	93184c07	Other	4 5 6	Race 001 · candidate	No matching local build	
+Tempesta	1044926f	Tyre model	Tyre Race 2	a240ea58	Other	12 13	Race 002	No matching local build	
+Thrax	3e3d1f59	Tyre model	Tyre Lowpro 1	e00aa295	Other	0 3 4 5 6 8 9 10 11	Low Profile 001	Seen on this model	saved donor
+Thrax	3e3d1f59	Tyre model	Tyre Race 2	a240ea58	Other	7	Race 002	No matching local build	
+Tipper	02e19879	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2 3 4 5 6 7 8 9 10 11 12	Truck 001	Seen on this model	local factory build
+Toros	ba5334ac	Tyre model	Tyre Lowpro 1	e00aa295	Other	3 5 6 8 9 10	Low Profile 001	Seen on this model	saved donor
+'80 Yankee	b12314e0	Tyre model	Tyre Truck 1	56da48e9	Utility · FR tow truck	0 1 2 3 4 5 6 7 8 9 10 11 12	Truck 001	Seen on this model	local factory build
+'99 Fieldmaster	843b73de	Tyre model	Tyre Tractor 1	18c4f848	Other	0 1 2 3 4 5 6 7 8 9 10	Tractor 001 · candidate	Seen on this model	local factory build
+Advert Trailer	812a4f6f	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	Seen on this model	local factory build
+Boat Trailer	e1ffe934	Tyre model	Tyre Car 1	56544852	Utility candidate	0	Car 001	Seen on this model	local factory build
+Boat Trailer	e1ffe934	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	1	Truck 001	No matching local build	
+Boat Trailer	d0cac6ca	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	Seen on this model	local factory build
+Boat Trailer	7e84a23f	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	Seen on this model	local factory build
+Trailer	3d8bfbdc	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0 1 2	Truck 001	Seen on this model	local factory build
+Trailer	3d8bfbdc	Tyre model	Tyre Car 1	56544852	Utility candidate	3 4	Car 001	No matching local build	
+Trailer	c69dd688	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0	Truck 001	No matching local build	
+Trailer	c69dd688	Tyre model	Tyre Car 1	56544852	Utility candidate	1	Car 001	Seen on this model	local factory build
+Trailer	809683a6	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	0	Truck 001	Seen on this model	local factory build
+Trailer	caeaccef	Tyre model	Tyre Car 1	56544852	Utility candidate	0	Car 001	Seen on this model	local factory build
+Trailer	a85f3a53	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	Seen on this model	local factory build
+Gooseneck Trailer	f4ad296a	Tyre model	Tyre Truck 1	56da48e9	Other	0	Truck 001	Seen on this model	local factory build
+Trailer	65770e12	Tyre model	Tyre Car 1	56544852	Other	0	Car 001	No matching local build	
+Trailer	65770e12	Tyre model	Tyre Truck 1	56da48e9	Other	1 2	Truck 001	Seen on this model	local factory build
+Trailer	ea794ba2	Tyre model	Tyre Truck 1	56da48e9	Other	0 1 2 3	Truck 001	No matching local build	
+Trailer	ea794ba2	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	4	Offroad2D 001 · candidate	Seen on this model	local factory build
+Trailer	d9484c05	Tyre model	Tyre Car 1	56544852	Other	0 1	Car 001	Seen on this model	local factory build
+Trailer	2a72beab	Tyre model	Tyre Car 1	56544852	Other	1 2 3 4 5 6 7 8 9	Car 001	Seen on this model	local factory build
+Trailer	c4a0e84a	Tyre model	Tyre Car 1	56544852	Other	0	Car 001	Seen on this model	local factory build
+Trailer	c05db7e1	Tyre model	Tyre Car 1	56544852	Utility candidate	0 1 2	Car 001	Seen on this model	local factory build
+Trailer	c05db7e1	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	3 4	Truck 001	No matching local build	
+Trailer	08a1e122	Tyre model	Tyre Dump 1	b2144570	Utility candidate	0 1 2 3	Dump 001 · candidate	Seen on this model	local factory build
+Trailer	f589baf2	Tyre model	Wheel Set 12	2235db34	Utility candidate	0 1 2 3 4 5 6 7		Outside existing selector	local factory build
+Wyman Trailer	36e13b7a	Tyre model	Tyre Car 1	56544852	Other	0 1	Car 001	Seen on this model	local factory build
+'67 Transgressor	59b35f0c	Tyre model	Tyre Drag 2	e03cd06b	Other	0	Drag 002 · candidate	No matching local build	
+'67 Transgressor	59b35f0c	Tyre model	Tyre Car 1	56544852	Other	4 9 10 11 12 13 14	Car 001	No matching local build	
+'67 Transgressor	59b35f0c	Tyre model	Tyre Drag 1	168c3d09	Other	5	Drag 001 · candidate	No matching local build	
+Aerobike	4339cd69	Tyre model	Tyre Bicycle Road 1	b3445731	Other	0	Bicycle Road 001 · candidate	Seen on this model	local factory build
+'95 Trotter	11598105	Tyre model	Tyre Car 1	56544852	Other	0	Car 001	Seen on this model	local factory build
+'72 Tulip	56d42971	Tyre model	Tyre Car 1	56544852	Other	0 1 3 4 5 6 9 10 11 12 13	Car 001	Seen on this model	saved donor
+'72 Tulip	56d42971	Tyre model	Tyre Muscle 2	05381cfe	Other	2 7	Muscle 002 · candidate	No matching local build	
+'72 Tulip	56d42971	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	8	Offroad2D 001 · candidate	No matching local build	
+'78 Tulip M-100	1004eda4	Tyre model	Tyre Car 1	56544852	Other	0 3 6 7 8 9 10 11 14 15 18	Car 001	No matching local build	
+'78 Tulip M-100	1004eda4	Tyre model	Tyre Drift 2	4046e992	Other	4	Drift 002 · candidate	Seen on this model	local factory build
+'78 Tulip M-100	1004eda4	Tyre model	Tyre Offroad 1	14d06071	Other	12	Offroad 001 · candidate	No matching local build	
+'78 Tulip M-100	1004eda4	Tyre model	Tyre Muscle 2	05381cfe	Other	13 16	Muscle 002 · candidate	No matching local build	
+'78 Tulip M-100	1004eda4	Rear tyre model	Tires (Rear) 5	a27f0d4b	Other	16 17	Drag 002	No matching local build	
+'78 Tulip M-100	1004eda4	Tyre model	Tyre Drag 2	e03cd06b	Other	17	Drag 002 · candidate	No matching local build	
+'74 Vamos	fd128dfd	Tyre model	Tyre Car 1	56544852	Other	0 1 3 4 5 8 9 11	Car 001	Seen on this model	local factory build
+'74 Vamos	fd128dfd	Tyre model	Tyre Offroad 2	a70104d4	Other	7	Offroad 002	No matching local build	
+'74 Vamos	fd128dfd	Tyre model	Tyre Drag 2	e03cd06b	Other	12 13 14	Drag 002 · candidate	No matching local build	
+'74 Vamos	fd128dfd	Tyre model	Tyre Muscle 2	05381cfe	Other	15	Muscle 002 · candidate	No matching local build	
+Vectre	a42fc3a5	Tyre model	Tyre Car 1	56544852	Other	0 1 2	Car 001	Seen on this model	local factory build
+Verus	11cbc051	Tyre model	Tyre Offroad 2	a70104d4	lifeguard	0 1 2 3 5 9 14 16 17 18 20 21 24 27 29 31 33	Offroad 002	No matching local build	
+Verus	11cbc051	Tyre model	Tyre Quad Offroad 1	786b0099	lifeguard	4 6 7 8 10 11 28	Quad Offroad 001 · candidate	No matching local build	
+Verus	11cbc051	Tyre model	Tyre Quad American 1	9cd63c42	lifeguard	12 13 15 19 22 23 26 32 34	Quad American 001	No matching local build	
+Verus	11cbc051	Tyre model	Tyre Quad Offroad 5	c2a89517	lifeguard	25	Quad Offroad 005	No matching local build	
+Verus	11cbc051	Tyre model	Tyre Car 1	56544852	lifeguard	30	Car 001	No matching local build	
+Verus	11cbc051	Rear tyre model	Tyre Preset 60	ba16a6c8	lifeguard	36	Quad American 001	No matching local build	
+Verus	11cbc051	Tyre model	Tyre Quad American 2	6abd5811	lifeguard	36	Quad American 002 · candidate	No matching local build	
+Vigero ZX	1635c007	Tyre model	Tyre Track 2	8f161808	Other	0	Track 002	No matching local build	
+Vigero ZX	1635c007	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 2	Low Profile 001	No matching local build	
+Vigero ZX	1635c007	Tyre model	Tyre Muscle 2	05381cfe	Other	3	Muscle 002 · candidate	No matching local build	
+Vitello	78529595	Tyre model	Tyre Track 2	8f161808	Other	1 2 14 15	Track 002	No matching local build	
+Vitello	78529595	Rear tyre model	Tires (Rear) 17	3fc4f01e	Other	4 5	Race 002	No matching local build	
+Vitello	78529595	Tyre model	Tyre Race 1	93184c07	Other	4 5	Race 001 · candidate	No matching local build	
+Vitello	78529595	Rear tyre model	Tires (Rear) 15	79ca7716	Other	10 11	Low Profile 001	Seen on this model	saved donor
+Vitello	78529595	Tyre model	Tyre Rally 1	7edd9473	Other	17	Rally 001 · candidate	No matching local build	
+Vivanite	ae2cc02a	Tyre model	Tyre Car 1	56544852	Other	0 1 2 3	Car 001	Seen on this model	local factory build, saved donor
+V-STR	56cdee7d	Tyre model	Tyre Car 1	56544852	Other	0	Car 001	Seen on this model	local factory build
+V-STR	56cdee7d	Tyre model	Tyre Race 1	93184c07	Other	2	Race 001 · candidate	No matching local build	
+V-STR	56cdee7d	Tyre model	Tyre Rally 1	7edd9473	Other	3	Rally 001 · candidate	No matching local build	
+'81 Walton	62d848c4	Tyre model	Tyre Vintage 1	e03b3294	Other	1 2 10	Vintage 001	No matching local build	
+'81 Walton	62d848c4	Tyre model	Tyre Offroad2d 1	33ab00cf	Other	5 6 7 8	Offroad2D 001 · candidate	No matching local build	
+'81 Walton	62d848c4	Rear tyre model	Tyre Preset 58	b20561ac	Other	9	Quad Offroad 001	No matching local build	
+'81 Walton	62d848c4	Tyre model	Tyre Quad Offroad 2	421e1400	Other	9	Quad Offroad 002 · candidate	No matching local build	
+'81 Walton	62d848c4	Rear tyre model	Tires (Rear) 5	a27f0d4b	Other	10	Drag 002	No matching local build	
+'81 Walton	62d848c4	Tyre model	Tyre Offroad 2	a70104d4	Other	16 22	Offroad 002	No matching local build	
+Wastelander	8e08ec82	Tyre model	Tyre Offroad 1	14d06071	Utility · FR flatbed	0 3 4	Offroad 001 · candidate	Seen on this model	local factory build
+Wastelander	8e08ec82	Tyre model	Tyre Monster 1	c81d4e5b	Utility · FR flatbed	1	Monster 001 · candidate	No matching local build	
+Wastelander	8e08ec82	Tyre model	Tyre Mud 1	d79b0f83	Utility · FR flatbed	2	Mud 001 · candidate	No matching local build	
+Wastelander	8e08ec82	Tyre model	Tyre Offroad2d 1	33ab00cf	Utility · FR flatbed	5 6	Offroad2D 001 · candidate	No matching local build	
+Wheelchair	b9c8d333	Tyre model	Tyre Bicycle Fat 1	6d37131e	Other	0 1 2	Bicycle Fat 001 · candidate	Seen on this model	local factory build
+Wheelchair	b9c8d333	Rear tyre model	Tyre Preset 82	592c0f9a	Other	0 1 2	Bicycle Road 001	Seen on this model	local factory build
+Transient	737daec2	Tyre model	Tyre Track 2	8f161808	Other	10	Track 002	No matching local build	
+Windsor Drop	8cf5cae1	Tyre model	Tyre Lowpro 1	e00aa295	Other	10	Low Profile 001	Seen on this model	saved donor
+'85 Woodland	dcbe2e3f	Tyre model	Tyre Muscle 1	2ef6707a	Other	1	Muscle 001 · candidate	No matching local build	
+Kit Car	070da056	Tyre model	Tyre Drag 2	e03cd06b	Other	0	Drag 002 · candidate	No matching local build	
+Kit Car	070da056	Tyre model	Tyre Vintage 1	e03b3294	Other	2 4 5 6	Vintage 001	No matching local build	
+Kit Car	070da056	Tyre model	Tyre Rally 1	7edd9473	Other	3	Rally 001 · candidate	No matching local build	
+XLS	47bbcf2e	Tyre model	Tyre Car 1	56544852	Other	0 1 7	Car 001	Seen on this model	local factory build
+'67 Yosemite	6f946279	Tyre model	Tyre Car 1	56544852	Other	1	Car 001	No matching local build	
+'67 Yosemite	6f946279	Tyre model	Tyre Quad Offroad 1	786b0099	Other	4	Quad Offroad 001 · candidate	No matching local build	
+'67 Yosemite	6f946279	Tyre model	Tyre Tractor 1	18c4f848	Other	12	Tractor 001 · candidate	No matching local build	
+Yosemite 1500	8ef5e388	Tyre model	Tyre Car 1	56544852	Other	2	Car 001	Seen on this model	local factory build
+Yosemite 1500	8ef5e388	Tyre model	Tyre Truck 1	56da48e9	Other	4 10	Truck 001	No matching local build	
+'74 Youga	3d29cd2b	Tyre model	Tyre Truck 1	56da48e9	Utility candidate	2	Truck 001	No matching local build	
+'74 Youga	3d29cd2b	Tyre model	Tyre Muscle 1	2ef6707a	Utility candidate	8 16 17 18	Muscle 001 · candidate	No matching local build	
+'79 Youga XL	1779bdf3	Tyre model	Tyre Car 1	56544852	Utility candidate	3 10	Car 001	No matching local build	
+'79 Youga XL	1779bdf3	Tyre model	Tyre Track 2	8f161808	Utility candidate	8	Track 002	No matching local build	
+APOC	b8e2ae18	Tyre model	Tyre Lowpro 1	e00aa295	Other	1 8	Low Profile 001	No matching local build	
+Zombie Bobber	de05fb87	Tyre model	Tyre Motorbike 1	33bc8b03	Other	4 12 16 24 25 26 27 28 29 30 34 35 37	Motorbike 001 · candidate	No matching local build	
+Zorrusso	d757d97d	Tyre model	Tyre Lowpro 1	e00aa295	Other	0 3 4 10	Low Profile 001	Seen on this model	saved donor

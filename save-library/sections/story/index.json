@@ -43,6 +43,7 @@
     "generated/named/full/tasks__SEEN_IN.json",
     "generated/named/full/tasks__SIDE_MISSIONS.json",
     "generated/named/full/tasks__STORY_TITLES.json",
-    "generated/named/full/tasks__TYPES.json"
+    "generated/named/full/tasks__TYPES.json",
+    "sections/story/mission-layout-leads.tsv"
   ]
 }

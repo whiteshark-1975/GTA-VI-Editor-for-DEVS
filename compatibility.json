@@ -1,0 +1,20 @@
+{
+  "dev-preview-10": {
+    "status": "unreleased",
+    "engine": "3e7a4f2817b2e505beff3918ad7ff2e444c77b48",
+    "research_inputs": {
+      "dataset": {
+        "version": "1.0.0",
+        "commit": "a811e72afcb0aebd763a944b68844b1718bd55d8",
+        "manifest_sha256": "4f2c78aea14d61db37a9ca318b655d1a06f53f8d8c09ae084849be1f2c075299"
+      },
+      "library": {
+        "version": "1.0.0",
+        "commit": "b9295828bbafe6df82205ef11b20a8ade6b0436f",
+        "manifest_sha256": "5a537e796d0cb9677ca66eddd84c3c85f23ade769a5059b456f8ef69e5b5557b"
+      }
+    },
+    "bundled_library_manifest_sha256": "e2253cd7742cb80e6817d5c6e73a3ea2c7476da3f2179837270bda9ec53a6714",
+    "joined_lookup_sha256": "15fceb281e1714ad1b0e0f48866239fb4545ceb549907f34738b9bc1c2d2279e"
+  }
+}

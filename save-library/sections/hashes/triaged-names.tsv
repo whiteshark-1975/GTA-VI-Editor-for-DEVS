@@ -1,0 +1,15 @@
+﻿ID	Recomputed name	Existing reference	Decision
+1b43865c	E3991	garment-labels | tryonpieces.py	Reject context mismatch
+3020a0d5	afr	charlooksworn.py	Review
+3c211f2c	clothing_style_1942	garmentfamilies.py | garmentfamilies__FAMILIES	Context agrees
+4413c871	clothing_style_1939	garmentfamilies.py | garmentfamilies__FAMILIES	Context agrees
+5b653ef6	sugoi_rx	garage-modules-index | garagevariants-catalog | garagevariants.py	Context agrees
+786cf309	anim/rigset/ped/human/female/accessories/watches/female_leftwatch	charlooksworn.py	Context agrees
+8660b3eb	anim/rigset/ped/human/female/accessories/watches/female_rightwatch	charlooksworn.py	Context agrees
+88790415	willard_4wd	garagevariants.py	Context agrees
+90635a07	clothing_style_0044	garmentfamilies.py | garmentfamilies__FAMILIES	Context agrees
+a9b97a5b	clothing_style_1941	garmentfamilies.py | garmentfamilies__FAMILIES	Context agrees
+b0fa08f4	mrtastyrobbery	garagevariants.py	Context agrees
+c765c81b	clothing_style_0043	garmentfamilies.py | garmentfamilies__FAMILIES	Context agrees
+c829904e	bvhpack:/levels/americas/vegetation/trees/mangroves_bvh.rpf	garment-labels | tryonpieces.py	Reject context mismatch
+fcef23e3	dont_inherit	alien_reference.py | charlooksworn.py	Review

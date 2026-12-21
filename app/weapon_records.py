@@ -173,6 +173,7 @@ def control(editor,path):
 def linked_totals(editor, edited, identities, explicit, error):
     """Resolve both characters together using the engine's original sum test."""
     import category_views as cv
+    from consumption_records import HISTORY_LINKS
     import mission_totals
     fields=cv.StatFields(editor)
     duplicates=cv.duplicate_stat_keys(fields.stats)
@@ -183,7 +184,8 @@ def linked_totals(editor, edited, identities, explicit, error):
             continue
         mission_count = base == mission_totals.BASE and q in mission_totals.SHARED and kind == "int32"
         if (base not in (fl.h("kills"),fl.h("heldduration"),fl.h("numconsumed"))
-                and (base, kind) != (fl.h("numpurchased"), "u32") and not mission_count):
+                and (base, kind) not in HISTORY_LINKS and (base, kind) != (fl.h("numpurchased"), "u32")
+                and not mission_count):
             continue
         owners=(fl.h(fl.STORY),0xb3634b85,0x25350e5c)
         if any((base,q,o) in duplicates for o in owners):

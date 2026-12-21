@@ -1867,6 +1867,9 @@ function progressComparison(data,options){
         moneyGroup:entry.label.split(" · ")[1]},"money_stat"],
       "Travel":["Open travel record",{area:"stats",tab:"travel",query:entry.label.split(" · ").slice(0,2).join(" · ")},"travel_stat"],
       "Combat":["Open combat record",{area:"stats",tab:"combat",query:entry.label.split(" · ").slice(0,-1).join(" · ")},"combat_stat"],
+      "Additional Stats":["Open statistic",{area:entry.area,tab:entry.tab},"additional_stat"],
+      "Last mission":["Open last mission",{area:"story-recap",tab:entry.tab||"prologue"},"last_mission"],
+      "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
       "Stunt counters":["Open stunt counter",{area:"activities",tab:"stunts",choice:entry.choice},""],
       "Stunt performance":["Open stunt record",{area:"activities",tab:"stunts",choice:entry.choice},"game_stat"],
       "Wanted history":["Open wanted record",{area:"stats",tab:"wanted",query:entry.label.split(" · ").slice(0,-1).join(" · ")},"wanted_stat"],
@@ -1878,12 +1881,13 @@ function progressComparison(data,options){
       "Driving history":["Open driving record",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Resprays":["Open respray counter",{area:"vehicles",tab:"driving-history"},"driving_stat"],
       "Sports gear":["Open sports gear",{area:"activities",tab:"sports"},"weapon_stat"],
+      "Equipment usage":["Open equipment",{area:"equipment",query:entry.label.split(" · ")[0]},"game_stat"],
       "Weapon-slot cosmetics":["Open slot cosmetics",{area:"weapons",tab:"guns"},"weapon_stat"],
-      "Weapon history":["Open weapon history",entry.weaponExtra?{area:entry.area,tab:entry.tab,query:entry.recordName}:{area:"weapons",tab:entry.tab},entry.control],
+      "Weapon history":["Open weapon history",entry.weaponExtra?
+        {area:entry.area,tab:entry.tab,query:entry.recordName}:{area:"weapons",tab:entry.tab},entry.control],
       "Gun setup":["Open gun setup",{area:"weapons",tab:"guns"},"gun_setup"],
       "Gym visits":["Open visit",{area:"activities",tab:"sports"},""],
       "Gym memberships":["Open membership",{area:"activities",tab:"sports"},"gym_membership"],
-      "Equipment usage":["Open equipment",{area:"equipment",query:entry.label.split(" · ")[0]},"game_stat"],
       "Gym workouts":["Open gym record",{area:"activities",tab:"sports",sport:"Gyms"},"game_stat"],
       "Arcade access":["Open access",{area:"activities",tab:"games"},"arcade_access"],
       "Arcade save data":["Open arcade field",{area:"activities",tab:"games"},"arcade_script"],
@@ -1897,9 +1901,6 @@ function progressComparison(data,options){
       "Racing history":["Open racing history",{area:"activities",tab:"racing"},"game_stat"],
       "Race venues":["Open venue",{area:"activities",tab:"racing"},""],
       "Individual races":["Open race",{area:"activities",tab:"racing"},""],
-      "Additional Stats":["Open statistic",{area:entry.area,tab:entry.tab},"additional_stat"],
-      "Last mission":["Open last mission",{area:"story-recap",tab:entry.tab||"prologue"},"last_mission"],
-      "Mission totals":["Open mission total",{area:"story-recap",tab:"prologue"},"mission_total"],
       "Cheat access":["Open access flag",{area:"cheats",tab:"player"},"cheat_extra"],
       "Cheat unlocks":["Open cheat",{area:"cheats",tab:entry.tab},entry.control==="cheat_extra"?"cheat_extra":"cheat"],
       "Cheat trackers":["See related cheat",{area:"cheats",tab:entry.tab},"cheat"],
@@ -2068,6 +2069,8 @@ function progressComparison(data,options){
         node(location,"small",from && from!==entry.favoriteName?from+" → "+entry.favoriteName:entry.favoriteName);
       }
       const note=ownershipNote(entry);
+      if(entry.countyCapacity && BigInt(entry.after)>BigInt(entry.countyCapacity))
+        node(location,"small","Above "+entry.countyCapacity+" locations · Saved as entered.","caution");
       if(note)node(location,"div",note,"pending-reward");
       locateChange(location,entry);
       offerRevert(location,entry);

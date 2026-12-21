@@ -38,3 +38,6 @@ SARC[0-9]*
 /save-library/generated/hashes-and-pairings.tsv
 !/VERSION
 !/CHANGELOG.md
+!/compatibility.json
+!/docs/
+!/docs/**

@@ -771,6 +771,8 @@ input:invalid {
 .garage-field { display:flex; flex-direction:column; justify-content:center; gap:5px; font-size:12px; min-width:0; }
 .garage-field:has(input[type=checkbox]),.garage-place .garage-field { flex-direction:row; align-items:center; justify-content:flex-start; }
 .garage-place .garage-field { margin-left:auto; }
+.garage-place .garage-field:has(.garage-preset-note) {flex-direction:column;align-items:stretch;width:min(100%,380px)}
+.garage-preset-note {color:#81ead9;font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
 .garage-field input,.garage-field select { width:100%; min-width:0; font-size:13px; padding:6px; }
 .garage-field input[type=checkbox] { width:17px; height:17px; order:-1; }
 .garage .danger-text { color:#ffa999; }
@@ -999,11 +1001,15 @@ dialog.studio { width:96vw; height:94vh; max-width:1510px; max-height:96vh; marg
 .editor-table tr.weapon-history[hidden]{display:none!important}
 .editor-table tr.weapon-history>td{grid-column:1/-1;min-width:0;width:auto;white-space:normal;text-align:left;background:#0b1522}
 .editor-table tr.weapon-history>td::before{display:none}
-.weapon-history p{margin:6px 12px;font-size:13px}
-.weapon-history .weapon-totals{white-space:pre-line;color:#80e7ed;font-variant-numeric:tabular-nums;line-height:1.6;overflow-wrap:anywhere}
-.weapon-history .drive-panel{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+:is(.weapon-history,.extra-weapon) p{margin:6px 12px;font-size:13px}
+:is(.weapon-history,.extra-weapon) .weapon-totals{white-space:pre-line;color:#80e7ed;font-variant-numeric:tabular-nums;line-height:1.6;overflow-wrap:anywhere}
+:is(.weapon-history,.extra-weapon) .drive-panel{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .editor-table .weapon-history .record-control label{display:block;white-space:normal;overflow-wrap:anywhere}
 .weapon-history-link[aria-expanded=true]{color:#6ce9e1;border-color:currentColor}
+.extra-weapon{margin:6px 0;border:1px solid var(--border);border-radius:8px;background:#0d1927}
+.extra-weapon summary{padding:12px;cursor:pointer;color:#eef6ff;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.extra-weapon summary span{display:inline-block;margin-left:10px;font-size:12px;color:#75e4da}
+.extra-weapon .record-control label{display:block;white-space:normal;overflow-wrap:anywhere}
 .drive-section .record-control{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 6px;padding:6px 0;border-top:1px solid #233548}
 .drive-section .record-control label{flex:1 1 98px;color:#cfdeed;font-size:13px}
 .drive-section .record-control input:not([type=checkbox]){min-width:0;width:150px;max-width:100%;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
@@ -1012,7 +1018,30 @@ dialog.studio { width:96vw; height:94vh; max-width:1510px; max-height:96vh; marg
 
 .consumption-list {container-type:inline-size}
 .consumption-row:not([hidden]) {display:grid;align-items:center;gap:12px;grid-template-columns:minmax(180px,1fr) repeat(3,minmax(110px,13%)) minmax(200px,21%);padding:10px 12px;border-bottom:1px solid #28384a}
+.favorite-list {container-type:inline-size}
+.favorite-row:not([hidden]) {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.15fr);align-items:start;gap:12px;padding:14px;border-bottom:1px solid #28384a}
+.favorite-row:nth-child(odd) {background:#12213380}
+.favorite-row.has-edits {box-shadow:inset 3px 0 #48e1d4}
+.favorite-title,.favorite-choice:not([hidden]),.favorite-metrics,.favorite-row .record-control {display:grid;min-width:0;gap:6px}
+.favorite-title small {color:#b4d7c8}
+.favorite-picture:empty {display:none}
+.favorite-picture .item-photo {width:min(148px,100%);height:78px}
+.favorite-picture img {height:100%;width:100%;object-fit:contain}
+.favorite-row input,.favorite-row select {width:100%;max-width:none;min-width:0;font-variant-numeric:tabular-nums}
+.favorite-row label,.favorite-row summary {font-size:12px;color:#aabed2}
+.favorite-row summary {cursor:pointer;padding:5px 0}
+.favorite-row .record-control {margin:0 0 5px}
+.favorite-row .record-control label {display:block}
+.favorite-choice button {justify-self:start}
+@container (max-width:680px){
+  .favorite-row:not([hidden]) {grid-template-columns:minmax(0,1fr);gap:7px}
+  .favorite-metrics:empty {display:none}
+}
 .consumption-row:nth-child(odd) {background:#12213380}
+.consumption-row.health-times:not([hidden]) {grid-template-columns:minmax(180px,1fr) repeat(2,minmax(195px,22%))}
+@media(max-width:850px){
+  .consumption-row.health-times:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+}
 .consumption-title {display:grid;gap:3px;overflow-wrap:anywhere}
 .consumption-row .record-control {display:grid;gap:4px;min-width:0}
 .consumption-row .record-control label {display:block;font-size:12px;color:#aabed2}
@@ -1058,31 +1087,3 @@ footer {padding: 10px 24px;color:var(--muted);font-size:13px}
 footer a,dialog a{color:var(--accent)}
 dialog {max-width:min(90vw,540px);color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
 dialog::backdrop {background:#0009}
-
-:is(.weapon-history,.extra-weapon) p{margin:6px 12px;font-size:13px}
-:is(.weapon-history,.extra-weapon) .weapon-totals{white-space:pre-line;color:#80e7ed;font-variant-numeric:tabular-nums;line-height:1.6;overflow-wrap:anywhere}
-:is(.weapon-history,.extra-weapon) .drive-panel{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.extra-weapon{margin:6px 0;border:1px solid var(--border);border-radius:8px;background:#0d1927}
-.extra-weapon summary{padding:12px;cursor:pointer;color:#eef6ff;font-size:13px;font-weight:650;overflow-wrap:anywhere}
-.extra-weapon summary span{display:inline-block;margin-left:10px;font-size:12px;color:#75e4da}
-.extra-weapon .record-control label{display:block;white-space:normal;overflow-wrap:anywhere}
-
-.favorite-list {container-type:inline-size}
-.favorite-row:not([hidden]) {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.15fr);align-items:start;gap:12px;padding:14px;border-bottom:1px solid #28384a}
-.favorite-row:nth-child(odd) {background:#12213380}
-.favorite-row.has-edits {box-shadow:inset 3px 0 #48e1d4}
-.favorite-title,.favorite-choice:not([hidden]),.favorite-metrics,.favorite-row .record-control {display:grid;min-width:0;gap:6px}
-.favorite-title small {color:#b4d7c8}
-.favorite-picture:empty {display:none}
-.favorite-picture .item-photo {width:min(148px,100%);height:78px}
-.favorite-picture img {height:100%;width:100%;object-fit:contain}
-.favorite-row input,.favorite-row select {width:100%;max-width:none;min-width:0;font-variant-numeric:tabular-nums}
-.favorite-row label,.favorite-row summary {font-size:12px;color:#aabed2}
-.favorite-row summary {cursor:pointer;padding:5px 0}
-.favorite-row .record-control {margin:0 0 5px}
-.favorite-row .record-control label {display:block}
-.favorite-choice button {justify-self:start}
-@container (max-width:680px){
-  .favorite-row:not([hidden]) {grid-template-columns:minmax(0,1fr);gap:7px}
-  .favorite-metrics:empty {display:none}
-}

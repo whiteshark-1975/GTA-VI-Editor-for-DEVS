@@ -31,47 +31,6 @@ import copy
 import math
 
 
-def challenge_counts(save):
-    for field in challenge_counters.controls(save):
-        yield ("Challenge counters", field["challengeCounter"], field["path"]), field["recordName"], str(field["value"])
-
-
-def extra_stats(save, targets=None):
-    for field in additional_stats.controls(save):
-        key=tuple(field["expected"][:3])
-        if targets is not None:
-            targets[key]=field["path"]
-        value=field["value"]
-        if field.get("unit")=="money":
-            value="$"+format(int(value),",").replace(",",".")
-        elif field.get("unit")=="ms":
-            value=duration(int(value))
-        elif field.get("unit"):
-            value=f"{value} {field['unit']}"
-        elif field.get("options"):
-            # Compare the exact identifier even when both labels are unresolved.
-            value=(value,field["options"][value])
-        label=f"{field['additionalGroup']} · {field['recordName']}"
-        yield ("Additional Stats",field["additionalArea"],field["additionalTab"],*key),label,value
-
-
-def last_mission_reference(save):
-    field=last_mission.control(save)
-    if field:
-        yield ("Last mission",),field["label"],(field["value"],field["displayValue"],field["missionTab"])
-
-
-def saved_challenge_scores(save):
-    for fields in challenge_scores.controls(save).values():
-        for field in fields:
-            value=field["value"]
-            if type(value) is bool:
-                value="Yes" if value else "No"
-            elif field.get("unit")=="money":
-                value="$"+format(int(value),",").replace(",",".")
-            yield ("Challenge scores",field["challengeTab"],field["path"]),field["recordName"],value
-
-
 def collections(save):
     c=scan_records.coll
     tables=c._tables(save.text(c.SEC))
@@ -305,12 +264,53 @@ def named_stats(save,group,specs):
             display=("Yes" if n else "No") if type(n) is bool else UNVERIFIED
         yield (group,base,q),label,display
 
+
+def challenge_counts(save):
+    for field in challenge_counters.controls(save):
+        yield ("Challenge counters", field["challengeCounter"], field["path"]), field["recordName"], str(field["value"])
+
+
 def animal_counters(save, targets=None):
     for key,label,value,path,mode in animal_stat_creation.comparison(save):
         if targets is not None:
             targets[key]=(path,mode)
         yield ("Animal statistics",*key),label,str(value)
 
+
+def extra_stats(save, targets=None):
+    for field in additional_stats.controls(save):
+        key=tuple(field["expected"][:3])
+        if targets is not None:
+            targets[key]=field["path"]
+        value=field["value"]
+        if field.get("unit")=="money":
+            value="$"+format(int(value),",").replace(",",".")
+        elif field.get("unit")=="ms":
+            value=duration(int(value))
+        elif field.get("unit"):
+            value=f"{value} {field['unit']}"
+        elif field.get("options"):
+            # Compare the exact identifier even when both labels are unresolved.
+            value=(value,field["options"][value])
+        label=f"{field['additionalGroup']} · {field['recordName']}"
+        yield ("Additional Stats",field["additionalArea"],field["additionalTab"],*key),label,value
+
+
+def last_mission_reference(save):
+    field=last_mission.control(save)
+    if field:
+        yield ("Last mission",),field["label"],(field["value"],field["displayValue"],field["missionTab"])
+
+
+def saved_challenge_scores(save):
+    for fields in challenge_scores.controls(save).values():
+        for field in fields:
+            value=field["value"]
+            if type(value) is bool:
+                value="Yes" if value else "No"
+            elif field.get("unit")=="money":
+                value="$"+format(int(value),",").replace(",",".")
+            yield ("Challenge scores",field["challengeTab"],field["path"]),field["recordName"],value
 
 
 def robbery_counts(save):
@@ -1086,10 +1086,11 @@ def range_flags(save):
 
 
 def history_changes(editor,left,right,before,after,issues):
+    import mission_totals
     """Pair typed counters by identity. Only the working copy supplies UI paths."""
     import animal_history
     import bottle_records
-    import combat_history, consumption_records, driving_records, favorite_records, mission_totals, money_history, shop_records, travel_history, wanted_history, weapon_records
+    import combat_history, consumption_records, driving_records, favorite_records, money_history, shop_records, travel_history, wanted_history, weapon_records
     def weapons(view,raw):
         fields=category_views.StatFields(view)
         duplicates=category_views.duplicate_stat_keys(fields.stats)
@@ -1118,7 +1119,6 @@ def history_changes(editor,left,right,before,after,issues):
                 controls.append(v)
             yield dict(label=label,description=variant_fields.base_detail(name),tab=tab,
                        values=controls)
-
         yield from weapon_records.extra_rows(view)
 
     def gear(view,raw):
@@ -1137,6 +1137,11 @@ def history_changes(editor,left,right,before,after,issues):
         for row in money_history.rows(view):
             yield dict(row, values=[field for field in row["values"] if not field.get("readOnly")])
 
+    def travel(view,raw):
+        # Purchase counts also appear in Travel. Compare them once, in Money history.
+        for row in travel_history.rows(view):
+            yield dict(row, values=[v for v in row["values"] if not v.get("purchaseCount")])
+
     def stunt_performance(view,raw):
         fields = category_views.StatFields(view)
         duplicates = category_views.duplicate_stat_keys(fields.stats)
@@ -1150,6 +1155,10 @@ def history_changes(editor,left,right,before,after,issues):
             for value in row["values"]:
                 if value.get("equipmentUsage"):
                     yield dict(label=row["label"],values=[value])
+
+    def consumption(view,raw):
+        yield from consumption_records.rows(view)
+        yield from consumption_records.history_rows(view)
 
     def studied(view,raw):
         for item in studied_fields.all_fields(view):
@@ -1187,21 +1196,24 @@ def history_changes(editor,left,right,before,after,issues):
                     value=f"{n} m"
                 else:
                     value=str(n)+("%" if v.get("unit")=="percent" else "")
-                favorite = {}
+                location = dict(area=v["studiedDomain"], choice=v.get("studiedChoice")) if v.get("studiedDomain") else {}
+                if v.get("weaponExtra"):
+                    location.update(area=v["weaponExtraArea"], weaponExtra=True, recordName=v["recordName"])
+                if v.get("consumptionHistory"):
+                    location.update(area="stats", consumptionHistory=True, recordName=v["recordName"])
                 if v.get("mode") == favorite_records.MODE:
-                    favorite.update(area="stats", favoriteCategory=v["favoriteCategory"],
+                    location.update(area="stats", favoriteCategory=v["favoriteCategory"],
                                     favoriteOwner=v["favoriteOwner"], favoriteField=v["favoriteField"],
                                     recordName=v["recordName"], favoriteName=row["favoriteName"])
-                records[key]=(label,value,v["path"],v["mode"],row.get("tab"),
-                              v.get("studiedDomain"),v.get("studiedChoice"),v.get("weaponExtraArea"),v.get("recordName"),
-                              favorite)
+                records[key]=(label,value,v["path"],v["mode"],row.get("tab"),location)
         return records,skipped
 
     for group,reader in (("Discovery counters",studied),
-                         ("Consumption",lambda view,_:consumption_records.rows(view)),
+                         ("Consumption",consumption),
                          ("Shops & venues",lambda view,_:shop_records.rows(view)),
                          ("Money history",money),
-                         ("Travel",lambda view,_:travel_history.rows(view)),
+                         ("Travel",travel),
+                         ("Equipment usage",equipment),
                          ("Combat",lambda view,_:combat_history.rows(view)),
                          ("Mission totals",lambda view,_:mission_totals.rows(view)),
                          ("Wanted history",lambda view,_:wanted_history.rows(view)),
@@ -1214,7 +1226,7 @@ def history_changes(editor,left,right,before,after,issues):
                          ("Stunt performance",stunt_performance),
                          ("Messages in Bottles",lambda view,_:bottle_records.comparison_rows(view)),
                          ("Contact totals",lambda view,_:category_views.contact_totals(view)),
-                         ("Equipment usage",equipment),("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
+                         ("Gym workouts",gym),("Sports gear",gear),("Weapon history",weapons)):
         try:
             old,missing=index(left,before,reader)
             new,incomplete=index(right,after,reader)
@@ -1224,14 +1236,10 @@ def history_changes(editor,left,right,before,after,issues):
                 previous=old.get(key)
                 if not record or not previous or record[1]==previous[1]:
                     continue
-                label,value,path,mode,tab,area,choice,extra_area,extra_name,favorite=record
-                change=dict(group=group,label=label,before=previous[1],after=value,target=path,control=mode,**favorite)
-                if mode == favorite_records.MODE:
+                label,value,path,mode,tab,location=record
+                change=dict(group=group,label=label,before=previous[1],after=value,target=path,control=mode,**location)
+                if mode==favorite_records.MODE:
                     change["previousFavorite"]=previous[-1]["favoriteName"]
-                if area:
-                    change.update(area=area,choice=choice)
-                if extra_area:
-                    change.update(area=extra_area,recordName=extra_name,weaponExtra=True)
                 if tab:
                     change["tab"]=tab
                 if group == "Driving stunts":
@@ -1277,9 +1285,9 @@ def compare(editor,before,after):
             (fl.STATS,"Gym visits",gym_visits),
             ((fl.STATS,fl.INVENTORY),"Gym memberships",gym_documents),
             (fl.STATS,"Card counters",card_counts),
+            (fl.STATS,"Robbery counters",robbery_counts),
             ((fl.STATS, challenge_counters.ch.SEC),"Challenge counters",challenge_counts),
             (challenge_counters.ch.SEC,"Challenge scores",saved_challenge_scores),
-            (fl.STATS,"Robbery counters",robbery_counts),
             (robbery_fields.r.SEC_DISC,"Robbery flags",robbery_flags),
             (fl.STATS,"Gang and stunt totals",location_counters),
             (fl.STATS,"Racing",racing),

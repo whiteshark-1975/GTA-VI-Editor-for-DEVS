@@ -1,11 +1,14 @@
 """Direct garage fields. Keep identity links intact and verify rebuilt bytes and inventory."""
 import copy
+import json
 import re
 from functools import lru_cache
+from pathlib import Path
 
 import jsonedit
 import garage_studio_engine as g
 import garage_records
+import garage_livery_references
 from garage_components import NAMES, CANDIDATES
 from vehicle_parts import pretty, common
 from garage_part_names import PART_NAMES, catalog_label
@@ -41,6 +44,29 @@ def families():
     return out
 
 
+@lru_cache(maxsize=1)
+def _tyre_model_references():
+    """Portable display notes compiled from the research TSV and exact local record words."""
+    source = Path(__file__).with_name("garage-tyre-model-options.json")
+    try:
+        index = json.loads(source.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    models = index.get("models") if isinstance(index, dict) else None
+    return models if isinstance(models, dict) else {}
+
+
+def tyre_model_options(model, family, choices):
+    if family not in ("tyre", "rear"):
+        return {}
+    families_by_model = _tyre_model_references().get(model)
+    references = families_by_model.get(family) if isinstance(families_by_model, dict) else None
+    if not isinstance(references, dict):
+        return {}
+    return {word: note for word, note in references.items()
+            if word and word in choices and isinstance(note, str) and note}
+
+
 @lru_cache(maxsize=2)
 def shop_items(prefix):
     pairs = [(str(w),PART_NAMES.get(f"{w:08x}") or pretty(name[len(prefix):]))
@@ -69,6 +95,8 @@ def describe(car, record, row, children, view, edit, mods):
     raw = record["raw"] if record["linked"] else None
     raw_fields = car["developer"] = []
     car["shopFields"]={}
+    car["liveryReferences"] = []
+    car["componentChoices"] = []
     price = repair_price(record, row, view)
     if price is not None:
         car["repairCostControl"] = edit(REPAIR_COST, "Repair cost", str(price), unit="money", minimum=0,
@@ -118,14 +146,26 @@ def describe(car, record, row, children, view, edit, mods):
         indices=[i for i,w in enumerate(words) if w in options]
         if not options or (not indices and key in ("glassShop","glassBase","rimm","preset")):
             continue
+        references = tyre_model_options(car["model"], key, options) if record["model"] == int(car["model"], 16) else {}
+        metadata = {"modelOptions": references} if references else {}
         for i in indices or [-1]:
             current=words[i] if i>=0 else ""
             edit(f"direct/{key}/{i}",label+(f" · #{i+1}" if len(indices)>1 else ""),
-                 current,{"":"No explicit component",**options})
+                 current,{"":"No explicit component",**options},**metadata)
     for key,label in (("glass","Resistant glass"),("tyres","Run-flat tyres"),("body","Body armour")):
         edit("resist/"+key,label,key in g._protection(g.record_words(raw)))
+    livery = (garage_livery_references.installed(car["model"], words)
+              if record["model"] == int(car["model"], 16) else {})
+    choices = (garage_livery_references.installed_options(car["model"], words)
+               if record["model"] == int(car["model"], 16) else {})
     for i,w in enumerate(words):
-        edit(f"word/{i}",f"#{i+1} · "+(NAMES.get(int(w,16)) or "Unknown"),w)
+        evidence = livery.get(i)
+        metadata = {"liveryReference": evidence} if evidence else {}
+        path = edit(f"word/{i}",f"#{i+1} · "+(NAMES.get(int(w,16)) or "Unknown"),w,**metadata)
+        if i in choices:
+            car["componentChoices"].append({"path": path, **choices[i]})
+        if evidence:
+            car["liveryReferences"].append({"path": path, **evidence})
     edit("append","Append component words (space separated)","")
     for label,offset,size in [("Specification",16,4),("Record number",24,2),
                               *((f"Tag {tag} at byte {off}",off,n) for tag,off,n,_ in g.record_tlvs(raw) if n),

@@ -21,3 +21,11 @@ The six Racing groups have 40 unique events. The 13 medal challenges are separat
 ## Reference logic
 
 - [race_results.py](../../../app/race_results.py)
+
+## Editor update · 21 December 2026
+
+All 41 saved course qualifiers now have reproducible course aliases, including the 13 previously obscured by review notes. Jump to course selects the individual record and its five counters. The six venue totals describe 40 races. Never infer a venue or an extra event from the difference.
+
+## Additional references
+
+- [course-aliases.tsv](course-aliases.tsv)

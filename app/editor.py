@@ -61,10 +61,10 @@ import gang_fields
 import character_fields
 import garage_fields
 import wardrobe_fields
-import challenge_counters
-import challenge_scores
 import robbery_fields
 import progress_fields
+import challenge_counters
+import challenge_scores
 import variant_fields
 import gym_fields
 import item_photos
@@ -81,12 +81,13 @@ import animal_stat_creation
 import bottle_records
 import driving_records  # noqa: E402
 import consumption_records
-import shop_records
-import money_history
 import mission_totals
 import last_mission
 import cheat_extras
 import additional_stats
+import favorite_records
+import shop_records
+import money_history
 import travel_history
 import region_visits
 import range_counters
@@ -94,7 +95,6 @@ import studied_fields
 import stunt_examples
 import combat_history
 import wanted_history
-import favorite_records
 import weapon_records  # noqa: E402
 import weapon_discovery
 import menu_counts  # noqa: E402
@@ -1890,7 +1890,10 @@ class SaveEditor:
                 summary += " in this inferred group"
         elif domain == "equipment" and not raw:
             acquired = sum(r["values"][0]["value"] == "Yes" for r in rows)
+            unknown = sum(r["values"][0]["value"] == "Unknown" for r in rows)
             summary = f"Acquired · {acquired} of {len(rows)}"
+            if unknown:
+                summary += f" · {unknown} unknown"
         elif domain == "activities" and subnav == "racing-challenges" and not raw:
             counts = category_views.race_medal_counts(rows)
             menu = [progress_fields.reward_row(self._save, mode, counts.get(mode))
@@ -1956,6 +1959,7 @@ class SaveEditor:
                     f"{row.get('path') or ''} {row['label']} "
                     f"{row.get('description') or ''} {row.get('valueLabel') or ''} {row.get('sectionName','')} "
                     f"{row.get('favoriteName') or ''} "
+                    f"{row.get('courseCode','')} {row.get('courseAlias','')} "
                     f"{self._activity_search_labels(row) if domain=='activities' and subnav in ('sports','games','top-fun-drones') else ''} "
                     f"{' '.join(x['label'] for x in row.get('detailRows', []))} "
                     f"{row.get('value') if 'value' in row else ''}"
@@ -1987,6 +1991,8 @@ class SaveEditor:
         total = len(rows)
         offset = max(0, offset)
         studied_counters = studied_fields.rows(self, domain, subnav, choice) if not raw else []
+        consumption_history = (consumption_records.history_rows(self)
+                               if not raw and (domain, subnav) == ("stats", "consumption") else [])
         weapon_cosmetics = weapon_records.cosmetic_rows(self) if (domain, subnav) == ("weapons", "guns") and not raw else []
         weapon_extras = []
         if not raw and (domain, subnav) in weapon_records.EXTRA_ROUTES:
@@ -2019,6 +2025,7 @@ class SaveEditor:
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
+            **({"consumptionHistory": consumption_history} if consumption_history else {}),
             **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save)}
                if domain == "story-recap" and not raw else {}),
             **({"contactTotals": category_views.contact_totals(self)} if domain == "contacts" and not raw else {}),
@@ -2182,7 +2189,8 @@ class SaveEditor:
                 return challenge_counters.update(self, hash_value, pointer, value, expected, EditorError)
             except challenge_counters.READ_ERRORS as exc:
                 raise EditorError("not_editable", "The saved challenge counters could not be verified.") from exc
-        if mode in ("card", "collection", progress_fields.COLLECTION_TIME_MODE, "challenge", "cheat", "variant_new", "vinyl", "drone_fee", "arcade_access", *progress_fields.RACE_REWARDS):
+        if mode in ("card", "collection", progress_fields.COLLECTION_TIME_MODE, "challenge", "cheat", "variant_new",
+                    "vinyl", "drone_fee", "arcade_access", *progress_fields.RACE_REWARDS):
             try:
                 return progress_fields.update(self, hash_value, pointer, value, expected, mode, EditorError)
             except featurelib.FeatureError as exc:
@@ -2376,22 +2384,24 @@ class SaveEditor:
                     "game_stat":category_views.game_control,"shop_stat":shop_records.control,
                     "money_stat":money_history.control,"travel_stat":travel_history.control,"combat_stat":combat_history.control,
                     "wanted_stat":wanted_history.control,"kit_collected":category_views.kit_collected_control,
-                    range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control,
-                    favorite_records.MODE:favorite_records.control,mission_totals.MODE:mission_totals.control}[mode]
+                    favorite_records.MODE:favorite_records.control,mission_totals.MODE:mission_totals.control,
+                    range_counters.MODE:range_counters.control,studied_fields.MODE:studied_fields.control}[mode]
             field = lookup(self,pointer) if hash_value=="0635cbd9" else None
             saved_value = str(current) if mode in ("money_stat", "travel_stat") else current
             if field and type(field["value"]) is str and (
-                    field.get("unit") == "ms" or field.get("weaponExtra") or field.get("equipmentTime")
-                    or field.get("contactStat") or field.get("drivingStunt") or field.get("animalHistory")
-                    or mode == favorite_records.MODE):
+                    field.get("unit") == "ms" or field.get("weaponExtra") or field.get("consumptionHistory")
+                    or field.get("equipmentTime") or field.get("contactStat") or field.get("drivingStunt")
+                    or field.get("animalHistory") or mode == favorite_records.MODE):
                 saved_value = str(current)
-            if mode=="travel_stat" and type(current) is float:
+            if mode in ("travel_stat", "combat_stat") and type(current) is float:
                 saved_value = travel_history.distance_text(current)
+            elif mode == "combat_stat" and field and field.get("gameType") == "int64":
+                saved_value = str(current)
             if not field or field["value"] != saved_value:
                 raise EditorError("not_editable","This game result cannot be verified.")
             if expected != field["expected"]:
                 raise EditorError("stale_field","The game record changed. Reload before editing.")
-            expected = current if mode=="travel_stat" else field["value"]
+            expected = current if mode in ("travel_stat", "combat_stat") else field["value"]
         if mode=="arcade_script":
             import arcade_fields
             candidates=(arcade_fields.survivor_fields(self._save)+arcade_fields.cabinet_scores(self._save)
@@ -2420,7 +2430,7 @@ class SaveEditor:
             if field["type"] == "integer" and (type(value) not in (str, int) or not re.fullmatch(r"[0-9]{1,19}", str(value))):
                 raise EditorError("bad_value", "Enter a nonnegative whole number.")
             new_value = self._coerce(value, current)
-        elif mode == "travel_stat" and field["type"] == "number":
+        elif mode in ("travel_stat", "combat_stat") and field["type"] == "number":
             new_value = travel_history.distance_value(value, EditorError)
         elif mode in ("game_stat","driving_stat","weapon_stat","consumption_stat","shop_stat","money_stat","travel_stat","combat_stat","wanted_stat","kit_collected",range_counters.MODE,studied_fields.MODE,favorite_records.MODE,mission_totals.MODE):
             if field["type"]=="integer" and (type(value) not in (str,int) or not re.fullmatch(r"[0-9]{1,19}",str(value))):
@@ -2517,7 +2527,7 @@ class SaveEditor:
             replacement = json.dumps(
                 new_value, ensure_ascii=False, separators=(",", ":"), allow_nan=False
             ).encode("utf-8")
-            if mode in ("game_stat","driving_stat","weapon_stat","arcade_script","travel_stat") and type(new_value) is float:
+            if mode in ("game_stat","driving_stat","weapon_stat","arcade_script","travel_stat","combat_stat") and type(new_value) is float:
                 replacement = format(new_value,".6f").encode("ascii")
             updated = featurelib.splice(text, start, end, replacement)
             if (mode in ("weapon_stat","consumption_stat",mission_totals.MODE) or
@@ -2541,7 +2551,7 @@ class SaveEditor:
 
         if mode in ("animal_stat","kit_collected"):
             label = field["label"]
-        elif mode in ("stats_record", mission_totals.MODE, favorite_records.MODE):
+        elif mode in (favorite_records.MODE, mission_totals.MODE, "stats_record"):
             label = field["recordName"] + " · " + field["label"]
         elif mode == range_counters.MODE:
             label = f"{field['recordName']} · {field['label']}"

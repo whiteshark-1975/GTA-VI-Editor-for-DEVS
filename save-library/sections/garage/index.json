@@ -127,6 +127,12 @@
     "generated/named/full/garagevariants__STANDOUTS.json",
     "generated/named/full/mm_gmods154__LOOSE.json",
     "generated/named/full/mm_gmods154__MODS.json",
-    "generated/named/full/mm_gmods154__SLOTS.json"
+    "generated/named/full/mm_gmods154__SLOTS.json",
+    "../app/garage_livery_references.py",
+    "sections/garage/garage-livery-references.json",
+    "sections/garage/garage-options.tsv",
+    "sections/garage/garage-tyre-model-options.json",
+    "sections/garage/livery-rules.tsv",
+    "sections/garage/tyre-evidence.tsv"
   ]
 }

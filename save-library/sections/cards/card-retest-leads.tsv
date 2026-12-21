@@ -1,0 +1,163 @@
+﻿Ordinal	World GUID	Atlas label	Reason	Candidate inventory	Team	Player	Card	Candidate collectible
+0	0x1c94d9b596365b68	Sammy Woodsworth (Standard) · Vice City Flamingos card	Atlas name, team and normalized edition	0x92b95c68	flamingos	woodsworth	Sammy Woodsworth	0x73d11232
+1	0x46a2f8ac347a453f	Jude Flores (Standard) · Vice City Flamingos card	Atlas name, team and normalized edition	0x86fccdfa	flamingos	flores	Jude Flores	0xf0c56036
+7	0x4bb2660fabe2010a		Two sibling editions	0x07e515bd	flamingos	cienfuegos	Angel Cienfuegos (Pink)	0x15dd4bcb
+9	0xafcc145090867dc0	Elias Delgado (Silver) · Vice City Flamingos card	Atlas name, team and normalized edition	0x02405be8	flamingos	delgado	Elias Delgado (Silver)	0xa90e42dc
+13	0x1ac80fbc3d9ca8ef	Harold Toye (Pink) · Vice City Flamingos card	Atlas name, team and normalized edition	0x3a6d15c5	flamingos	toye	Harold Toye (Pink)	0x97a50bc8
+16	0x287f2cbf98d29f07		Two sibling editions	0xd7de76b4	flamingos	cruz	Julian Cruz (Silver)	0x8cffb5bf
+17	0x2a5a806229f22427	Julian Cruz (Gold) · Vice City Flamingos card	Atlas name, team and normalized edition	0x1f3379b9	flamingos	cruz	Julian Cruz (Gold)	0x0d803ab7
+26	0x88e8e186656757c9	Ricardo Zamudio (Standard) · Liberty City Swingers card	Atlas name, team and normalized edition	0x2b0478b0	swingers	zamudio	Ricardo Zamudio	0xf0531458
+28	0xe3ebc6124f9b92a7		Unresolved					
+31	0xd3ecc14de3bb0051		Two sibling editions	0x8b3f214d	swingers	rugama	Mario Rugama (Red)	0x9c327f87
+35	0x415a3fb45c7a0b98		Two sibling editions	0x73a1cfc3	swingers	king	Duke King (Blue)	0xba057c5c
+40	0xff4d5dc41582e626	Blake Balls (Silver) · Liberty City Swingers card	Atlas name, team and normalized edition	0x5c01fda8	swingers	balls	Blake Balls (Silver)	0x763592f8
+42	0x8a5ef97b34e09b57		Unresolved					
+43	0x276510156c1df4b3		Unresolved					
+45	0xf4885d4dc2d929bb	Ichiro Yamada (Bronze) · Liberty City Swingers card	Atlas name, team and normalized edition	0x7e40edf3	swingers	yamada	Ichiro Yamada (Bronze)	0xc12ca6ff
+46	0xb24da42e0b6e37c0	Ichiro Yamada (Silver) · Liberty City Swingers card	Atlas name, team and normalized edition	0xaaeff334	swingers	yamada	Ichiro Yamada (Silver)	0x2703387e
+47	0x915111cc5b1d1d0a	Ichiro Yamada (Gold) · Liberty City Swingers card	Atlas name, team and normalized edition	0x441bb4dc	swingers	yamada	Ichiro Yamada (Gold)	0x2f888f16
+49	0x0c3df45d499fc5f4		Shared scenario type	0x88099f20	corkers	maravilla	Victor Maravilla	0xd4fbc37a
+49	0x0e6c393d7b096e0a	Victor Maravilla (Standard) · Los Santos Corkers card	Atlas name, team and normalized edition	0x88099f20	corkers	maravilla	Victor Maravilla	0xd4fbc37a
+53	0xe5673bb94f756ed7		Unresolved					
+59	0x90f340ea155a822b		Two sibling editions	0x63d7107b	corkers	clemmons	Jonah Clemmons (Blue)	0x59c57d17
+65	0xf67c8e3c6c61b3dd	Franklin Turner (Gold) · Los Santos Corkers card	Atlas name, team and normalized edition	0xf1863692	corkers	turner	Franklin Turner (Gold)	0xb3d1bde1
+69	0xebdcf75487577a40	Anthony Herndon (Bronze) · Los Santos Corkers card	Atlas name, team and normalized edition	0x06bfc6f2	corkers	herndon	Anthony Herndon (Bronze)	0xfa9daf56
+70	0x5cb26d5e92e0b870	Anthony Herndon (Silver) · Los Santos Corkers card	Atlas name, team and normalized edition	0x78830409	corkers	herndon	Anthony Herndon (Silver)	0x31934269
+72	0x9afb6f49b2924113		Shared scenario type	0x7d4a0ad6	narcos	powers	Bryson Powers	0x7020e158
+72	0xddff95f1697f9a65	Bryson Powers (Standard) · Vice City Narcos card	Atlas name, team and normalized edition	0x7d4a0ad6	narcos	powers	Bryson Powers	0x7020e158
+73	0x129af262924b797b	Carl Kasey (Standard) · Vice City Narcos card	Atlas name, team and normalized edition	0xb9e6e094	narcos	kasey	Carl Kasey	0x08fb3d65
+77	0x1a3dfe1882c2eeb6	Christoph Schulz (Standard) · Vice City Narcos card	Atlas name, team and normalized edition	0xed7c3d81	narcos	schulz	Christoph Schulz	0xdb26cc1d
+79	0xdb671070034b209d	Kyle Lewicki (Teal) · Vice City Narcos card	Atlas name, team and normalized edition	0xae1b4ddc	narcos	lewicki	Kyle Lewicki (Teal)	0xd5badc22
+81	0x277a063e8f32125e		Two sibling editions	0x4d05c6d9	narcos	heffer	Beck R. Heffer (Silver)	0x45c614ed
+84	0xc58930bd3eca823d	Otis Adams (Silver) · Vice City Narcos card	Atlas name, team and normalized edition	0x52203263	narcos	adams	Otis Adams (Silver)	0xe7937d92
+98	0xf4d4acb587f80e53	Marquise Bernard (Standard) · Los Santos Panic card	Atlas name, team and normalized edition	0x58818a33	panic	bernard	Marquise Bernard	0xd274f429
+99	0x276cc0262a7538b9	Santiago Lopez (Standard) · Los Santos Panic card	Atlas name, team and normalized edition	0x5967ecc3	panic	lopez	Santiago Lopez	0xff358ccb
+114	0x1c9bf04a569dc3fb	Terrance Ericks (Bronze) · Los Santos Panic card	Atlas name, team and normalized edition	0x808e9d20	panic	ericks	Terrance Ericks (Bronze)	0x46c45c76
+121	0x6eca3cd12693c34b		Unresolved					
+127	0x06fd0f2f50565073		Two sibling editions	0x32f7896b	penetrators	avain	Alexander Avain (Blue)	0xbfdb61e1
+129	0x9bc3ae094bf76d6e	Remy Herbert (Silver) · Liberty City Penetrators card	Atlas name, team and normalized edition	0x0903d073	penetrators	herbert	Remy Herbert (Silver)	0xf2cc2369
+130	0x5daf8c38f05e84c2	Remy Herbert (Navy Blue) · Liberty City Penetrators card	Atlas name, team and normalized edition	0x9975b46e	penetrators	herbert	Remy Herbert (Blue)	0xd042a161
+131	0x5da9ae2948894765	Remy Herbert (Bright Orange) · Liberty City Penetrators card	Atlas name, team and normalized edition	0x3e31c434	penetrators	herbert	Remy Herbert (Orange)	0x69818e68
+136	0x743118c5bedfaf54	Lev Volkov (Silver) · Liberty City Penetrators card	Atlas name, team and normalized edition	0x2e558e5a	penetrators	volkov	Lev Volkov (Silver)	0x30545cfb
+140	0x6ae8110cc67ea2de	Demario Richardson (Gold) · Liberty City Penetrators card	Atlas name, team and normalized edition	0x8c28c2ec	penetrators	richardson	Demario Richardson (Gold)	0x6594783f
+143	0xf9281cbbecfc7cfe		Two sibling editions	0xf3979bfc	penetrators	marcus	Noah Marcus (Gold)	0x79a860b4
+147	0xa1b249b01a72210c	Ali Zeidan (Standard) · Vice City Manatees card	Atlas name, team and normalized edition	0x2eb02a13	manatees	zeidan	Ali Zeidan	0xa88eb28c
+150	0xed806574fd965cd2	Junior Taufua (Silver) · Vice City Manatees card	Two sibling editions	0x2ed124e7	manatees	taufua	Tusi Taufua (Silver)	0x841cceb8
+154	0x06a3b303cd3ed304	John Morgan (Green) · Vice City Manatees card	Atlas name, team and normalized edition	0xf8f56e89	manatees	morgan	John Morgan (Green)	0xa18a53f9
+155	0x6f244d6bef79637e	John Morgan (Dusty Pink) · Vice City Manatees card	Two sibling editions	0xc9b0133c	manatees	morgan	John Morgan (Pink)	0x64ef2d07
+157	0x24ed9e241e8959e6		Two sibling editions	0x515304c0	manatees	ross	Anthony Ross (Green)	0xff938ecf
+160	0x452df0fd0b0a8ef9	Georgie Macklerath (Silver) · Vice City Manatees card	Atlas name, team and normalized edition	0x7994df56	manatees	macklerath	Georgie Macklerath (Silver)	0x36e8d5b3
+169	0x0def2878839393bc	Alvin Orlowski (Standard) · Liberty City Wrath card	Atlas name, team and normalized edition	0x729a71cb	wrath	orlowski	Alvin Orlowski	0x386388c3
+170	0xbaebdeae67751556	Dartanyon Pearson (Standard) · Liberty City Wrath card	Atlas name, team and normalized edition	0xe4913175	wrath	pearson	Dartanyon Pearson	0x2a1f8754
+175	0x5e4ade9a83e838ab		Two sibling editions	0x7fc1ef21	wrath	yee	Christian Yee (Red)	0x9878a8d4
+178	0x9296d136914b4e7c	Anthony Poke II (Deep Red) · Liberty City Wrath card	Two sibling editions	0x63b264b3	wrath	pokeii	Anthony Poke II (Red)	0x32e13752
+191	0x2a87ec3f3c31b97c		Two sibling editions	0x89599be2	wrath	trinh	Thien Trinh (Gold)	0x407d7114
+194	0xab0eb045f56a6310	Lionel Taber (Standard) · Los Santos Pounders card	Atlas name, team and normalized edition	0xd0a1d183	pounders	taber	Lionel Taber	0x049e23a3
+202	0x8d8a2d09e4e46c13		Two sibling editions	0xdd7f8869	pounders	mease	Dravy Mease (Red)	0x305ea4a2
+203	0xb918b5878411b6f4	Dravy Mease (Yellow) · Los Santos Pounders card	Atlas name, team and normalized edition	0x555cd5cd	pounders	mease	Dravy Mease (Yellow)	0x9d8a7381
+204	0xa0f7b424fd677354		Two sibling editions	0xda23b97a	pounders	goldbart	Maximus Goldbart (Silver)	0x14bd4f01
+214	0xf99f6819390ded7f	Randolph Topolski (Silver) · Los Santos Pounders card	Atlas name, team and normalized edition	0x4d6e3aa6	pounders	topolski	Randolph Topolski (Silver)	0x5419be28
+222	0x0f5f24903fb2347d		Unresolved					
+223	0x9d13f3aae1e17419	Lupin Juarez (Standard) · Vice City Club De Fútbol card	Atlas name, team and normalized edition	0x9aeef9fb	clubfutbol	juarez	Lupin Juarez	0x340f43ae
+232	0x7ec70d3fcacc2e45	Ellie Burke (Teal) · Vice City Club De Fútbol card	Atlas name, team and normalized edition	0x9f5c4145	clubfutbol	burke	Ellie Burke (Teal)	0x13947c0a
+234	0xd0e7d36c1d16b0ad		Two sibling editions	0xb2247035	clubfutbol	vasquez	Renata Vasquez (Silver)	0xda632e8f
+242	0xc65510f5d023db13	Emma Croydon (Dusty Pink) · Vice City Club De Fútbol card	Two sibling editions	0xfedde7d3	clubfutbol	croydon	Emma Croydon (Pink)	0xd9558bac
+246	0x09543210e12896d9	Chico Bonez (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0x46186c24	bywrestling	bonez	Chico Bonez	0xcce23291
+247	0x48b0953fd0f1a972	Judas Sterling (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0x46b3cc44	bywrestling	sterling	Judas Sterling	0x4cb81f91
+248	0x874021a54c8cf367	Axel Hughes (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0x6ae549e5	bywrestling	hughes	Axel Hughes	0xc0216890
+249	0x9bcff1b4097ec796	Cherry O'Glade (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0xe9db31f9	bywrestling	oglade	Cherry O' Glade	0x627feb34
+250	0x21e2b34e44ca639e	Katie K (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0xb233299c	bywrestling	katiek	Katie K	0x0ec8cc84
+251	0x4cf607855c669c9b	Chrissy Deangelo (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0x1cbb2946	bywrestling	deangelo	Chrissy Deangelo	0x2fa55a7c
+252	0x1ad8fcd287faaa45	Luke X (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0xc49f48cc	bywrestling	lukex	Luke X	0x050c218c
+253	0x093c8df1e21ec70f	Shovel (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0x249c15db	bywrestling	shovel	Shovel	0x905b2dc8
+254	0xf0edb051c4211a93	Blood Smith (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0xbf864e03	bywrestling	smith	Blood Smith	0x133604f0
+255	0xd2c36bbd2fd433fe	L.Heavy (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0x0e13cd46	bywrestling	heavy	L.Heavy	0x4de89038
+256	0x521ec44af6fdb61c	J.D. Wild (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0xccd34222	bywrestling	wild	J.D. Wild	0x4f1062af
+257	0xcd40b8df7fa61522	Danny McLean (Standard) · Backyard Wrestling card	Atlas name, team and normalized edition	0x19dac670	bywrestling	mclean	Danny McLean	0x341ce88d
+258	0xfadafd08576f1c6a	Kalvyn (Standard) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x61d13e6d	hooker	kalvyn	Kalvyn	0x48941959
+259	0x0ceba9020bcce902		Shared scenario type	0x31148aaa	hooker	chastity	Chastity	0xe1e95d20
+259	0x5b7788d36c067352	Chastity (Standard) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x31148aaa	hooker	chastity	Chastity	0xe1e95d20
+260	0x8667a7958ce836ea	Crystal (Standard) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x47130b69	hooker	crystal	Crystal	0x5300b78e
+260	0xcb0b606d73bb5f3f		Shared scenario type	0x47130b69	hooker	crystal	Crystal	0x5300b78e
+261	0x12acb3488bbd1c06	Diego (Standard) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x407b1422	hooker	diego	Diego	0x2bf4af29
+262	0xb81adee38e52725b	Skyla (Standard) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x759b992e	hooker	skyla	Skyla	0xca690080
+263	0x818fe12f5a586f74	Bambi (Standard) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xd288a1a2	hooker	bambi	Bambi	0x620d0c57
+264	0x25fd17754291a5d4	Boris (Bronze) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xcabb9c7f	hooker	boris	Boris (Bronze)	0xb1a147ee
+265	0x68b7f60a96e4d89f	Boris (Silver) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xc9ece599	hooker	boris	Boris (Silver)	0x5be3221a
+266	0xd5753d41712ed61c	Boris (Gold) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xaf9b613e	hooker	boris	Boris (Gold)	0x2a4de7b5
+267	0xbafc9d999f70e13c	Kalisha (Bronze) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xe4cb0a63	hooker	kalisha	Kalisha (Bronze)	0x232a8d5d
+268	0x714382a5b9e11fc5	Kalisha (Silver) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xcefe5c73	hooker	kalisha	Kalisha (Silver)	0xafa50449
+269	0x50b29b0241a0a88a	Kalisha (Gold) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x3f3ee6fc	hooker	kalisha	Kalisha (Gold)	0x5d52749e
+270	0x1b21cd8ba0183546	Drake (Bronze) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x698340d0	hooker	drake	Drake (Bronze)	0xe5ee1416
+271	0x074c0d84c796b22c	Drake (Silver) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xb29df0e0	hooker	drake	Drake (Silver)	0x2d2fae79
+272	0xce09f14aa8ebf09f	Drake (Gold) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x2d059fbd	hooker	drake	Drake (Gold)	0x74314490
+273	0x8010ac1fb9023088	Beverly (Bronze) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x5b425ba6	hooker	braelynne	Beverly (Bronze)	0x9243f182
+274	0xcdcc0b629bb8b223	Beverly (Silver) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x7183c8b1	hooker	braelynne	Beverly (Silver)	0xf694607c
+275	0x251ef15bc2b38624	Beverly (Gold) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x91fb76be	hooker	braelynne	Beverly (Gold)	0xb071fa32
+276	0x65aa30761918dc8b	Angel (Bronze) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x2e5be598	hooker	angel	Angel (Bronze)	0xddb90a80
+277	0x4676528d49b4fa40	Angel (Silver) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x15b72301	hooker	angel	Angel (Silver)	0x81c6da2c
+278	0xb8bc604856d3bfd8	Angel (Gold) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xbafaa5d3	hooker	angel	Angel (Gold)	0x514a3436
+279	0xe87dcf1f6f49c631	Sapphire (Bronze) · America's Next Top Hooker card	Atlas name, team and normalized edition	0x4b19d735	hooker	sapphire	Sapphire (Bronze)	0x4050b116
+280	0x06ddb0d26c20d5e6	Sapphire (Silver) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xb4f81009	hooker	sapphire	Sapphire (Silver)	0xfd41e095
+281	0x594df39d21f633ce	Sapphire (Gold) · America's Next Top Hooker card	Atlas name, team and normalized edition	0xd346eb10	hooker	sapphire	Sapphire (Gold)	0x192e1dd8
+282	0xfd1b062be47d6102	Amie (Pink) · Nine1Nine card	Two sibling editions	0xfc687176	n1n	amie	Aimie (Pink)	0x137b77d0
+287	0xcf1d96e457493c10	Braelynn (Deep Red) · Nine1Nine card	Two sibling editions	0xd74b0660	n1n	braelynn	Braelynn (Red)	0xc15610e6
+290	0xe43349400bae5f0e	Chrissie (Deep Red) · Nine1Nine card	Two sibling editions	0x65a0fdd0	n1n	chrissie	Chrissie (Red)	0xf9675d91
+298	0x67e810acbf626a9a	Georgia (Purple) · Nine1Nine card	Atlas name, team and normalized edition	0x95743cc6	n1n	georgia	Georgia (Purple)	0x8a0d4170
+301	0x8444379315d31088		Two sibling editions	0xe8cf3a5e	n1n	jesenia	Jesenia (Silver)	0xddb0cb10
+302	0x99e9e6812653666e	Jesenia (Gold) · Nine1Nine card	Atlas name, team and normalized edition	0x004f662a	n1n	jesenia	Jesenia (Gold)	0x41af7863
+304	0xd1b6121c2571c91c	Clarissa (Silver) · Nine1Nine card	Atlas name, team and normalized edition	0x93a5dec7	n1n	clarissa	Clarissa (Silver)	0x7329b6ad
+311	0x605e0bd74f35aadb	Serena (Gold) · Nine1Nine card	Atlas name, team and normalized edition	0xbbe76628	n1n	serena	Serena (Gold)	0x0da43565
+315	0x4089821bc4655835	Julia (Bronze) · Nine1Nine card	Atlas name, team and normalized edition	0xc59ebb1c	n1n	julia	Julia (Bronze)	0x8c307541
+327	0x134b2c8510fedb12	Brianna Blue (Deep Red) · Jack of Hearts card	Two sibling editions	0x3ebdedf4	joh	blue	Brianna Blue (Red)	0x4d01e51d
+337	0x5c23d3f877882c6e	Zaria RI RI Luckett (Silver) · Jack of Hearts card	Atlas name, team and normalized edition	0xa5f95e1f	joh	luckett	Zaria “RI RI” Luckett (Silver)	0x6a66b4b9
+341	0xd2c8e7da35c2b2cb		Two sibling editions	0x91cc9c06	joh	monalisa	MonaLi$a (Gold)	0x55600f1e
+349	0x5e6c874aa676592d		Two sibling editions	0x773df4d1	joh	pace	Pricilla Pace (Silver)	0x1510a096
+354	0xb54c933f20eb9bbc	Vicki (Standard) · Delights card	Shared scenario type	0xa8c93e54	delights	fvicki	Vicki	0x20440a6a
+354	0x79748ca772511997	Vicki (Standard) · Delights card	Atlas name, team and normalized edition	0xa8c93e54	delights	fvicki	Vicki	0x20440a6a
+355	0xe38f6a7d45d68c58	Nicole (Standard) · Delights card	Atlas name, team and normalized edition	0xbfe4bc01	delights	fnicole	Nicole	0x24d59d1c
+356	0xe55c4d49804badd2	Harley (Standard) · Delights card	Atlas name, team and normalized edition	0x887ffef8	delights	fharley	Harley	0xbb862ca0
+357	0x9444f51ef8ee1e75	Thelma (Standard) · Delights card	Atlas name, team and normalized edition	0x56239d87	delights	fthelma	Thelma	0x94169672
+358	0xae245e3d78841a3d	Amber (Standard) · Delights card	Atlas name, team and normalized edition	0x38845506	delights	famber	Amber	0x5eab2610
+359	0xb8965314b432c31b	Kandi (Standard) · Delights card	Atlas name, team and normalized edition	0x0bb1a300	delights	fkandi	Kandi	0xb60960ed
+360	0x1fec9a63e5464fa4	Crystal (Standard) · Delights card	Atlas name, team and normalized edition	0xe1750eda	delights	fcrystal	Crystal	0x721099cd
+361	0xa22ae5744eae1650	Tracy (Standard) · Delights card	Atlas name, team and normalized edition	0xb1546ae4	delights	ftracy	Tracy	0x22364108
+362	0x27faa6b459d046af	Nevaeh (Standard) · Delights card	Atlas name, team and normalized edition	0x5f1cb75a	delights	fnevaeh	Nevaeh	0x4e613e05
+363	0x9882b03874104d97	Perla (Standard) · Delights card	Atlas name, team and normalized edition	0x1e0bb066	delights	fperla	Perla	0x352aec78
+364	0x5ead643e507c4510	Cleo (Standard) · Delights card	Atlas name, team and normalized edition	0xf4752c8b	delights	fcleo	Cleo	0x800d7c8a
+365	0x359a63667c3fb360	Daisy (Standard) · Delights card	Atlas name, team and normalized edition	0x50d26808	delights	fdaisy	Daisy	0x4c36ff68
+366	0x965dc7738561ab72	Lucky (Standard) · Delights card	Atlas name, team and normalized edition	0x5ef96b24	delights	mlucky	Lucky	0x3ff90023
+367	0x7ba8c1cfbd90a48a	Cyrus (Standard) · Delights card	Atlas name, team and normalized edition	0x89a93886	delights	mcyrus	Cyrus	0xc95e17b4
+368	0x86f688c6fbb1b78d	Jason (Standard) · Delights card	Atlas name, team and normalized edition	0x0e0afdbc	delights	mjason	Jason	0x1ef84be7
+369	0xef174031d2a67656	Mario (Standard) · Delights card	Atlas name, team and normalized edition	0x7da1611b	delights	mmario	Mario	0xa8f8a6b2
+371	0x7c8a8a8b71542dd7	Chip (Standard) · Delights card	Atlas name, team and normalized edition	0xd91c0b2b	delights	mchip	Chip	0xbadd9b00
+381	0x15383d2d99965638	Illuminaughty (Purple) · The Legends of Ratface card	Atlas name, team and normalized edition	0x2ef563bc	ratface	illuminaughty	Illuminaughty (Purple)	0x15b41cd5
+382	0x6f5b1c7d2526b451	Illuminaughty (Maroon) · The Legends of Ratface card	Atlas name, team and normalized edition	0x1c0dba86	ratface	illuminaughty	Illuminaughty (Maroon)	0xc573f8fd
+385	0xb91085ec456c02c5		Two sibling editions	0x91bd8f82	ratface	krueks	Captain Kreuks (Maroon)	0xaaf44d24
+387	0x999d9c68d9d0bdde	Swallow (Purple) · The Legends of Ratface card	Atlas name, team and normalized edition	0x9ebe8542	ratface	swallow	Swallow (Purple)	0xb3760039
+396	0x594ccf7def46cbbc	Wokester (Purple) · The Legends of Ratface card	Atlas name, team and normalized edition	0xfef89dda	ratface	wokester	Wokester (Purple)	0x46a57460
+397	0xe95d3b69d3d02828		Two sibling editions	0x0eb577a1	ratface	wokester	Wokester (Maroon)	0xb6e7969f
+398	0xe0852ed37d58b564	Wokester (Blue) · The Legends of Ratface card	Atlas name, team and normalized edition	0x8f37d463	ratface	wokester	Wokester (Blue)	0x5c5ff1a6
+401	0xa8dddb76c2e1b95f	Death of Swallow (Blue) · The Legends of Ratface card	Atlas name, team and normalized edition	0x238528f0	ratface	deathswallow	Death of Swallow (Blue)	0x6e1772d4
+406	0x34b2441cecb3bef2	Silver Age Betrayal (Maroon) · The Legends of Ratface card	Atlas name, team and normalized edition	0x8a96cd39	ratface	betrayal	Silver Age Betrayal (Maroon)	0x8e68a5d2
+411	0x5c681a94d1135fa6	Right Wing (Red) · Right Wing: America's Hero card	Atlas name, team and normalized edition	0x34ab35e4	amhero	rightwing	Right Wing (Red)	0x9da2089c
+411	0x7d39776ade3ebdfa		Shared scenario type	0x34ab35e4	amhero	rightwing	Right Wing (Red)	0x9da2089c
+419	0x90ea557a9baaf79f	Great Uncle Sam (Blue) · Right Wing: America's Hero card	Atlas name, team and normalized edition	0x097646b9	amhero	unclesam	Great Uncle Sam (Blue)	0x32f3cd36
+421	0x6a04a6921e681519	The Educated Woman (White) · Right Wing: America's Hero card	Atlas name, team and normalized edition	0x4f9d7c7a	amhero	educatedwoman	The Educated Woman (White)	0x71eaf1c2
+422	0x66696c59c941fa9c	The Educated Woman (Blue) · Right Wing: America's Hero card	Atlas name, team and normalized edition	0xcfd49d2a	amhero	educatedwoman	The Educated Woman (Blue)	0x43b480e2
+427	0xb93b9bc9f0268739	President Quinn (White) · Right Wing: America's Hero card	Atlas name, team and normalized edition	0x8e20947f	amhero	quinn	President Quinn (White)	0xcca8c342
+429	0xeed21569e29de74e		Two sibling editions	0x89eac83e	amhero	immigrintasma	Immigrantasma (Red)	0x1f9efe8f
+442	0xcaef8fd39b72230f	Red White & Boom (White) · Right Wing: America's Hero card	Two sibling editions	0xcb0631aa	amhero	samandblunt	Great Uncle Sam & President Blunt (White)	0xcd135d16
+448	0x16b094b537e1b73b	General Surgeon (Pink) · Ed Comics Universe card	Atlas name, team and normalized edition	0xdc2dcd96	eduni	surgeon	General Surgeon (Pink)	0xe33a6d7a
+449	0xae13caafe8daf1e6	General Surgeon (Orange) · Ed Comics Universe card	Atlas name, team and normalized edition	0x5ba22fad	eduni	surgeon	General Surgeon (Orange)	0xf96fde74
+451	0x3330d83fdca62da3		Unresolved					
+452	0x6d16e7923e4bebab		Unresolved					
+453	0x6a240e4813c96e79	Side Effect (Light Blue) · Ed Comics Universe card	Two sibling editions	0x577d19cf	eduni	effects	Side Effect (Blue)	0x06c445b2
+456	0xacbaece18a7c62d3		Two sibling editions	0xf33d98b8	eduni	vaccerine	Vaccerine (Blue)	0xe8031239
+460	0x0e0fa979e14d07d1	Dr. Placebo (Pink) · Ed Comics Universe card	Atlas name, team and normalized edition	0x82cb8b85	eduni	placebo	Dr. Placebo (Pink)	0x455a340e
+468	0x25bb741f6934c91c		Shared scenario type	0x424a74f9	eduni	clownman	Funny Bones (Blue)	0x6ba59690
+470	0x18d8b66df004de1d	Funny Bones (Orange) · Ed Comics Universe card	Atlas name, team and normalized edition	0x84243039	eduni	clownman	Funny Bones (Orange)	0xdd6228aa
+471	0xe373665fcaba92b9		Two sibling editions	0x99165a10	eduni	feminemesis	Femi-Nemesis (Bronze)	0xef22a845
+474	0x62c26c5014f23c06		Unresolved					
+475	0xbfc8ec0d32e2428a		Unresolved					
+477	0x20a8a81e2d632323	Rightwing (Bronze) · Ed Comics Universe card	Atlas name, team and normalized edition	0xe98e7441	eduni	rightwing	Right Wing (Bronze)	0xe2e8ad2e

@@ -6,6 +6,14 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+### Preview 10 · [Illustrated tour](docs/tour.md)
+
+- Compare garage parts by model and slot, inspect decals and restore pending removals. Fit remains experimental.
+- Match compatible gun finishes and adjust individual parts. Compare garment styles and search NPC pieces by model.
+- Select any of 41 individual races and edit five course counters independently of the venue totals.
+- Inspect combat deaths by cause and distinguish taxi purchases from passenger trips. Consumption edits preserve explicit totals and exact 64-bit values.
+- Refresh the pairing tables and document the engine and research revisions in [compatibility.json](compatibility.json).
+
 ### Cards and hash library
 
 - Added [312 matched card GUIDs](save-library/generated/card-guid-pairings.tsv) through Run 22, including a separate Gold Badge test. The export identifies the 15 matches that rely on route order.

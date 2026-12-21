@@ -49,6 +49,7 @@
     "generated/named/full/collectibles2__WATCH_BRANDS.json",
     "generated/named/full/collectibles2__WRITABLE.json",
     "generated/named/full/collectibles2__WYMAN_SHELLS.json",
-    "generated/named/full/collectibles2__WYMAN_SHELLS_ALL.json"
+    "generated/named/full/collectibles2__WYMAN_SHELLS_ALL.json",
+    "sections/collectibles/bottles-fields.tsv"
   ]
 }

@@ -152,3 +152,14 @@ Keep unlock records separate from equipped clothing.
 - [tattoos__LOOK_RECORDS.json](../../generated/named/full/tattoos__LOOK_RECORDS.json)
 - [tattoos__WHO.json](../../generated/named/full/tattoos__WHO.json)
 - [wearstates__GAME.json](../../generated/named/full/wearstates__GAME.json)
+
+## Editor update · 21 December 2026
+
+Compare styles groups named garments within the same character, category and slot. The 4,798 display labels match the existing full names exactly or up to the technical suffix. Each tick still edits one item. NPC pieces can also be found by model. The 54 compiled references match item, pack, gender and drawable. Fitting a piece to an outfit uses the existing outfit operation. Check clipping and persistence on console.
+
+## Additional references
+
+- [clothing-display-names.json](clothing-display-names.json)
+- [kit-drawable-evidence.tsv](kit-drawable-evidence.tsv)
+- [npc-drawables.tsv](npc-drawables.tsv)
+- [wardrobe-npc-references.json](wardrobe-npc-references.json)

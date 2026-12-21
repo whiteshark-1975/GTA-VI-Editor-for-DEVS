@@ -138,3 +138,15 @@ A vehicle discovery or hideout pickup alone cannot establish garage ownership. I
 - [mm_gmods154__LOOSE.json](../../generated/named/full/mm_gmods154__LOOSE.json)
 - [mm_gmods154__MODS.json](../../generated/named/full/mm_gmods154__MODS.json)
 - [mm_gmods154__SLOTS.json](../../generated/named/full/mm_gmods154__SLOTS.json)
+
+## Editor update · 21 December 2026
+
+The parts picker uses 505 model and slot groups across 169 models. It appears when exactly one saved word matches that slot and has named alternatives. An option replaces that word through the existing ordered component edit. Names and slots come from garage-options.tsv and remain experimental. The 2,924 decal references link by model, part and slot. Remove part clears the component, including its decal. Re-read the ordered list after removal because later positions shift. Tested the Carbonizzare sun strip and caliper sticker together on an exported copy. Console fit remains unverified.
+
+## Additional references
+
+- [garage-livery-references.json](garage-livery-references.json)
+- [garage-options.tsv](garage-options.tsv)
+- [garage-tyre-model-options.json](garage-tyre-model-options.json)
+- [livery-rules.tsv](livery-rules.tsv)
+- [tyre-evidence.tsv](tyre-evidence.tsv)

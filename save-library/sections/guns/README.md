@@ -86,3 +86,15 @@ Read menu.tsv for the Progress list. Variant rows include the parent and slot. T
 - [weapontypes__KITS.json](../../generated/named/full/weapontypes__KITS.json)
 - [weapontypes__TYPES.json](../../generated/named/full/weapontypes__TYPES.json)
 - [weapontypes__WEAPONS.json](../../generated/named/full/weapontypes__WEAPONS.json)
+
+## Editor update · 21 December 2026
+
+The build reference links visual designs to weapon specifications. Match a finish across parts stages the chosen common finish using each channel’s own recipe IDs. Only listed compatible parts change. Variant and wrap grants stay separate. Polished Gold on two pistol channels passed export, reopen and Undo.
+
+## Additional references
+
+- [build-coverage.tsv](build-coverage.tsv)
+- [build-parts.tsv](build-parts.tsv)
+- [gun-build-reference.json](gun-build-reference.json)
+- [open.tsv](open.tsv)
+- [weapon-builds.tsv](weapon-builds.tsv)

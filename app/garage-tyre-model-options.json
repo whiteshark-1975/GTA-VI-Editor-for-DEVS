@@ -1,0 +1,785 @@
+{
+  "models": {
+    "00e83c17": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 3 · local factory build"
+      }
+    },
+    "015e402d": {
+      "tyre": {
+        "33bc8b03": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "02e19879": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +8 · local factory build"
+      }
+    },
+    "0535315e": {
+      "tyre": {
+        "33bc8b03": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "067bc037": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 2, 5, 7, 9, 10 +1 · local factory build"
+      }
+    },
+    "08852855": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +22 · local factory build, saved donor"
+      }
+    },
+    "08a1e122": {
+      "tyre": {
+        "b2144570": "Research · factory configurations 0, 1, 2, 3 · local factory build"
+      }
+    },
+    "0a90ed5c": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +14 · local factory build"
+      }
+    },
+    "1004eda4": {
+      "tyre": {
+        "4046e992": "Research · factory configurations 4 · local factory build"
+      }
+    },
+    "11598105": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "12516aec": {
+      "tyre": {
+        "18c4f848": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "1677cbb9": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +9 · local factory build"
+      }
+    },
+    "16c43d15": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 3, 5, 6, 8 +4 · local factory build"
+      }
+    },
+    "17b17bf8": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 1, 10, 11, 14, 15 +5 · local factory build"
+      }
+    },
+    "185e2ff3": {
+      "tyre": {
+        "a70104d4": "Research · factory configurations 0, 4, 5, 6, 8 +1 · local factory build"
+      }
+    },
+    "194c4397": {
+      "tyre": {
+        "a70104d4": "Research · factory configurations 0, 3, 5, 6, 7 +10 · local factory build"
+      }
+    },
+    "1aba13b5": {
+      "tyre": {
+        "e75ef7af": "Research · factory configurations 0, 1, 3 · local factory build"
+      }
+    },
+    "20898aff": {
+      "tyre": {
+        "13aa41ed": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "2189d250": {
+      "tyre": {
+        "14d06071": "Research · factory configurations 0, 1, 3, 4, 5 · local factory build"
+      }
+    },
+    "21eee87d": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 3, 4, 5 +16 · local factory build"
+      }
+    },
+    "23ca25f2": {
+      "tyre": {
+        "2ef6707a": "Research · factory configurations 0, 2, 7 · local factory build"
+      }
+    },
+    "28b67aca": {
+      "tyre": {
+        "33ab00cf": "Research · factory configurations 0, 1, 3, 4, 13 +2 · saved donor",
+        "a70104d4": "Research · factory configurations 6, 8, 9, 10, 11 +1 · local factory build"
+      }
+    },
+    "28eab80f": {
+      "tyre": {
+        "93184c07": "Research · factory configurations 2 · local factory build"
+      }
+    },
+    "2954a08a": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +6 · local factory build"
+      }
+    },
+    "2a083060": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +4 · local factory build"
+      }
+    },
+    "2a72beab": {
+      "tyre": {
+        "56544852": "Research · factory configurations 1, 2, 3, 4, 5 +4 · local factory build"
+      }
+    },
+    "32b91ae8": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +2 · local factory build"
+      }
+    },
+    "32f45821": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +3 · local factory build"
+      }
+    },
+    "34cfa6fa": {
+      "tyre": {
+        "8f161808": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "34dd8aa1": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +9 · local factory build"
+      }
+    },
+    "35ed670b": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +44 · local factory build"
+      }
+    },
+    "36848602": {
+      "tyre": {
+        "56544852": "Research · factory configurations 5, 6, 7 · local factory build"
+      }
+    },
+    "36e13b7a": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "375e35b9": {
+      "tyre": {
+        "18c4f848": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "39da2754": {
+      "tyre": {
+        "8d7c31b0": "Research · factory configurations 8, 9, 10, 11 · local factory build"
+      }
+    },
+    "39dd8bb8": {
+      "tyre": {
+        "56544852": "Research · factory configurations 1, 2, 3, 4, 5 +18 · local factory build"
+      }
+    },
+    "3a196cea": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +7 · local factory build"
+      }
+    },
+    "3a23b2a1": {
+      "tyre": {
+        "18c4f848": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "3adb9758": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 2, 3 · local factory build"
+      }
+    },
+    "3cc7f596": {
+      "tyre": {
+        "14d06071": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "3d8bfbdc": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "3e3d1f59": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 0, 3, 4, 5, 6 +4 · saved donor"
+      }
+    },
+    "3fc5d440": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 2, 4, 5, 7 +12 · local factory build"
+      }
+    },
+    "4339cd69": {
+      "tyre": {
+        "b3445731": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "45990315": {
+      "tyre": {
+        "33ab00cf": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "45d56ada": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +1 · local factory build"
+      }
+    },
+    "47bbcf2e": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 7 · local factory build"
+      }
+    },
+    "4c3fff49": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 2 · local factory build"
+      }
+    },
+    "4c80eb0e": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "4dc079d7": {
+      "tyre": {
+        "93184c07": "Research · factory configurations 5, 6 · saved donor"
+      }
+    },
+    "4e393796": {
+      "tyre": {
+        "a70104d4": "Research · factory configurations 5 · local factory build"
+      }
+    },
+    "4ec25b53": {
+      "tyre": {
+        "b3445731": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "5255a737": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 4, 5, 6, 7 +2 · local factory build"
+      }
+    },
+    "56cdee7d": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "56d42971": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 3, 4, 5 +6 · saved donor"
+      }
+    },
+    "58e49664": {
+      "tyre": {
+        "b2144570": "Research · factory configurations 0, 1, 2, 3, 4 +15 · local factory build"
+      }
+    },
+    "5a82f9ae": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 · local factory build"
+      }
+    },
+    "5d0aac8f": {
+      "tyre": {
+        "b2144570": "Research · factory configurations 0, 1, 2, 3, 4 +9 · local factory build"
+      }
+    },
+    "5dbbf4ba": {
+      "tyre": {
+        "18c4f848": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "5f1cde43": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "63171d46": {
+      "tyre": {
+        "56544852": "Research · factory configurations 2, 3, 6, 7, 8 +4 · local factory build, saved donor"
+      }
+    },
+    "65770e12": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 1, 2 · local factory build"
+      }
+    },
+    "734c5e50": {
+      "tyre": {
+        "8f161808": "Research · factory configurations 0, 11 · local factory build"
+      }
+    },
+    "744ca80d": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "77f52591": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "7836ce2f": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +8 · local factory build"
+      }
+    },
+    "78529595": {
+      "rear": {
+        "79ca7716": "Research · factory configurations 10, 11 · saved donor"
+      }
+    },
+    "7a61b330": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +9 · local factory build"
+      }
+    },
+    "7b8ab45f": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 0, 1, 2, 3, 4 +12 · local factory build"
+      }
+    },
+    "7e84a23f": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "809683a6": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "812a4f6f": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "831a21d5": {
+      "tyre": {
+        "e03cd06b": "Research · factory configurations 10 · local factory build"
+      }
+    },
+    "843b73de": {
+      "tyre": {
+        "18c4f848": "Research · factory configurations 0, 1, 2, 3, 4 +6 · local factory build"
+      }
+    },
+    "84718d34": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 · local factory build"
+      }
+    },
+    "875550ce": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "8a6354b8": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +3 · local factory build"
+      }
+    },
+    "8a7c7ac3": {
+      "tyre": {
+        "d2d6d515": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "8ba251f2": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 3 · local factory build"
+      }
+    },
+    "8cf5cae1": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 10 · saved donor"
+      }
+    },
+    "8e08ec82": {
+      "tyre": {
+        "14d06071": "Research · factory configurations 0, 3, 4 · local factory build"
+      }
+    },
+    "8ef5e388": {
+      "tyre": {
+        "56544852": "Research · factory configurations 2 · local factory build"
+      }
+    },
+    "91ca96ee": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 2, 3, 5, 6, 9 · local factory build"
+      }
+    },
+    "9628879c": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +2 · local factory build"
+      }
+    },
+    "9a5b1dcc": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +9 · local factory build"
+      }
+    },
+    "9c46d824": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3 · local factory build"
+      }
+    },
+    "a42fc3a5": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "a4a4e453": {
+      "tyre": {
+        "33ab00cf": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "a4d99b7d": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "a5be6c3c": {
+      "tyre": {
+        "a70104d4": "Research · factory configurations 0, 2, 3, 4, 5 · local factory build"
+      }
+    },
+    "a774b5a6": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 5, 6 +17 · local factory build"
+      }
+    },
+    "a7ede74d": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +19 · saved donor"
+      }
+    },
+    "a85f3a53": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "a91f52d1": {
+      "tyre": {
+        "33bc8b03": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "ae2cc02a": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3 · local factory build, saved donor"
+      }
+    },
+    "b12314e0": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +8 · local factory build"
+      }
+    },
+    "b39b0ae6": {
+      "tyre": {
+        "cb364a52": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "b5d306a4": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 11 · local factory build"
+      }
+    },
+    "b802dd46": {
+      "tyre": {
+        "33ab00cf": "Research · factory configurations 5, 8, 10, 14, 15 +5 · local factory build"
+      }
+    },
+    "b822a1aa": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +3 · local factory build"
+      }
+    },
+    "b98738f8": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +12 · local factory build"
+      }
+    },
+    "b9c8d333": {
+      "rear": {
+        "592c0f9a": "Research · factory configurations 0, 1, 2 · local factory build"
+      },
+      "tyre": {
+        "6d37131e": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "ba5334ac": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 3, 5, 6, 8, 9 +1 · saved donor"
+      }
+    },
+    "bb6b404f": {
+      "tyre": {
+        "56544852": "Research · factory configurations 1, 2, 3, 4, 5 +13 · local factory build"
+      }
+    },
+    "be819c63": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 3, 4 +2 · local factory build"
+      }
+    },
+    "c05db7e1": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "c1e908d2": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 4, 5, 7, 9, 11 +5 · local factory build, saved donor"
+      }
+    },
+    "c29f8f4e": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 1, 11 · saved donor"
+      }
+    },
+    "c4a0e84a": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "c69dd688": {
+      "tyre": {
+        "56544852": "Research · factory configurations 1 · local factory build"
+      }
+    },
+    "caeaccef": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "cc891feb": {
+      "tyre": {
+        "8d7c31b0": "Research · factory configurations 4 · local factory build"
+      }
+    },
+    "cc8a305c": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +13 · saved donor"
+      }
+    },
+    "cd935ef9": {
+      "tyre": {
+        "b2144570": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "ce0b9f22": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +4 · local factory build"
+      }
+    },
+    "cfb3870c": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +18 · local factory build"
+      }
+    },
+    "d09e6bcd": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "d0cac6ca": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "d2389392": {
+      "tyre": {
+        "33ab00cf": "Research · factory configurations 1, 7, 10 · local factory build"
+      }
+    },
+    "d3d366b1": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 · local factory build"
+      }
+    },
+    "d7278283": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 2, 3, 4, 5 +8 · local factory build"
+      }
+    },
+    "d757d97d": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 0, 3, 4, 10 · saved donor"
+      }
+    },
+    "d77e5276": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +5 · local factory build"
+      }
+    },
+    "d7c7b446": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2 · local factory build"
+      }
+    },
+    "d80f4a44": {
+      "tyre": {
+        "33ab00cf": "Research · factory configurations 2, 3, 4, 5, 6 +5 · local factory build"
+      }
+    },
+    "d9484c05": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "ddc0337e": {
+      "tyre": {
+        "a70104d4": "Research · factory configurations 2, 4, 5, 8 · saved donor"
+      }
+    },
+    "e1b7c320": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 3, 4, 9, 10 +11 · saved donor"
+      }
+    },
+    "e1ffe934": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "e2234987": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 2, 3, 4, 5 +1 · local factory build"
+      }
+    },
+    "e43c11e5": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 4 · local factory build"
+      }
+    },
+    "e5b3aca1": {
+      "tyre": {
+        "8f161808": "Research · factory configurations 0, 2, 3 · local factory build"
+      }
+    },
+    "e8ee6ce3": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +1 · saved donor"
+      }
+    },
+    "ea6a047f": {
+      "tyre": {
+        "56544852": "Research · factory configurations 3, 4, 10 · local factory build"
+      }
+    },
+    "ea794ba2": {
+      "tyre": {
+        "33ab00cf": "Research · factory configurations 4 · local factory build"
+      }
+    },
+    "ebc24df2": {
+      "tyre": {
+        "cb364a52": "Research · factory configurations 0, 1, 2, 3, 4 +3 · local factory build"
+      }
+    },
+    "ed7eada4": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 7, 10, 13 · local factory build"
+      }
+    },
+    "edb3aebd": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 2, 6 · saved donor"
+      }
+    },
+    "edd516c6": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 6 +9 · local factory build"
+      }
+    },
+    "f26ceff9": {
+      "tyre": {
+        "e00aa295": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "f38c4245": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 3, 4, 8 +1 · local factory build"
+      }
+    },
+    "f3a5f200": {
+      "tyre": {
+        "a70104d4": "Research · factory configurations 1, 4, 12, 14, 15 +5 · saved donor"
+      }
+    },
+    "f4ad296a": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0 · local factory build"
+      }
+    },
+    "f4e1aa15": {
+      "tyre": {
+        "35864086": "Research · factory configurations 0, 2, 3, 4 · local factory build"
+      }
+    },
+    "f55d2f7a": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 2, 3, 4, 5 +7 · local factory build, saved donor"
+      }
+    },
+    "f57463bb": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1 · local factory build"
+      }
+    },
+    "f8d48e7a": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 1, 2, 5, 6 +1 · local factory build"
+      }
+    },
+    "fa9d4065": {
+      "tyre": {
+        "a70104d4": "Research · factory configurations 5 · local factory build"
+      }
+    },
+    "fc878c91": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 5 · local factory build"
+      }
+    },
+    "fcfcb68b": {
+      "tyre": {
+        "cb364a52": "Research · factory configurations 0, 1, 2, 3, 4 · local factory build"
+      }
+    },
+    "fd128dfd": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 3, 4, 5 +3 · local factory build"
+      }
+    },
+    "fdaebf27": {
+      "tyre": {
+        "56da48e9": "Research · factory configurations 0, 2, 3, 6, 7 · local factory build"
+      }
+    },
+    "fe6d9e0b": {
+      "tyre": {
+        "18c4f848": "Research · factory configurations 1, 4 · saved donor"
+      }
+    },
+    "fefd644f": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 3, 5, 7 +20 · local factory build"
+      }
+    },
+    "ff2cd77b": {
+      "tyre": {
+        "56544852": "Research · factory configurations 0, 1, 2, 3, 4 +8 · local factory build"
+      }
+    }
+  },
+  "sha256": "de4748dd008497551a7bda527007ed6491aedc95dae4b687d154c73c68066e49",
+  "source": "save-library/sections/garage/garage-options.tsv"
+}

@@ -7,8 +7,8 @@ from collections import Counter
 import activities
 import activities2
 import money
-import challenge_counters
 import challenges
+import challenge_counters
 import collectibles2
 import compendium
 import discovery
@@ -122,6 +122,7 @@ POOL_TABLE_LABELS = {
 
 POOL_COUNTERS = (("Started","gamesstarted"),("Won","gameswon"),("Lost","gameslost"),
                  ("Opponents defeated","opponentsdefeated"))
+
 
 
 SPORT_HISTORY = {
@@ -423,6 +424,7 @@ def memory_control(key, record, label):
             "expected": [str(key), flag], "label": label, "value": flag == 3}
 
 
+
 def vehicle_discovery_target(path):
     """Resolve the two supported actions to the exact compendium key and flag."""
     match = re.fullmatch(r"/discover(-driven)?/([0-9a-f]{8})", path) if isinstance(path, str) else None
@@ -619,6 +621,7 @@ def verified_trial_medals(fields):
 
 def race_records(items, groups, fields):
     """Match immutable race qualifiers even when a save has spare or repeated rows."""
+    from race_course_names import COURSES
     order = {featurelib.hexid(q):i for i,q in enumerate(activities2.RACES,1)}
     multiplicity = Counter(item["id"] for item in items)
     stats = fields.stats
@@ -631,6 +634,10 @@ def race_records(items, groups, fields):
         group = known[0] if len(known)==1 else None
         record = row(label,group or ("Venue unconfirmed" if series else "Unassigned"),None)
         record["editGroup"] = series or record["description"]
+        alias = COURSES.get(ident)
+        if alias and ident in order and money.joaat(alias)==int(ident,16):
+            record["courseCode"] = alias.removeprefix("course_").replace("_"," ").upper()
+            record["courseAlias"] = alias
         record["unverified"] = not (group or series)
         blocked = ident not in order or multiplicity[ident]!=1 or len(known)>1
         repeated = multiplicity[ident] > 1
@@ -1817,12 +1824,10 @@ def _contact_counters(fields, duplicates):
                      sourcePath=field["path"])
         if history:
             field.update(contactHistory=True, hint="Saved history. Changing it does not record a sale or change available offers.")
-        if base == "numcompleted" and qualifier == "fencemissions":
+        if base == "numcompleted" and owner in ("moses", "randy", "tyrone"):
             import mission_totals
-            if featurelib.h(owner) in mission_totals.CONTACTS:
-                if value < 0:
-                    return _contact_fact(label, "Unavailable")
-                field.update(mode=mission_totals.MODE, missionTotal=True, missionGroup="Fence missions")
+            # The same saved fence mission control is already offered in Story Recap.
+            field.update(mode=mission_totals.MODE, missionTotal=True, missionGroup="Fence missions")
         return field
 
     def jobs(owner, label):
@@ -1929,8 +1934,8 @@ def records(editor, domain, tab, choice):
         except featurelib.FeatureError:
             rewards=[]
         credit = dict(rewards=rewards,records=report["done"], counter=report["checklist"]["value"],
-                      target=report["checklist"]["of"], percent=report["percent"])
-        credit["counters"] = challenge_counters.controls(editor._save, tab)
+                      target=report["checklist"]["of"], percent=report["percent"],
+                      counters=challenge_counters.controls(editor._save, tab))
         for group in report["categories"]:
             if group["key"] != tab:
                 continue

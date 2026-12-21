@@ -12,6 +12,9 @@
     "../app/card_world.py",
     "engine/carddata.py",
     "generated/named/full/carddata__CARDS.json",
-    "generated/named/full/carddata__TEAM_NAMES.json"
+    "generated/named/full/carddata__TEAM_NAMES.json",
+    "sections/cards/card-family-definitions-without-exported-point.tsv",
+    "sections/cards/card-family-world-points.tsv",
+    "sections/cards/card-retest-leads.tsv"
   ]
 }

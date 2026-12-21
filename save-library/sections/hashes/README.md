@@ -43,3 +43,11 @@ Search both TSV parts below. Use ID and namespace together. Preserve leading zer
 - [meanings__QUALIFIER.json](../../generated/named/full/meanings__QUALIFIER.json)
 - [textlabels__SUFFIX_TEXT.json](../../generated/named/full/textlabels__SUFFIX_TEXT.json)
 - [textlabels__TEXT.json](../../generated/named/full/textlabels__TEXT.json)
+
+## Editor update · 21 December 2026
+
+Skiller supplied Hashmap.txt@2893f9f6acd4. All 577,542 incoming IDs appear in the 584,959-row combined registry. The import added 1,453 IDs, filled 2,108 internal names and added 8,814 display labels to existing entries. Retain the 481 known alternate spellings with their provenance. The standalone library contains the 12,375 changes. This editor lookup omits the display text column. A display label alone does not establish an ownership field or grant.
+
+## Additional references
+
+- [triaged-names.tsv](triaged-names.tsv)

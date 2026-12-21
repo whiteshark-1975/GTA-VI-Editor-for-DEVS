@@ -63,3 +63,7 @@ Keep pickup, sale, site and search task IDs distinct. The Book Swap pilot is a t
 - [collectibles2__WRITABLE.json](../../generated/named/full/collectibles2__WRITABLE.json)
 - [collectibles2__WYMAN_SHELLS.json](../../generated/named/full/collectibles2__WYMAN_SHELLS.json)
 - [collectibles2__WYMAN_SHELLS_ALL.json](../../generated/named/full/collectibles2__WYMAN_SHELLS_ALL.json)
+
+## Additional references
+
+- [bottles-fields.tsv](bottles-fields.tsv)

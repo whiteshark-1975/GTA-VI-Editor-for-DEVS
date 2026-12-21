@@ -95,6 +95,8 @@ async function openEditor(resuming=false) {
   state.fieldRead=null;
   state.fields=[];
   state.menu=[];
+  state.consumptionHistory=[];
+  state.weaponExtras=[];
   state.studiedCounters=[];
   state.domains=[];
   state.sections=[];
@@ -116,7 +118,6 @@ async function openEditor(resuming=false) {
   state.garageTab=0;
   state.fleetFilter="";
   state.vehicleGarage=null;
-  state.weaponExtras=[];
   state.rangeLevels.clear();
   state.protectOutfits=false;
   refreshApplyButton();
@@ -494,9 +495,6 @@ async function readFields(request){
     $("#fieldList").textContent = "This server returned raw vehicle data. Restart the editor to load vehicle names.";
     return;
   }
-  state.missionTotals = payload.missionTotals || [];
-  state.lastMission = payload.lastMission || null;
-  state.additionalStats = payload.additionalStats || [];
   state.fields = payload.fields;
   state.vehicleGarage = null;
   if (state.selectedDomain === "vehicles" && state.fields.some(f=>f.garageModel)) {
@@ -509,13 +507,17 @@ async function readFields(request){
     }
   }
   state.total = payload.total;
+  state.menu = payload.menu || [];
+  state.consumptionHistory = payload.consumptionHistory || [];
   state.weaponExtras = payload.weaponExtras || [];
   state.weaponCosmetics = payload.weaponCosmetics || [];
   state.animalHistory = payload.animalHistory || [];
   state.contactTotals = payload.contactTotals || [];
-  state.menu = payload.menu || [];
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
+  state.missionTotals = payload.missionTotals || [];
+  state.lastMission = payload.lastMission || null;
+  state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
   state.raceTotals = payload.raceTotals;
   state.stuntFilters = payload.stuntFilters;
@@ -704,7 +706,7 @@ function inputFor(field) {
     input.checked = Boolean(field.value);
   } else {
     input.value =
-      field.type === "string" || field.type === "integer" || field.mode === "run_seconds" || field.mode === "travel_stat" || field.mode === "challenge_score" || field.mode === "additional_stat"
+      field.type === "string" || field.type === "integer" || field.mode === "run_seconds" || field.mode === "travel_stat" || field.mode === "combat_stat" || field.mode === "challenge_score" || field.mode === "additional_stat"
         ? String(field.value)
         : JSON.stringify(field.value);
   }
@@ -767,7 +769,7 @@ function displayValue(field, value) {
     return whole+(decimals?"."+decimals:"");
   }
   if(field.type==="integer" && /^[+-]?\d+$/.test(String(value)))return String(BigInt(value));
-  if(field.mode==="travel_stat")return String(value);
+  if(field.mode==="travel_stat" || field.mode==="combat_stat")return String(value);
   return field.type === "integer" || field.mode === "run_seconds" ? String(value) : JSON.stringify(value);
 }
 
@@ -800,7 +802,7 @@ function parseInput(input) {
     }
     if(input.dataset.gameType && input.dataset.unit!=="ms"){
       if(input.dataset.lootKey && /^0x[0-9a-f]{1,8}$/i.test(raw))return String(BigInt(raw));
-      const max={u8:255n,int32:2147483647n,u32:4294967295n,int64:9223372036854775807n}[input.dataset.gameType];
+      const max={u8:255n,int16:32767n,int32:2147483647n,u32:4294967295n,int64:9223372036854775807n}[input.dataset.gameType];
       const money=["money","dollars"].includes(input.dataset.unit);
       if(money&&!/^(?:\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:,\d{3})+)$/.test(raw))throw Error("Enter whole dollars, e.g. 12.345");
       const digits=money?raw.replace(/[.,]/g,""):raw;
@@ -837,13 +839,13 @@ function parseInput(input) {
     return raw;
   }
   if (type === "number") {
-    if (input.dataset.mode === "travel_stat" || input.dataset.mode === "challenge_score" || input.dataset.mode === "additional_stat") {
-      if (!/^[0-9]{1,13}(?:\.[0-9]{1,6})?$/.test(raw)) throw Error("Enter metres with up to six decimal places.");
+    if (input.dataset.mode === "travel_stat" || input.dataset.mode === "combat_stat" || input.dataset.mode === "challenge_score" || input.dataset.mode === "additional_stat") {
+      if (!/^[0-9]{1,13}(?:\.[0-9]{1,6})?$/.test(raw)) throw Error("Enter a nonnegative value with up to six decimal places.");
       const [whole, fraction = ""] = raw.split(".");
       const integer = BigInt(whole);
       const decimals = fraction.replace(/0+$/, "");
       if (integer > 1000000000000n || (integer === 1000000000000n && decimals))
-        throw Error("Distance exceeds the saved field range.");
+        throw Error("Value exceeds the saved field range.");
       return String(integer) + (decimals ? "." + decimals : "");
     }
     if(input.dataset.mode==="arcade_script" &&
@@ -1207,9 +1209,23 @@ function renderRacing(list) {
     return;
   }
   if (individual) {
-    const selected = editGroups(list,rows,[]);
+    const picker=add(list,"label","course-picker","Jump to course");
+    const course=add(picker,"select","");
+    course.setAttribute("aria-label","Jump to course");
+    course.add(new Option("Browse race groups",""));
+    const indexed=rows.filter(r=>r.courseCode).sort((a,b)=>a.courseCode.localeCompare(b.courseCode));
+    for(const r of indexed)course.add(new Option(r.courseCode+" · "+r.label,r.courseCode));
+    picker.hidden=!indexed.length;
+    const table=add(list,"div","race-course-table");
+    function renderCourse(){
+      table.replaceChildren();
+      const selected=course.value?rows.filter(r=>r.courseCode===course.value):editGroups(table,rows,[]);
+      renderGroupedTable(table,selected.map(r=>({...r,photo:null,
+        description:[r.description,r.courseCode&&"Course "+r.courseCode].filter(Boolean).join(" · ")})), "Race");
+    }
+    course.onchange=renderCourse;
     add(list,"p","muted","Series numbers identify save records. Entered and Completed are separate counters. Editing a race leaves venue totals unchanged.");
-    renderGroupedTable(list,selected.map(r=>({...r,photo:null})), "Race");
+    renderCourse();
     return;
   }
   add(nav,"span","muted","Venue totals and individual races are edited separately.");
@@ -1565,6 +1581,7 @@ function renderGamePanels(list,games=state.fields,golf=false){
   if(!games.length){
     const hits=list.querySelectorAll(".arcade-scripts input").length;
     if(hits)$("#fieldTotal").textContent=hits+(hits===1?" arcade field":" arcade fields");
+    else if(list.querySelector(".extra-weapon"))$("#fieldTotal").textContent="Weapon history";
     else add(list,"p","muted","No matching arcade games.");
     return;
   }
@@ -1807,6 +1824,9 @@ function renderFavorites(list){
 }
 
 function renderConsumption(list){
+  const query=state.query.trim().toLowerCase();
+  const history=state.consumptionHistory.filter(r=>[r.description,r.label,...r.values.map(v=>v.label)].join(" ").toLowerCase().includes(query));
+  const records=[...state.fields.filter(r=>r.description==="Totals"),...history,...state.fields.filter(r=>r.description!=="Totals")];
   const add=(parent,tag,cls,text="")=>{
     const node=document.createElement(tag);
     node.className=cls;
@@ -1815,9 +1835,9 @@ function renderConsumption(list){
     return node;
   };
   $(".pagination").hidden=state.total<=state.limit;
-  $("#fieldTotal").textContent=state.total+" records";
+  $("#fieldTotal").textContent=(state.total+history.length)+" records";
   const guide=add(list,"div","drive-guide");
-  add(guide,"span","muted","Shared counts follow Lucia + Jason when they already match. Edit Shared to override. Last consumed uses the raw saved number.");
+  add(guide,"span","muted","Shared and Total follow Lucia + Jason when the saved counts agree. Edit the total to override. Raw times have no confirmed unit.");
   if(state.query)add(guide,"button","secondary","Clear search").onclick=clearRecordFilter;
   const filters=add(list,"div","drive-filters");
   function select(name,choices){
@@ -1826,18 +1846,22 @@ function renderConsumption(list){
     choices.forEach(([text,value])=>el.add(new Option(text,value)));
     return el;
   }
-  const categories=[...new Set(state.fields.map(r=>r.description))];
+  const categories=[...new Set(records.map(r=>r.description))];
   const type=select("Consumption category",[["All categories",""],...categories.map(c=>[c,c])]);
   const scope=select("Consumption filter",[["All records",""],["Non-zero in save","saved"],["Pending edits","pending"]]);
   const count=add(filters,"span","muted");
   count.setAttribute("role","status");
   const table=add(list,"div","consumption-list");
-  const rows=state.fields.map((r,index)=>{
+  const rows=records.map((r,index)=>{
     const row=add(table,"section","consumption-row");
+    if(r.historyGroup)row.classList.add("usage-history");
+    if(r.values.some(v=>v.consumptionHistory && v.gameType==="int64"))row.classList.add("health-times");
     const title=add(row,"div","consumption-title");
     add(title,"strong","",r.label);
-    add(title,"small","muted",r.description);
-    for(const [i,v] of r.values.entries()){
+    add(title,"small","muted",row.classList.contains("health-times")?"Time in this state · raw":r.description);
+    const order=["Lucia","Jason","Total"];
+    const values=r.historyGroup?[...r.values].sort((a,b)=>order.indexOf(a.label)-order.indexOf(b.label)):r.values;
+    for(const [i,v] of values.entries()){
       const name=r.description+" · "+r.label;
       const {control,input,item}=renderRecordControl({...v},name);
       row.append(control);
@@ -1847,12 +1871,24 @@ function renderConsumption(list){
       control.querySelector("label").htmlFor=input.id;
       bindPendingInput(input,item);
     }
-    const [total,...owners]=["Shared","Lucia","Jason"].map(label=>r.values.find(v=>v.label===label));
+    const [total,...owners]=[r.historyGroup?"Total":"Shared","Lucia","Jason"].map(label=>r.values.find(v=>v.label===label));
     if(total?.path && owners.every(v=>v?.path)){
       const note=add(title,"small","consumption-total");
       note.setAttribute("aria-live","polite");
+      const reset=add(title,"button","secondary","Reset total");
+      reset.type="button";
+      reset.title="Remove the override. Linked counts will follow Lucia + Jason again.";
+      reset.onclick=()=>{
+        const input=row.querySelector("#consumption-"+index+"-"+values.indexOf(total));
+        if(!input)return;
+        input.value=String(total.value);
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+        input.dispatchEvent(new Event("change",{bubbles:true}));
+        input.focus();
+      };
       function refresh(){
         const dirty=[total,...owners].some(v=>state.pending.has(pendingKey(v)));
+        reset.hidden=!state.pending.has(pendingKey(total));
         note.textContent=dirty?projectedShared(total,owners,"After Apply · "):"";
         note.hidden=!note.textContent;
       }
@@ -1873,7 +1909,7 @@ function renderConsumption(list){
     }
     count.textContent=shown+" of "+rows.length+" records";
   }
-  type.onchange=scope.onchange=filter;
+  type.onchange=scope.onchange=()=>{filter();requestAnimationFrame(filter);};
   table.addEventListener("focusout",()=>{if(scope.value==="pending")setTimeout(filter,0);});
   filter();
 }
@@ -2392,20 +2428,22 @@ function renderFields() {
   if (moneyHistory) {
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "Purchase counts track how often you paid for a service. Other groups show lifetime amounts. Wallet balances are under Character.";
+    note.textContent = "Purchase counts track how often you paid. Changing a count leaves the dollar amount unchanged. Taxi and transport counts are shared with Travel.";
     list.append(note);
   }
   const travel = state.selectedDomain === "stats" && state.selectedSubnav === "travel";
   if (travel) {
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "Time uses hours:minutes:seconds.milliseconds. Distances use metres. Each column shows its own saved counter.";
+    note.textContent = "Distances use metres. Formatted times show hours:minutes:seconds.milliseconds. Raw speeds and theft times have no confirmed unit. Each counter is independent.";
     list.append(note);
   }
   if (state.selectedDomain === "stats" && state.selectedSubnav === "combat") {
     const note = document.createElement("p");
     note.className = "muted";
-    note.textContent = "Combat history only. Editing a counter leaves other totals, accuracy and carried ammo unchanged. A dash means no verified counter.";
+    note.textContent = state.editGroup==="Weapon totals"
+      ? "Lifetime weapon history. Accuracy changes only the selected column. Other characters, shots, hits, inventory, ammo and the weapon wheel stay unchanged."
+      : "Combat counters are independent. Changing a value leaves other totals, accuracy and carried ammo unchanged. Raw times have no confirmed unit.";
     list.append(note);
   }
   if(state.selectedDomain==="activities" && state.selectedSubnav==="games"){
@@ -2745,6 +2783,7 @@ function renderFields() {
     renderStoryRecords(records,grouped);
   } else if (grouped.length) renderGroupedTable(records, grouped, equipment ? "Equipment" : robbery ? "Location" : shops ? "Shop or venue"
     : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : travel ? "Record" : undefined);
+  if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
   if (showBonus) {
@@ -3175,6 +3214,57 @@ function revealWalletAmount(){
   else if(bounds.top<top)window.scrollBy(0,Math.floor(bounds.top-top));
 }
 globalThis.visualViewport?.addEventListener("resize",()=>requestAnimationFrame(revealWalletAmount));
+
+function bindTheftTimes(records,grouped){
+  const inputs=new Map([...records.querySelectorAll("input[data-path]")].map(el=>[el.dataset.path,el]));
+  const byClass=new Map();
+  for(const field of grouped.flatMap(r=>r.values||[])){
+    if(!field.theftTime || !inputs.has(field.path))continue;
+    if(!byClass.has(field.theftClass))byClass.set(field.theftClass,{});
+    byClass.get(field.theftClass)[field.theftTime]=inputs.get(field.path);
+  }
+  for(const [name,fields] of byClass){
+    const {timeinstolen:a,timeincarjacked:b,timeinstolenorcarjacked:total}=fields;
+    if(!a || !b || !total)continue;
+    const cell=total.closest("tr").querySelector(".record-label .item-identity > div");
+    const note=document.createElement("small");
+    note.className="muted";
+    note.setAttribute("aria-live","polite");
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="secondary";
+    button.textContent="Use sum";
+    button.setAttribute("aria-label",name+" · Use sum for combined time");
+    const controls=document.createElement("div");
+    controls.className="theft-sum";
+    controls.append(note,button);
+    cell.append(controls);
+    function update(){
+      button.disabled=true;
+      try{
+        const sum=BigInt(parseInput(a))+BigInt(parseInput(b));
+        if(sum>9223372036854775807n){
+          note.textContent="Sum exceeds the saved limit.";
+          return;
+        }
+        note.textContent="Stolen + carjacked = "+sum;
+        button.disabled=String(sum)===total.value;
+        return String(sum);
+      }catch{
+        note.textContent="Check both time values.";
+      }
+    }
+    for(const input of [a,b,total])input.addEventListener("input",update);
+    button.onclick=()=>{
+      const sum=update();
+      if(sum===undefined || button.disabled)return;
+      total.value=sum;
+      total.dispatchEvent(new Event("input",{bubbles:true}));
+      total.focus();
+    };
+    update();
+  }
+}
 
 function bindPendingInput(input, field) {
   if(state.selectedDomain==="cheats" && state.selectedSubnav)
@@ -4195,9 +4285,9 @@ function projectedShared(total,owners,title){
   const format=n=>formattedStat(total.unit,String(n));
   if(direct)return title+format(direct.value)+" · Manual total";
   const sum=edits=>owners.reduce((n,v,i)=>n+BigInt(edits[i]?.value??v.value),0n);
-  if(sum([])!==BigInt(total.value) || (total.missionTotal && !owners.every(v=>v.linkedTotal)))return title+format(total.value)+" · Saved separately";
+  if(sum([])!==BigInt(total.value) || ((total.consumptionHistory || total.missionTotal) && !owners.every(v=>v.linkedTotal)))return title+format(total.value)+" · Saved separately";
   const next=sum(personal);
-  if(next>(total.unit==="ms"?9223372036854775807n:2147483647n))return title+"Combined value exceeds limit";
+  if(next>(total.unit==="ms"?9223372036854775807n:total.gameType==="u32"?4294967295n:2147483647n))return title+"Combined value exceeds limit";
   return title+format(next)+" · Lucia + Jason";
 }
 
@@ -4503,9 +4593,75 @@ function gunSetup(row,caption,record,width,index){
           const choices=appearance?group.filter(v=>!v.readOnly&&Object.keys(v.options||{}).length>1):[];
           const finder=choices.length?add(box,"div","finish-filter"):null;
           const parts=add(box,"div","gun-parts");
+          const finishes=new Map(), fittingLinks=[];
           for(const v of group){
             if(kit.standard&&!appearance)fitField(parts,v,kit);
             else field(parts,v,kit.name);
+            const fitting=parts.lastElementChild;
+            const select=fitting?.querySelector("select");
+            if(!select || !kit.standard)continue;
+            if(!appearance){
+              const count=setup.buildReference?.models?.[v.label.split(" · ")[0]];
+              fittingLinks.push({select,label:v.label,count});
+            }else if(v.recipe && !/wrap|pattern/i.test(v.label)){
+              // Each channel has its own recipe IDs. Only reuse the visible finish name.
+              const names=new Map();
+              for(const [key,name] of Object.entries(v.options)){
+                if(key!=="keep"&&key!=="clear")names.set(name,names.has(name)?null:key);
+              }
+              for(const [name,key] of names)if(key){
+                if(!finishes.has(name))finishes.set(name,[]);
+                finishes.get(name).push({label:v.label,select,key});
+              }
+            }
+          }
+          if(fittingLinks.length && setup.buildReference){
+            const nav=add(box,"div","gun-jumps gun-part-links");
+            parts.before(nav);
+            const note=add(nav,"small","muted",setup.buildReference.presets+
+              " visual presets catalogued · Choose a part to edit. Counts refer to model designs across presets.");
+            note.style.flexBasis="100%";
+            for(const {select,label,count} of fittingLinks){
+              const jumpPart=add(nav,"button","secondary",label+(count?" · "+count:""));
+              jumpPart.type="button";
+              jumpPart.onclick=()=>{
+                select.focus({preventScroll:true});
+                select.scrollIntoView({block:"center",inline:"nearest"});
+              };
+            }
+          }
+          const matches=[...finishes].filter(([,rows])=>rows.length>1);
+          if(matches.length){
+            const bar=add(box,"div","gun-match");
+            finder.before(bar);
+            const label=add(bar,"label","","Match a finish across parts");
+            const select=add(label,"select","");
+            select.setAttribute("aria-label",setup.owner+" · Match finish");
+            matches.forEach(([name,rows],i)=>select.add(new Option(name+" · "+rows.length+" parts",String(i))));
+            const stage=add(bar,"button","secondary","Set matching parts");
+            stage.type="button";
+            const note=add(bar,"small","muted");
+            note.setAttribute("role","status");
+            const refreshMatch=()=>{
+              const rows=matches[select.selectedIndex][1];
+              const changed=rows.filter(r=>r.select.value!==r.key);
+              stage.disabled=!changed.length;
+              stage.textContent=changed.length?"Set "+changed.length+(changed.length===1?" part":" parts"):"Matched";
+              note.textContent=(changed.length?"Will change · ":"Matched · ")+(changed.length?changed:rows).map(r=>r.label).join(", ");
+            };
+            select.onchange=refreshMatch;
+            parts.addEventListener("change",refreshMatch);
+            stage.onclick=()=>{
+              const filter=finder.querySelector("input");
+              if(filter?.value){filter.value="";filter.dispatchEvent(new Event("input"));}
+              for(const r of matches[select.selectedIndex][1]){
+                if(r.select.value===r.key)continue;
+                r.select.value=r.key;
+                r.select.dispatchEvent(new Event("change",{bubbles:true}));
+              }
+              refreshMatch();
+            };
+            refreshMatch();
           }
           if(finder){
             const search=add(finder,"input");
@@ -5149,8 +5305,14 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     if(state.selectedDomain==="equipment")
       description=equipmentItems?"":"Separate counter";
     if(field.robberyHistory)description=field.values.some(v=>v.linkedTotal)?"Player edits update Total":"";
-    if(moneyHistory && field.values.some(v=>v.purchaseCount))
-      description=field.values.some(v=>v.linkedTotal)?"Player edits update Total unless you enter it separately":"Purchases";
+    if(field.label==="Taxi passenger · Uses")description="Ride count · Purchases and fares stay unchanged.";
+    if(field.values.some(v=>v.purchaseCount)){
+      const shared=field.values.some(v=>isTravelPurchase(v,field.label));
+      description=shared?"Count · Shared with "+(moneyHistory?"Travel":"Money history")+". Fares stay unchanged.":"Purchase count";
+      if(field.values.some(v=>v.linkedTotal))description+=" Player edits update Total unless you enter it separately.";
+    }else if(moneyHistory && field.editGroup==="Spent" && ["Taxi rides","Public transport"].includes(field.label)){
+      description="Fares paid ($) · Purchase counts stay unchanged.";
+    }
     if(trials){
       const medal=field.values.find(v=>v.mode==="race_medal");
       const reward={coal_roll:"Coal Roll",red_headlights:"Red Headlights"}[medal?.rewardGroup];
@@ -5518,7 +5680,8 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
           cell.append(action);
         }
       } else {
-        if(travel)cell.classList.add("missing-owner");
+        if(travel || combat)cell.classList.add("missing-owner");
+        if(usage)cell.classList.add("no-usage");
         cell.textContent = "—";
       }
       row.append(cell);
@@ -6493,6 +6656,10 @@ function renderGangLoot(item, panel, action, master) {
   return {control};
 }
 
+function isTravelPurchase(item,label){
+  return item.purchaseCount && ["Taxi rides","Public transport"].includes(item.moneyName||label);
+}
+
 function renderRecordControl(item, recordName) {
   if (recordName) item.recordName = recordName;
   if (item.loot && !item.readOnly) return renderGangLoot(item);
@@ -6849,6 +7016,8 @@ $("#downloadLink").addEventListener("click",async event=>{
 
 function pendingDetails(c) {
   const {item, value} = c;
+  if(item.countyCapacity && !c.error && BigInt(value)>BigInt(item.countyCapacity))
+    return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+" · Above "+item.countyCapacity+" locations. Saves as entered."};
   if(item.mode==="last_mission")return {title:"Last mission",change:item.displayValue+" → "+(item.options.find(o=>String(o.value)===String(value))?.label||"Unknown mission")};
   if(item.missionTotal && !c.error){
     const manual=[...state.pending.values()].some(p=>p.item.missionTotal &&
@@ -6957,6 +7126,21 @@ function pendingDetails(c) {
     change:show(item.value)+" → "+show(value)+" · "+accountEffect(item)+(item.accountWarning?" "+item.accountWarning:"")};
   if(wallet && item.emptyWallet)return {title,change:show(item.value)+" → "+show(value)+
     " · Adds the first cash entry to "+item.label+"’s empty wallet and updates linked totals."};
+  if(item.mode==="travel_stat" && item.recordName==="Taxi passenger · Uses")
+    return {title:"Taxi passenger · Uses",change:show(item.value)+" → "+show(value)+" · Ride count · Purchases and fares unchanged"};
+  if(item.consumptionHistory && !c.error){
+    const manual=item.label==="Total"?" · Manual total":"";
+    return {title:item.recordName+" · "+item.label,
+      change:show(item.value)+" → "+show(value)+manual+(item.gameType==="int64"?" · Raw time":"")};
+  }
+  if(isTravelPurchase(item) && !c.error){
+    const explicitTotal=[...state.pending.values()].some(p=>p.item.purchaseCount &&
+      p.item.moneyName===item.moneyName && p.item.label==="Total");
+    const effect=item.linkedTotal && !explicitTotal?" · Total changes by "+(BigInt(value)>BigInt(item.value)?"+":"")+
+      (BigInt(value)-BigInt(item.value)):"";
+    return {title:item.moneyName+" · "+item.label+" · Purchase count",
+      change:show(item.value)+" → "+show(value)+effect+" · Travel and Money history · Fares unchanged"};
+  }
   if(item.robberyHistory && item.linkedTotal && !c.error){
     const difference=BigInt(value)-BigInt(item.value);
     return {title,change:show(item.value)+" → "+show(value)+" · Total "+
@@ -7036,16 +7220,24 @@ function confirmLinkedRewards(offers, summary, preferences={}, previewChoices){
     const count=make(controls,"small");
     count.setAttribute("aria-live","polite");
     const choices={}, milestones=[], switches=[];
+    const earned=o=>o.action==="Grant"||o.action==="Unlock";
+    let unlockHint;
     if(offers.length>1){
-      const skip=make(controls,"button","Skip all rewards");
-      skip.type="button";skip.className="secondary";
-      skip.onclick=()=>{
-        for(const box of switches){
-          box.checked=false;
-          box.onchange();
-        }
-        recount();
-      };
+      function bulk(label,select){
+        const button=make(controls,"button",label);
+        button.type="button";button.className="secondary";
+        button.onclick=()=>{
+          switches.forEach(set=>set(select));
+          recount();
+        };
+      }
+      if(offers.some(earned)){
+        bulk("Select unlocks only",earned);
+        unlockHint=make(controls,"small");
+        unlockHint.style.flexBasis="100%";
+        unlockHint.style.order="1";
+      }
+      bulk("Skip all rewards",()=>false);
     }
     const list=make(dlg,"div");
     list.className="reward-options";
@@ -7071,6 +7263,11 @@ function confirmLinkedRewards(offers, summary, preferences={}, previewChoices){
       for(const update of milestones)update(added);
       const n=Object.values(choices).filter(Boolean).length;
       count.textContent=n+" of "+offers.length+" selected";
+      if(unlockHint){
+        const grants=offers.filter(earned);
+        const selected=grants.filter(o=>choices[o.mode]).length;
+        unlockHint.textContent=selected+" of "+grants.length+" unlocks selected. Select unlocks only replaces your selection and clears removals.";
+      }
       confirmButton.textContent=n===0?"Apply edits without rewards":
         "Apply edits + "+n+(n===1?" reward change":" reward changes");
       changed.hidden=!offers.some(o=>typeof preferences[o.mode]==="boolean"&&preferences[o.mode]!==choices[o.mode]);
@@ -7083,7 +7280,8 @@ function confirmLinkedRewards(offers, summary, preferences={}, previewChoices){
     for(const offer of offers){
       const label=make(list,"label");
       const box=make(label,"input");
-      switches.push(box);
+      let selectReward=checked=>{box.checked=checked;refresh();};
+      switches.push(select=>selectReward(select(offer)));
       box.type="checkbox";
       box.checked=preferences[offer.mode]??rewardDefault(offer);
       const text=make(label,"span");
@@ -7114,8 +7312,9 @@ function confirmLinkedRewards(offers, summary, preferences={}, previewChoices){
           text.querySelector("small").textContent=offer.before+" → "+total+" watches · requires "+offer.limit+" · menu flag only";
           refresh();
         });
-        box.onchange=()=>{selected=box.checked;refresh();recount();};
-      }else box.onchange=()=>{refresh();recount();};
+        selectReward=checked=>{selected=checked;};
+      }
+      box.onchange=()=>{selectReward(box.checked);recount();};
       refresh();
     }
     recount();
@@ -7564,6 +7763,7 @@ function renderWardrobe(list) {
   const search=$("#fieldSearch").value.trim();
   const query=search.toLowerCase();
   const match=(...words)=>words.join(" ").toLowerCase().includes(query);
+  let styleView=null;
   function stage(input,kind,r,original) {
     const item={mode:"wardrobe",section:"d3f59a5e",path:who+"/"+kind+"/"+r.id,expected:page.expected,
       sectionName:who,label:kind==="slot"?"Outfit "+r.number+" · "+r.name:r.name,value:original};
@@ -7790,13 +7990,52 @@ function renderWardrobe(list) {
     const known=new Set(page.layers.flatMap(l=>l.worn.map(k=>garments.get(k)?.name)));
     for(const name of page.current) if(!known.has(name) && match(name)) add(results,"p","muted",name+" · saved piece");
   }
+  const npcWords=x=>[...(x.npcModels||[]),...(x.npcSearch||[])];
   function npcPieces() {
-    add(results,"p","muted","Experimental · Choose a saved outfit to add an NPC piece. These pieces may be hidden or removed by the game. Review changes under Saved outfits before applying.");
-    const rows=page.costumes.filter(x=>x.source.startsWith("NPC") && match(x.name,x.source));
+    add(results,"p","muted","Experimental · Add a piece to a saved outfit. An NPC model match identifies the piece in the game data. Pieces may still be hidden or removed after loading.");
+    const all=page.costumes.filter(x=>x.source.startsWith("NPC"));
+    const models=[...new Set(all.flatMap(x=>x.npcModels||[]))].sort((a,b)=>a.localeCompare(b));
+    const modelFilters=view.npcModelByOwner ||= {};
+    const selected=modelFilters[who]||"";
+    if(models.length){
+      const picker=add(filters,"select","wd-npc-model");
+      picker.setAttribute("aria-label","Filter NPC pieces by model");
+      picker.append(new Option("All NPC models",""));
+      for(const model of models)picker.append(new Option(model,model));
+      if(all.some(x=>npcWords(x).some(name=>name.toLowerCase().includes("scuba")))){
+        picker.append(new Option("Scuba models","@scuba"));
+        button(filters,"Scuba",()=>{
+          modelFilters[who]=selected==="@scuba"?"":"@scuba";
+          draw();
+          filters.querySelector(".wd-npc-model")?.focus({preventScroll:true});
+        },selected==="@scuba");
+      }
+      picker.value=selected;
+      picker.onchange=()=>{
+        modelFilters[who]=picker.value;
+        draw();
+        filters.querySelector(".wd-npc-model")?.focus({preventScroll:true});
+      };
+    }
+    const changed=page.slots.find(s=>s.id===view.edit&&pending("pieces",s.id));
+    if(changed)button(filters,"Review outfit "+changed.number,()=>{
+      group="Saved outfits";
+      draw();
+      refreshApplyLabel();
+      results.querySelector(".wd-compose")?.focus();
+    });
+    const rows=all.filter(x=>match(x.name,x.source,...npcWords(x)) && (!selected||
+      (selected==="@scuba"?npcWords(x).some(name=>name.toLowerCase().includes("scuba")):x.npcModels?.includes(selected))));
+    if(!rows.length){add(results,"p","muted","No matching NPC pieces.");return;}
     const body=table(["NPC piece · "+rows.length,"Type","Add to saved outfit"]);
     for (const x of rows) {
       const tr=add(body,"tr");
-      add(tr,"td","",x.name);
+      const name=add(tr,"td","",x.name);
+      if(x.npcModels?.length){
+        const detail=add(name,"details","wd-npc-context");
+        add(detail,"summary","","NPC models · "+x.npcModels.length);
+        for(const model of x.npcModels)add(detail,"small","muted",model);
+      }
       add(tr,"td","muted",x.source.slice(6));
       const cell=add(tr,"td");
       if(x.blocked){cell.textContent="Unsupported";continue;}
@@ -7993,7 +8232,7 @@ function renderWardrobe(list) {
       for(const x of available()){
         if(subset.value && subset.value!==(x.source||x.group))continue;
         const label=(x.source||x.group)+" · "+x.name+(x.owned===false?" · Missing":"");
-        if(!label.toLowerCase().includes(q) || kits.some(k=>k[0]===x.id)) continue;
+        if(![label,...npcWords(x)].join(" ").toLowerCase().includes(q) || kits.some(k=>k[0]===x.id)) continue;
         const opt=add(picker,"option","",label+(x.blocked?" · unsupported":""));
         opt.disabled=!!x.blocked;
         opt.value=JSON.stringify([x.id,x.state||x.kitState]);
@@ -8154,7 +8393,7 @@ function renderWardrobe(list) {
     if (!main.includes(group) && !groups.includes(group)) group="All";
     Object.assign(view,{group,filter});
     for (const name of [...main,...groups]) {
-      button(main.includes(name)?tabs:categories,name,()=>{group=name;draw();refreshApplyLabel();},group===name);
+      button(main.includes(name)?tabs:categories,name,()=>{styleView=null;group=name;draw();refreshApplyLabel();},group===name);
     }
     if (group==="Saved outfits") return outfits();
     if (group==="XENO catalogue") return catalogue();
@@ -8166,15 +8405,31 @@ function renderWardrobe(list) {
     const toggle=add(db,"input");
     toggle.type="checkbox";
     toggle.checked=view.extra;
-    toggle.onchange=()=>{view.extra=toggle.checked;draw();};
-    const set=clothes.filter(r=>(group==="All" || r.group===group) && match(r.name,r.group,...r.aliases));
+    toggle.onchange=()=>{styleView=null;view.extra=toggle.checked;draw();};
+    const category=clothes.filter(r=>group==="All" || r.group===group);
+    const familyKey=r=>r.styleFamily&&r.layer?JSON.stringify([r.layer,r.styleFamily]):"";
+    const families=new Map();
+    for(const r of category){
+      const key=familyKey(r);
+      if(key)families.set(key,(families.get(key)||0)+1);
+    }
+    if(styleView){
+      button(filters,"‹ Back to results",()=>{
+        filter=styleView.returnFilter;
+        pages[who]=styleView.page;
+        styleView=null;
+        draw();
+      });
+      add(filters,"strong","wd-count",styleView.name+" · All styles");
+    }
+    const set=category.filter(r=>styleView?familyKey(r)===styleView.key:match(r.name,r.group,...r.aliases));
     const data={"All":set,"Owned":set.filter(r=>r.owned),"Missing":set.filter(r=>!r.owned),
       "Wearing":set.filter(r=>r.reason==="Wearing")};
     for (const [name,rows] of Object.entries(data))
       button(filters,name+" · "+rows.length,()=>{filter=name;draw();},filter===name);
     const rows=data[filter];
     const size=60;
-    const context=JSON.stringify([group,filter,view.extra,query]);
+    const context=JSON.stringify([group,filter,view.extra,query,styleView?.key]);
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     const previous=pages[who];
     let number=previous?.context===context?Math.min(previous.number,last):0;
@@ -8216,7 +8471,20 @@ function renderWardrobe(list) {
     const body=table(["Clothing","Category","Actual in save","Own"]);
     for (const r of rows.slice(offset,offset+size)) {
       const row=add(body,"tr");
-      const name=add(row,"td",r.luxury?"wd-gold":"",r.name);
+      const name=add(row,"td",r.luxury?"wd-gold":"",r.displayName||r.name);
+      if(r.displayName&&r.displayName!==r.name)
+        add(name,"small","muted",r.name.slice(r.displayName.length+2));
+      const family=familyKey(r);
+      if(!styleView && families.get(family)>1){
+        const related=button(name,"Compare styles · "+families.get(family),()=>{
+          styleView={key:family,name:r.styleFamily,returnFilter:filter,page:pages[who]};
+          filter="All";
+          draw();
+          filters.scrollIntoView({block:"nearest"});
+        });
+        related.className="wd-related";
+        related.setAttribute("aria-label","Compare styles of "+r.styleFamily);
+      }
       if (r.story) add(name,"small","danger-text","Mission-sensitive · Changing ownership may block progress.");
       else if (r.luxury && !r.owned) add(name,"small","","Adding early may prevent hideout credit.");
       else if (r.extra) add(name,"small","","Experimental catalogue");
@@ -8312,6 +8580,8 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     const item = {mode:"garage",section:"d3f59a5e",path,expected:page.expected,label:spec.label,value:spec.value};
     const [vehicleId,kind,part]=path.split("/");
     const vehicle=page.cars.find(c=>c.guid===vehicleId);
+    const component=kind==="word"&&vehicle?.componentChoices?.find(ref=>ref.path===path);
+    if(component)item.label=component.slotLabel;
     const destination=destinations.get(path);
     const snoop=destination?.dubsta && page.dubsta?.available;
     if(destination) item.sectionName=destination.place+" · Space "+destination.number;
@@ -8353,6 +8623,24 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         shared.label="Shared vinyls · experimental";
         for (const id of model) add(own,"option","",options[id]).value=id;
         for (const [id,name] of Object.entries(options)) if(!model.includes(id)) add(shared,"option","",name).value=id;
+      } else if (spec.modelOptions && Object.keys(spec.modelOptions).length) {
+        if(Object.hasOwn(options,""))add(input,"option","",options[""]).value="";
+        const own=add(input,"optgroup");
+        own.label="Seen on this model";
+        const other=add(input,"optgroup");
+        other.label="Other choices · fit unknown";
+        for(const [id,name] of Object.entries(options))
+          if(id!=="")add(Object.hasOwn(spec.modelOptions,id)?own:other,"option","",name).value=id;
+        if(!other.children.length)other.remove();
+        const note=add(label,"small","studio-note");
+        note.setAttribute("role","status");
+        const updateSource=()=>{
+          note.textContent=own.children.length+" listed for this model · "+
+            (input.value ? spec.modelOptions[input.value] || "Selected fit unverified" : "No explicit component");
+        };
+        input.addEventListener("input",updateSource);
+        input.value=current;
+        updateSource();
       } else {
         for (const [id,name] of Object.entries(options)) add(input,"option","",name).value=id;
       }
@@ -8435,6 +8723,9 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       else {
         const change={item,input,value,error};
         if(priceHelp&&!error)change.description="$"+spec.value+" → $"+value+" · Repair price only";
+        if(spec.liveryReference&&!value)change.description="Remove component · "+spec.liveryReference.label;
+        if(component&&Object.hasOwn(component.options,value))
+          change.description=component.options[spec.value]+" → "+component.options[value];
         if(note && !error)change.description=plateCaption(spec.value)+" → "+plateCaption(platePositions(value));
         if(options){
           const saved=Array.from(input.options).find(o=>o.value===String(spec.value));
@@ -8589,8 +8880,8 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
             filter.placeholder="Filter "+page.controls[k].label.toLowerCase();
             filter.setAttribute("aria-label",filter.placeholder);
             filter.oninput=()=>{
-              const q=filter.value.toLowerCase().trim();
-              for (const opt of el.options) opt.hidden=!opt.selected && !opt.text.toLowerCase().includes(q);
+              const words=normalize(filter.value.trim()).split(/\s+/);
+              for (const opt of el.options) opt.hidden=!opt.selected && !words.every(w=>normalize(opt.text).includes(w));
             };
           }
       }
@@ -8661,7 +8952,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         if(keys.some(k=>k.endsWith("/livery"))) add(panel,"p","studio-note","Vinyl changes the design only. Shared designs are experimental. Additional layers and the vehicle preset stay separate.");
       });
       tab("◐","Windows & glass",/\/manufacturer_window_tints$/,panel=>{
-        directFields(panel,/\/(shop\/glass\/|direct\/glass|resist\/glass$)/);
+        directFields(panel,/\/(shop\/glass\/|direct\/glass|resist\/glass$|component\/manufacturer_window_tints\/)/);
         facts(panel,{"Factory tint":parts.manufacturer_window_tints,"Saved layers":c.windows?.join(" · ")});
       });
       if (c.colors) tab("◐","Paint colors",/\/color\//,panel=>{
@@ -8671,7 +8962,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
           "Read only · No matching editable paint pair for this vehicle. Custom finishes and mismatched reflections are preserved.");
       });
       tab("◉","Wheels & tyres",/\/(tireSet|tyre_presets|rims|wheel_rim_size|tyres_sidewall_sticker|respray_wheel_brake_caliper|brakediscs)$/,panel=>{
-        directFields(panel,/\/(shop\/tyre\/|direct\/|resist\/tyres$|component\/(rims|wheel_rim_size|tyre_presets|tyres_sidewall_sticker|brakediscs)\/)/);
+        directFields(panel,/\/(shop\/tyre\/|direct\/|resist\/tyres$|component\/(rims|wheel_rim_size|tyre_presets|tyres_sidewall_sticker|brakediscs|respray_wheel_brake_caliper)\/)/);
         facts(panel,{"Saved tire preset":parts.tyre_presets,...c.tires,"Rims":parts.rims,"Wheel size":parts.wheel_rim_size,
           "Tire lettering":parts.tyres_sidewall_sticker,"Brake discs":parts.brakediscs});
         add(panel,"p","studio-note",keys.some(k=>k.endsWith("/tireSet")) ?
@@ -8790,15 +9081,96 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         }
       }
       const find=add(finder,"input");
+      const groups=new Map();
+      for(const ref of c.componentChoices||[]){
+        const entry=controls.find(x=>x.el.dataset.garagePath===ref.path);
+        if(!entry)continue;
+        const title=ref.slotLabel.replace(/^CALIPERS REAR$/,"Rear calipers").replace(/^BRAKEDISCS REAR$/,"Rear brake discs");
+        const area=/brake|caliper|caps|rims/i.test(title)?"Wheels & tyres":
+          /window|sun strip|windscreen/i.test(title)?"Windows & glass":
+          /sticker|livery/i.test(title)?"Vinyls & paint":"Body & trim";
+        const section=[...body.querySelectorAll(".studio-page")].find(s=>s.querySelector("h3").textContent===area);
+        if(!section)continue;
+        if(!groups.has(area)){
+          const block=add(section,"div","garage-decals garage-options");
+          section.querySelector("h3").after(block);
+          add(block,"h4","","Swap installed parts");
+          add(block,"small","muted","Experimental · Replaces one component with a part listed for this model and slot. Check the fit in game.");
+          groups.set(area,block);
+        }
+        const row=add(groups.get(area),"label","garage-decal");
+        const info=add(row,"div");
+        add(info,"strong","",title);
+        const el=entry.el, saved=String(page.controls[ref.path].value);
+        add(info,"small","muted","Saved · "+ref.options[saved]);
+        const select=add(row,"select");
+        select.setAttribute("aria-label","Swap "+title);
+        const custom=new Option("Edited directly","");
+        custom.disabled=true;
+        select.add(custom);
+        for(const [id,name] of Object.entries(ref.options))select.add(new Option(name,id));
+        const sync=()=>{
+          custom.text=el.value?"Edited directly":"Part removed";
+          select.value=Object.hasOwn(ref.options,el.value)?el.value:"";
+          row.classList.toggle("changed",el.value!==saved);
+        };
+        select.onchange=()=>{
+          el.value=select.value;
+          el.dispatchEvent(new Event("input",{bubbles:true}));
+        };
+        el.addEventListener("input",sync);
+        sync();
+        entry.swap={section,el:select};
+        Object.assign(entry,{label:title,area,origin:"Installed part",display:ref.options[saved]});
+        entry.search+=" "+normalize([title,...Object.values(ref.options)].join(" "));
+      }
+      const decals=(c.liveryReferences||[]).map(ref=>({ref,entry:controls.find(x=>x.el.dataset.garagePath===ref.path)}))
+        .filter(x=>x.entry);
+      if(decals.length){
+        const paint=[...body.querySelectorAll(".studio-page")].find(s=>s.querySelector("h3").textContent==="Vinyls & paint");
+        const block=add(paint,"div","garage-decals");
+        paint.querySelector("h3").after(block);
+        add(block,"h4","","Installed parts with decal rules");
+        add(block,"small","muted","A rule can depend on other parts. Removing a component clears the entire saved part, including its decal. Experimental.");
+        for(const {ref,entry} of decals){
+          const {el}=entry;
+          entry.search+=" "+normalize([ref.label,ref.slotLabel,"decal"].join(" "));
+          const row=add(block,"div","garage-decal");
+          const info=add(row,"div","");
+          add(info,"strong","",ref.label);
+          const caption=[ref.slotLabel,ref.ruleRows+(ref.ruleRows===1?" rule":" rules")];
+          if(ref.layers.length)caption.push("Layer "+ref.layers.join(", "));
+          if(ref.requiredRows)caption.push(ref.requiredRows+" conditional");
+          if(ref.blockedRows)caption.push(ref.blockedRows+" with exclusions");
+          add(info,"small","muted",caption.join(" · "));
+          const inspect=add(row,"button","secondary","Inspect field");
+          inspect.type="button";
+          inspect.onclick=()=>reveal(entry,true);
+          const toggle=add(row,"button","secondary");
+          toggle.type="button";
+          const saved=String(page.controls[ref.path].value);
+          const sync=()=>{
+            toggle.disabled=el.value!==saved && el.value!=="";
+            toggle.textContent=toggle.disabled?"Edited directly":el.value===""?"Restore part":"Remove part";
+            row.classList.toggle("changed",el.value!==saved);
+          };
+          toggle.onclick=()=>{
+            el.value=el.value===""?saved:"";
+            el.dispatchEvent(new Event("input",{bubbles:true}));
+          };
+          el.addEventListener("input",sync);
+          sync();
+        }
+      }
       find.type="search";
-      find.placeholder="Find a part or field on this vehicle";
+      find.placeholder="Find a field, part or available option";
       find.setAttribute("aria-label",find.placeholder);
       const chips=add(finder,"div","garage-shortcuts");
       const status=add(finder,"small","muted");
       status.setAttribute("role","status");
       const matches=add(finder,"div","garage-hits");
-      function reveal(entry){
-        const {el,section}=entry;
+      function reveal(entry,raw=false){
+        const {el,section}=raw?entry:(entry.swap||entry);
         section.activateTab();
         const details=el.closest("details");
         if(details){
@@ -8817,14 +9189,31 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
           status.textContent=(controls.length-raw)+" vehicle controls · "+raw+" developer fields";
           return;
         }
-        const results=controls.filter(entry=>q.every(word=>entry.search.includes(word)));
-        status.textContent=results.length?results.length+" matches · Select a field to edit it":"No matching controls for this vehicle";
-        for(const entry of results){
+        const results=[],alternatives=[];
+        for(const entry of controls){
+          const missing=q.filter(word=>!entry.search.includes(word));
+          if(!missing.length){results.push({entry});continue;}
+          if(!entry.el.options)continue;
+          entry.choices??=Array.from(entry.el.options,o=>({text:o.text,search:normalize(o.text)}));
+          const choices=entry.choices.filter(o=>missing.every(word=>o.search.includes(word)));
+          if(choices.length)alternatives.push({entry,choices});
+        }
+        results.push(...alternatives);
+        status.textContent=results.length?results.length+(results.length===1?" match":" matches")+" · Select a field to edit it":"No matching controls for this vehicle";
+        for(const {entry,choices} of results){
           const hit=add(matches,"button");
           hit.type="button";
           add(hit,"strong","",entry.label);
+          if(choices)add(hit,"small","", "Option · "+choices[0].text+(choices.length>1?" (+"+(choices.length-1)+" more)":""));
           add(hit,"small","",[entry.area,entry.origin,entry.display&&"Saved · "+entry.display].filter(Boolean).join(" · "));
-          hit.onclick=()=>reveal(entry);
+          hit.onclick=()=>{
+            const filter=entry.el.parentElement.querySelector(".part-search");
+            if(filter){
+              filter.value=choices?q.filter(w=>!entry.search.includes(w)).join(" "):"";
+              filter.dispatchEvent(new Event("input"));
+            }
+            reveal(entry);
+          };
         }
       }
       for(const text of ["Tyres","Glass","Vinyl","Plate","Tracker","Repair"]){

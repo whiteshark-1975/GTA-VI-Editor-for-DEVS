@@ -1,0 +1,718 @@
+{
+  "01b42dd9": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Dust cover": 1,
+      "Grip": 3,
+      "Magazine": 4,
+      "Muzzle": 3,
+      "Optic": 4,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 2
+    },
+    "presets": 11
+  },
+  "13a8dc79": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 3,
+      "Muzzle": 1,
+      "Receiver": 2,
+      "Stock": 2,
+      "Trigger": 1
+    },
+    "presets": 14
+  },
+  "1cdd313e": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Grip": 1,
+      "Magazine": 4,
+      "Muzzle": 5,
+      "Receiver": 1,
+      "Stock": 2,
+      "Trigger": 2
+    },
+    "presets": 10
+  },
+  "1fef3cbd": {
+    "models": {
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 4
+  },
+  "218cbd7d": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Saddle": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 8
+  },
+  "241c85a2": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Magazine": 3,
+      "Muzzle": 1,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 3,
+      "Trigger": 1
+    },
+    "presets": 21
+  },
+  "298d4e30": {
+    "models": {
+      "Barrel": 5,
+      "Bolt": 2,
+      "Grip": 2,
+      "Magazine": 6,
+      "Magazine assist": 1,
+      "Muzzle": 6,
+      "Optic": 9,
+      "Receiver": 1,
+      "Stock": 4,
+      "Trigger": 2
+    },
+    "presets": 72
+  },
+  "29eb8ae0": {
+    "models": {
+      "Barrel": 1,
+      "Frame": 1,
+      "Magazine": 1,
+      "Muzzle": 1,
+      "Optic": 2,
+      "Pistol grip": 1,
+      "Slide": 1,
+      "Trigger": 2
+    },
+    "presets": 7
+  },
+  "2e40179c": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Saddle": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 11
+  },
+  "2f824957": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Magazine": 1,
+      "Muzzle": 2,
+      "Optic": 3,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 8
+  },
+  "300aea9f": {
+    "models": {},
+    "presets": 3
+  },
+  "362c337e": {
+    "models": {
+      "Barrel": 2,
+      "Frame": 2,
+      "Magazine": 3,
+      "Muzzle": 3,
+      "Optic": 2,
+      "Pistol grip": 2,
+      "Slide": 2,
+      "Trigger": 2
+    },
+    "presets": 21
+  },
+  "3a7f4de1": {
+    "models": {
+      "Barrel": 1,
+      "Handguard": 1,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 8
+  },
+  "3b209582": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Magazine": 2,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Stock": 2,
+      "Trigger": 1
+    },
+    "presets": 15
+  },
+  "3db03763": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 2,
+      "Magazine": 1,
+      "Muzzle": 2,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 2
+    },
+    "presets": 10
+  },
+  "40c2bfb8": {
+    "models": {
+      "Barrel": 2,
+      "Frame": 1,
+      "Pistol grip": 3,
+      "Trigger": 1
+    },
+    "presets": 8
+  },
+  "42a2194a": {
+    "models": {
+      "Barrel": 4,
+      "Bolt": 1,
+      "Handguard": 3,
+      "Magazine": 3,
+      "Optic": 6,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 4,
+      "Trigger": 1
+    },
+    "presets": 16
+  },
+  "517ab3f0": {
+    "models": {},
+    "presets": 3
+  },
+  "5694b416": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Magazine": 2,
+      "Muzzle": 2,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 2
+    },
+    "presets": 9
+  },
+  "5875b5dc": {
+    "models": {
+      "Barrel": 2,
+      "Frame": 2,
+      "Magazine": 4,
+      "Muzzle": 5,
+      "Optic": 4,
+      "Slide": 2,
+      "Trigger": 2
+    },
+    "presets": 57
+  },
+  "58a6daa2": {
+    "models": {
+      "Barrel": 2,
+      "Frame": 2,
+      "Magazine": 3,
+      "Muzzle": 2,
+      "Optic": 3,
+      "Slide": 2,
+      "Trigger": 2
+    },
+    "presets": 8
+  },
+  "5dd5e66d": {
+    "models": {
+      "Barrel": 3,
+      "Bolt": 1,
+      "Dust cover": 2,
+      "Grip": 3,
+      "Magazine": 6,
+      "Muzzle": 5,
+      "Optic": 8,
+      "Receiver": 1,
+      "Stock": 5,
+      "Trigger": 2
+    },
+    "presets": 42
+  },
+  "5ddf8e20": {
+    "models": {
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 1
+  },
+  "5ea6e528": {
+    "models": {
+      "Accessory": 2,
+      "Barrel": 2,
+      "Bolt": 1,
+      "Handguard": 2,
+      "Magazine": 3,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 4,
+      "Trigger": 1
+    },
+    "presets": 14
+  },
+  "62315124": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Dust cover": 1,
+      "Magazine": 2,
+      "Muzzle": 2,
+      "Pistol grip": 4,
+      "Receiver": 1,
+      "Stock": 5,
+      "Trigger": 1
+    },
+    "presets": 7
+  },
+  "63701876": {
+    "models": {
+      "Barrel": 2,
+      "Flashlight": 1,
+      "Frame": 2,
+      "Grip": 1,
+      "Magazine": 2,
+      "Muzzle": 4,
+      "Optic": 4,
+      "Slide": 2,
+      "Trigger": 2
+    },
+    "presets": 45
+  },
+  "63900e61": {
+    "models": {
+      "Barrel": 3,
+      "Frame": 1,
+      "Muzzle": 1,
+      "Optic": 1,
+      "Pistol grip": 2,
+      "Trigger": 1
+    },
+    "presets": 12
+  },
+  "665a20b5": {
+    "models": {},
+    "presets": 9
+  },
+  "6ee185ac": {
+    "models": {
+      "Barrel": 1,
+      "Handguard": 1,
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 7
+  },
+  "7115d13a": {
+    "models": {
+      "Barrel": 1,
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 2
+  },
+  "73c0e6bd": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Grip": 2,
+      "Magazine": 1,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Saddle": 1,
+      "Stock": 2,
+      "Trigger": 1
+    },
+    "presets": 15
+  },
+  "77080f3e": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Grip": 1,
+      "Handguard": 1,
+      "Magazine": 3,
+      "Muzzle": 3,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 6
+  },
+  "78f78bad": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Magazine": 2,
+      "Muzzle": 4,
+      "Optic": 2,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 2
+    },
+    "presets": 9
+  },
+  "796a1f2a": {
+    "models": {
+      "Barrel": 2,
+      "Frame": 1,
+      "Optic": 1,
+      "Pistol grip": 2,
+      "Trigger": 1
+    },
+    "presets": 3
+  },
+  "7f0243fe": {
+    "models": {
+      "Barrel": 1,
+      "Frame": 1,
+      "Magazine": 1,
+      "Muzzle": 1,
+      "Optic": 1,
+      "Pistol grip": 1,
+      "Slide": 1,
+      "Trigger": 1
+    },
+    "presets": 1
+  },
+  "817f229b": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 2,
+      "Magazine": 2,
+      "Receiver": 1,
+      "Stock": 3,
+      "Trigger": 1
+    },
+    "presets": 14
+  },
+  "82ace2d4": {
+    "models": {},
+    "presets": 1
+  },
+  "8a47693c": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Grip": 1,
+      "Handguard": 1,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Saddle": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 5
+  },
+  "9a605b86": {
+    "models": {
+      "Barrel": 1,
+      "Handguard": 1,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 2
+    },
+    "presets": 3
+  },
+  "9b877501": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Magazine": 3,
+      "Muzzle": 4,
+      "Pistol grip": 2,
+      "Receiver": 1,
+      "Stock": 4,
+      "Trigger": 2
+    },
+    "presets": 19
+  },
+  "9fcad864": {
+    "models": {
+      "Barrel": 1,
+      "Flashlight": 2,
+      "Frame": 1,
+      "Magazine": 3,
+      "Muzzle": 3,
+      "Slide": 2,
+      "Trigger": 2
+    },
+    "presets": 16
+  },
+  "a0f6d6a7": {
+    "models": {
+      "Barrel": 1,
+      "Frame": 1,
+      "Magazine": 2,
+      "Muzzle": 3,
+      "Pistol grip": 2,
+      "Slide": 6,
+      "Trigger": 2
+    },
+    "presets": 24
+  },
+  "a13bcf8e": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Grip": 1,
+      "Magazine": 1,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 1
+  },
+  "a4c51aae": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Muzzle": 3,
+      "Receiver": 1,
+      "Saddle": 1,
+      "Stock": 2,
+      "Trigger": 1
+    },
+    "presets": 11
+  },
+  "a96d4140": {
+    "models": {
+      "Barrel": 3,
+      "Frame": 1,
+      "Muzzle": 1,
+      "Optic": 3,
+      "Pistol grip": 1,
+      "Trigger": 1
+    },
+    "presets": 8
+  },
+  "acbf3e81": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Magazine": 3,
+      "Muzzle": 3,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 10
+  },
+  "b0942fb7": {
+    "models": {
+      "Barrel": 3,
+      "Frame": 1,
+      "Optic": 2,
+      "Pistol grip": 2,
+      "Trigger": 2
+    },
+    "presets": 9
+  },
+  "b371b958": {
+    "models": {
+      "Barrel": 3,
+      "Bolt": 1,
+      "Grip": 2,
+      "Magazine": 3,
+      "Magazine assist": 1,
+      "Muzzle": 4,
+      "Receiver": 1,
+      "Stock": 2,
+      "Trigger": 1
+    },
+    "presets": 12
+  },
+  "b46f4efe": {
+    "models": {
+      "Barrel": 2,
+      "Frame": 1,
+      "Magazine": 1,
+      "Muzzle": 2,
+      "Pistol grip": 1,
+      "Slide": 1,
+      "Trigger": 1
+    },
+    "presets": 4
+  },
+  "c24e18bf": {
+    "models": {},
+    "presets": 1
+  },
+  "c4e9d4ed": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 2,
+      "Magazine": 2,
+      "Muzzle": 2,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 7
+  },
+  "cf339c0d": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Grip": 1,
+      "Magazine": 2,
+      "Muzzle": 3,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 4
+  },
+  "d1882243": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Grip": 1,
+      "Lid": 1,
+      "Magazine": 2,
+      "Muzzle": 2,
+      "Receiver": 1,
+      "Stock": 2
+    },
+    "presets": 4
+  },
+  "d20c3144": {
+    "models": {
+      "Barrel": 3,
+      "Bolt": 1,
+      "Dust cover": 2,
+      "Magazine": 3,
+      "Muzzle": 5,
+      "Optic": 5,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 3,
+      "Trigger": 1
+    },
+    "presets": 13
+  },
+  "dd26fa33": {
+    "models": {
+      "Barrel": 2,
+      "Handguard": 1,
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 4
+  },
+  "e33bf980": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Grip": 1,
+      "Handguard": 1,
+      "Muzzle": 1,
+      "Receiver": 1,
+      "Saddle": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 1
+  },
+  "e685e32f": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Magazine": 1,
+      "Muzzle": 2,
+      "Optic": 2,
+      "Pistol grip": 1,
+      "Receiver": 2,
+      "Stock": 2,
+      "Trigger": 2
+    },
+    "presets": 6
+  },
+  "edda1bf8": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Magazine": 3,
+      "Muzzle": 3,
+      "Pistol grip": 2,
+      "Receiver": 1,
+      "Stock": 3,
+      "Trigger": 2
+    },
+    "presets": 11
+  },
+  "f238661c": {
+    "models": {
+      "Barrel": 2,
+      "Bolt": 1,
+      "Grip": 2,
+      "Magazine": 3,
+      "Muzzle": 2,
+      "Receiver": 1,
+      "Saddle": 1,
+      "Stock": 4,
+      "Trigger": 1
+    },
+    "presets": 27
+  },
+  "f2fb85f4": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Lid": 1,
+      "Magazine": 1,
+      "Muzzle": 2,
+      "Optic": 2,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 4
+  },
+  "f6a49c8c": {
+    "models": {
+      "Barrel": 1,
+      "Handguard": 1,
+      "Receiver": 1,
+      "Stock": 1
+    },
+    "presets": 6
+  },
+  "f6f083a9": {
+    "models": {
+      "Barrel": 1,
+      "Bolt": 1,
+      "Magazine": 1,
+      "Muzzle": 2,
+      "Pistol grip": 1,
+      "Receiver": 1,
+      "Stock": 1,
+      "Trigger": 1
+    },
+    "presets": 3
+  }
+}

@@ -1,10 +1,12 @@
-# Preview 07 field reference
+# Preview 10 (unreleased) field reference
 
 [Editor manual](GUIDE.md) · [Reader and downloads](README.md)
 
 [Stats](#stats) · [Character](#character) · [Garage](#garage) · [Wardrobe](#wardrobe) · [Vehicles](#vehicles) · [Weapons](#weapons) · [Animals](#animals) · [Equipment](#equipment) · [Collections](#collections) · [Activities](#activities) · [Contacts](#contacts) · [Gangs](#gangs) · [Robberies](#robberies) · [Challenges](#challenges) · [Story recap](#story-recap) · [Cheats](#cheats)
 
 These are the field labels returned for the [999% release](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save) by section. A label can describe a read-only observation, a counter or a control. Availability varies by record. Open a linked example to see actual values and check the manual for editing rules. Specialized controls such as the garage workshop, outfit builder and gun setup appear separately from the table columns.
+
+Open **Combat** to inspect deaths by cause alongside the overall count. In **Travel**, a taxi ride and a taxi purchase have separate counters. In **Consumption history**, a character edit can update a matching total when both character values already add up to it. An explicit total takes precedence. [See the field guide](save-library/sections/stats/field-guide.md).
 
 ## Stats
 

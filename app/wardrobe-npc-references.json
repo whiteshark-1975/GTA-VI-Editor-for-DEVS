@@ -1,0 +1,524 @@
+{
+  "pieces": {
+    "jason/04912531/44e21c90": {
+      "npcModels": [
+        "Ag Beu M"
+      ],
+      "npcSearch": [
+        "ag_beu_m_00"
+      ]
+    },
+    "jason/0bd741ce/44e21c90": {
+      "npcModels": [
+        "Andrew Node",
+        "Dante Fresh",
+        "Donatello Lambrini",
+        "Gil Reynolds",
+        "Giorgio Gallo"
+      ],
+      "npcSearch": [
+        "cs_andrew_node",
+        "cs_dante_fresh",
+        "cs_donatello_lambrini",
+        "cs_gil_reynolds",
+        "cs_giorgio_gallo"
+      ]
+    },
+    "jason/0d04898d/44e21c90": {
+      "npcModels": [
+        "Cameron",
+        "Farmtr M",
+        "Todd Bancroft",
+        "Trh Plane M"
+      ],
+      "npcSearch": [
+        "cs_cameron",
+        "cs_todd_bancroft",
+        "csc_trh_plane_m_00",
+        "css_farmtr_m_00"
+      ]
+    },
+    "jason/0e65362b/44e21c90": {
+      "npcModels": [
+        "Ag Beu Player01 M"
+      ],
+      "npcSearch": [
+        "ag_beu_player01_m_00"
+      ]
+    },
+    "jason/13275913/44e21c90": {
+      "npcModels": [
+        "Merman"
+      ],
+      "npcSearch": [
+        "cs_merman"
+      ]
+    },
+    "jason/1a63cd8e/44e21c90": {
+      "npcModels": [
+        "Polcc M"
+      ],
+      "npcSearch": [
+        "ie_polcc_m_00"
+      ]
+    },
+    "jason/26fbe077/44e21c90": {
+      "npcModels": [
+        "Guardia (M)",
+        "Restaurant Staff Host Casual (M)"
+      ],
+      "npcSearch": [
+        "g_m_m_guardia_00",
+        "s_m_x_aa_restaurantstaffhostcasual_00"
+      ]
+    },
+    "jason/2aa17e91/44e21c90": {
+      "npcModels": [
+        "Smgrb M"
+      ],
+      "npcSearch": [
+        "ie_smgrb_m_00"
+      ]
+    },
+    "jason/31e1a092/44e21c90": {
+      "npcModels": [
+        "Polcc M"
+      ],
+      "npcSearch": [
+        "ie_polcc_m_00"
+      ]
+    },
+    "jason/408405aa/44e21c90": {
+      "npcModels": [
+        "Polcc M"
+      ],
+      "npcSearch": [
+        "ie_polcc_m_00"
+      ]
+    },
+    "jason/44b41d4b/44e21c90": {
+      "npcModels": [
+        "Htfsh M"
+      ],
+      "npcSearch": [
+        "ie_htfsh_m_00"
+      ]
+    },
+    "jason/45ea9958/44e21c90": {
+      "npcModels": [
+        "Gil Reynolds"
+      ],
+      "npcSearch": [
+        "cs_gil_reynolds"
+      ]
+    },
+    "jason/499964a2/44e21c90": {
+      "npcModels": [
+        "Hotel Playboy"
+      ],
+      "npcSearch": [
+        "cs_hotel_playboy"
+      ]
+    },
+    "jason/5275975e/44e21c90": {
+      "npcModels": [
+        "Ha M"
+      ],
+      "npcSearch": [
+        "ie_ha_m_00"
+      ]
+    },
+    "jason/5424b945/44e21c90": {
+      "npcModels": [
+        "Polcc M"
+      ],
+      "npcSearch": [
+        "ie_polcc_m_00"
+      ]
+    },
+    "jason/5659a4cf/44e21c90": {
+      "npcModels": [
+        "Ag Tss M"
+      ],
+      "npcSearch": [
+        "ag_tss_m_00"
+      ]
+    },
+    "jason/566c6919/44e21c90": {
+      "npcModels": [
+        "Dtchdt M"
+      ],
+      "npcSearch": [
+        "ex_dtchdt_m_00"
+      ]
+    },
+    "jason/5a4a0cb8/44e21c90": {
+      "npcModels": [
+        "Fap (M)",
+        "M Mny Party M"
+      ],
+      "npcSearch": [
+        "g_m_m_fap_00",
+        "m_mny_party_m_01"
+      ]
+    },
+    "jason/7164f04c/44e21c90": {
+      "npcModels": [
+        "Fmhe M",
+        "M Bil Fun M"
+      ],
+      "npcSearch": [
+        "ie_fmhe_m_00",
+        "m_bil_fun_m_00"
+      ]
+    },
+    "jason/764295ab/44e21c90": {
+      "npcModels": [
+        "Polcc M"
+      ],
+      "npcSearch": [
+        "ie_polcc_m_00"
+      ]
+    },
+    "jason/83350801/44e21c90": {
+      "npcModels": [
+        "Discohs M"
+      ],
+      "npcSearch": [
+        "ex_discohs_m_00"
+      ]
+    },
+    "jason/87fe65df/44e21c90": {
+      "npcModels": [
+        "Cti Deal Sltc M"
+      ],
+      "npcSearch": [
+        "cti_deal_sltc_m_00"
+      ]
+    },
+    "jason/8a8f4553/44e21c90": {
+      "npcModels": [
+        "Merman"
+      ],
+      "npcSearch": [
+        "cs_merman"
+      ]
+    },
+    "jason/9851d678/44e21c90": {
+      "npcModels": [
+        "Dtchdt M"
+      ],
+      "npcSearch": [
+        "ex_dtchdt_m_00"
+      ]
+    },
+    "jason/9a68cb54/44e21c90": {
+      "npcModels": [
+        "Tortr M"
+      ],
+      "npcSearch": [
+        "ie_tortr_m_01"
+      ]
+    },
+    "jason/9e0cbabd/44e21c90": {
+      "npcModels": [
+        "Hotel Playboy"
+      ],
+      "npcSearch": [
+        "cs_hotel_playboy"
+      ]
+    },
+    "jason/a28d8da0/44e21c90": {
+      "npcModels": [
+        "Unidentified model"
+      ],
+      "npcSearch": []
+    },
+    "jason/a2e5ef14/44e21c90": {
+      "npcModels": [
+        "Ag Beu M",
+        "Cmp Cmush M",
+        "Cmp Grlab M",
+        "Cti Deal Dcrl M",
+        "Dodos Rising (M)",
+        "Farmtr M",
+        "Myways (M)",
+        "Raul"
+      ],
+      "npcSearch": [
+        "a_m_m_myways_00",
+        "a_m_x_dodos_rising_00",
+        "ag_beu_m_00",
+        "cmp_cmush_m_00",
+        "cmp_grlab_m_00",
+        "cs_raul",
+        "css_farmtr_m_00",
+        "cti_deal_dcrl_m_00"
+      ]
+    },
+    "jason/ae55c064/44e21c90": {
+      "npcModels": [
+        "Eco Moint M",
+        "Eco Monk M"
+      ],
+      "npcSearch": [
+        "csc_eco_moint_m_00",
+        "csc_eco_monk_m_00"
+      ]
+    },
+    "jason/aec16a48/44e21c90": {
+      "npcModels": [
+        "Chart Bachelor",
+        "Chart Bestman",
+        "Chart Friend"
+      ],
+      "npcSearch": [
+        "cs_chart_bachelor",
+        "cs_chart_bestman",
+        "cs_chart_friend"
+      ]
+    },
+    "jason/b049e8a5/44e21c90": {
+      "npcModels": [
+        "Unidentified model"
+      ],
+      "npcSearch": []
+    },
+    "jason/b5e1e9e8/44e21c90": {
+      "npcModels": [
+        "Smgrb M"
+      ],
+      "npcSearch": [
+        "ie_smgrb_m_00"
+      ]
+    },
+    "jason/b93f835c/44e21c90": {
+      "npcModels": [
+        "Eco Moint M",
+        "Eco Monk M",
+        "Smgrb M",
+        "Tattooparlour Casual Low"
+      ],
+      "npcSearch": [
+        "csc_eco_moint_m_00",
+        "csc_eco_monk_m_00",
+        "ie_smgrb_m_00",
+        "s_m_x_sy_tattooparlour_casual_mixed_low_00"
+      ]
+    },
+    "jason/c69879c5/44e21c90": {
+      "npcModels": [
+        "Polcc M"
+      ],
+      "npcSearch": [
+        "ie_polcc_m_00"
+      ]
+    },
+    "jason/c961c1de/44e21c90": {
+      "npcModels": [
+        "Dodos Rising (M)",
+        "Eco Moint M"
+      ],
+      "npcSearch": [
+        "a_m_x_dodos_rising_00",
+        "csc_eco_moint_m_00"
+      ]
+    },
+    "jason/cdc9fafa/44e21c90": {
+      "npcModels": [
+        "M Bil Fun M"
+      ],
+      "npcSearch": [
+        "m_bil_fun_m_00"
+      ]
+    },
+    "jason/db90cf40/44e21c90": {
+      "npcModels": [
+        "Cti Deal Ltcc M",
+        "Fap (M)",
+        "M Clb Tower M",
+        "M Mny Party M"
+      ],
+      "npcSearch": [
+        "cti_deal_ltcc_m_00",
+        "g_m_m_fap_00",
+        "m_clb_tower_m_00",
+        "m_mny_party_m_01"
+      ]
+    },
+    "jason/e5853c87/44e21c90": {
+      "npcModels": [
+        "Smgrb M"
+      ],
+      "npcSearch": [
+        "ie_smgrb_m_00"
+      ]
+    },
+    "jason/ed18ae9d/44e21c90": {
+      "npcModels": [
+        "Tattooparlour Casual Low"
+      ],
+      "npcSearch": [
+        "s_m_x_sy_tattooparlour_casual_mixed_low_00"
+      ]
+    },
+    "jason/f253ef95/44e21c90": {
+      "npcModels": [
+        "Polcc M"
+      ],
+      "npcSearch": [
+        "ie_polcc_m_00"
+      ]
+    },
+    "jason/f2b22559/44e21c90": {
+      "npcModels": [
+        "Policehelicopter",
+        "Unidentified model"
+      ],
+      "npcSearch": [
+        "s_m_x_mc_policehelicopter_00"
+      ]
+    },
+    "jason/f6ecd8e2/44e21c90": {
+      "npcModels": [
+        "Discohs M"
+      ],
+      "npcSearch": [
+        "ex_discohs_m_00"
+      ]
+    },
+    "lucia/040588cb/44e21c90": {
+      "npcModels": [
+        "M Clb Tower F"
+      ],
+      "npcSearch": [
+        "m_clb_tower_f_00"
+      ]
+    },
+    "lucia/1304977e/44e21c90": {
+      "npcModels": [
+        "Camila Fuentes"
+      ],
+      "npcSearch": [
+        "cs_camila_fuentes"
+      ]
+    },
+    "lucia/1cd3b40f/44e21c90": {
+      "npcModels": [
+        "Ag Beu Player02 F",
+        "Ag Beuz F",
+        "Ci Up Mmcops F",
+        "Cmp Kstsh F",
+        "Com Kbos Colat F",
+        "Deputy Preci",
+        "Drt Final F",
+        "Eco Whale F"
+      ],
+      "npcSearch": [
+        "ag_beu_player02_f_00",
+        "ag_beuz_f_00",
+        "ci_up_mmcops_f_00",
+        "cmp_kstsh_f_01",
+        "com_kbos_colat_f_00",
+        "cs_deputy_preci",
+        "csc_drt_final_f_02",
+        "csc_eco_whale_f_00"
+      ]
+    },
+    "lucia/2d717649/44e21c90": {
+      "npcModels": [
+        "Scuba Boat",
+        "Scuba Diving (F)"
+      ],
+      "npcSearch": [
+        "a_f_x_aa_scubaboat_mixed_mixed_mid_00",
+        "a_f_x_aa_scubadiving_mixed_mixed_mid_00"
+      ]
+    },
+    "lucia/356158ca/44e21c90": {
+      "npcModels": [
+        "Dtchdt M"
+      ],
+      "npcSearch": [
+        "ex_dtchdt_m_02"
+      ]
+    },
+    "lucia/739e9f8d/44e21c90": {
+      "npcModels": [
+        "Sexrb F"
+      ],
+      "npcSearch": [
+        "ie_sexrb_f_00"
+      ]
+    },
+    "lucia/759d771d/44e21c90": {
+      "npcModels": [
+        "Dtchdt M"
+      ],
+      "npcSearch": [
+        "ex_dtchdt_m_02"
+      ]
+    },
+    "lucia/7756aa73/44e21c90": {
+      "npcModels": [
+        "Kingfishers (F)",
+        "M Mtl Cont F",
+        "Unidentified model",
+        "Unstablepop"
+      ],
+      "npcSearch": [
+        "a_f_x_kl_unstablepop_mixed_mixed_mid_00",
+        "g_f_m_kingfishers_00",
+        "m_mtl_cont_f_00"
+      ]
+    },
+    "lucia/99de687d/44e21c90": {
+      "npcModels": [
+        "Scuba Diving (F)"
+      ],
+      "npcSearch": [
+        "a_f_x_aa_scubadiving_mixed_mixed_mid_00"
+      ]
+    },
+    "lucia/be75df73/44e21c90": {
+      "npcModels": [
+        "Scuba Boat",
+        "Scuba Diving (F)"
+      ],
+      "npcSearch": [
+        "a_f_x_aa_scubaboat_mixed_mixed_mid_00",
+        "a_f_x_aa_scubadiving_mixed_mixed_mid_00"
+      ]
+    },
+    "lucia/c0ef1b4e/44e21c90": {
+      "npcModels": [
+        "Firefighteruniform",
+        "M Air Hack F"
+      ],
+      "npcSearch": [
+        "m_air_hack_f_01",
+        "s_f_x_kc_firefighteruniform_00",
+        "s_f_x_lc_firefighteruniform_00",
+        "s_f_x_lx_firefighteruniform_00",
+        "s_f_x_mc_firefighteruniform_00",
+        "s_f_x_vd_firefighteruniform_00"
+      ]
+    },
+    "lucia/d37144eb/44e21c90": {
+      "npcModels": [
+        "Hammer Lady",
+        "M Clb Tower F",
+        "Rita",
+        "Unstablepop"
+      ],
+      "npcSearch": [
+        "a_f_x_kl_unstablepop_mixed_mixed_mid_00",
+        "cs_hammerlady",
+        "cs_rita",
+        "m_clb_tower_f_00"
+      ]
+    }
+  },
+  "sha256": "b4d2b66475a4d7b311ba6d91d045a48bc167c6c6a8346540b8965f13de5bc606",
+  "source": "npc-drawables.tsv"
+}

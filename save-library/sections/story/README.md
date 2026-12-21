@@ -59,3 +59,7 @@ Check prerequisites before writing progression or rewards.
 - [tasks__SIDE_MISSIONS.json](../../generated/named/full/tasks__SIDE_MISSIONS.json)
 - [tasks__STORY_TITLES.json](../../generated/named/full/tasks__STORY_TITLES.json)
 - [tasks__TYPES.json](../../generated/named/full/tasks__TYPES.json)
+
+## Additional references
+
+- [mission-layout-leads.tsv](mission-layout-leads.tsv)

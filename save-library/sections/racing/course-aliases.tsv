@@ -1,0 +1,42 @@
+Qualifier	Course alias	Course code	Existing series	Evidence
+0xf600aec8	course_acr_or_hs_a	ACR OR HS A		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xbc6ebba5	course_acr_or_hs_b	ACR OR HS B		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x138ed13e	course_acr_or_mo_a	ACR OR MO A		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xe9bf7da0	course_acr_or_mo_b	ACR OR MO B		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x3bc1fa0e	course_acr_or_mx_a	ACR OR MX A	Beach off-road 1	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xff7f818a	course_acr_or_mx_b	ACR OR MX B	Beach off-road 2	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x3998e6ec	course_acr_or_mx_b_b	ACR OR MX B B		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x1545ad16	course_acr_or_mx_c	ACR OR MX C	Beach off-road 3	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x933828f9	course_acr_or_mx_d	ACR OR MX D	Beach off-road 4	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x7a88f79b	course_acr_or_mx_e	ACR OR MX E	Beach off-road 5	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x4849131c	course_acr_or_mx_f	ACR OR MX F	Beach off-road 6	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xa9710164	course_acr_sr_kc_f	ACR SR KC F		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xdc4de70d	course_acr_sr_kc_j	ACR SR KC J		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x063f3aef	course_acr_sr_kc_k	ACR SR KC K		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xf2f6f630	course_acr_sr_lc_cs	ACR SR LC CS		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x3a97b294	course_acr_sr_lc_f	ACR SR LC F		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x2df90ee6	course_acr_sr_lc_or3	ACR SR LC OR3		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x959544ac	course_acr_sr_rc_a	ACR SR RC A		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x520f3da1	course_acr_sr_rc_c	ACR SR RC C		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x35dfe3cc	course_acr_sr_vb_c	ACR SR VB C		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xd88ca927	course_acr_sr_vb_e	ACR SR VB E		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xba1e9b50	course_acr_sr_vc_a	ACR SR VC A		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xc84cb7ac	course_acr_sr_vc_b	ACR SR VC B		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x1cd960c4	course_acr_sr_vc_d	ACR SR VC D		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x45ed32eb	course_acr_sr_vc_g	ACR SR VC G		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x62fc6d09	course_acr_sr_vc_h	ACR SR VC H		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x3cb1207f	course_acr_sr_vc_i	ACR SR VC I		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xe2b74c00	course_acr_tr_gr_a	ACR TR GR A		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xcd8a21a6	course_acr_tr_gr_b	ACR TR GR B		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xbf54853b	course_acr_tr_gr_c	ACR TR GR C	Motorsport Park 1	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x40500734	course_acr_tr_gr_d	ACR TR GR D	Motorsport Park 2	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xb9dffa52	course_acr_tr_gr_e	ACR TR GR E	Motorsport Park 3	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xaad55c3d	course_acr_tr_gr_f	ACR TR GR F	Motorsport Park 4	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x968b33a9	course_acr_tr_gr_g	ACR TR GR G	Motorsport Park 5	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x39ef7a77	course_acr_tr_gr_h	ACR TR GR H	Motorsport Park 6	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x2c40df1a	course_acr_tr_gr_i	ACR TR GR I	Motorsport Park 7	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x1759b54c	course_acr_tr_gr_j	ACR TR GR J	Motorsport Park 8	Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0x8a528867	course_acr_tr_gr_rc	ACR TR GR RC		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xfc237a04	course_acrc_ab_last	ACRC AB LAST		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xecd5c9f9	course_acrc_ab_oval	ACRC AB OVAL		Hashmap.txt@f407c8a75b5b / exact stat qualifier
+0xc85c8052	course_csc_srs_meet	CSC SRS MEET		Hashmap.txt@f407c8a75b5b / exact stat qualifier

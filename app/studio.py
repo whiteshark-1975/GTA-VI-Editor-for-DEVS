@@ -15,19 +15,18 @@ import checklist
 import compendium
 import discovery
 import progress_fields
+import challenge_counters
+import challenge_scores
+import last_mission
+import cheat_extras
+import additional_stats
 import animal_stat_creation
-import mission_totals
 import preset_stunts
 import preset_medals
 import range_awards
 import range_counters
 import weapon_discovery
 import studied_fields
-import challenge_counters
-import challenge_scores
-import last_mission
-import cheat_extras
-import additional_stats
 import robbery_fields
 import vehicles_compendium as vehicles
 import featurelib
@@ -947,17 +946,13 @@ def batch(editor, body, verify, preview=False):
             raise EditorError("bad_request","Incomplete edit. Reload the save before trying again.")
         if change.get("mode") in ("card","collection","robbery","scan","stunt_run_value","kit_collected",
                                    gang_fields.DISCOVERY_MODE,region_visits.MODE,range_counters.MODE,weapon_discovery.MODE,
-                                   mission_totals.MODE,animal_stat_creation.MODE):
+                                   "mission_total",animal_stat_creation.MODE):
             target=(change["mode"],change["section"].lower(),change["path"].lower())
             if target in record_targets:
                 raise EditorError("bad_request","This record has multiple changes to the same field. Choose one value.")
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
-    mission_paths = {c["path"] for c in changes if c.get("mode") == mission_totals.MODE}
-    if any(c.get("mode") != mission_totals.MODE and c.get("section", "").lower() == "0635cbd9"
-           and c["path"] in mission_paths for c in changes if c.get("mode") != "studio"):
-        raise EditorError("bad_request", "Choose one edit for each saved mission total.")
     collection_times = progress_fields.plan_collection_times(editor._save, changes, EditorError)
     stats_paths = Counter(c["path"] for c in changes if c.get("section") == "0635cbd9")
     repeated_paths = {path for path, count in stats_paths.items() if count > 1}
@@ -972,6 +967,8 @@ def batch(editor, body, verify, preview=False):
     range_counters.check_batch(editor, changes, EditorError)
     weapon_discovery.check_batch(editor, changes, EditorError)
     studied_fields.check_batch(editor, changes, EditorError)
+    robbery_fields.check_history_batch(editor._save, changes, EditorError)
+    robbery_fields.check_bank_records_batch(editor._save, changes, EditorError)
     challenge_counters.check_batch(editor._save, changes, EditorError)
     last_mission.check_batch(editor._save, changes, EditorError)
     cheat_extras.check_batch(editor._save, changes, EditorError)
@@ -981,8 +978,6 @@ def batch(editor, body, verify, preview=False):
         challenge_scores.check_batch(editor._save, changes, EditorError)
     except challenge_scores.READ_ERRORS as exc:
         raise EditorError("not_editable", "The saved challenge scores could not be verified.") from exc
-    robbery_fields.check_history_batch(editor._save, changes, EditorError)
-    robbery_fields.check_bank_records_batch(editor._save, changes, EditorError)
     check_gang_totals(editor, changes)
     edited_discovery = {c["path"].rsplit("/", 1)[0] for c in changes if c["mode"] == gang_fields.DISCOVERY_MODE}
     if any(c["mode"] == "gang" and c["path"].endswith(("/hideout", "/clear"))
@@ -1066,7 +1061,8 @@ def batch(editor, body, verify, preview=False):
             mode = change.get('mode')
             if mode in ("gun_setup", challenge_scores.MODE):
                 continue
-            if mode in ('vehicle_discovery','animal_discovery',progress_fields.COLLECTION_TIME_MODE) or (preset and mode in ("preset_stunts","preset_medals","range_award")):
+            if mode in ('vehicle_discovery', 'animal_discovery', progress_fields.COLLECTION_TIME_MODE) or (
+                    preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
             expected = change['expected']
             if mode in ('garage', 'wardrobe'):
@@ -1164,7 +1160,7 @@ def batch(editor, body, verify, preview=False):
             offers.extend(watch_rewards.offers(original,stage,changes,EditorError))
             import gang_rewards
             offers.extend(gang_rewards.offers(editor._save,stage,changes,effects))
-        linked_edits=[c["expected"] for c in changes if c.get("mode") in ("weapon_stat","consumption_stat",mission_totals.MODE)
+        linked_edits=[c["expected"] for c in changes if c.get("mode") in ("weapon_stat","consumption_stat","mission_total")
                       or (c.get("mode")=="money_stat" and c["expected"][0]==featurelib.h("numpurchased"))]
         if linked_edits:
             import weapon_records
@@ -1174,7 +1170,8 @@ def batch(editor, body, verify, preview=False):
             if links:
                 from progress_compare import duration
                 labels={}
-                if mission_paths:
+                if any(c.get("mode") == "mission_total" for c in changes):
+                    import mission_totals
                     labels.update({v["path"]:(r["label"], "count") for r in mission_totals.rows(editor)
                                    for v in r["values"] if v["label"] == "Total"})
                 if any(c[0]==featurelib.h("numpurchased") for c in linked_edits):
@@ -1186,8 +1183,12 @@ def batch(editor, body, verify, preview=False):
                 labels.update({v["path"]:(r["label"],v["label"]) for tab in weapon_tabs
                         for r in editor._weapon_fields(tab) for v in r["values"]
                         if v["label"] in ("Held time","Kills") and v.get("path")})
+                import consumption_records
+                if any((c[0], c[3]) in consumption_records.HISTORY_LINKS for c in linked_edits):
+                    labels.update({v["path"]:(r["historyGroup"]+" · "+r["label"], "count")
+                                   for r in consumption_records.history_rows(editor) for v in r["values"]
+                                   if v["label"] == "Total"})
                 if any(c[0]==featurelib.h("numconsumed") for c in linked_edits):
-                    import consumption_records
                     labels.update({v["path"]:(r["description"]+" · "+r["label"],"Count")
                                    for r in consumption_records.rows(editor) for v in r["values"]
                                    if v.get("path") and v["label"]=="Shared"})

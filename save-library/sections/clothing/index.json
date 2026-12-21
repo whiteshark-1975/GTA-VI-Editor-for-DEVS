@@ -138,6 +138,11 @@
     "generated/named/full/tattoodata__UNNAMED.json",
     "generated/named/full/tattoos__LOOK_RECORDS.json",
     "generated/named/full/tattoos__WHO.json",
-    "generated/named/full/wearstates__GAME.json"
+    "generated/named/full/wearstates__GAME.json",
+    "../app/wardrobe_npc_references.py",
+    "sections/clothing/clothing-display-names.json",
+    "sections/clothing/kit-drawable-evidence.tsv",
+    "sections/clothing/npc-drawables.tsv",
+    "sections/clothing/wardrobe-npc-references.json"
   ]
 }

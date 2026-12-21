@@ -1,5 +1,7 @@
 """Per-character wardrobe inventory and listed saved outfits."""
 import hashlib
+import json
+from pathlib import Path
 from collections import Counter
 
 import equip
@@ -10,10 +12,15 @@ import outfiteditor
 import outfits
 import removeclothes
 import body_fields
+import wardrobe_npc_references
 
 SECTION = "d3f59a5e"
 PEOPLE = ("lucia", "jason")
 CATALOG = {x["id"]: x for x in items.catalog()["items"] if x["l"] == 4}
+try:
+    DISPLAY_NAMES = json.loads(Path(__file__).with_name("clothing-display-names.json").read_bytes())
+except (OSError,ValueError):
+    DISPLAY_NAMES = {}
 GROUPS = {"tops": "Tops", "bottoms": "Bottoms", "shoes": "Shoes", "hats": "Headwear",
           "glasses": "Eyewear", "jewellery": "Jewellery",
           "piercings": "Piercings", "underwear": "Underwear", "other": "Other"}
@@ -164,8 +171,10 @@ def snapshot(data, who):
             if info["who"] == who:
                 costume.setdefault((k, f"{equip.BASE:08x}"), "NPC · "+info["cat"])
         for (k, st), source in costume.items():
+            blocked = k in outfit["noShow"]
+            model_context = wardrobe_npc_references.get(who, k, st) if not blocked else {}
             result["costumes"].append(dict(id=k, state=st, name=garmentnames.label(k) or "Unidentified piece",
-                                           source=source, blocked=k in outfit["noShow"]))
+                                           source=source, blocked=blocked, **model_context))
     ids = items.clothing_ids(who)
     extra = [k for k, m in CATALOG.items() if "itemdb" in m["tg"] and items.WHO_CODE[who] in m["c"]
              and int(k, 16) not in items.VEST_GARMENTS]
@@ -208,6 +217,9 @@ def snapshot(data, who):
             layer=slot, canWear=can_wear, kitState=state,
             aliases=garmentnames.ALSO.get(k, []), luxury="watch" in tags,
             story="story" in tags, extra="itemdb" in tags, experimental=bool({"gamedata","edited","itemdb"}.intersection(tags))))
+        display=DISPLAY_NAMES.get(k)
+        if display and (label==display["label"] or label.startswith(display["label"]+", ")):
+            result["clothes"][-1].update(displayName=display["label"],styleFamily=display["family"])
     result["clothes"].sort(key=lambda row: row["name"].casefold())
     result["layers"] = sorted(layers.values(), key=lambda x:x["name"])
     result["values"] = [dict(label="Owned", value=len(have.intersection(ids)), readOnly=True),

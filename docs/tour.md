@@ -1,0 +1,39 @@
+# Preview 10 in pictures
+
+[Editor overview](../README.md) · [Manual](../GUIDE.md) · [Changes](../CHANGELOG.md)
+
+## Find a replacement by name
+
+Compare the installed part with a candidate for the same model and slot. The picker covers 505 combinations across 169 models. Check fit in game.
+
+![Garage parts in the editor](garage-parts.png)
+
+## Inspect a decal before removing a part
+
+Removing the component also removes its decal. Restore part reverses the pending removal.
+
+![Garage decals in the editor](garage-decals.png)
+
+## Match a finish across a weapon
+
+Choose a common finish for compatible parts, then adjust the frame or attachments individually.
+
+![Gun finishes in the editor](gun-finishes.png)
+
+## Compare styles of one garment
+
+Give or remove individual styles. Back to results returns to the list you were browsing.
+
+![Wardrobe styles in the editor](wardrobe-styles.png)
+
+## Find an NPC piece by model
+
+Try a scuba tank on a saved Lucia outfit. Experimental pieces may disappear when the game reloads.
+
+![NPC outfits in the editor](npc-outfits.png)
+
+## Edit a single race
+
+Select one of 41 courses to see its five counters together. The venue has separate totals.
+
+![Race courses in the editor](race-courses.png)

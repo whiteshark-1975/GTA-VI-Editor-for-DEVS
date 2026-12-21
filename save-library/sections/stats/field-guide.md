@@ -101,3 +101,9 @@ Use the qualifier with the Total owner and the `studied` base. A blank qualifier
 - `0x4fa68fa3` covers the animal pages excluding Other. The normal discovery operation checks both counts against actual entries and updates the applicable totals together.
 - `vehicles` and `weapons` are broad totals. Keep them separate from base vehicles and standard weapons. Vehicle page counters with names starting in `progressmenuvehicle` must be checked by qualifier. Page sums disagree with observed totals on some saves.
 - `0x8b30431d` tracked Transport in earlier comparisons. The same series also matched a Standout counter. Keep its exact label open until independent evidence separates them. `0x0c2adc23` has no verified category. See the observations in [vehicles_compendium.py](../../engine/vehicles_compendium.py).
+
+## Reading owner totals in Preview 10
+
+For Consumption history, resolve the base, qualifier, owner and data type together. Item uses, buffs and overpowers can link a character edit to the total only when the three rows are unique, have owners 0, 2 and 1 in total, Jason and Lucia order, belong to the same group and already add up. An explicit total takes precedence. Health-state time uses exact signed 64-bit storage with an unknown unit. Keep it as a decimal string in the browser.
+
+In Combat, preserve the distinction between deaths overall and deaths by cause. Do not divide a cause between characters based on the overall ratio. In Travel, taxi purchases and passenger uses are independent. The released 999% v1.0.2 sample has 0 purchases and 184 passenger uses. These are separate from totals in other samples.

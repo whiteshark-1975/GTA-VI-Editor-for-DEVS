@@ -3,8 +3,8 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-import challenge_counters
 import challenges as ch
+import challenge_counters
 import collectibles2 as coll
 import featurelib as fl
 import items
@@ -563,7 +563,7 @@ def update(editor, section, path, value, expected, mode, error):
             return {"changed": False, "value": value}
         if mode == "challenge":
             if not value:
-                raise error("not_editable", "Completed challenge history cannot be reconstructed")
+                raise error("not_editable", challenge_counters.LOCK_REASON)
             try:
                 challenge_counters.verify_completion(fl.Save(data), ident)
             except challenge_counters.READ_ERRORS as exc:
