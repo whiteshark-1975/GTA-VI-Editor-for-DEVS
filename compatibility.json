@@ -10,11 +10,11 @@
       },
       "library": {
         "version": "1.0.0",
-        "commit": "54c2875937d7b452e2e7248219a4d17b5ed93cba",
-        "manifest_sha256": "e62fffd41dd0b3fb3b3b9320c47ef0fe99d7d704f56265c8fb1fcc64fa14d0d3"
+        "commit": "59fc898ca0bbfc513d0e05b562778410d9d8f008",
+        "manifest_sha256": "64f7ba82056bbaf3a4645c7a89bdee39fa94a8c4d6128b859536924cc5088b37"
       }
     },
-    "bundled_library_manifest_sha256": "64d3eda8b5271a6d290384b4148b39b9cc57f2cf5a878f9be998b3fa64993111",
+    "bundled_library_manifest_sha256": "6631a3c8dd86349a9ecc8999e1091ea4eb6d7f72615f38b9c2662394a61e0d63",
     "joined_lookup_sha256": "15fceb281e1714ad1b0e0f48866239fb4545ceb549907f34738b9bc1c2d2279e"
   }
 }

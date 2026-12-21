@@ -1,0 +1,16 @@
+Capture	Branch	Parent capture	Planned action	What to observe	Status	Actual slot	Save timestamp	Character	Location	Mission	Objective before	Objective after	Choice	World changes	Notes
+01	A		First manual save allowed after the prologue	Record the playable character, available objectives, residence and map markers.	Planned										
+02	A	01	Save again without starting an activity	Idle control. Record elapsed time, automatic calls and background changes.	Planned										
+03	A	02	Before accepting the first available mission	Copy the exact title and objective. If already active, record that fact.	Planned										
+04	A	03	First allowed save after accepting	Note the objective and any character switch. Skip if saving is blocked.	Planned										
+05	A	04	After the first objective changes	Record the previous and current text. Skip if saving is blocked.	Planned										
+06	A	05	Immediately before the first meaningful decision	Describe the options as shown. If there is no decision, skip the branch captures.	Planned										
+07	A	06	First permitted save after choice A	Record the actual decision, immediate effects and any changed objectives.	Planned										
+08	A	07	Immediately after completion	Record outcome, rewards, calls and newly available missions.	Planned										
+09	A	08	Reload capture 08 and save without acting	Check spawn, objective, residence and what persists.	Planned										
+10	B	06	Reload the verified pre-choice save and choose B	Repeat the same route. Change only the decision where possible.	Planned										
+11	B	10	After the same mission completes on B	Compare outcome, rewards and follow-up objectives with 08.	Planned										
+12	B	11	Reload capture 11 and save without acting	Compare against 09. Record automatic calls separately.	Planned										
+13	A	09	Resume the chosen main branch before the next objective	If keeping B, change branch and parent to B and 12 first.	Planned										
+14	A	13	First permitted save after the next objective or call	Check new contacts, safehouse access, garages and world markers.	Planned										
+15	A	14	Reload and verify the next playable objective	Archive before reusing slots. Carry this capture into the next batch.	Planned										

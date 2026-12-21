@@ -4059,6 +4059,10 @@
     "bytes": 40595,
     "sha256": "cb62451fe4ef9a8d9b927955a8e31a800aa05f73da544f192b2646c50925da4e"
   },
+  "sections/story/capture-guide.md": {
+    "bytes": 3668,
+    "sha256": "04f47131385497ef7114367484f9d16674d91ba4b57e9a357dc19ffe2e4e4f10"
+  },
   "sections/story/field-guide.md": {
     "bytes": 1808,
     "sha256": "98c33e23a08aafc117a59ca922edc749de979a8fa1a1b922aaadcd3b7f338612"
@@ -4067,13 +4071,17 @@
     "bytes": 2045,
     "sha256": "a7b72126d1028e8ca07d7067a94b5a28a84119d2c35fd71a3acfbd97d466cb95"
   },
+  "sections/story/mission-captures.tsv": {
+    "bytes": 2216,
+    "sha256": "bd1bf5165e53ed141c239878c11f3beb294ccd1dd9b79c23a5c779f3ecc59077"
+  },
   "sections/story/mission-layout-leads.tsv": {
     "bytes": 2603,
     "sha256": "616838a51854e0027738d39a73ab67ffc753aa64eaca9f59cb3428163525d8da"
   },
   "sections/story/README.md": {
-    "bytes": 4186,
-    "sha256": "a742d78a0f4eae909baf7b1b5a2a09d564bb57ef80a81812b39b7fad7dd9ff5f"
+    "bytes": 5012,
+    "sha256": "df619edc2bf574f57e30eb702608e6857da45f0a250ddbb15312797b7864b275"
   },
   "sections/story/story-order.json": {
     "bytes": 1219,

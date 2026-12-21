@@ -84,6 +84,7 @@ import driving_records  # noqa: E402
 import consumption_records
 import mission_totals
 import last_mission
+import story_events
 import socialposts
 import cheat_extras
 import additional_stats
@@ -2060,7 +2061,8 @@ class SaveEditor:
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
             **({"consumptionHistory": consumption_history} if consumption_history else {}),
-            **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save)}
+            **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save),
+                "storyEvidence": story_events.evidence(self._save)}
                if domain == "story-recap" and not raw else {}),
             **({"contactTotals": category_views.contact_totals(self)} if domain == "contacts" and not raw else {}),
             **({"additionalStats": additional_stats.rows(self._save, domain, subnav)} if not raw else {}),

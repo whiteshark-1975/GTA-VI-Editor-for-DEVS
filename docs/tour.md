@@ -205,3 +205,9 @@ Choose options in **999% Me** and select **Export preset**. Open a different sav
 ![Choose options](preset-options.png)
 
 ![Review a file with a retired option](preset-import.png)
+
+## Inspect story state and re-offer eligible events
+
+Open **Story Recap → Story state & events** to check the saved chapter tags, last title, story completion records and script activity. Expand an available event, read what it changes and stage it for Apply. The 1010 x Grotti Collab action marks Lucia’s existing post as read. It does not award the car or garage. No Paws Clause and Raul’s call are experimental and require explicit opt-in. Bad Driver shows status only.
+
+![Company Cars story checks](story-state.png)

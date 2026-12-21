@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Story state](docs/story-state.png) · Inspect story state and re-offer eligible events.
+
 - [Portable presets](docs/preset-import.png) · Save a reusable 999% Me selection, review skipped choices and preview its effect on a different save.
 
 - [Save health](docs/repairs.png) · Save health separates proposed repairs from records needing inspection. Stage individual earned race unlocks or per-character inventory repairs before Apply.

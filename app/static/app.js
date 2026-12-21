@@ -544,6 +544,7 @@ async function readFields(request){
   state.stuntTotals = payload.stuntTotals;
   state.missionTotals = payload.missionTotals || [];
   state.lastMission = payload.lastMission || null;
+  state.storyEvidence = payload.storyEvidence || null;
   state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
   state.raceTotals = payload.raceTotals;
@@ -2456,6 +2457,7 @@ function renderFields() {
   }
   list.replaceChildren();
   renderStudiedCounters(list);
+  if(state.selectedDomain==="story-recap")renderStoryEvidence(list);
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
@@ -4785,6 +4787,79 @@ function progressRow(row) {
     return item;
   });
   return {...row, values};
+}
+
+function renderStoryEvidence(parent){
+  const data=state.storyEvidence;
+  if(!data)return;
+  const add=(parent,tag,text="",className="")=>{
+    const el=document.createElement(tag);
+    el.textContent=text;
+    if(className)el.className=className;
+    parent.append(el);
+    return el;
+  };
+  const panel=add(parent,"details","","story-evidence");
+  add(panel,"summary","Story state & events");
+  const metrics=add(panel,"dl","","story-evidence-metrics");
+  for(const [label,value] of [
+    ["Saved chapter tag",data.chapter],["Highest chapter completion tag",data.completed===0?"None recorded":data.completed],
+    ["Story completion records",data.storyCount],["Active flow commands",data.active],
+    ["Finished flow nodes",data.finished],["Last recorded title",data.lastTitle],
+  ]){
+    const pair=add(metrics,"div");
+    add(pair,"dt",label);
+    add(pair,"dd",String(value??"Unavailable"));
+  }
+  if(data.storyTypes)add(panel,"small","Completion records by type · Type 1 "+data.storyTypes[0]+" · Type 3 "+data.storyTypes[1],"muted");
+  add(panel,"p","Flow commands can include timers and conditions. These counts do not identify the next playable mission.","muted");
+  const events=add(panel,"div","","story-event-list");
+  const statuses={missed:"Missed",unopened:"Unopened",done:"Completed",open:"Open",not_reached:"Not reached",
+    no_sign:"No stalled call detected",stuck:"Stalled call detected",armed:"Call ready",unknown:"Unverified"};
+  const effects={
+    collab1010:"Marks Lucia’s existing collab post as read so the game can offer the event again.",
+    noPawsClause:"Resets the verified No Paws encounter flags and restores its waiting command.",
+    raulCall:"Moves the verified finished call node back to the active command list.",
+  };
+  for(const event of data.events){
+    const card=add(events,"section","","story-event");
+    add(card,"h4",event.name);
+    add(card,"p",event.restored?"Re-offer markers already reset":statuses[event.state]||"Unverified","story-event-state");
+    if(event.key==="badDriver")add(card,"small","Saved status only","muted");
+    else if(!event.offered&&!event.restored&&["missed","stuck","unopened"].includes(event.state))
+      add(card,"small","Re-offer unavailable for this saved layout.","muted");
+    if(!event.offered)continue;
+    const preview=add(card,"details","","story-event-preview");
+    add(preview,"summary","Review "+event.name+" re-offer");
+    add(preview,"p",effects[event.key]);
+    const item={mode:"studio",section:"studio",path:"story-event/"+event.key,
+      expected:state.revision,recordName:event.name,label:"Re-offer event"};
+    const key=pendingKey(item);
+    let consent;
+    if(event.experimental){
+      add(preview,"p","Experimental recipe. Check the event in-game after loading the edited copy.");
+      const label=add(preview,"label");
+      consent=add(label,"input");
+      consent.type="checkbox";
+      label.append(" Include experimental re-offer");
+    }
+    const stage=add(preview,"button","Stage re-offer · "+event.name,"secondary story-event-stage");
+    stage.type="button";
+    const update=()=>{
+      const pending=state.pending.has(key);
+      stage.disabled=pending||Boolean(consent&&!consent.checked);
+      stage.textContent=pending?"Staged · "+event.name:"Stage re-offer · "+event.name;
+    };
+    if(consent)consent.onchange=update;
+    stage.onclick=()=>{
+      if(stage.disabled||state.applying||state.historyBusy||state.revision!==item.expected)return;
+      state.pending.set(key,{item,value:event.key,description:effects[event.key]});
+      update();
+      refreshApplyButton();
+    };
+    if(state.pending.has(key))panel.open=preview.open=true;
+    update();
+  }
 }
 
 function renderLastMission(parent){

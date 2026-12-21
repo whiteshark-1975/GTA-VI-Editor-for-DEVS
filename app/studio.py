@@ -36,6 +36,7 @@ import gang_fields
 import gamenames
 import guns
 import invrepair
+import story_events
 import itemnames
 import savekeys
 import scan_records
@@ -1153,6 +1154,7 @@ def batch(editor, body, verify, preview=False):
                 stage._commit(adjusted,"0635cbd9","/medals","Activity medals",None,summary)
         time_changes=[]
         health_rewards=[]
+        story_reoffers=[]
         fittings=[c for c in changes if c.get("mode")=="gun_setup"]
         robbery_bulk=[c for c in changes if c.get("mode")=="robbery" and c.get("robberyBulk") is True]
         story_bulk=[c for c in changes if c.get("mode")=="game_stat" and c.get("storyBulk") is True]
@@ -1235,6 +1237,11 @@ def batch(editor, body, verify, preview=False):
                 elif path=='fog' and value=='known':
                     built,log=fog.apply(data,value)
                     if fog.read(built)['missing']: raise EditorError('write_failed')
+                elif path.startswith("story-event/"):
+                    if type(value) is not str or value not in story_events.SECTIONS or path != "story-event/"+value or value in story_reoffers:
+                        raise EditorError("bad_request","Choose a supported story event once.")
+                    story_reoffers.append(value)
+                    continue
                 elif path.startswith("health-reward/"):
                     if type(value) is not str or value not in progress_fields.RACE_REWARDS or path != "health-reward/"+value or value in health_rewards:
                         raise EditorError("bad_request","Choose one verified race reward at a time.")
@@ -1262,6 +1269,7 @@ def batch(editor, body, verify, preview=False):
             stage.update(change['section'],change['path'],change['value'],expected,mode)
         robbery_fields.stage_location_bulk(stage,robbery_bulk,EditorError)
         category_views.stage_story_results(stage,story_bulk,EditorError)
+        story_events.stage(stage,original,story_reoffers,EditorError)
         if health_rewards:
             original_rewards=health_race_rewards(editor)
             current_rewards=health_race_rewards(stage)

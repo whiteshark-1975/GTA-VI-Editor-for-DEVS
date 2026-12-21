@@ -69,3 +69,9 @@ Check prerequisites before writing progression or rewards.
 Expand a title to inspect its saved results. Choose a chapter, use the current filters or pick individual results. Review proposed best times, medal codes or challenge bits before applying. These edits affect replay results. They do not rewind the story, select alternate choices or change a safehouse.
 
 Three fixtures each exposed 143 result records and 429 individual editable values. The released v1.0.2 save lists 442 mission and task rows across seven tabs. The 143 replay results contain 129 positive times and 14 zero times. Medal codes are numeric. Grades and the gameplay meaning of individual bits need controlled before and after comparisons.
+
+## Inspect story state and re-offer eligible events
+
+Open **Story Recap → Story state & events** to check the saved chapter tags, last title, story completion records and script activity. Expand an available event, read what it changes and stage it for Apply. The 1010 x Grotti Collab action marks Lucia’s existing post as read. It does not award the car or garage. No Paws Clause and Raul’s call are experimental and require explicit opt-in. Bad Driver shows status only.
+
+A chapter tag, highest completed chapter tag and recorded mission result are distinct. Commands can represent conditions or timers. Their count cannot establish which mission will start next. No general chapter rewind is established. Use the [capture guide](capture-guide.md) and [15-row worksheet](mission-captures.tsv) to isolate transitions.
