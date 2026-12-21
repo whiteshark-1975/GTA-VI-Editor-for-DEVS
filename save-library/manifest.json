@@ -3844,8 +3844,8 @@
     "sha256": "1d64d822ff04659a190567565d121c7641975bdf87bc9368247c7e5f6541204c"
   },
   "sections/inventory/README.md": {
-    "bytes": 4624,
-    "sha256": "4fd357b02a5022976a301f36f288739d604dfb111ac6e5c2faaf0c665ccb16c5"
+    "bytes": 6158,
+    "sha256": "a92270e630a5427118b18888aeb13d8b09ddcc0d324e9a1a01fa172455afc865"
   },
   "sections/map/index.json": {
     "bytes": 1374,

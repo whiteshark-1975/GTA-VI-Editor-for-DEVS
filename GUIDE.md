@@ -146,6 +146,10 @@ Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amph
 
 ## Equipment
 
+Choose **Bulk acquisition** for all 12 tools, your current filter or a selection. Compare saved progress with the pending total. Choose **Match stored count** separately if you want to align the counter. Apply once. Acquisition leaves inventory and usage untouched.
+
+Compare Lucia and Jason’s inventory rows for seven tools. The other five have no verified inventory pairing. Edit Slim Jim uses and vehicles stolen independently. The three time fields preserve raw integers because their unit is unknown.
+
 Inspect the **Acquired** flag for each tool, including binoculars, flashlight, duffel bag, headphones, pry bar, masks, metal detector, Slim Jim, snap gun, cut-off tool, key cloner and dye pack jammer. Changing this flag updates progress only. Check Inventory separately if a tool is absent in play.
 
 ## Collections

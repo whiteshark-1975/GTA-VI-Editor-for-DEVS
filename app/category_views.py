@@ -1621,9 +1621,13 @@ def equipment_acquired_count(fields, duplicates):
     return None
 
 def equipment_rows(editor):
+    import equipment_inventory
+    import travel_history
+
     unique = sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1
     fields = StatFields(editor) if unique else None
     duplicates = duplicate_stat_keys(fields.stats) if fields else set()
+    inventory = equipment_inventory.inventory_counts(editor._save)
     records = []
     for qualifier, label in EQUIPMENT:
         acquired = equipment_acquired_control(fields, duplicates, qualifier, label) if fields else None
@@ -1635,7 +1639,19 @@ def equipment_rows(editor):
             record = row(label, "Acquired", None)
             acquired = dict(label="Acquired", value="Unknown", type="string", readOnly=True,
                             hint="No unique saved acquisition flag could be verified.")
-        records.append(attach(record, acquired, usage, duration))
+        record["equipmentKey"] = qualifier
+        attach(record, acquired, usage, duration)
+        if qualifier in inventory:
+            record["equipmentInventory"] = inventory[qualifier]
+        if qualifier == "metaldetector":
+            record["equipmentWorldFound"] = equipment_inventory.metal_detector_discovery(editor._save)
+        if qualifier == "slimjim" and fields:
+            theft = travel_history._cell(fields, duplicates, "stolenvehiclesbymethod", featurelib.h(qualifier),
+                                         featurelib.h(featurelib.STORY))
+            if theft:
+                record["values"].append(dict(theft, label="Vehicles stolen with Slim Jim",
+                                             equipmentRelated=True))
+        records.append(record)
     return records
 
 

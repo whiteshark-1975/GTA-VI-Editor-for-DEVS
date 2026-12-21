@@ -78,3 +78,13 @@ Preserve owner, parent, slot and row identity. Use the inventory engine on a wor
 - [magstyleunlocks__GROUPS_NOT_WRITTEN.json](../../generated/named/full/magstyleunlocks__GROUPS_NOT_WRITTEN.json)
 - [magstyleunlocks__TATTOOS_KNOWN.json](../../generated/named/full/magstyleunlocks__TATTOOS_KNOWN.json)
 - [slotnotes__SCOPES.json](../../generated/named/full/slotnotes__SCOPES.json)
+
+## Equipment progress, use and saved inventory
+
+12 acquisition flags, nine item use counts, three raw time values, two summary use counts and one stored acquisition count were present on all four checked saves. The flag totals and stored counts were 3, 12, 11 and 12 respectively. **Match stored count** explicitly stages the number of selected flags, including hidden rows when the full set is loaded. It leaves individual usage alone. A partial search result cannot safely supply that count.
+
+Usage counts are unsigned 32-bit integers. The three time fields use nonnegative signed 64-bit values. The unit is unverified. Keep exact decimal strings. The stored count is an unsigned byte. A normal complete set is 12. Slim Jim thefts use the same field as Travel and are separate from uses. The v1.0.2 save has 48 uses and 46 thefts.
+
+Check Lucia and Jason separately. Binoculars and Flashlight use inventory list 3. Slim Jim, Snap Gun, Cut-Off Tool, Key Cloner and Dye Pack Jammer use list 1. Count exact item matches only. Unexpected lists are unknown. No physical inventory pairing is established here for Duffel Bag, Headphones, Pry Bar, Masks or Metal Detector. Metal Detector compendium evidence uses the type 6 equipment list separately from acquisition. No inventory grant is implied by a progress edit.
+
+The early save changed only nine Boolean values when all missing acquisition flags were selected. Its stored count remained 3 until separately matched. The browser test exported and restored the original bytes with Undo.

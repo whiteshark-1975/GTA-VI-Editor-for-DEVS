@@ -190,7 +190,7 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ### Equipment · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/equipment-01.md)
 
-**Record fields** — Actual in save, Acquired
+**Record fields** — Actual in save, Acquired, saved inventory by character, use counts, raw times, Slim Jim thefts, Metal Detector compendium evidence and the stored acquisition count. [Details](save-library/sections/inventory/README.md)
 
 ## Collections
 

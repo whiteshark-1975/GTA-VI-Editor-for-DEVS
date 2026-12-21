@@ -1766,34 +1766,34 @@ dialog.studio.garage-maintenance-dialog[open] {display:flex;flex-direction:colum
 .cargo-workshop .cargo-empty>* {min-width:0}
 
 /* Collection tools · review the scope before staging compendium changes. */
-#fieldList :is(.vehicle-bulk-open,.weapon-bulk-open) {justify-self:start;width:fit-content;color:#84efdf;border-color:#326368;background:#10292f}
-:is(.vehicle-bulk-open,.weapon-bulk-open)::before {content:"☷";margin-right:8px;font-size:16px;vertical-align:middle}
-#fieldList :is(.vehicle-bulk-open,.weapon-bulk-open):hover {background:#164049;border-color:#6ce4d7}
-dialog:is(.vehicle-bulk-dialog,.weapon-bulk-dialog) {width:min(720px,94vw);max-height:92dvh;box-sizing:border-box;padding:clamp(14px,2vw,24px);margin:auto;overflow:auto;background:#0e1928;color:#eff6ff;border:1px solid #36536b;border-radius:16px;box-shadow:0 24px 70px #0009}
-:is(.vehicle-bulk-dialog,.weapon-bulk-dialog)::backdrop {background:#030b16c4}
-:is(.vehicle-bulk-dialog,.weapon-bulk-dialog)[open] {display:grid;gap:12px}
-:is(.vehicle-bulk-dialog,.weapon-bulk-dialog) :is(h2,p,ul) {margin:0}
-:is(.vehicle-bulk-dialog,.weapon-bulk-dialog) h2 {font-size:21px;letter-spacing:-.02em}
-:is(.vehicle-bulk-dialog,.weapon-bulk-dialog) .muted {font-size:13px;line-height:1.45;color:#bdd0e2}
-:is(.vehicle-bulk-controls,.weapon-bulk-controls),:is(.vehicle-bulk-choices,.weapon-bulk-choices) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-:is(.vehicle-bulk-dialog,.weapon-bulk-dialog) label {font-size:13px;color:#c7d9ec}
-:is(.vehicle-bulk-dialog,.weapon-bulk-dialog) :is(select,input[type=search]) {display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:10px;border:1px solid #3c526a;border-radius:8px;background:#08121f;color:#f1f8ff;font:inherit}
-:is(.vehicle-bulk-choices,.weapon-bulk-choices),:is(.vehicle-bulk-details,.weapon-bulk-details) ul {max-height:28dvh;overflow:auto;overscroll-behavior:contain;margin-top:8px;gap:4px;padding:3px;scrollbar-color:#46647e #0b1421}
-:is(.vehicle-bulk-pick,.weapon-bulk-pick) {display:flex;align-items:center;gap:8px;padding:8px;border:1px solid transparent;border-radius:6px;background:#132335;cursor:pointer}
-:is(.vehicle-bulk-pick,.weapon-bulk-pick) input {flex:none;accent-color:#66e8d6;width:17px;height:17px}
-:is(.vehicle-bulk-pick,.weapon-bulk-pick):hover,:is(.vehicle-bulk-pick,.weapon-bulk-pick):focus-within {border-color:#5bb7bd}
-:is(.vehicle-bulk-pick,.weapon-bulk-pick):has(:checked) {background:#123a3d;color:#adfff1}
-:is(.vehicle-bulk-count,.weapon-bulk-count) {background:#102e35;color:#9cf4e6;padding:12px;border-radius:8px;line-height:1.5;font-size:14px;font-weight:600}
-:is(.vehicle-bulk-details,.weapon-bulk-details) summary {cursor:pointer;color:#abdbff;font-size:14px;padding:5px 0}
-:is(.vehicle-bulk-details,.weapon-bulk-details) li {list-style:none;padding:6px 0;font-size:13px;border-bottom:1px solid #243649}
-:is(.vehicle-bulk-actions,.weapon-bulk-actions) {display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #2e4054;padding-top:12px}
+#fieldList :is(.vehicle-bulk-open,.weapon-bulk-open,.equipment-bulk-open) {justify-self:start;width:fit-content;color:#84efdf;border-color:#326368;background:#10292f}
+:is(.vehicle-bulk-open,.weapon-bulk-open,.equipment-bulk-open)::before {content:"☷";margin-right:8px;font-size:16px;vertical-align:middle}
+#fieldList :is(.vehicle-bulk-open,.weapon-bulk-open,.equipment-bulk-open):hover {background:#164049;border-color:#6ce4d7}
+dialog:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) {width:min(720px,94vw);max-height:92dvh;box-sizing:border-box;padding:clamp(14px,2vw,24px);margin:auto;overflow:auto;background:#0e1928;color:#eff6ff;border:1px solid #36536b;border-radius:16px;box-shadow:0 24px 70px #0009}
+:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog)::backdrop {background:#030b16c4}
+:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog)[open] {display:grid;gap:12px}
+:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) :is(h2,p,ul) {margin:0}
+:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) h2 {font-size:21px;letter-spacing:-.02em}
+:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) .muted {font-size:13px;line-height:1.45;color:#bdd0e2}
+:is(.vehicle-bulk-controls,.weapon-bulk-controls,.equipment-bulk-controls),:is(.vehicle-bulk-choices,.weapon-bulk-choices,.equipment-bulk-choices) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) label {font-size:13px;color:#c7d9ec}
+:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) :is(select,input[type=search]) {display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:10px;border:1px solid #3c526a;border-radius:8px;background:#08121f;color:#f1f8ff;font:inherit}
+:is(.vehicle-bulk-choices,.weapon-bulk-choices,.equipment-bulk-choices),:is(.vehicle-bulk-details,.weapon-bulk-details,.equipment-bulk-details) ul {max-height:28dvh;overflow:auto;overscroll-behavior:contain;margin-top:8px;gap:4px;padding:3px;scrollbar-color:#46647e #0b1421}
+:is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick) {display:flex;align-items:center;gap:8px;padding:8px;border:1px solid transparent;border-radius:6px;background:#132335;cursor:pointer}
+:is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick) input {flex:none;accent-color:#66e8d6;width:17px;height:17px}
+:is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick):hover,:is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick):focus-within {border-color:#5bb7bd}
+:is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick):has(:checked) {background:#123a3d;color:#adfff1}
+:is(.vehicle-bulk-count,.weapon-bulk-count,.equipment-bulk-count) {background:#102e35;color:#9cf4e6;padding:12px;border-radius:8px;line-height:1.5;font-size:14px;font-weight:600}
+:is(.vehicle-bulk-details,.weapon-bulk-details,.equipment-bulk-details) summary {cursor:pointer;color:#abdbff;font-size:14px;padding:5px 0}
+:is(.vehicle-bulk-details,.weapon-bulk-details,.equipment-bulk-details) li {list-style:none;padding:6px 0;font-size:13px;border-bottom:1px solid #243649}
+:is(.vehicle-bulk-actions,.weapon-bulk-actions,.equipment-bulk-actions) {display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #2e4054;padding-top:12px}
 @media (max-width:600px) {
-  :is(.vehicle-bulk-controls,.weapon-bulk-controls),:is(.vehicle-bulk-choices,.weapon-bulk-choices) {grid-template-columns:minmax(0,1fr)}
-  :is(.vehicle-bulk-actions,.weapon-bulk-actions) {position:sticky;bottom:0;background:#0e1928;padding:8px 0}
+  :is(.vehicle-bulk-controls,.weapon-bulk-controls,.equipment-bulk-controls),:is(.vehicle-bulk-choices,.weapon-bulk-choices,.equipment-bulk-choices) {grid-template-columns:minmax(0,1fr)}
+  :is(.vehicle-bulk-actions,.weapon-bulk-actions,.equipment-bulk-actions) {position:sticky;bottom:0;background:#0e1928;padding:8px 0}
 }
 @media (prefers-reduced-motion:no-preference) {
-  :is(.vehicle-bulk-dialog,.weapon-bulk-dialog)[open] {animation:fleet-review-in .16s ease-out}
-  :is(.vehicle-bulk-pick,.weapon-bulk-pick) {transition:border-color .15s,background-color .15s}
+  :is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog)[open] {animation:fleet-review-in .16s ease-out}
+  :is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick) {transition:border-color .15s,background-color .15s}
 }
 
 /* Weapon workbench. Keep the owner and active kit visible during long part lists. */
@@ -1827,4 +1827,55 @@ dialog:is(.vehicle-bulk-dialog,.weapon-bulk-dialog) {width:min(720px,94vw);max-h
 .gun-owner :is(select,button,input,summary) {scroll-margin-top:114px}
 @media (max-width:720px) {
   .weapon-bulk-controls {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Equipment progress and integer controls */
+#fieldList .equipment-tools {display:flex;flex-wrap:wrap;align-items:center;gap:7px;background:#0f1b2b;border:1px solid #293e53;padding:12px;border-radius:12px}
+#fieldList .equipment-tools .equipment-tally {display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;font-size:14px;line-height:1.45}
+.equipment-tools.complete-list .equipment-tally::before {
+  content:"";height:9px;min-width:132px;width:min(30%,228px);border-radius:3px;
+  background:linear-gradient(to right,#64e3d1 0 calc(min(var(--acquired),var(--selected)) * 100% / 12),#ffcc7c 0 calc(max(var(--acquired),var(--selected)) * 100% / 12),#31445c 0);
+  mask:repeating-linear-gradient(to right,#000 0 calc(100% / 12 - 2px),transparent 0 calc(100% / 12));
+}
+#fieldList .equipment-tools button {padding:7px 11px;font-size:13px}
+#fieldList .equipment-tools button[aria-pressed=true] {border-color:#47b6ac;background:#14383e;color:#a6fff2}
+#fieldList .equipment-items .equipment-count small {text-align:right;font-size:12px;color:#b1c6dc}
+#fieldList .equipment-items td:first-child strong {font-size:15px}
+#fieldList .equipment-items td .readonly-value {display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 8px;background:#16332e;color:#98f5da}
+#fieldList .equipment-items td.equipment-absent .readonly-value {background:#223247;color:#c0d0e3}
+#fieldList .equipment-items tbody tr:focus-within {background:#142c3c;box-shadow:inset 3px 0 #53d7c6}
+#fieldList .equipment-items .item-photo {border-radius:9px}
+@media(min-width:1050px) {
+  #fieldList .equipment-tools button[aria-pressed]+button:not([aria-pressed]) {margin-left:auto}
+  #fieldList .equipment-items .equipment-count small {display:inline-block;margin:0 6px 0 0;vertical-align:middle}
+  #fieldList .equipment-items .equipment-count .record-control {display:inline-flex;vertical-align:middle}
+  #fieldList .equipment-items .equipment-count {text-align:right}
+  #fieldList .equipment-items .equipment-count input {width:clamp(10rem,14vw,13rem)}
+}
+@media(max-width:600px) {
+  #fieldList .equipment-tools {padding:10px;gap:6px}
+  #fieldList .equipment-tools button {flex:auto;padding:7px}
+  #fieldList .equipment-tools .equipment-tally {font-size:12px}
+  .equipment-tools.complete-list .equipment-tally::before {width:100%}
+  #fieldList .equipment-items .equipment-count small {text-align:left}
+}
+body[data-area=equipment] .field-panel .field-heading {
+  background:linear-gradient(95deg,#071527 2%,#0d213655 33%,#07162811 57%,#081527ed 94%),url("/equipment.svg") center/auto 100% no-repeat,linear-gradient(105deg,#132739,#194154 58%,#112034);
+}
+
+.equipment-bulk-selection:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:5px}
+.equipment-bulk-selection {max-height:30dvh;overflow:auto;overscroll-behavior:contain}
+.equipment-bulk-dialog>label {display:flex;align-items:center;gap:14px}
+.equipment-bulk-details ul {max-height:32dvh}
+#fieldList .equipment-items td .readonly-value {width:fit-content;min-width:42px;justify-content:center}
+#fieldList .equipment-items .equipment-inventory {display:grid;gap:5px;line-height:1.35;white-space:normal;color:#b1c6dc}
+#fieldList .equipment-items .equipment-inventory small {font-size:12px;margin:0}
+#fieldList .equipment-items .equipment-count .equipment-related {margin-top:4px}
+#fieldList .equipment-items .equipment-count .record-control {width:100%;margin-left:auto;justify-content:flex-end}
+#fieldList .equipment-items .equipment-count small {display:block;margin:4px 0 3px}
+#fieldList .equipment-items .equipment-count input {width:100%;max-width:210px}
+@media (max-width:600px){
+  body[data-area=equipment] .field-panel .field-heading {background-position:center,85% 50%,center;background-size:cover,auto 85%,cover}
+  #fieldList .equipment-items .equipment-count .record-control {justify-content:flex-start}
+  #fieldList .equipment-items .equipment-count input {max-width:100%}
 }

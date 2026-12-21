@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" fill="none" stroke="#78e6db" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke-width=".8" opacity=".23"/></pattern>
+  <linearGradient id="glass" x2="0.8" y2="1"><stop stop-color="#6acac8"/><stop offset="1" stop-color="#17415e"/></linearGradient>
+  <g id="lens">
+   <path d="M-20 1L-14-46H14L20 1" fill="#18455a"/>
+   <rect x="-13" y="-55" width="26" height="10" rx="3" fill="#143347"/>
+   <circle r="21" fill="#123046"/><circle r="15" fill="url(#glass)"/>
+   <path d="M-9-3Q-7-10 1-10" stroke="#defbff"/>
+  </g>
+ </defs>
+ <rect width="760" height="150" fill="url(#grid)" stroke="none"/>
+ <g transform="translate(145 80) rotate(-27)" opacity=".65">
+  <path d="M-44-13H18L34-23H56V23H34L18 13H-44Z" fill="#103348"/>
+  <path d="M50-23V23M40-23V23M-37-13V13M-29-13V13M-13 0H2"/>
+ </g>
+ <g transform="translate(306 80) rotate(14)">
+  <rect x="-22" y="-42" width="44" height="32" rx="7" fill="#17374c"/>
+  <path d="M-8-30H8M0-38V-22"/>
+  <use href="#lens" x="-26"/><use href="#lens" x="26"/>
+ </g>
+ <g transform="translate(465 75) rotate(-12)">
+  <path d="M-19-24V-37H19V-24M-45-24H45Q51-24 51-18V28Q51 34 45 34H-45Q-51 34-51 28V-18Q-51-24-45-24Z" fill="#153c4f"/>
+  <path d="M-51-3H51M-31-24V34M31-24V34"/>
+  <rect x="-9" y="-9" width="18" height="13" rx="2" fill="#7fe1c8"/>
+  <path d="M-13 19H13" stroke="#548ba0"/>
+ </g>
+ <g transform="translate(608 70) rotate(20)" opacity=".6">
+  <path d="M-41 4V-5A41 41 0 0 1 41-5V4M-33-8A33 33 0 0 1 33-8"/>
+  <rect x="-45" y="0" width="20" height="37" rx="7" fill="#18455a"/>
+  <rect x="25" y="0" width="20" height="37" rx="7" fill="#18455a"/>
+ </g>
+</svg>

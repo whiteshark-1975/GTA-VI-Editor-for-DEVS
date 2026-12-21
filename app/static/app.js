@@ -121,6 +121,8 @@ async function openEditor(resuming=false) {
   state.vehicleGarage=null;
   state.vehicleSelection=new Set();
   state.weaponSelection=new Set();
+  state.equipmentSelection=new Set();
+  state.equipmentFilter="all";
   state.rangeLevels.clear();
   state.protectOutfits=false;
   refreshApplyButton();
@@ -5140,6 +5142,124 @@ function renderBottlePanel(list,fields,menu){
   globalThis.bottleLocations?.(block);
 }
 
+function equipmentFilterMatch(filter, acquired) {
+  return filter==="missing" ? acquired===false : filter==="acquired" ? acquired===true : true;
+}
+
+function planEquipmentBulk(rows, pending) {
+  return rows.map(row=>{
+    const item=row.values.find(v=>v.label==="Acquired");
+    const info={name:row.label};
+    if(item?.path && pending.has(pendingKey(item))) return {...info,reason:"Already has a pending edit"};
+    if(item?.value===true) return {...info,reason:"Already acquired in Progress"};
+    if(item?.value!==false||!item.equipmentAcquired||item.readOnly||!item.path)
+      return {...info,reason:"No verified acquisition flag in this save"};
+    return {...info,key:pendingKey(item),change:{item,value:true,expected:item.expected,
+      description:"Mark acquired in Progress",origin:{area:"equipment",tab:null}}};
+  });
+}
+
+function renderEquipmentBulk(list, filter, visibleFields) {
+  const add=(parent,tag,label="",className="")=>{
+    const el=document.createElement(tag);
+    el.textContent=label;
+    if(className) el.className=className;
+    parent.append(el);
+    return el;
+  };
+  const trigger=add(list,"button","Bulk acquisition","secondary equipment-bulk-open");
+  trigger.type="button";
+  trigger.setAttribute("aria-haspopup","dialog");
+  trigger.onclick=async()=>{
+    const current=visibleFields.filter(row=>equipmentFilterMatch(filter(),row.values.find(v=>v.label==="Acquired")?.value));
+    const revision=state.revision;
+    const abort=new AbortController();
+    state.equipmentSelection ??= new Set();
+    const dialog=add(document.body,"dialog","","equipment-bulk-dialog");
+    dialog.setAttribute("aria-label","Bulk equipment acquisition");
+    add(dialog,"h2","Bulk equipment acquisition");
+    add(dialog,"p","Updates acquisition in Progress. The stored count, item inventory and usage stay unchanged.","muted");
+    const scope=add(add(dialog,"label","Scope "),"select");
+    add(scope,"option","Current filter").value="current";
+    add(scope,"option","All 12 equipment items").value="all";
+    add(scope,"option","Pick equipment").value="selected";
+    const manual=add(dialog,"div","","equipment-bulk-selection");
+    const count=add(dialog,"p","","equipment-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const review=add(dialog,"div","","equipment-bulk-details");
+    const actions=add(dialog,"div","","equipment-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{abort.abort();dialog.remove();if(trigger.isConnected)trigger.focus();};
+    let rows=null;
+    function plan(){
+      const selected=scope.value==="selected";
+      const wanted=scope.value==="current" ? current : (rows||[]).filter(row=>!selected||state.equipmentSelection.has(row.equipmentKey));
+      return planEquipmentBulk(wanted,state.pending);
+    }
+    function draw(){
+      manual.hidden=scope.value!=="selected";
+      review.replaceChildren();
+      if(scope.value!=="current"&&!rows){
+        stage.disabled=true;
+        count.textContent="Loading equipment records…";
+        return;
+      }
+      const data=plan();
+      const ready=data.filter(row=>row.change).length;
+      const picked=scope.value==="selected"?state.equipmentSelection.size+" selected · ":"";
+      count.textContent=picked+ready+" to change · "+(data.length-ready)+" skipped";
+      stage.disabled=!ready;
+      const items=add(review,"ul");
+      for(const row of data)
+        add(items,"li",row.name+" — "+(row.reason||"Mark acquired"),row.reason?"muted":"");
+    }
+    scope.onchange=draw;
+    stage.onclick=()=>{
+      if(state.revision!==revision||state.applying||state.historyBusy){
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change)) state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".equipment-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    draw();
+    try {
+      const payload=await api("/api/fields?section=0635cbd9&domain=equipment&limit=100",{signal:abort.signal});
+      if(abort.signal.aborted) return;
+      if(!Array.isArray(payload.fields)||payload.fields.length!==12||payload.fields.some(row=>!row.equipmentKey))
+        throw Error("The full Equipment list could not be verified.");
+      rows=payload.fields;
+      for(const row of rows){
+        const label=add(manual,"label","","equipment-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=state.equipmentSelection.has(row.equipmentKey);
+        add(label,"span",row.label);
+        tick.onchange=()=>{
+          if(tick.checked) state.equipmentSelection.add(row.equipmentKey);
+          else state.equipmentSelection.delete(row.equipmentKey);
+          draw();
+        };
+      }
+      draw();
+    } catch (error) {
+      if(!abort.signal.aborted){
+        for(const option of [...scope.options].slice(1)) option.disabled=true;
+        scope.value="current";
+        draw();
+        add(review,"p",error.message,"muted");
+      }
+    }
+  };
+}
+
 function equipmentActions(list,body,fields){
   const bar=document.createElement("div");
   bar.className="checklist-tools equipment-tools";
@@ -5157,15 +5277,18 @@ function equipmentActions(list,body,fields){
   tally.className="equipment-tally";
   bar.append(tally);
   const filters=[];
-  for(const [label,test] of [["All",()=>true],["Missing",e=>e.acquired===false],["Acquired",e=>e.acquired===true]]){
+  let filter=state.equipmentFilter||"all";
+  for(const [key,label] of [["all","All"],["missing","Missing"],["acquired","Acquired"]]){
+    const test=e=>equipmentFilterMatch(key,e.acquired);
     const n=entries.filter(test).length;
     const btn=button(label+" · "+n,()=>{
+      filter=state.equipmentFilter=key;
       for(const b of filters)b.setAttribute("aria-pressed",String(btn===b));
       for(const e of entries)e.row.hidden=!test(e);
       refresh();
     });
     btn.disabled=!n;
-    btn.setAttribute("aria-pressed",String(!filters.length));
+    btn.setAttribute("aria-pressed",String(filter===key));
     filters.push(btn);
   }
   const stored=(state.menu||[]).flatMap(f=>f.values||[]).find(v=>v.equipmentStoredCount);
@@ -5180,15 +5303,8 @@ function equipmentActions(list,body,fields){
     refresh();
   });
   sync.title="Use all 12 checkboxes, including rows hidden by the Missing or Acquired filter";
-  const missing=()=>entries.filter(e=>!e.row.hidden && e.acquired===false && e.tick && !e.tick.disabled && !e.tick.checked);
-  const stage=button("",()=>{
-    const targets=missing();
-    if(!targets.length || !confirm(["Mark these items acquired in Progress?",...targets.map(e=>e.name),"Usage and inventory stay unchanged. Review with Apply changes."].join("\n")))return;
-    for(const entry of targets)entry.tick.click();
-    refresh();
-  });
+  renderEquipmentBulk(bar,()=>filter,fields);
   function refresh(){
-    const n=missing().length;
     const input=countInput();
     const selected=entries.filter(e=>e.tick?.checked).length;
     const saved=entries.filter(e=>e.acquired===true).length;
@@ -5196,8 +5312,9 @@ function equipmentActions(list,body,fields){
     sync.disabled=!input || input.disabled || input.value===String(selected);
     tally.textContent=complete ? "Saved "+saved+"/12  ·  Selected "+selected+"/12"+(input?"  ·  Stored count "+(input.value||"—"):"") : "Showing "+entries.length+" items · All 12 flags required to match the count";
     tally.classList.toggle("differs",complete && !!input && !sync.disabled);
-    stage.hidden=!n;
-    stage.textContent="Mark "+n+" missing as acquired";
+    bar.style.setProperty("--acquired",saved);
+    bar.style.setProperty("--selected",selected);
+    bar.classList.toggle("complete-list",complete);
   }
   body.addEventListener("change",refresh);
   if(stored)queueMicrotask(()=>{
@@ -5205,6 +5322,7 @@ function equipmentActions(list,body,fields){
     countInput()?.addEventListener("change",refresh);
     refresh();
   });
+  for(const entry of entries) entry.row.hidden=!equipmentFilterMatch(filter,entry.acquired);
   refresh();
   list.append(bar);
 }
@@ -5701,7 +5819,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   const headerRow = document.createElement("tr");
   const equipmentTable=state.selectedDomain==="equipment";
   const equipmentItems=equipmentTable && firstColumn==="Equipment";
-  const columns = equipmentTable ? (equipmentItems?["Equipment","Actual in save","Acquired","Usage"]:["Other equipment usage","Saved counter"]) : tableColumns(fields);
+  const columns = equipmentTable ? (equipmentItems?["Equipment","Actual in save","Acquired","Saved inventory","Usage"]:["Other equipment usage","Saved counter"]) : tableColumns(fields);
   if(equipmentTable)table.classList.add(equipmentItems?"equipment-items":"equipment-totals");
   const heading=state.selectedSubnav==="racing-challenges"?trialHeading:label=>label;
   const trials=state.selectedSubnav==="racing-challenges" && columns.includes("Medal");
@@ -6037,7 +6155,26 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       const item = field.values.find(value=>usage?value.equipmentUsage:value.label===column);
       if(trials && ["Best time","Best score"].includes(column))
         cell.className=item?"trial-best":"trial-empty";
-      if (column === "Garage parts") {
+      if (equipmentItems && column==="Saved inventory") {
+        const evidence=document.createElement("div");
+        evidence.className="equipment-inventory";
+        const addEvidence=(label,value)=>{
+          const entry=document.createElement("small");
+          entry.textContent=label+" · "+value;
+          evidence.append(entry);
+        };
+        if(field.equipmentInventory){
+          for(const [owner,title] of [["lucia","Lucia"],["jason","Jason"]]){
+            const count=field.equipmentInventory[owner];
+            addEvidence(title,count==null?"Unknown":count===0?"No matched row":count+(count===1?" row":" rows"));
+          }
+        }else addEvidence("Inventory","No verified pairing");
+        if(Object.hasOwn(field,"equipmentWorldFound")){
+          const value=field.equipmentWorldFound;
+          addEvidence("Compendium",value===true?"Discovered":value===false?"No discovery flag":"Unknown");
+        }
+        cell.append(evidence);
+      } else if (column === "Garage parts") {
         const page=state.vehicleGarage;
         const cars=page?.cars?.filter(c=>c.model===field.garageModel) || [];
         if (!page || page.problem || !field.garageModel) cell.textContent="Unavailable";
@@ -6126,7 +6263,21 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       } else {
         if(travel || combat)cell.classList.add("missing-owner");
         if(usage)cell.classList.add("no-usage");
-        cell.textContent = "—";
+        if(!equipmentItems||!usage||!field.values.some(v=>v.equipmentRelated)) cell.textContent = "—";
+      }
+      if(equipmentItems && usage){
+        for(const extra of field.values.filter(v=>v.equipmentRelated)){
+          const related=renderRecordControl(extra,recordName);
+            const label=document.createElement("small");
+            label.textContent=extra.label;
+            cell.append(label);
+          if(related.input){
+            related.input.setAttribute("aria-label",extra.label);
+            controls.push(related);
+          }
+          related.control.classList.add("equipment-related");
+          cell.append(related.control);
+        }
       }
       row.append(cell);
     }

@@ -42,7 +42,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 | [Vehicles](GUIDE.md#vehicles) | Check discovery and driven status separately. Look up cars by class, bikes, watercraft, aircraft, service vehicles and standouts. |
 | [Weapons](GUIDE.md#weapons) | Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
 | [Animals](GUIDE.md#animals) | Check which species you have seen and which still need examination, by category. |
-| [Equipment](GUIDE.md#equipment) | Inspect acquisition flags for tools such as the metal detector and key cloner. |
+| [Equipment](GUIDE.md#equipment) | [Review 12 tools](docs/equipment.png), compare character inventories and edit usage independently. |
 | [Collections](GUIDE.md#collections) | Check who holds each card and compare it with pickup evidence. Explore street art, murals and underwater discoveries. |
 | [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. Stage editable example results for ranges and stunts. |
 | [Contacts](GUIDE.md#contacts) | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
