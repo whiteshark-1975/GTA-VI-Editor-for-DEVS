@@ -1758,7 +1758,7 @@ function review(entries){
       button(line,c.origin.tab==="variants"?"Go to variant":"Go to vehicle",
         ()=>locate({area:c.origin.area,tab:c.origin.tab,choice:c.origin.choice,query:c.item.recordName}));
     }
-    if(c.origin?.area==="vehicles" && ["memory_flag","vehicle_discovery"].includes(c.item.mode) && c.item.recordName)
+    if(c.origin?.area==="vehicles" && (c.item.mode==="memory_flag" || vehicleDiscoveryModes.has(c.item.mode)) && c.item.recordName)
       button(line,"Go to vehicle",()=>locate({area:"vehicles",tab:c.origin.tab,choice:c.origin.choice,query:c.item.recordName}));
     if(c.item.mode==="time_record"){
       const advanced=node(line.firstElementChild,"details");
@@ -3233,7 +3233,7 @@ function vehicleCatalog(){
         if(new Set(matches.map(x=>x.vid)).size!==1)continue;
         const discovery=row.values.find(v=>v.label==="Discovered");
         const discovered=discovery?.value;
-        const discoveryKey=discovery?.mode==="vehicle_discovery"?pendingKey(discovery):null;
+        const discoveryKey=vehicleDiscoveryModes.has(discovery?.mode)?pendingKey(discovery):null;
         const category=row.description.split(" · ")[0];
         const peers=discoveryKey?rows.filter(x=>x.description.split(" · ")[0]===category):[];
         const states=peers.map(x=>x.values.find(v=>v.label==="Discovered")?.value);
@@ -4184,6 +4184,7 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
   const unknown=facts.filter(x=>typeof x!=="boolean").length;
   const bar=document.createElement("div");
   bar.className="checklist-tools";
+  if(state.selectedDomain==="vehicles") bar.vehicleMatches=()=>true;
   const text=document.createElement("span");
   text.textContent=flag+" · "+facts.filter(v=>v===true).length+" / "+facts.length+" in this list";
   const summary=parent.querySelector(".readonly-value.good");
@@ -4191,12 +4192,13 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
     bar.append(summary);
   else bar.append(text);
   let current;
-  function option(label,test){
+  function option(label,test,vehicleMatches){
     const b=document.createElement("button");
     b.type="button";b.className="secondary";b.textContent=label;
     b.onclick=()=>{
       current?.setAttribute("aria-pressed","false");
       current=b;b.setAttribute("aria-pressed","true");
+      if(state.selectedDomain==="vehicles") bar.vehicleMatches=vehicleMatches||(()=>true);
       Array.from(body.children).filter(r=>!r.matches(".weapon-history,.gun-setup")).forEach((r,i)=>{
         r.hidden=!test(facts[i],i);
         for(let detail=r.nextElementSibling;detail?.matches(".weapon-history,.gun-setup");detail=detail.nextElementSibling){
@@ -4209,8 +4211,9 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
     bar.append(b);return b;
   }
   current=option("All",()=>true);current.setAttribute("aria-pressed","true");
-  option(remaining+" remaining",v=>v===false).disabled=!remaining;
-  if(unknown)option(unknown+" unknown",v=>typeof v!=="boolean");
+  const discovered=row=>row.values.find(v=>v.label==="Discovered")?.value;
+  option(remaining+" remaining",v=>v===false,row=>discovered(row)===false).disabled=!remaining;
+  if(unknown)option(unknown+" unknown",v=>typeof v!=="boolean",row=>typeof discovered(row)!=="boolean");
   if(state.selectedDomain==="animals" && flag==="Discovered"){
     const extra=Array.from(body.querySelectorAll(".animal-extra-stats"));
     if(extra.length){
@@ -4239,14 +4242,14 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
     }
   }
   if(state.selectedDomain==="vehicles" && flag==="Discovered"){
-    const driven=fields.map(f=>f.values.find(v=>v.label==="Driven")?.value);
+    const driven=row=>row.values.find(v=>v.label==="Driven")?.value;
     const garageModels=new Set(state.vehicleGarage?.cars?.map(c=>c.model));
     const addScope=(name,match)=>{
       const count=fields.filter(match).length;
-      if(count)option(name+" · "+count,(_,i)=>match(fields[i],i));
+      if(count)option(name+" · "+count,(_,i)=>match(fields[i]),match);
     };
-    addScope("Found, not driven",(_,i)=>driven[i]===false);
-    addScope("Driven",(_,i)=>driven[i]===true);
+    addScope("Found, not driven",row=>driven(row)===false);
+    addScope("Driven",row=>driven(row)===true);
     addScope("In garage inventory",f=>f.garageModel&&garageModels.has(f.garageModel));
     addScope("Missing kit",f=>f.values.some(v=>v.mode==="kit_collected"&&v.value===false));
   }
@@ -4273,6 +4276,8 @@ globalThis.unlockActions=(list,targets)=>{
   bar.className="checklist-tools unlock-tools";
   const gold=targets[0].medal;
   const animals=targets[0].item.mode==="animal_discovery";
+  const vehicles=vehicleDiscoveryModes.has(targets[0].item.mode);
+  const standouts=targets[0].item.mode==="standout_discovery";
   const scope=gold?"race medals":animals?"animal discoveries":targets[0].item.mode==="cheat"?"cheat flags":"vehicle discoveries";
   const make=(parent,label,run)=>{
     const b=document.createElement("button");
@@ -4287,7 +4292,8 @@ globalThis.unlockActions=(list,targets)=>{
     const message=["Stage "+choices.length+" "+noun+"?",...choices.map(t=>t.name),
       gold?"Sets medals to Gold. Times and scores stay unchanged.":animals?
         "Marks these animals as seen and updates discovery counters. Examined and individual statistics stay unchanged.":scope==="vehicle discoveries"?
-        "Discovery counters update too. Driven stays unchanged.":"Only the listed flags will change.",
+        (standouts?"Adds the compendium flag. Driven, counters, garage inventory and kits stay unchanged.":
+          "Discovery counters update too. Driven stays unchanged."):"Only the listed flags will change.",
       "Review with Apply changes before saving."];
     if(!confirm(message.join("\n")))return;
     for(const t of choices){
@@ -4296,20 +4302,20 @@ globalThis.unlockActions=(list,targets)=>{
     }
     refresh();
   }
-  const all=make(bar,"",()=>stage(targets));
+  const all=vehicles?null:make(bar,"",()=>stage(targets));
   const help=document.createElement("span");
   help.textContent="Verified "+scope+" in this list only";
   bar.append(help);
   const filters=list.lastElementChild;
-  if(filters?.classList.contains("checklist-tools")){
+  if(!vehicles && filters?.classList.contains("checklist-tools")){
     filters.addEventListener("click",refresh);
     filters.append(bar);
-  }else list.append(bar);
+  }else if(!vehicles) list.append(bar);
   function refresh(){
     let n=0;
     for(const t of targets){
       t.action.disabled=!eligible(t);
-      if(animals||t.item.mode==="vehicle_discovery"){
+      if(animals||vehicles){
         const staged=state.pending.has(pendingKey(t.item));
         const photo=t.row.querySelector(".item-photo");
         if(photo)photo.dataset.staged=staged?"yes":"no";
@@ -4319,8 +4325,10 @@ globalThis.unlockActions=(list,targets)=>{
       }
       if(!t.action.disabled)n++;
     }
-    all.disabled=!n;
-    all.textContent=(gold?"Unlock all gold":animals?"Discover all":"Unlock all")+" · "+n;
+    if(all){
+      all.disabled=!n;
+      all.textContent=(gold?"Unlock all gold":animals?"Discover all":"Unlock all")+" · "+n;
+    }
   }
   for(const t of targets){
     t.action=make(t.caption,gold?"Unlock gold":"Unlock",()=>stage([t]));

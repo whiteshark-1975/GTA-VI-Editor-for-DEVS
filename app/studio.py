@@ -929,6 +929,46 @@ def check_gang_totals(editor, changes):
         raise EditorError("bad_request","This gang counter is already affected by another edit. Apply one change first, then review the updated totals.")
 
 
+def apply_kit_flags(stage, changes):
+    """Validate all kit identities and write their Boolean values in one pass."""
+    controls, stats = category_views.kit_collected_controls(stage,[c["path"] for c in changes])
+    updated = {}
+    for edit in changes:
+        field = controls.get(edit["path"])
+        if edit["section"] != "0635cbd9" or not field or type(edit["value"]) is not bool:
+            raise EditorError("not_editable","Choose a verified kit flag.")
+        if edit["expected"] != field["expected"]:
+            raise EditorError("stale_field","The kit flag changed. Reload before editing.")
+        if field["value"] == edit["value"]:
+            continue
+        base, qualifier, owner = field["expected"][:3]
+        location = stats.where[(base,qualifier,owner)]
+        if location in updated:
+            raise EditorError("bad_request","Choose one edit for each saved kit flag.")
+        updated[location]=edit["value"]
+        stats.set(base,qualifier,edit["value"],"Kit collected",owner)
+    if not updated:
+        return
+    try:
+        text, log = stats.apply()
+        observed = featurelib.Stats(text)
+        if observed.tables != stats.tables or observed.groups.keys() != stats.groups.keys() or len(log) != len(updated):
+            raise EditorError("write_failed","The kit batch did not verify.")
+        for group, original in stats.groups.items():
+            values = [updated.get((group,i),v) for i,v in enumerate(original["value"])]
+            if observed.groups[group] != {**original,"value":values}:
+                raise EditorError("write_failed","The kit batch changed an unrelated stat.")
+        original = stage.working_path.read_bytes()
+        save = featurelib.Save(original)
+        save.set_text(featurelib.STATS,text)
+        built = save.build()
+        if featurelib.Save(built).secs != save.secs:
+            raise EditorError("write_failed","The kit flags did not survive the save rebuild.")
+    except (featurelib.money.SaveError,KeyError,ValueError,TypeError) as exc:
+        raise EditorError("write_failed","The kit batch could not be verified.") from exc
+    stage._commit(built,"0635cbd9","/kit-flags","Kit collected",None,log)
+
+
 def batch(editor, body, verify, preview=False):
     original = editor.working_path.read_bytes()
     revision = digest(original)
@@ -953,6 +993,16 @@ def batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    kits = [c for c in changes if c.get("mode") == "kit_collected"]
+    if kits:
+        kit_paths = {c["path"] for c in kits}
+        for change in changes:
+            if change["mode"] == "kit_collected" or str(change.get("section","")).lower().removeprefix("0x") != "0635cbd9":
+                continue
+            canonical = "/".join(str(int(part)) if re.fullmatch(r"[0-9]{1,14}",part) else part
+                                 for part in change["path"].split("/"))
+            if canonical in kit_paths:
+                raise EditorError("bad_request","Choose either the kit flag or its raw stat edit.")
     collection_times = progress_fields.plan_collection_times(editor._save, changes, EditorError)
     stats_paths = Counter(c["path"] for c in changes if c.get("section") == "0635cbd9")
     repeated_paths = {path for path, count in stats_paths.items() if count > 1}
@@ -1013,6 +1063,10 @@ def batch(editor, body, verify, preview=False):
         stage._weapon_data_cache = stage._completion_actuals_cache = None
         discoveries=[c for c in changes if c.get('mode')=='vehicle_discovery']
         effects=discover_models(stage,discoveries) if discoveries else []
+        standouts=[c for c in changes if c.get('mode')=='standout_discovery']
+        if standouts:
+            import standout_discovery
+            effects.extend(standout_discovery.apply(stage,standouts,EditorError))
         animals = [change for change in changes if change.get("mode") == "animal_discovery"]
         animal_picks = {}
         if animals:
@@ -1061,7 +1115,7 @@ def batch(editor, body, verify, preview=False):
             mode = change.get('mode')
             if mode in ("gun_setup", challenge_scores.MODE):
                 continue
-            if mode in ('vehicle_discovery', 'animal_discovery', progress_fields.COLLECTION_TIME_MODE) or (
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
             expected = change['expected']
@@ -1121,6 +1175,8 @@ def batch(editor, body, verify, preview=False):
                 time_changes.append(dict(label=timer["label"],path=timer["path"],before=timer["value"],after=change["value"]))
                 mode=None
             stage.update(change['section'],change['path'],change['value'],expected,mode)
+        if kits:
+            apply_kit_flags(stage,kits)
         if collection_times:
             adjusted, reviewed = progress_fields.apply_collection_times(
                 stage.working_path.read_bytes(), collection_times, EditorError)

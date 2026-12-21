@@ -49,3 +49,11 @@ Select vehicles in **Garage** or narrow the list by owner. Open **Bulk maintenan
 Open **Garage → Edit → Trunk**. Choose a numbered space to jump to its contents. Adjust quantities from 1 to 99, fill an empty space with a stash bag or add an item that fits an existing bag. Empty the bag before removing it. A smaller capacity must still fit every occupied space. Apply trunk edits separately from other changes to the same vehicle.
 
 ![Trunk controls and numbered spaces](trunk.png)
+
+## Vehicle progress
+
+Open **Bulk vehicle progress** to discover vehicles or mark them driven. Choose the current category and filters, all six lists, or a hand-picked set. Review skipped entries and add your choices to the global **Apply changes** list. Marking an undiscovered vehicle driven records discovery too. A base discovery updates linked counters. Standout discovery adds only the compendium entry.
+
+In **Standouts**, choose **Mark kits collected** to edit the separate kit flags. Use **Unlock vinyls** for compatible saved flags, then check the shop in game. To see the vehicles you actually own, open **Garage**.
+
+![Vehicle selection and preview](vehicle-progress.png)

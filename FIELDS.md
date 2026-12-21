@@ -76,6 +76,8 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ## Vehicles
 
+[Bulk progress preview](docs/vehicle-progress.png) · Discovery, Driven, kit collection and vinyl unlocks each have a separate action. [Coverage and counter rules](save-library/sections/vehicles/README.md)
+
 ### Cars · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/vehicles-01.md)
 
 **Record fields** — Discovered, Driven

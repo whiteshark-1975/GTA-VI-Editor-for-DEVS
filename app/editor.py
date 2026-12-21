@@ -2297,6 +2297,10 @@ class SaveEditor:
                 raise EditorError("write_failed", "Map discovery verification failed")
             self._commit(built, hash_value, pointer, category["label"], category["found"], meta[1])
             return {"changed":True, "value":True, "history":self._history[-1]}
+        if mode == "standout_discovery":
+            import standout_discovery
+            standout_discovery.apply(self,[dict(section=hash_value,path=pointer,value=value,expected=expected)],EditorError)
+            return {"changed": True, "value":True, "history":self._history[-1]}
         if mode == "vehicle_discovery":
             target = category_views.vehicle_discovery_target(pointer)
             if hash_value != "dbf71c51" or not target or value is not True or expected is not False:

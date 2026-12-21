@@ -98,6 +98,15 @@ def standout_source(preset, label):
             and label == "Wyman's '67 Dominator Buggy" and gamelabels.QUALIFIER_LABELS.get(key) == "Vapid Dominator Buggy"):
         return "Ultimate Edition kit"
     return None
+
+
+def verified_standout_key(preset, label):
+    """Keep only exact Progress preset identities backed by a verified label source."""
+    ident = preset["hash"]
+    internal = preset["internal"] or (
+        "vehiclepreset_emerus_cmp_cartheftring_preset1" if ident == "6ee4bce0" else "")
+    return (ident in STANDOUTS and internal.startswith("vehiclepreset_")
+            and vehicles.key_of(internal) == int(ident,16) and bool(standout_source(preset,label)))
 STORY_ORDER = json.loads(Path(__file__).with_name("story-order.json").read_text(encoding="utf8"))
 STORY_CHAPTER = {int(key, 16): page for page, keys in STORY_ORDER.items() for key in keys}
 
@@ -463,11 +472,17 @@ def vehicle_rows(editor, tab, choice):
     listed = vehicles._listed(editor._save.text(vehicles.SEC))
     models, _, standout_names = base_catalog()
     result = []
+    counters = None
+    if tab != "standouts":
+        try:
+            counters = featurelib.Stats(editor._save.text(featurelib.STATS))
+        except (featurelib.money.SaveError, KeyError, TypeError, ValueError):
+            pass
 
     def add(key, label, page, unverified=False):
         status = seen.get(key)
         flag = status[0] if status else None
-        record = {"label": label, "description": page, "sectionName": "Vehicles",
+        record = {"label": label, "description": page, "sectionName": "Vehicles", "vehicleKey": f"{key:08x}",
                   "unverified": unverified, "values": []}
         if flag in (1, 3):
             record["values"] = [
@@ -478,9 +493,16 @@ def vehicle_rows(editor, tab, choice):
         elif key in listed:
             record["description"] += " · unresolved save state"
         elif key in models and can_discover(key, models[key]["model"]):
+            group, qualifier = vehicles.PAGE_OF[models[key]["model"]]
+            old = counters.value(vehicles.STUDIED, qualifier) if counters else None
+            totals = [counters.value(vehicles.STUDIED, q) for q in (vehicles.C_BASE, vehicles.C_VEHICLES)] if counters else []
+            if old is None or any(n is None for n in totals):
+                record["discoveryBlock"] = "Linked discovery counters could not be verified"
+            elif qualifier in vehicles.CAPS:
+                record["discoveryLimit"] = {"group":group,"room":max(0, vehicles.CAPS[qualifier]-old)}
             record["values"].append({"label": "Discovered", "type": "boolean", "value": False,
                                      "section": "dbf71c51", "path": f"/discover/{key:08x}",
-                                     "mode": "vehicle_discovery", "expected": False})
+                                     "mode": "vehicle_discovery", "expected": False, "discoveryGroup": group})
             if tab != "standouts":
                 record["discoverDriven"] = dict(label="Discover + Driven", recordName=label, type="boolean", value=False,
                                                 section="dbf71c51", path=f"/discover-driven/{key:08x}",
@@ -514,6 +536,13 @@ def vehicle_rows(editor, tab, choice):
             if source == "Wyman restoration reward":
                 result[-1]["description"] += " · Wyman’s Classic Car Collection"
             result[-1].update(inferred=not source, pairingSource=source)
+            if key not in seen and key not in listed and key not in models and verified_standout_key(preset,result[-1]["label"]):
+                control = dict(section="dbf71c51", mode="standout_discovery", type="boolean",
+                               value=False, expected=False,
+                               hint="Compendium flag only. Standout counters and garage inventory stay unchanged.")
+                result[-1]["values"] = [dict(control, label="Discovered", path=f"/discover-standout/{ident}")]
+                result[-1]["discoverDriven"] = dict(control, label="Discover + Driven", recordName=result[-1]["label"],
+                                                     path=f"/discover-driven-standout/{ident}")
             if stats is not None and ident in qualifiers:
                 attach(result[-1], kit_collected_field(stats, duplicates, qualifiers[ident]))
         return result
@@ -804,32 +833,42 @@ def extra_vehicle_kit_rows(editor, choice):
     return sorted(rows, key=lambda row: row["label"].casefold())
 
 
-def kit_collected_control(editor, path):
+def kit_collected_controls(editor, paths):
+    """Resolve all requested kit fields against one current stat snapshot."""
     import variant_fields
     import vehicle_kit_records
 
     if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) != 1:
-        return None
+        return {}, None
     fields = StatFields(editor)
-    parts = path.split("/")
-    if len(parts) not in (6, 7) or not parts[-1].isdigit():
-        return None
-    group = fields.stats.groups.get(parts[3])
-    index = int(parts[-1])
-    if group is None or group["type"] != "bool" or index >= len(group["value"]):
-        return None
-    base = fields.stats.tables["base"][group["base"][index]]
-    owner = fields.stats.tables["owner"][group["owner"][index]]
-    if base != featurelib.h("kitcollected") or owner != featurelib.h("story000"):
-        return None
-    qualifier = fields.stats.tables["qual"][group["qual"][index]]
-    weapon = qualifier in variant_fields.CATALOG
-    vehicle = qualifier in standout_kit_qualifiers(catalog("ref-unique-vehicles")["items"]).values()
-    extra_vehicle = qualifier in vehicle_kit_records.BY_ID
-    if sum((weapon, vehicle, extra_vehicle)) != 1:
-        return None
-    field = kit_collected_field(fields, duplicate_stat_keys(fields.stats), qualifier)
-    return field if field and field["path"] == path else None
+    owners = Counter(iter(variant_fields.CATALOG))
+    owners.update(standout_kit_qualifiers(catalog("ref-unique-vehicles")["items"]).values())
+    owners.update(iter(vehicle_kit_records.BY_ID))
+    duplicates = duplicate_stat_keys(fields.stats)
+    controls = {}
+    for path in paths:
+        parts = path.split("/")
+        if len(parts) not in (6, 7) or not parts[-1].isascii() or not parts[-1].isdigit() or len(parts[-1]) > 10:
+            continue
+        group = fields.stats.groups.get(parts[3])
+        index = int(parts[-1])
+        if group is None or group["type"] != "bool" or index >= len(group["value"]):
+            continue
+        base = fields.stats.tables["base"][group["base"][index]]
+        owner = fields.stats.tables["owner"][group["owner"][index]]
+        if base != featurelib.h("kitcollected") or owner != featurelib.h("story000"):
+            continue
+        qualifier = fields.stats.tables["qual"][group["qual"][index]]
+        if owners[qualifier] != 1:
+            continue
+        field = kit_collected_field(fields,duplicates,qualifier)
+        if field and field["path"] == path:
+            controls[path] = field
+    return controls, fields.stats
+
+
+def kit_collected_control(editor, path):
+    return kit_collected_controls(editor,[path])[0].get(path)
 
 
 GOLF_NAMES = {

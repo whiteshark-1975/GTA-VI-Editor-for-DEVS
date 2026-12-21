@@ -89,6 +89,10 @@ Give or remove individual styles. Back to results returns to the list you were b
 
 ## Vehicles
 
+Open **Bulk vehicle progress** to discover vehicles or mark them driven. Choose the current category and filters, all six lists, or a hand-picked set. Review skipped entries and add your choices to the global **Apply changes** list. Marking an undiscovered vehicle driven records discovery too. A base discovery updates linked counters. Standout discovery adds only the compendium entry.
+
+In **Standouts**, choose **Mark kits collected** to edit the separate kit flags. Use **Unlock vinyls** for compatible saved flags, then check the shop in game. To see the vehicles you actually own, open **Garage**.
+
 **Cars** is divided into Coupes, Muscle, Off-road, Pickups, Sedans, Sports, Supercars, SUVs and Vans. **Bikes**, **Watercraft**, **Aircraft** and **Service** have their own lists. Use the photograph to check discovery and the separate **Driven** control to record use. Some existing discoveries are protected.
 
 **Standouts** has its own category selector. Check discovery, driven status and **Kit collected** separately. The kit checkbox changes collection credit only. It leaves garage ownership, discovery, driving and totals alone. Extra kit groups outside the standout count have unverified names. For a physical vehicle, inspect [Garage](#garage).

@@ -24,7 +24,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 
 [Complete user manual](GUIDE.md) · [Field reference by section](FIELDS.md) · [Leonida map, presets, compare and recovery](GUIDE.md#tools-and-map)
 
-- **Cars and standouts** — [Discovery, driven flags, kits, vinyls and history](GUIDE.md#vehicles) · [Garage, swaps, tires, tint, paint and protection](GUIDE.md#garage)
+- **Cars and standouts** — [Review bulk edits across 558 entries](docs/vehicle-progress.png) · [Discovery, driven flags, kits, vinyls and history](GUIDE.md#vehicles) · [Garage, swaps, tires, tint, paint and protection](GUIDE.md#garage)
 - **Weapons** — [Guns, melee, explosives and variants](GUIDE.md#weapons) · [Gun setup, Weapon Shop, attachments, coatings and wraps](GUIDE.md#gun-setup)
 - **Characters** — [Skills, health and relationship](GUIDE.md#character) · [Outfit editor and body changer](#outfit-editor-and-body-changer)
 - **Progress** — [Collections and pickup history](GUIDE.md#collections) · [Sports, races, ranges, games, stunts and drones](GUIDE.md#activities) · [Gangs and hideouts](GUIDE.md#gangs)

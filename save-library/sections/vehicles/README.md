@@ -52,3 +52,13 @@ Use the compendium key for discovery and the model hash for the vehicle. Check D
 - [vehicles_compendium__UNCOUNTED_KEYS.json](../../generated/named/full/vehicles_compendium__UNCOUNTED_KEYS.json)
 - [vehicles_compendium__UNCOUNTED_PAGES.json](../../generated/named/full/vehicles_compendium__UNCOUNTED_PAGES.json)
 - [vehstats__DAMAGE_TAGS.json](../../generated/named/full/vehstats__DAMAGE_TAGS.json)
+
+## Vehicle progress and bulk editing
+
+The six vehicle lists cover 157 cars, 29 bikes, 28 watercraft, 16 aircraft, 47 service vehicles and 281 standouts. A discovery flag of 1 means seen and 3 records Driven as well. Driving statistics and physical garage records are separate.
+
+A base discovery uses the verified vehicle model and updates the linked page and total counters. The preview subtracts pending discoveries from the available page capacity. Missing counter evidence, uncertain mappings and full pages are reasons to skip an addition. A verified standout discovery appends the preset key with flag 1 or 3. It leaves totals and kits alone. Check the standalone collection counters separately.
+
+Four save copies each exposed 254 standout kit flags, six vinyl controls, 8,093 driving fields, 237 respray values and 16 stunt fields. Kit edits use the exact story-owned Boolean record once per qualifier, rejecting duplicates, ambiguous paths and stale values. Extra kit groups are outside the 281 standouts. Vinyl flags remain experimental.
+
+On the early test save 520 new discoveries applied together, including 280 standouts. The other 38 comprised 17 existing records, 20 unsupported base additions and one limited by its page counter. Undo restored the original bytes. A chapter 4 test added 255 missing standouts and reopened all 281 without altering any other section. These are file checks. Console display and persistence still need testing.

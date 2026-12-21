@@ -119,6 +119,7 @@ async function openEditor(resuming=false) {
   state.fleetFilter="";
   state.garageSelection=new Set();
   state.vehicleGarage=null;
+  state.vehicleSelection=new Set();
   state.rangeLevels.clear();
   state.protectOutfits=false;
   refreshApplyButton();
@@ -2415,6 +2416,8 @@ function renderFields() {
     renderDrivingHistory(list);
     return;
   }
+  if(state.selectedDomain==="vehicles" && (vehicleBulkTabs.has(state.selectedSubnav)||state.selectedSubnav==="vinyls"))
+    renderVehicleBulk(list);
   if(state.selectedDomain==="stats" && state.selectedSubnav==="favorites"){
     renderFavorites(list);
     return;
@@ -5189,8 +5192,239 @@ function equipmentActions(list,body,fields){
   list.append(bar);
 }
 
+const vehicleBulkTabs=new Set(["cars","bikes","watercraft","aircraft","service","standouts"]);
+const vehicleDiscoveryModes=new Set(["vehicle_discovery","standout_discovery"]);
+
+function planVehicleBulk(rows, operation, pending) {
+  const planned=new Set();
+  const allowances=new Map();
+  for(const {row} of rows){
+    if(!row.discoveryLimit) continue;
+    const {group,room}=row.discoveryLimit;
+    allowances.set(group,Math.min(allowances.get(group)??room,room));
+  }
+  // Use the writer's discovery routes to account for drafts even outside this view.
+  for(const change of pending.values()){
+    const group=change.item.discoveryGroup;
+    if(change.item.mode==="vehicle_discovery" && allowances.has(group))
+      allowances.set(group,allowances.get(group)-1);
+  }
+  return rows.map(({row,tab})=>{
+    const result={name:row.label,tab};
+    if(operation==="kit_collected" || operation==="vinyl"){
+      const item=row.values.find(v=>v.mode===operation && !v.readOnly);
+      if(!item?.path || typeof item.value!=="boolean") return {...result,reason:"No verified flag in this save"};
+      const key=pendingKey(item);
+      if(pending.has(key)) return {...result,reason:"Already pending"};
+      if(item.value) return {...result,reason:"Already unlocked"};
+      if(planned.has(key)) return {...result,reason:"Same saved flag already included"};
+      planned.add(key);
+      return {...result,key,change:{item:{...item,recordName:row.label},expected:item.expected??item.value,
+        value:true,description:operation==="vinyl"?"Unlock vinyl":"Mark kit collected"}};
+    }
+    const discovery=row.values.find(v=>v.label==="Discovered");
+    const driven=row.values.find(v=>v.label==="Driven" && v.mode==="memory_flag" && !v.readOnly);
+    const markDriven=operation==="driven";
+    const skip=reason=>({...result,reason});
+    if([discovery,driven].filter(v=>v?.path).some(item=>pending.has(pendingKey(item))))
+      return skip("Another discovery or driven change is already pending");
+    if(markDriven ? driven?.value===true : discovery?.value===true)
+      return skip(markDriven ? "Already marked driven" : "Already discovered");
+    const item=markDriven ? (driven || (row.discoverDriven && discovery)) : discovery;
+    if(!item?.path || item.readOnly || (!vehicleDiscoveryModes.has(item.mode) && !(markDriven&&item.mode==="memory_flag")))
+      return skip(markDriven ? "No supported driven edit in this save" : "No supported discovery edit in this save");
+    const key=pendingKey(item);
+    if(planned.has(key)) return skip("Same saved record is already included");
+    if(item.mode==="vehicle_discovery"){
+      if(row.discoveryBlock) return skip(row.discoveryBlock);
+      if(row.discoveryLimit){
+        const group=row.discoveryLimit.group;
+        if(allowances.get(group)<=0) return skip("Linked category counter has reached its verified limit");
+        allowances.set(group,allowances.get(group)-1);
+      }
+    }
+    planned.add(key);
+    const drivePath=markDriven && !driven ? row.discoverDriven.path : undefined;
+    const description=drivePath ? "Discover and mark driven" : markDriven ? "Mark driven" : "Discover";
+    return {...result,key,change:{item:{...item,recordName:row.label},value:true,
+      expected:item.expected,drivePath,description}};
+  });
+}
+
+function renderVehicleBulk(list) {
+  const vinyl=state.selectedSubnav==="vinyls";
+  const extras=state.selectedSubnav==="standouts" && OTHER_VEHICLE_KITS.some(g=>g.id===state.selectedTertiary);
+  const title=vinyl?"Unlock vinyls":extras?"Collect kits":"Bulk vehicle progress";
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="secondary vehicle-bulk-open";
+  button.textContent=title;
+  button.setAttribute("aria-haspopup","dialog");
+  list.append(button);
+  button.onclick=()=>{
+    const current={id:state.selectedSubnav,section:state.selectedSection};
+    const matches=[...list.querySelectorAll(".checklist-tools")].find(b=>b.vehicleMatches)?.vehicleMatches;
+    const choice=state.selectedTertiary||"";
+    const query=state.query||"";
+    const revision=state.revision;
+    const tabs=(state.domains.find(d=>d.id==="vehicles")?.subnav||[]).filter(tab=>vinyl||extras?tab.id===current.id:vehicleBulkTabs.has(tab.id));
+    const allReads=new Map();
+    const controller=new AbortController();
+    state.vehicleSelection ??= new Set();
+    function add(parent,tag,text="",className=""){
+      const el=document.createElement(tag);
+      el.textContent=text;
+      if(className) el.className=className;
+      parent.append(el);
+      return el;
+    }
+    const dialog=add(document.body,"dialog","","vehicle-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    const help=add(dialog,"p","","muted");
+    const controls=add(dialog,"div","","vehicle-bulk-controls");
+    const operation=add(add(controls,"label","Action "),"select");
+    if(vinyl) add(operation,"option","Unlock vinyls").value="vinyl";
+    else {
+      if(!extras){
+        add(operation,"option","Discover vehicles").value="discover";
+        add(operation,"option","Mark vehicles driven").value="driven";
+      }
+      if(current.id==="standouts") add(operation,"option","Mark kits collected").value="kit_collected";
+    }
+    const scope=add(add(controls,"label","Scope "),"select");
+    add(scope,"option","Current category and filters").value="current";
+    const allOption=add(scope,"option","");
+    allOption.value="all";
+    add(scope,"option",vinyl?"Pick vinyls":extras?"Pick kits":"Pick vehicles").value="selected";
+    const manual=add(dialog,"section","","vehicle-bulk-selection");
+    const search=add(add(manual,"label","Search by name or category "),"input");
+    search.type="search";
+    const choices=add(manual,"div","","vehicle-bulk-choices");
+    const count=add(dialog,"p","","vehicle-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const review=add(dialog,"details","","vehicle-bulk-details");
+    add(review,"summary","Review changes and skips");
+    const lines=add(review,"ul");
+    const actions=add(dialog,"div","","vehicle-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(button.isConnected)button.focus();};
+    let rows=[], generation=0, planning=false;
+    const identity=({row,tabId})=>tabId+"/"+row.vehicleKey;
+    async function read(tab, filter="", category=""){
+      const fields=[];
+      let total;
+      do {
+        const args=new URLSearchParams({section:tab.section, domain:"vehicles", subnav:tab.id,
+          q:filter, choice:category, offset:fields.length, limit:500});
+        const payload=await api("/api/fields?"+args,{signal:controller.signal});
+        if(!Array.isArray(payload.fields) || payload.fields.some(row=>!Array.isArray(row.values)) ||
+            (!payload.fields.length && fields.length<payload.total))
+          throw Error("The vehicle catalog could not be loaded.");
+        fields.push(...payload.fields);
+        total=payload.total;
+      } while(fields.length<total);
+      return fields.map(row=>({row:vinyl||extras?{...row,vehicleKey:row.values.find(v=>v.path)?.path||row.label}:row,
+        tab:tab.title||tab.id,tabId:tab.id})).filter(entry=>entry.row.vehicleKey);
+    }
+    function readAll(){
+      return Promise.all(tabs.filter(tab=>operation.value!=="kit_collected"||tab.id==="standouts").map(tab=>{
+        if(!allReads.has(tab.id)) {
+          allReads.set(tab.id,read(tab,"",extras?choice:"").catch(error=>{allReads.delete(tab.id);throw error;}));
+        }
+        return allReads.get(tab.id);
+      })).then(groups=>groups.flat());
+    }
+    function plan(){
+      const candidates=scope.value==="selected"?rows.filter(row=>state.vehicleSelection.has(identity(row))):rows;
+      return planVehicleBulk(candidates,operation.value,state.pending).map((out,i)=>{
+        if(out.change) out.change.origin={area:"vehicles",tab:candidates[i].tabId,
+          choice:extras||scope.value==="current"?choice:"",query:scope.value==="current"?query:""};
+        return out;
+      });
+    }
+    function preview(){
+      if(planning) return;
+      const planRows=plan();
+      const ready=planRows.filter(row=>row.change).length;
+      const selected=scope.value==="selected" ? planRows.length+" selected · " : "";
+      count.textContent=selected+ready+" to change · "+(planRows.length-ready)+" skipped";
+      stage.disabled=!ready;
+      lines.replaceChildren();
+      for(const row of planRows)
+        add(lines,"li",row.name+" · "+row.tab+" — "+(row.reason||row.change.description),row.reason?"muted":"");
+    }
+    function showChoices(){
+      const q=search.value.trim().toLowerCase();
+      choices.replaceChildren();
+      const found=rows.filter(({row,tab})=>[row.label,row.description,tab].join(" ").toLowerCase().includes(q));
+      for(const row of found){
+        const label=add(choices,"label","","vehicle-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        const id=identity(row);
+        tick.checked=state.vehicleSelection.has(id);
+        add(label,"span",row.row.label+" · "+row.tab);
+        tick.onchange=()=>{
+          if(tick.checked) state.vehicleSelection.add(id);
+          else state.vehicleSelection.delete(id);
+          preview();
+        };
+      }
+      if(!found.length) add(choices,"p","No vehicles match this search.","muted");
+    }
+    let currentRead;
+    async function load(){
+      const request=++generation;
+      const kits=operation.value==="kit_collected";
+      allOption.textContent=vinyl?"All vinyls":extras?"All kits in this group":kits?"All standouts":"All 6 vehicle lists";
+      help.textContent=vinyl?"Experimental. Unlock flags leave fitted liveries unchanged. Check the vehicle shop in game.":
+        kits?"Only the kit collection flag changes. Discovery, garage ownership and totals stay unchanged.":
+        "Base discovery updates linked counters. Standout discovery adds compendium flags only. Garage ownership, kits and driving history remain separate.";
+      planning=true;
+      stage.disabled=true;
+      manual.hidden=scope.value!=="selected";
+      count.textContent="Loading vehicle records…";
+      lines.replaceChildren();
+      choices.replaceChildren();
+      try{
+        const data=scope.value==="current"
+          ? await (currentRead ??= read(tabs.find(tab=>tab.id===current.id)||current,query,choice)
+              .catch(error=>{currentRead=null;throw error;}))
+          : await readAll();
+        if(controller.signal.aborted || request!==generation) return;
+        rows=scope.value==="current" && matches ? data.filter(({row})=>matches(row)) : data;
+        planning=false;
+        if(scope.value==="selected") showChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted && request===generation) count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    operation.onchange=load;
+    search.oninput=showChoices;
+    stage.onclick=()=>{
+      if(planning||state.revision!==revision||state.applying||state.historyBusy) {
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change)) state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".vehicle-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
+}
+
 function discoveryChoice(row,cell,field,controls,animal){
-  const found=controls.find(c=>c.item.mode===(animal?"animal_discovery":"vehicle_discovery"));
+  const found=controls.find(c=>animal?c.item.mode==="animal_discovery":vehicleDiscoveryModes.has(c.item.mode));
   const target=animal?field.discoverExamined:field.discoverDriven;
   if(!found){cell.textContent="—";return;}
   const key=pendingKey(found.item);
@@ -5703,7 +5937,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       for (const {input,item} of controls) {
         const medal=item.mode==="race_medal" && state.selectedSubnav==="racing-challenges"
           && item.label==="Medal" && item.options?.[4]==="Gold" && String(item.value)!=="4";
-        const discovery=["vehicle_discovery","animal_discovery"].includes(item.mode) && item.expected===false && item.value===false;
+        const discovery=(vehicleDiscoveryModes.has(item.mode)||item.mode==="animal_discovery") && item.expected===false && item.value===false;
         const cheat=item.mode==="cheat" && item.label==="Unlocked" && input.type==="checkbox" && !input.checked;
         if ((medal || discovery || cheat) && !input.disabled)
           unlocks.push({input,item,medal,caption,name:field.label,row});
@@ -7174,11 +7408,11 @@ function buildChanges(pending){
         value:Object.fromEntries(group.map(c=>[c.item.path,c.value])),
         expected:snapshot?group[0].item.expected:Object.fromEntries(group.map(c=>[c.item.path,c.item.expected]))});
     }
-    for (const {item,input,value,drivePath} of pending) {
+    for (const {item,input,value,drivePath,expected} of pending) {
       if (["character","variant_owner","garage","wardrobe"].includes(item.mode)) continue;
-      const path=["animal_discovery","vehicle_discovery"].includes(item.mode)&&drivePath?drivePath:item.path;
+      const path=(vehicleDiscoveryModes.has(item.mode)||item.mode==="animal_discovery")&&drivePath?drivePath:item.path;
       changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
-        expected:item.mode==="studio"?item.expected:JSON.parse(input.dataset.expected),mode:item.mode||null});
+        expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null});
     }
     return changes;
 }
@@ -7440,7 +7674,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>["time_record","vehicle_discovery","animal_discovery","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
