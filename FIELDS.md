@@ -1,4 +1,4 @@
-# Preview 10 (unreleased) field reference
+# Preview 10 field reference
 
 [Editor manual](GUIDE.md) · [Reader and downloads](README.md)
 

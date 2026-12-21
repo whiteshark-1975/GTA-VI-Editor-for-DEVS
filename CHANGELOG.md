@@ -4,9 +4,11 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
-## Unreleased
+## [Developer Preview 10](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10) · 2026-12-21
 
-### Preview 10 · [Illustrated tour](docs/tour.md)
+[Illustrated tour](docs/tour.md) · [Weapon variants](docs/windows-variants.png) · [Heist progress](docs/windows-boards.png)
+
+Windows ZIP SHA-256 `e693be424b0784d65ce119f421d0263535a09b5b309e16dabae9625c7bcc31fc`
 
 - [Recognize the original 999% release](docs/source-release.png) in the workspace and browser tab by exact file identity.
 

@@ -1,4 +1,4 @@
-# GTA VI Editor for DEVS · Preview 10 (unreleased) manual
+# GTA VI Editor for DEVS · Preview 10 manual
 
 [Start here](README.md) · [Download for Windows](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) · [Field reference](FIELDS.md) · [Example save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save)
 

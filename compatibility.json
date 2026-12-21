@@ -1,6 +1,6 @@
 {
   "dev-preview-10": {
-    "status": "unreleased",
+    "status": "released",
     "engine": "e1f0ca41f154f00d6a1c93226c72dcc6c43cc7fd",
     "research_inputs": {
       "dataset": {
