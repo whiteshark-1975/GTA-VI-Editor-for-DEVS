@@ -6432,6 +6432,67 @@ function planCollectionBulk(entries, operation, pending) {
   });
 }
 
+function renderCardWorldTransfer(list,add){
+  const box=add(list,"details","","card-world-transfer");
+  add(box,"summary","Transfer a matched world pickup");
+  add(box,"p","Open the before-pickup save in the editor, then choose its matching decrypted after-pickup capture. Transfers one verified world site. Card ownership, collection flags and the game clock stay as saved.");
+  const label=add(box,"label","After-pickup capture ","card-world-capture");
+  const input=add(label,"input");
+  input.type="file";
+  const review=add(box,"div","","card-world-review");
+  const note=add(box,"p","","muted");
+  note.setAttribute("role","status");
+  const path="card-world-transfer";
+  const key=pendingKey({mode:"studio",section:"studio",path});
+  if(state.pending.has(key)){
+    input.disabled=true;
+    note.textContent="A pickup transfer is pending. Apply or discard it before choosing another capture.";
+  }
+  input.onchange=async()=>{
+    const file=input.files[0];
+    review.replaceChildren();
+    note.textContent="";
+    if(!file)return;
+    if(file.size>7*1024*1024){note.textContent="Choose a decrypted save up to 7 MiB.";return;}
+    const {snapshot,revision,session}=state;
+    const current=()=>box.isConnected&&state.session===session&&state.revision===revision;
+    input.disabled=true;
+    note.textContent="Comparing the saved Persistence records…";
+    try{
+      const report=await api("/api/studio/card-world-capture",{method:"POST",
+        headers:{"Content-Type":"application/json"},body:JSON.stringify({snapshot,data:await fileToBase64(file)})});
+      if(!current())return;
+      note.textContent="";
+      add(review,"strong",report.card);
+      add(review,"p",report.preservedGuids+" existing world records preserved.");
+      add(review,"p",report.capturedExpiration?"Adds one world pickup and copies its captured expiration.":
+        "Adds one world pickup. The captured pickup has no expiration.");
+      const technical=add(review,"details","","card-world-technical");
+      add(technical,"summary","Technical details");
+      add(technical,"p","Site · "+report.position.map((axis,i)=>["X ","Y ","Z "][i]+axis).join(" / "));
+      const counts=report.referenceChanges;
+      add(technical,"p",counts.guid+" existing GUID rows reindexed · "+counts.clear+" clear + "+counts.expiration+
+        " expiration references adjusted.");
+      const stage=add(review,"button","Stage world pickup","secondary card-world-stage");
+      stage.type="button";
+      stage.onclick=()=>{
+        if(!current()||state.pending.has(key))return;
+        const item={mode:"studio",section:"studio",path,label:"World pickup · "+report.card,
+          expected:revision,value:null};
+        state.pending.set(key,{item,value:report.token,origin:{area:"collections",tab:"collectible-cards"},
+          description:"Transfer the selected world site with its captured references"});
+        stage.disabled=input.disabled=true;
+        note.textContent="World pickup staged. Review it under Apply changes.";
+        refreshApplyButton();
+      };
+    }catch(error){
+      if(current())note.textContent=error.message;
+    }finally{
+      if(current())input.disabled=false;
+    }
+  };
+}
+
 function renderCollectionBulk(list,currentRows){
   const tab=state.selectedSubnav;
   const cards=tab==="collectible-cards", scans=tab==="waink-locations", exploration=tab==="exploration";
@@ -6442,6 +6503,7 @@ function renderCollectionBulk(list,currentRows){
     parent.append(node);
     return node;
   };
+  if(cards)renderCardWorldTransfer(list,add);
   const title=cards?"Bulk card progress":scans?"Add scans in bulk":"Bulk collection progress";
   const open=add(list,"button",title,"secondary collection-bulk-open");
   open.type="button";
@@ -9442,6 +9504,7 @@ $("#downloadLink").addEventListener("click",async event=>{
 
 function pendingDetails(c) {
   const {item, value} = c;
+  if(item.mode==="studio"&&item.path==="card-world-transfer")return {title:item.label,change:c.description};
   if(item.countyCapacity && !c.error && BigInt(value)>BigInt(item.countyCapacity))
     return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+" · Above "+item.countyCapacity+" locations. Saves as entered."};
   if(item.mode==="last_mission")return {title:"Last mission",change:item.displayValue+" → "+(item.options.find(o=>String(o.value)===String(value))?.label||"Unknown mission")};

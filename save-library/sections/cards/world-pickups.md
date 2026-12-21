@@ -33,3 +33,13 @@ The measured Gold Badge insertion put the new GUID at index 185, its clear row a
 The Dr. Placebo (Blue) comparison added a card but removed five other GUIDs. Treat this as a mixed capture. Repeating the pickup from an earlier save without other interactions may produce a cleaner comparison.
 
 For a new test, save immediately before the pickup and again after it. For a container, try saving after opening it and before taking the card. Record whether the pickup prompt remains, whether the icon remains and whether either returns after reload and a time change. Keep collection ownership and world persistence observations separate.
+
+## Transfer one card pickup from matching captures
+
+Open the save from immediately before you picked up a card. In **Collections → Collectible Cards**, expand **Transfer a matched world pickup**. Select the decrypted save made just after the pickup. Check the card name and number of preserved records, then choose **Stage world pickup** and **Apply changes**. Undo restores the previous working copy.
+
+This copies one measured world pickup and its captured expiration when present. Your inventory, card flags and game clock stay as they were. A second pickup, unrelated persistence changes or an unknown card link will stop the transfer. If the saves differ too much, make a closer before-and-after pair.
+
+The preview requires one new paired GUID with a matching prop and position. It verifies existing links, rejects duplicate and invalid indices, and replays the observed insertions while retaining the original game clock. Only GameClockHour, GameClockMinute and GameClockSecond may differ outside the three arrays in Persistence. Other save sections come from the working copy. A new review replaces the previous plan. Reopen the preview after changing the working revision.
+
+A matched transfer is a world-only operation. Owning a card does not provide insertion positions for an arbitrary save. There is no bulk suppression of map icons. Fourteen comparisons matched the offline reference outputs. The Gold Badge output matched a previously tested console save. Other locations still require in-game checks.

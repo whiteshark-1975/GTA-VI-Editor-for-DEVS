@@ -19,6 +19,7 @@ from editor import EditorError, SaveEditor, create_work_dir
 import money
 
 import studio
+import card_world_transfer
 import threading
 from functools import wraps
 
@@ -39,7 +40,7 @@ def serialized(method):
     def run(self):
         if self.path.startswith('/api/'):
             # A half-sent file must never hold the editor session lock.
-            if urllib.parse.urlsplit(self.path).path == "/api/open-upload" and method.__name__ == "do_POST":
+            if urllib.parse.urlsplit(self.path).path in ("/api/open-upload", "/api/studio/card-world-capture") and method.__name__ == "do_POST":
                 try:
                     size=int(self.headers.get("Content-Length","0"))
                     if not 0 < size <= 10*1024*1024:
@@ -422,7 +423,17 @@ class Handler(BaseHTTPRequestHandler):
                     json_response(self,200,studio.inspect(body))
                     return
                 self.require_editor()
-                if action=='apply':
+                if action=='card-world-capture':
+                    raw = checked_snapshot(EDITOR, body.get("snapshot"))
+                    encoded = body.get("data")
+                    if not isinstance(encoded, str):
+                        raise EditorError("bad_request", "Choose the after-pickup save.")
+                    try:
+                        capture = base64.b64decode(encoded, validate=True)
+                    except (ValueError, base64.binascii.Error) as exc:
+                        raise EditorError("bad_request", "Could not read the capture file.") from exc
+                    report=card_world_transfer.prepare(EDITOR,raw,capture,EditorError)
+                elif action=='apply':
                     changes=body.get("changes")
                     if not isinstance(changes,list) or not all(isinstance(c,dict) for c in changes):
                         raise EditorError("bad_request")

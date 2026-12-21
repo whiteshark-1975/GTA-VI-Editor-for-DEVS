@@ -32,6 +32,7 @@ import studied_fields
 import robbery_fields
 import vehicles_compendium as vehicles
 import featurelib
+import card_world_transfer
 import gang_fields
 import gamenames
 import guns
@@ -998,6 +999,9 @@ def batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    transfers=[c for c in changes if c["mode"]=="studio" and c["path"]==card_world_transfer.PATH]
+    if len(transfers)>1:
+        raise EditorError("bad_request","Choose one matched capture at a time.")
     kits = [c for c in changes if c.get("mode") == "kit_collected"]
     if kits:
         kit_paths = {c["path"] for c in kits}
@@ -1237,6 +1241,8 @@ def batch(editor, body, verify, preview=False):
                 elif path=='fog' and value=='known':
                     built,log=fog.apply(data,value)
                     if fog.read(built)['missing']: raise EditorError('write_failed')
+                elif path==card_world_transfer.PATH:
+                    continue
                 elif path.startswith("story-event/"):
                     if type(value) is not str or value not in story_events.SECTIONS or path != "story-event/"+value or value in story_reoffers:
                         raise EditorError("bad_request","Choose a supported story event once.")
@@ -1375,6 +1381,8 @@ def batch(editor, body, verify, preview=False):
         for change in changes:
             if change.get("mode") == challenge_scores.MODE:
                 stage.update(change["section"],change["path"],change["value"],change["expected"],challenge_scores.MODE)
+        if transfers:
+            effects.append(card_world_transfer.apply(editor,stage,revision,transfers[0],EditorError))
         built = stage.working_path.read_bytes()
         if animal_picks:
             memory = compendium._lists(featurelib.Save(built).text(compendium.SEC))[compendium.T_ANIMALS]
@@ -1479,6 +1487,8 @@ def batch(editor, body, verify, preview=False):
                 review["standaloneRobbery"]=True
             editor._commit(built, 'batch','/batch',' · '.join(dict.fromkeys(str(x['label']) for x in stage._history)),
                            revision,stage._history,review=review)
+            if transfers:
+                editor.card_world_transfer = None
     return {'applied':len(changes),'revision':digest(built)}
 
 

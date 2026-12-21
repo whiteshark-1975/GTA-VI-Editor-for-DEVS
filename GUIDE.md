@@ -289,3 +289,9 @@ Keep an original and an export. Open the export as a fresh session. Compare the 
 Choose Cards on the map. Collection shows which cards the save marks found. World pickups checks individual locations, including alternate sites. Filter by recorded pickups, sites with no matching record or sites without a known link. A missing record doesn’t guarantee the card is there.
 
 A world stop in a downloaded checklist carries `[site]`. The location line describes the research run. The separate “World pickup in this save” line reports evidence from the open save. Two sites for the same card can have different results.
+
+## Transfer one card pickup from matching captures
+
+Open the save from immediately before you picked up a card. In **Collections → Collectible Cards**, expand **Transfer a matched world pickup**. Select the decrypted save made just after the pickup. Check the card name and number of preserved records, then choose **Stage world pickup** and **Apply changes**. Undo restores the previous working copy.
+
+This copies one measured world pickup and its captured expiration when present. Your inventory, card flags and game clock stay as they were. A second pickup, unrelated persistence changes or an unknown card link will stop the transfer. If the saves differ too much, make a closer before-and-after pair.

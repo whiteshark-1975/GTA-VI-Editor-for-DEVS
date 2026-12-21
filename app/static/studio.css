@@ -2455,3 +2455,27 @@ body[data-area=collections] #fieldList .card-filters{display:flex;align-items:ce
 #studio .pickup-recorded{color:#7ce6c5}
 #studio .pickup-none{color:#ffd297}
 #studio .pickup-unknown{color:#bfcee1}
+
+/* An optional real-world pickup comparison stays below the collection controls. */
+details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d62;border-radius:10px;background:#0d1927;color:#e3eef9;overflow-wrap:anywhere}
+.card-world-transfer>summary{cursor:pointer;padding:11px 14px;font-weight:650;font-size:14px;color:#a6eee8;line-height:1.45}
+.card-world-transfer>summary:hover{background:#152c3a;border-radius:9px}
+.card-world-transfer[open]>summary{border-bottom:1px solid #2e4358}
+.card-world-transfer> :not(summary){margin:12px 14px;max-width:calc(100% - 28px);box-sizing:border-box}
+.card-world-transfer :is(small,p){font-size:13px;line-height:1.5;color:#bed0e1}
+.card-world-transfer :is(summary,input,button):focus-visible{outline:2px solid #73eedb;outline-offset:2px}
+.card-world-capture{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;min-width:0;font-size:13px;color:#c5d8e9}.card-world-capture input{min-width:0;max-width:100%;font-size:13px}.card-world-transfer>p:empty{display:none}
+.card-world-capture input::file-selector-button{background:#1b3347;border:1px solid #42657f;color:#e1f3ff;font-weight:600;padding:8px 12px;margin-right:10px;border-radius:7px;cursor:pointer}
+.card-world-capture input::file-selector-button:hover{background:#25475c}
+.card-world-review:not(:empty){border-left:3px solid #62d6c6;background:#112537;border-radius:5px;padding:12px 14px;font-variant-numeric:tabular-nums;line-height:1.45}
+.card-world-review p{margin:5px 0}
+.card-world-review strong{font-size:15px}
+.card-world-stage{min-height:36px}
+@media(max-width:600px){
+ .card-world-stage{width:100%;white-space:normal}
+ .card-world-capture input::file-selector-button{display:block;width:100%;margin-bottom:5px}
+}
+.card-world-review details{margin:8px 0 12px;color:#b1ccdf;font-size:13px}
+.card-world-review summary{width:fit-content;padding:4px 0;color:#9be7e0;cursor:pointer}
+.card-world-review .card-world-stage{border-color:#49928c;background:#133e43;color:#c5fff3}
+.card-world-review .card-world-stage:hover:not(:disabled){background:#1b5559}

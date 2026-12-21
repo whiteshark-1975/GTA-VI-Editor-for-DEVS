@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Transfer a world pickup](docs/card-transfer.png) from a matched card capture while keeping ownership, collection flags and game time intact.
+
 - [Card map](docs/card-world.png) · Distinguish card collection from pickup evidence.
 
 - [Story state](docs/story-state.png) · Inspect story state and re-offer eligible events.
