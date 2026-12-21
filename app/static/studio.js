@@ -3294,7 +3294,48 @@ function completion(parent,records){
 }
 globalThis.statsScreen=(list,rows)=>state.selectedSubnav==="completion"?completion(list,rows):dossier(list,rows);
 
-let mapMemory,routeMemory,vehicleCache;
+const routeMemory=new Map();
+let vehicleCache;
+
+function routeState(){
+  const fingerprint=state.sourceIdentity?.sha256;
+  const key=/^[a-f0-9]{64}$/.test(fingerprint||"")?"whiteshark-editor:atlas:v1:"+fingerprint:null;
+  const id=key||state.session||state.working;
+  const previous=routeMemory.get(id);
+  let stored,storage=Boolean(key);
+  if(storage){
+    try{stored=localStorage.getItem(key);}catch{storage=false;}
+  }
+  if(previous&&(!storage||previous.stored===stored))return previous;
+  let saved=null;
+  try{if(stored&&stored.length<=2000000)saved=JSON.parse(stored);}catch{}
+  const token=value=>typeof value==="string"&&value.length>0&&value.length<=512;
+  const ids=new Set(Array.isArray(saved?.ids)?saved.ids.filter(token):[]);
+  const sites=new Map(Array.isArray(saved?.sites)?
+    saved.sites.filter(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(token)):[]);
+  const view=saved?.view;
+  const valid=view&&["term","group","status","team"].every(field=>typeof view[field]==="string"&&view[field].length<=512)
+    &&Array.isArray(view.hidden)&&view.hidden.every(token)
+    &&[view.cx,view.cy,view.scale].every(Number.isFinite)&&view.scale>0&&view.scale<=2;
+  const record={key,stored,ids,sites,view:valid?view:null,storage,conflict:false,persistedStops:ids.size};
+  routeMemory.set(id,record);
+  return record;
+}
+
+function retainRoute(record){
+  if(!record.storage||record.conflict)return;
+  try{
+    const updated=JSON.stringify({ids:[...record.ids],sites:[...record.sites],view:record.view});
+    if(updated===record.stored)return;
+    if(localStorage.getItem(record.key)!==record.stored){
+      record.conflict=true;
+      return;
+    }
+    localStorage.setItem(record.key,updated);
+    record.stored=updated;
+    record.persistedStops=record.ids.size;
+  }catch{record.storage=false;}
+}
 function vehicleIdentified(row){
   return !row.inferred&&!row.unverified;
 }
@@ -3428,7 +3469,10 @@ globalThis.linkVehicleSpot=(parent,row)=>{
     if(!parent.isConnected)return;
     const matches=pins.filter(p=>p.tab===tab&&p.label===row.label);
     if(!matches.length)return;
-    const b=button(parent,"Show on map"+(matches.length>1?" · "+matches.length:""),()=>open("atlas",{vehicle:(matches.find(x=>x.id===mapMemory?.selected)||matches[0]).id}),"spot-link");
+    const b=button(parent,"Show on map"+(matches.length>1?" · "+matches.length:""),()=>{
+      const selected=routeState().view?.selected;
+      return open("atlas",{vehicle:(matches.find(x=>x.id===selected)||matches[0]).id});
+    },"spot-link");
     b.setAttribute("aria-label","Show on map · "+row.label);
   }).catch(()=>{});
 };
@@ -3469,9 +3513,12 @@ function atlas(data,tool,options){
     data=options.card||options.fromScan||options.hideout?[target]:data.filter(p=>p.tab===target.tab&&p.label===target.label&&p.group==="Cars"&&p.done===false);
   }
   const isPending=p=>p.discoveryKey&&state.pending.get(p.discoveryKey)?.value===true;
-  const saved=!options.shortlist&&mapMemory?.working===state.working?mapMemory:null;
-  if(routeMemory?.working!==state.working)routeMemory={working:state.working,ids:new Set(),sites:new Map()};
-  const route=routeMemory.ids;
+  const routeData=routeState();
+  const saved=!options.shortlist?routeData.view:null;
+  const route=routeData.ids;
+  const unavailable=new Set();
+  let initialized=false;
+  const session=state.session;
   const stopKey=p=>p.group==="Cards"&&p.cardKey?"card:"+p.cardKey:p.id;
   // Keep the card identity stable when changing its route destination.
   function setSite(pin,site){
@@ -3480,12 +3527,21 @@ function atlas(data,tool,options){
     pin.pickupVerified=site.pickupVerified===true;
     pin.confidence=site.confidence;
   }
-  for(const pin of data)if(pin.group==="Cards"&&pin.sites?.length>1){
-    const id=routeMemory.sites.get(stopKey(pin));
-    setSite(pin,pin.sites.find(s=>s.id===id)||pin.sites[0]);
+  function chooseRouteSite(pin,site){
+    const key=stopKey(pin);
+    routeData.sites.set(key,site.id);
+    unavailable.delete(key);
+    if(pin.sites?.length>1)setSite(pin,site);
+    retainRoute(routeData);
   }
-  const siteNote=p=>p.group==="Cards"?(p.site?" · Site "+(p.sites.indexOf(p.site)+1)+"/"+p.sites.length:"")+" · "+
-    (p.pickupVerified?"Recorded pickup":"Reported")+" · Location confidence "+siteEvidence(p)[0]+" · X "+p.x+" / Y "+p.y:"";
+  for(const pin of data)if(pin.group==="Cards"){
+    const key=stopKey(pin);
+    const id=routeData.sites.get(key);
+    const sites=pin.sites?.length?pin.sites:[pin];
+    const preferred=sites.find(site=>site.id===id);
+    if(id&&!preferred)unavailable.add(key);
+    if(sites.length>1)setSite(pin,preferred||sites[0]);
+  }
   // Keep the checklist and route keyed by card. Only the map expands alternate sites.
   const points=()=>routeOnly?filtered:filtered.flatMap(pin=>pin.site?
     pin.sites.map(s=>s===pin.site?pin:{...pin,...s,id:s.id,site:s,card:pin}):pin);
@@ -3514,6 +3570,7 @@ function atlas(data,tool,options){
   if(options.shortlist)button(toolbar,options.fromCard?"Back to cards":options.hideout?"Back to hideout":options.bottles?"Back to bottles":options.fromScan?"Back to scans":"Back to shortlist",()=>dialog.close());
   const hiddenGroups=new Set(saved?.hidden||[]);
   const input=search(toolbar,"Find a place or item",filter);
+  input.maxLength=512;
   const groups=[...new Set(data.map(p=>p.group))].sort();
   const group=select(toolbar,"Map category",[["","All mapped locations"],...groups.map(g=>[g,g+" · "+data.filter(p=>p.group===g).length])],()=>{hiddenGroups.clear();filter();});
   const status=select(toolbar,"Progress",[["open","Open"],["unconfirmed","Open + unknown"],["all","All states"],["done","Completed"],["unknown","Unknown"]],filter);
@@ -3552,6 +3609,7 @@ function atlas(data,tool,options){
         showFilteredPin(previous);
       }
       returnPin=undefined;
+      rememberMap();
     }
   });
   const addVisible=button(tools,"Add results",()=>{
@@ -3560,7 +3618,7 @@ function atlas(data,tool,options){
   });
   const byId=new Map(data.map(p=>[p.id,p]));
   const byStop=new Map(data.map(p=>[stopKey(p),p]));
-  const stops=()=>Array.from(route,id=>byStop.get(id)).filter(Boolean);
+  const stops=()=>Array.from(route,id=>unavailable.has(id)?null:byStop.get(id)).filter(Boolean);
   let hideCompleted=!!saved?.hideCompleted;
   const stopNumbers=new Map();
   const hideDone=button(tools,"Hide completed",()=>{
@@ -3592,12 +3650,35 @@ function atlas(data,tool,options){
   });
   order.title="Start at the selected stop or the first stop. Uses straight-line distance, without road directions.";
   const exportList=button(tools,"Save checklist",()=>{
-    const items=routeOnly?stops():filtered;
-    saveAs("Leonida-checklist.txt",[$("#sourceName").textContent,"Applied progress · "+items.length+" locations","",
-      ...items.map((p,i)=>(i+1)+". "+(p.done===true?"[x]":p.done===false?"[ ]":"[?]")+" "+p.group+" / "+p.label+" — "+p.detail+siteNote(p))].join("\r\n"));
+    const items=routeOnly?[...route].map(id=>({pin:byStop.get(id),missing:unavailable.has(id)||!byStop.has(id)})):
+      filtered.map(pin=>({pin}));
+    const source=state.sourceIdentity?.sha256;
+    const lines=items.flatMap(({pin,missing},index)=>{
+      if(missing)return [(index+1)+". [?] "+(pin?pin.group+" / "+pin.label:"Unavailable location"),"   Saved route site unavailable."];
+      const marker=pin.done===true?"[x]":pin.done===false?"[ ]":"[?]";
+      const site=pin.site||pin.sites?.[0]||pin;
+      const evidence=pin.group==="Cards"?
+        [(site.pickupVerified?"Recorded pickup":"Reported location"),"Confidence "+siteEvidence(site)[0],
+          Number.isInteger(site.observations)?site.observations+" confirmed pickup(s)":""].filter(Boolean).join(" · "):
+        pin.group==="Cars"?"Reported vehicle location":"Mapped location";
+      const directions=pin.group==="Cards"?cardSiteDirections(pin,pin.site||pin.sites?.[0]):pin.directions;
+      return [(index+1)+". "+marker+" "+pin.group+" / "+pin.label,
+        pin.detail?"   "+pin.detail:"",
+        "   "+(pin.site?"Site "+(pin.sites.indexOf(pin.site)+1)+"/"+pin.sites.length+" · ":"")+"X "+site.x+" / Y "+site.y+" · "+evidence,
+        directions?"   Where to look: "+directions:""].filter(Boolean);
+    });
+    saveAs("Leonida-checklist.txt",["Source: "+state.sourceName, "Source ID: "+(source||"Unavailable"),
+      "Applied progress · "+items.length+" locations", "Stop order and map coordinates", "",...lines].join("\r\n"));
   });
-  const clear=button(tools,"Clear route",()=>{route.clear();routeOnly=false;hideCompleted=false;filter();});
+  const clear=button(tools,"Clear route",()=>{
+    route.clear();routeData.sites.clear();unavailable.clear();routeOnly=false;hideCompleted=false;returnPin=undefined;
+    for(const pin of data)if(pin.group==="Cards"&&pin.sites?.length>1)setSite(pin,pin.sites[0]);
+    filter();
+  });
+  clear.classList.add("route-clear");
   const hint=node(tools,"small","Select a pin to start a route.");
+  const persistence=node(tools,"small","","route-storage");
+  persistence.setAttribute("role","status");
   const frame=node(body,"div","","atlas-frame");
   const side=node(frame,"div","","map-side");
   const layers=node(side,"div","","map-layers");
@@ -3681,7 +3762,7 @@ function atlas(data,tool,options){
   const link=node(credit,"a","GTA VI Map Tiles © GTADB.ORG and contributors");link.href="https://map.gtadb.org";link.target="_blank";link.rel="noopener";
   const license=node(credit,"a"," · CC BY 4.0");license.href="https://creativecommons.org/licenses/by/4.0/";license.target="_blank";license.rel="noopener";
   node(credit,"span"," · Local subset with progress overlay.");
-  let w=0,h=0,cx=0,cy=0,scale=.02,selected=null,filtered=[],drag=null,raf=0,disposed=false;
+  let w=0,h=0,cx=0,cy=0,scale=.02,selected=null,filtered=[],drag=null,raf=0,disposed=false,fitted=true;
   const images=new Map();
   let manifest=null,hitTargets=[];
   api("/atlas/tiles.json").then(keys=>{manifest=new Set(keys);redraw();}).catch(()=>{manifest=false;redraw();});
@@ -3767,26 +3848,29 @@ function atlas(data,tool,options){
     ctx.strokeStyle="#091827";ctx.lineWidth=1.5;ctx.stroke();
   }
   function fit(){
+    fitted=true;
     const basis=points();
-    if(!basis.length){redraw();return;}
+    if(!basis.length){redraw();rememberMap();return;}
     const xs=basis.map(p=>p.x),ys=basis.map(p=>p.y);
     cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2;
     const inset=Math.min(h/3,controls.offsetTop+controls.offsetHeight);
     scale=Math.min(.55,Math.max(1,w-54)/Math.max(100,Math.max(...xs)-Math.min(...xs)),Math.max(1,h-54-inset)/Math.max(100,Math.max(...ys)-Math.min(...ys)));
     cy+=inset/(2*scale);
     redraw();
+    rememberMap();
   }
   function zoom(step,x=w/2,y=h/2){
+    fitted=false;
     const next=Math.max(.012,Math.min(2,scale*1.6**step));
     cx+=(x-w/2)*(1/scale-1/next);cy-=(y-h/2)*(1/scale-1/next);
-    scale=next;redraw();
+    scale=next;redraw();rememberMap();
   }
   function routeAction(bar,p){
     const id=stopKey(p);
     const stopButton=button(bar,route.has(id)?"Remove stop":"Add stop",()=>{
       if(route.has(id))route.delete(id);else route.add(id);
       if(routeOnly){
-        routeOnly=stops().length>0;
+        routeOnly=route.size>0;
         filter();
         (routeOnly?routeBtn:input).focus({preventScroll:true});
       }
@@ -3800,8 +3884,7 @@ function atlas(data,tool,options){
   }
   function choose(p,focus){
     if(p?.card){
-      routeMemory.sites.set(stopKey(p.card),p.site.id);
-      setSite(p.card,p.site);
+      chooseRouteSite(p.card,p.site);
       p=p.card;
     }
     if(p){filteredPin=undefined;notice.hidden=true;}
@@ -3814,8 +3897,8 @@ function atlas(data,tool,options){
         b.scrollIntoView({block:"nearest"});
       }
     }
-    if(!p){redraw();return;}
-    if(focus){scale=Math.max(scale,.2);cx=p.x;cy=p.y-h*.14/scale;}
+    if(!p){redraw();rememberMap();return;}
+    if(focus){fitted=false;scale=Math.max(scale,.2);cx=p.x;cy=p.y-h*.14/scale;}
     if(p.photo&&typeof p.photo==="string"&&(p.photo.startsWith("/photos/")||p.photo.startsWith("/atlas/photos/"))){
       const pic=node(popup,"img");pic.src=p.photo;pic.alt=p.label;
       pic.onclick=()=>pic.classList.toggle("expanded");
@@ -3840,13 +3923,19 @@ function atlas(data,tool,options){
       const observed=location.observations;
       const source=p.pickupVerified?"Location matched to a recorded pickup":"Reported location";
       node(popup,"small",source+(Number.isInteger(observed)?" · "+observed+" confirmed pickup"+(observed===1?"":"s"):""));
+      if(unavailable.has(stopKey(p))){
+        node(popup,"p","The saved route site is unavailable.","muted");
+        button(popup,"Use this site for route",()=>{
+          chooseRouteSite(p,location);
+          choose(p,true);
+        });
+      }
       if(p.site){
         const switcher=select(popup,"Card location",p.sites.map((s,i)=>[s.id,"Site "+(i+1)+" · "+
           (s.pickupVerified?"Recorded":"Reported")+" · "+siteEvidence(s)[0]+" · "+Math.round(s.x)+", "+Math.round(s.y)]),()=>{
           const site=p.sites.find(s=>s.id===switcher.value);
           if(!site)return;
-          routeMemory.sites.set(stopKey(p),site.id);
-          setSite(p,site);
+          chooseRouteSite(p,site);
           choose(p,true);
           popup.querySelector(".card-site").focus({preventScroll:true});
         });
@@ -3864,6 +3953,7 @@ function atlas(data,tool,options){
       routeAction(actions,p);
       button(actions,"Dismiss",()=>choose(null,false));
       redraw();
+      rememberMap();
       return;
     }
     if(isPending(p)){
@@ -3893,14 +3983,14 @@ function atlas(data,tool,options){
         if(nearby.value!=="")choose(closePins[Number(nearby.value)],true);
       });
     }
-    button(bar,p.group==="Cars"?"Open car":"Open in editor",()=>jump(p),"");button(bar,"Dismiss",()=>choose(null,false));redraw();
+    button(bar,p.group==="Cars"?"Open car":"Open in editor",()=>jump(p),"");button(bar,"Dismiss",()=>choose(null,false));redraw();rememberMap();
   }
   function syncTools(){
     const available=stops().length,missing=route.size-available;
     toolbar.hidden=routeOnly;
     layers.hidden=!!options.shortlist||routeOnly;
-    routeBtn.textContent=routeOnly?"Back to results":"My route · "+available;
-    routeBtn.disabled=!available;
+    routeBtn.textContent=routeOnly?"Back to results":"My route · "+route.size;
+    routeBtn.disabled=!route.size;
     hideDone.hidden=nextOpen.hidden=!routeOnly;
     hideDone.textContent=hideCompleted?"Show completed":"Hide completed";
     hideDone.disabled=!hideCompleted&&!filtered.some(p=>p.done===true);
@@ -3909,9 +3999,9 @@ function atlas(data,tool,options){
     addVisible.disabled=routeOnly||!filtered.some(p=>!route.has(stopKey(p)));
     clear.disabled=!route.size;order.disabled=available<2||!!missing;
     exportList.textContent=routeOnly?"Save full route":"Save checklist";
-    exportList.disabled=routeOnly?!available||!!missing:!filtered.length;
+    exportList.disabled=routeOnly?!route.size:!filtered.length;
     hint.textContent=routeOnly?"Lines connect open stops only · no road directions":route.size?"Open My route to see numbered stops across filters.":"Select a pin or add all results.";
-    if(missing)hint.textContent+=" "+missing+" unavailable stops kept aside.";
+    if(missing&&!options.shortlist)hint.textContent+=" "+missing+" unavailable stops kept in the route.";
     for(const el of [input,group,status,team])el.disabled=routeOnly;
   }
   function filter(){
@@ -3951,7 +4041,7 @@ function atlas(data,tool,options){
     if(routeOnly){
       filtered=stops();
       stopNumbers.clear();
-      filtered.forEach((pin,index)=>stopNumbers.set(pin,index+1));
+      [...route].forEach((id,index)=>{if(!unavailable.has(id)&&byStop.has(id))stopNumbers.set(byStop.get(id),index+1);});
       const open=filtered.filter(p=>p.done===false).length,done=filtered.filter(p=>p.done===true).length;
       $("#studioStamp").textContent="Route · "+open+" open / "+done+" completed / "+(filtered.length-open-done)+" unknown";
       if(hideCompleted)filtered=filtered.filter(p=>p.done!==true);
@@ -3965,7 +4055,9 @@ function atlas(data,tool,options){
     side.scrollTop=0;
     selected=null;popup.replaceChildren();list.replaceChildren();
     if(!filtered.length&&routeOnly){
-      node(empty,"p","All available stops are completed. Choose Show completed to review them.");
+      const available=stops().length;
+      node(empty,"p",available?"All available stops are completed. Choose Show completed to review them.":
+        "The saved stops are unavailable in this map.");
     }else if(!filtered.length){
       const uncertain=status.value==="open"&&unknown>0;
       node(empty,"p",uncertain?"No confirmed open pins. "+unknown+" with unknown progress.":stunt?"No remaining pins in this view. Check Stunts for records without a map pin.":scope.length&&completed===scope.length&&status.value==="open"?
@@ -4012,6 +4104,7 @@ function atlas(data,tool,options){
   canvas.onpointerdown=ev=>{canvas.setPointerCapture(ev.pointerId);drag=[ev.offsetX,ev.offsetY,cx,cy];};
   canvas.onpointermove=ev=>{
     if(!drag)return;
+    if(Math.hypot(ev.offsetX-drag[0],ev.offsetY-drag[1])>=5)fitted=false;
     cx=drag[2]-(ev.offsetX-drag[0])/scale;cy=drag[3]+(ev.offsetY-drag[1])/scale;redraw();
   };
   canvas.onpointercancel=()=>{drag=null;};
@@ -4028,13 +4121,17 @@ function atlas(data,tool,options){
       }else choose(nearest?.items[0]||null,false);
     }
     drag=null;
+    rememberMap();
   };
   function resize(){
     const dock=window.matchMedia("(max-width:850px)").matches?frame:view;
     if(popup.parentNode!==dock)dock.append(popup);
+    const changed=w!==view.clientWidth||h!==view.clientHeight;
     w=view.clientWidth;h=view.clientHeight;
     const ratio=window.devicePixelRatio||1;
-    canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);redraw();
+    canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
+    if(initialized&&changed&&routeOnly&&fitted)fit();
+    else redraw();
   }
   const obs=new ResizeObserver(resize);obs.observe(view);resize();filter();
   function showFilteredPin(pin){
@@ -4044,13 +4141,19 @@ function atlas(data,tool,options){
     notice.hidden=false;
     if(!filtered.length&&empty.querySelector("button"))empty.querySelector("p")?.remove();
     (routeOnly?routeBtn:status).focus({preventScroll:true});
+    rememberMap();
   }
   function restoreMap(){
     hiddenGroups.clear();
-    for(const g of saved.hidden)hiddenGroups.add(g);
-    input.value=saved.term;group.value=saved.group;status.value=saved.status;team.value=saved.team;
-    routeOnly=saved.routeOnly&&stops().length>0;filter();
-    ({cx,cy,scale}=saved);
+    for(const g of saved.hidden)if(groups.includes(g))hiddenGroups.add(g);
+    input.value=saved.term;
+    group.value=groups.includes(saved.group)?saved.group:"";
+    if([...status.options].some(option=>option.value===saved.status))status.value=saved.status;
+    team.value=saved.team;
+    routeOnly=saved.routeOnly&&route.size>0;filter();
+    fitted=!!saved.fitted;
+    if(fitted&&routeOnly)fit();
+    else ({cx,cy,scale}=saved);
     const pin=byId.get(saved.selected);
     choose(pin&&filtered.includes(pin)?pin:null,false);
     if(pin&&!selected)return showFilteredPin(pin);
@@ -4087,9 +4190,23 @@ function atlas(data,tool,options){
     isolate(options.todo,true);
   }else if(saved)restoreMap();
   if(target&&selected===target&&isPending(target))popup.querySelector(".atlas-pending button")?.focus({preventScroll:true});
+  initialized=true;
+  announcePersistence();
+  function announcePersistence(){
+    const unsavedClear=!route.size&&!routeData.storage&&routeData.persistedStops>0;
+    persistence.hidden=!route.size&&!routeData.conflict&&!unsavedClear;
+    persistence.textContent=routeData.conflict?"Another tab saved a newer route. Reopen the map to use it.":
+      unsavedClear?"The route was cleared in this tab. The browser could not save the change.":
+        routeData.storage?"Route saved on this browser":"Route kept until this tab closes";
+  }
+  function rememberMap(){
+    if(!initialized||session!==state.session)return;
+    if(!options.shortlist)routeData.view={hidden:[...hiddenGroups],term:input.value,group:group.value,status:status.value,
+      team:team.value,cx,cy,scale,selected:selected?.id??filteredPin,routeOnly,returnPin,hideCompleted,fitted};
+    retainRoute(routeData);
+    announcePersistence();
+  }
   cleanup=()=>{
-    if(!options.shortlist)mapMemory={hidden:[...hiddenGroups],working:state.working,revision:state.revision,term:input.value,group:group.value,status:status.value,team:team.value,
-      cx,cy,scale,selected:selected?.id??filteredPin,routeOnly,returnPin,hideCompleted};
     disposed=true;obs.disconnect();cancelAnimationFrame(raf);images.clear();};
 }
 })();

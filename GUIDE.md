@@ -21,6 +21,8 @@ Check the filename and 12-character Source ID before editing. The ID comes from 
 
 ## Tools and map
 
+Add stops from multiple categories, choose a card site and use Nearest first to order stops by straight-line distance. The browser remembers the route for the original file on this local editor address. A different file with the same name gets a separate route. Check the storage notice before closing the page. Save full route exports a text checklist with a source ID, stop coordinates, progress and available directions. Clear route removes stops without changing your save.
+
 | Tool | How to use it |
 |---|---|
 | Leonida map | Choose layers, filter by status, zoom, fit or reset. **Show on map** on a linked card or vehicle narrows the view to that item. Several pins can represent alternative locations. Check card location confidence and the pickup evidence. Vehicle spawns can depend on game conditions. |

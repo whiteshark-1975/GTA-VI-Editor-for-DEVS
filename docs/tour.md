@@ -183,3 +183,9 @@ Expand a title to inspect its saved results. Choose a chapter, use the current f
 Check the filename and 12-character Source ID before editing. The ID comes from the original file and stays the same through Apply and Undo. File details shows the separate working revision. The header includes chapter and last mission when available. Use Find anything (Ctrl K) to jump across sections. On a phone, More tools opens the rest of the toolbar.
 
 ![Working save header](save-identity.png)
+
+## Keep a hunt with its source save
+
+Add stops from multiple categories, choose a card site and use Nearest first to order stops by straight-line distance. The browser remembers the route for the original file on this local editor address. A different file with the same name gets a separate route. Check the storage notice before closing the page. Save full route exports a text checklist with a source ID, stop coordinates, progress and available directions. Clear route removes stops without changing your save.
+
+![Multi-category route](hunt.png)
