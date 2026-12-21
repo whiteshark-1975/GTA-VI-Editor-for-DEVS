@@ -225,3 +225,11 @@ Open the save from immediately before you picked up a card. In **Collections →
 This copies one measured world pickup and its captured expiration when present. Your inventory, card flags and game clock stay as they were. A second pickup, unrelated persistence changes or an unknown card link will stop the transfer. If the saves differ too much, make a closer before-and-after pair.
 
 ![Gold Badge transfer preview](card-transfer.png)
+
+## Edit fuel and dirt, recognize stock rims and explain trackers
+
+Open a vehicle in **Garage → Garage & service**. Fuel and dirt appear above the vehicle details. Enter a percentage from 0 to 100 with up to two decimals, or choose Refuel or Clean. Use one method per reading. An absent reading stays absent. Setting the repair price to zero leaves actual damage unchanged.
+
+**Wheels & tyres** distinguishes a saved stock rim setting from an empty component slot. A different scale replaces the setting for that axle. The tracker label explains when impound status or mismatched records prevent removal. Safehouse parking removal is experimental.
+
+![Garage condition inputs](garage-condition.png)

@@ -143,7 +143,8 @@ def snapshot(data):
                    tagged=v["tagged"], parked=identity["parked"],
                    spot=v["spotId"], where=v["where"], storage=v["storage"],
                    owner=v["owner"] or ("shared" if guid in shared else None),
-                   tracker=v["trackerKind"], active=v["tracked"], plate=v["plate"], perf=v["perf"],
+                   tracker=v["trackerKind"], trackerWhy=v["trackerWhy"], trackerExp=v["trackerExp"],
+                   active=v["tracked"], plate=v["plate"], perf=v["perf"],
                    condition=v["condition"], cargo=cargo, capacity=trunk["size"] if trunk else None,
                    parts=v["installedParts"] or [], finish=v["paintFinish"]["name"], edits=[])
         result["cars"].append(car)
@@ -161,6 +162,11 @@ def snapshot(data):
         car["upgrades"] = (v["upgrades"] or {}).get("installed", [])
         car["modWhy"] = v["modWhy"]
         model_name = garage.MODELS.get(int(v["model"], 16), {}).get("name")
+        if v["trackerWhy"] == "layout" and model_name and any(
+                row["item"] in garage.TRACKER_ITEMS and
+                row["slot"] != garage.J(f"slotid_vmod_{model_name}_base_tracker")
+                for row in children.get(guid, [])):
+            car["trackerAttachmentMismatch"] = True
         installed = {}
         car["installed"] = installed
         if model_name:
@@ -185,10 +191,13 @@ def snapshot(data):
             edit("owner", "Owner", v["owner"] or "", {"": "Shared", "jason": "Jason", "lucia": "Lucia"})
         if v["plateEdit"]:
             edit("plate", "Plate", v["plate"] or "")
-        if v["trackerEdit"]:
+        if v["trackerEdit"] or v["trackerExp"]:
             edit("untrack", "Remove tracker")
         if v["conditionEdit"] and v["condition"]:
             condition = v["condition"]
+            if identity["linked"]:
+                for name in garage_direct.condition_offsets(identity["raw"]):
+                    edit("condition/"+name, name.title()+" (%)", garage_direct.condition_percentage(condition[name]))
             if condition["damaged"] or v["repairCost"]:
                 edit("repair", "Repair")
             if condition["dirt"]:
@@ -341,6 +350,18 @@ def update(editor, section, path, value, expected, error):
     trunks = {}
     for guid, edits in grouped.items():
         c = cars[guid]
+        typed = {k:v for k,v in edits.items() if k.startswith(garage_direct.CONDITION)}
+        if typed:
+            if (("condition/fuel" in typed and "refuel" in edits)
+                    or ("condition/dirt" in typed and "clean" in edits)):
+                raise error("bad_value","Choose a typed condition value or the matching service action.")
+            if edits.keys() & {"replace", "remove", "preset", "move", "renumber"} or any(
+                    k.startswith("trunk/") for k in edits):
+                raise error("bad_value","Apply typed condition values separately from this vehicle operation.")
+            direct[guid]=typed
+            edits={k:v for k,v in edits.items() if k not in typed}
+            if not edits:
+                continue
         if any(k.startswith("trunk/") for k in edits):
             if not all(k.startswith("trunk/") for k in edits):
                 raise error("bad_value","Apply trunk changes separately from other changes to this vehicle.")
@@ -349,7 +370,7 @@ def update(editor, section, path, value, expected, error):
         if any(k.startswith(garage_direct.DIRECT) for k in edits):
             if not all(k.startswith(garage_direct.DIRECT) for k in edits):
                 raise error("bad_value","Apply direct components and developer fields separately from workshop changes on this vehicle.")
-            direct[guid]=edits
+            direct.setdefault(guid,{}).update(edits)
             continue
         ref, key = "guid:"+guid, c["key"]
         if any(action.startswith("color/") for action in edits):

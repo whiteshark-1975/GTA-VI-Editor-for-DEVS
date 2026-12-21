@@ -619,3 +619,7 @@ World pickup results show the collection flag next to each exact site. See [the 
 The preview requires one new paired GUID with a matching prop and position. It verifies existing links, rejects duplicate and invalid indices, and replays the observed insertions while retaining the original game clock. Only GameClockHour, GameClockMinute and GameClockSecond may differ outside the three arrays in Persistence. Other save sections come from the working copy. A new review replaces the previous plan. Reopen the preview after changing the working revision.
 
 A matched transfer is a world-only operation. Owning a card does not provide insertion positions for an arbitrary save. There is no bulk suppression of map icons. Fourteen comparisons matched the offline reference outputs. The Gold Badge output matched a previously tested console save. Other locations still require in-game checks.
+
+## Garage condition and stock rims
+
+[Storage details and six-save coverage](save-library/sections/garage/README.md#edit-fuel-and-dirt-recognize-stock-rims-and-explain-trackers).

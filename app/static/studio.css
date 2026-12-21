@@ -2479,3 +2479,35 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .card-world-review summary{width:fit-content;padding:4px 0;color:#9be7e0;cursor:pointer}
 .card-world-review .card-world-stage{border-color:#49928c;background:#133e43;color:#c5fff3}
 .card-world-review .card-world-stage:hover:not(:disabled){background:#1b5559}
+
+/* Garage condition and the controls that act on it. */
+.studio .service-page .service-workbench{margin:14px 0}
+.studio .service-readings{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:12px 14px;background:#102131;border-radius:10px;border:1px solid #264559}
+.service-level{flex:1 1 98px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.service-level meter{grid-column:1/-1;width:100%;height:10px;display:block;--fill:#58dfcc}
+.service-level .dirt-level{--fill:#ffc77a}
+.service-level meter::-webkit-meter-bar{background:#07131f;border:0}
+.service-level meter::-webkit-meter-optimum-value{background:var(--fill);border-radius:8px}
+.service-level meter::-moz-meter-bar{background:var(--fill)}
+.service-damage{font-size:13px;color:#99ebce}
+.service-damage.needs-repair{color:#ffd297}
+.studio .service-page .service-controls{gap:8px;margin:8px 0}
+.studio .service-page .service-controls .garage-field{padding:10px;min-width:0}
+.studio .service-page .service-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.studio .service-page .service-facts>div{padding:8px 11px;font-size:13px;overflow-wrap:anywhere}
+.studio .service-facts strong{margin-top:3px}
+@media(max-width:680px){
+ .studio .service-page .service-facts,.studio .service-page .service-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio .service-page .service-controls>:has(input:not([type=checkbox]),select,textarea){grid-column:1/-1}
+ .studio .service-readings{gap:8px 16px}
+}
+.garage-tracker-note{display:block;color:#ffda9d;line-height:1.4;font-weight:400;white-space:normal;overflow-wrap:anywhere}
+.garage-tracker:has(.garage-tracker-note){align-items:flex-start}
+.garage-tracker:has(.garage-tracker-note) input{flex-shrink:0}
+.garage-tracker .garage-tracker-note{font-size:12px;margin-top:4px}
+.studio .service-workbench .garage-tracker-note{background:#251f1c;border-inline-start:3px solid #e3b46d;padding:10px 12px;font-size:13px}
+.studio .service-controls .garage-condition-field input{width:100%;max-width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+ .studio .service-page .service-controls>.garage-condition-field:has(input){grid-column:auto}
+ .studio .garage-condition-field small{font-size:12px;line-height:1.3}
+}

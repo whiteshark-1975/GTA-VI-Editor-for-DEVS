@@ -2,6 +2,8 @@
 import copy
 import json
 import re
+import struct
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -31,6 +33,9 @@ FAMILIES = {
     "glassShop": ("Shop tint", r"cmn_window_tints_shop_(.+)"),
     "glassBase": ("Window tint", r"cmn_window_tints_(?!shop_)(.+)"),
 }
+STOCK_RIMS = {"rimf": "74151025", "rimm": "5131ca5f", "rimr": "866734bd"}
+CONDITION = "condition/"
+PERCENT = re.compile(r"(?:100(?:\.0{1,2})?|(?:0|[1-9][0-9]?)(?:\.[0-9]{1,2})?)")
 
 
 @lru_cache(maxsize=1)
@@ -43,8 +48,26 @@ def families():
                    # The expanded catalog also names feature references. They
                    # remain visible in Saved components and the raw word editor.
                    and not re.search(r"_(?:feature\d*|ft)$",n)}
+        if key in STOCK_RIMS:
+            options[STOCK_RIMS[key]] = "Stock · no scale"
         out[key] = (label,dict(sorted(options.items(), key=lambda p:p[1])))
     return out
+
+
+def condition_offsets(raw):
+    """Offsets of proven stored street-form floats, with the expected TLV flags."""
+    if not raw:
+        return {}
+    tlvs = g.record_tlvs(raw)
+    if [(tag, flag) for tag, _, _, flag in tlvs or ()] != list(zip(range(2, 10), (0, 1, 1, 1, 0, 0, 0, 0))):
+        return {}
+    cond = g.vst.condition(raw, tlvs)
+    return {name: off + delta for name, tag, delta in (("fuel", g.vst.FUEL_TAG, 0), ("dirt", g.vst.DIRT_TAG, 8))
+            for key, off, _, _ in tlvs if key == tag and cond[name] is not None}
+
+
+def condition_percentage(value):
+    return f"{value * 100:.2f}".rstrip("0").rstrip(".")
 
 
 @lru_cache(maxsize=1)
@@ -202,6 +225,18 @@ def write(data, grouped, error):
         extra=[]
         for action,value in edits.items():
             kind,*fields=action.split("/")
+            if kind=="condition":
+                offsets=condition_offsets(original)
+                name=fields[0]
+                check(base[guid]["linked"] and name in offsets,
+                      "This vehicle does not have a verified stored condition field.")
+                check(PERCENT.fullmatch(value), "Enter a percentage from 0 to 100 with up to two decimal places.")
+                offset=offsets[name]
+                overlap=any(k.startswith("bytes/") and int(k.split("/")[1])<=offset<
+                            int(k.split("/")[1])+len(v)//2 for k,v in edits.items())
+                check(not overlap,"Choose the condition percentage or its developer bytes on this vehicle.")
+                struct.pack_into("<f", modified, offset, float(Decimal(value)/100))
+                continue
             if kind == REPAIR_COST:
                 check(REPAIR_COST_COLUMN not in edits, "Choose either Repair cost or its developer column on this vehicle.")
                 check(repair_price(base[guid], row, view) is not None, "No verified repair price on this vehicle.")
@@ -259,14 +294,18 @@ def write(data, grouped, error):
             else:
                 index=int(fields[-1])
                 check(not value or re.fullmatch("[0-9a-fA-F]{8}",value),"Use eight hexadecimal digits or clear to remove.")
-                if index==-1:
+                if index==-1 and value:
                     extra.append(int(value,16))
-                else:
+                elif index>=0:
                     check(index not in touched,"Choose either the dropdown or raw edit for the same component.")
                     touched.add(index)
                     words[index]=int(value,16) if value else None
         if original and any(k != REPAIR_COST and not k.startswith(("column/", "shop/")) for k in edits):
             final=[w for w in words if w is not None]+extra
+            for family,(_,options) in families().items():
+                if family in STOCK_RIMS and any(action.startswith(f"direct/{family}/") for action in edits):
+                    check(sum(f"{w:08x}" in options for w in final)<=1,
+                          "Keep at most one rim scale per axle. Remove the duplicate in the same edit.")
             raw,_=g.record_set_words(bytes(modified),final)
             idx=next(i for i,rec in enumerate(records) if rec[g.K_REC_ID]&g.M32==base[guid]["key"])
             plan.append(dict(index=idx,raw=raw))

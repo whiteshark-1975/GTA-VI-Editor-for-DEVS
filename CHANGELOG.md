@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Garage service](docs/garage-condition.png) · Edit fuel and dirt, recognize stock rims and explain trackers. Fixed a case where selecting a rim scale could append a second setting.
+
 - [Transfer a world pickup](docs/card-transfer.png) from a matched card capture while keeping ownership, collection flags and game time intact.
 
 - [Card map](docs/card-world.png) · Distinguish card collection from pickup evidence.

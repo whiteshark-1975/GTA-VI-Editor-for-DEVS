@@ -11227,6 +11227,19 @@ const garageMaintenanceActions = {
   untrack: "Remove tracker",
 };
 
+function garageTrackerNote(car) {
+  if(car.trackerExp)return "Experimental removal in safehouse parking. Verify the car after reloading.";
+  if(!car.tracker)return "";
+  if(car.trackerAttachmentMismatch)return "The tracker attachment is saved in a slot for a different vehicle model.";
+  return ({
+    impound:"Tracker removal is unavailable while the vehicle is impounded.",
+    not_parked:"Tracker removal requires a verified garage or safehouse parking space.",
+    no_record:"The tracker is present but this vehicle has no saved parts record.",
+    shared:"The tracker is present but the saved parts record is missing or shared.",
+    layout:"The tracker is present but its attachment or vehicle record does not match the supported layout."
+  })[car.trackerWhy]||"";
+}
+
 function planGarageMaintenance(page, cars, action, pending) {
   if (!Object.hasOwn(garageMaintenanceActions, action)) return [];
   const garageDrafts = [...pending.values()].filter(change => change.item.mode === "garage");
@@ -11238,6 +11251,9 @@ function planGarageMaintenance(page, cars, action, pending) {
     const skip = reason => ({name, reason, condition:car.condition});
     const prefix = car.guid + "/";
     const blockingEdit = /^(move$|replace$|remove$|preset$|renumber$|tireSet$|repairCost$|append|(?:trunk|direct|component|resist|word|bytes|column|shop|color)\/)/;
+    const typedPath={refuel:"condition/fuel",clean:"condition/dirt"}[action];
+    if(typedPath&&garageDrafts.some(({item})=>item.path===prefix+typedPath))
+      return skip("A typed condition value is already pending");
     const conflict = garageDrafts.some(({item, value}) =>
       (item.path.startsWith(prefix) && blockingEdit.test(item.path.slice(prefix.length))) ||
       (car.spot && item.path.endsWith("/move") && value === car.spot));
@@ -11249,12 +11265,14 @@ function planGarageMaintenance(page, cars, action, pending) {
       untrack: car.tracker === null,
     }[action];
     if (!spec || spec.value !== false || !car.edits.includes(path))
-      return skip(knownNoChange ? "Already in target state" : "No supported change in this save");
+      return skip(knownNoChange ? "Already in target state" :
+        action==="untrack"&&garageTrackerNote(car)||"No supported change in this save");
     const item = {mode:"garage", section:"d3f59a5e", path, expected:page.expected,
       sectionName:name, label:spec.label, value:spec.value};
     const key = pendingKey(item);
     if (pending.has(key)) return skip("Already pending");
-    return {name, key, condition:car.condition, change:{item, value:true, description:garageMaintenanceActions[action]}};
+    const description=garageMaintenanceActions[action]+(action==="untrack"&&car.trackerExp?" · Experimental safehouse parking":"");
+    return {name, key, condition:car.condition, change:{item, value:true, description}};
   });
 }
 
@@ -11419,6 +11437,23 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       input.value=current;
     }
     const priceHelp=kind==="repairCost"?add(label,"small","muted"):null;
+    const conditionHelp=kind==="condition"?add(label,"small","muted"):null;
+    function checkCondition(){
+      if(!conditionHelp)return "";
+      const valid=/^(?:100(?:\.0{1,2})?|(?:0|[1-9][0-9]?)(?:\.[0-9]{1,2})?)$/.test(input.value);
+      const message=valid?"":"Use 0–100 with up to two decimal places.";
+      conditionHelp.textContent=message||"0–100%";
+      conditionHelp.className=message?"danger-text":"muted";
+      input.setCustomValidity(message);
+      return message;
+    }
+    if(conditionHelp){
+      label.classList.add("garage-condition-field");
+      input.removeAttribute("maxlength");
+      input.inputMode="decimal";
+      input.setAttribute("aria-label",spec.label);
+      checkCondition();
+    }
     const trunkQty=kind==="trunk" && part==="quantity";
     const trunkHelp=trunkQty?add(label,"small","muted","1–99"):null;
     function checkTrunkQuantity(){
@@ -11497,11 +11532,13 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         }
       }
       showPreset();
-      const error=validatePlate()||checkPrice()||checkTrunkQuantity();
-      if (value === spec.value || (note && !error && platePositions(value)===spec.value)) state.pending.delete(key);
+      const error=validatePlate()||checkPrice()||checkTrunkQuantity()||checkCondition();
+      if (value === spec.value || (note && !error && platePositions(value)===spec.value) ||
+          (conditionHelp&&!error&&Number(value)===Number(spec.value))) state.pending.delete(key);
       else {
         const change={item,input,value,error};
         if(priceHelp&&!error)change.description="$"+spec.value+" → $"+value+" · Repair price only";
+        if(conditionHelp&&!error)change.description=spec.value+"% → "+value+"%";
         if(spec.liveryReference&&!value)change.description="Remove component · "+spec.liveryReference.label;
         if(component&&Object.hasOwn(component.options,value))
           change.description=component.options[spec.value]+" → "+component.options[value];
@@ -12174,12 +12211,16 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     box.checked=Boolean(c.tracker) && !pendingGarage(path);
     const kind=c.tracker==="integrated" ? "Standard" : title(c.tracker);
     const status=add(tracker,"span");
+    const trackerNote=garageTrackerNote(c);
+    if(trackerNote)add(status,"small","garage-tracker-note",trackerNote);
+    const short=add(status,"span");
+    status.prepend(short);
     function showTracker() {
       const removing=c.tracker && !box.checked;
       tracker.classList.toggle("changed",Boolean(removing));
-      status.textContent=removing ? "Removing" : c.tracker ? kind : "None";
-      tracker.title=box.disabled ? (c.tracker ? "Removal unavailable for this vehicle" : "No tracker installed")
-        : removing ? "Check to cancel removal" : "Uncheck to remove the "+kind.toLowerCase()+" tracker";
+      short.textContent=removing ? "Removing" : c.tracker ? kind : "None";
+      tracker.title=trackerNote||(box.disabled ? (c.tracker ? "Removal unavailable for this vehicle" : "No tracker installed")
+        : removing ? "Check to cancel removal" : "Uncheck to remove the "+kind.toLowerCase()+" tracker");
     }
     showTracker();
     box.onchange=()=>{
@@ -12187,7 +12228,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         sectionName:c.variant||c.name,label:"Tracker",value:false};
       const key=pendingKey(item);
       if (box.checked) state.pending.delete(key);
-      else state.pending.set(key,{item,input:box,value:true,description:kind+" → Removed"});
+      else state.pending.set(key,{item,input:box,value:true,description:kind+" → Removed"+(c.trackerExp?" · Experimental safehouse parking":"")});
       showTracker();
       refreshApplyButton();
     };
@@ -12200,8 +12241,27 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     };
   }
   function garageActions(panel,c) {
+    panel.classList.add("service-page");
+    const service=add(panel,"section","service-workbench");
+    service.setAttribute("aria-label","Vehicle condition and service");
+    const meters=add(service,"div","service-readings");
+    const {fuel,dirt,damaged}=c.condition||{};
+    for(const [name,value] of [["Fuel",fuel],["Dirt",dirt]]){
+      if(!Number.isFinite(value))continue;
+      const cell=add(meters,"div","service-level");
+      add(cell,"span","",name);
+      add(cell,"strong","",Number((value*100).toFixed(2))+"%");
+      const bar=add(cell,"meter");
+      bar.max=1;
+      bar.value=value;
+      bar.setAttribute("aria-label",name);
+      if(name==="Dirt")bar.classList.add("dirt-level");
+    }
+    if(damaged!=null)add(meters,"span",damaged?"service-damage needs-repair":"service-damage",damaged?"Damage recorded":"No damage recorded");
+    if(!meters.childElementCount)meters.remove();
+    const controls=add(service,"div","garage-controls service-controls");
     if(c.audit) {
-      const info=add(panel,"div","studio-facts");
+      const info=add(panel,"div","studio-facts service-facts");
       for (const [label,value] of Object.entries({"Last radio station":c.radio,"Last used flag":c.lastUsed?"Yes":"No",
         "Equipped flag":c.equipped?"Yes":"No","Saved repair cost":c.repairCostControl?"$"+c.repairCost.toLocaleString("en-US"):"Price unverified",
         "Red tag":c.tagged?"Present":"Absent","Record link":c.linked?"Verified":"Unverified"})){
@@ -12232,16 +12292,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       const facts=[c.active && "Active vehicle",c.where==="exclusive" && "Edition vehicle",
         c.finish && c.finish+" finish",c.capacity != null && "Trunk capacity "+c.capacity];
       for (const [k,v] of Object.entries(c.perf || {})) if (v != null) facts.push(title(k)+" "+v);
-      if (c.condition) {
-        const {fuel,dirt,damaged}=c.condition;
-        if (fuel != null) facts.push("Fuel "+Math.round(fuel*100)+"%");
-        if (dirt != null) facts.push("Dirt "+Math.round(dirt*100)+"%");
-        if (damaged != null) facts.push(damaged ? "Damaged" : "No damage recorded");
-      }
       add(panel,"p","",facts.filter(Boolean).join(" · "));
       if (c.capacity != null) add(panel,"p","","Trunk · "+(c.cargo.join(", ") || "Empty"));
-      const controls=add(panel,"div","garage-controls");
       const trackerPath=c.guid+"/untrack";
+      const trackerNote=garageTrackerNote(c);
+      if(trackerNote)add(service,"p","garage-tracker-note",trackerNote);
       if(c.edits.includes(trackerPath)){
         const action=field(controls,trackerPath);
         action.setAttribute("aria-label","Remove tracker");
@@ -12253,10 +12308,13 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
           }
         });
       }
-      for (const k of c.edits) {
+      const conditionOrder=["condition/fuel","condition/dirt","refuel","clean"].map(key=>c.guid+"/"+key);
+      for (const k of [...conditionOrder.filter(key=>c.edits.includes(key)),...c.edits.filter(key=>!conditionOrder.includes(key))]) {
         if (isPart(k) || /\/(move|remove|replace|renumber|untrack|preset|extraArmor)$/.test(k)) continue;
         field(controls,k);
       }
+      if(!controls.childElementCount)controls.remove();
+      if(!service.childElementCount)service.remove();
   }
   const slotText=s=>(s.outdoor?"Outdoor ":"Space ")+s.number;
   const carMatches=(c,label)=>matches(c.name,c.variant,c.owner,c.plate,label,c.tracker,c.storage,c.where,...c.cargo,...Object.values(c.installed||{}));
