@@ -35,7 +35,7 @@ def options():
             index[tab, title] += 1
             label += f" · Saved entry {index[tab, title]}"
         signed = ident if ident <= MAXIMUM else ident - (1 << 32)
-        result[str(signed)] = dict(value=str(signed), label=label, tab=tab)
+        result[str(signed)] = dict(value=str(signed), label=label, title=title, tab=tab)
     return result
 
 

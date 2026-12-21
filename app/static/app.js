@@ -149,8 +149,22 @@ async function refreshStatus() {
   const { editor } = await api("/api/status");
   if (!editor) return;
   state.sourceName=editor.sourceName;
+  state.sourceIdentity=editor.sourceIdentity;
   state.downloadName=editor.downloadName || editor.sourceName;
-  $("#sourceName").textContent = "Working copy · " + editor.sourceName+" · "+editor.revision.slice(0,8);
+  const identity=editor.sourceIdentity;
+  const fingerprint=identity?.sha256?.slice(0,12).toUpperCase();
+  const context=[identity?.chapter?"Chapter "+identity.chapter:
+    identity?.completedChapter?"Chapter "+identity.completedChapter+" completed":null, identity?.lastMission].filter(Boolean).join(" · ");
+  $("#sourceName").textContent=editor.sourceName;
+  $("#sourceFingerprint").textContent=fingerprint?"Source "+fingerprint:"";
+  $("#sourceFingerprint").hidden=!fingerprint;
+  $("#sourceFingerprint").title=identity?.sha256||"";
+  $("#sourceContext").textContent=context;
+  $("#sourceContext").hidden=!context;
+  $("#workingRevision").textContent="Working revision "+editor.revision.slice(0,12).toUpperCase();
+  $("#workingRevision").title=editor.revision;
+  $("#workingRevision").hidden=false;
+  document.title=[editor.sourceName,fingerprint,"Whiteshark GTA VI"].filter(Boolean).join(" · ");
   const backup=$("#backupPath");
   if(backup){
     backup.hidden=!editor.backup;
@@ -597,7 +611,7 @@ async function readFields(request){
     const target=state.reviewTarget;
     state.reviewTarget=null;
     if(target.request===request && target.session===state.session){
-      if(target.comparison && target.mode==="garage"){
+      if((target.comparison||target.searchGarage) && target.mode==="garage"){
         const guid=target.path.split("/")[0];
         const matches=[...document.querySelectorAll("#fieldList .garage-car")].filter(row=>row.dataset.vehicleId===guid);
         if(matches.length!==1){

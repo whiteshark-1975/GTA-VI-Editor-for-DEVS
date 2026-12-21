@@ -11,7 +11,11 @@
   <header class="topbar">
     <div class="brand">
       <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path fill="#62eddd" d="M3 32C18 27 24 6 42 5 35 12 33 21 38 29L28 27 32 21 23 28 16 32Z"/><path fill="#ff936a" d="M4 38Q17 30 28 33T46 32Q39 40 26 38T4 38"/></svg>
-      <div><p class="eyebrow" id="sourceName">Local editor · Windows</p>
+      <div><p id="saveIdentity" class="eyebrow" aria-live="polite">
+        <span id="sourceName">Working copy</span>
+        <span id="sourceFingerprint" hidden></span>
+        <span id="sourceContext" hidden></span>
+      </p>
       <h1>Whiteshark <span>GTA VI</span></h1></div>
     </div>
     <div class="top-actions">
@@ -57,8 +61,10 @@
         <button data-tool="atlas">Leonida map</button><button data-tool="preset">999% Me</button><button data-tool="health">Save health</button>
         <button data-tool="world">World</button><button data-tool="times">Time records</button><button data-tool="inventory">Inventory</button><button data-tool="compare">Compare</button>
         <button data-tool="backups">Backups</button><button data-tool="history">Changes</button>
-        <button type="button" id="switchSave">Open another save</button><button id="redo" disabled>Redo</button><button data-tool="search">Find anything &nbsp; Ctrl K</button>
+        <button type="button" id="switchSave">Open another save</button><button id="redo" disabled>Redo</button><button data-tool="search" aria-keyshortcuts="Control+K Meta+K">Find anything<span class="shortcut"> &nbsp; Ctrl K</span></button>
+        <button id="moreSaveTools" type="button" aria-expanded="false">More tools</button>
       <details id="fileDetails"><summary>File details</summary><div>      <p class="muted" id="backupPath" hidden style="overflow-wrap:anywhere;user-select:text"></p>
+      <p id="workingRevision" class="muted" hidden></p>
       <div class="status-strip">
         <div><span>Sections</span><strong id="sectionCount">0</strong></div>
         <div><button id="advancedButton" class="secondary">Advanced / Raw</button> <strong id="fieldCount">0</strong></div>

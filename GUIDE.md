@@ -10,6 +10,8 @@
 
 ## Workspace
 
+Check the filename and 12-character Source ID before editing. The ID comes from the original file and stays the same through Apply and Undo. File details shows the separate working revision. The header includes chapter and last mission when available. Use Find anything (Ctrl K) to jump across sections. On a phone, More tools opens the rest of the toolbar.
+
 1. **Read my save** opens a decrypted story file in a separate workspace. Keep a backup of the complete console session. This editor handles the loose file. Console transfer is a separate step.
 2. **Find anything** (Ctrl+K) searches across areas. **Filter** narrows the current list. Use the category tabs, pagination, **Table** or **Gallery** where offered. **Expand** hides navigation to give the record more room. Click an available photograph for the viewer, previous/next and original size.
 3. **Actual in save** reports the applied state. An editable counter can disagree with individual records. A blank or unavailable value is different from zero. Read the checkbox label, especially on photos where discovery and ownership have separate controls.

@@ -177,3 +177,9 @@ Expand a title to inspect its saved results. Choose a chapter, use the current f
 ![An expanded mission and saved best time](story-results.png)
 
 ![Replay review on mobile](story-bulk.png)
+
+## Distinguish same-name saves and jump to a record
+
+Check the filename and 12-character Source ID before editing. The ID comes from the original file and stays the same through Apply and Undo. File details shows the separate working revision. The header includes chapter and last mission when available. Use Find anything (Ctrl K) to jump across sections. On a phone, More tools opens the rest of the toolbar.
+
+![Working save header](save-identity.png)

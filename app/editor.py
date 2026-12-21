@@ -84,6 +84,7 @@ import driving_records  # noqa: E402
 import consumption_records
 import mission_totals
 import last_mission
+import socialposts
 import cheat_extras
 import additional_stats
 import favorite_records
@@ -471,7 +472,7 @@ class SaveEditor:
         self.original_path = self.work_dir / "original.sarc"
         self.working_path = self.work_dir / "working.sarc"
         shutil.copy2(self.source, self.original_path)
-        shutil.copy2(self.source, self.working_path)
+        shutil.copy2(self.original_path, self.working_path)
 
         self.key_names = self._load_json_map(LIBRARY_ROOT / "generated" / "key-names-catalog.json")
         self.section_names = self._load_section_names()
@@ -485,7 +486,25 @@ class SaveEditor:
         self._redo_stack = []
         self._history: list[dict[str, Any]] = []
         self._history_path = self.work_dir / "history.json"
-        self._save = featurelib.Save(self.working_path.read_bytes())
+        original = self.original_path.read_bytes()
+        self._save = featurelib.Save(original)
+        self._source_identity = self._describe_source(original)
+
+    def _describe_source(self, original: bytes) -> dict[str, Any]:
+        chapter = None
+        if sum(entry[0] == socialposts.SEC_TAGS for entry in self._save.ents) == 1:
+            try:
+                chapter = socialposts.chapter(self._save)
+            except last_mission.READ_ERRORS:
+                pass
+        mission = last_mission.control(self._save)
+        current = next((choice for choice in mission["options"] if choice["value"] == mission["value"]), None) if mission else None
+        return {
+            "sha256": hashlib.sha256(original).hexdigest(),
+            "chapter": chapter[0] if chapter else None,
+            "completedChapter": (chapter[1] or None) if chapter else None,
+            "lastMission": current.get("title") if current else None,
+        }
 
     @staticmethod
     def _load_json_map(path: Path) -> dict[str, str]:
@@ -2740,6 +2759,7 @@ class SaveEditor:
         return {
             "source": str(self.source),
             "sourceName": getattr(self, "source_name", self.source.name),
+            "sourceIdentity": dict(self._source_identity),
             "backup": str(self.backup_path) if hasattr(self,"backup_path") else None,
             "original": str(self.original_path),
             "working": str(self.working_path),

@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- Distinguish same-name saves and jump to a record. See [mobile layout](docs/save-identity.png).
+
 - [Review saved replay results by chapter](docs/story-results.png) · Review replay results by chapter and return to the correct tab for staged changes.
 
 - [Choose cheats across all five categories](docs/cheats-bulk.png) · Choose menu cheats across categories and compare unlocks with saved trackers.

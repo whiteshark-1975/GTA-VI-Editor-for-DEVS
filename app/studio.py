@@ -1866,8 +1866,9 @@ def search_index(e,only=None):
         for t in d.get('subnav') or [{}]:
             tab=t.get('id','')
             heading=d['title']+(' / '+t['title'] if t else '')
-            def entry(name,query='',choice=''):
-                results.append(dict(label=name,area=area,tab=tab,detail=heading,query=query,choice=choice))
+            def entry(name,query='',choice='',description='',**target):
+                detail = heading + (" · " + description if description else "")
+                results.append(dict(label=name,area=area,tab=tab,detail=detail,query=query,choice=choice,**target))
             entry(heading)
             if area in ('wardrobe','character'): continue
             try:
@@ -1876,7 +1877,13 @@ def search_index(e,only=None):
                 continue
             for row in payload['fields']:
                 if area=='garage':
-                    for c in row['cars']: entry(c['name']+' · '+str(c['where']),c['name'])
+                    places = {space["id"]: place["label"] for place in row["locations"] for space in place["spaces"]}
+                    for car in row['cars']:
+                        label = car.get("variant") or car["name"]
+                        plate = car.get("plate")
+                        place = places.get(car.get("spot"), str(car["where"]).replace("_", " ").capitalize())
+                        entry(" · ".join(filter(None, (label, plate))),description=place,garageGuid=car["guid"],
+                              aliases=" ".join(filter(None,(car["name"],car.get("owner"),plate))))
                     continue
                 for c in row.get('detailRows',[]): entry(c['label']+' · '+row['label'],c['label'])
                 if row.get('label'):
@@ -1884,7 +1891,12 @@ def search_index(e,only=None):
                     if tab in ('cars','service','guns','variants','shooting-ranges'):
                         desc=normalized(row.get('description',''))
                         choice=next((x['id'] for x in t.get('children',[]) if normalized(x['title'])==desc),'')
-                    entry(row['label'],row['label'],choice)
+                    route = {"sports":"sport", "money-history":"moneyGroup", "travel":"travelGroup",
+                             "combat":"combatGroup"}.get(tab)
+                    group = row.get("editGroup")
+                    target = {route:group} if route and group else {}
+                    entry(row['label'],row['label'],choice,row.get("description") or "",
+                          aliases=" ".join(str(value) for value in (row.get("valueLabel"),row.get("effect")) if value),**target)
     return results
 
 

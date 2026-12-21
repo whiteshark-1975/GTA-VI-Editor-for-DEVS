@@ -4,6 +4,11 @@ const dialog=$("#studio"), body=$("#toolBody");
 const names={times:"Time records · Developer view",preset:"999% Me",world:"World & time",atlas:"Leonida map",health:"Save health",inventory:"Inventory",compare:"What changed?",backups:"Recovery copies",history:"Review changes",search:"Find anything"};
 let generation=0, cleanup=()=>{};
 let previousComparison=null;
+let searchCache=null;
+function studioStamp(){
+  const fingerprint=state.sourceIdentity?.sha256?.slice(0,12).toUpperCase();
+  return fingerprint?"SOURCE   /   "+fingerprint:"WHITESHARK";
+}
 function forgetComparison(){
   previousComparison=null;
   $("#returnCompare").hidden=true;
@@ -28,7 +33,7 @@ $("#returnCompare").onclick=async()=>{
     generation++;
     dialog.className="compare";
     $("#toolTitle").textContent=names.compare;
-    $("#studioStamp").textContent="WHITESHARK   /   "+state.revision.slice(0,12).toUpperCase();
+    $("#studioStamp").textContent=studioStamp();
     body.replaceChildren();
     pendingNotice();
     body.append(...saved.nodes);
@@ -74,7 +79,10 @@ function jump(hit){
   if(!d)return;
   dialog.close();
   if(hit.characterPage)state.characterPage=hit.characterPage;
-  if(hit.area==='garage')state.garageTab=hit.group==='Garages'?(hit.done?1:2):0;
+  if(hit.area==='garage'){
+    state.garageTab=hit.group==='Garages'?(hit.done?1:2):0;
+    state.fleetFilter="";
+  }
   selectDomain(d,hit.tab);
   if(hit.sport)state.editGroup=hit.sport;
   if(hit.moneyGroup)state.editGroup=hit.moneyGroup;
@@ -96,6 +104,8 @@ function jump(hit){
     $("#fieldSearch").value=hit.query;
     $("#searchButton").click();
   }
+  if(hit.garageGuid)state.reviewTarget={session:state.session,request:fieldRequest,
+    mode:"garage",path:hit.garageGuid,searchGarage:true};
   $(".field-panel").scrollIntoView({block:"start"});
 }
 function result(p,title,description){
@@ -106,6 +116,7 @@ function result(p,title,description){
 globalThis.updateStudio=()=>{
   if(previousComparison && (previousComparison.snapshot!==state.snapshot || previousComparison.session!==state.session))
     forgetComparison();
+  if(searchCache && searchCache.snapshot!==state.snapshot)searchCache=null;
   $("#returnCompare").disabled=!!(state.applying||state.historyBusy);
   $("#redo").disabled=!state.canRedo||!!state.pending.size||state.applying||state.historyBusy;
   const b=$('[data-tool="history"]');
@@ -113,10 +124,16 @@ globalThis.updateStudio=()=>{
   b.classList.toggle("changed",!!state.pending.size);
   for(const tool of document.querySelectorAll("[data-tool]")) tool.disabled=!!(state.applying||state.historyBusy);
 };
+$("#moreSaveTools").onclick=event=>{
+  const button=event.currentTarget;
+  const open=button.closest(".toolbelt").classList.toggle("tools-open");
+  button.setAttribute("aria-expanded",String(open));
+};
 $("#switchSave").onclick=()=>{
   if(state.applying||state.historyBusy)return;
   if(state.pending.size){toast("Apply or discard pending changes before switching saves.",true);$("#reviewBlocked").focus();return;}
-  if((state.hasHistory||state.canRedo)&&!confirm(state.sourceName+" · "+state.revision.slice(0,8)+" has edit history. Download any changes you want to keep. Opening another save starts a new undo history. Continue to the file picker?")){
+  const fingerprint=state.sourceIdentity?.sha256?.slice(0,12).toUpperCase();
+  if((state.hasHistory||state.canRedo)&&!confirm(([state.sourceName,fingerprint].filter(Boolean).join(" · "))+" has edit history. Download any changes you want to keep. Opening another save starts a new undo history. Continue to the file picker?")){
     $("#switchSave").focus();
     return;
   }
@@ -146,18 +163,28 @@ $("#redo").onclick=async()=>{
   finally{state.historyBusy=false;$("#editorPanel").inert=false;refreshApplyButton();restoreHistoryFocus("#redo");}
 };
 async function open(tool,options={}){
+  if(tool==="search"&&(!state.snapshot||state.applying||state.historyBusy))return;
   if(tool==="compare")forgetComparison();
   cleanup();cleanup=()=>{};
   const seq=++generation;
   dialog.className=tool;$("#toolTitle").textContent=names[tool];
-  $("#studioStamp").textContent="WHITESHARK   /   "+(state.revision||"").slice(0,12).toUpperCase();
+  $("#studioStamp").textContent=studioStamp();
   if(!dialog.open)dialog.showModal();
   body.replaceChildren();body.scrollTop=0;
   node(body,"p",tool==="search"?"Building the local search index…":"Reading your working copy…");
   try{
     if(tool==="search"){
       body.replaceChildren();
-      const addResults=browse([],tool);
+      const {snapshot,session}=state;
+      const stillCurrent=()=>generation===seq&&dialog.open&&state.session===session&&state.snapshot===snapshot;
+      const addResults=browse([],tool,async hit=>{
+        if(!stillCurrent())throw Error("The working copy changed. Open Find again.");
+        const {editor}=await api("/api/status?brief=1");
+        if(!stillCurrent())return;
+        if(editor?.session!==session||editor.snapshot!==snapshot)
+          throw Error("The working copy changed. Open Find again.");
+        jump(hit);
+      });
       const domains=state.domains.filter(d=>d.nav!==false);
       if(domains.some(d=>d.id==="character")){
         const shortcuts=[
@@ -180,18 +207,31 @@ async function open(tool,options={}){
           aliases:"arcade games cabinet access"}],"Activities");
       }
       // Load cheat names first so an unlock question can be answered during indexing.
+      const cache=searchCache?.snapshot===snapshot?searchCache:{snapshot,parts:new Map()};
+      searchCache=cache;
+      const unavailable=[];
       for(const d of [...domains.filter(d=>d.id==="cheats"),...domains.filter(d=>!["character","cheats"].includes(d.id))]){
-        const part=await get("search-"+d.id);
-        if(generation!==seq)return;
+        let part;
+        try{
+          part=cache.parts.get(d.id)??await get("search-"+d.id+"?snapshot="+encodeURIComponent(snapshot));
+        }catch(error){
+          if(!stillCurrent())return;
+          if(["session_changed","stale_field"].includes(error.code))throw error;
+          unavailable.push(d.title);
+          continue;
+        }
+        if(!stillCurrent())return;
         if(d.id==="activities"){
           for(const hit of part){
             const hoop=hit.tab==="sports"&&/^Basketball hoop (\d+)$/i.exec(hit.label);
             if(hoop)Object.assign(hit,{hoop:hit.label,sport:"Basketball",query:"",aliases:"hoops scored found"});
           }
         }
+        cache.parts.set(d.id,part);
         addResults(part,d.title);
       }
       addResults([],null);
+      if(unavailable.length)node(body,"p","Search could not index "+unavailable.join(", ")+".","muted");
       return;
     }
     const snapshot=state.snapshot;
@@ -237,7 +277,7 @@ dialog.onclose=()=>{
   generation++;cleanup();cleanup=()=>{};body.replaceChildren();
 };
 document.addEventListener("keydown",ev=>{
-  if(ev.ctrlKey&&ev.key.toLowerCase()==="k"&&!$("#editorPanel").hidden&&!state.applying&&!document.querySelector("dialog[open]")){
+  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="k"&&!$("#editorPanel").hidden&&!state.applying&&!document.querySelector("dialog[open]")){
     ev.preventDefault();open("search");
   }
 });
@@ -1439,13 +1479,16 @@ function health(data){
       ownerList(c,x.title.split(" ")[0]);
   }
 }
-function browse(data,tool){
+function browse(data,tool,openResult=jump){
   const stock=tool==="inventory";
   const controls=row(body);
+  if(!stock)controls.classList.add("search-controls");
   const input=search(controls,stock?"Find an item, container or hash":"Search names and sections",refresh);
   const key=stock?"owner":"area";
   const groups=select(controls,"Group",[["","All"],...[...new Set(data.map(x=>x[key]))].map(s=>[s,s])],refresh);
-  const status=node(body,"p"),list=node(body,"div");
+  const status=node(body,"p","",stock?"":"search-status"),list=node(body,"div","",stock?"":"search-results");
+  if(!stock)status.setAttribute("role","status");
+  const rendered=new WeakMap();
   let shown=60;
   const more=button(body,"Show more",()=>{shown+=60;draw();});
   function refresh(){shown=60;draw();}
@@ -1462,6 +1505,15 @@ function browse(data,tool){
       const haystack=(stock?[x.title,x.parent,x.item,x.slot,x.guid]:[x.label,x.detail,x.aliases]).join(" ").toLowerCase();
       return stock?haystack.includes(term):words.every(word=>haystack.includes(word));
     });
+    const searchTerm=question||term;
+    if(!stock&&searchTerm){
+      const rank=x=>{
+        const label=x.label.toLowerCase();
+        return label===searchTerm?0:label.startsWith(searchTerm)?1:
+          label.includes(searchTerm)?2:words.every(word=>label.includes(word))?3:4;
+      };
+      filtered.sort((a,b)=>rank(a)-rank(b));
+    }
     const numbered=!stock&&hoopSearch(term);
     if(numbered&&/^(?:[1-9]\d?|100)$/.test(numbered.number)&&(!groups.value||groups.value==="activities")&&data.some(x=>x.sport==="Basketball"&&!x.hoop)){
       const hoop=numbered.label,hoopField=numbered.field;
@@ -1472,13 +1524,32 @@ function browse(data,tool){
     status.textContent=cheatOnly?(filtered.length?"Open a cheat to see its requirement and saved progress.":
       data.some(x=>x.area==="cheats")?"No matching cheat. Try its name.":"Looking up cheat requirements…"):
       filtered.length.toLocaleString()+(stock?" inventory entries · Select for technical details":" results");
-    if(!appendOnly)list.replaceChildren();
     more.hidden=shown>=filtered.length;
-    for(const x of filtered.slice(list.childElementCount,shown)){
-      if(stock) details(list,x.owner.toUpperCase()+"   /   "+x.title+(x.quantity!==""?"   × "+x.quantity:"")+(x.parent&&x.parent!==x.title?"   ·   "+x.parent:""),x);
-      else button(result(list,x.label,x.detail),"Open",()=>jump(x));
+    if(stock){
+      if(!appendOnly)list.replaceChildren();
+      for(const x of filtered.slice(list.childElementCount,shown))
+        details(list,x.owner.toUpperCase()+"   /   "+x.title+(x.quantity!==""?"   × "+x.quantity:"")+(x.parent&&x.parent!==x.title?"   ·   "+x.parent:""),x);
+    }else{
+      const focused=document.activeElement;
+      const visible=filtered.slice(0,shown).map(x=>{
+        if(!rendered.has(x)){
+          const row=result(document.createDocumentFragment(),x.label,x.detail);
+          button(row,"Open",()=>openResult(x));
+          rendered.set(x,row);
+        }
+        return rendered.get(x);
+      });
+      if(visible.some((row,index)=>list.children[index]!==row)||visible.length!==list.children.length){
+        list.replaceChildren(...visible);
+        if(list.contains(focused))focused.focus({preventScroll:true});
+      }
     }
   }
+  if(!stock)input.addEventListener("keydown",event=>{
+    if(event.key!=="Enter"||!input.value.trim())return;
+    event.preventDefault();
+    list.querySelector("button")?.click();
+  });
   draw();input.focus();
   const progress=node(controls,"small");
   return (part,name)=>{

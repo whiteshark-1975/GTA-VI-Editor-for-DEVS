@@ -261,6 +261,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if parsed.path.startswith('/api/studio/'):
                 self.require_editor()
+                if parsed.path.startswith("/api/studio/search") and "snapshot" in query:
+                    versions=query["snapshot"]
+                    checked_snapshot(EDITOR,versions[0] if len(versions)==1 else "")
                 if parsed.path == "/api/studio/export-review":
                     current = EDITOR
                     working = current.working_path.read_bytes()
