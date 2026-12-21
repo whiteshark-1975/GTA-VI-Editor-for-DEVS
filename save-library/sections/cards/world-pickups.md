@@ -22,4 +22,14 @@ For the following five earlier-save cases, capture before and after each interac
 
 The user observed the gold Club Futbol Badge disappear after transferring the three linked Persistence arrays together between matched copies. Its world GUID is `0x6d4b40a7fdd6dfae` and collectible is `0x4850c2f2`. This is a separate observation from the four audited fixtures. Existing editor controls verify world records against the GUID, prop, location and valid indices. Existing tests cover missing and duplicate GUIDs and invalid indices, positions, props and expiration links. The editor has no verified writer that inserts one card's references into an arbitrary save.
 
-The first per-location edit trial needs a decrypted pre-pickup and post-pickup pair for the same site, and a disposable copy of the pre-pickup save. Derive a single record insertion from the observed delta using destination indices. Reject ambiguous records and preserve existing references, clock values, inventory, found flags and unrelated sections. Verify reparse, export, exact Undo and idempotence. In game, independently check the card's interactability and map marker after reload, then return after a time or session change to inspect respawn.
+## Matched captures and placement
+
+A pickup can add a physical record even when the card is already held and marked found. In the Club Futbol Gold Badge test, Jason started with one copy. Picking it up naturally gave him a second copy. Replaying only the world change left him with one and preserved the collectible count. The resulting save matched the console-tested file byte for byte. The player confirmed the pickup disappeared. Map icon visibility and long-term respawn were not separately verified.
+
+The measured Gold Badge insertion put the new GUID at index 185, its clear row at 158 and its expiration at 100. The previous 296 GUIDs resolved to identical data after 58 reference adjustments. All 81 unrelated sections stayed byte-identical. The expiration timestamp differed from the collectible time. Do not invent a timestamp or interpret zero duration as permanent.
+
+[Thirteen additional offline replays](card-replay-cases.tsv) preserved 1,758 prior record instances across those comparisons. They required 885 reference changes in total. Each clear row was appended. The expiration position came from the matching capture. Gold Badge demonstrates that the GUID and expiration indices can differ. None of these observations establishes a placement rule for unrelated destinations.
+
+The Dr. Placebo (Blue) comparison added a card but removed five other GUIDs. Treat this as a mixed capture. Repeating the pickup from an earlier save without other interactions may produce a cleaner comparison.
+
+For a new test, save immediately before the pickup and again after it. For a container, try saving after opening it and before taking the card. Record whether the pickup prompt remains, whether the icon remains and whether either returns after reload and a time change. Keep collection ownership and world persistence observations separate.

@@ -3812,10 +3812,11 @@ function atlas(data,tool,options){
     if(id&&!preferred)unavailable.add(key);
     if(sites.length>1)setSite(pin,preferred||sites[0]);
   }
+  const cardProgress=pin=>pin.done===true?(pin.sold?"Sold":"Found"):pin.done===false?"Not found":"Collection unknown";
   const worldByCard=new Map(data.filter(p=>p.group==="Cards").map(pin=>[pin,
     (pin.sites||[pin]).map((site,index)=>({...pin,...site,
       id:"world:"+pin.cardKey+":"+site.id,site,worldSite:true,siteNumber:index+1,
-      detail:pin.team||pin.detail.split(" · ")[0],done:null,discoveryKey:null,
+      detail:[pin.team||pin.detail.split(" · ")[0],"Collection: "+cardProgress(pin)].filter(Boolean).join(" · "),collectionLabel:cardProgress(pin),done:null,discoveryKey:null,
       pickupState:pickupState(site)}))]));
   const worldSites=[...worldByCard.values()].flat();
   // Collection routes keep one stop per card; world results and stops use exact sites.
@@ -4412,7 +4413,7 @@ function atlas(data,tool,options){
           node(evidence,"span",caption+" · "+label).style.color=tint;
         });
       }
-      node(b,"small",p.worldSite?"Site "+p.siteNumber+" · "+pickupLabels[p.pickupState]:stuntStatus(p)||p.group+" · "+(isPending(p)?"Pending · open":p.done===true?(p.group==="Cars"?"Discovered":p.group==="Cards"?(p.sold?"Sold":"Found"):"Complete"):p.done===false?"Open":"Unknown"));
+      node(b,"small",p.worldSite?(routeOnly?"Site "+p.siteNumber:p.collectionLabel)+" · "+pickupLabels[p.pickupState]:stuntStatus(p)||p.group+" · "+(isPending(p)?"Pending · open":p.done===true?(p.group==="Cars"?"Discovered":p.group==="Cards"?(p.sold?"Sold":"Found"):"Complete"):p.done===false?"Open":"Unknown"));
     }
     fit();
   }

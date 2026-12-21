@@ -611,3 +611,5 @@ Choose menu cheats across categories and compare unlocks with saved trackers. [F
 ## Card pickup evidence
 
 [Run 22 coverage and controlled pickup tests](save-library/sections/cards/world-pickups.md). Collection edits leave the physical world records unchanged.
+
+World pickup results show the collection flag next to each exact site. See [the matched replay evidence](save-library/sections/cards/world-pickups.md#matched-captures-and-placement) for the limits of this comparison.

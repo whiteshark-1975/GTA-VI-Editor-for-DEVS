@@ -3563,6 +3563,10 @@
     "bytes": 134008,
     "sha256": "b320dc5d1ae8c63eaec037c32e06b0847167b244eab1840a65c7c7b385a85b08"
   },
+  "sections/cards/card-replay-cases.tsv": {
+    "bytes": 624,
+    "sha256": "f18d04f1c8e455a10fafd6277ccc7c0088ecff67dafadf6f9700bc74d116ed19"
+  },
   "sections/cards/card-retest-leads.tsv": {
     "bytes": 23711,
     "sha256": "6c5ad5e026b8ba8246f283cdad32d70c1850b19b6dcfc7988034df4e090105a4"
@@ -3576,8 +3580,8 @@
     "sha256": "7d96cac950c96b3c4e24a4acf899b43011cf668eec1b1a674ebaf7ca7f220b1f"
   },
   "sections/cards/world-pickups.md": {
-    "bytes": 3550,
-    "sha256": "04dbabb45aff0ce925f8bd46437f95902bb8bf975620beae90acc94eff404b6b"
+    "bytes": 4845,
+    "sha256": "c8ef1ca03879c8735bdef814d77239564b3100a0a37a30bcca73aa8122923cf1"
   },
   "sections/challenges/challenge_counters.py.txt": {
     "bytes": 12163,
