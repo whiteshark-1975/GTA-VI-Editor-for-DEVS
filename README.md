@@ -8,6 +8,8 @@ Read a decrypted GTA VI story save, explore its progress on the offline map and 
 
 ## Try Preview 10 locally
 
+[Reuse your selections](docs/preset-import.png) across saves with **999% Me**. Check eligible choices, skipped items and linked rewards before applying.
+
 [Open the trunk workshop](docs/trunk.png) to inspect numbered spaces and edit what is inside each bag. [Review fleet maintenance](docs/fleet.png) to change a selection or the whole garage. Both show edits before you commit them to your working copy.
 
 [Open the illustrated tour](docs/tour.md) · [Check the exact data and engine revisions](compatibility.json)

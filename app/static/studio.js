@@ -300,6 +300,30 @@ function nextRangeOptions(parent,rows){
   }
 }
 
+const portablePresetFormat="whiteshark-999-preset";
+const portablePresetVersion=1;
+const portablePresetLimit=65536;
+
+function parsePortablePreset(text){
+  let value;
+  try{value=JSON.parse(text);}catch{throw Error("Choose a valid 999% Me JSON preset.");}
+  const exact=(object,keys)=>object&&typeof object==="object"&&!Array.isArray(object)&&
+    Object.keys(object).length===keys.length&&keys.every(key=>Object.hasOwn(object,key));
+  if(!exact(value,["format","version","choices","rewards"])||value.format!==portablePresetFormat)
+    throw Error("This file is not a 999% Me selection preset.");
+  if(value.version!==portablePresetVersion)throw Error("This preset format version is unsupported.");
+  if(!Array.isArray(value.choices)||!value.choices.length||value.choices.length>256||
+     !value.choices.every(name=>typeof name==="string"&&name.length>0&&name.length<=180&&name===name.trim()&&
+       !/[\u0000-\u001f\u007f]/.test(name))||new Set(value.choices).size!==value.choices.length)
+    throw Error("Preset options must be unique, nonempty names.");
+  if(!Array.isArray(value.rewards)||value.rewards.length>128||
+     !value.rewards.every(entry=>exact(entry,["mode","grant"])&&typeof entry.mode==="string"&&
+       /^[a-z][a-z0-9_]{0,80}$/.test(entry.mode)&&typeof entry.grant==="boolean")||
+     new Set(value.rewards.map(entry=>entry.mode)).size!==value.rewards.length)
+    throw Error("Reward choices must have unique identifiers and a true or false decision.");
+  return value;
+}
+
 function preset(data,tool,{restage,rangeChoice}={}){
   if(data.revision!==state.revision)throw Error("Reload the current save before choosing a preset.");
   if(rangeChoice && (rangeChoice.revision!==data.revision || rangeChoice.working!==state.working ||
@@ -320,6 +344,18 @@ function preset(data,tool,{restage,rangeChoice}={}){
   const form=node(body,"div");
   if(restage)node(form,"p","Editing a staged selection. Your previous choices stay pending until you preview and replace them.");
   const controls=row(form), choices=[], seq=generation;
+  const snapshot=state.snapshot, session=state.session, working=state.working;
+  let previewing=false, importAwaiting=false;
+  function currentPreset(){
+    return generation===seq&&dialog.open&&state.working===working&&state.revision===data.revision&&
+      state.session===session&&state.snapshot===snapshot&&ready();
+  }
+  async function checkPresetSource(){
+    if(!currentPreset())throw Error("The working copy or pending selection changed. Reopen 999% Me.");
+    const {editor}=await api("/api/status?brief=1");
+    if(!currentPreset()||editor?.snapshot!==snapshot||editor.session!==session)
+      throw Error("The working copy changed. Reopen 999% Me.");
+  }
   let startingSelection;
   const canLeave=()=>restage?
     !startingSelection||selectionKey()===startingSelection||confirm("Discard these revisions? Your earlier preset will stay pending.") :
@@ -345,6 +381,52 @@ function preset(data,tool,{restage,rangeChoice}={}){
   });
   const count=node(controls,"strong");
   node(form,"small","Bulk selection covers vehicle and map discoveries only.","preset-scope");
+  const portable=node(form,"section","","preset-portable");
+  portable.setAttribute("aria-label","Portable presets");
+  portable.hidden=!!rangeChoice;
+  const portableActions=node(portable,"div","","preset-import-actions");
+  const exportPreset=button(portableActions,"Export preset",async()=>{
+    await checkPresetSource();
+    if(form.hidden||previewing)return;
+    const selected=choices.filter(choice=>choice.checked).map(choice=>choice.value);
+    if(!selected.length)return;
+    const rewards=Object.entries(rewardChoices()).map(([mode,grant])=>({mode,grant}));
+    saveAs("999-percent-me-preset.json",JSON.stringify({format:portablePresetFormat,version:portablePresetVersion,
+      choices:selected,rewards},null,2)+"\n");
+  });
+  const file=node(portableActions,"input");
+  file.type="file";file.accept=".json,application/json";file.hidden=true;
+  file.setAttribute("aria-label","999% Me preset file");
+  const importPreset=button(portableActions,"Import preset",()=>file.click());
+  const importStatus=node(portable,"p","","preset-import-status");
+  importStatus.setAttribute("role","status");
+  const importReview=node(portable,"section","","preset-import-review");
+  importReview.hidden=true;
+  let importRequest=0;
+  file.onchange=async()=>{
+    const selected=file.files[0];
+    file.value="";
+    if(!selected||previewing||form.hidden)return;
+    const request=++importRequest;
+    importAwaiting=true;
+    action.disabled=true;
+    importReview.hidden=true;
+    importReview.replaceChildren();
+    importStatus.textContent="Reading preset file…";
+    try{
+      if(!selected.size||selected.size>portablePresetLimit)throw Error("Choose a preset file no larger than 64 KB.");
+      const contents=parsePortablePreset(await selected.text());
+      await checkPresetSource();
+      if(request!==importRequest||previewing||form.hidden)return;
+      reviewImport(contents,request);
+    }catch(error){
+      if(request===importRequest&&seq===generation&&error.name!=="AbortError"){
+        importAwaiting=false;
+        importStatus.textContent=error.message+" Current choices kept.";
+        update();
+      }
+    }
+  };
   const reset=button(controls,"Clear selection",()=>{
     for(const choice of choices)choice.checked=false;
     for(const pref of preferences.values()){
@@ -829,16 +911,106 @@ function preset(data,tool,{restage,rangeChoice}={}){
   }
   showCoverage(coverage,[["Complete",completed,"saved"],["Eligible",eligible,"available"],["Skipped",skipped,"skipped"]],
     total+" tracked entries · One option can change several entries. Linked rewards count separately.");
+  const knownOptions=new Map([...trackedGroups,...trackedRewards].map(entry=>[entry.name,entry]));
+  const knownRewards=new Map(trackedRewards.map(entry=>[entry.mode,entry]));
+  const awardNamesByChoice=new Map(rangeReport.rows.map(award=>["Range award · "+award.name,award]));
+  function reviewImport(contents,request){
+    const active=rangeReport.character;
+    const recipient=active?active.charAt(0).toUpperCase()+active.slice(1):null;
+    const selected=new Set();
+    const eligibleOptions=[], unavailableOptions=[];
+    for(const name of contents.choices){
+      const candidate=knownOptions.get(name);
+      const award=awardNamesByChoice.get(name);
+      if(choices.filter(choice=>choice.value===name).length!==1){
+        unavailableOptions.push([name,candidate?.reason||(
+          award?.granted?"Award already recorded":award||candidate?"Unavailable for this save":"Unrecognized option")]);
+        continue;
+      }
+      selected.add(name);
+      eligibleOptions.push([name,award?"Active character on this save · "+recipient:""]);
+    }
+    const importedRewards=new Map();
+    for(const {mode,grant} of contents.rewards){
+      const pref=preferences.get(mode);
+      const name=pref?.name||knownRewards.get(mode)?.name||mode;
+      if(!pref||!selected.has(pref.master.value)){
+        unavailableOptions.push([name,knownRewards.get(mode)?.reason||
+          (pref?"Its activity is unavailable or unselected":"Linked reward unavailable")]);
+        continue;
+      }
+      importedRewards.set(mode,grant);
+      eligibleOptions.push([name,grant?"Grant":"Skip"]);
+    }
+    const newlyOff=[...preferences].filter(([mode,pref])=>selected.has(pref.master.value)&&!importedRewards.has(mode));
+    for(const [,pref] of newlyOff)eligibleOptions.push([pref.name,"Skip · Not selected in the file"]);
+    importStatus.textContent=selected.size+" eligible "+(selected.size===1?"option":"options")+" · "+
+      unavailableOptions.length+" unavailable";
+    importReview.hidden=false;
+    node(importReview,"h4","Review imported choices");
+    function bucket(entries,title,css,openByDefault){
+      if(!entries.length)return;
+      const group=node(importReview,"details","",css);
+      group.open=openByDefault;
+      node(group,"summary",title+" · "+entries.length);
+      const list=node(group,"ul","","preset-import-list");
+      for(const [name,note] of entries)node(list,"li",name+(note?" · "+note:""));
+    }
+    bucket(eligibleOptions,"Eligible options and reward decisions","preset-import-available",false);
+    bucket(unavailableOptions,"Unavailable or unrecognized","preset-import-skipped",false);
+    if(eligibleOptions.some(([,note])=>note.startsWith("Active character")))
+      node(importReview,"p","Range awards on this save go to "+recipient+".");
+    node(importReview,"small","Loading replaces the checkboxes in this form. Preview the changes before staging.");
+    const actions=node(importReview,"div","","preset-import-actions");
+    const cancel=button(actions,"Cancel import",()=>{
+      ++importRequest;
+      importAwaiting=false;
+      importReview.hidden=true;
+      importStatus.textContent="Import cancelled. Current choices kept.";
+      update();
+      importPreset.focus();
+    });
+    const use=button(actions,"Use eligible choices",async()=>{
+      use.disabled=cancel.disabled=true;
+      try{
+        await checkPresetSource();
+        if(request!==importRequest||previewing||form.hidden)return;
+        for(const [mode,pref] of preferences)pref.chosen=importedRewards.get(mode)??false;
+        for(const choice of choices)choice.checked=selected.has(choice.value);
+        for(const master of new Set([...preferences.values()].map(pref=>pref.master)))master.dispatchEvent(new Event("change"));
+        importAwaiting=false;
+        update();
+        importReview.hidden=true;
+        importStatus.textContent=selected.size+" imported "+(selected.size===1?"option":"options")+" · "+
+          unavailableOptions.length+" skipped. Preview when ready.";
+        action.focus();
+      }catch(error){
+        if(request===importRequest&&seq===generation&&error.name!=="AbortError"){
+          importAwaiting=false;
+          importReview.hidden=true;
+          importStatus.textContent=error.message+" Current choices kept.";
+          update();
+        }
+      }finally{
+        use.disabled=!selected.size;
+        cancel.disabled=false;
+      }
+    });
+    use.disabled=!selected.size;
+  }
   const summary=node(body,"div","","preset-summary");
   const footer=node(body,"div","","preset-footer");
   const status=node(footer,"span");
   status.setAttribute("role","status");
-  const working=state.working;
   let reviewed=false, reviewedSelection, reviewedHash, rewardNames;
   const action=button(footer,"Preview changes",async()=>{
     const selected=choices.filter(x=>x.checked).map(x=>x.value);
-    if(!selected.length||!ready()||state.working!==working||state.revision!==data.revision)throw Error("Reopen the preset to refresh the selection.");
+    if(importAwaiting||!selected.length||!ready()||state.working!==working||state.revision!==data.revision)
+      throw Error("Finish reviewing the import or reopen the preset to refresh the selection.");
     if(reviewed){
+      action.disabled=true;
+      try{await checkPresetSource();}
+      finally{if(currentPreset())action.disabled=false;}
       if(reviewedSelection!==JSON.stringify([selected,rewardChoices()])){
         form.hidden=false;update();
         throw Error("Selection changed. Preview the new selection.");
@@ -848,6 +1020,8 @@ function preset(data,tool,{restage,rangeChoice}={}){
       return;
     }
     action.disabled=toggle.disabled=reset.disabled=true;
+    previewing=true;
+    exportPreset.disabled=importPreset.disabled=true;
     summary.replaceChildren();
     for(const x of choices)x.disabled=true;
     for(const {check} of preferences.values())check.disabled=true;
@@ -973,6 +1147,9 @@ function preset(data,tool,{restage,rangeChoice}={}){
       notice.focus({preventScroll:true});
       notice.scrollIntoView({block:"center"});
     }finally{
+      previewing=false;
+      exportPreset.disabled=!choices.some(choice=>choice.checked);
+      importPreset.disabled=false;
       for(const x of choices)x.disabled=false;
       for(const {master,check} of preferences.values())check.disabled=!master.checked;
       action.disabled=false;toggle.disabled=!bulk.length;reset.disabled=false;
@@ -988,6 +1165,7 @@ function preset(data,tool,{restage,rangeChoice}={}){
     toggle.textContent=bulk.length&&bulk.every(x=>x.checked)?"Clear discoveries":"Select discoveries";
     toggle.title="Vehicle and map discoveries only";
     reset.disabled=!picked.length;
+    exportPreset.disabled=previewing||!picked.length;
     for(const refreshMedals of medalSummaries)refreshMedals();
     for(const {panel,badge} of sections){
       const size=picked.filter(x=>panel.contains(x)).length;
@@ -1000,7 +1178,7 @@ function preset(data,tool,{restage,rangeChoice}={}){
     const hidden=(data.stunts||[]).filter(g=>picked.some(x=>x.value===g.name)).reduce((n,g)=>n+outsideList(g),0);
     if(hidden)status.textContent+=" · "+hidden+" outside current list page";
     count.textContent=choices.length?choices.length+" options available":"All verified items are complete or skipped";
-    action.textContent="Preview changes";action.disabled=!picked.length;
+    action.textContent="Preview changes";action.disabled=importAwaiting||!picked.length;
   }
   if(restage){
     const saved=new Set(restage.value);

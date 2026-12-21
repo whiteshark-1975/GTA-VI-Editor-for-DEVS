@@ -197,3 +197,11 @@ Open Save health and choose Fix available, Review only or Information. Expand th
 ![Earned rewards in a test copy](repairs.png)
 
 ![Individual garage review](garage-review.png)
+
+## Reuse your 999% Me choices across saves
+
+Choose options in **999% Me** and select **Export preset**. Open a different save, choose **Import preset** and select the JSON file. Review eligible options, unavailable choices and linked rewards. **Use eligible choices** replaces the form selection. Check the recipient for shooting range awards. Preview changes, stage the preset and use Apply changes. Undo restores the previous working copy.
+
+![Choose options](preset-options.png)
+
+![Review a file with a retired option](preset-import.png)

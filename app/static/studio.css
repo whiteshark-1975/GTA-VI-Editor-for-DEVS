@@ -2358,3 +2358,49 @@ body[data-area=collections] #fieldList .card-filters{display:flex;align-items:ce
 #studio.health .health-grid>.health-suggestion>button{margin:0;line-height:1.25}
 #studio.health .health-grid>.health-suggestion>.health-fix-preview{margin:4px 0}
 #studio.health .health-grid .health-stage-status:not([hidden]){color:#8ee7d9}
+/* Compact preset setup and a predictable row of section shortcuts. */
+#studio.preset .preset-banner{overflow-wrap:anywhere}
+#studio.preset .preset-jump button:focus-visible{outline:2px solid #68ecde;outline-offset:-3px}
+#studio.preset .preset-jump button[aria-expanded=true]{border-color:#5eead9;background:#12373c}
+@media(max-width:760px){
+ #studio.preset>header{padding:9px 12px}
+ #studio.preset #toolTitle{font-size:20px}
+ #studio.preset .preset-banner{padding:11px 12px;margin-bottom:8px;border-radius:10px}
+ #studio.preset .preset-banner h3{margin:4px 0;font-size:19px}
+ #studio.preset .preset-banner p{margin:5px 0 0;font-size:13px;line-height:1.35;color:#c5d6e5}
+ #studio.preset .s-row:has(+.preset-scope){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #studio.preset .s-row:has(+.preset-scope) strong{grid-row:1;grid-column:1/-1;font-size:13px}
+ #studio.preset .s-row:has(+.preset-scope) button{font-size:12px;padding:5px 4px;line-height:1.2}
+ #studio.preset .preset-scope{line-height:1.3}
+ #studio.preset .preset-jump{margin:7px 0}
+}
+@media(min-width:370px) and (max-width:540px){
+ #studio.preset .preset-jump:has(>button:nth-child(7):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
+ #studio.preset .preset-jump:has(>button:nth-child(7):last-child) button{grid-column:span 3;padding-inline:0}
+ #studio.preset .preset-jump:has(>button:nth-child(7):last-child) button:nth-child(n+5){grid-column:span 4}
+}
+#studio.preset .preset-portable{margin:10px 0;border-block:1px solid #293d51;padding:8px 0}
+#studio.preset .preset-import-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#studio.preset .preset-import-actions button{font-size:13px;line-height:1.2;min-height:36px}
+#studio.preset .preset-portable>.preset-import-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#studio.preset .preset-portable>.preset-import-actions button:before{
+ content:"";height:16px;width:16px;background:currentColor;flex:none;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16v4h16v-4M12 3v12M6 9l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat
+}
+#studio.preset .preset-portable>.preset-import-actions button:last-child:before{transform:rotate(180deg)}
+#studio.preset .preset-portable .preset-import-status:empty{display:none}
+#studio.preset .preset-portable .preset-import-status{color:#c3e8f4;font-size:13px;line-height:1.4;margin:8px 0 2px;overflow-wrap:anywhere}
+#studio.preset .preset-import-review{border-radius:10px;padding:12px;background:#101f30;border:1px solid #3b586e;margin-top:8px}
+#studio.preset .preset-import-review h4{font-size:16px;margin:0 0 8px}
+#studio.preset .preset-import-review details{background:#0b1522;font-size:14px;padding:10px}
+#studio.preset .preset-import-available summary{color:#72ecda}
+#studio.preset .preset-import-skipped summary{color:#ffcb86}
+#studio.preset .preset-import-list{list-style:none;padding:0;max-height:28vh;overflow:auto;scrollbar-width:thin;margin:8px 0 0}
+#studio.preset .preset-import-list li{padding:7px 0;border-top:1px solid #253a4e;line-height:1.35;overflow-wrap:anywhere;font-size:13px}
+#studio.preset .preset-import-review small{display:block;color:#b9cee1;line-height:1.4;margin:9px 0}
+#studio.preset .preset-import-review button:last-child:not(:disabled){background:var(--accent);color:#082023}
+@media(max-width:760px){
+ #studio.preset .preset-portable{margin:6px 0;padding:5px 0}
+ #studio.preset .preset-import-actions button{flex:1;padding:6px;font-size:12px;min-height:40px}
+ #studio.preset .preset-import-review{padding:9px}
+}

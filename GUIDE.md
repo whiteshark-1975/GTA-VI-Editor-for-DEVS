@@ -21,6 +21,8 @@ Check the filename and 12-character Source ID before editing. The ID comes from 
 
 ## Tools and map
 
+Choose options in **999% Me** and select **Export preset**. Open a different save, choose **Import preset** and select the JSON file. Review eligible options, unavailable choices and linked rewards. **Use eligible choices** replaces the form selection. Check the recipient for shooting range awards. Preview changes, stage the preset and use Apply changes. Undo restores the previous working copy.
+
 Open Save health and choose Fix available, Review only or Information. Expand the preview before staging an inventory repair for Jason or Lucia, or unlocking an earned Coal Roll or Red Headlights reward. Use Apply changes once. Review an unlinked garage vehicle by name and plate without changing its registration.
 
 Add stops from multiple categories, choose a card site and use Nearest first to order stops by straight-line distance. The browser remembers the route for the original file on this local editor address. A different file with the same name gets a separate route. Check the storage notice before closing the page. Save full route exports a text checklist with a source ID, stop coordinates, progress and available directions. Clear route removes stops without changing your save.
