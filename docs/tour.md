@@ -119,3 +119,11 @@ Card history, inventory and world pickup evidence are separate. A missing pickup
 ![Card grant review](collection-review.png)
 
 ![Card filters on mobile](collection-mobile.png)
+
+## Preview activity scores and times
+
+Open Auto-set in Race Challenges, Shooting Ranges, Stunts or Top Fun Drones. Choose the current filters, the entire activity or individual results. Review proposed values and skips, then stage the changes. Better results and pending edits are preserved. Review rewards separately when applying.
+
+![Review shooting range results](activity-auto.png)
+
+![Range reward thresholds](range-meters.png)

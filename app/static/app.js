@@ -124,6 +124,7 @@ async function openEditor(resuming=false) {
   state.wardrobeSelection=new Set();
   state.animalSelection=new Set();
   state.collectionSelection=new Set();
+  state.activityAutoSelection=new Set();
   state.cardStatusFilter="All";
   state.equipmentSelection=new Set();
   state.equipmentFilter="all";
@@ -2445,7 +2446,8 @@ function renderFields() {
   const statsExtras=allStats?document.createDocumentFragment():list;
   const extraCount=renderAdditionalStats(statsExtras);
   if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
-  const extraHits=extraCount+renderExtraWeaponHistory(list)+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list);
+  const games=state.selectedDomain==="activities"&&state.selectedSubnav==="games";
+  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -2487,9 +2489,10 @@ function renderFields() {
       : "Combat counters are independent. Changing a value leaves other totals, accuracy and carried ammo unchanged. Raw times have no confirmed unit.";
     list.append(note);
   }
-  if(state.selectedDomain==="activities" && state.selectedSubnav==="games"){
+  if(games){
     playSummary(list,"Games");
     renderGamePanels(list);
+    renderExtraWeaponHistory(list);
     return;
   }
   if (state.selectedDomain === "garage" && state.selectedSection) {
@@ -2610,6 +2613,9 @@ function renderFields() {
   if(state.artStatus && state.selectedSubnav==="ahol-street-art")
     grouped=filterStreetArt(list,grouped,state.artStatus);
   if(state.selectedDomain==="collections")renderCollectionBulk(list,grouped);
+  if(state.selectedDomain==="activities"&&["racing-challenges","top-fun-drones","stunts","shooting-ranges"].includes(state.selectedSubnav)&&
+     (state.selectedSubnav!=="shooting-ranges"||grouped[0]?.difficulty))
+    renderActivityAutoSet(list,state.selectedSubnav,activityAutoEntries(grouped,menu,state.selectedSubnav));
   if(state.selectedSubnav==="sports" && sportGroup(grouped[0]?.editGroup)==="Basketball"){
     renderBasketball(list,grouped);
     return;
@@ -7298,53 +7304,265 @@ const rangeAutoBenchmarks = {
   "rodgersundeadrange/master": [3291, 6, 86.904762, 3291, 84, 73],
 };
 
-function stageRangeAutoValues(rows) {
-  let staged = 0;
-  for (const {row, medal, stageMedal, target} of rows) {
-    const saved = rangeAutoBenchmarks[row.course];
-    if (!saved) continue;
-    if (stageMedal && !state.pending.has(pendingKey(medal)) && Number.isInteger(medal.value) &&
-        medal.value >= 0 && medal.value < 4 && !medal.blockedMedals?.[4] && stageMedal(4)) staged++;
+function activityAutoEntries(rows, menu, tab) {
+  return rows.filter(row=>tab==="shooting-ranges"?row.course:tab==="stunts"?row.atlasId:
+    tab==="racing-challenges"?row.trialKey:row.droneRouteId).map(row=>{
+    const level=row.difficulty;
+    const course=level&&menu.find(item=>item.label===row.label&&item.values.some(v=>v.level?.toLowerCase()===level));
+    const medal=course?.values.find(v=>v.level?.toLowerCase()===level)||row.values.find(v=>v.mode==="range_medal");
+    return {row,medal,key:row.atlasId||row.course||String(row.trialKey||row.droneOwner+"/"+row.droneRouteId),
+      label:[row.label,level|| (row.droneRouteId?row.description:"")].filter(Boolean).join(" · ")};
+  });
+}
 
-    const field = label => row.values.find(item => item.label === label);
-    const effective = item => {
-      if (!item) return;
-      const pending = state.pending.get(pendingKey(item));
-      const value = pending?.error ? undefined : pending?.value ?? item.value;
-      if (value !== undefined && /^\d+$/.test(String(value))) return Number(value);
-    };
-    function stage(item, value, comparison) {
-      if (!item?.path || item.readOnly || !Number.isFinite(item.value) || item.value < 0 ||
-          state.pending.has(pendingKey(item)) || !Number.isFinite(value) || value <= 0 ||
-          !comparison(item.value, value)) return;
-      item.rangeTarget = target;
-      const {input} = renderRecordControl(item, row.label+" · "+row.difficulty);
-      if (!input || input.disabled) return;
-      bindPendingInput(input,item);
-      input.value = String(value);
-      input.dispatchEvent(new Event("input",{bubbles:true}));
-      if (state.pending.has(pendingKey(item))) staged++;
-    }
-    const empty = current => current === 0;
-    const higher = (current, value) => current < value;
-    const remaining = row.course.startsWith("griffinvillarange/");
-    const timed = row.course.startsWith("griffin") || row.course.startsWith("rodgersmarketrange/");
-    const best = field(timed ? "Best time" : "Best score");
-    stage(best, saved[0], timed && !remaining ? (current, value) => current === 0 || current > value : higher);
-    stage(field("Bullseyes"), saved[1], higher);
-    stage(field("Accuracy"), saved[2], higher);
-
-    const completed = field("Times completed");
-    if (completed?.mode === "range_completed") stage(completed, 1, empty);
-    const firstFinish = completed?.value === 0 && effective(completed) === 1;
-    stage(field(timed ? "Recent time" : "Recent score"), firstFinish ? effective(best) : saved[3], empty);
-
-    const shots = field("Shots"), hits = field("Hits");
-    const hitsValue = effective(hits);
-    if (hitsValue !== undefined && hitsValue <= saved[4]) stage(shots, saved[4], empty);
-    if (effective(shots) >= saved[5]) stage(hits, saved[5], empty);
+function planActivityAuto(entry, tab, pending) {
+  const {row,medal,label}=entry;
+  const values=[];
+  const skips=[];
+  const field=name=>row.values.find(v=>v.label===name);
+  const staged=new Map();
+  const draft=item=>item&&pending.get(pendingKey(item));
+  const effective=item=>item?(draft(item)?.error?undefined:staged.get(pendingKey(item))??draft(item)?.value??item.value):undefined;
+  const result=reason=>({label,values,skips,reason});
+  function offer(item,value,meta={}){
+    if(!item?.path||item.readOnly){if(item)skips.push(item.label+" · No verified edit");return;}
+    const key=pendingKey(item);
+    if(pending.has(key)){skips.push(item.label+" · Pending edit kept");return;}
+    if(String(value)===String(item.value)||staged.has(key))return;
+    staged.set(key,value);
+    const target={...item,section:item.section||"0635cbd9",recordName:label,activityAuto:true,...meta};
+    values.push({key,item:target,value,expected:item.expected??item.value,origin:{area:"activities",tab,choice:row.activity||row.venue||""},
+      ...(item.mode==="stunt_jump"||item.mode==="stunt_challenge"?{stuntState:item.mode==="stunt_challenge"?3:1}:{})});
   }
-  return staged;
+  if(row.unverified)return result("Record pairing unverified");
+  if(tab==="shooting-ranges"){
+    const saved=rangeAutoBenchmarks[row.course];
+    if(!saved)return result("No recorded difficulty example");
+    const rangeTarget={key:row.venue+"/"+row.label,difficulty:row.difficulty};
+    const timed=row.course.startsWith("griffin")||row.course.startsWith("rodgersmarketrange/");
+    const moreTimeLeft=row.course.startsWith("griffinvillarange/");
+    const best=field(timed?"Best time":"Best score");
+    const completed=field("Times completed");
+    const empty=current=>current===0;
+    const higher=(current,target)=>current<target;
+    const faster=(current,target)=>current===0||current>target;
+    function number(item,value,compare){
+      if(item?.path&&!Number.isFinite(item.value)){skips.push(item.label+" · Saved value unverified");return;}
+      if(!Number.isFinite(value)||value<=0||!item||item.value<0)return;
+      if(compare(item.value,value))offer(item,value,{rangeTarget});
+      else if(value!==item.value&&item.value!==0&&!draft(item))skips.push(item.label+" · Saved value kept");
+    }
+    if(medal?.mode==="range_medal"&&Number.isInteger(medal.value)&&medal.value>=0&&medal.value<4){
+      if(medal.blockedMedals?.[4])skips.push("Gold · Linked medal totals differ");
+      else offer(medal,4,{rangeTarget});
+    }else if(!medal?.path)skips.push("Gold · No verified medal edit");
+    number(best,saved[0],timed&&!moreTimeLeft?faster:higher);
+    number(field("Bullseyes"),saved[1],higher);
+    number(field("Accuracy"),saved[2],higher);
+    if(completed?.mode==="range_completed")number(completed,1,empty);
+    const first=completed?.value===0&&Number(effective(completed))===1;
+    number(field(timed?"Recent time":"Recent score"),first?Number(effective(best)):saved[3],empty);
+    const shots=field("Shots"), hits=field("Hits");
+    if(effective(hits)!=null&&Number(effective(hits))<=saved[4])number(shots,saved[4],empty);
+    if(Number(effective(shots))>=saved[5])number(hits,saved[5],empty);
+  }else if(tab==="stunts"){
+    const examples=row.values.filter(v=>v.suggested!=null);
+    if(!examples.length)return result("No recorded stunt example");
+    const jump=row.values.find(v=>v.mode==="stunt_jump"), challenge=row.values.find(v=>v.mode==="stunt_challenge");
+    const found=field("Discovered"), par=field("Par time beaten"), best=field("Best time");
+    if(!jump?.path||jump.readOnly)return result("Saved result unavailable");
+    if(row.values.some(v=>v.type==="boolean"&&draft(v)?.value===false))return result("Pending result kept");
+    const stuntLocation={id:row.atlasId,name:row.label,choice:row.activity};
+    for(const v of examples)if(/^0(?:\.0+)?$/.test(String(v.value)))
+      offer(v,v.type==="number"&&v.mode!=="run_seconds"?Number(v.suggested):v.suggested,{stuntLocation});
+    if(found?.value===false)offer(found,true,{stuntLocation});
+    const time=String(effective(best)??"");
+    let underPar=false;
+    if(par?.path&&challenge?.path&&best?.maxBestMs&&/^\d+(?:\.\d{1,3})?$/.test(time)){
+      const [whole,fraction=""]=time.split(".");
+      const ms=BigInt(whole+fraction.padEnd(3,"0"));
+      underPar=ms>0n&&ms<=BigInt(best.maxBestMs);
+    }
+    if(underPar&&par.value===false)offer(par,true,{stuntLocation});
+    if(underPar&&challenge.value===false)offer(challenge,true,{stuntLocation});
+    else if(jump.value===false)offer(jump,true,{stuntLocation});
+  }else{
+    const route=row.droneRouteId;
+    const [kind,amount]=route?["game_stat",droneExamples[row.droneOwner]?.[route]]:raceExamples[row.trialKey]||[];
+    const best=field(kind==="trial_score"?"Best score":"Best time");
+    const finish=field(route?"Route result":"Medal");
+    const attempts=route?field("Attempts"):null;
+    const target=route?3:4;
+    if(!amount||!best?.path||!finish?.path||!finish.options?.[target]||(route&&!attempts?.path))
+      return result("No supported reference result");
+    if(String(best.value)!=="0")return result("Existing best result kept");
+    if(draft(best)|| (draft(finish)&& (draft(finish).error||Number(draft(finish).value)!==target))||
+       (draft(attempts)&&(draft(attempts).error||!(Number(draft(attempts).value)>0))))
+      return result("Pending result kept");
+    offer(best,String(amount));
+    if(attempts?.value===0)offer(attempts,"1");
+    offer(finish,target);
+  }
+  return result(values.length?"":"No eligible improvements · Saved or pending values kept");
+}
+
+const rangeMedalLabels = ["None","Passed","Bronze","Silver","Gold"];
+
+function activityAutoDisplay(item,value){
+  return (item.mode==="range_medal"?rangeMedalLabels[value]:item.options?.[value])??(typeof value==="boolean"?(value?"Yes":"No"):
+    item.unit==="ms"?formattedStat("ms",value):String(value)+(item.unit&&item.unit!=="Value"?" "+item.unit:""));
+}
+
+function renderActivityAutoSet(list,tab,current){
+  const ranges=tab==="shooting-ranges", stunts=tab==="stunts";
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  };
+  const title="Auto-set values";
+  const open=add(list,"button",title,"secondary activity-auto-open"+(ranges?" range-auto-values":""));
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const section=state.selectedSection, revision=state.revision;
+    const choice=state.selectedTertiary||"", query=state.query||"", filter=state.stuntFilter||"all";
+    const nav=state.domains.find(domain=>domain.id==="activities")?.subnav?.find(item=>item.id===tab);
+    const abort=new AbortController();
+    state.activityAutoSelection??=new Set();
+    const dialog=add(document.body,"dialog","","activity-auto-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    add(dialog,"p",ranges?"Use saved Gold examples. A first finish adds one run. Higher scores, better times and existing access are kept.":
+      stunts?"Fill empty fields using a recorded run for the same stunt. Where par is verified, an under-par result can stage its separate flags.":
+        "Use a recorded example for the same result. Existing best results and pending edits are kept.","muted");
+    const controls=add(dialog,"div","","activity-auto-controls");
+    const select=(label, options)=>{
+      const field=add(add(controls,"label",label+" "),"select");
+      for(const [key,text] of options)add(field,"option",text).value=key;
+      return field;
+    };
+    const scope=select("Scope",[["current","Current activity filters"],["all","Entire activity"],["selected","Pick results"]]);
+    const difficulty=ranges?select("Difficulty",[["","All difficulties"],...["beginner","intermediate","advanced","master"].map(k=>[k,k[0].toUpperCase()+k.slice(1)])]):null;
+    const manual=add(dialog,"section","","activity-auto-selection");
+    const search=add(add(manual,"label","Find results to select "),"input");
+    search.type="search";
+    const choices=add(manual,"div","","activity-auto-choices");
+    const pager=add(manual,"div","","activity-auto-pages");
+    const back=add(pager,"button","Previous","secondary");
+    const position=add(pager,"span","","muted");
+    const next=add(pager,"button","Next","secondary");
+    back.type=next.type="button";
+    const count=add(dialog,"p","","activity-auto-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","","activity-auto-details");
+    add(detail,"summary","Review changes and skips");
+    const lines=add(detail,"ul");
+    const actions=add(dialog,"div","","activity-auto-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{abort.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], all, currentRead, serial=0, loading=true, page=0;
+    const scoped=()=>rows.filter(entry=>!difficulty?.value||entry.row.difficulty===difficulty.value);
+    const id=entry=>tab+"/"+entry.key;
+    const plan=()=>scoped().filter(entry=>scope.value!=="selected"||state.activityAutoSelection.has(id(entry)))
+      .map(entry=>planActivityAuto(entry,tab,state.pending));
+    function preview(){
+      if(loading)return;
+      const result=plan();
+      const ready=result.filter(entry=>entry.values.length);
+      const changes=ready.reduce((n,entry)=>n+entry.values.length,0);
+      count.textContent=changes+(changes===1?" value across ":" values across ")+ready.length+
+        (ready.length===1?" result":" results")+" · "+(result.length-ready.length)+" skipped";
+      stage.disabled=!changes;
+      lines.replaceChildren();
+      if(detail.open)for(const {label,values,reason,skips} of result){
+        const row=add(lines,"li",label+(reason?" — "+reason:""),reason?"muted":"");
+        if(values.length||skips.length){
+          const nested=add(row,"ul");
+          for(const {item,value} of values)add(nested,"li",(item.mode==="range_medal"?"Medal":item.label)+" · "+activityAutoDisplay(item,item.value)+" → "+activityAutoDisplay(item,value));
+          for(const skip of skips)add(nested,"li",skip,"muted");
+        }
+      }
+    }
+    function drawChoices(){
+      choices.replaceChildren();
+      const term=search.value.trim().toLowerCase();
+      const entries=scoped().filter(entry=>entry.label.toLowerCase().includes(term));
+      const size=48;
+      page=Math.max(0,Math.min(page,Math.ceil(entries.length/size)-1));
+      const start=page*size;
+      back.disabled=start===0;
+      next.disabled=start+size>=entries.length;
+      position.textContent=entries.length?(start+1)+"–"+Math.min(start+size,entries.length)+" of "+entries.length:"No matching results";
+      for(const entry of entries.slice(start,start+size)){
+        const label=add(choices,"label","","activity-auto-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=state.activityAutoSelection.has(id(entry));
+        add(label,"span",entry.label);
+        tick.onchange=()=>{
+          if(tick.checked)state.activityAutoSelection.add(id(entry));
+          else state.activityAutoSelection.delete(id(entry));
+          preview();
+        };
+      }
+    }
+    async function read(category, search="", savedFilter="all"){
+      const params=new URLSearchParams({section,domain:"activities",subnav:tab,choice:category,q:search,stuntFilter:savedFilter,limit:500});
+      const payload=await api("/api/fields?"+params,{signal:abort.signal});
+      if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total)throw Error("The activity results could not be read.");
+      return activityAutoEntries(payload.fields,payload.menu||[],tab);
+    }
+    async function load(){
+      const request=++serial;
+      loading=true;
+      stage.disabled=true;
+      manual.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading activity results…";
+      try{
+        let data=current;
+        if(scope.value==="current"&&stunts)data=await (currentRead??=read(choice,query,filter));
+        if(scope.value!=="current")data=await (all??=ranges?
+          Promise.all((nav?.children||[]).map(child=>read(child.id))).then(groups=>groups.flat()):read(""));
+        if(abort.signal.aborted||request!==serial)return;
+        rows=data;
+        loading=false;
+        page=0;
+        if(!manual.hidden)drawChoices();
+        preview();
+      }catch(error){
+        all=currentRead=null;
+        if(!abort.signal.aborted&&request===serial)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    if(difficulty)difficulty.onchange=()=>{page=0;if(!manual.hidden)drawChoices();preview();};
+    detail.ontoggle=preview;
+    search.oninput=()=>{page=0;drawChoices();};
+    back.onclick=()=>{page--;drawChoices();};
+    next.onclick=()=>{page++;drawChoices();};
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const entry of plan())for(const {key,...change} of entry.values)state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".activity-auto-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
 }
 
 function renderRangeCourses(list, courses) {
@@ -7355,7 +7573,6 @@ function renderRangeCourses(list, courses) {
     note.textContent+=" Medal editing paused. A missing or unknown medal prevents checking the shared totals.";
   list.append(note);
   const autoRows=[];
-  const refreshStats=[];
   const table = document.createElement("table");
   table.className = "editor-table range-courses stacked-stats";
   const head = document.createElement("thead");
@@ -7401,11 +7618,11 @@ function renderRangeCourses(list, courses) {
         || row.values.find(v => v.label === "Master trophy");
       if (!medal) continue;
       medal.rangeTarget={key,difficulty:row.difficulty};
-      const {control, stage} = medal.readOnly ? renderRecordControl(medal) : renderTrophy(medal, () => {
+      const {control} = medal.readOnly ? renderRecordControl(medal) : renderTrophy(medal, () => {
         choices.value = option.value;
         showStats();
       });
-      autoRows.push({row,medal,stageMedal:stage,target:medal.rangeTarget});
+      autoRows.push({row,medal,key:row.course,label:row.label+" · "+row.difficulty});
       if(medal.readOnly){
         control.classList.add(medal.hint?"paused-medal":"unknown-medal");
         control.textContent=option.textContent+" · "+medal.value;
@@ -7441,7 +7658,6 @@ function renderRangeCourses(list, courses) {
     choices.value = state.rangeLevels.get(key) || rows[0].difficulty;
     choices.addEventListener("change", ()=>{showStats();refreshApplyLabel();});
     showStats();
-    refreshStats.push(showStats);
     level.append(choices);
     name.className="record-label";
     [medals,level,...stats].forEach((cell,i)=>cell.setAttribute("data-caption",titles.children[i+1].textContent));
@@ -7449,27 +7665,7 @@ function renderRangeCourses(list, courses) {
     body.append(tr);
   }
   table.append(head, body);
-  if(autoRows.some(({row})=>Object.hasOwn(rangeAutoBenchmarks,row.course))){
-    const bar=document.createElement("div");
-    const button=document.createElement("button");
-    button.type="button";
-    button.className="secondary range-auto-values";
-    button.textContent="Auto-set values";
-    const summary=document.createElement("p");
-    summary.className="muted";
-    summary.setAttribute("role","status");
-    summary.textContent="Stage Gold and results for all "+autoRows.length+" difficulties across the courses shown. Unplayed difficulties get one finish. Access stays unchanged.";
-    button.addEventListener("click",()=>{
-      if(state.applying || state.historyBusy || state.fieldRead)return;
-      const staged=stageRangeAutoValues(autoRows);
-      for(const refresh of refreshStats)refresh();
-      refreshApplyButton();
-      summary.textContent=staged?staged+" "+(staged===1?"value":"values")+" staged. Review pending edits before applying.":
-        "No more eligible improvements for the courses shown.";
-    });
-    bar.append(button,summary);
-    list.append(bar);
-  }
+  renderActivityAutoSet(list,"shooting-ranges",autoRows);
   list.append(table);
 }
 
@@ -7480,10 +7676,10 @@ function renderTrophy(item, onChange) {
   control.dataset.mode=item.mode;
   const key = pendingKey(item);
   const pending = state.pending.get(key);
-  control.dataset.expected = pending?.input.dataset.expected ?? JSON.stringify(item.value);
+  control.dataset.expected = pending?.input?.dataset.expected ?? JSON.stringify(item.value);
   const original = JSON.parse(control.dataset.expected);
   let value = pending?.value ?? item.value;
-  const names = ["None", "Passed", "Bronze", "Silver", "Gold"];
+  const names = rangeMedalLabels;
   function draw() {
     control.className = "trophy trophy-" + value;
     control.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1h8v1h4v2q0 5-5 5l-2 2v2h3v2H4v-2h3v-2L5 9Q0 9 0 4V2h4zm0 3H2q0 2 2 3zm8 0v3q2-1 2-3z" fill-rule="evenodd"/></svg>' + item.level[0];
@@ -8089,7 +8285,7 @@ function pendingDetails(c) {
     return {title,change:describe(c.cardBefore)+" → "+describe(value)};
   }
   if (item.mode==="range_medal" && item.courseName && item.level) {
-    const medals=["None","Passed","Bronze","Silver","Gold"];
+    const medals=rangeMedalLabels;
     return {title:item.courseName+" · "+item.level+" medal",change:medals[item.value]+" → "+medals[value]+
       " · Medal and linked totals only. This edit leaves personal bests, wraps and both inventories unchanged."};
   }
@@ -8194,7 +8390,8 @@ function buildChanges(pending){
       const path=(vehicleDiscoveryModes.has(item.mode)||item.mode==="animal_discovery")&&drivePath?drivePath:item.path;
       changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
         expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null,
-        ...(item.bulkCollection?{collectionBulk:true}:{})});
+        ...(item.bulkCollection?{collectionBulk:true}:{}),
+        ...(item.activityAuto&&item.stuntLocation?{stuntAuto:true}:{})});
     }
     return changes;
 }
@@ -8456,7 +8653,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)

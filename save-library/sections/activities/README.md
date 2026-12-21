@@ -91,3 +91,9 @@ A content ID can be 64 bits. Preserve the original value as text. A pool may be 
 - [hoops__LAYUPS.json](../../generated/named/full/hoops__LAYUPS.json)
 - [hoops__SCORED_ENTRY.json](../../generated/named/full/hoops__SCORED_ENTRY.json)
 - [hoops__STREAK.json](../../generated/named/full/hoops__STREAK.json)
+
+## Preview activity scores and times
+
+Open Auto-set in Race Challenges, Shooting Ranges, Stunts or Top Fun Drones. Choose the current filters, the entire activity or individual results. Review proposed values and skips, then stage the changes. Better results and pending edits are preserved. Review rewards separately when applying.
+
+On the early test save the four previews proposed 26 edits across 13 race challenges, 336 across 42 range difficulties, 2,887 across 397 stunts and 126 across 42 drone routes. The completed v1.0.2 fixture required zero changes in all four. Export and reopen verified 42 gold medals. The stunt test included five other trial and drone edits and declined Unlimited Nitrous. Undo restored the original bytes in both tests.

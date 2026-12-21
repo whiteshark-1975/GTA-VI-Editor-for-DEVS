@@ -234,6 +234,8 @@ Give unheld cards to a character or mark records found without clearing world pi
 
 ## Activities
 
+Preview editable scores and times for four activities and track range reward thresholds. [Field notes](save-library/sections/activities/README.md)
+
 ### Sports · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/activities-01.md)
 
 **Overview** — Actual in save, Total

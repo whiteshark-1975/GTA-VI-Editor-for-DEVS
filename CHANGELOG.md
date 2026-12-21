@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Preview activity scores and times](docs/activity-auto.png) · Preview editable scores and times for four activities and track range reward thresholds.
+
 - [Review collection progress in bulk](docs/collection-review.png) · Give unheld cards to a character or mark records found without clearing world pickups.
 
 - [Discover and examine animals in bulk](docs/animal-progress.png) · Review all 255 entries, a filter or a selection. Saved photo badges distinguish seen and unseen animals.

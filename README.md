@@ -44,7 +44,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 | [Animals](GUIDE.md#animals) | [Discover or examine](docs/animal-progress.png) by category, filter, selection or all 255 entries. |
 | [Equipment](GUIDE.md#equipment) | [Review 12 tools](docs/equipment.png), compare character inventories and edit usage independently. |
 | [Collections](GUIDE.md#collections) | [Give unheld cards](docs/collection-review.png) and compare ownership with pickup evidence. Explore street art, murals and underwater discoveries. |
-| [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. Stage editable example results for ranges and stunts. |
+| [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. [Preview results](docs/activity-auto.png) for ranges, race challenges, stunts and drone routes. |
 | [Contacts](GUIDE.md#contacts) | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
 | [Gangs](GUIDE.md#gangs) | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
 | [Robberies](GUIDE.md#robberies) | Inspect businesses by category. Check individual registers, safes and vaults alongside location totals. |
@@ -80,7 +80,7 @@ Use **Apply changes** for the body change separately from clothing edits. **Rest
 
 ## Shooting ranges, stunts and weapons
 
-In **Activities → Shooting Ranges**, choose Rodgers or Griffin. Filter to a course or keep the entire venue visible. **Auto-set values** stages results for every difficulty of the displayed courses. Use **Stats for** to review each tier, then **Apply changes**. Access and rewards are separate. In **Stunts**, Auto-set works one location at a time.
+In **Activities → Shooting Ranges**, choose Rodgers or Griffin. Filter to a course or keep the entire venue visible. **Auto-set values** stages results for every difficulty of the displayed courses. Use **Stats for** to review each tier, then **Apply changes**. Access and rewards are separate. In **Stunts**, choose individual locations or the entire list.
 
 In **Weapons → Variants**, search for **Nightmare KZ-59**. Tick the photo to add a missing discovery. Tick Lucia or Jason to give that character the weapon. Use **Apply changes** once, then export the working copy. A shooting range award alone does not establish ownership. Existing discoveries are read-only.
 

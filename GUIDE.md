@@ -188,6 +188,8 @@ World pickups have separate evidence. A card can be held while a location is sti
 
 ## Activities
 
+Open Auto-set in Race Challenges, Shooting Ranges, Stunts or Top Fun Drones. Choose the current filters, the entire activity or individual results. Review proposed values and skips, then stage the changes. Better results and pending edits are preserved. Review rewards separately when applying.
+
 Select one of 41 courses to see its five counters together. The venue has separate totals. [See the controls](docs/tour.md#edit-a-single-race).
 
 ### Sports

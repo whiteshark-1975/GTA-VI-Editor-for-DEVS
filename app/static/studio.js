@@ -2413,10 +2413,18 @@ globalThis.rangeCheatPanel=(parent,totals)=>{
   panel.setAttribute("aria-label","Shooting range cheats");
   for(const reward of totals.ammo){
     const box=node(panel,"div");
+    box.dataset.medal=reward.medal;
     node(box,"strong",reward.name);
     const label=reward.medal+(reward.medal==="Gold"?"":" or better");
     const count=(totals.unknown?"At least ":"")+reward.count;
     node(box,"small",label+" · "+count+" saved · 25 needed");
+    if(Number.isInteger(reward.count)&&reward.count>=0){
+      const progress=node(box,"progress");
+      progress.max=25;
+      progress.value=Math.min(reward.count,25);
+      progress.setAttribute("aria-label",reward.name+" · "+label);
+      progress.setAttribute("aria-valuetext",count+" saved, 25 needed");
+    }
     node(box,"small","Saved tracker · "+(reward.complete?"Complete":"Incomplete"));
     if(!reward.control){node(box,"small","Menu flag unavailable");continue;}
     const field={...reward.control,rangeCheat:true,recordName:reward.name};
