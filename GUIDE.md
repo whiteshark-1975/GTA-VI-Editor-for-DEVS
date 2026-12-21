@@ -63,7 +63,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 | Workshop area | Controls and limits |
 |---|---|
 | Identity | Review owner, shared assignment, plate positions and validation. **Remove tracker** appears for supported records. A record-number repair is offered only for eligible conflicts. |
-| Condition | Inspect saved fuel, damage and dirt. Repair, clean and refuel where offered. Inspect stored cargo separately. |
+| Condition | Inspect saved fuel, damage and dirt. Repair, clean and refuel where offered. Open Trunk to change cargo. |
+| Trunk | Open **Garage → Edit → Trunk**. Choose a numbered space to jump to its contents. Adjust quantities from 1 to 99, fill an empty space with a stash bag or add an item that fits an existing bag. Empty the bag before removing it. A smaller capacity must still fit every occupied space. Apply trunk edits separately from other changes to the same vehicle. |
 | Performance | Compare installed engine, transmission, induction and boost. Use offered upgrades for this model. |
 | Paint and trim | Inspect paint layers, colour, specular values and finish. Check rims, tint, vinyl or livery and tire lettering where supported. A catalogue label alone cannot confirm compatibility. |
 | Tires and protection | Read tire, tread, sidewall and grip. Experimental tire swaps require a matching build of the same model. Separate resistant glass, armour and run-flat parts differ from cosmetic window tint. A missing separate part does not establish factory protection. |

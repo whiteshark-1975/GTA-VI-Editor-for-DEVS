@@ -1742,3 +1742,25 @@ dialog.studio.garage-maintenance-dialog[open] {display:flex;flex-direction:colum
 .garage-maintenance-dialog label.garage-field {grid-template-columns:minmax(0,1fr)}
 .garage-maintenance-dialog label.garage-field select {width:100%;max-width:100%}
 .garage-bar .garage-discard[hidden] {display:none}
+
+/* Trunk overview and saved contents */
+.cargo-workshop .cargo-overview,.cargo-workshop .cargo-empty {
+  display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+  align-items:center;
+}
+.cargo-meter {display:grid;gap:10px}
+.cargo-strip {display:flex;gap:5px;flex-wrap:wrap}
+.cargo-strip button {border-radius:7px;min-width:32px;padding:6px;border:1px dashed #56728d;background:#112030;color:#c1d6e5}
+.cargo-strip button.filled {background:#143c3f;color:#83f9e3;border:1px solid #44bdb1}
+.cargo-strip button:is(:hover,:focus-visible) {background:#7eead9;color:#0b1521}
+.cargo-workshop .garage-trunk-slot {background:#101d2c;border:1px solid #304557;border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:10px;min-width:0}
+.cargo-workshop .garage-trunk-slot h4 {color:#81e9df;margin:0;font-size:15px}
+.cargo-workshop .cargo-line {display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #253a4e;padding-top:8px}
+.cargo-workshop .cargo-line label.garage-field {display:flex;flex-flow:row wrap;align-items:center;flex:1 1 270px;justify-content:space-between;background:none;border:none;padding:4px;gap:9px;min-width:0}
+.cargo-workshop .cargo-line label.garage-field:has(input[type=checkbox]) {flex:0 1 auto;color:#ffc0ac;justify-content:flex-end}
+.cargo-workshop .cargo-line input[type=text] {width:75px;max-width:100%;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+.cargo-workshop .cargo-line small {font-size:12px}
+.cargo-workshop .garage-field select {max-width:100%;width:100%;min-width:0}
+.cargo-workshop .garage-field {min-width:0;overflow-wrap:anywhere}
+.cargo-workshop .garage-field:focus-within {outline:2px solid #6fe5db;outline-offset:2px}
+.cargo-workshop .cargo-empty>* {min-width:0}

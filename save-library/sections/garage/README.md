@@ -158,3 +158,13 @@ A selection refers to individual vehicle records. Current view respects the cate
 Repair, clean, refuel and tracker removal use the same verified operations as single edits. Repair includes the saved repair cost when supported. A missing condition record provides no fuel value. Never treat it as an empty tank. Only garages with an offered unlock can be added. Discovery does not grant property ownership.
 
 The Preview 10 browser check on v1.0.2 refueled two vehicles and unlocked one location. The smaller three-vehicle test save allowed one refuel and eleven unlocks. Exported records retained vehicle identity, parts, cargo, owner, plate, tracker and space. Undo restored the original bytes. Console behavior remains untested.
+
+## Trunk records and component identifiers
+
+The Trunk tab uses the vehicle inventory row, its trunk and each nested item. The visible space number is the saved slot index plus one. Capacity choices exclude any size that would strand an occupied slot. A model with no supported trunk does not gain a fabricated capacity. An installed trunk and a vehicle eligible for a trunk are distinct. A quantity is a whole number from 1 to 99. Only empty bags or leaf items may be removed. Additions use compatible catalog items starting at one. Use the existing row identity when adjusting a quantity. Keep cargo edits separate from other edits on the same vehicle.
+
+In the 999% v1.0.2 file, 22 trunks are installed. 24 vehicles offer capacity controls. The 118 cargo controls consist of 24 capacities, 60 empty spaces, 17 quantities, 10 removals and 7 bag-content selectors. The three-vehicle test file exposes 15 cargo controls. This measures controls on specific files, not a universal maximum.
+
+The component lookup contains 165,263 names, 57,968 more than the previous build. All ten previously unresolved component IDs across the four reference saves now have names. The model-specific replacement picker still requires an installed match. A known component name alone does not establish a safe replacement. Feature references ending in _feature, _feature1, _feature01 or _ft remain inspectable outside the standard part selectors. Rechecking four saves preserved every prior option, path and value. The cargo lookup also recognizes 56 exact consumable IDs, including 0x0c6e5db4 (Patriot 6-Pack). A display label gives no permission to add a new item type.
+
+Two additional saves have 20 unresolved component occurrences across 16 distinct IDs. Still to identify: de0bb16d, d114c808, b622019b, b8ce8194, e9cb37af, ddce0e56, 14511492, 3864d236, a66d34ef, 9ccd770e, a8864ed1, 197f4ed5, 71fc2204, 701436fd, 9fb1a796, 925ef94d. A match to an engine preset is insufficient to identify the individual part.

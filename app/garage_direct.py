@@ -39,7 +39,10 @@ def families():
     for key, (label,pattern) in FAMILIES.items():
         match = re.compile(pattern).fullmatch
         options = {f"{w:08x}":pretty(m[1])+(" · candidate" if w in CANDIDATES else "")
-                   for w,n in NAMES.items() if (m:=match(n)) and g.J(n)==w}
+                   for w,n in NAMES.items() if (m:=match(n)) and g.J(n)==w
+                   # The expanded catalog also names feature references. They
+                   # remain visible in Saved components and the raw word editor.
+                   and not re.search(r"_(?:feature\d*|ft)$",n)}
         out[key] = (label,dict(sorted(options.items(), key=lambda p:p[1])))
     return out
 
@@ -132,8 +135,8 @@ def describe(car, record, row, children, view, edit, mods):
         slot=spec["slot"]
         if slot in standard:
             continue
-        opts={w:mods["names"].get(w) or PART_NAMES.get(w) or pretty(NAMES.get(int(w,16),""))
-              or catalog_label(car["model"],slot,w) or f"Unnamed option {idx}" for idx,w in enumerate(spec["options"],1)}
+        opts={w:mods["names"].get(w) or PART_NAMES.get(w) or catalog_label(car["model"],slot,w)
+              or pretty(NAMES.get(int(w,16),"")) or f"Unnamed option {idx}" for idx,w in enumerate(spec["options"],1)}
         if slot=="livery":
             opts.update(common())
         indices=[i for i,w in enumerate(words) if w in opts]

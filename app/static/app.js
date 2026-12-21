@@ -8546,7 +8546,7 @@ function planGarageMaintenance(page, cars, action, pending) {
     const spec = page.controls[path];
     const skip = reason => ({name, reason, condition:car.condition});
     const prefix = car.guid + "/";
-    const blockingEdit = /^(move$|replace$|remove$|preset$|renumber$|tireSet$|repairCost$|append|(?:direct|component|resist|word|bytes|column|shop|color)\/)/;
+    const blockingEdit = /^(move$|replace$|remove$|preset$|renumber$|tireSet$|repairCost$|append|(?:trunk|direct|component|resist|word|bytes|column|shop|color)\/)/;
     const conflict = garageDrafts.some(({item, value}) =>
       (item.path.startsWith(prefix) && blockingEdit.test(item.path.slice(prefix.length))) ||
       (car.spot && item.path.endsWith("/move") && value === car.spot));
@@ -8728,6 +8728,20 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       input.value=current;
     }
     const priceHelp=kind==="repairCost"?add(label,"small","muted"):null;
+    const trunkQty=kind==="trunk" && part==="quantity";
+    const trunkHelp=trunkQty?add(label,"small","muted","1–99"):null;
+    function checkTrunkQuantity(){
+      if(!trunkHelp) return "";
+      const error=/^[1-9]\d?$/.test(input.value) ? "" : "Use a whole quantity from 1 to 99.";
+      trunkHelp.textContent=error||"1–99";
+      trunkHelp.className=error?"danger-text":"muted";
+      input.setCustomValidity(error);
+      return error;
+    }
+    if(trunkQty){
+      input.inputMode="numeric";
+      checkTrunkQuantity();
+    }
     function checkPrice(){
       if(!priceHelp)return "";
       const valid=/^(0|[1-9]\d{0,5})$/.test(input.value)&&BigInt(input.value)<=100000n;
@@ -8792,7 +8806,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         }
       }
       showPreset();
-      const error=validatePlate()||checkPrice();
+      const error=validatePlate()||checkPrice()||checkTrunkQuantity();
       if (value === spec.value || (note && !error && platePositions(value)===spec.value)) state.pending.delete(key);
       else {
         const change={item,input,value,error};
@@ -8853,7 +8867,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     add(box,"p","muted","Wyman builds use the stored restoration preset. The Revival Kit Car uses a different inventory item from the historical save. Verify it in-game.");
   }
   function isPart(k) {
-    return /\/(mod\/|upgrade\/|color\/|finish$|police$|protection$|tireSet$|direct\/|component\/|shop\/|resist\/|word\/|column\/|bytes\/|append$)/.test(k);
+    return /\/(mod\/|upgrade\/|color\/|finish$|police$|protection$|tireSet$|direct\/|component\/|shop\/|resist\/|word\/|column\/|bytes\/|append$|trunk\/)/.test(k);
   }
   function studio(cars) {
     const dlg=add(document.body,"dialog","garage studio");
@@ -8913,6 +8927,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         button.onclick=()=>{
           for (const el of body.children) el.hidden=el!==panel;
           for (const el of nav.children) el.setAttribute("aria-pressed",String(el===button));
+          if(dlg.open)button.scrollIntoView({block:"nearest",inline:"nearest"});
           body.scrollTop=0;
         };
         add(panel,"h3","",text);
@@ -9056,6 +9071,58 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       const panel=tab("⌂","Garage & service");
       const finder=add(panel,"section","garage-finder");
       garageActions(panel,c);
+      if (c.trunkFields) tab("▣","Trunk",null,wrap=>{
+        const trunk=c.trunkFields;
+        wrap.classList.add("cargo-workshop");
+        const box=add(wrap,"div","cargo-overview");
+        const meter=add(box,"div","cargo-meter");
+        add(meter,"strong","",trunk.size==null?"Capacity unknown":trunk.slots.length+" of "+trunk.size+" spaces occupied");
+        const strip=add(meter,"div","cargo-strip");
+        strip.setAttribute("role","group");
+        strip.setAttribute("aria-label","Jump to a saved trunk space");
+        const spaces=[];
+        function space(index,heading,target,occupied){
+          if(!Number.isInteger(index)||index<1)return;
+          const button=add(strip,"button",occupied?"filled":"secondary",String(index));
+          button.type="button";
+          button.title=heading;
+          button.setAttribute("aria-label",heading);
+          button.onclick=()=>{
+            target.querySelector("input,select")?.focus({preventScroll:true});
+            target.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+          };
+          spaces.push([index,button]);
+        }
+        if(trunk.sizePath) field(box,trunk.sizePath);
+        add(wrap,"p","muted","Apply cargo edits separately from other work on this vehicle. New items start at 1. Apply before adjusting their quantity.");
+        if(!trunk.slots.length) add(wrap,"p","muted","No saved cargo.");
+        function item(parent,row){
+          const line=add(parent,"div","cargo-line");
+          if(row.qtyPath) field(line,row.qtyPath);
+          else add(line,"span","muted",row.label+" · "+(row.quantity??"Unknown quantity")+" saved");
+          if(row.removePath) field(line,row.removePath);
+        }
+        for(const row of trunk.slots){
+          const group=add(wrap,"section","garage-trunk-slot");
+          add(group,"h4","",row.label);
+          space(row.position,row.label,group,true);
+          item(group,row);
+          for(const child of row.contents) item(group,child);
+          if(row.contents.length) add(group,"small","muted","Empty this bag before removing it.");
+          if(row.addPath) field(group,row.addPath);
+        }
+        const empty=Object.values(trunk.add);
+        if(empty.length){
+          add(wrap,"h4","","Empty spaces");
+          const controls=add(wrap,"div","cargo-empty");
+          for(const [number,path] of Object.entries(trunk.add)){
+            const cell=add(controls,"div");
+            field(cell,path);
+            space(Number(number),"Space "+number+" · Empty",cell,false);
+          }
+        }
+        strip.replaceChildren(...spaces.sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]));
+      });
       if (c.audit) tab("≡","Saved components",null,wrap=>{
         const {components,children,inventory,slots}=c.audit;
         const unknown=components.filter(x=>!x.name).length;
@@ -9357,6 +9424,8 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       if(service){
         nav.prepend(service);
         service.after(changeTab);
+        const cargo=pages.find(b=>b.lastElementChild?.textContent==="Trunk");
+        if(cargo)changeTab.after(cargo);
         service.click();
       }else pages[0]?.click();
       const advanced=pages.find(b=>b.textContent.includes("Saved components")||b.textContent.includes("Developer fields"));

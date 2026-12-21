@@ -43,3 +43,9 @@ Select one of 41 courses to see its five counters together. The venue has separa
 Select vehicles in **Garage** or narrow the list by owner. Open **Bulk maintenance** to repair, clean, refuel or remove supported trackers. Check the vehicles and skipped rows, then choose **Add to changes**. Under **Locked locations**, use **Unlock all garages** to review eligible locations. Both actions wait for **Apply changes**.
 
 ![Fleet preview with current and proposed fuel](fleet.png)
+
+## Organize your trunk
+
+Open **Garage → Edit → Trunk**. Choose a numbered space to jump to its contents. Adjust quantities from 1 to 99, fill an empty space with a stash bag or add an item that fits an existing bag. Empty the bag before removing it. A smaller capacity must still fit every occupied space. Apply trunk edits separately from other changes to the same vehicle.
+
+![Trunk controls and numbered spaces](trunk.png)

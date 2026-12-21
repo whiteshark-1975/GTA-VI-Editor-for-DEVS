@@ -8,6 +8,8 @@ Read a decrypted GTA VI story save, explore its progress on the offline map and 
 
 ## Try Preview 10 locally
 
+[Open the trunk workshop](docs/trunk.png) to inspect numbered spaces and edit what is inside each bag. [Review fleet maintenance](docs/fleet.png) to change a selection or the whole garage. Both show edits before you commit them to your working copy.
+
 [Open the illustrated tour](docs/tour.md) · [Check the exact data and engine revisions](compatibility.json)
 
 Want to change a finish without rebuilding the whole gun? Match compatible parts in **Gun setup**, then fine-tune each one. Looking for a specific race? **Individual races** brings all five course counters together. For a garage swap, compare the fitted part with the proposed replacement before you apply.

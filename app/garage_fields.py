@@ -10,6 +10,7 @@ import garage_records
 import garage_dubsta
 import garage_audit
 import garage_direct
+import garage_trunks
 from garage_part_names import PART_NAMES, catalog_label, PART_IDENTIFIERS
 import vehicleshare
 import wyman_cars
@@ -135,7 +136,7 @@ def snapshot(data):
         if trunk:
             for slot in trunk["slots"]:
                 for item in [slot, *slot.get("contents", [])]:
-                    cargo.append(f"{item['qty']} × {readable(item.get('label'), 'Unknown item')}")
+                    cargo.append(f"{item['qty']} × {garage_trunks.label_for(item)}")
         car = dict(guid=guid, key=v['key'], name=name, variant=special or v["policeVariantLabel"] or v["appName"], photo=photo,
                    wyman=(v["model"], presets.get(guid)) in wyman,
                    clash=guid in clashes, linked=identity["linked"], unique=identity["unique"],
@@ -214,8 +215,9 @@ def snapshot(data):
                     choices.update(special_vinyls)
                 for i, part in enumerate(spec["options"], 1):
                     label = (info["mods"]["names"].get(part) or PART_NAMES.get(part)
+                             or catalog_label(v["model"],key,part)
                              or vehicle_parts.pretty(vehicle_parts.NAMES.get(int(part,16),"")))
-                    choices[part] = label or catalog_label(v["model"],key,part) or ("Stock" if part in spec["stock"] else f"Unnamed option {i}")
+                    choices[part] = label or ("Stock" if part in spec["stock"] else f"Unnamed option {i}")
                 if key == "livery":
                     car["modelVinyls"] = list(choices)
                     for part, label in sorted(vehicle_parts.common().items(), key=lambda pair: pair[1]):
@@ -230,6 +232,7 @@ def snapshot(data):
                 if choices.keys() - {current}:
                     edit("mod/"+key, {"livery":"Vinyl / livery","tyres_sidewall_sticker":"Tire lettering"}.get(key,spec["label"]), current, choices)
         garage_direct.describe(car,identity,inventory[guid],children.get(guid,[]),view,edit,info["mods"])
+        garage_trunks.describe(car,v,view,edit)
         # Annotate existing choices only. Never infer which variants accept a new part.
         for path in car["edits"]:
             if "/mod/" not in path and "/component/" not in path:
@@ -237,8 +240,8 @@ def snapshot(data):
             spec = result["controls"][path]
             slot = path.split("/")[2]
             named = {word: bool(garage.gmods.ITEM.get(int(word,16)))
-                     for word, text in spec["options"].items()
-                     if text.endswith(" · catalog") and word in PART_IDENTIFIERS
+                     for word in spec["options"]
+                     if word in PART_IDENTIFIERS
                      and catalog_label(car["model"], slot, word)}
             if named:
                 spec["catalogItems"] = named
@@ -335,8 +338,14 @@ def update(editor, section, path, value, expected, error):
             grouped[guid][action] = target
     touched = set()
     direct = {}
+    trunks = {}
     for guid, edits in grouped.items():
         c = cars[guid]
+        if any(k.startswith("trunk/") for k in edits):
+            if not all(k.startswith("trunk/") for k in edits):
+                raise error("bad_value","Apply trunk changes separately from other changes to this vehicle.")
+            trunks[guid]=edits
+            continue
         if any(k.startswith(garage_direct.DIRECT) for k in edits):
             if not all(k.startswith(garage_direct.DIRECT) for k in edits):
                 raise error("bad_value","Apply direct components and developer fields separately from workshop changes on this vehicle.")
@@ -438,6 +447,8 @@ def update(editor, section, path, value, expected, error):
         built, _ = garage.apply(built, dict(experimental=True, owners=owners))
     if direct:
         built = garage_direct.write(built,direct,error)
+    if trunks:
+        built = garage_trunks.write(built,trunks,error)
     if built == data:
         raise error("bad_value", "No garage change was written. Check the selection.")
     checked = garage.read(built)
