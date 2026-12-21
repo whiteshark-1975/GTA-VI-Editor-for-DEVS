@@ -355,3 +355,9 @@ Choose **Story Recap → Story state & events → Heist preparation** to see bot
 ![Bank and airport status on the Company Cars save](heist-boards.png)
 
 ![Mobile heist evidence](heist-mobile.png)
+
+## Recognize the original release
+
+The **999% Story Save v1.0.2** label appears only when the original file exactly matches the published release. The browser tab shows the version too. Edits to the working copy keep the source label. Opening an edited export as a new save gives it its own Source ID without the release label.
+
+![Source label and fingerprint](source-release.png)

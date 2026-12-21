@@ -153,6 +153,17 @@ async function refreshStatus() {
   state.downloadName=editor.downloadName || editor.sourceName;
   const identity=editor.sourceIdentity;
   const fingerprint=identity?.sha256?.slice(0,12).toUpperCase();
+  const release=identity?.sha256?.toLowerCase()==="584e2a1c8c21d12ec6cbe801bb375ee0ef32b67d219dac0f46bd8c2b9bbb0a6b"?
+    "999% Story Save v1.0.2":"";
+  let badge=$("#sourceRelease");
+  if(!badge){
+    badge=document.createElement("span");
+    badge.id="sourceRelease";
+    $("#sourceName").before(badge);
+  }
+  badge.hidden=!release;
+  badge.textContent=release?"Source · "+release:"";
+  badge.title="Identifies the original file. Working edits do not change this label.";
   const context=[identity?.chapter?"Chapter "+identity.chapter:
     identity?.completedChapter?"Chapter "+identity.completedChapter+" completed":null, identity?.lastMission].filter(Boolean).join(" · ");
   $("#sourceName").textContent=editor.sourceName;
@@ -164,7 +175,7 @@ async function refreshStatus() {
   $("#workingRevision").textContent="Working revision "+editor.revision.slice(0,12).toUpperCase();
   $("#workingRevision").title=editor.revision;
   $("#workingRevision").hidden=false;
-  document.title=[editor.sourceName,fingerprint,"Whiteshark GTA VI"].filter(Boolean).join(" · ");
+  document.title=[release,editor.sourceName,fingerprint,"Whiteshark GTA VI"].filter(Boolean).join(" · ");
   const backup=$("#backupPath");
   if(backup){
     backup.hidden=!editor.backup;

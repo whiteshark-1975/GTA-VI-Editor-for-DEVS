@@ -10,6 +10,8 @@
 
 ## Workspace
 
+The **999% Story Save v1.0.2** label appears only when the original file exactly matches the published release. The browser tab shows the version too. Edits to the working copy keep the source label. Opening an edited export as a new save gives it its own Source ID without the release label.
+
 Check the filename and 12-character Source ID before editing. The ID comes from the original file and stays the same through Apply and Undo. File details shows the separate working revision. The header includes chapter and last mission when available. Use Find anything (Ctrl K) to jump across sections. On a phone, More tools opens the rest of the toolbar.
 
 1. **Read my save** opens a decrypted story file in a separate workspace. Keep a backup of the complete console session. This editor handles the loose file. Console transfer is a separate step.

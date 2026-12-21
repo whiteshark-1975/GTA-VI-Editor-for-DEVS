@@ -2652,3 +2652,4 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .heist-boards dl>div{display:flex;gap:12px;justify-content:space-between;padding:7px 0;border-top:1px solid #23364a}
 .heist-boards dd{text-align:right;margin:0;font-weight:600}
 .heist-boards dt{color:#bed0e5}
+#sourceRelease{background:#123a38;color:#a6f6dd;border:1px solid #347a70;border-radius:6px;padding:3px 7px;font:650 12px/1.35 system-ui}
