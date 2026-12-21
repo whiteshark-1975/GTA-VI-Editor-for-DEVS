@@ -6945,7 +6945,9 @@ function planVehicleBulk(rows, operation, pending) {
     }
     planned.add(key);
     const drivePath=markDriven && !driven ? row.discoverDriven.path : undefined;
-    const description=drivePath ? "Discover and mark driven" : markDriven ? "Mark driven" : "Discover";
+    const description=row.discoveryRefill
+      ? (drivePath?"Restore entry and mark driven":"Restore missing entry")+" · totals stay unchanged"
+      : drivePath ? "Discover and mark driven" : markDriven ? "Mark driven" : "Discover";
     return {...result,key,change:{item:{...item,recordName:row.label},value:true,
       expected:item.expected,drivePath,description}};
   });
@@ -7640,6 +7642,12 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     const identity = document.createElement("div");
     identity.className = "item-identity";
     const tile = field.photo ? photoTile(identity, field) : weaponIllustration(identity,field);
+    if(field.discoveryRefill){
+      const notice=document.createElement("small");
+      notice.className="variant-note";
+      notice.textContent="Restore missing entry · totals stay unchanged";
+      caption.append(notice);
+    }
     const main = primary && field.values.find(v => v.label === primary);
     if (main) {
       const bound = renderRecordControl(main, field.label);

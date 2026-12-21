@@ -84,6 +84,8 @@ A race reward suggestion requires all 13 known result rows, the group’s full g
 
 ## Vehicles
 
+If Sedans shows 29 but a verified entry is missing, choose Discover or Driven on that row to restore it. The preview identifies repairs that leave totals unchanged. [Field notes](save-library/sections/vehicles/README.md)
+
 [Bulk progress preview](docs/vehicle-progress.png) · Discovery, Driven, kit collection and vinyl unlocks each have a separate action. [Coverage and counter rules](save-library/sections/vehicles/README.md)
 
 ### Cars · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/vehicles-01.md)

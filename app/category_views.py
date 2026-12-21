@@ -450,6 +450,22 @@ def can_discover(key, model):
             and vehicles.key_of(model) == key)
 
 
+SEDAN_COUNTER = 0xb34a29b2
+SEDAN_KEYS = {vehicles.key_of(model) for model, (_, qualifier) in vehicles.PAGE_OF.items()
+              if qualifier == SEDAN_COUNTER}
+
+
+def sedan_refill_room(current, records):
+    """At the exact Sedan cap, allow only holes in its complete model list."""
+    cap = vehicles.CAPS[SEDAN_COUNTER]
+    if type(current) is not int or current != cap or len(SEDAN_KEYS) != cap:
+        return 0
+    sedans = [(key, flag) for key, flag in records if key in SEDAN_KEYS]
+    if len(dict(sedans)) != len(sedans) or any(flag not in (1, 3) for _, flag in sedans):
+        return 0
+    return cap - len(sedans)
+
+
 def base_vehicle_page(key, model):
     """Only compendium models belong to the six Service and nine Cars groups."""
     if key == vehicles.TAXI_KEY or model in vehicles.TRANSPORT_MODELS:
@@ -467,12 +483,17 @@ def vehicle_rows(editor, tab, choice):
     result = []
     counters = None
     transport_valid = False
+    sedan_room = 0
     if tab != "standouts":
         try:
             counters = featurelib.Stats(editor._save.text(featurelib.STATS))
             if tab == "service":
                 _, transport_valid = vehicles.transport_status(vehicle_memory_lists(editor._save)[compendium.T_VEHICLES],
                     counters.value(vehicles.STUDIED, vehicles.TRANSPORT_COUNTER))
+            if tab == "cars":
+                current = counters.value(vehicles.STUDIED, SEDAN_COUNTER)
+                if current == vehicles.CAPS[SEDAN_COUNTER]:
+                    sedan_room = sedan_refill_room(current, vehicle_memory_lists(editor._save)[compendium.T_VEHICLES])
         except (featurelib.FeatureError, featurelib.money.SaveError, KeyError, TypeError, ValueError):
             pass
 
@@ -505,8 +526,11 @@ def vehicle_rows(editor, tab, choice):
             elif qualifier in vehicles.CAPS:
                 cap = vehicles.CAPS[qualifier]
                 limit = "Off-road legacy page limit · 7 discoveries" if group == "Off-Road Vehicles" else f"{group} page limit · {cap} discoveries"
-                record["discoveryLimit"] = {"group":group,"room":max(0, cap-old),"reason":limit}
-                if old >= cap:
+                refill = sedan_room if qualifier == SEDAN_COUNTER else 0
+                record["discoveryLimit"] = {"group":group,"room":refill or max(0, cap-old),"reason":limit}
+                if refill:
+                    record["discoveryRefill"] = True
+                elif old >= cap:
                     reason = limit
             if reason:
                 record["discoveryBlock"] = reason

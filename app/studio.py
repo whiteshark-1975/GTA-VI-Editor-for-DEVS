@@ -73,6 +73,7 @@ def discover_models(stage, entries):
     models = category_views.base_catalog()[0]
     requested = {}
     pages = Counter()
+    increments = Counter()
     for change in entries:
         target = category_views.vehicle_discovery_target(change.get("path"))
         if (change.get("section") != "dbf71c51" or not target
@@ -106,8 +107,18 @@ def discover_models(stage, entries):
                 continue
             if name == "Transport Vehicles" and not page["consistent"]:
                 raise EditorError("not_editable", "Transport counter disagrees with saved discoveries.")
-            if "cap" in page and (type(current) is not int or current + pages[name] > page["cap"]):
-                raise EditorError("not_editable", f"{name} page limit is {page['cap']} discoveries.")
+            if type(current) is not int:
+                raise EditorError("not_editable", "Linked discovery counters could not be verified.")
+            qualifier = int(page["counter"], 16)
+            cap = vehicles.CAPS.get(qualifier)
+            increments[name] = pages[name]
+            if cap is not None and current + pages[name] > cap:
+                refill = (category_views.sedan_refill_room(current, prior[kind])
+                          if qualifier == category_views.SEDAN_COUNTER else 0)
+                if pages[name] > refill:
+                    raise EditorError("not_editable", f"{name} page limit is {cap} discoveries.")
+                increments[name] = 0
+        total = sum(increments.values())
         built, _ = vehicles.apply(original, {"count": len(requested), "flag": common_flag,
                                              "models": [model for model, _ in requested.values()]})
         saved = featurelib.Save(built)
@@ -118,6 +129,11 @@ def discover_models(stage, entries):
                 raise EditorError("write_failed", "The selected driven flags did not verify.")
             saved.set_text(compendium.SEC, text)
             built = saved.build()
+        if total == 0:
+            # Refilling a full page leaves stats, trackers, and linked percentages byte-identical.
+            unchanged = featurelib.Save(original)
+            unchanged.set_text(compendium.SEC, saved.text(compendium.SEC))
+            built = unchanged.build()
         after = vehicles.read(built)
         observed = category_views.vehicle_memory_lists(featurelib.Save(built))
     except (featurelib.money.SaveError, KeyError, TypeError, ValueError, IndexError) as exc:
@@ -127,9 +143,9 @@ def discover_models(stage, entries):
         return {row["category"]: row["value"] for row in report["pages"] + report["extraPages"]}
 
     a, b = counters(before), counters(after)
-    if (any(type(a.get(page)) is not int or b.get(page) != a[page] + count for page, count in pages.items())
-            or after["checklist"]["value"] != before["checklist"]["value"] + len(requested)
-            or after["studiedVehicles"] != before["studiedVehicles"] + len(requested)):
+    if (any(type(a.get(page)) is not int or b.get(page) != a[page] + count for page, count in increments.items())
+            or after["checklist"]["value"] != before["checklist"]["value"] + total
+            or after["studiedVehicles"] != before["studiedVehicles"] + total):
         raise EditorError("write_failed", "Discovery counters disagree or are already capped. No changes applied.")
     ordered = [vehicles.key_of(model) for model in vehicles.ORDER if vehicles.key_of(model) in requested]
     expected = {**prior, kind: prior[kind] + [(key, requested[key][1]) for key in ordered]}
@@ -142,7 +158,9 @@ def discover_models(stage, entries):
     else:
         path, label = "/discover", "Discovered vehicles"
     stage._commit(built, "dbf71c51", path, label, a, b)
-    effects = [f"{page} · {a[page]} → {b[page]}" for page in pages]
+    effects = [f"{page} · {a[page]} → {b[page]}" if increments[page]
+               else f"{page} · Restored {count} missing {'record' if count == 1 else 'records'}"
+               for page, count in pages.items()]
     if driven:
         effects.append(f"Marked driven · {len(driven)} newly discovered {'vehicle' if len(driven) == 1 else 'vehicles'}")
     return effects

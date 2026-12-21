@@ -247,3 +247,9 @@ Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progre
 ![Skipped grants by character](weapon-skip-list.png)
 
 ![Pipe Wrench discovery](weapon-wrench.png)
+
+## Restore missing Sedan records at full count
+
+If Sedans shows 29 but a verified entry is missing, choose Discover or Driven on that row to restore it. The preview identifies repairs that leave totals unchanged.
+
+![Obey Animus entry restoration](sedan-refill.png)

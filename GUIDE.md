@@ -107,6 +107,8 @@ Give or remove individual styles. Back to results returns to the list you were b
 
 ## Vehicles
 
+If Sedans shows 29 but a verified entry is missing, choose Discover or Driven on that row to restore it. The preview identifies repairs that leave totals unchanged.
+
 Open **Bulk vehicle progress** to discover vehicles or mark them driven. Choose the current category and filters, all six lists, or a hand-picked set. Review skipped entries and add your choices to the global **Apply changes** list. Marking an undiscovered vehicle driven records discovery too. A base discovery updates linked counters. Standout discovery adds only the compendium entry.
 
 In **Standouts**, choose **Mark kits collected** to edit the separate kit flags. Use **Unlock vinyls** for compatible saved flags, then check the shop in game. To see the vehicles you actually own, open **Garage**.
