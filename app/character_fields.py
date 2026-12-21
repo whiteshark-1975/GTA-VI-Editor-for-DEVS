@@ -234,6 +234,59 @@ def _write_training_meters(data, targets, before, error):
     except WALLET_READ_ERRORS:
         raise error("write_failed", "The saved training meter edit did not verify.") from None
 
+def _vest_amount_records(data, profile):
+    """Resolve the single saved torso armour amount for verified worn or stored vests."""
+    save = fl.Save(data)
+    if sum(entry[0]==player.LOOKS for entry in save.ents)!=1:
+        return {}
+    text = save.text(player.LOOKS)
+    try:
+        outfits = player._outfits(text)
+    except WALLET_READ_ERRORS:
+        return {}
+    output = {}
+    for character in profile["characters"]:
+        who, state = character["key"], character["vest"]["state"]
+        outfit = outfits.get(who)
+        if state not in ("worn","stored") or not outfit or len(outfit["parts"])!=player.N_PARTS:
+            continue
+        parts = [tuple(text[slice(*entry[key])].decode("ascii") for key in
+                       (player.K_ARMOUR,player.K_MAX,player.K_PART_FLAG)) for entry in outfit["parts"]]
+        # The verified layout saves vest capacity on the torso only. Never
+        # distribute a total over multiple independently saved armour parts.
+        if any(flag!="false" or (i!=player.VEST_PART and (float(amount)!=0 or float(capacity)!=0))
+               for i,(amount,capacity,flag) in enumerate(parts)):
+            continue
+        amount,capacity,_ = parts[player.VEST_PART]
+        value,limit = float(amount),float(capacity)
+        if not 0 <= value <= limit <= player.VEST_ARMOUR or limit == 0:
+            continue
+        output[who] = dict(value=value,limit=limit,
+                           expected=[state,text[slice(*outfit["cached"])].decode("ascii"),[list(row) for row in parts]],
+                           span=outfit["parts"][player.VEST_PART][player.K_ARMOUR])
+    return output
+
+
+def _write_vest_amounts(data, targets, before, error):
+    save = fl.Save(data)
+    observed = _vest_amount_records(data,player.read(data))
+    picks = []
+    for who,value in targets.items():
+        record = observed.get(who)
+        name = f"/character/{who}/vestArmour"
+        if not record or record["expected"] != before[name]["expected"] or not 0 <= value <= record["limit"]:
+            raise error("stale_field","The stored vest armour changed. Reload Character before editing.")
+        picks.append((record["span"],world.je.fmt_float(value)))
+    text = save.text(player.LOOKS)
+    for (start,end), token in sorted(picks,reverse=True):
+        text=fl.splice(text,start,end,token)
+    save.set_text(player.LOOKS,text)
+    built=save.build()
+    if fl.Save(built).secs != save.secs:
+        raise error("write_failed","The stored vest armour did not survive the save rebuild.")
+    return built
+
+
 def rows(data, *, include_wallet=True):
     profile = player.read(data)
     training = levels.read(data)
@@ -254,7 +307,7 @@ def rows(data, *, include_wallet=True):
             result[-1]["values"].append(dict(label=label, type="string", readOnly=True, unavailableKey=key,
                 value="Unavailable" if value is None else str(value), hint=note))
             return
-        result[-1]["values"].append(dict(label=label, type="number" if key in ("profile", "health") else "integer",
+        result[-1]["values"].append(dict(label=label, type="number" if key in ("profile", "health", "vestArmour") else "integer",
             value=value, minimum=low, maximum=high, expected=value if snapshot is None else snapshot,
             mode="character", section=SECTION, path=f"/character/{who}/{key}", hint=note))
 
@@ -264,7 +317,11 @@ def rows(data, *, include_wallet=True):
     cell("shared", "love", rel.get("value"), rel.get("lowerCap"), None if rel.get("problem") else rel.get("cap"),
          [rel.get(k) for k in ("value", "lowerCap", "cap", "locked", "disabled")])
     current = world.read(data)
-    row("Health", "Current health", "Active character · Above 100 is boosted health")
+    try:
+        active = guns._active_character(data).title()
+    except fl.FeatureError:
+        active = "Active character unknown"
+    row("Health", "Current health", active+" · Above 100 is boosted health")
     cell("shared", "health", current["health"], 1, int(current["healthMax"]))
     row("Armour", "Current armour", "Combined across both characters")
     cell("shared", "armour", 0, 0, 1, [current["armour"], current["armourMax"]])
@@ -333,6 +390,14 @@ def rows(data, *, include_wallet=True):
         vest = people[who]["vest"]
         cell(who, "vest", 0, 0, 3, vest)
         result[-1]["values"][-1]["vest"] = vest
+    amounts = _vest_amount_records(data,profile)
+    row("Stored vest armour", "Armour", "Saved amount for each vest. Changing it leaves the outfit and vest capacity unchanged.")
+    for who in PEOPLE:
+        amount=amounts.get(who)
+        vest=people[who]["vest"]
+        cell(who,"vestArmour",vest.get("armour"),0,amount["limit"] if amount else None,
+             amount["expected"] if amount else None,
+             "" if amount else "No verified stored or worn vest armour record to edit.")
     if not include_wallet:
         return result
     row("Cash on hand", "Wallet", "Personal cash and linked totals")
@@ -930,6 +995,7 @@ def update(editor, section, path, value, expected, error):
     counters = {}
     meters = {}
     history = {}
+    vest_amounts = {}
     for name, raw in value.items():
         cell = before[name]
         if expected[name] != cell["expected"]:
@@ -979,6 +1045,9 @@ def update(editor, section, path, value, expected, error):
             if n != 1 or cell["amount"] >= cell["limit"]:
                 raise error("bad_value", "No armour to fill")
             world_changes["armour"] = "full"
+        elif key == "vestArmour":
+            vest_amounts[who] = n
+            targets[name] = float(world.je.fmt_float(n))
         elif key == "vest":
             vest = cell["vest"]
             if not {1:vest["canWear"], 2:vest["canRemove"], 3:vest["state"] == "can_add"}.get(n):
@@ -1000,6 +1069,8 @@ def update(editor, section, path, value, expected, error):
             raise error("bad_value", "Apply body repair separately from strength and weight")
     if "armour" in world_changes and any(person.get(w, {}).get("removeVest") for w in PEOPLE):
         raise error("bad_value", "Choose either armour refill or vest removal")
+    if vest_amounts and ("armour" in world_changes or any(f"/character/{who}/vest" in value for who in vest_amounts)):
+        raise error("bad_value","Apply an individual vest armour edit separately from filling both vests or changing that vest.")
     built = data
     cash_changes = []
     for path, target in targets.items():
@@ -1044,6 +1115,8 @@ def update(editor, section, path, value, expected, error):
         built = set_attributes(built, attrs)
     if world_changes:
         built, _ = world.apply(built, world_changes)
+    if vest_amounts:
+        built = _write_vest_amounts(built,vest_amounts,before,error)
     after = fields(built)
     for name, target in targets.items():
         cell = after.get(name, {})

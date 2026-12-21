@@ -44,6 +44,10 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ## Character
 
+In **Vitals**, check who is active before changing current health. A stored vest can hold 150 armour while the character wears something else. Edit either stored amount independently. Wearing the vest is a separate outfit change.
+
+In **Skills**, choose **Auto Set skills**, select one or both characters and pick a target from 1 to 99. Review each increase before adding it to your changes. Higher scores and pending edits stay intact.
+
 Select Lucia or Jason before changing personal values. Review the shared relationship score, **Max Love**, active health and combined armour separately. The current health reading can exceed the health bar capacity.
 
 - Edit health, stamina, melee stamina and focus capacities independently. Special meter is the current charge.

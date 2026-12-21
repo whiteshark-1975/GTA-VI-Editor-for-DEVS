@@ -1879,3 +1879,63 @@ body[data-area=equipment] .field-panel .field-heading {
   #fieldList .equipment-items .equipment-count .record-control {justify-content:flex-start}
   #fieldList .equipment-items .equipment-count input {max-width:100%}
 }
+
+/* Character comparison. Repeat owner names where narrow screens lose column headers. */
+body[data-area=character] .field-panel .field-heading {--focus:29%}
+#fieldList .crew-tabs {position:sticky;top:0;z-index:5;padding:4px 0 8px;background:#0a1019;margin:0}
+#fieldList .crew-tabs button {font-size:13px;min-height:36px}
+#fieldList .crew-table thead th {top:48px}
+#fieldList .crew :is(input,select,button,summary) {scroll-margin-top:155px}
+#fieldList .crew-table :is(td,th):focus-within {background-color:color-mix(in srgb,var(--tone) 7%,#0d1622)}
+#fieldList .crew-table td:focus-within:not([data-changed=true]) {box-shadow:inset 3px 0 var(--tone)}
+#fieldList .crew-table .crew-line input[type=range]::-webkit-slider-thumb {width:15px;height:15px;background:#0b1522;box-shadow:0 0 0 2px #0e1b29;border-radius:50%}
+#fieldList .crew-table .crew-line input[type=range]::-moz-range-thumb {width:12px;height:12px;background:#0b1522;border:2px solid var(--tone);border-radius:50%}
+#fieldList .crew-table tbody th {font-size:14px}
+#fieldList .crew input:not([type=range]) {border-radius:7px;min-height:36px}
+#fieldList .crew .wallet-box {border:1px solid #2d4359;border-top:2px solid var(--tone);border-radius:12px;gap:8px}
+#fieldList .wallet-box:is(.lucia,.jason)>strong:first-child {display:flex;align-items:center;gap:10px;font-size:15px;color:var(--tone)}
+#fieldList .wallet-box:is(.lucia,.jason)>strong:first-child::before {content:"";width:44px;height:44px;background:var(--portrait) center 25%/cover;border-radius:12px;border:1px solid var(--tone)}
+.crew .wallet-box.lucia {--portrait:url('/photos/lucia-caminos.avif')}
+.crew .wallet-box.jason {--portrait:url('/photos/jason-duval.avif')}
+#fieldList .wallet-box .wallet-amount {font-size:18px;color:var(--tone)}
+#fieldList .wallet-box .wallet-amount input {font-size:18px;text-align:right;padding-inline:12px}
+#fieldList .wallet-box .wallet-summary {padding-top:8px;border-top:1px solid #293d51}
+@container records (max-width:980px) {
+  #fieldList .crew-tabs {position:static}
+  #fieldList .crew-table thead th {top:0}
+}
+@container records (max-width:720px) {
+  #fieldList .crew-table tbody tr:not(.crew-group) td:is(.lucia,.jason)::before {font-weight:700;color:var(--tone);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  #fieldList .crew-table tbody tr:not(.crew-group) td.lucia::before {content:"Lucia"}
+  #fieldList .crew-table tbody tr:not(.crew-group) td.jason::before {content:"Jason"}
+  #fieldList .crew :is(input,select,button,summary) {scroll-margin-top:60px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #fieldList .crew button {transition:border-color .15s,background-color .15s,color .15s}
+}
+.crew-skill-tools {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+#fieldList .crew-skill-tools button {border-color:#34796e;background:#113535;color:#84efdf;font-size:13px;padding:8px 14px}
+dialog.crew-skill-dialog {width:min(670px,94vw);margin:auto;box-sizing:border-box;max-height:92dvh;overflow:auto;background:#0e1928;color:#eff6ff;border:1px solid #36536b;border-radius:16px;box-shadow:0 24px 70px #0009;padding:clamp(14px,2vw,24px)}
+.crew-skill-dialog::backdrop {background:#030b16c4}
+.crew-skill-dialog[open] {display:grid;gap:14px}
+.crew-skill-dialog :is(h2,p,ul) {margin:0}
+.crew-skill-dialog h2 {font-size:21px}
+.crew-skill-dialog .muted {font-size:13px;color:#b1c6dc}
+.crew-skill-settings {display:grid;grid-template-columns:1.6fr 1fr auto auto;gap:8px;align-items:end}
+.crew-skill-settings label {font-size:13px;color:#bcd3e8;min-width:0}
+.crew-skill-settings :is(input,select) {display:block;width:100%;margin-top:5px;height:38px;border:1px solid #374d63;border-radius:8px;padding:6px 9px;background:#08121f;color:#f1f8ff}
+.crew-skill-dialog :is(.crew-skill-settings button,.crew-skill-actions button:first-child) {background:#1b3045;color:#ceebff;border:1px solid #35536b;font-size:13px;min-height:38px}
+.crew-skill-dialog button:enabled:hover {filter:brightness(1.2)}
+.crew-skill-preview {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;padding:0;list-style:none;overflow:auto;max-height:42dvh}
+.crew-skill-preview li {background:#142538;padding:9px 10px;border-radius:6px;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+.crew-skill-count {background:#102e35;color:#9cf4e6;padding:12px;border-radius:8px;font-size:14px;font-weight:600}
+.crew-skill-actions {display:flex;justify-content:flex-end;gap:8px}
+@media (max-width:620px){
+  .crew-skill-settings {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .crew-skill-preview {grid-template-columns:1fr;max-height:35dvh}
+}
+@media(min-width:621px) {
+  .crew-skill-preview:has(>li:nth-child(14)) {grid-template-rows:repeat(7,auto);grid-auto-flow:column}
+  .crew-skill-preview:has(>li:nth-child(14)) li:nth-child(-n+7) {border-left:2px solid #ffae7e}
+  .crew-skill-preview:has(>li:nth-child(14)) li:nth-child(n+8) {border-left:2px solid #59dbc9}
+}

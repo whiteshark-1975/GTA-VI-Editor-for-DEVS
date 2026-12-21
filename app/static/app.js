@@ -10355,6 +10355,19 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   if (!body.querySelector(".garage-location,.garage-car")) add(body,"p","muted",query?"No matches in this view.":"No records in this view.");
 }
 
+function planCharacterSkills(rows, target, pending) {
+  if(!Number.isInteger(target)||target<1||target>99) return [];
+  return rows.map(({person,key,field})=>{
+    const result={person,key,label:"Skill "+key.slice(5)};
+    const item=field?.item;
+    if(!item||item.readOnly||typeof item.value!=="number"||target>item.maximum)
+      return {...result,reason:"No verified edit at this target"};
+    if(pending.has(pendingKey(item))) return {...result,reason:"Already has a pending edit"};
+    if(item.value>=target) return {...result,reason:"Already "+item.value+" · Kept"};
+    return {...result,from:item.value,to:target};
+  });
+}
+
 function renderCharacter(list) {
   function add(parent, tag, cls = "", text = "") {
     const node = document.createElement(tag);
@@ -10401,6 +10414,13 @@ function renderCharacter(list) {
   }
   function max(person, keys) {
     for (const k of keys) if (get(person,k)) set(person,k,get(person,k).item.maximum);
+  }
+  const skillPlan=(owners,target)=>planCharacterSkills(owners.flatMap(person=>skills.map(key=>
+    ({person,key,field:get(person,key)}))),target,state.pending);
+  function raiseSkills(owners,target) {
+    const plan=skillPlan(owners,target).filter(entry=>entry.to!==undefined);
+    for (const {person,key,to} of plan) set(person,key,to);
+    return plan.length;
   }
   function professional(person) {
     set(person, "profileLevel", 0);
@@ -10619,7 +10639,7 @@ function renderCharacter(list) {
   const vestName = v => ({stored:"Stored",worn:"Worn",can_add:"Owned · Empty",no_vest:"No vest"})[v?.state] || "Unverified";
   const summary = add(core,"div","crew-summary");
   for (const [key,label,description] of [
-    ["health","Current health","Active character · Above 100 is boosted"],
+    ["health","Current health",state.fields.find(r=>r.label==="Health")?.description || "Active character · Above 100 is boosted"],
     ["armour","Armour","Both vests · Visible when worn"],
     ["love","Love",state.fields.find(r=>r.label==="Love")?.description || "Relationship score"]
   ]) {
@@ -10707,7 +10727,8 @@ function renderCharacter(list) {
     add(gear,"p","crew-warning",message);
   }
   const main = table(core,"Attribute","Max everything",p=>{
-    max(p,[...training,...bars,"meter",...skills]);
+    max(p,[...training,...bars,"meter"]);
+    raiseSkills([p],99);
     if(canMaxProfile(p))professional(p);
   },"Max training, bars, charge and skills. Set Professional for supported profiles and weight 1. Excludes vest and shared values.");
   group(main,"Training · Experimental",training,"Max training");
@@ -10832,7 +10853,58 @@ function renderCharacter(list) {
       }
     }
   }
-  const skillRows = table(talent,"Skill","Max skills",p=>max(p,skills),"Max all seven skills");
+  const skillBulk=add(talent,"div","crew-skill-tools");
+  const bulkSkills=button(skillBulk,"Auto Set skills",()=>{
+    const revision=state.revision;
+    const dialog=add(document.body,"dialog","crew-skill-dialog");
+    dialog.setAttribute("aria-label","Auto Set skills");
+    add(dialog,"h2","","Auto Set skills");
+    add(dialog,"p","muted","Raises only skills below your target. Higher values and pending edits are kept.");
+    const settings=add(dialog,"div","crew-skill-settings");
+    const owners=add(add(settings,"label","","Character "),"select");
+    for(const choice of ["Both characters",...people]) add(owners,"option","",choice).value=choice;
+    const target=add(add(settings,"label","","Raise skills to "),"input");
+    target.type="number";
+    target.min="1";
+    target.max="99";
+    target.step="1";
+    target.value="99";
+    const listed=add(dialog,"ul","crew-skill-preview");
+    const count=add(dialog,"p","crew-skill-count");
+    count.setAttribute("aria-live","polite");
+    const actions=add(dialog,"div","crew-skill-actions");
+    button(actions,"Cancel",()=>dialog.close());
+    const stage=button(actions,"Add to changes",()=>{
+      if(state.revision!==revision||state.applying||state.historyBusy){
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      if(raiseSkills(selectedOwners(),Number(target.value))) dialog.close();
+      else draw();
+    });
+    const selectedOwners=()=>owners.value==="Both characters"?people:[owners.value];
+    function draw(){
+      const desired=Number(target.value);
+      const valid=Number.isInteger(desired)&&desired>=1&&desired<=99;
+      const plan=valid?skillPlan(selectedOwners(),desired):[];
+      const ready=plan.filter(entry=>entry.to!==undefined).length;
+      count.textContent=valid ? ready+" to raise · "+(plan.length-ready)+" kept" : "Choose a whole number from 1 to 99.";
+      stage.disabled=!ready;
+      listed.replaceChildren();
+      for(const row of plan) add(listed,"li",row.reason?"muted":"",row.person+" · "+row.label+" — "+
+        (row.reason||row.from+" → "+row.to));
+    }
+    for(const [caption,n] of [["Raise to 60",60],["Max 99",99]]) button(settings,caption,()=>{
+      target.value=String(n);
+      draw();
+    });
+    owners.onchange=target.oninput=draw;
+    dialog.onclose=()=>{dialog.remove();if(bulkSkills.isConnected)bulkSkills.focus();};
+    draw();
+    dialog.showModal();
+  });
+  bulkSkills.setAttribute("aria-haspopup","dialog");
+  const skillRows = table(talent,"Skill","Max skills",p=>raiseSkills([p],99),"Max all seven skills");
   row(skillRows,"Raise together","Only raises lower values.",(cell,p)=>{
     const line=add(cell,"div","crew-line");
     const target=add(line,"input"); target.value="99";
@@ -10840,7 +10912,7 @@ function renderCharacter(list) {
     function raise(n) {
       if (!Number.isInteger(n)||n<1||n>99) return toast("Choose a skill level from 1 to 99",true);
       target.value=String(n);
-      for (const k of skills) if (get(p,k) && +get(p,k).input.value<n) set(p,k,n);
+      raiseSkills([p],n);
     }
     button(line,"Raise",()=>raise(+target.value));
     for (const n of [60,99]) button(line,String(n),()=>raise(n));
@@ -10875,6 +10947,15 @@ function renderCharacter(list) {
     action(actions,p,"vest",1,"Wear vest",vest.canWear);
     action(actions,p,"vest",2,"Remove vest",vest.canRemove);
     add(cell,"small","crew-warning","Wearing a vest is experimental.");
+  });
+  row(profiles,"Stored vest armour","Saved amount for each vest.",(cell,p)=>{
+    if(!get(p,"vestArmour")){
+      const saved=state.fields.find(r=>r.label==="Stored vest armour")?.values.find(v=>v.label===p);
+      add(cell,"small","muted",saved?.hint||"No verified armour record.");
+      return;
+    }
+    const line=value(cell,p,"vestArmour");
+    button(line,"Fill",()=>max(p,["vestArmour"]),p+" · Fill stored vest armour");
   });
   if (!query) {
     const target=state.reviewTarget;

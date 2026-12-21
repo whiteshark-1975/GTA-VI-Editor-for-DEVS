@@ -57,3 +57,11 @@ Read each character separately. Capacity, current health and armour are differen
 - [player__KEYS.json](../../generated/named/full/player__KEYS.json)
 - [player__SKILL_CHOICES.json](../../generated/named/full/player__SKILL_CHOICES.json)
 - [player__SKILL_SLOTS.json](../../generated/named/full/player__SKILL_SLOTS.json)
+
+## Character editing and evidence
+
+In **Vitals**, check who is active before changing current health. A stored vest can hold 150 armour while the character wears something else. Edit either stored amount independently. Wearing the vest is a separate outfit change.
+
+In **Skills**, choose **Auto Set skills**, select one or both characters and pick a target from 1 to 99. Review each increase before adding it to your changes. Higher scores and pending edits stay intact.
+
+Only offer amount edits for an unambiguous supported vest record. An absent vest has no stored reading. Never use action defaults as values. Across five saves the character view returned 54 to 59 paths, with zero, one or two editable vests. The single-vest test wrote 104.123456 for Lucia and preserved Jason. The seven skill names remain unverified.

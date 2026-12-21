@@ -77,3 +77,11 @@ Compare Lucia and Jason’s inventory rows for seven tools. The other five have 
 ![Equipment and inventory](equipment.png)
 
 ![Slim Jim on mobile](equipment-mobile.png)
+
+## Character skills and armour
+
+In **Vitals**, check who is active before changing current health. A stored vest can hold 150 armour while the character wears something else. Edit either stored amount independently. Wearing the vest is a separate outfit change.
+
+In **Skills**, choose **Auto Set skills**, select one or both characters and pick a target from 1 to 99. Review each increase before adding it to your changes. Higher scores and pending edits stay intact.
+
+![Skill preview](skills.png)

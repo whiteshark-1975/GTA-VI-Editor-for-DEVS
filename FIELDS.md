@@ -46,7 +46,7 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ### Character · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/character-01.md)
 
-**Readings and actions** — Love, Health, Armour, Health capacity, Stamina capacity, Melee stamina capacity, Focus capacity, Special meter, Strength, Cardio, Focus, Weight, Repair body, Criminal profile, Breaking points, Skill 1, Skill 2, Skill 3, Skill 4, Skill 5, Skill 6, Skill 7, Vest, Cash on hand
+**Readings and actions** — Love, Health, Armour, Health capacity, Stamina capacity, Melee stamina capacity, Focus capacity, Special meter, Strength, Cardio, Focus, Weight, Repair body, Criminal profile, Breaking points, Skill 1, Skill 2, Skill 3, Skill 4, Skill 5, Skill 6, Skill 7, Vest, individual stored armour (0–150), Cash on hand
 
 ## Garage
 
