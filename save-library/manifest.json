@@ -3748,8 +3748,8 @@
     "sha256": "92b3b746e7cf09b7d5209ecf0ea7293a004395562abdf9336d3962512624a937"
   },
   "sections/garage/README.md": {
-    "bytes": 10851,
-    "sha256": "4c0dd60e8cb53bbbc53a89b0f1d86179d3ecbca503a6062d42a17ac67383fff4"
+    "bytes": 11800,
+    "sha256": "650841562e614e68d64e72eac1309e1b13605a2f9b16078483a69c97b28aabfc"
   },
   "sections/garage/tyre-evidence.tsv": {
     "bytes": 58175,

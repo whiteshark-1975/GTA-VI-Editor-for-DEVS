@@ -117,6 +117,7 @@ async function openEditor(resuming=false) {
   state.characterPage=null;
   state.garageTab=0;
   state.fleetFilter="";
+  state.garageSelection=new Set();
   state.vehicleGarage=null;
   state.rangeLevels.clear();
   state.protectOutfits=false;
@@ -6957,6 +6958,8 @@ function refreshApplyLabel(){
 
 function refreshApplyButton() {
   markPendingTabs();
+  const discardGarage=$(".garage-discard");
+  if(discardGarage) discardGarage.hidden=![...state.pending.values()].some(change=>change.item.mode==="garage");
   const button = $("#applyChanges");
   const count = state.pending.size;
   globalThis.updateStudio?.();
@@ -8526,6 +8529,76 @@ function plateCaption(text){
   return text.replaceAll(" ","·");
 }
 
+const garageMaintenanceActions = {
+  repair: "Repair damage and clear any saved repair cost",
+  clean: "Clean",
+  refuel: "Refuel to 100%",
+  untrack: "Remove tracker",
+};
+
+function planGarageMaintenance(page, cars, action, pending) {
+  if (!Object.hasOwn(garageMaintenanceActions, action)) return [];
+  const garageDrafts = [...pending.values()].filter(change => change.item.mode === "garage");
+  return cars.map(car => {
+    const path = car.guid + "/" + action;
+    const owner=car.owner && car.owner[0].toUpperCase()+car.owner.slice(1);
+    const name = [car.variant || car.name, car.plate, owner].filter(Boolean).join(" · ");
+    const spec = page.controls[path];
+    const skip = reason => ({name, reason, condition:car.condition});
+    const prefix = car.guid + "/";
+    const blockingEdit = /^(move$|replace$|remove$|preset$|renumber$|tireSet$|repairCost$|append|(?:direct|component|resist|word|bytes|column|shop|color)\/)/;
+    const conflict = garageDrafts.some(({item, value}) =>
+      (item.path.startsWith(prefix) && blockingEdit.test(item.path.slice(prefix.length))) ||
+      (car.spot && item.path.endsWith("/move") && value === car.spot));
+    if (conflict) return skip("Another pending edit must be applied separately");
+    const knownNoChange = {
+      repair: car.condition?.damaged === false && car.repairCost === 0,
+      clean: car.condition?.dirt === 0,
+      refuel: car.condition?.fuel >= 1,
+      untrack: car.tracker === null,
+    }[action];
+    if (!spec || spec.value !== false || !car.edits.includes(path))
+      return skip(knownNoChange ? "Already in target state" : "No supported change in this save");
+    const item = {mode:"garage", section:"d3f59a5e", path, expected:page.expected,
+      sectionName:name, label:spec.label, value:spec.value};
+    const key = pendingKey(item);
+    if (pending.has(key)) return skip("Already pending");
+    return {name, key, condition:car.condition, change:{item, value:true, description:garageMaintenanceActions[action]}};
+  });
+}
+
+function planGarageUnlocks(page, pending) {
+  return page.locations.map(place => {
+    const name=place.label;
+    if (place.owned) return {name, reason:"Already unlocked"};
+    const path=place.unlock;
+    const spec=page.controls[path];
+    if (!path || spec?.value !== false) return {name, reason:"No supported unlock in this save"};
+    const item={mode:"garage", section:"d3f59a5e", path, expected:page.expected,
+      sectionName:name, label:spec.label, value:spec.value};
+    const key=pendingKey(item);
+    if (pending.has(key)) return {name, reason:"Already pending"};
+    return {name, key, change:{item, value:true, description:"Unlock garage"}};
+  });
+}
+
+function renderBatchPreview(review, rows, describe) {
+  review.replaceChildren();
+  for (const row of [...rows].sort((a,b)=>Number(!!b.change)-Number(!!a.change))) {
+    const entry=document.createElement("li");
+    if(!row.change)entry.className="muted";
+    const details=document.createElement("span");
+    const label=document.createElement("strong");
+    label.textContent=row.name;
+    const note=document.createElement("small");
+    note.textContent=describe(row);
+    details.append(label,note);
+    entry.append(details);
+    review.append(entry);
+  }
+  review.scrollTop=0;
+}
+
 function renderGarage(list, page=state.fields[0], selectedCars=null) {
   if (!page || page.problem) {
     list.textContent = page?.problem || "Garage data unavailable. Reopen the editor.";
@@ -8569,7 +8642,8 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     b.type="button";
     b.onclick=()=>{state.garageTab=i; renderFields();refreshApplyLabel();};
   });
-  const reset = add(bar,"button","","Discard garage edits");
+  const reset = add(bar,"button","garage-discard","Discard garage edits");
+  reset.hidden=![...state.pending.values()].some(change=>change.item.mode==="garage");
   reset.type="button";
   reset.onclick=()=>discardScope("garage","garage");
   const free = spaces.filter(s=>s.free).length;
@@ -9297,11 +9371,22 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     draw(cars[0]);
     dlg.showModal();
   }
-  function vehicle(parent,c,where,slot) {
+  function vehicle(parent,c,where,slot,onSelectionChanged=null) {
     const row=add(parent,"details","garage-car");
     row.dataset.vehicleId=c.guid;
     const head=add(row,"summary","garage-grid");
     const identity=add(head,"span","garage-id");
+    if (onSelectionChanged) {
+      const selectCar=add(identity,"input","garage-pick");
+      selectCar.type="checkbox";
+      selectCar.checked=state.garageSelection.has(c.guid);
+      selectCar.setAttribute("aria-label","Select "+[c.variant||c.name,c.plate].filter(Boolean).join(" · "));
+      selectCar.onchange=()=>{
+        if(selectCar.checked) state.garageSelection.add(c.guid);
+        else state.garageSelection.delete(c.guid);
+        onSelectionChanged();
+      };
+    }
     if (c.photo) photoTile(identity,c);
     const names=add(identity,"span");
     add(names,"strong",c.variant ? "exotic" : "",c.variant || c.name);
@@ -9349,7 +9434,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     add(head,"span","garage-arrow","Edit");
     head.setAttribute("aria-haspopup","dialog");
     head.onclick=e=>{
-      if(e.target.closest(".garage-tracker")) return;
+      if(e.target.closest(".garage-tracker,.garage-pick")) return;
       e.preventDefault();
       studio([c]);
     };
@@ -9443,6 +9528,77 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     const visible=[];
     const browse=add(tools,"button","secondary","Browse parts");
     browse.type="button";browse.onclick=()=>studio(visible);
+    state.garageSelection ??= new Set();
+    const allIds=new Set(page.cars.map(car=>car.guid));
+    for (const id of state.garageSelection) if (!allIds.has(id)) state.garageSelection.delete(id);
+    const maintenance=add(tools,"button","secondary garage-maintenance","Bulk maintenance");
+    maintenance.type="button";
+    maintenance.setAttribute("aria-haspopup","dialog");
+    const selectionLabel=add(tools,"span","muted garage-selection");
+    const clearSelection=add(tools,"button","secondary garage-clear-selection","Clear selection");
+    clearSelection.type="button";
+    clearSelection.onclick=()=>{state.garageSelection.clear();renderFields();$(".garage-maintenance")?.focus();};
+    function showSelection(){
+      const selected=state.garageSelection.size;
+      const hidden=selected-visible.filter(c=>state.garageSelection.has(c.guid)).length;
+      selectionLabel.textContent=selected ? selected+" selected"+(hidden?" · "+hidden+" outside current view":"") : "";
+      clearSelection.hidden=!selected;
+    }
+    maintenance.onclick=()=>{
+      const dialog=add(document.body,"dialog","garage studio garage-maintenance-dialog");
+      dialog.setAttribute("aria-label","Bulk vehicle maintenance");
+      add(dialog,"h2","","Bulk vehicle maintenance");
+      add(dialog,"p","muted","Review the vehicles below. Condition edits are experimental. Use Apply changes after adding your selection.");
+      const controls=add(dialog,"div","garage-controls");
+      const scope=add(add(controls,"label","garage-field","Vehicles"),"select");
+      const selected=page.cars.filter(c=>state.garageSelection.has(c.guid));
+      const scopes={all:page.cars,visible,selected};
+      for (const [key,label] of [["all","All owned vehicles"],["visible","Current view"],["selected","Selected vehicles"]]){
+        const option=add(scope,"option","",label+" · "+scopes[key].length);
+        option.value=key;
+        option.disabled=!scopes[key].length;
+      }
+      scope.value=selected.length?"selected":visible.length?"visible":"all";
+      const operation=add(add(controls,"label","garage-field","Action"),"select");
+      for (const [key,label] of Object.entries(garageMaintenanceActions)) add(operation,"option","",label).value=key;
+      const count=add(dialog,"p","garage-maintenance-count");
+      count.setAttribute("aria-live","polite");
+      const review=add(dialog,"ul","garage-maintenance-preview");
+      const buttons=add(dialog,"div","garage-controls");
+      const cancel=add(buttons,"button","secondary","Cancel");
+      const stage=add(buttons,"button","","Add to changes");
+      cancel.type=stage.type="button";
+      cancel.onclick=()=>dialog.close();
+      const plan=()=>planGarageMaintenance(page,scopes[scope.value],operation.value,state.pending);
+      function preview(){
+        const rows=plan();
+        const ready=rows.filter(row=>row.change).length;
+        count.textContent=ready+" to change · "+(rows.length-ready)+" skipped";
+        stage.disabled=!ready;
+        renderBatchPreview(review,rows,row=>{
+          const action=operation.value;
+          if (row.reason==="No supported change in this save" && !row.condition && action!=="untrack")
+            return "No saved condition record";
+          if (row.reason) return row.reason;
+          if (action==="refuel" && row.condition?.fuel!=null)
+            return "Fuel "+Number((row.condition.fuel*100).toFixed(2))+"% → 100%";
+          return garageMaintenanceActions[action];
+        });
+      }
+      scope.onchange=operation.onchange=preview;
+      stage.onclick=()=>{
+        const staged=plan().filter(row=>row.change);
+        if (!staged.length) {preview();return;}
+        for (const {key,change} of staged) state.pending.set(key,change);
+        dialog.close();
+        renderFields();
+        refreshApplyButton();
+        $(".garage-maintenance")?.focus();
+      };
+      dialog.onclose=()=>{dialog.remove();if(maintenance.isConnected) maintenance.focus();};
+      preview();
+      dialog.showModal();
+    };
     const summary=add(tools,"span","muted");
     const header=add(body,"div","garage-grid garage-heading");
     for (const name of ["Vehicle","Location","Owner","Plate","Tracker"]) add(header,"span","",name);
@@ -9453,15 +9609,49 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         c.where==="impound" ? "Impound" : c.where==="exclusive" ? "Edition · No verified space" : "Location unknown");
       if (!carMatches(c,where))continue;
       visible.push(c);
-      vehicle(body,c,where,p ? slotText(p.spaces.find(s=>s.id===c.spot)) : "");
+      vehicle(body,c,where,p ? slotText(p.spaces.find(s=>s.id===c.spot)) : "",showSelection);
     }
     browse.disabled=!visible.length;
+    maintenance.disabled=!page.cars.length;
+    showSelection();
     summary.textContent=visible.length+" shown · Search by vehicle, plate, location or installed part";
     if(!visible.length){
       const reset=add(tools,"button","secondary","Clear filters");
       reset.type="button";reset.onclick=()=>{state.fleetFilter="";$("#fieldSearch").value="";renderFields();};
     }
   } else {
+    if (state.garageTab===2) {
+      const unlock=add(body,"button","secondary garage-unlock-all","Unlock all garages");
+      unlock.type="button";
+      unlock.setAttribute("aria-haspopup","dialog");
+      unlock.onclick=()=>{
+        const dialog=add(document.body,"dialog","garage studio garage-maintenance-dialog");
+        dialog.setAttribute("aria-label","Unlock all garages");
+        add(dialog,"h2","","Unlock all garages");
+        add(dialog,"p","muted","Only eligible garages in this save can be unlocked. Review the list before adding them to your pending changes.");
+        const plan=planGarageUnlocks(page,state.pending);
+        const ready=plan.filter(row=>row.change);
+        add(dialog,"p","garage-maintenance-count",ready.length+" to unlock · "+(plan.length-ready.length)+" skipped");
+        const review=add(dialog,"ul","garage-maintenance-preview");
+        renderBatchPreview(review,plan,row=>row.reason||"Unlock garage");
+        const buttons=add(dialog,"div","garage-controls");
+        const cancel=add(buttons,"button","secondary","Cancel");
+        const stage=add(buttons,"button","","Add to changes");
+        cancel.type=stage.type="button";
+        cancel.onclick=()=>dialog.close();
+        stage.disabled=!ready.length;
+        stage.onclick=()=>{
+          for (const {key,change} of planGarageUnlocks(page,state.pending).filter(row=>row.change))
+            state.pending.set(key,change);
+          dialog.close();
+          renderFields();
+          refreshApplyButton();
+          $(".garage-unlock-all")?.focus();
+        };
+        dialog.onclose=()=>{dialog.remove();if(unlock.isConnected) unlock.focus();};
+        dialog.showModal();
+      };
+    }
     for (const p of places) {
       if (p.owned !== (state.garageTab===1)) continue;
       const here=page.cars.filter(c=>p.spaces.some(s=>s.id===c.spot));

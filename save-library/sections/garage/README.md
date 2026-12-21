@@ -150,3 +150,11 @@ The parts picker uses 505 model and slot groups across 169 models. It appears wh
 - [garage-tyre-model-options.json](garage-tyre-model-options.json)
 - [livery-rules.tsv](livery-rules.tsv)
 - [tyre-evidence.tsv](tyre-evidence.tsv)
+
+## Fleet maintenance and garage unlocks
+
+A selection refers to individual vehicle records. Current view respects the category, search and owner filter. All owned vehicles uses the whole garage list. A selection can include vehicles outside the current view. Review the list before staging changes.
+
+Repair, clean, refuel and tracker removal use the same verified operations as single edits. Repair includes the saved repair cost when supported. A missing condition record provides no fuel value. Never treat it as an empty tank. Only garages with an offered unlock can be added. Discovery does not grant property ownership.
+
+The Preview 10 browser check on v1.0.2 refueled two vehicles and unlocked one location. The smaller three-vehicle test save allowed one refuel and eleven unlocks. Exported records retained vehicle identity, parts, cargo, owner, plate, tracker and space. Undo restored the original bytes. Console behavior remains untested.

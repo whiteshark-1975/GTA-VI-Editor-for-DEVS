@@ -52,6 +52,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Select vehicles in **Garage** or narrow the list by owner. Open **Bulk maintenance** to repair, clean, refuel or remove supported trackers. Check the vehicles and skipped rows, then choose **Add to changes**. Under **Locked locations**, use **Unlock all garages** to review eligible locations. Both actions wait for **Apply changes**.
+
 Compare the installed part with a candidate for the same model and slot. The picker covers 505 combinations across 169 models. Check fit in game. [See the controls](docs/tour.md#find-a-replacement-by-name).
 
 **Find a car.** Open its property and space or check personal storage. Compare owner, active status, edition assignment, registration, tracker and condition. The garage list describes vehicles stored in this file. For compendium progress go to [Vehicles](#vehicles).

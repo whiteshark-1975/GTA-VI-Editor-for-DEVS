@@ -1699,3 +1699,46 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 #fieldList .operation-slots input:not([type=checkbox]){width:100%;max-width:180px}
 #fieldList .operation-record input[type=checkbox]{width:20px;height:20px}
 @container records (max-width:540px){.operation-slots>div{grid-template-columns:minmax(0,1fr) auto}.operation-slots strong{grid-column:1/-1}}
+
+/* Garage fleet selection and batch review */
+#fieldList .garage-id input.garage-pick {
+  flex:0 0 18px; width:18px; height:18px; min-width:18px; margin:0;
+  accent-color:var(--accent); cursor:pointer;
+}
+#fieldList .garage-id:has(.garage-pick) {display:flex;align-items:center;gap:12px}
+#fieldList .garage-id .garage-pick + .item-photo {flex:none;max-width:36%}
+#fieldList .garage-grid:has(.garage-pick:checked) {background:#123139;box-shadow:inset 3px 0 #5ee3d6}
+#fieldList .garage-grid:focus-within {outline:2px solid #60ded3;outline-offset:-2px}
+.garage-selection:not(:empty) {font-size:13px;font-weight:650;color:#79e2d9}
+.garage .garage-maintenance,.garage .garage-unlock-all {border-color:#378883;background:#143537;color:#90f4e3}
+.garage .garage-maintenance:hover,.garage .garage-unlock-all:hover {background:#205356}
+dialog.studio.garage-maintenance-dialog {
+  display:none;box-sizing:border-box;width:min(620px,96vw);height:auto;max-height:92dvh;
+  margin:auto;padding:clamp(14px,3vw,26px);border:1px solid #405971;
+  background:#101c2b;color:#eff5fc;border-radius:16px;box-shadow:0 24px 80px #0009;
+  overflow:auto;line-height:1.45;
+}
+dialog.studio.garage-maintenance-dialog[open] {display:flex;flex-direction:column;gap:12px}
+.garage-maintenance-dialog::backdrop {background:#030b16bd}
+.garage-maintenance-dialog :is(h2,p) {margin:0}
+.garage-maintenance-dialog h2 {font-size:21px;letter-spacing:-.02em}
+.garage-maintenance-dialog .garage-controls {display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;margin:0}
+.garage-maintenance-dialog .garage-field {flex:1 1 190px;min-width:0;display:grid;gap:4px;color:#c6d8e9;font-size:13px}
+.garage-maintenance-dialog select {min-width:0;width:100%;padding:9px;color:#eff7ff;background:#0b1421}
+.garage-maintenance-count {font-weight:650;color:#7ce6d6;font-variant-numeric:tabular-nums}
+.garage-maintenance-preview {list-style:none;padding:0;margin:0;min-height:90px;overflow:auto;overscroll-behavior:contain;border:1px solid #304457;border-radius:9px;background:#0b1421}
+.garage-maintenance-preview li {display:flex;align-items:baseline;gap:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
+.garage-maintenance-preview li+li {border-top:1px solid #243448}
+.garage-maintenance-preview li::before {content:"✓";color:#65dfce;font-weight:700}
+.garage-maintenance-preview li.muted::before {content:"–";color:inherit}
+@media (prefers-reduced-motion:no-preference) {
+  #fieldList .garage-grid,.garage-bar button,.garage-maintenance-dialog button {transition:background-color .15s,border-color .15s,box-shadow .15s}
+  .garage-maintenance-dialog[open] {animation:fleet-review-in .16s ease-out}
+  @keyframes fleet-review-in {from {opacity:0;translate:0 4px} to {opacity:1;translate:0 0}}
+}
+.garage-maintenance-preview li span {display:grid;gap:3px}
+.garage-maintenance-preview li small {font-size:12px;color:#a8bed2}
+.garage-maintenance-preview li:not(.muted) small {color:#72e6d3}
+.garage-maintenance-dialog label.garage-field {grid-template-columns:minmax(0,1fr)}
+.garage-maintenance-dialog label.garage-field select {width:100%;max-width:100%}
+.garage-bar .garage-discard[hidden] {display:none}

@@ -37,3 +37,9 @@ Try a scuba tank on a saved Lucia outfit. Experimental pieces may disappear when
 Select one of 41 courses to see its five counters together. The venue has separate totals.
 
 ![Race courses in the editor](race-courses.png)
+
+## Maintain several vehicles
+
+Select vehicles in **Garage** or narrow the list by owner. Open **Bulk maintenance** to repair, clean, refuel or remove supported trackers. Check the vehicles and skipped rows, then choose **Add to changes**. Under **Locked locations**, use **Unlock all garages** to review eligible locations. Both actions wait for **Apply changes**.
+
+![Fleet preview with current and proposed fuel](fleet.png)

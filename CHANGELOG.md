@@ -8,6 +8,7 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Review fleet maintenance](docs/fleet.png) for selected, filtered or all vehicles, and unlock eligible garages together.
 - Compare garage parts by model and slot, inspect decals and restore pending removals. Fit remains experimental.
 - Match compatible gun finishes and adjust individual parts. Compare garment styles and search NPC pieces by model.
 - Select any of 41 individual races and edit five course counters independently of the venue totals.
