@@ -168,6 +168,10 @@ Inspect the **Acquired** flag for each tool, including binoculars, flashlight, d
 
 ## Collections
 
+Choose a team or category and open its bulk review. Use the current filters, the whole group, the entire tab or hand-picked records. Cards can be marked found or given to Jason or Lucia. Existing holders, stacks and sold cards are preserved. Review any linked rewards on Apply.
+
+Card history, inventory and world pickup evidence are separate. A missing pickup record does not prove a card is still on the map. Scan review skips unverified pairings and records without a usable save time.
+
 ### Cards
 
 Open a team and expand its cards. **Found** records discovery. **Inbox J** and **Inbox L** move the card into Jason’s or Lucia’s inventory. **Sold** retains discovery and removes the held card without paying cash. Clearing Found removes the card and its collection history. Check the character and set total after Apply.

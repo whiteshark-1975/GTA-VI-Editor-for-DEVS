@@ -59,9 +59,26 @@ def utc_text(seconds):
     return datetime.fromtimestamp(seconds, timezone.utc).isoformat(timespec="seconds")[:-6]
 
 
+def bulk_open(save,tables):
+    import category_views
+    fl = featurelib
+    if sum(entry[0]==fl.STATS for entry in save.ents)!=1:
+        return False
+    try:
+        stats = fl.Stats(save.text(fl.STATS))
+        key = (fl.h(coll.TP),fl.h("story"),fl.h(fl.STORY))
+        row = stats.row(*key)
+        return (row is not None and row["type"] == "float" and key not in category_views.duplicate_stat_keys(stats)
+                and coll.scan_gate(tables,stats)["open"])
+    except (fl.FeatureError, ValueError, TypeError, KeyError, IndexError):
+        return False
+
+
 def rows(save):
     tables = coll._tables(save.text(coll.SEC))
-    now = utc_text(coll._save_time(save))
+    stamp = coll._save_time(save)
+    now = utc_text(stamp) if 0 < stamp <= 253402300799 else ""
+    gate = bulk_open(save,tables)
     result = []
     for number, key in enumerate(KEYS, 1):
         positions = tables["U"]["pos"].get(key, [])
@@ -85,6 +102,9 @@ def rows(save):
             description += " · missing or unsupported record"
         result.append({"label": label, "description": description, "sectionName": "WAiNK",
                        "unverified": not pin["Marker ID"], "pairingSource": pin["Evidence"],
+                       "bulkScanReason": ("Story completion required for bulk scans" if not gate else
+                                          "Location pairing unverified" if not pin["Marker ID"] else
+                                          "Save time unavailable" if not now else ""),
                        "scanGroup": pin["Category"], "scanPath": "/scan/" + ident, "values": values})
     return result
 

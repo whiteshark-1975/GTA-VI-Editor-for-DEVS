@@ -123,6 +123,8 @@ async function openEditor(resuming=false) {
   state.weaponSelection=new Set();
   state.wardrobeSelection=new Set();
   state.animalSelection=new Set();
+  state.collectionSelection=new Set();
+  state.cardStatusFilter="All";
   state.equipmentSelection=new Set();
   state.equipmentFilter="all";
   state.rangeLevels.clear();
@@ -1072,6 +1074,13 @@ function editGroups(list, rows, menu) {
       nav.append(button);
     }
     list.append(nav);
+    if(state.selectedDomain==="collections")globalThis.requestAnimationFrame?.(()=>{
+      const active=nav.querySelector('[aria-pressed="true"]');
+      if(!active||!nav.isConnected||nav.scrollWidth<=nav.clientWidth)return;
+      const rail=nav.getBoundingClientRect(), selected=active.getBoundingClientRect();
+      if(selected.right>rail.right)nav.scrollLeft+=selected.right-rail.right;
+      else if(selected.left<rail.left)nav.scrollLeft+=selected.left-rail.left;
+    });
   }
   const selected = groups.get(current);
   if(tab==="top-fun-drones" && state.droneTotals){
@@ -2582,6 +2591,7 @@ function renderFields() {
   if(state.selectedDomain==="weapons" && state.selectedSubnav==="variants" && state.awardReturn)
     globalThis.awardReturnButton?.(list);
   if(state.selectedDomain==="collections" && state.selectedSubnav==="messages-in-bottles"){
+    renderCollectionBulk(list,state.fields);
     renderBottlePanel(list,state.fields,state.menu||[]);
     $(".pagination").hidden=true;
     return;
@@ -2599,6 +2609,7 @@ function renderFields() {
     grouped=filterScans(list,grouped);
   if(state.artStatus && state.selectedSubnav==="ahol-street-art")
     grouped=filterStreetArt(list,grouped,state.artStatus);
+  if(state.selectedDomain==="collections")renderCollectionBulk(list,grouped);
   if(state.selectedSubnav==="sports" && sportGroup(grouped[0]?.editGroup)==="Basketball"){
     renderBasketball(list,grouped);
     return;
@@ -5080,10 +5091,11 @@ function cardFilters(list,body,fields){
   const toolbar=document.createElement("nav");
   toolbar.className="checklist-tools card-filters";
   toolbar.setAttribute("aria-label","Saved card status");
-  const cards=fields.map((f,i)=>{
+  const saved=f=>{
     const flags=Object.fromEntries(f.values.filter(v=>v.role).map(v=>[v.role,v.value]));
-    return {...flags,row:body.children[i],world:f.worldRecord};
-  });
+    return {...flags,world:f.worldRecord};
+  };
+  const cards=fields.map((f,i)=>({...saved(f),row:body.children[i]}));
   const choices=[
     ["All",()=>true],["Missing",v=>v.found===false],["Sold",v=>v.sold===true],
     ["Jason",v=>v.jason===true],["Lucia",v=>v.lucia===true],
@@ -5092,20 +5104,29 @@ function cardFilters(list,body,fields){
     ["No pickup record",v=>v.world==="No pickup record"],
     ["Unknown",v=>["found","sold","jason","lucia"].some(k=>typeof v[k]!=="boolean")]
   ];
+  const [active, matches]=choices.find(([label,test])=>label===state.cardStatusFilter&&cards.some(test))||choices[0];
+  toolbar.collectionMatches=row=>matches(saved(row));
+  for(const card of cards)card.row.hidden=!matches(card);
   for(const [label,test] of choices){
     const count=cards.filter(test).length;
     if(!count)continue;
     const b=document.createElement("button");
     b.type="button";b.className="secondary";b.textContent=label+" · "+count;
-    b.setAttribute("aria-pressed",String(label==="All"));
+    b.setAttribute("aria-pressed",String(label===active));
     b.onclick=()=>{
-      for(const other of toolbar.children)other.setAttribute("aria-pressed",String(b===other));
+      state.cardStatusFilter=label;
+      for(const other of toolbar.querySelectorAll("button"))other.setAttribute("aria-pressed",String(b===other));
+      toolbar.collectionMatches=row=>test(saved(row));
       for(const card of cards)card.row.hidden=!test(card);
       $("#fieldTotal").textContent=count+" of "+cards.length+" cards";
     };
     toolbar.append(b);
   }
-  $("#fieldTotal").textContent=cards.length+" cards";
+  const count=document.createElement("span");
+  count.className="card-saved-tally";
+  count.textContent="Found · "+cards.filter(card=>card.found===true).length+" / "+cards.length+" in this list";
+  toolbar.prepend(count);
+  $("#fieldTotal").textContent=active==="All"?cards.length+" cards":cards.filter(matches).length+" of "+cards.length+" cards";
   list.append(toolbar);
 }
 
@@ -5159,18 +5180,215 @@ function renderBottlePanel(list,fields,menu){
   };
   block.addEventListener("change",refresh);block.addEventListener("input",refresh);
   refresh();
-  if(controls.length===6){
-    const all=document.createElement("button");
-    all.type="button";all.className="secondary";all.textContent="Tick all six";
-    all.onclick=()=>{for(const {tick} of controls)if(!tick.checked)tick.click();};
-    actions.append(all);
-  }
   block.append(tally,items,actions);
   if(!fields.length){
     const clear=document.createElement("button");
     clear.type="button";clear.textContent="Clear filter";clear.onclick=clearRecordFilter;block.append(clear);
   }
   globalThis.bottleLocations?.(block);
+}
+
+function planCollectionBulk(entries, operation, pending) {
+  return entries.map(({row,group})=>{
+    const result={name:row.label,group};
+    function stage(item,value,description,extras={}){
+      const key=pendingKey(item);
+      if(pending.has(key))return {...result,reason:"Already has a pending edit"};
+      if(row.collectionTime&&pending.has(pendingKey(row.collectionTime)))return {...result,reason:"Already has a pending date edit"};
+      return {...result,key,change:{item:{...item,recordName:row.label,bulkCollection:["card","collection","scan"].includes(item.mode)},
+        value,expected:item.expected??item.value,description,...extras,origin:{area:"collections",tab:state.selectedSubnav}}};
+    }
+    if(row.cardKey){
+      const fields=row.values.filter(v=>v.role);
+      const cardBefore=Object.fromEntries(fields.map(v=>[v.role,v.value]));
+      const item=fields.find(v=>v.role==="found");
+      if(item?.path&&pending.has(pendingKey(item)))return {...result,reason:"Already has a pending edit"};
+      if(cardBefore.sold===true)return {...result,reason:"Sold card · History kept"};
+      if(fields.some(v=>v.stack))return {...result,reason:"Stack or split ownership · Inventory kept"};
+      if(cardBefore.jason===true||cardBefore.lucia===true)return {...result,reason:"Already held · Inventory kept"};
+      if(fields.length!==4||fields.some(v=>v.readOnly||typeof v.value!=="boolean"))
+        return {...result,reason:"Unsupported card history or inventory layout"};
+      if(operation==="found"&&cardBefore.found)return {...result,reason:"Already found"};
+      const value={found:true,sold:false,jason:operation==="jason",lucia:operation==="lucia"};
+      const description=operation==="found"?"Mark card found":"Give to "+(value.jason?"Jason":"Lucia");
+      return stage(item,value,description,{cardBefore,team:group,worldRecord:row.worldRecord,focusRole:operation});
+    }
+    const item=row.values.find(v=>operation==="map"?v.mode==="place_discovery":operation==="meditation"?v.label==="Completed":
+      ["collection","scan"].includes(v.mode)||v.bottleRecord&&v.label==="Found");
+    if(item?.path&&pending.has(pendingKey(item)))return {...result,reason:"Already has a pending edit"};
+    if(item?.mode==="scan"){
+      if(item.value)return {...result,reason:"Already scanned"};
+      if(row.bulkScanReason||!item.saveTime||row.unverified)return {...result,reason:row.bulkScanReason||"Pairing or save time unverified"};
+      return stage(item,item.saveTime,"Record scan at save time",{focusRole:"scanTick"});
+    }
+    if(item?.mode==="collection"){
+      if(item.value===7)return {...result,reason:"Sold entry · History kept"};
+      if(item.value===5)return {...result,reason:"Already found"};
+      if(item.value===0&&!item.readOnly&&item.options?.[5])return stage(item,5,"Mark collection record found");
+    }
+    if(item?.type==="boolean"){
+      if(item.value)return {...result,reason:"Already complete"};
+      if(item.path&&!item.readOnly)
+        return stage(item,true,item.mode==="place_discovery"?"Discover "+item.remaining+" remaining locations":
+          operation==="meditation"?"Mark meditation complete":"Mark message found");
+    }
+    return {...result,reason:row.bulkScanReason||(row.description?.startsWith("Use Gangs")?"Recover it at its gang hideout first":"No verified edit for this record")};
+  });
+}
+
+function renderCollectionBulk(list,currentRows){
+  const tab=state.selectedSubnav;
+  const cards=tab==="collectible-cards", scans=tab==="waink-locations", exploration=tab==="exploration";
+  const add=(parent,tag,label="",className="")=>{
+    const node=document.createElement(tag);
+    node.textContent=label;
+    if(className)node.className=className;
+    parent.append(node);
+    return node;
+  };
+  const title=cards?"Bulk card progress":scans?"Add scans in bulk":"Bulk collection progress";
+  const open=add(list,"button",title,"secondary collection-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const revision=state.revision;
+    const selectedGroup=list.querySelector('nav[aria-label="Edit table"] [aria-pressed="true"]')?.childNodes[0]?.textContent;
+    const visibleGroups=new Set(currentRows.map(row=>row.editGroup||row.scanGroup).filter(Boolean));
+    const fallback=visibleGroups.size===1?[...visibleGroups][0]:"";
+    const group=selectedGroup==="All teams"?"":selectedGroup||fallback;
+    const cardFilter=list.querySelector(".card-filters")?.collectionMatches||(()=>true);
+    const flatten=rows=>rows.flatMap(row=>row.detailRows||[row]).map(row=>({row,group:row.editGroup||row.scanGroup||""}));
+    const visible=flatten(currentRows).filter(({row})=>cardFilter(row));
+    const controller=new AbortController();
+    state.collectionSelection??=new Set();
+    const dialog=add(document.body,"dialog","","collection-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    add(dialog,"p",cards?"Found, Sold and inventory stay separate from the world pickup record. Existing holders and card stacks are kept.":
+      scans?"Add paired scans after story completion using the save time.":tab==="messages-in-bottles"?
+        "Set the message flags. The stored count can be edited separately.":"Add missing progress and review any linked rewards before applying.","muted");
+    const controls=add(dialog,"div","","collection-bulk-controls");
+    function select(label, options){
+      const el=add(add(controls,"label",label+" "),"select");
+      for(const [key,text] of options)add(el,"option",text).value=key;
+      return el;
+    }
+    const actions=cards?[["found","Mark cards found"],["jason","Give unheld cards to Jason"],["lucia","Give unheld cards to Lucia"]]:
+      scans?[["found","Record verified scans"]]:exploration?[["found","Mark collection records found"],["meditation","Mark meditation spots complete"],
+        ["map","Discover map locations"]]:[["found","Mark records found"]];
+    const operation=select("Action",actions);
+    const scope=select("Scope",[["current","Current group and filters"],...(group?[["group","Whole group · "+group]]:[]),
+      ["all","Entire tab"],["selected","Pick records"]]);
+    const manual=add(dialog,"section","","collection-bulk-selection");
+    const search=add(add(manual,"label","Find records to select "),"input");
+    search.type="search";
+    const choices=add(manual,"div","","collection-bulk-choices");
+    const pager=add(manual,"div","","collection-bulk-pages");
+    const back=add(pager,"button","Previous","secondary");
+    const pageCount=add(pager,"span","","muted");
+    const next=add(pager,"button","Next","secondary");
+    back.type=next.type="button";
+    const count=add(dialog,"p","","collection-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","","collection-bulk-details");
+    add(detail,"summary","Review changes and skips");
+    const lines=add(detail,"ul");
+    const buttons=add(dialog,"div","","collection-bulk-actions");
+    const cancel=add(buttons,"button","Cancel","secondary");
+    const stage=add(buttons,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], all, generation=0, loading=true, page=0;
+    const identity=({row,group})=>JSON.stringify([tab,row.cardKey||row.scanPath||row.values.find(v=>v.path)?.path||[group,row.label,row.description]]);
+    const candidate=({row})=>!exploration|| (operation.value==="map"?row.description==="Map discoveries"||row.values.some(v=>v.mode==="place_discovery"):
+      operation.value==="meditation"?row.editGroup==="Meditation":row.editGroup!=="Meditation"&&row.description!=="Map discoveries"&&
+        !row.values.some(v=>v.mode==="place_discovery"));
+    const eligible=()=>rows.filter(candidate);
+    const plan=()=>planCollectionBulk(scope.value==="selected"?eligible().filter(entry=>state.collectionSelection.has(identity(entry))):eligible(),
+      operation.value,state.pending);
+    function preview(){
+      if(loading)return;
+      const result=plan();
+      const ready=result.filter(r=>r.change).length;
+      count.textContent=ready+" to change · "+(result.length-ready)+" skipped"+(scope.value==="selected"?" · "+result.length+" selected":"");
+      stage.disabled=!ready;
+      lines.replaceChildren();
+      if(detail.open)for(const {name,group,reason,change} of result)add(lines,"li",[name,group].filter(Boolean).join(" · ")+" — "+
+        (reason||change.description),reason?"muted":"");
+    }
+    function drawChoices(){
+      choices.replaceChildren();
+      const term=search.value.trim().toLowerCase();
+      const options=eligible().filter(({row,group})=>(row.label+" "+group).toLowerCase().includes(term));
+      const limit=48;
+      page=Math.max(0,Math.min(page,Math.ceil(options.length/limit)-1));
+      const start=page*limit;
+      back.disabled=start===0;
+      next.disabled=start+limit>=options.length;
+      pageCount.textContent=options.length?(start+1)+"–"+Math.min(start+limit,options.length)+" of "+options.length:"No matching records";
+      for(const entry of options.slice(start,start+limit)){
+        const label=add(choices,"label","","collection-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        const id=identity(entry);
+        tick.checked=state.collectionSelection.has(id);
+        add(label,"span",[entry.row.label,entry.group].filter(Boolean).join(" · "));
+        tick.onchange=()=>{
+          if(tick.checked)state.collectionSelection.add(id);
+          else state.collectionSelection.delete(id);
+          preview();
+        };
+      }
+    }
+    async function read(){
+      const params=new URLSearchParams({section:state.selectedSection,domain:"collections",subnav:tab,limit:500});
+      const payload=await api("/api/fields?"+params,{signal:controller.signal});
+      if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total)throw Error("The collection could not be loaded.");
+      return flatten(payload.fields);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      manual.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading collection records…";
+      try{
+        if(scope.value!=="current")all??=read().catch(error=>{all=null;throw error;});
+        const data=scope.value==="current"?visible:await all;
+        if(controller.signal.aborted||request!==generation)return;
+        rows=scope.value==="group"?data.filter(row=>row.group===group):data;
+        loading=false;
+        page=0;
+        if(!manual.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    operation.onchange=()=>{page=0;if(!manual.hidden)drawChoices();preview();};
+    detail.ontoggle=preview;
+    search.oninput=()=>{page=0;drawChoices();};
+    back.onclick=()=>{page--;drawChoices();};
+    next.onclick=()=>{page++;drawChoices();};
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".collection-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
 }
 
 function equipmentFilterMatch(filter, acquired) {
@@ -6571,7 +6789,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     refresh();
     list.append(filters);
   }
-  globalThis.recordChecklist?.(list,table,body,fields,primary);
+  if(!fields.every(f=>f.cardKey))globalThis.recordChecklist?.(list,table,body,fields,primary);
   globalThis.unlockActions?.(list,unlocks);
   table.append(body);
   list.append(table);
@@ -7975,7 +8193,8 @@ function buildChanges(pending){
       if (["character","variant_owner","base_weapon_grant","garage","wardrobe"].includes(item.mode)) continue;
       const path=(vehicleDiscoveryModes.has(item.mode)||item.mode==="animal_discovery")&&drivePath?drivePath:item.path;
       changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
-        expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null});
+        expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null,
+        ...(item.bulkCollection?{collectionBulk:true}:{})});
     }
     return changes;
 }
@@ -8237,7 +8456,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)

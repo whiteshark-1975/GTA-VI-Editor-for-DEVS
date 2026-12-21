@@ -3647,6 +3647,10 @@
     "bytes": 989,
     "sha256": "27075366b645f9b3fa9c08ca15b0c03036297565e1f6e95d96f4fd7a578e5e56"
   },
+  "sections/collectibles/collection_bulk.py.txt": {
+    "bytes": 6472,
+    "sha256": "ca5083b7c4a49102217a84bb3e0ac6f2bb3a30d7a5c4ee023f1f7b7a63e04d28"
+  },
   "sections/collectibles/exploration-fields.tsv": {
     "bytes": 2655,
     "sha256": "7dcaf195931025ddbc8f18217ef6403b57a5303baded82ac03e81808c5016989"
@@ -3664,8 +3668,8 @@
     "sha256": "5c7809d6d585acc43b01467e041495919168ca0bf8e7280a97f568e4097a1da4"
   },
   "sections/collectibles/README.md": {
-    "bytes": 4473,
-    "sha256": "059ec3dfb747d7da0ffe1d170d09af60e2f37a4821d8c934da390f71b05866e3"
+    "bytes": 5571,
+    "sha256": "ccb6f049f079a2d39f097d94072dcc82c72b7b6f5ed18487920f853372a029fb"
   },
   "sections/contacts/contacts-fields.tsv": {
     "bytes": 13195,

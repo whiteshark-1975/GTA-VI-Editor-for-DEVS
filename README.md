@@ -43,7 +43,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 | [Weapons](GUIDE.md#weapons) | Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
 | [Animals](GUIDE.md#animals) | [Discover or examine](docs/animal-progress.png) by category, filter, selection or all 255 entries. |
 | [Equipment](GUIDE.md#equipment) | [Review 12 tools](docs/equipment.png), compare character inventories and edit usage independently. |
-| [Collections](GUIDE.md#collections) | Check who holds each card and compare it with pickup evidence. Explore street art, murals and underwater discoveries. |
+| [Collections](GUIDE.md#collections) | [Give unheld cards](docs/collection-review.png) and compare ownership with pickup evidence. Explore street art, murals and underwater discoveries. |
 | [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. Stage editable example results for ranges and stunts. |
 | [Contacts](GUIDE.md#contacts) | Review progress contacts, their tasks, deliveries and earnings separately from phone entries. |
 | [Gangs](GUIDE.md#gangs) | Choose a gang and hideout. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |

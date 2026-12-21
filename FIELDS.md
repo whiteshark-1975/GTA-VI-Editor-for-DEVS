@@ -200,6 +200,8 @@ Review all 255 entries, a filter or a selection. Saved photo badges distinguish 
 
 ## Collections
 
+Give unheld cards to a character or mark records found without clearing world pickups. [Field notes](save-library/sections/collectibles/README.md)
+
 ### Collectible Cards · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/collections-01.md)
 
 **Record fields** — Cards, Found, Sold, Lucia, Jason

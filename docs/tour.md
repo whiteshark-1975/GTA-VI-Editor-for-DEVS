@@ -109,3 +109,13 @@ A photo badge shows the saved sighting. The checkbox previews your edit. For sup
 ![Review all animals](animal-progress.png)
 
 ![Saved state and editing on mobile](animal-mobile.png)
+
+## Review collection progress in bulk
+
+Choose a team or category and open its bulk review. Use the current filters, the whole group, the entire tab or hand-picked records. Cards can be marked found or given to Jason or Lucia. Existing holders, stacks and sold cards are preserved. Review any linked rewards on Apply.
+
+Card history, inventory and world pickup evidence are separate. A missing pickup record does not prove a card is still on the map. Scan review skips unverified pairings and records without a usable save time.
+
+![Card grant review](collection-review.png)
+
+![Card filters on mobile](collection-mobile.png)

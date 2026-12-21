@@ -1149,9 +1149,16 @@ def batch(editor, body, verify, preview=False):
         time_changes=[]
         fittings=[c for c in changes if c.get("mode")=="gun_setup"]
         staged_ranges = not preset and range_counters.stage_results(stage, changes, EditorError)
+        import collection_bulk
+        try:
+            bulk_collections = collection_bulk.stage(stage, changes, EditorError)
+        except collection_bulk.READ_ERRORS as exc:
+            raise EditorError("not_editable", "The collection records or available inventory space could not be verified.") from exc
         for change in ([] if staged_ranges else changes):
             mode = change.get('mode')
             if mode in ("gun_setup", challenge_scores.MODE):
+                continue
+            if change["path"] in bulk_collections and change.get("collectionBulk") is True:
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue

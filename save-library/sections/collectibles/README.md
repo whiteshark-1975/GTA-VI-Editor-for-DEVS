@@ -67,3 +67,11 @@ Keep pickup, sale, site and search task IDs distinct. The Book Swap pilot is a t
 ## Additional references
 
 - [bottles-fields.tsv](bottles-fields.tsv)
+
+## Review collection progress in bulk
+
+Choose a team or category and open its bulk review. Use the current filters, the whole group, the entire tab or hand-picked records. Cards can be marked found or given to Jason or Lucia. Existing holders, stacks and sold cards are preserved. Review any linked rewards on Apply.
+
+Card history, inventory and world pickup evidence are separate. A missing pickup record does not prove a card is still on the map. Scan review skips unverified pairings and records without a usable save time.
+
+Four fixtures exposed 480 distinct cards per save. Count all rows, including read-only stacks. The Company Cars copy started with 480 found, 474 unheld, two held by Jason and four by Lucia. Giving Jason the 474 unheld cards preserved every existing holder and quantity, including the ×99 stack. On an empty collection, the 480-card grant offered the Bubblegum reward. Declining it still delivered the cards. Both browser exports retained the original world pickup section and Undo restored the input bytes. Release v1.0.2 already held all 480 cards, split 466 and 14.
