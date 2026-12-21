@@ -1,10 +1,13 @@
 """Independent saved animal statistics and recorded species references."""
+import compendium
 import featurelib as fl
 import gamelabels
 
 
 PHOTOS = ("Photos", "photographed", "u32", None)
 SOLD = ("Sold", "huntinganimalssold", "u32", None)
+SPECIES_SOLD = ("Species sold", "uniquehuntinganimalssold", "u32", None)
+CAUGHT = ("Caught", "totalcaught", "int32", None)
 CASH = ("Hunting cash collected", "huntingcashcollected", "int64", "money")
 INTERACTIONS = (
     ("Petted", "pat", "u32", None), ("Praised", "praised", "u32", None),
@@ -20,16 +23,21 @@ NON_MENU = (
     ("Tabby", "discoverable_name_cat_feral"),
     ("House Cat", "discoverable_name_group_cat"),
 )
+NAMED_SIGHTINGS = ((0xBF2B065A, "Peaches"), (0xDABD068C, "Cheddar Biscuit"))
+SHARED_COUNTERS = {
+    (fl.h(metric[1]), fl.h(qualifier), fl.h(fl.STORY)): metric[2]
+    for metric, qualifier in ((PHOTOS, "animal"), (CAUGHT, "fish"), (SPECIES_SOLD, "animal"))
+}
 SPECS = (
-    ("Photography", "All animals", "animal", (("Unique photographed", "uniquephotographed", "u32", None),)),
+    ("Photography", "All animals", "animal", (PHOTOS, ("Unique photographed", "uniquephotographed", "u32", None))),
     ("Photography", "Fish", "fish", (PHOTOS,)),
     ("Photography", "Birds", "bird", (PHOTOS,)),
     ("Photography", "Flying birds", "flyingbird", (PHOTOS,)),
     ("Hunting totals", "All animals", "animal", (
-        SOLD, CASH, ("Unique legendary animals sold", "uniquehuntinglegendaryanimalssold", "u32", None),
+        SOLD, SPECIES_SOLD, CASH, ("Unique legendary animals sold", "uniquehuntinglegendaryanimalssold", "u32", None),
     )),
     ("Fishing totals", "Fish", "fish", (
-        ("Lost", "totallost", "u32", None), ("Unique caught", "uniquecaught", "u32", None),
+        CAUGHT, ("Lost", "totallost", "u32", None), ("Unique caught", "uniquecaught", "u32", None),
         ("Largest catch", "biggestcaught", "float", "kg"),
     )),
     *(("Non-menu records", label, qualifier, SPECIES_COUNTS + INTERACTIONS if label == "Tabby"
@@ -88,10 +96,50 @@ def _counter_rows(fields, duplicates, include_references=False):
 def rows(editor, *, include_references=True):
     import category_views as cv
 
+    sightings = list(_named_sightings(editor._save)) if include_references else []
     if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
-        return []
+        return sightings
     fields = cv.StatFields(editor)
-    return list(_counter_rows(fields, cv.duplicate_stat_keys(fields.stats), include_references))
+    return [*_counter_rows(fields, cv.duplicate_stat_keys(fields.stats), include_references), *sightings]
+
+
+def _named_sightings(save):
+    from animal_discovery import READ_ERRORS, _memory
+
+    if sum(entry[0] == compendium.SEC for entry in save.ents) != 1:
+        return
+    try:
+        text = save.text(compendium.SEC)
+        _memory(text)
+        flags = dict(compendium._lists(text)[compendium.T_ANIMALS])
+    except READ_ERRORS:
+        return
+    for key, name in NAMED_SIGHTINGS:
+        if flags.get(key) == 1:
+            yield dict(label=name, description="Seen in the save", sectionName="Animal history",
+                       animalHistoryGroup="Named sightings", values=[])
+
+
+def check_batch(editor, changes, error):
+    """Prevent edits from different views or Raw from targeting one shared counter."""
+    from category_views import StatFields
+
+    def parts(path):
+        return tuple((token.lstrip("0") or "0") if token.isascii() and token.isdecimal() else token
+                     for token in path.split("/"))
+
+    paths = sorted(parts(change["path"]) for change in changes
+                   if str(change.get("section", "")).lower().removeprefix("0x") == f"{fl.STATS:08x}")
+    conflicts = [first for first, second in zip(paths, paths[1:]) if second[:len(first)] == first]
+    if not conflicts:
+        return
+    fields = StatFields(editor)
+    for identity in SHARED_COUNTERS:
+        row = fields.stats.row(*identity)
+        if row:
+            canonical = parts(fields.path(fields.root, row["group"], row["row"]))
+            if any(path == canonical[:len(path)] or canonical == path[:len(canonical)] for path in conflicts):
+                raise error("bad_request", "Choose one edit for each shared animal counter.")
 
 
 def control(fields, duplicates, path):

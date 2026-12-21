@@ -281,3 +281,11 @@ In Saved outfits, open the destination menu and choose Copy from another slot fo
 Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft.
 
 ![Water timers and taxi travel](stats-water.png)
+
+## Filter animal history and edit three shared totals
+
+Open **Animals → Animal history** to filter photography, hunting, fishing and extra records. Edit total photos, fish caught or unique species sold alongside their related counters. The same value shares a draft with its other editor views. Peaches and Cheddar Biscuit appear under **Named sightings** when the save records them.
+
+![Shared animal totals](animals-totals.png)
+
+![Filter history on a phone](animals-phone.png)

@@ -172,6 +172,8 @@ Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progre
 
 ## Animals
 
+Edit photo, catch and species sales totals from Animals and review named sightings separately. [Field notes](save-library/sections/animals/README.md)
+
 Review all 255 entries, a filter or a selection. Saved photo badges distinguish seen and unseen animals. [Field notes](save-library/sections/animals/README.md)
 
 ### Hunting · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/animals-01.md)

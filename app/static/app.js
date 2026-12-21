@@ -6204,11 +6204,29 @@ function renderAnimalHistory(list){
   help.textContent="Shared totals and separate saved records. Changing a value here leaves the 255 discovery entries alone.";
   const grid=document.createElement("div");
   grid.className="animal-history-grid";
-  panel.append(caption,help,grid);
+  const filters=document.createElement("div");
+  filters.className="animal-history-filters";
+  filters.setAttribute("role","group");
+  filters.setAttribute("aria-label","Filter animal history");
+  const groups=[...new Set(rows.map(r=>r.animalHistoryGroup))];
+  if(groups.length>1)for(const name of ["All",...groups]){
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="secondary";
+    btn.textContent=name;
+    btn.setAttribute("aria-pressed",String(name==="All"));
+    btn.onclick=()=>{
+      for(const b of filters.children)b.setAttribute("aria-pressed",String(b===btn));
+      for(const box of grid.children)box.hidden=name!=="All"&&box.dataset.group!==name;
+    };
+    filters.append(btn);
+  }
+  panel.append(caption,help,filters,grid);
   list.append(panel);
   const fields=[];
   for(const [i,row] of rows.entries()){
     const box=document.createElement("section");
+    box.dataset.group=row.animalHistoryGroup;
     const title=document.createElement("strong");
     title.textContent=row.label;
     const hint=document.createElement("small");
@@ -6222,7 +6240,7 @@ function renderAnimalHistory(list){
       group.append(control);
       if(!input)continue;
       input.id="animal-history-"+i+"-"+j;
-      input.setAttribute("aria-label",row.label+" · "+v.label);
+      input.setAttribute("aria-label",row.animalHistoryGroup+" · "+row.label+" · "+v.label);
       control.querySelector("label").htmlFor=input.id;
       bindPendingInput(input,item);
       fields.push(item);

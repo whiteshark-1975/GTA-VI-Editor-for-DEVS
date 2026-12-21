@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Filter animal history and edit three shared totals](docs/animals-totals.png) · Edit photo, catch and species sales totals from Animals and review named sightings separately.
+
 - [Identify 31 additional Stats fields](docs/stats-water.png) · Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft.
 
 - [Copy saved outfits between slots](docs/wardrobe-copy.png) · In Saved outfits, open the destination menu and choose Copy from another slot for the same character. Check the name and piece count before Apply changes. Discard copy cancels just that edit. On phones, outfit actions and worn layer choices now have their own rows.

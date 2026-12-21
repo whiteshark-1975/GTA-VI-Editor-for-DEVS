@@ -1425,6 +1425,9 @@ class SaveEditor:
                 value, storage = stat["value"], stat["type"]
                 if type(value) is not {"bool": bool, "float": float}.get(storage, int):
                     continue
+                shared_kind = animal_history.SHARED_COUNTERS.get(identity)
+                if shared_kind and (storage != shared_kind or not 0 <= value <= STAT_TYPE_RANGES[shared_kind][1]):
+                    continue
                 path = self._stat_value_path(raw_root, stat["group"], stat["row"])
                 if path in existing:
                     continue
@@ -1434,6 +1437,8 @@ class SaveEditor:
                              value=str(value) if storage == "int64" else value, unit=spec.get("unit", "value"))
                 if storage != "float":
                     field["gameType"] = storage
+                if shared_kind:
+                    field.update(section="0635cbd9", mode="game_stat", expected=[*identity, storage, str(value)])
                 if base_hash == featurelib.h("deaths") and qualifier_hash == 0:
                     field["deathTotal"] = True
                 values.append(field)

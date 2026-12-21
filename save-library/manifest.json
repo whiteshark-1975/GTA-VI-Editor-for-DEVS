@@ -3543,6 +3543,10 @@
     "bytes": 16806,
     "sha256": "0e8e4e3be51b258e129ee24eab192f8b3089e895c299a886831c961c79380fc8"
   },
+  "sections/animals/animal_history.py.txt": {
+    "bytes": 7539,
+    "sha256": "ff415e147c323312913dcb2618ce1d320ffddecffa3040682c476fa63301019b"
+  },
   "sections/animals/animals-fields.tsv": {
     "bytes": 239122,
     "sha256": "06c74431c8b5e4d949aae4b413baf5405b532a5dc18b6c681684c326d9ce73c6"
@@ -3552,8 +3556,8 @@
     "sha256": "ab324a1493f0e967c25658a3c30e7f24b4de7c3878476856b579331c9e6d940e"
   },
   "sections/animals/README.md": {
-    "bytes": 1783,
-    "sha256": "eebc9891deb5b8bb8cf97861aa358c3d39797fea7a1ec4e35d9d23a7ac8e12af"
+    "bytes": 2696,
+    "sha256": "42cd428104d204e0b586ff7d8ac8055c2fdbc018550181a89a66aa40ef92a08b"
   },
   "sections/cards/card-family-definitions-without-exported-point.tsv": {
     "bytes": 1079,

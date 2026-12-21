@@ -30,3 +30,9 @@ Open **Animals → Bulk animal progress**. Choose **Discover as seen**, **Discov
 A photo badge shows the saved sighting. The checkbox previews your edit. For supported missing Photos and Attacks on player counters, zero leaves the file untouched. A positive entry creates the counter.
 
 Verified 255 images and 1,491 metric controls, comprising 1,461 existing counters and 30 supported creation controls across 15 entries in Other. The browser test on SARC0003 wrote 255 examined records with value 3, exported the result and restored the original bytes with Undo. An existing sighting can be examined without increasing discovery totals. Variant-only evidence does not grant an unverified parent. Console persistence of newly created counters remains experimental.
+
+## Filter animal history and edit three shared totals
+
+Open **Animals → Animal history** to filter photography, hunting, fishing and extra records. Edit total photos, fish caught or unique species sold alongside their related counters. The same value shares a draft with its other editor views. Peaches and Cheddar Biscuit appear under **Named sightings** when the save records them.
+
+The SARC0001 development fixture shows 41 editable history fields and two named sightings. SARC0003 has neither named sighting. Only a verified Seen value of 1 in the animal list qualifies. Neither changes the 255 catalogue entries or any Examined flag. The three shared totals retain their original types (unsigned 32-bit photos and unique species sold, signed 32-bit fish caught). Duplicate edits through aliases are rejected. Verified export, Compare and Undo on copies. The female wild turkey variant remains unresolved.

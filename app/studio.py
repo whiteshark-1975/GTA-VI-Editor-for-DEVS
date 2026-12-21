@@ -21,6 +21,7 @@ import challenge_scores
 import last_mission
 import cheat_extras
 import additional_stats
+import animal_history
 import animal_stat_creation
 import preset_stunts
 import preset_medals
@@ -1071,6 +1072,7 @@ def batch(editor, body, verify, preview=False):
     last_mission.check_batch(editor._save, changes, EditorError)
     cheat_extras.check_batch(editor._save, changes, EditorError)
     additional_stats.check_batch(changes, EditorError)
+    animal_history.check_batch(editor, changes, EditorError)
     animal_stat_creation.check_batch(changes, EditorError)
     try:
         challenge_scores.check_batch(editor._save, changes, EditorError)
