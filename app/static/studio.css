@@ -1531,6 +1531,11 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .robbery-flags output{font-size:12px;color:var(--accent)}
 
 .challenge-guide{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.challenge-guide .challenge-names{flex:1 1 270px;min-width:0;width:100%;max-width:100%;font-size:13px;min-height:36px}
+.challenge-meter{display:flex;flex:0 0 100%;gap:3px}
+.challenge-meter span{flex:1;height:4px;border-radius:4px;background:#2c4054}
+.challenge-meter .Complete{background:#a9e577}
+.challenge-meter .Pending{background:#61daca}
 .challenge-jump{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;width:min(100%,560px)}
 .challenge-guide .challenge-jump button{padding:7px 0;font-variant-numeric:tabular-nums;background:#122134;border:1px solid #38516a;color:#cbd9ee}
 .challenge-guide .challenge-jump button[data-status=Complete]{color:#ccff92;background:#192e25;border-color:#629355}

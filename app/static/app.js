@@ -3318,6 +3318,15 @@ function challengeGuide(list,table,body,fields){
   const nav=document.createElement("nav");
   nav.className="challenge-jump";
   nav.setAttribute("aria-label","Jump to objective");
+  const names=document.createElement("select");
+  names.className="challenge-names";
+  names.setAttribute("aria-label","Jump to challenge by name");
+  names.add(new Option("Find an objective by name…",""));
+  names.onchange=()=>{
+    const target=nav.children[names.selectedIndex-1];
+    names.selectedIndex=0;
+    target?.click();
+  };
   let done=0;
   for(const [index,field] of fields.entries()){
     const row=rows[index];
@@ -3339,10 +3348,13 @@ function challengeGuide(list,table,body,fields){
     jump.type="button";
     jump.textContent=number.textContent;
     const caption=heading.textContent.slice(number.textContent.length);
+    const option=new Option("",number.textContent);
+    names.add(option);
     const render=()=>{
       const status=completed?"Complete":check?.checked?"Pending":"Remaining";
       jump.dataset.status=status;
       jump.title=jump.textContent+" · "+caption+" · "+status;
+      option.textContent=jump.title;
       jump.setAttribute("aria-label",jump.title);
       row.dataset.staged=String(status==="Pending");
     };
@@ -3379,6 +3391,14 @@ function challengeGuide(list,table,body,fields){
           });
         }
         scores.append(c.control);
+        if(score.sourceStatPath&&score.expected?.[1]!=null){
+          const fact=document.createElement("small");
+          fact.className="challenge-source";
+          fact.id="tracker-source-"+index+"-"+scores.childElementCount;
+          fact.textContent="Saved Stats value · "+score.expected[1];
+          c.input?.setAttribute("aria-describedby",fact.id);
+          scores.append(fact);
+        }
       }
       reset.onclick=()=>{for(const revert of restore)revert();changed();};
       scores.addEventListener("input",changed);
@@ -3410,7 +3430,15 @@ function challengeGuide(list,table,body,fields){
     const left=action("Remaining · "+(rows.length-done),()=>show(true));
     show(false);
   }
-  bar.append(nav);
+  const meter=document.createElement("div");
+  meter.className="challenge-meter";
+  meter.setAttribute("aria-hidden","true");
+  for(const jump of nav.children){
+    const segment=document.createElement("span");
+    segment.className=jump.dataset.status;
+    meter.append(segment);
+  }
+  bar.append(meter,names,nav);
   renderChallengeBulk(bar,fields,row=>!rows[fields.indexOf(row)]?.hidden);
   if(controls.length){
     const reset=action("",()=>{
@@ -3419,6 +3447,10 @@ function challengeGuide(list,table,body,fields){
     });
     function sync(){
       const selected=controls.filter(c=>c.checked&&!c.disabled).length;
+      for(const [i,row] of rows.entries()){
+        meter.children[i].className=row.dataset.complete==="true"?"Complete":
+          row.dataset.staged==="true"?"Pending":"Remaining";
+      }
       reset.hidden=!selected;
       reset.textContent="Restore "+selected+" pending";
       progress.textContent="Saved · "+done+" / "+rows.length+(state.query?" shown":"")+(selected?"  →  "+(done+selected)+" selected":"");
@@ -3428,7 +3460,7 @@ function challengeGuide(list,table,body,fields){
     sync();
   }
   const hint=document.createElement("small");
-  hint.textContent="Choose a number to jump to an objective. Green means saved, teal means pending. Hints follow guide order. Check in-game for full conditions."+
+  hint.textContent="Jump by name or number. Green means saved, teal means pending. Check full conditions in-game."+
     (done?" Completed entries lack their prior tracker. Undo restores changes made in this session.":"");
   bar.append(hint);
   list.append(bar);

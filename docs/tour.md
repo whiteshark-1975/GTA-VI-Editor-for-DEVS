@@ -307,3 +307,11 @@ Go to **Activities → Games** and choose a cabinet to jump straight to its cont
 ![Time Jackers Rewind zones](arcade-zones.png)
 
 ![Credits in number order](arcade-credits.png)
+
+## Jump by objective name and compare tracker scores
+
+Choose **Find an objective by name** or use a numbered shortcut in Challenges. Green segments show saved completions and teal segments show pending completions. A tracker edit alone leaves the objective incomplete. Read the separate saved Stats value below each supported tracker before editing.
+
+![Jump by name on mobile](challenge-jumps.png)
+
+![Separate study scores and Stats values](challenge-studies.png)

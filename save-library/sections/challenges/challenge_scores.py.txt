@@ -16,12 +16,13 @@ INTEGER_SCORE = 3423802967
 FLOAT_SCORE = 1716046905
 BOOL_SCORE = 1108273321
 ALL_OF = 4011723164
-# Each score signature was observed on this exact incomplete menu entry with
-# the saved token equal to the named Stats source. Equality can legitimately
-# differ after a score-only edit. The two verified boolean signatures instead
-# record a named tracker state against a numeric Stats reference.
+# These signatures bind the saved token on an incomplete challenge to its
+# verified Stats reference. Scores and tracker flags can differ from that source.
 SPECS = {
     "9cc2329b": ("criminal", 1, (("holdups", 0, "u32", "Hold-ups score", ""),)),
+    "0147271e": ("exploration", 4, (("studied", "vehicles", "int32", "Vehicles studied score", ""),
+                                    ("studied", "weapons", "int32", "Weapons studied score", ""))),
+    "c58c59c7": ("shopping", 1, (("nummods", "vehicle", "int32", "Vehicle modifications score", ""),)),
     "550fb604": ("shopping", 4, (("lifetimemoneyspentinshoptype", "barber", "int64", "Barber spending score", "money"),)),
     "3bdf17a0": ("shopping", 5, (("cosmetics", "weaponslot_shortarm", "u8", "Sidearm cosmetics score", ""),
                                   ("cosmetics", "weaponslot_longarm", "u8", "Longarm cosmetics score", ""))),
@@ -32,6 +33,7 @@ SPECS = {
     "3421d80f": ("vehicle", 6, (("fastestspeed", 0, "float", "Fastest speed score", ""),)),
 }
 TRACKERS = {
+    "9f75f7b8": ("sports", 5, (("hoopscored", "basketballhoopsmarianacounty", "u32", "Mariana County hoops tracker", ""),)),
     "5559283c": ("survival", 9, (("totalcaught", "discoverable_name_mackerel_atlanticspanish",
                                  "int32", "Atlantic Spanish mackerel tracker", ""),)),
     "9ca97a70": ("vehicle", 3, (("raceswon", "sports", "u32", "Sports car win tracker", ""),)),

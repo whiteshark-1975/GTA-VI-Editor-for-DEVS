@@ -500,6 +500,8 @@ Review multiple location flags or set minimum robbery and visit counts. [Field n
 
 ## Challenges
 
+Four new tracker controls show the saved Stats value alongside challenge progress. [Field notes](save-library/sections/challenges/README.md)
+
 Review challenge completions and linked counters across eight categories. [Field notes](save-library/sections/challenges/README.md)
 
 ### Combat · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/challenges-01.md)

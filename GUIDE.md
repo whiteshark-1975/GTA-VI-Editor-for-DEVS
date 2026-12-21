@@ -280,6 +280,8 @@ Pick Convenience Stores, Liquor Stores, Fast Food Joints, Jewelry Stores, Pawn S
 
 ## Challenges
 
+Choose **Find an objective by name** or use a numbered shortcut in Challenges. Green segments show saved completions and teal segments show pending completions. A tracker edit alone leaves the objective incomplete. Read the separate saved Stats value below each supported tracker before editing.
+
 Start with the numbered objectives. Choose Review completions to preview the current filters, a whole category, all eight categories or a selection. The preview shows which counters will increase, which trackers completion clears and which objectives are skipped. Apply changes offers eligible rewards. Use Counters & rewards to edit the saved counts separately.
 
 Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Vehicle. **Complete** updates supported progress and counters. Completed records have no supported reset. A standalone counter edit leaves the challenge history unchanged. Review linked rewards when offered. The example save has 80 completed challenges while the checklist requires 70.

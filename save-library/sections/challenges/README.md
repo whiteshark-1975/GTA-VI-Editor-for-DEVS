@@ -52,3 +52,9 @@ Across three fixtures, 80 objectives and nine independently editable counters we
 Choose Unlock cheats in bulk to review the current filter, one category, all 61 menu entries or selected cheats. Already unlocked entries and pending edits are skipped. Tracker results, the shared access switch and additional switches remain separate. Use Show sequences to see the button combinations.
 
 The early fixture held zero enabled flags and no completed trackers. The Chapter 4 copy held four enabled flags and 23 completed trackers, with 19 mismatches. The verified v1.0.2 copy had all 61 enabled and all 61 trackers complete. These fields cannot establish activation in a play session. Of 21 vehicle entries, 19 have matched photos including the exact standout name Brimstone Golfer. The other two use icons.
+
+## Jump by objective name and compare tracker scores
+
+Choose **Find an objective by name** or use a numbered shortcut in Challenges. Green segments show saved completions and teal segments show pending completions. A tracker edit alone leaves the objective incomplete. Read the separate saved Stats value below each supported tracker before editing.
+
+Four verified controls added. Exploration 4 stores separate vehicle and weapon study scores (13 and 6 on the early fixture, against Stats 17 and 9). Shopping 1 tracks vehicle modifications (2 on the baseline). Sports 5 tracks a Mariana County scoring condition (true with 9 recorded scores). Each requires a matching incomplete record. Completion replaces the tracker. Across four fixtures the editor exposed 0, 3, 9 and 11 controls respectively on the completed development save, early save, baseline and Company Cars. Browser tests confirmed all 80 named shortcuts, the nine-objective Combat batch with reward, and four tracker edits across two exports with unchanged Stats and byte-exact Undo.
