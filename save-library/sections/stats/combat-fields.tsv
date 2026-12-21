@@ -357,35 +357,35 @@ stats/combat	Damage	Farthest kill · raw · Overall	Total	0x5b5eeffe	Total	0x058
 stats/combat	Damage	Self-damage received · Overall	Jason	0x25350e5c	Jason	0x62f052c0	selfdamagereceived	0x00000000		float		combat_stat	Control
 stats/combat	Damage	Self-damage received · Overall	Lucia	0xb3634b85	Lucia	0x62f052c0	selfdamagereceived	0x00000000		float		combat_stat	Control
 stats/combat	Damage	Self-damage received · Overall	Total	0x5b5eeffe	Total	0x62f052c0	selfdamagereceived	0x00000000		float		combat_stat	Control
-stats/combat	Deaths	Deaths · Animals	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Animals	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Animals	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Combat	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x57779727	combat	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Combat	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x57779727	combat	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Combat	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x57779727	combat	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Drive-by as driver	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x4b7a3f97	vehdb	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Drive-by as passenger	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xf16fb009	passvehdb	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Drowning	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x798a1e3b	drown	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Drowning	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x798a1e3b	drown	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Drowning	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x798a1e3b	drown	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Explosions	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0xdd91088f	explosion	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Explosions	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0xdd91088f	explosion	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Explosions	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xdd91088f	explosion	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Falling	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0xaa4896aa	fall	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Falling	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0xaa4896aa	fall	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Falling	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xaa4896aa	fall	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Fire	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0xd30a036b	fire	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Fire	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0xd30a036b	fire	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Fire	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xd30a036b	fire	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Law enforcement	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Law enforcement	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Law enforcement	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Traffic	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Traffic	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · Traffic	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · While wanted	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · While wanted	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
-stats/combat	Deaths	Deaths · While wanted	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by animals	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by animals	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by animals	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x3a0eb4fd	animal	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by combat	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x57779727	combat	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by combat	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x57779727	combat	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by combat	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x57779727	combat	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by drive-by as driver	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x4b7a3f97	vehdb	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by drive-by as passenger	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xf16fb009	passvehdb	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by drowning	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x798a1e3b	drown	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by drowning	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x798a1e3b	drown	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by drowning	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x798a1e3b	drown	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by explosions	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0xdd91088f	explosion	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by explosions	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0xdd91088f	explosion	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by explosions	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xdd91088f	explosion	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by falling	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0xaa4896aa	fall	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by falling	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0xaa4896aa	fall	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by falling	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xaa4896aa	fall	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by fire	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0xd30a036b	fire	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by fire	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0xd30a036b	fire	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by fire	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0xd30a036b	fire	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by law enforcement	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by law enforcement	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by law enforcement	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x11ca4541	law	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by traffic	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by traffic	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
+stats/combat	Deaths	Deaths by traffic	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x21fe96e9	runover	int32		combat_stat	Control
+stats/combat	Deaths	Deaths while wanted	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
+stats/combat	Deaths	Deaths while wanted	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
+stats/combat	Deaths	Deaths while wanted	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x9d96a45a	whilewanted	int32		combat_stat	Control
 stats/combat	Overview	Explosive damage hits · Overall	Total	0x5b5eeffe	Total	0x077da106	explosivedamagehits	0x00000000		u32		combat_stat	Control
 stats/combat	Overview	Explosive damage shots · Overall	Jason	0x25350e5c	Jason	0x6a749120	explosivedamageshots	0x00000000		int32		combat_stat	Control
 stats/combat	Overview	Explosive damage shots · Overall	Lucia	0xb3634b85	Lucia	0x6a749120	explosivedamageshots	0x00000000		int32		combat_stat	Control
@@ -696,12 +696,16 @@ stats/combat | stats/all-stats	Combat methods	Kills · Vehicle weapon | Weaponiz
 stats/combat | stats/all-stats	Combat methods	Kills · With weapons | Weapon kills	Jason	0x25350e5c	Jason	0x9752184e	kills	0x812c088e	armed	int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Combat methods	Kills · With weapons | Weapon kills	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x812c088e	armed	int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Combat methods	Kills · With weapons | Weapon kills	Total	0x5b5eeffe	Total	0x9752184e	kills	0x812c088e	armed	int32	count	combat_stat | direct	Control
-stats/combat | stats/all-stats	Deaths	Deaths · Total | Deaths	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
-stats/combat | stats/all-stats	Deaths	Deaths · Total | Deaths	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
-stats/combat | stats/all-stats	Deaths	Deaths · Total | Deaths	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Deaths	Total deaths | Deaths	Jason	0x25350e5c	Jason	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Deaths	Total deaths | Deaths	Lucia	0xb3634b85	Lucia	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Deaths	Total deaths | Deaths	Total	0x5b5eeffe	Total	0xc17af4b3	deaths	0x00000000		int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Overview	Headshots · Overall | Headshots	Jason	0x25350e5c	Jason	0x52bc41fa	headshots	0x00000000		int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Overview	Headshots · Overall | Headshots	Lucia	0xb3634b85	Lucia	0x52bc41fa	headshots	0x00000000		int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Overview	Headshots · Overall | Headshots	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x00000000		int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Overview	Kills · Overall | Kills, all kinds	Jason	0x25350e5c	Jason	0x9752184e	kills	0x00000000		int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Overview	Kills · Overall | Kills, all kinds	Lucia	0xb3634b85	Lucia	0x9752184e	kills	0x00000000		int32	count	combat_stat | direct	Control
 stats/combat | stats/all-stats	Overview	Kills · Overall | Kills, all kinds	Total	0x5b5eeffe	Total	0x9752184e	kills	0x00000000		int32	count	combat_stat | direct	Control
+stats/combat | stats/all-stats	Deaths	Suicides	Jason	0x25350e5c	Jason	0xd358a521	suicides	0x00000000		int32	count	stats_record	Control
+stats/combat | stats/all-stats	Deaths	Suicides	Lucia	0xb3634b85	Lucia	0xd358a521	suicides	0x00000000		int32	count	stats_record	Control
+stats/combat | stats/all-stats	Deaths	Suicides	Total	0x5b5eeffe	Total	0xd358a521	suicides	0x00000000		int32	count	stats_record	Control
+stats/combat | stats/all-stats	Deaths	Deaths during missions	Total	0x5b5eeffe	Total	0x257db572	diedinmission	0x00000000		int32	count	stats_record	Control

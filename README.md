@@ -35,7 +35,7 @@ The Windows download above is Preview 09. The tour shows the newer source checko
 
 | Section | What to look for |
 |---|---|
-| [Stats](GUIDE.md#stats) | Compare current balances with earnings and spending. Inspect completion, shops, travel, combat and wanted history. |
+| [Stats](GUIDE.md#stats) | Compare current balances with earnings and spending. Inspect completion, shops, travel, [deaths by cause](docs/death-history.png), combat and wanted history. |
 | [Character](GUIDE.md#character) | Check health, armour, bar capacities, strength, skills and relationship. Use individual controls or **Max Love**. |
 | [Garage](GUIDE.md#garage) | Locate stored vehicles by property and parking space, inspect their saved configuration or use **Add vehicle** in an eligible space. |
 | [Wardrobe](GUIDE.md#wardrobe) | Change the active look, edit saved outfits piece by piece, [give clothing in bulk](docs/wardrobe-bulk.png) and try body or face presets. |

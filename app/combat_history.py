@@ -1,6 +1,7 @@
 """Named story and character combat counters outside specialized record tables."""
 import category_views
 import featurelib as fl
+import stats_records
 import travel_history
 
 
@@ -63,8 +64,9 @@ AMMO = {
     "sporting": "Sporting ammo", "thrown_bomb": "Thrown bombs", "thrown_flashbang": "Thrown flashbangs",
     "thrown_grenade": "Thrown grenades", "turret": "Turret ammo",
 }
-GROUPS = ("Overview", "Targets", "Combat methods", "Weapon classes", "Ammunition", "Deaths",
+GROUPS = ("Overview", "Deaths", "Targets", "Combat methods", "Weapon classes", "Ammunition",
           "Damage", "Streaks", "Combat time", "Weapon totals")
+DEATH_TITLES = {"Total": "Total deaths", "While wanted": "Deaths while wanted"}
 
 # Each new entry binds an exact base, qualifier, storage type and supported owner set.
 # The unidentified streak records remain separate by their stable saved qualifiers.
@@ -129,6 +131,12 @@ def _record(base, qualifier):
     return QUALIFIERS.get(qualifier)
 
 
+def _label(base, category):
+    if base == "deaths":
+        return DEATH_TITLES.get(category, f"Deaths by {category.lower()}")
+    return f"{METRICS[base]} · {category}"
+
+
 def _cell(fields, duplicates, base, qualifier, owner, record):
     group, category = record
     extra = EXTRA.get((base, qualifier))
@@ -150,10 +158,12 @@ def _cell(fields, duplicates, base, qualifier, owner, record):
         cell["value"] = text
     elif kind == "int64":
         cell.update(value=str(value), hint="Raw saved time. Its unit has not been verified.")
-    return dict(cell, mode="combat_stat", combatGroup=group, recordName=f"{METRICS[base]} · {category}")
+    if base == "deaths" and qualifier == 0:
+        cell["deathTotal"] = True
+    return dict(cell, mode="combat_stat", combatGroup=group, recordName=_label(base, category))
 
 
-def rows(editor):
+def rows(editor, include_death_history=False):
     if sum(entry[0] == fl.STATS for entry in editor._save.ents) != 1:
         return []
     fields = category_views.StatFields(editor)
@@ -167,9 +177,19 @@ def rows(editor):
         values = [cell for owner in OWNERS if (cell := _cell(fields, duplicates, base, qualifier, owner, record)) is not None]
         if values:
             group, category = record
-            found.append(dict(label=f"{METRICS[base]} · {category}", description="", sectionName="Combat",
-                              editGroup=group, tab="combat", values=values))
-    return sorted(found, key=lambda row: (GROUPS.index(row["editGroup"]), row["label"].casefold()))
+            row = dict(label=_label(base, category), description="", sectionName="Combat",
+                       editGroup=group, tab="combat", values=values)
+            if base == "deaths":
+                row["searchAliases"] = f"Deaths · {category} {category} deaths"
+                row["deathTotal"] = qualifier == 0
+            found.append(row)
+    if include_death_history:
+        related = stats_records.rows(fields.stats, duplicates, fields.root, fields.path, fl.h, set(),
+                                     specs=stats_records.DEATH_RECORDS)
+        for row in related:
+            row.update(editGroup="Deaths", tab="combat", sectionName="Combat", searchAliases="deaths")
+        found.extend(related)
+    return sorted(found, key=lambda row: (GROUPS.index(row["editGroup"]), not row.get("deathTotal"), row["label"].casefold()))
 
 
 def control(editor, path):

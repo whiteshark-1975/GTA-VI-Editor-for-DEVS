@@ -936,8 +936,10 @@ def apply_kit_flags(stage, changes):
     updated = {}
     for edit in changes:
         field = controls.get(edit["path"])
-        if edit["section"] != "0635cbd9" or not field or type(edit["value"]) is not bool:
+        if edit["section"] != "0635cbd9" or not field:
             raise EditorError("not_editable","Choose a verified kit flag.")
+        if type(edit["value"]) is not bool:
+            raise EditorError("bad_value","Kit collected must be checked or unchecked.")
         if edit["expected"] != field["expected"]:
             raise EditorError("stale_field","The kit flag changed. Reload before editing.")
         if field["value"] == edit["value"]:

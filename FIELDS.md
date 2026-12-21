@@ -10,6 +10,8 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ## Stats
 
+[Deaths by cause](docs/death-history.png) combines 14 rows and 36 editable values. The same saved counters appear in several views.
+
 ### All Stats · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/stats-01.md)
 
 **Record fields** — Total, Lucia, Jason

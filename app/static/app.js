@@ -2403,6 +2403,23 @@ function renderAdditionalStats(list){
   return total;
 }
 
+function renderDeathShortcut(list){
+  const query=(state.query||"").trim();
+  if(query && !/\b(?:death\w*|died|drown\w*|suicid\w*)\b/i.test(query))return;
+  const tab=state.domains.find(domain=>domain.id==="stats")?.subnav?.find(item=>item.id==="combat");
+  if(!tab)return;
+  const link=document.createElement("button");
+  link.type="button";
+  link.className="secondary stats-death-shortcut";
+  link.textContent="Edit deaths by cause";
+  link.setAttribute("aria-label",link.textContent);
+  link.onclick=()=>{
+    selectSubnav(tab,query);
+    state.editGroup="Deaths";
+  };
+  list.append(link);
+}
+
 function renderFields() {
   const list = $("#fieldList");
   if(state.fieldRead){
@@ -2414,7 +2431,10 @@ function renderFields() {
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
-  const extraCount=renderAdditionalStats(list);
+  const allStats=state.selectedDomain==="stats"&&state.selectedSubnav==="all-stats";
+  const statsExtras=allStats?document.createDocumentFragment():list;
+  const extraCount=renderAdditionalStats(statsExtras);
+  if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
   const extraHits=extraCount+renderExtraWeaponHistory(list)+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
@@ -2448,7 +2468,7 @@ function renderFields() {
     note.textContent = "Distances use metres. Formatted times show hours:minutes:seconds.milliseconds. Raw speeds and theft times have no confirmed unit. Each counter is independent.";
     list.append(note);
   }
-  if (state.selectedDomain === "stats" && state.selectedSubnav === "combat") {
+  if (state.selectedDomain === "stats" && state.selectedSubnav === "combat" && state.editGroup!=="Deaths") {
     const note = document.createElement("p");
     note.className = "muted";
     note.textContent = state.editGroup==="Weapon totals"
@@ -2566,6 +2586,13 @@ function renderFields() {
   }
   const groupedRows = state.fields.filter(field => field.values);
   let grouped = editGroups(list, groupedRows, hasMenu ? menu : []);
+  const deathHistory=state.selectedDomain==="stats"&&state.selectedSubnav==="combat"&&grouped[0]?.editGroup==="Deaths";
+  if(deathHistory){
+    const note=document.createElement("p");
+    note.className="muted combat-death-note";
+    note.textContent="Each cause and character has its own saved count. Causes can overlap. Change Total deaths separately if needed.";
+    list.append(note);
+  }
   if(state.selectedDomain==="collections" && state.selectedSubnav==="waink-locations" && grouped[0]?.scanGroup)
     grouped=filterScans(list,grouped);
   if(state.artStatus && state.selectedSubnav==="ahol-street-art")
@@ -2792,7 +2819,7 @@ function renderFields() {
   } else if (state.selectedDomain==="story-recap" && grouped.length) {
     renderStoryRecords(records,grouped);
   } else if (grouped.length) renderGroupedTable(records, grouped, equipment ? "Equipment" : robbery ? "Location" : shops ? "Shop or venue"
-    : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : travel ? "Record" : undefined);
+    : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : deathHistory ? "Death record" : travel ? "Record" : undefined);
   if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
@@ -2805,6 +2832,7 @@ function renderFields() {
   if (state.selectedDomain !== "advanced" && standard.length) {
     renderStandardTable(list, standard);
   }
+  if(allStats)list.append(statsExtras);
 
   const end = Math.min(state.offset + state.limit, state.total);
   $("#pageInfo").textContent = state.total ? `Records ${state.offset + 1}–${end} of ${state.total}` : missionHits?"See mission records":cheatExtras.length?"See additional switches":extraCount?"See saved statistics":extraHits?(state.selectedDomain==="animals"?"See animal history":"See weapon records"):historyMatches?"See robbery records":"0 results";
@@ -5813,7 +5841,10 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   const travel = state.selectedSubnav === "travel";
   if (travel) table.classList.add("travel-history-table");
   const combat = state.selectedDomain === "stats" && state.selectedSubnav === "combat";
-  if (combat) table.classList.add("combat-history-table");
+  if (combat) {
+    table.classList.add("combat-history-table");
+    if(fields[0]?.editGroup==="Deaths")table.classList.add("death-history-table");
+  }
   const wanted = state.selectedSubnav === "wanted";
   if (wanted) table.classList.add("wanted-history-table");
   const head = document.createElement("thead");
@@ -5850,6 +5881,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   const body = document.createElement("tbody");
   for (const [index, field] of fields.entries()) {
     const row = document.createElement("tr");
+    if(combat&&field.deathTotal)row.classList.add("death-history-total");
     if(wanted && field.wantedLevel!==fields[index-1]?.wantedLevel)row.classList.add("wanted-level-start");
     if(field.cardKey)row.dataset.cardKey=field.cardKey;
     const drone = state.selectedSubnav==="top-fun-drones" && field.description?.startsWith("Route ");
@@ -7391,6 +7423,7 @@ function hoopWarning(change){
 }
 
 function pendingKey(item) {
+  if(item.deathTotal)return "0635cbd9|"+item.path+"|";
   if(item.mode==="range_counter")return "0635cbd9|"+item.path+"|";
   if(item.mode==="robbery" && item.robberyDetail && item.sourcePath)
     return "0635cbd9|"+item.sourcePath+"|";

@@ -1413,6 +1413,8 @@ class SaveEditor:
                              value=str(value) if storage == "int64" else value, unit=spec.get("unit", "value"))
                 if storage != "float":
                     field["gameType"] = storage
+                if base_hash == featurelib.h("deaths") and qualifier_hash == 0:
+                    field["deathTotal"] = True
                 values.append(field)
             if values:
                 rows.append(dict(label=spec.get("label") or self._stat_base_label(spec.get("base")),
@@ -1784,7 +1786,7 @@ class SaveEditor:
         elif domain=="stats" and subnav=="travel":
             rows=travel_history.rows(self)
         elif domain=="stats" and subnav=="combat":
-            rows=combat_history.rows(self)
+            rows=combat_history.rows(self, include_death_history=True)
         elif domain=="stats" and subnav=="wanted":
             rows=wanted_history.rows(self)
         elif domain=="stats" and subnav=="favorites":
@@ -1969,6 +1971,7 @@ class SaveEditor:
                     f"{row.get('path') or ''} {row['label']} "
                     f"{row.get('description') or ''} {row.get('valueLabel') or ''} {row.get('sectionName','')} "
                     f"{row.get('favoriteName') or ''} "
+                    f"{row.get('searchAliases', '')} "
                     f"{row.get('courseCode','')} {row.get('courseAlias','')} "
                     f"{self._activity_search_labels(row) if domain=='activities' and subnav in ('sports','games','top-fun-drones') else ''} "
                     f"{' '.join(x['label'] for x in row.get('detailRows', []))} "

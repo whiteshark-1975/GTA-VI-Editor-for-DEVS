@@ -3592,8 +3592,8 @@
     "sha256": "ad05139628cf6ad8b7fb7976a45903ca816aacd4e79c0c75bbe17630778c0b8c"
   },
   "sections/characters/character_fields.py.txt": {
-    "bytes": 60158,
-    "sha256": "3d49c6a5bb12e1690520025e2282cc8443711ccab46405050b1cad1b74266bd4"
+    "bytes": 60257,
+    "sha256": "b396eec57b09846e5f5c4e1d056d18b7bb5169ab4525c6b3819f1ce6b01df692"
   },
   "sections/characters/index.json": {
     "bytes": 1958,
@@ -3694,6 +3694,10 @@
   "sections/format/packaged-engine.tsv": {
     "bytes": 13587,
     "sha256": "d81daa314be2791970118adffd1141952921e546a27543f230cb08e76f0eb29d"
+  },
+  "sections/format/progress_compare.py.txt": {
+    "bytes": 83021,
+    "sha256": "420773408f2e5910406343e85998080d5530dc7b932eeccb99f6fe56a4c643d6"
   },
   "sections/format/README.md": {
     "bytes": 3327,
@@ -3968,8 +3972,12 @@
     "sha256": "51e0b49c6a4ef06d0562d4454fce536c2fc7bebe671d9eaa6e99e8685ed6dd9f"
   },
   "sections/stats/combat-fields.tsv": {
-    "bytes": 104051,
-    "sha256": "8ff477891fb287c704b558176116caf3f40c5979c7922b60fd56e7a5fc427a46"
+    "bytes": 104592,
+    "sha256": "4301ef503cc1f7fa57c2f12f8bbf0b711b067e42541f776a1fab8cdff6b87bc2"
+  },
+  "sections/stats/combat_history.py.txt": {
+    "bytes": 12679,
+    "sha256": "00873eb855046844cf4e1123337461bbe4c331dc041755cc2292d107fd84af5f"
   },
   "sections/stats/field-guide.md": {
     "bytes": 11761,
@@ -3977,7 +3985,7 @@
   },
   "sections/stats/field-index.tsv": {
     "bytes": 1483,
-    "sha256": "fb541cbf9501b51826b4ba16625ff17ff5f51b3c835944e61a2d5ae98f293016"
+    "sha256": "86fbfbd7221083c0b59a518d8e9dd3ed3af3486e594499bc8bac4aea7dd8a6d9"
   },
   "sections/stats/index.json": {
     "bytes": 2237,
@@ -3988,8 +3996,8 @@
     "sha256": "13dd6b008569762b10fa9a3f759af052e1df7033bfd6b9ecf015f3a3663f2e7a"
   },
   "sections/stats/README.md": {
-    "bytes": 3700,
-    "sha256": "a8d85900bda97fea5e9c0f3adea8b382972e3c2f631d32f875fd9d40fd3f3511"
+    "bytes": 4442,
+    "sha256": "1604061d6983d8e3e0ed25841f8926c6655d720eb8591083f65998b4c2fdc556"
   },
   "sections/stats/shop_categories.json": {
     "bytes": 16153,
@@ -4002,6 +4010,10 @@
   "sections/stats/stats-fields.tsv": {
     "bytes": 249698,
     "sha256": "84df491c85918b6fa5bb6070a243894b734f747d3469b0e9b6f0520d5607ad5f"
+  },
+  "sections/stats/stats_records.py.txt": {
+    "bytes": 7492,
+    "sha256": "953782a4b8302b8f44e8296bfce110f609ad64cd24567fa082096fbd5dcc8a2f"
   },
   "sections/stats/travel-fields.tsv": {
     "bytes": 42346,

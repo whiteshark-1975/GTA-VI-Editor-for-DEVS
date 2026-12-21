@@ -398,6 +398,8 @@ def rows(data, *, include_wallet=True):
         cell(who,"vestArmour",vest.get("armour"),0,amount["limit"] if amount else None,
              amount["expected"] if amount else None,
              "" if amount else "No verified stored or worn vest armour record to edit.")
+        if vest["state"] == "no_vest":
+            result[-1]["values"][-1]["vestAbsent"] = True
     if not include_wallet:
         return result
     row("Cash on hand", "Wallet", "Personal cash and linked totals")

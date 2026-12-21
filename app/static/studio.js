@@ -2373,6 +2373,7 @@ function dossier(parent,records){
         if(label.classList.contains("has-change"))d.open=section.open=true;
       }
     }
+    renderDeathShortcut(nav);
     content.oninput=content.onchange=reviewDrafts;
     reviewDrafts();
   }

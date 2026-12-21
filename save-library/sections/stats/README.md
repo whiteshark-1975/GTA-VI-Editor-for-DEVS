@@ -66,3 +66,9 @@ Use the stat and qualifier together. Menu totals describe the interface. Read ac
 - [statnames__OWNER_LABELS.json](../../generated/named/full/statnames__OWNER_LABELS.json)
 - [statnames__OWNER_NAMES.json](../../generated/named/full/statnames__OWNER_NAMES.json)
 - [statnames__QUALIFIER_NAMES.json](../../generated/named/full/statnames__QUALIFIER_NAMES.json)
+
+## Deaths by cause
+
+Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths**. Search for **Deaths by combat** to go straight to that row. Total deaths, causes and character values are independent. Changing a cause leaves every other count as saved. Mission deaths and suicides share their edits with All Stats.
+
+Combat now shows 699 table controls plus 11 additional history controls. Deaths contains 32 controls in 12 original rows plus four aliases in two rows from All Stats. Counts overlap and cannot be summed. The four-save combat cause totals were 2, 78, 1 and 0, each with zero recorded for Jason and Lucia. Preserve those values. Weapon-specific causes remain with weapon history and sports gear. No story owner has been established for the extra unsigned overall death row.

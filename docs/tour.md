@@ -93,3 +93,9 @@ Choose **Give clothing in bulk** for Lucia, Jason or both. Add missing clothing 
 Mission clothing and luxury watches have separate opt-ins because they can affect progress. Extra database items require an individual selection, one per batch. Changing ownership keeps current and saved outfits intact. More owned pieces can make additional styling options available.
 
 ![Clothing review](wardrobe-bulk.png)
+
+## Deaths by cause
+
+Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths**. Search for **Deaths by combat** to go straight to that row. Total deaths, causes and character values are independent. Changing a cause leaves every other count as saved. Mission deaths and suicides share their edits with All Stats.
+
+![Combat records](death-history.png)

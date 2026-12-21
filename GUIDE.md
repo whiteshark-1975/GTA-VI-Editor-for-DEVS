@@ -34,7 +34,9 @@
 
 ## Stats
 
-Open **Combat** to inspect deaths by cause alongside the overall count. In **Travel**, a taxi ride and a taxi purchase have separate counters. In **Consumption history**, a character edit can update a matching total when both character values already add up to it. An explicit total takes precedence. [See the field guide](save-library/sections/stats/field-guide.md).
+Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths**. Search for **Deaths by combat** to go straight to that row. Total deaths, causes and character values are independent. Changing a cause leaves every other count as saved. Mission deaths and suicides share their edits with All Stats.
+
+ In **Travel**, a taxi ride and a taxi purchase have separate counters. In **Consumption history**, a character edit can update a matching total when both character values already add up to it. An explicit total takes precedence. [See the field guide](save-library/sections/stats/field-guide.md).
 
 **All Stats** puts the shared value beside Lucia and Jason when present. Check the unit before entering amounts, durations or distances. **Completion** pairs checklist credit with record counts and linked counters. Expand an objective to find the remaining tasks. Editing a displayed percentage or team counter alone cannot create missing pickups.
 

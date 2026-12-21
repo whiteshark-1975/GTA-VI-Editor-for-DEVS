@@ -985,7 +985,8 @@ def character_values(data):
                 continue
             label=field["label"]+" · "+row["label"]
             if not path:
-                yield ("Character",f"/character/{field['label'].lower()}/{key}"),label,UNVERIFIED
+                reading = "No vest" if key == "vestArmour" and field.get("vestAbsent") else UNVERIFIED
+                yield ("Character",f"/character/{field['label'].lower()}/{key}"),label,reading
                 continue
             value=field["value"]
             if type(value) is int or (type(value) is float and math.isfinite(value)):

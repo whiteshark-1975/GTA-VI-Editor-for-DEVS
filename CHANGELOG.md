@@ -8,6 +8,9 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Edit deaths by cause](docs/death-history.png) directly from All Stats. Search using the in-game wording. Shared fields use one pending edit.
+- Compare now recognizes a confirmed absent vest and still flags ambiguous armour.
+- Invalid kit values now explain the expected checkbox input.
 - [Give clothing in bulk](docs/wardrobe-bulk.png) to either or both characters while preserving worn and saved outfits.
 - [Raise skills](docs/skills.png) for one or both characters and edit stored vest armour individually.
 - [Review Equipment](docs/equipment.png) across all 12 items, a filter or a selection. Compare per-character inventory evidence and edit Slim Jim thefts separately.

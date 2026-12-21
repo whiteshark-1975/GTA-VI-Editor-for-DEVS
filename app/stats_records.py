@@ -75,12 +75,14 @@ EXTRA_RECORDS = (
     ("Stunt history", "Most spins in one jump", "mostspinsinonejump", 0, "int32", "count", TOTAL),
     ("Stunt history", "Most flips in one jump", "mostflipsinonejump", 0, "int32", "count", TOTAL),
 )
+DEATH_RECORDS = tuple(spec for spec in EXTRA_RECORDS if spec[2] in ("diedinmission", "suicides"))
 
 
-def rows(stats, duplicates, root, stat_path, stat_hash, existing):
+def rows(stats, duplicates, root, stat_path, stat_hash, existing, specs=None):
     """Return only verified saved fields that the curated dossier did not list."""
     records = []
-    specs = (*((*spec, OWNERS) for spec in RECORDS), *EXTRA_RECORDS)
+    if specs is None:
+        specs = (*((*spec, OWNERS) for spec in RECORDS), *EXTRA_RECORDS)
     for group, label, base, qualifier, storage, unit, owners, *scope in specs:
         fields = []
         base_hash, qual_hash = stat_hash(base), stat_hash(qualifier) if qualifier else 0

@@ -1990,3 +1990,41 @@ dialog.crew-skill-dialog {width:min(670px,94vw);margin:auto;box-sizing:border-bo
  .wd-bulk-dialog .wd-bulk-options label{padding:7px}
  .wd-bulk-dialog .wd-bulk-actions{position:static;padding-bottom:0}
 }
+/* Player stats: distinguish shortcuts from saved-value editors */
+.dossier .stat-shortcut{--tile:#69e5d6;overflow:hidden;background:linear-gradient(115deg,color-mix(in srgb,var(--tile) 11%,#0e1929),#0e1929);border-color:color-mix(in srgb,var(--tile) 25%,#19283a)}
+.dossier .stat-shortcut[aria-label*="BuckMe"]{--tile:#a6e68f}
+.dossier .stat-shortcut[aria-label*="Workouts"]{--tile:#ffb885}
+.dossier .stat-shortcut[aria-label*="Stunt"]{--tile:#c0acff}
+.dossier .stat-shortcut small{font-size:12px;color:#c5d6e8}
+.dossier .stat-shortcut::after{color:var(--tile);font-size:16px}
+.dossier .stat-shortcut:is(:hover,:focus-visible){border-color:var(--tile);background:color-mix(in srgb,var(--tile) 17%,#0e1929)}
+.dossier .stat-shortcut strong{letter-spacing:-.02em;color:var(--tile);line-height:1.2;overflow-wrap:anywhere}
+.dossier .stat-jumps button{background:transparent;color:#c2d5e7;font-weight:550;min-height:32px}
+.dossier .stat-jumps button:is(:hover,:focus-visible){background:#163541;color:#fff;border-color:#59d1c5}
+.dossier .stat-jumps span{font-variant-numeric:tabular-nums}
+.dossier .dossier-group[open]>.dossier-line{box-shadow:inset 3px 0 var(--accent)}
+.dossier .dossier-entry:focus-within{background:#152c3f}
+@media(prefers-reduced-motion:no-preference){
+ .dossier .stat-shortcut::after{transition:transform .15s ease-out}
+ .dossier .stat-shortcut:hover::after{transform:translate(2px,2px)}
+}
+@media(max-width:680px){
+ .dossier .stat-jumps{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}
+ .dossier .stat-jumps button{justify-content:space-between}
+ .dossier .stat-shortcut{padding:10px}
+ .dossier .stat-shortcut small{font-size:11px}
+ .dossier .dossier-highlights{gap:7px;margin-bottom:10px}
+}
+.dossier button.stats-death-shortcut,.stats-death-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#a6f6ed;background:#103035;border:1px solid #347877;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:650}
+.stats-death-shortcut::after{content:"→";font-size:16px;line-height:1}
+.dossier button.stats-death-shortcut:hover{background:#185059;border-color:var(--accent)}
+.combat-death-note{padding:10px 12px;border-left:3px solid #eeb271;background:#241f20;color:#f6dcc0;line-height:1.45;font-size:13px;margin:8px 0 12px}
+.death-history-table tbody tr:focus-within{background:#143244;box-shadow:inset 3px 0 var(--accent)}
+.death-history-table input{min-height:36px}
+@media(max-width:680px){
+ .dossier .stats-death-shortcut{width:100%}
+}
+#fieldList .stat-jumps .stats-death-shortcut{color:#8df2df;border:1px solid #37746d;background:#102e36;width:auto}
+#fieldList .combat-death-note{font-size:13px;color:#ffe1bf}
+#fieldList .death-history-table tr.death-history-total{background:#12303c;box-shadow:inset 3px 0 var(--accent)}
+#fieldList .death-history-table tr.death-history-total input{font-weight:700;color:#90f4e3}
