@@ -36,3 +36,5 @@ Verified 255 images and 1,491 metric controls, comprising 1,461 existing counter
 Open **Animals → Animal history** to filter photography, hunting, fishing and extra records. Edit total photos, fish caught or unique species sold alongside their related counters. The same value shares a draft with its other editor views. Peaches and Cheddar Biscuit appear under **Named sightings** when the save records them.
 
 The SARC0001 development fixture shows 41 editable history fields and two named sightings. SARC0003 has neither named sighting. Only a verified Seen value of 1 in the animal list qualifies. Neither changes the 255 catalogue entries or any Examined flag. The three shared totals retain their original types (unsigned 32-bit photos and unique species sold, signed 32-bit fish caught). Duplicate edits through aliases are rejected. Verified export, Compare and Undo on copies. The female wild turkey variant remains unresolved.
+
+Contacts resolves Species sold to Bret Vogel. Animals shows the same saved value in Hunting totals. The two controls share one draft and produce identical saved bytes.

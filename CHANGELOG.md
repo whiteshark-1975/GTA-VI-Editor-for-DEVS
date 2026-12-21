@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- Contacts resolves Species sold to Bret Vogel. Animals shows the same saved value in Hunting totals. The two controls share one draft and produce identical saved bytes.
+
 - [Unlock arcade games and find named records](docs/cabinet-jump.png) · Unlock cabinet access together and find 44 newly identified arcade fields.
 
 - [Inspect individual Ocio pickups](docs/ocio-details.png) · Review four Ocio pickups individually and open Exploration bulk actions on the selected task.

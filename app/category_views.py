@@ -983,6 +983,8 @@ def game_control(editor, path):
         import bottle_records
         animal_history_field = animal_history.control(fields, duplicates, path)
         if animal_history_field:
+            if tuple(animal_history_field["expected"][:3]) == animal_history.BRET_SPECIES_SOLD:
+                return _bret_species_sold(fields, duplicates)
             return animal_history_field
         bottle_field = bottle_records.control(fields, duplicates, path)
         if bottle_field:
@@ -2027,6 +2029,13 @@ def _contact_counter(fields, duplicates, label, base, qualifier, owner="story000
     return field
 
 
+def _bret_species_sold(fields, duplicates):
+    field = _contact_counter(fields, duplicates, "Species sold", "uniquehuntinganimalssold", "animal")
+    if field.get("path"):
+        field["recordName"] = "Bret Vogel"
+    return field
+
+
 def _contact_counters(fields, duplicates):
     def counter(*args, **kwargs):
         return _contact_counter(fields,duplicates,*args,**kwargs)
@@ -2047,7 +2056,7 @@ def _contact_counters(fields, duplicates):
     cards = {
         "Bret Vogel": [counter("Target decks completed", activities2.B_DECKS, activities2.BRET, unit="/ 15"),
                        counter("Overall target decks completed", activities2.B_DECKS, 0, unit="/ 15"),
-                       counter("Species sold", "uniquehuntinganimalssold", "animal"),
+                       _bret_species_sold(fields, duplicates),
                        counter("Animals sold", "huntinganimalssold", activities2.BRET),
                        counter("Cash earned", "huntingcashcollected", activities2.BRET)],
         "Brian Heder": [jobs("brian", "Jobs completed"), sales("brian", "Cash from drop-offs")],

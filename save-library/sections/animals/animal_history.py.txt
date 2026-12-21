@@ -24,6 +24,7 @@ NON_MENU = (
     ("House Cat", "discoverable_name_group_cat"),
 )
 NAMED_SIGHTINGS = ((0xBF2B065A, "Peaches"), (0xDABD068C, "Cheddar Biscuit"))
+BRET_SPECIES_SOLD = (fl.h(SPECIES_SOLD[1]), fl.h("animal"), fl.h(fl.STORY))
 SHARED_COUNTERS = {
     (fl.h(metric[1]), fl.h(qualifier), fl.h(fl.STORY)): metric[2]
     for metric, qualifier in ((PHOTOS, "animal"), (CAUGHT, "fish"), (SPECIES_SOLD, "animal"))
