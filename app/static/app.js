@@ -3245,7 +3245,7 @@ function planRobberyBulk(rows, operation, threshold, pending){
   });
 }
 
-function renderRobberyBulk(container,visibleRows){
+function renderRobberyBulk(container,visibleRows,currentFlag){
   const add=(parent,tag,text="",className="")=>{
     const node=document.createElement(tag);
     node.textContent=text;
@@ -3276,6 +3276,7 @@ function renderRobberyBulk(container,visibleRows){
       return field;
     }
     const field=select("Field",["Fully hit","Hit","Register","Safe","Vault","Robberies","Visits"].map(name=>[name,name]));
+    field.value=currentFlag?.()||"Robberies";
     const action=select("Action",[["on","Check"],["off","Uncheck"]]);
     const scope=select("Scope",[["current","Current filter"],["category","Current category"],
       ["all","All categories"],["selected","Pick locations"]]);
@@ -3400,6 +3401,7 @@ function robberyLocationFilters(list,body,fields,columns){
   const rows=Array.from(body.rows);
   const actions=document.createElement("aside");
   actions.className="robbery-selection";
+  let activeFlag=flags[0];
   let refresh=()=>{};
   const values=key=>fields.map(r=>{
     const v=r.values.find(i=>i.label===key);
@@ -3417,6 +3419,7 @@ function robberyLocationFilters(list,body,fields,columns){
     const unset=data.filter(x=>x===false).length;
     const unknown=data.length-saved-unset;
     button(tabs,key+" · "+(saved+unset?saved+"/"+(saved+unset):"—"),()=>{
+      activeFlag=key;
       filters.replaceChildren();
       const column=columns.indexOf(key);
       for(const row of rows)for(const cell of row.cells)cell.classList.toggle("flag-column",cell.cellIndex===column);
@@ -3474,7 +3477,7 @@ function robberyLocationFilters(list,body,fields,columns){
   body.addEventListener("change",count);
   count();
   panel.append(tabs,filters,actions,note,draft);
-  if(fields.some(row=>row.robberyKey))renderRobberyBulk(panel,()=>fields.filter((_,index)=>!rows[index].hidden));
+  if(fields.some(row=>row.robberyKey))renderRobberyBulk(panel,()=>fields.filter((_,index)=>!rows[index].hidden),()=>activeFlag);
   tabs.firstChild.click();
   list.append(panel);
 }
