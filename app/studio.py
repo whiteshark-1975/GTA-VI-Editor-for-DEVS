@@ -95,8 +95,19 @@ def discover_models(stage, entries):
     try:
         before = vehicles.read(original)
         prior = category_views.vehicle_memory_lists(stage._save)
-        if requested.keys() & dict(prior[kind]).keys():
+        listed = {key for key, _ in prior[kind]}
+        if requested.keys() & listed:
             raise EditorError("stale_field", "Vehicle already discovered. Refresh the checklist.")
+        if any(vehicles.has_legacy_key(model, listed) for model, _ in requested.values()):
+            raise EditorError("stale_field", "An older model key is present. The paired discovery record needs review.")
+        for page in before["pages"] + before["extraPages"]:
+            name, current = page["category"], page["value"]
+            if name not in pages:
+                continue
+            if name == "Transport Vehicles" and not page["consistent"]:
+                raise EditorError("not_editable", "Transport counter disagrees with saved discoveries.")
+            if "cap" in page and (type(current) is not int or current + pages[name] > page["cap"]):
+                raise EditorError("not_editable", f"{name} page limit is {page['cap']} discoveries.")
         built, _ = vehicles.apply(original, {"count": len(requested), "flag": common_flag,
                                              "models": [model for model, _ in requested.values()]})
         saved = featurelib.Save(built)
@@ -124,7 +135,13 @@ def discover_models(stage, entries):
     expected = {**prior, kind: prior[kind] + [(key, requested[key][1]) for key in ordered]}
     if observed != expected:
         raise EditorError("write_failed", "Vehicle discovery verification failed.")
-    stage._commit(built, "dbf71c51", "/discover", "Discovered vehicles", a, b)
+    if len(requested) == 1:
+        key, (_, flag) = next(iter(requested.items()))
+        path = f"/discover{'-driven' if flag==3 else ''}/{key:08x}"
+        label = models[key]["name"] + (" · Discover + Driven" if flag == 3 else "")
+    else:
+        path, label = "/discover", "Discovered vehicles"
+    stage._commit(built, "dbf71c51", path, label, a, b)
     effects = [f"{page} · {a[page]} → {b[page]}" for page in pages]
     if driven:
         effects.append(f"Marked driven · {len(driven)} newly discovered {'vehicle' if len(driven) == 1 else 'vehicles'}")

@@ -623,3 +623,7 @@ A matched transfer is a world-only operation. Owning a card does not provide ins
 ## Garage condition and stock rims
 
 [Storage details and six-save coverage](save-library/sections/garage/README.md#edit-fuel-and-dirt-recognize-stock-rims-and-explain-trackers).
+
+## Transport and Industrial
+
+[Discovery evidence and remaining Off-road test](save-library/sections/vehicles/README.md#vehicle-discovery-evidence).

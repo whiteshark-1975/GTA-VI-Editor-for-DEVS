@@ -6874,14 +6874,14 @@ function planVehicleBulk(rows, operation, pending) {
       return skip(markDriven ? "Already marked driven" : "Already discovered");
     const item=markDriven ? (driven || (row.discoverDriven && discovery)) : discovery;
     if(!item?.path || item.readOnly || (!vehicleDiscoveryModes.has(item.mode) && !(markDriven&&item.mode==="memory_flag")))
-      return skip(markDriven ? "No supported driven edit in this save" : "No supported discovery edit in this save");
+      return skip(row.discoveryBlock||(markDriven ? "No supported driven edit in this save" : "No supported discovery edit in this save"));
     const key=pendingKey(item);
     if(planned.has(key)) return skip("Same saved record is already included");
     if(item.mode==="vehicle_discovery"){
       if(row.discoveryBlock) return skip(row.discoveryBlock);
       if(row.discoveryLimit){
         const group=row.discoveryLimit.group;
-        if(allowances.get(group)<=0) return skip("Linked category counter has reached its verified limit");
+        if(allowances.get(group)<=0) return skip(row.discoveryLimit.reason||"Linked category counter has reached its verified limit");
         allowances.set(group,allowances.get(group)-1);
       }
     }
@@ -6945,6 +6945,7 @@ function renderVehicleBulk(list) {
     const choices=add(manual,"div","","vehicle-bulk-choices");
     const count=add(dialog,"p","","vehicle-bulk-count");
     count.setAttribute("aria-live","polite");
+    const reasons=add(dialog,"div","","vehicle-skip-summary");
     const review=add(dialog,"details","","vehicle-bulk-details");
     add(review,"summary","Review changes and skips");
     const lines=add(review,"ul");
@@ -6995,6 +6996,21 @@ function renderVehicleBulk(list) {
       const selected=scope.value==="selected" ? planRows.length+" selected · " : "";
       count.textContent=selected+ready+" to change · "+(planRows.length-ready)+" skipped";
       stage.disabled=!ready;
+      reasons.replaceChildren();
+      const grouped=new Map();
+      for(const row of planRows){
+        if(!row.reason)continue;
+        if(!grouped.has(row.reason))grouped.set(row.reason,[]);
+        grouped.get(row.reason).push(row);
+      }
+      for(const [reason,items] of grouped){
+        const group=add(reasons,"details");
+        const heading=add(group,"summary");
+        add(heading,"strong",String(items.length));
+        add(heading,"span",reason);
+        const list=add(group,"ul");
+        for(const row of items)add(list,"li",row.name+" · "+row.tab);
+      }
       lines.replaceChildren();
       for(const row of planRows)
         add(lines,"li",row.name+" · "+row.tab+" — "+(row.reason||row.change.description),row.reason?"muted":"");
@@ -7030,6 +7046,7 @@ function renderVehicleBulk(list) {
       stage.disabled=true;
       manual.hidden=scope.value!=="selected";
       count.textContent="Loading vehicle records…";
+      reasons.replaceChildren();
       lines.replaceChildren();
       choices.replaceChildren();
       try{
@@ -7583,7 +7600,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         const reason = main.hint || "No verified edit is available for this save.";
         const status = document.createElement("small");
         status.className = "caution";
-        status.textContent = primary + " · Read only";
+        status.textContent = state.selectedDomain==="vehicles"&&field.discoveryBlock ? reason : primary + " · Read only";
         caption.append(status);
         status.title = reason;
         const locked = bound.lockedTick;

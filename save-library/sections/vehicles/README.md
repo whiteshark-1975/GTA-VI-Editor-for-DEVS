@@ -61,4 +61,10 @@ A base discovery uses the verified vehicle model and updates the linked page and
 
 Four save copies each exposed 254 standout kit flags, six vinyl controls, 8,093 driving fields, 237 respray values and 16 stunt fields. Kit edits use the exact story-owned Boolean record once per qualifier, rejecting duplicates, ambiguous paths and stale values. Extra kit groups are outside the 281 standouts. Vinyl flags remain experimental.
 
-On the early test save 520 new discoveries applied together, including 280 standouts. The other 38 comprised 17 existing records, 20 unsupported base additions and one limited by its page counter. Undo restored the original bytes. A chapter 4 test added 255 missing standouts and reopened all 281 without altering any other section. These are file checks. Console display and persistence still need testing.
+On the early test save 526 new discoveries applied together, including 280 standouts. The other 32 comprised 17 existing records, 14 unsupported base additions and one limited by its page counter. Undo restored the original bytes. A chapter 4 test added 255 missing standouts and reopened all 281 without altering any other section. These are file checks. Console display and persistence still need testing.
+
+## Vehicle discovery evidence
+
+Transport matched all six underlying vehicle keys across 80 related snapshots from 36 sessions. Taxi already had a working key. Rental Bus uses 0df7de53 and Furrow uses 35d92731 on the Industrial page. Preserve existing legacy entries and reject conflicting counter updates. The Off-road page still needs before and after saves for natural scans seven and eight.
+
+Transport advanced from 1 to 6 on an early save and from 3 to 6 on Company Cars. The released 999% save needed zero additional Discover or Driven records. Garage and inventory stayed unchanged.

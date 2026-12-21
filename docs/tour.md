@@ -233,3 +233,9 @@ Open a vehicle in **Garage → Garage & service**. Fuel and dirt appear above th
 **Wheels & tyres** distinguishes a saved stock rim setting from an empty component slot. A different scale replaces the setting for that axle. The tracker label explains when impound status or mismatched records prevent removal. Safehouse parking removal is experimental.
 
 ![Garage condition inputs](garage-condition.png)
+
+## Vehicle discovery
+
+Discover Airport Bus, Bus, Dashound, Rental Bus, Seacab and Stanley Furrow individually or in bulk. Open a skip reason to see exactly which vehicles it covers. Driven has its own action. Neither action puts a vehicle in your garage.
+
+![Vehicle skip reasons](vehicle-skips.png)

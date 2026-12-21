@@ -353,14 +353,7 @@ def distinguish_records(rows):
 
 # Project-supplied Save Garage 1.61.0 corrections, retained in 1.63.1.
 # Both keys can coexist. Only the compendium key carries the discovery state.
-VEHICLE_KEYS = {
-    # Rental Bus game name: https://www.leonidapedia.wiki/vehicles/brute-rental-bus
-    "rentalbus": (0xBE819C63, vehicles.key_of("rentbus")),
-    "transgressor": (0x59B35F0C, 0x31FF82BB),
-    "216cstreamer": (0x8316534F, 0xD88841AB),
-    "furrowtc2350": (0x375E35B9, 0x35D92731),
-    "calder": (0x6C2BB75F, 0x1EEC0540),
-}
+VEHICLE_KEYS = vehicles.KEY_ALIASES
 
 
 def catalog(name):
@@ -399,7 +392,7 @@ def base_catalog():
         # Accept either revision of chapter 35, without falling back to model flags.
         if model in VEHICLE_KEYS and key in VEHICLE_KEYS[model]:
             key = VEHICLE_KEYS[model][1]
-        elif (not model and key not in (0x865B7F60, 0x7FC98542)) or (model and key != vehicles.key_of(model)):
+        elif (not model and key not in (vehicles.TAXI_KEY, 0x7FC98542)) or (model and key != vehicles.key_of(model)):
             unnamed.append((page, name))
             continue
         if key in records:
@@ -459,7 +452,7 @@ def can_discover(key, model):
 
 def base_vehicle_page(key, model):
     """Only compendium models belong to the six Service and nine Cars groups."""
-    if key == 0x865B7F60 or model in vehicles.UNCOUNTED_PAGES["Transport Vehicles"]:
+    if key == vehicles.TAXI_KEY or model in vehicles.TRANSPORT_MODELS:
         return "Transport"
     page = vehicles.PAGE_OF.get(model, (None,))[0]
     return {"Muscle Cars": "Muscle", "Off-Road Vehicles": "Off-road"}.get(page, page)
@@ -473,10 +466,14 @@ def vehicle_rows(editor, tab, choice):
     models, _, standout_names = base_catalog()
     result = []
     counters = None
+    transport_valid = False
     if tab != "standouts":
         try:
             counters = featurelib.Stats(editor._save.text(featurelib.STATS))
-        except (featurelib.money.SaveError, KeyError, TypeError, ValueError):
+            if tab == "service":
+                _, transport_valid = vehicles.transport_status(vehicle_memory_lists(editor._save)[compendium.T_VEHICLES],
+                    counters.value(vehicles.STUDIED, vehicles.TRANSPORT_COUNTER))
+        except (featurelib.FeatureError, featurelib.money.SaveError, KeyError, TypeError, ValueError):
             pass
 
     def add(key, label, page, unverified=False):
@@ -492,24 +489,51 @@ def vehicle_rows(editor, tab, choice):
             ]
         elif key in listed:
             record["description"] += " · unresolved save state"
+            record["discoveryBlock"] = "The saved record has an unresolved flag or duplicate key"
         elif key in models and can_discover(key, models[key]["model"]):
-            group, qualifier = vehicles.PAGE_OF[models[key]["model"]]
+            model = models[key]["model"]
+            group, qualifier = vehicles.PAGE_OF[model]
             old = counters.value(vehicles.STUDIED, qualifier) if counters else None
             totals = [counters.value(vehicles.STUDIED, q) for q in (vehicles.C_BASE, vehicles.C_VEHICLES)] if counters else []
-            if old is None or any(n is None for n in totals):
-                record["discoveryBlock"] = "Linked discovery counters could not be verified"
+            reason = ""
+            if vehicles.has_legacy_key(model, listed):
+                reason = "An older model key is present. The paired discovery record needs review."
+            elif old is None or any(n is None for n in totals):
+                reason = "Linked discovery counters could not be verified"
+            elif qualifier == vehicles.TRANSPORT_COUNTER and not transport_valid:
+                reason = "Transport counter disagrees with saved discoveries"
             elif qualifier in vehicles.CAPS:
-                record["discoveryLimit"] = {"group":group,"room":max(0, vehicles.CAPS[qualifier]-old)}
-            record["values"].append({"label": "Discovered", "type": "boolean", "value": False,
+                cap = vehicles.CAPS[qualifier]
+                limit = "Off-road legacy page limit · 7 discoveries" if group == "Off-Road Vehicles" else f"{group} page limit · {cap} discoveries"
+                record["discoveryLimit"] = {"group":group,"room":max(0, cap-old),"reason":limit}
+                if old >= cap:
+                    reason = limit
+            if reason:
+                record["discoveryBlock"] = reason
+                record["values"].append({"label": "Discovered", "type": "boolean", "value": False,
+                                         "readOnly": True, "hint": reason})
+            else:
+                record["values"].append({"label": "Discovered", "type": "boolean", "value": False,
                                      "section": "dbf71c51", "path": f"/discover/{key:08x}",
                                      "mode": "vehicle_discovery", "expected": False, "discoveryGroup": group})
-            if tab != "standouts":
-                record["discoverDriven"] = dict(label="Discover + Driven", recordName=label, type="boolean", value=False,
+                if tab != "standouts":
+                    record["discoverDriven"] = dict(label="Discover + Driven", recordName=label, type="boolean", value=False,
                                                 section="dbf71c51", path=f"/discover-driven/{key:08x}",
                                                 mode="vehicle_discovery", expected=False)
         else:
+            model = models.get(key, {}).get("model")
+            grade = vehicles.grade(model)
+            if grade == "likely":
+                reason = "Likely mapping · game-written discovery unverified"
+            elif model in vehicles.NOT_OFFERED:
+                why = vehicles.NOT_OFFERED[model]
+                reason = ("Legacy mapping · discovery key unverified" if why.startswith("key weak") else
+                          "Edition or pack entitlement · discovery grant unavailable")
+            else:
+                reason = "Individual discovery unavailable"
+            record["discoveryBlock"] = reason
             record["values"].append({"label": "Discovered", "type": "boolean", "value": False,
-                                     "readOnly": True, "hint": "Individual discovery unavailable"})
+                                     "readOnly": True, "hint": reason})
         result.append(record)
 
     if tab == "standouts":
@@ -549,7 +573,7 @@ def vehicle_rows(editor, tab, choice):
 
     def rank(pair):
         key, record = pair
-        return MODEL_RANK.get("taxi" if key == 0x865B7F60 else record["model"], len(MODEL_RANK))
+        return MODEL_RANK.get("taxi" if key == vehicles.TAXI_KEY else record["model"], len(MODEL_RANK))
 
     for key, model in sorted(models.items(), key=rank):
         page = base_vehicle_page(key, model["model"])

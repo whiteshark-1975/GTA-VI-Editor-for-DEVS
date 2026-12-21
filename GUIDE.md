@@ -301,3 +301,7 @@ This copies one measured world pickup and its captured expiration when present. 
 Open a vehicle in **Garage → Garage & service**. Fuel and dirt appear above the vehicle details. Enter a percentage from 0 to 100 with up to two decimals, or choose Refuel or Clean. Use one method per reading. An absent reading stays absent. Setting the repair price to zero leaves actual damage unchanged.
 
 **Wheels & tyres** distinguishes a saved stock rim setting from an empty component slot. A different scale replaces the setting for that axle. The tracker label explains when impound status or mismatched records prevent removal. Safehouse parking removal is experimental.
+
+## Vehicle discovery
+
+Discover Airport Bus, Bus, Dashound, Rental Bus, Seacab and Stanley Furrow individually or in bulk. Open a skip reason to see exactly which vehicles it covers. Driven has its own action. Neither action puts a vehicle in your garage.

@@ -2511,3 +2511,13 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
  .studio .service-page .service-controls>.garage-condition-field:has(input){grid-column:auto}
  .studio .garage-condition-field small{font-size:12px;line-height:1.3}
 }
+.vehicle-skip-summary:empty{display:none}
+.vehicle-skip-summary details{border-bottom:1px solid #293b4e}
+.vehicle-skip-summary summary{display:flex;align-items:center;gap:10px;padding:8px 4px;cursor:pointer;font-size:13px;color:#d4e4f4;line-height:1.4;list-style:none}
+.vehicle-skip-summary summary::after{content:"+";margin-left:auto;color:#8ceade;font-size:16px}
+.vehicle-skip-summary details[open] summary::after{content:"−"}
+.vehicle-skip-summary summary:hover{background:#15283a}
+.vehicle-skip-summary summary:focus-visible{outline:2px solid #78edda;border-radius:4px}
+.vehicle-skip-summary strong{min-width:3ch;text-align:center;padding:3px 6px;border-radius:6px;color:#d4efff;background:#233e56;font-variant-numeric:tabular-nums}
+.vehicle-bulk-dialog .vehicle-skip-summary ul{list-style:none;margin:0 0 8px;padding:0 10px 0 14px;max-height:22dvh;overflow:auto;overscroll-behavior:contain}
+.vehicle-skip-summary li{font-size:13px;line-height:1.5;color:#bacde0;padding:4px 0}

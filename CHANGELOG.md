@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Vehicles](docs/vehicle-skips.png) · Discover Airport Bus, Bus, Dashound, Rental Bus, Seacab and Stanley Furrow individually or in bulk. Open a skip reason to see exactly which vehicles it covers. Driven has its own action. Neither action puts a vehicle in your garage.
+
 - [Garage service](docs/garage-condition.png) · Edit fuel and dirt, recognize stock rims and explain trackers. Fixed a case where selecting a rim scale could append a second setting.
 
 - [Transfer a world pickup](docs/card-transfer.png) from a matched card capture while keeping ownership, collection flags and game time intact.
