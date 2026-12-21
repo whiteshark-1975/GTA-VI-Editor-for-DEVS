@@ -163,3 +163,13 @@ Compare styles groups named garments within the same character, category and slo
 - [kit-drawable-evidence.tsv](kit-drawable-evidence.tsv)
 - [npc-drawables.tsv](npc-drawables.tsv)
 - [wardrobe-npc-references.json](wardrobe-npc-references.json)
+
+## Clothing ownership review
+
+Choose **Give clothing in bulk** for Lucia, Jason or both. Add missing clothing across the catalogue, use the current category and filter, or pick individual styles. Review skipped items and add the selection to your changes. Apply once.
+
+Mission clothing and luxury watches have separate opt-ins because they can affect progress. Extra database items require an individual selection, one per batch. Changing ownership keeps current and saved outfits intact. More owned pieces can make additional styling options available.
+
+The four-save audit counted 2,489 entries in 14 categories for Lucia and 2,339 in 15 for Jason. Owned counts were 0/42, 2,437/2,334 (release v1.0.2), 179/171 and 1,106/1,345 respectively. Counts include experimental entries. The early save gained 4,054 garments across both owners. A second save gained 1,963 while retaining all 20 filled outfits. Jason’s fifth outfit gained choices for two pieces. Both exports reopened, and Undo restored the original bytes. Console persistence remains untested.
+
+Bulk additions use owner-specific inventory space and preserve pending edits. Only the matching garment unlocks may rise with these additions. Worn items without verified inventory rows, ambiguous ownership and pending body changes require separate review.

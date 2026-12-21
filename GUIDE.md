@@ -85,6 +85,10 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Choose **Give clothing in bulk** for Lucia, Jason or both. Add missing clothing across the catalogue, use the current category and filter, or pick individual styles. Review skipped items and add the selection to your changes. Apply once.
+
+Mission clothing and luxury watches have separate opt-ins because they can affect progress. Extra database items require an individual selection, one per batch. Changing ownership keeps current and saved outfits intact. More owned pieces can make additional styling options available.
+
 Give or remove individual styles. Back to results returns to the list you were browsing. [See the controls](docs/tour.md#compare-styles-of-one-garment).
 
 [Full outfit editor and body changer instructions](README.md#outfit-editor-and-body-changer) cover **Wearing now**, **Body**, **Saved outfits**, **Outfit library**, **XENO catalogue**, **NPC pieces** and individual ownership. Select the character first. Protect a favourite outfit by choosing another eligible destination. Face-only edits, whole looks and wardrobe ownership affect different records.

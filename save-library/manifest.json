@@ -3624,8 +3624,8 @@
     "sha256": "b4d2b66475a4d7b311ba6d91d045a48bc167c6c6a8346540b8965f13de5bc606"
   },
   "sections/clothing/README.md": {
-    "bytes": 10478,
-    "sha256": "5068719535312f686e7e463d61050ba8d00e193c18b66c5586e99261ac956573"
+    "bytes": 11793,
+    "sha256": "36fefd444b6d0567ff4d46885acbcf272ad4b87cdf96be6bf676018a3cb00373"
   },
   "sections/clothing/upstream-1.65.md": {
     "bytes": 809,
@@ -3634,6 +3634,10 @@
   "sections/clothing/wardrobe-npc-references.json": {
     "bytes": 10615,
     "sha256": "d0a3ebaf0b082da0508020d15a85c65fbf35e30708352b8247f1fa35b2a496bb"
+  },
+  "sections/clothing/wardrobe_fields.py.txt": {
+    "bytes": 26475,
+    "sha256": "11b1e3e07193f146d00b67dd41dcad21ae37f87428adea9e2919a49f301e24bf"
   },
   "sections/collectibles/bottles-fields.tsv": {
     "bytes": 989,

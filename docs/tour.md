@@ -85,3 +85,11 @@ In **Vitals**, check who is active before changing current health. A stored vest
 In **Skills**, choose **Auto Set skills**, select one or both characters and pick a target from 1 to 99. Review each increase before adding it to your changes. Higher scores and pending edits stay intact.
 
 ![Skill preview](skills.png)
+
+## Wardrobe ownership review
+
+Choose **Give clothing in bulk** for Lucia, Jason or both. Add missing clothing across the catalogue, use the current category and filter, or pick individual styles. Review skipped items and add the selection to your changes. Apply once.
+
+Mission clothing and luxury watches have separate opt-ins because they can affect progress. Extra database items require an individual selection, one per batch. Changing ownership keeps current and saved outfits intact. More owned pieces can make additional styling options available.
+
+![Clothing review](wardrobe-bulk.png)

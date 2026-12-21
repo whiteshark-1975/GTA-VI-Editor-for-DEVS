@@ -121,6 +121,7 @@ async function openEditor(resuming=false) {
   state.vehicleGarage=null;
   state.vehicleSelection=new Set();
   state.weaponSelection=new Set();
+  state.wardrobeSelection=new Set();
   state.equipmentSelection=new Set();
   state.equipmentFilter="all";
   state.rangeLevels.clear();
@@ -7775,7 +7776,7 @@ function buildChanges(pending){
       if(snapshot && group.some(c=>c.item.expected!==group[0].item.expected))
         throw new Error("Discard outdated "+mode+" changes before applying.");
       changes.push({section:mode==="character"?"22a87829":"d3f59a5e",path:"/"+mode+"/batch",mode,
-        value:Object.fromEntries(group.map(c=>[c.item.path,c.value])),
+        value:Object.fromEntries(group.map(c=>[c.item.bulkWardrobe?c.item.path.replace("/item/","/bulkItem/"):c.item.path,c.value])),
         expected:snapshot?group[0].item.expected:Object.fromEntries(group.map(c=>[c.item.path,c.item.expected]))});
     }
     for (const {item,input,value,drivePath,expected} of pending) {
@@ -8044,7 +8045,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
@@ -8312,6 +8313,52 @@ function discardScope(mode,title){
   renderFields();
 }
 
+function planWardrobeBulk(pages, filter, options, pending) {
+  const wardrobeDrafts=[...pending.values()].filter(change=>change.item.mode==="wardrobe");
+  const bodyPending=wardrobeDrafts.some(change=>change.item.path.includes("/body/"));
+  let extraReady=wardrobeDrafts.some(change=>change.item.bulkExtra);
+  const output=[];
+  for(const page of pages){
+    const planned=new Set();
+    const who=page.who;
+    const alreadyAdding=new Set(wardrobeDrafts.filter(change=>change.item.path.startsWith(who+"/item/")&&change.value===true)
+      .map(change=>change.item.path.split("/")[2]));
+    let remaining=(page.bulkRoom??0)-alreadyAdding.size;
+    let verifiedRemaining=(page.bulkVerifiedRoom??page.bulkRoom??0)-alreadyAdding.size;
+    for(const garment of page.clothes.filter(row=>filter(row,who))){
+      const {id,name,group}=garment;
+      const row={name,group,who};
+      const item={mode:"wardrobe",section:"d3f59a5e",path:who+"/item/"+id,label:name,sectionName:who,
+        expected:page.expected,value:garment.owned,bulkWardrobe:true,bulkExtra:garment.extra};
+      const key=pendingKey(item);
+      let reason="";
+      if(planned.has(id)) reason="Same saved item already included";
+      else if(pending.has(key)) reason="Already has a pending edit";
+      else if(garment.owned) reason="Already owned";
+      else if(bodyPending) reason="Apply the pending body change separately";
+      else if(page.warning||garment.reason==="Unverified") reason="Ownership could not be verified";
+      else if(garment.reason==="Wearing") reason="Currently worn without a verified inventory row";
+      else if((garment.missionSensitive||garment.story)&&!options.story) reason="Mission-sensitive item";
+      else if(garment.luxury&&!options.watches) reason="Luxury-watch reward";
+      else if(garment.extra&&(!options.extra||options.scope!=="selected")) reason="Select an experimental item individually";
+      else if(garment.extra&&extraReady) reason="Only one experimental database item per batch";
+      else if(remaining<=0) reason="Inventory capacity reserved or reached";
+      if(reason) output.push({...row,reason});
+      else{
+        planned.add(id);
+        remaining--;
+        if(garment.extra) extraReady=true;
+        const warnings=[garment.missionSensitive||garment.story?"Mission-sensitive":null,
+          garment.luxury?"May affect hideout credit":null,garment.experimental?"Experimental":null,
+          verifiedRemaining--<=0?"Beyond verified console inventory size":null].filter(Boolean);
+        output.push({...row,key,change:{item,value:true,description:["Give clothing",...warnings].join(" · "),
+          origin:{area:"wardrobe",tab:who,wardrobe:group}}});
+      }
+    }
+  }
+  return output;
+}
+
 function renderWardrobe(list) {
   const page=state.fields[0];
   $("#fieldTotal").textContent="";
@@ -8346,6 +8393,9 @@ function renderWardrobe(list) {
   if (!page.warning) add(headline,"span","muted",page.inUse+" / "+page.limit+" saved outfits");
   const discard=button(headline,"Discard wardrobe edits",()=>discardScope("wardrobe","wardrobe"));
   discard.className="wd-reset";
+  const launch=button(headline,"Give clothing in bulk",()=>openBulk());
+  launch.className="secondary wd-bulk-open";
+  launch.setAttribute("aria-haspopup","dialog");
   if (page.warning) add(root,"p","muted",page.warning);
   if (!page.layers) {add(root,"p","muted","Restart the editor server to load the outfit tools.");return;}
   const tabs=add(root,"div","wd-bar wd-main");
@@ -8400,6 +8450,156 @@ function renderWardrobe(list) {
     return add(t,"tbody");
   }
   const garments=new Map(page.clothes.map(r=>[r.id,r]));
+  const clothingGroups=new Set(page.clothes.map(r=>r.group));
+  const owners=["lucia","jason"];
+  const ownerLabel=owner=>owner[0].toUpperCase()+owner.slice(1);
+  function openBulk(){
+    const revision=state.revision;
+    const queryScope=group==="All"||clothingGroups.has(group);
+    const localFilter=(row)=>{
+      if(group!=="All"&&row.group!==group) return false;
+      if(row.extra&&!view.extra) return false;
+      if(styleView ? (!row.styleFamily||JSON.stringify([row.layer,row.styleFamily])!==styleView.key)
+        : !match(row.name,row.group,...row.aliases)) return false;
+      return filter==="All"||(filter==="Owned"?row.owned:filter==="Missing"?!row.owned:row.reason==="Wearing");
+    };
+    const abort=new AbortController();
+    const loaded=new Map([[who,Promise.resolve(page)]]);
+    state.wardrobeSelection ??= new Set();
+    const dialog=add(document.body,"dialog","wd-bulk-dialog");
+    dialog.setAttribute("aria-label","Give clothing in bulk");
+    add(dialog,"h2","","Give clothing in bulk");
+    add(dialog,"p","muted","Add clothing without changing what either character wears or what’s in their saved outfits.");
+    const controls=add(dialog,"div","wd-bulk-controls");
+    const owner=add(add(controls,"label","","Character "),"select");
+    for(const name of [...owners,"both"])add(owner,"option","",name==="both"?"Both characters":ownerLabel(name)).value=name;
+    owner.value=who;
+    const scope=add(add(controls,"label","","Scope "),"select");
+    for(const [key,label] of [["current","Current category, search and filter"],["all","All clothing categories"],["selected","Pick individual items"]]){
+      const choice=add(scope,"option","",label);
+      choice.value=key;
+      if(key==="current") choice.disabled=!queryScope;
+    }
+    scope.value=queryScope?"current":"all";
+    const settings=add(dialog,"div","wd-bulk-options");
+    function option(label){
+      const wrap=add(settings,"label");
+      const tick=add(wrap,"input");
+      tick.type="checkbox";
+      add(wrap,"span","",label);
+      return tick;
+    }
+    const story=option("Include mission-sensitive clothing · Early ownership may block missions");
+    const watches=option("Include luxury watches · Early ownership may affect hideout credit");
+    const extra=option("Include one extra database item when picked · The game may drop it");
+    const manual=add(dialog,"section","wd-bulk-selection");
+    const search=add(add(manual,"label","","Find clothing to select "),"input");
+    search.type="search";
+    const choices=add(manual,"div","wd-bulk-choices");
+    const pageTools=add(manual,"div","wd-bulk-picker-pages");
+    const back=button(pageTools,"Previous",()=>{pickerPage--;drawChoices();back.focus();});
+    const pageCount=add(pageTools,"span","muted");
+    const next=button(pageTools,"Next",()=>{pickerPage++;drawChoices();next.focus();});
+    const count=add(dialog,"p","wd-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","wd-bulk-details");
+    add(detail,"summary","","Review changes and skips");
+    const lines=add(detail,"ul");
+    const actions=add(dialog,"div","wd-bulk-actions");
+    button(actions,"Cancel",()=>dialog.close()).className="secondary";
+    const stage=button(actions,"Add to changes",()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      draw();
+      refreshApplyButton();
+      launch.focus();
+    });
+    dialog.onclose=()=>{abort.abort();dialog.remove();if(launch.isConnected)launch.focus();};
+    let loading=true, revisionRequest=0, activePages=[], pickerPage=0;
+    const selectionKey=(owner,id)=>owner+"/item/"+id;
+    const selectionFilter=(row,owner)=>state.wardrobeSelection.has(selectionKey(owner,row.id));
+    const plan=()=>planWardrobeBulk(activePages,scope.value==="all"?()=>true:scope.value==="current"?localFilter:selectionFilter,
+      {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked},state.pending);
+    function preview(){
+      extra.parentElement.hidden=scope.value!=="selected";
+      if(loading) return;
+      const data=plan();
+      const ready=data.filter(row=>row.change);
+      count.textContent=ready.length+" to give · "+(data.length-ready.length)+" skipped"+
+        (scope.value==="selected"?" · "+data.length+" selected":"")+
+        (ready.some(row=>row.change.description.includes("Beyond verified console inventory size"))?
+          " · Some grants exceed the verified console inventory size":"");
+      stage.disabled=!ready.length;
+      lines.replaceChildren();
+      if(detail.open) for(const row of data)
+        add(lines,"li",row.reason?"muted":"",ownerLabel(row.who)+" · "+row.name+" — "+(row.reason||row.change.description));
+    }
+    function drawChoices(){
+      choices.replaceChildren();
+      const text=search.value.trim().toLowerCase();
+      const found=activePages.flatMap(({who,clothes})=>clothes.filter(row=>
+        [row.name,row.group,...row.aliases].join(" ").toLowerCase().includes(text)).map(row=>({row,who})));
+      const size=60;
+      pickerPage=Math.max(0,Math.min(pickerPage,Math.ceil(found.length/size)-1));
+      const offset=pickerPage*size;
+      back.disabled=offset===0;
+      next.disabled=offset+size>=found.length;
+      pageCount.textContent=found.length?(offset+1)+"–"+Math.min(offset+size,found.length)+" of "+found.length:"No matching clothing";
+      for(const {row,who} of found.slice(offset,offset+size)){
+        const line=add(choices,"label","wd-bulk-pick");
+        const tick=add(line,"input");
+        tick.type="checkbox";
+        const key=selectionKey(who,row.id);
+        tick.checked=state.wardrobeSelection.has(key);
+        add(line,"span","",ownerLabel(who)+" · "+row.name);
+        tick.onchange=()=>{
+          if(tick.checked) state.wardrobeSelection.add(key);
+          else state.wardrobeSelection.delete(key);
+          preview();
+        };
+      }
+    }
+    async function read(name){
+      if(!loaded.has(name))
+        loaded.set(name,api("/api/fields?section=d3f59a5e&domain=wardrobe&subnav="+name,{signal:abort.signal})
+                    .then(({fields})=>fields[0]).catch(error=>{loaded.delete(name);throw error;}));
+      return loaded.get(name);
+    }
+    async function load(){
+      const request=++revisionRequest;
+      loading=true;
+      stage.disabled=true;
+      count.textContent="Reading clothing ownership…";
+      lines.replaceChildren();
+      manual.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      try{
+        const data=await Promise.all((owner.value==="both"?owners:[owner.value]).map(read));
+        if(abort.signal.aborted||request!==revisionRequest)return;
+        if(data.some(r=>!r||!Array.isArray(r.clothes)||r.expected!==page.expected))
+          throw Error("The wardrobe changed or could not be read. Close the review and reload.");
+        activePages=data;
+        loading=false;
+        pickerPage=0;
+        if(!manual.hidden)drawChoices();
+        preview();
+        const unavailable=data.filter(r=>r.problem||r.warning).map(r=>ownerLabel(r.who));
+        if(unavailable.length)count.textContent+=" · Unverified wardrobe for "+unavailable.join(", ");
+      }catch(error){
+        if(!abort.signal.aborted&&request===revisionRequest)count.textContent=error.message;
+      }
+    }
+    owner.onchange=scope.onchange=load;
+    story.onchange=watches.onchange=extra.onchange=preview;
+    search.oninput=()=>{pickerPage=0;drawChoices();};
+    detail.ontoggle=preview;
+    dialog.showModal();
+    load();
+  }
   const field=(kind,id)=>({mode:"wardrobe",section:"d3f59a5e",path:who+"/"+kind+"/"+id,expected:page.expected});
   function slotTarget(control,kind,id){
     control.dataset.mode="wardrobe";

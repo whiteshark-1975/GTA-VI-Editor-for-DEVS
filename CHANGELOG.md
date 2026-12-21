@@ -8,6 +8,7 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Give clothing in bulk](docs/wardrobe-bulk.png) to either or both characters while preserving worn and saved outfits.
 - [Raise skills](docs/skills.png) for one or both characters and edit stored vest armour individually.
 - [Review Equipment](docs/equipment.png) across all 12 items, a filter or a selection. Compare per-character inventory evidence and edit Slim Jim thefts separately.
 - [Give weapons and variants](docs/weapon-grants.png) to either character or both, preview skips and stage discoveries independently. [Gun setup](docs/weapon-kits.png) now previews fitted and pending kits. Added eight weapon images.

@@ -62,6 +62,8 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ## Wardrobe
 
+[Clothing ownership](save-library/sections/clothing/README.md) includes 2,489 Lucia and 2,339 Jason entries. Review individual styles or bulk additions separately from equipped pieces.
+
 ### Lucia wardrobe · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/wardrobe.md)
 
 **Views** — Wearing now, Body, Saved outfits, Outfit library, XENO catalogue, NPC pieces, All.

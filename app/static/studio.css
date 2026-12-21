@@ -1939,3 +1939,54 @@ dialog.crew-skill-dialog {width:min(670px,94vw);margin:auto;box-sizing:border-bo
   .crew-skill-preview:has(>li:nth-child(14)) li:nth-child(-n+7) {border-left:2px solid #ffae7e}
   .crew-skill-preview:has(>li:nth-child(14)) li:nth-child(n+8) {border-left:2px solid #59dbc9}
 }
+/* Wardrobe fitting room and ownership review */
+#fieldList .wardrobe>.wd-bar:first-child{background:linear-gradient(100deg,color-mix(in srgb,var(--wd) 10%,#101924),#101924);border-left:3px solid var(--wd);gap:10px 18px}
+.wardrobe .wd-main button.active,.wardrobe .wd-categories button.active{background:color-mix(in srgb,var(--wd) 15%,#101924);color:var(--wd);border-color:var(--wd)}
+.wardrobe .wd-table tbody td:first-child{font-weight:600;line-height:1.35}
+.wardrobe .wd-table small{font-weight:400;font-size:12px}
+.wardrobe .wd-table tr:focus-within{background:#1b3042}
+.wardrobe .wd-table input[type=checkbox]{cursor:pointer;width:20px;height:20px}
+.wardrobe .wd-bar .wd-bulk-open,.wardrobe .wd-bulk-open{color:#08171d;background:var(--wd);font-weight:750;border:1px solid transparent}
+.wardrobe .wd-bulk-open:hover{filter:brightness(1.1)}
+.wd-bulk-dialog{box-sizing:border-box;width:min(760px,96vw);max-height:92dvh;background:#101d2c;color:#ecf5ff;border:1px solid #405672;border-radius:16px;padding:20px;overflow:auto;overscroll-behavior:contain}
+.wd-bulk-dialog::backdrop{background:#050a14bf}
+.wd-bulk-dialog :is(h2,h3,p){margin:0 0 12px}
+.wd-bulk-dialog :is(p,label,summary){font-size:13px;line-height:1.45}
+.wd-bulk-controls,.wd-bulk-options,.wd-bulk-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:12px 0}
+.wd-bulk-controls select{display:block;width:100%;margin-top:5px;padding:9px;color:#eff8ff;background:#091322;border:1px solid #466079;border-radius:7px}
+.wd-bulk-dialog input[type=checkbox]{accent-color:#66e8d6;width:18px;height:18px;vertical-align:middle}
+.wd-bulk-options label,.wd-bulk-pick{background:#192c40;padding:9px;border-radius:7px;cursor:pointer;overflow-wrap:anywhere}
+.wd-bulk-options label:has(:checked),.wd-bulk-pick:has(:checked){box-shadow:inset 3px 0 #67e6d5}
+.wd-bulk-choices{max-height:25dvh;overflow:auto}
+.wd-bulk-count{background:#10343c;color:#87f4dd;font-weight:700;font-variant-numeric:tabular-nums;padding:12px;border-radius:8px;margin:10px 0}
+.wd-bulk-details{overflow-wrap:anywhere;color:#c5d5e8;max-height:25dvh;overflow:auto}
+.wd-bulk-actions,.wd-bulk-selection{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wd-bulk-actions{position:sticky;bottom:-20px;background:#101d2c;padding:12px 0;justify-content:flex-end}
+@media(max-width:760px){
+ .wardrobe :is(.wd-main,.wd-categories){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px;margin:6px 0}
+ .wardrobe :is(.wd-main,.wd-categories)>*{flex:none;white-space:nowrap;min-height:36px}
+ #fieldList .wardrobe>.wd-bar:first-child{padding:7px;gap:6px 10px;font-size:12px}
+ .wd-bulk-controls,.wd-bulk-options,.wd-bulk-choices{grid-template-columns:minmax(0,1fr)}
+ .wd-bulk-dialog{padding:12px}
+ .wd-bulk-actions{bottom:-12px}
+}
+@media(max-width:760px){
+ .desk:has(.wardrobe) .toolbelt:not(:has(details[open])),body:has(.wardrobe) .top-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-block:4px;max-width:100%;min-width:0}
+ .desk:has(.wardrobe) .toolbelt>*,body:has(.wardrobe) .top-actions>*{flex:none;white-space:nowrap}
+ .wardrobe .wd-main .active{box-shadow:inset 0 -2px var(--wd)}
+}
+.wd-bulk-dialog [hidden]{display:none}
+.wd-bulk-selection:not([hidden]){display:block}
+.wd-bulk-picker-pages{display:flex;justify-content:space-between;align-items:center}
+.wd-bulk-options label,.wd-bulk-pick{display:flex;align-items:flex-start;gap:7px}
+.wd-bulk-dialog input[type=checkbox]{flex:none;margin:1px 0}
+.wd-bulk-dialog input[type=search]{width:100%;margin-top:5px}
+.wd-bulk-dialog .wd-bulk-count{margin:12px 0}
+.wd-bulk-details summary{cursor:pointer;color:#81eee2;padding:6px 0}
+.wd-bulk-dialog button.secondary{background:#203349;color:#cfe4fa;border:1px solid #425871}
+@media(max-width:520px){
+ .wd-bulk-dialog .wd-bulk-choices{max-height:20dvh}
+ .wd-bulk-dialog .wd-bulk-options{gap:5px}
+ .wd-bulk-dialog .wd-bulk-options label{padding:7px}
+ .wd-bulk-dialog .wd-bulk-actions{position:static;padding-bottom:0}
+}

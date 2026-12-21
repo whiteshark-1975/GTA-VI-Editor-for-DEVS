@@ -8,6 +8,7 @@ import equip
 import featurelib
 import garmentnames
 import items
+import weaponunlocks
 import outfiteditor
 import outfits
 import removeclothes
@@ -112,6 +113,8 @@ def snapshot(data, who):
     if inv["problem"]:
         result.update(problem="Inventory unavailable", values=[dict(label="Inventory", value="Unknown")])
         return result
+    result["bulkRoom"] = items.money.item_cap(inv["items"],items.ITEM_MAX,items.ITEM_HEADROOM,who)-inv["items"]
+    result["bulkVerifiedRoom"] = max(0,items.ITEM_MAX-inv["items"])
     have = set(inv["have"])
     removal = removeclothes.status(data).get(who) or {}
     removable = set(removal.get("items", []))
@@ -216,7 +219,8 @@ def snapshot(data, who):
         result["clothes"].append(dict(id=k, name=label, group=category, owned=owned, reason=reason,
             layer=slot, canWear=can_wear, kitState=state,
             aliases=garmentnames.ALSO.get(k, []), luxury="watch" in tags,
-            story="story" in tags, extra="itemdb" in tags, experimental=bool({"gamedata","edited","itemdb"}.intersection(tags))))
+            story="story" in tags, missionSensitive="story" in tags or removeclothes.story_kept(int(k,16)),
+            extra="itemdb" in tags, experimental=bool({"gamedata","edited","itemdb"}.intersection(tags))))
         display=DISPLAY_NAMES.get(k)
         if display and (label==display["label"] or label.startswith(display["label"]+", ")):
             result["clothes"][-1].update(displayName=display["label"],styleFamily=display["family"])
@@ -268,6 +272,35 @@ def _reorder_saved_kits(data, plan, error):
     return built
 
 
+def _bulk_add(data, requests, error):
+    """Keep the verified inventory and unlock only the garments in this grant."""
+    save = featurelib.Save(data)
+    if sum(entry[0]==items.SEC for entry in save.ents)!=1:
+        raise error("not_editable","The wardrobe inventory is ambiguous.")
+    built, _ = items.apply(data,{"add":requests},worn_guard=True)
+    edited = featurelib.Save(built)
+    before, lists = weaponunlocks._lists(save)
+    after, _ = weaponunlocks._lists(edited)
+    touched = set()
+    chosen = {int(row["item"],16) for row in requests}
+    for ident in chosen & weaponunlocks.GARMENTS:
+        if ident not in before or before[ident][2]!=0:
+            continue
+        n,pos,_ = before[ident]
+        if save.ents[n][0]==items.SEC or after.get(ident) != (n,pos,weaponunlocks.OWNED):
+            raise error("write_failed","The new garment unlock did not verify.")
+        lists[n][1][pos] = str(weaponunlocks.OWNED).encode()
+        touched.add(n)
+    save.set_text(items.SEC,edited.text(items.SEC))
+    for n in touched:
+        span,tokens = lists[n]
+        save.secs[n] = featurelib.splice(save.secs[n],*span,b",".join(tokens))
+    result = save.build()
+    if featurelib.Save(result).secs != save.secs:
+        raise error("write_failed","The wardrobe bulk grant did not survive the save rebuild.")
+    return result
+
+
 def update(editor, section, path, value, expected, error):
     if section != SECTION or path != "/wardrobe/batch" or not isinstance(value, dict) or not value:
         raise error("bad_value", "Invalid wardrobe request")
@@ -279,6 +312,8 @@ def update(editor, section, path, value, expected, error):
         editor._commit(built, section, path, "Body", before, value)
         return dict(changed=True, value=value, history=editor._history[-1])
     additions, removals, plans, before, take_off = [], {}, {}, {}, {}
+    bulk = []
+    extras = 0
     pages, wear, custom, state_only, reorders = {}, {}, {}, {}, {}
     for field, target in value.items():
         parts = field.split("/")
@@ -341,12 +376,19 @@ def update(editor, section, path, value, expected, error):
             destination.setdefault(who, dict(slots={}))["slots"][key] = dict(kits=target, allowUnwritten=destination is custom,
                 label=record["label"] if only_order or not slot["empty"] else f"{outfiteditor.GENERIC:08x}",
                 flag=record["flag"] if only_order or not slot["empty"] else 0)
-        elif kind == "item" and key in clothes:
+        elif kind in ("item","bulkItem") and key in clothes:
             row = clothes[key]
             if type(target) is not bool or row["reason"] == "Unverified" or target == row["owned"]:
                 raise error("bad_value", "This clothing change is unavailable")
             before[field] = row["owned"]
-            if target:
+            if kind=="bulkItem":
+                if target is not True or row["reason"]=="Wearing" or who+"/item/"+key in value:
+                    raise error("bad_value","Bulk grants require a missing garment with no other clothing edit.")
+                extras+=row["extra"]
+                if extras>1:
+                    raise error("bad_value","Stage experimental item database garments individually.")
+                bulk.append(dict(owner=who,item=key))
+            elif target:
                 additions.append(dict(owner=who, item=key))
             else:
                 removals.setdefault(who, set()).add(int(key, 16))
@@ -377,6 +419,8 @@ def update(editor, section, path, value, expected, error):
         built = save.build()
     if additions:
         built, _ = items.apply(built, {"add": additions})
+    if bulk:
+        built = _bulk_add(built,bulk,error)
     if wear:
         built, _ = equip.apply(built, {w: dict(equip=keys, addIfMissing=True, acknowledgeUnverified=True)
                                      for w, keys in wear.items()}, evidence=data)
@@ -394,6 +438,7 @@ def update(editor, section, path, value, expected, error):
     if reorders:
         built = _reorder_saved_kits(built, reorders, error)
     after = {who: snapshot(built, who) for who in pages}
+    final_clothes = {who: {row["id"]:row for row in page["clothes"]} for who,page in after.items()}
     for field, target in value.items():
         who, kind, key = field.split("/")
         if kind == "wear":
@@ -414,9 +459,9 @@ def update(editor, section, path, value, expected, error):
             if any(record[k] != planned[k] for k in ("kits", "label", "flag")):
                 raise error("write_failed", "Outfit did not verify. No edits saved.")
             continue
-        rows = after[who]["clothes" if kind == "item" else "slots"]
-        row = next((r for r in rows if r["id"] == key), None)
-        if not row or not (row["owned"] == target if kind == "item" else
+        row = (final_clothes[who].get(key) if kind in ("item","bulkItem") else
+               next((r for r in after[who]["slots"] if r["id"] == key), None))
+        if not row or not (row["owned"] == target if kind in ("item","bulkItem") else
                            row["empty"] if target == "clear" else row["look"] == target):
             raise error("write_failed", "Wardrobe verification failed. Check outfit conflicts or space. No edits saved.")
     if reorders and built == data:
