@@ -26,6 +26,7 @@ import preset_medals
 import range_awards
 import range_counters
 import weapon_discovery
+import base_weapon_grants
 import studied_fields
 import robbery_fields
 import vehicles_compendium as vehicles
@@ -1061,8 +1062,40 @@ def batch(editor, body, verify, preview=False):
         stage._history, stage._undo_stack, stage._redo_stack = [], [], []
         stage._save = featurelib.Save(original)
         stage._weapon_data_cache = stage._completion_actuals_cache = None
+        base_grants=[c for c in changes if c.get("mode")==base_weapon_grants.MODE]
+        if len(base_grants)>1 or (base_grants and base_grants[0]["path"]!=base_weapon_grants.BATCH):
+            raise EditorError("bad_request","Stage base weapon grants as one inventory batch.")
+        covered_bases=set()
+        if base_grants:
+            grant=base_grants[0]
+            # A selected variant can supply its base. Give that pair together so
+            # kit-less base recipes do not look like damaged inventory mid-batch.
+            offered=variant_fields.fields(original) if any(c["mode"]=="variant_owner" for c in changes) else {}
+            for change in changes:
+                if change["mode"]!="variant_owner":
+                    continue
+                requested=change["value"] if change["path"]=="/variant_owner/batch" else {change["path"]:change["value"]}
+                if not isinstance(requested,dict):
+                    continue
+                for path,wanted in requested.items():
+                    field=offered.get(path)
+                    if wanted is True and field and variant_fields.ownership(field) is False and not field["readOnly"]:
+                        _,_,who,key=path.split("/")
+                        base=variant_fields.CATALOG[int(key,16)][0]
+                        covered_bases.add(f"/base_weapon_grant/{who}/{base:08x}")
+            try:
+                base_weapon_grants.update(stage,grant["section"],grant["path"],grant["value"],grant["expected"],
+                                          EditorError,covered_bases)
+            except base_weapon_grants.READ_ERRORS as exc:
+                raise EditorError("not_editable",f"The base weapon grant could not verify ({exc}). Inventory unchanged.") from exc
         discoveries=[c for c in changes if c.get('mode')=='vehicle_discovery']
         effects=discover_models(stage,discoveries) if discoveries else []
+        weapons=[c for c in changes if c.get("mode")==weapon_discovery.MODE]
+        if weapons:
+            try:
+                effects.extend(weapon_discovery.apply(stage,weapons,EditorError))
+            except weapon_discovery.READ_ERRORS as exc:
+                raise EditorError("not_editable","The saved weapon discovery could not be verified.") from exc
         standouts=[c for c in changes if c.get('mode')=='standout_discovery']
         if standouts:
             import standout_discovery
@@ -1115,7 +1148,8 @@ def batch(editor, body, verify, preview=False):
             mode = change.get('mode')
             if mode in ("gun_setup", challenge_scores.MODE):
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', progress_fields.COLLECTION_TIME_MODE) or (
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected',
+                        base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
             expected = change['expected']
@@ -1177,6 +1211,8 @@ def batch(editor, body, verify, preview=False):
             stage.update(change['section'],change['path'],change['value'],expected,mode)
         if kits:
             apply_kit_flags(stage,kits)
+        if base_grants:
+            base_weapon_grants.verify_requested(stage.working_path.read_bytes(),base_grants[0]["value"],EditorError)
         if collection_times:
             adjusted, reviewed = progress_fields.apply_collection_times(
                 stage.working_path.read_bytes(), collection_times, EditorError)

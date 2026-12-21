@@ -57,3 +57,13 @@ Open **Bulk vehicle progress** to discover vehicles or mark them driven. Choose 
 In **Standouts**, choose **Mark kits collected** to edit the separate kit flags. Use **Unlock vinyls** for compatible saved flags, then check the shop in game. To see the vehicles you actually own, open **Garage**.
 
 ![Vehicle selection and preview](vehicle-progress.png)
+
+## Weapon loadouts
+
+Choose **Bulk weapon progress**. Pick a character or both, then give base weapons, variants or both. Use the current filter, pick individual weapons or review all four lists. Expand the preview to see what the editor can add and what it skips. Use **Discover weapons** separately to update the compendium.
+
+Open **Gun setup** to see each character’s fitted kit. Selecting a different kit updates its image and marks it pending. Your existing setups stay available. Use **Apply changes** once to save the staged edits.
+
+![Choose recipients](weapon-grants.png)
+
+![Compare fitted kits](weapon-kits.png)

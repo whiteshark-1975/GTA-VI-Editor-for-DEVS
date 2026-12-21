@@ -98,3 +98,13 @@ The build reference links visual designs to weapon specifications. Match a finis
 - [gun-build-reference.json](gun-build-reference.json)
 - [open.tsv](open.tsv)
 - [weapon-builds.tsv](weapon-builds.tsv)
+
+## Character grants and compendium changes
+
+The four Weapons lists contain 57 guns, 20 melee entries, four explosives and 130 variants. These include 15 additional records outside the 196 menu entries. Do not use the expanded row count as a completion target.
+
+Base grants require an inventory recipe, the character's current inventory revision and an absent weapon. A throwable with existing ammo but no weapon row needs separate verification. If a variant supplies a missing parent, create that parent once. Preserve existing rows, customizations, attached kits and award links. A base grant alone keeps compendium progress separate. A missing discovery uses its own counter rules.
+
+On the early test save the browser applied 140 base and 246 variant grants in one transaction for both characters. A separate discovery test added 198 records. Both restored the source bytes on Undo. These are counts of edits on that save, including extended records. The public v1.0.2 file has all 260 variant ownership records. One required kit has no independent removal action.
+
+Use the saved weapon identity for the three similarly named shovel entries. The editor checks 209 images across 211 rows. No exact image is assigned to Pipe Wrench or Candy Suxxx Bat. The four inspected saves had 9, 403, 163 and 336 gun kit records respectively, all with a matched setup thumbnail.

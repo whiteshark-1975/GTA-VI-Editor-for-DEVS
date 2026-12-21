@@ -120,6 +120,7 @@ async function openEditor(resuming=false) {
   state.garageSelection=new Set();
   state.vehicleGarage=null;
   state.vehicleSelection=new Set();
+  state.weaponSelection=new Set();
   state.rangeLevels.clear();
   state.protectOutfits=false;
   refreshApplyButton();
@@ -2418,6 +2419,8 @@ function renderFields() {
   }
   if(state.selectedDomain==="vehicles" && (vehicleBulkTabs.has(state.selectedSubnav)||state.selectedSubnav==="vinyls"))
     renderVehicleBulk(list);
+  if(state.selectedDomain==="weapons" && weaponBulkTabs.has(state.selectedSubnav))
+    renderWeaponBulk(list);
   if(state.selectedDomain==="stats" && state.selectedSubnav==="favorites"){
     renderFavorites(list);
     return;
@@ -4333,7 +4336,12 @@ function gunSetup(row,caption,record,width,index){
     let serial=0;
     for(const setup of record.gunSetups){
       const owner=add(grid,"section","gun-owner");
-      add(owner,"h4","",setup.owner);
+      const card=add(owner,"div","gun-owner-card");
+      const picture=add(card,"div","gun-kit-image");
+      const identity=add(card,"div","gun-kit-identity");
+      add(identity,"h4","",setup.owner);
+      const kitTitle=add(identity,"strong","gun-kit-title");
+      const kitState=add(identity,"small","gun-kit-state");
       if(setup.location)add(owner,"small","muted",setup.location);
       const tools=add(owner,"div","gun-jumps");
       const jump=(title,box,focus)=>{
@@ -4702,6 +4710,15 @@ function gunSetup(row,caption,record,width,index){
           const on=active?active.value===kit.id:kit.active;
           status.textContent=on?(kit.active?"Fitted":"Selected"):kit.active?"Previously fitted":"";
           status.classList.toggle("good",on);
+          box.classList.toggle("gun-equipped",on);
+          if(on){
+            kitTitle.textContent=kit.standard?record.label:kit.name;
+            kitState.textContent=(kit.active?"Fitted":"Pending")+" · "+(kit.standard?"Standard kit":"Variant");
+            const photo=record.kitPhotos?.[kit.id];
+            picture.replaceChildren();
+            picture.hidden=!photo;
+            if(photo)photoTile(picture,{photo,label:kitTitle.textContent,description:setup.owner+" · "+kitState.textContent});
+          }
           if(on&&expand)box.open=true;
         }
       }
@@ -5417,6 +5434,198 @@ function renderVehicleBulk(list) {
       renderFields();
       refreshApplyButton();
       $(".vehicle-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
+}
+
+const weaponBulkTabs=new Set(["guns","melee","explosives","variants"]);
+
+function weaponBulkApplies(operation,tabId) {
+  return operation==="base" ? tabId!=="variants" : operation!=="variants" || tabId==="variants";
+}
+
+function planWeaponBulk(rows, operation, owners, pending) {
+  const targets=new Set();
+  return rows.flatMap(({row,tab,tabId})=>{
+    const variants=tabId==="variants";
+    if(!weaponBulkApplies(operation,tabId)) return [];
+    return (operation==="discover"?[""]:owners).map(owner=>{
+      const result={name:row.label,tab,owner};
+      const skip=reason=>({...result,reason});
+      const field=row.values.find(v=>v.label===(owner||"Discovered"));
+      if(!field) return skip("No verified record in this save");
+      const item=!owner||variants?field:field.grant;
+      if(item?.path && pending.has(pendingKey(item))) return skip("Already has a pending change");
+      if(owner ? field.value===true||field.inventoryCount>0 : field.value===true||field.value==="Yes")
+        return skip(owner?"Already owned":"Already discovered");
+      if(!item?.path||item.readOnly||
+          item.mode!==(owner?(variants?"variant_owner":"base_weapon_grant"):"weapon_discovery"))
+        return skip(item?.reason||field.hint||"No verified edit for this record");
+      const key=pendingKey(item);
+      if(targets.has(key)) return skip("Same saved record is already included");
+      targets.add(key);
+      const description=owner
+        ? [variants?"Give variant":"Give base weapon",item.hint,item.hasAwardRecipe?"Includes verified award handling":""].filter(Boolean).join(" · ")
+        : "Add to weapon compendium";
+      return {...result,key,description,change:{item:{...item,recordName:row.label},value:true,
+        expected:item.expected,description,origin:{area:"weapons",tab:tabId}}};
+    });
+  });
+}
+
+function renderWeaponBulk(list) {
+  const add=(parent,tag,label="",className="")=>{
+    const el=document.createElement(tag);
+    el.textContent=label;
+    if(className) el.className=className;
+    parent.append(el);
+    return el;
+  };
+  const open=add(list,"button","Bulk weapon progress","secondary weapon-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const revision=state.revision;
+    const tabs=(state.domains.find(d=>d.id==="weapons")?.subnav||[]).filter(t=>weaponBulkTabs.has(t.id));
+    const current=tabs.find(t=>t.id===state.selectedSubnav);
+    if(!current) return;
+    const group=state.editGroup;
+    const query=state.query||"";
+    const matches=[...list.querySelectorAll(".checklist-tools")].find(el=>el.weaponMatches)?.weaponMatches||(()=>true);
+    const abort=new AbortController();
+    const reads=new Map();
+    state.weaponSelection ??= new Set();
+    const dialog=add(document.body,"dialog","","weapon-bulk-dialog");
+    dialog.setAttribute("aria-label","Bulk weapon progress");
+    add(dialog,"h2","Bulk weapon progress");
+    add(dialog,"p","Giving weapons and adding discoveries are separate. Existing weapon setups are kept.","muted");
+    const controls=add(dialog,"div","","weapon-bulk-controls");
+    function select(label, options, value){
+      const wrap=add(controls,"label",label+" ");
+      const el=add(wrap,"select");
+      for(const [key,text] of options) add(el,"option",text).value=key;
+      el.value=value;
+      return el;
+    }
+    const operation=select("Action",[["base","Give base weapons"],["variants","Give variants"],
+      ["give","Give weapons and variants"],["discover","Discover weapons"]],current.id==="variants"?"variants":"base");
+    const owner=select("Character",[["Lucia","Lucia"],["Jason","Jason"],["both","Both characters"]],"both");
+    const scope=select("Scope",[["current","Current category and filter"],["all","All Weapons tabs"],
+      ["selected","Pick weapons"]],"current");
+    const manual=add(dialog,"section","","weapon-bulk-selection");
+    const search=add(add(manual,"label","Find weapons to select "),"input");
+    search.type="search";
+    const choices=add(manual,"div","","weapon-bulk-choices");
+    const count=add(dialog,"p","","weapon-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","","weapon-bulk-details");
+    add(detail,"summary","Review changes and skips");
+    const preview=add(detail,"ul");
+    const actions=add(dialog,"div","","weapon-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{abort.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], generation=0, loading=true;
+    const identity=({row,tabId})=>tabId+"/"+row.weaponKey;
+    function plan(){
+      return planWeaponBulk(scope.value==="selected"?rows.filter(row=>state.weaponSelection.has(identity(row))):rows,
+        operation.value,owner.value==="both"?["Lucia","Jason"]:[owner.value],state.pending);
+    }
+    function draw(){
+      owner.parentElement.hidden=operation.value==="discover";
+      if(loading) return;
+      const rows=plan();
+      const ready=rows.filter(row=>row.change).length;
+      const selected=scope.value==="selected"?(" · "+candidates().filter(row=>state.weaponSelection.has(identity(row))).length+" selected"):"";
+      count.textContent=ready+" to change · "+(rows.length-ready)+" skipped"+selected;
+      stage.disabled=!ready;
+      preview.replaceChildren();
+      for(const row of rows)
+        add(preview,"li",[row.name,row.owner,row.tab].filter(Boolean).join(" · ")+" — "+(row.description||row.reason),
+          row.reason?"muted":"");
+    }
+    const candidates=()=>rows.filter(row=>weaponBulkApplies(operation.value,row.tabId));
+    function drawChoices(){
+      choices.replaceChildren();
+      if(loading) return;
+      const term=search.value.trim().toLowerCase();
+      const found=candidates().filter(({row,tab})=>[row.label,row.description,tab].join(" ").toLowerCase().includes(term));
+      for(const row of found){
+        const choice=add(choices,"label","","weapon-bulk-pick");
+        const tick=add(choice,"input");
+        tick.type="checkbox";
+        const id=identity(row);
+        tick.checked=state.weaponSelection.has(id);
+        add(choice,"span",row.row.label+" · "+row.tab);
+        tick.onchange=()=>{
+          if(tick.checked) state.weaponSelection.add(id);
+          else state.weaponSelection.delete(id);
+          draw();
+        };
+      }
+      if(!found.length) add(choices,"p","No weapons match this search.","muted");
+    }
+    function read(tab, filtered=false){
+      const id=tab.id+(filtered?"/filtered":"");
+      if(!reads.has(id)){
+        reads.set(id,(async()=>{
+          const rows=[];
+          let total=0;
+          do {
+            const args=new URLSearchParams({section:tab.section,domain:"weapons",subnav:tab.id,
+              q:filtered?query:"",offset:rows.length,limit:500});
+            const payload=await api("/api/fields?"+args,{signal:abort.signal});
+            if(!Array.isArray(payload.fields) || payload.fields.some(row=>!Array.isArray(row.values)) ||
+                (!payload.fields.length && rows.length<payload.total)) throw Error("The weapon catalog could not be loaded.");
+            rows.push(...payload.fields);
+            total=payload.total;
+          } while(rows.length<total);
+          return rows.filter(row=>row.weaponKey&&(!filtered||((!group||group==="All"||group===row.editGroup)&&matches(row))))
+            .map(row=>({row,tab:tab.title,tabId:tab.id}));
+        })().catch(error=>{reads.delete(id);throw error;}));
+      }
+      return reads.get(id);
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      manual.hidden=scope.value!=="selected";
+      count.textContent="Loading weapon records…";
+      preview.replaceChildren();
+      choices.replaceChildren();
+      try{
+        const result=scope.value==="current" ? await read(current,true) : (await Promise.all(tabs.map(tab=>read(tab)))).flat();
+        if(abort.signal.aborted||request!==generation) return;
+        rows=result;
+        loading=false;
+        if(!manual.hidden) drawChoices();
+        draw();
+      }catch(error){
+        if(!abort.signal.aborted&&request===generation) count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    operation.onchange=()=>{
+      if(!manual.hidden) drawChoices();
+      draw();
+    };
+    owner.onchange=draw;
+    search.oninput=drawChoices;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change)) state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".weapon-bulk-open")?.focus();
     };
     dialog.showModal();
     load();
@@ -6941,6 +7150,16 @@ function renderRecordControl(item, recordName) {
       note.textContent=item.inventoryCount+" entries";
       control.append(note);
     }
+    if(item.grant?.mode==="base_weapon_grant"){
+      const grant={...item.grant,recordName};
+      const toggle=document.createElement("label");
+      toggle.className="weapon-grant-control";
+      const tick=inputFor(grant);
+      tick.setAttribute("aria-label","Give "+recordName+" to "+item.label);
+      toggle.append(tick,"Give");
+      control.append(toggle);
+      bindPendingInput(tick,grant);
+    }
     if(item.value==="Unknown" && item.hint && state.selectedDomain==="weapons"){
       const note=document.createElement("small");
       note.className="variant-note";
@@ -7398,7 +7617,7 @@ function accountEffect(item){
 
 function buildChanges(pending){
     const changes = [];
-    for (const mode of ["garage","wardrobe","variant_owner","character"]) {
+    for (const mode of ["garage","wardrobe","variant_owner","base_weapon_grant","character"]) {
       const group=pending.filter(c=>c.item.mode===mode);
       if (!group.length) continue;
       const snapshot=mode==="garage"||mode==="wardrobe";
@@ -7409,7 +7628,7 @@ function buildChanges(pending){
         expected:snapshot?group[0].item.expected:Object.fromEntries(group.map(c=>[c.item.path,c.item.expected]))});
     }
     for (const {item,input,value,drivePath,expected} of pending) {
-      if (["character","variant_owner","garage","wardrobe"].includes(item.mode)) continue;
+      if (["character","variant_owner","base_weapon_grant","garage","wardrobe"].includes(item.mode)) continue;
       const path=(vehicleDiscoveryModes.has(item.mode)||item.mode==="animal_discovery")&&drivePath?drivePath:item.path;
       changes.push({section:item.section||state.selectedSection,path,value:item.shop&&value===true&&item.buyFit?"fit":item.shop&&item.ownOnly&&value===true?"own":value,
         expected:item.mode==="studio"?item.expected:expected??JSON.parse(input.dataset.expected),mode:item.mode||null});
@@ -7674,7 +7893,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)

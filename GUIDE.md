@@ -101,6 +101,10 @@ In **Standouts**, choose **Mark kits collected** to edit the separate kit flags.
 
 ## Weapons
 
+Choose **Bulk weapon progress**. Pick a character or both, then give base weapons, variants or both. Use the current filter, pick individual weapons or review all four lists. Expand the preview to see what the editor can add and what it skips. Use **Discover weapons** separately to update the compendium.
+
+Open **Gun setup** to see each character’s fitted kit. Selecting a different kit updates its image and marks it pending. Your existing setups stay available. Use **Apply changes** once to save the staged edits.
+
 | Page | What to inspect or change |
 |---|---|
 | Guns | Filter pistols, revolvers, SMGs, shotguns, automatic, tactical, sniper and small game rifles, heavy weapons, launchers or additional records. Check each character’s saved inventory before opening Gun setup. |

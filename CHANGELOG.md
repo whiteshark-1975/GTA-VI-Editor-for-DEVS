@@ -8,6 +8,7 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Give weapons and variants](docs/weapon-grants.png) to either character or both, preview skips and stage discoveries independently. [Gun setup](docs/weapon-kits.png) now previews fitted and pending kits. Added eight weapon images.
 - [Pick vehicles across six lists](docs/vehicle-progress.png), preview discoveries and Driven edits, add missing standouts and update kits or vinyls separately. Bulk kit changes now validate in one pass.
 - [Edit trunk contents](docs/trunk.png) with numbered spaces, capacity choices, bag contents and quantity limits. The component lookup now recognizes 57,968 additional names.
 - [Review fleet maintenance](docs/fleet.png) for selected, filtered or all vehicles, and unlock eligible garages together.

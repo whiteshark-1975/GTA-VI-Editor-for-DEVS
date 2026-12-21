@@ -3796,8 +3796,8 @@
     "sha256": "5e80ff32d05830efdab4fd09b9f26ca3642296a2ac29a88f00069e1f87d725f1"
   },
   "sections/guns/README.md": {
-    "bytes": 5804,
-    "sha256": "8c940947835fd784a6c1470983c6fcacd678145d0bc57fd751143f1acdd022b6"
+    "bytes": 7172,
+    "sha256": "10aacd58a437001bf9a0eadc53dfe82272b61022c8aa14cfa358e639704ccbea"
   },
   "sections/guns/weapon-builds.tsv": {
     "bytes": 780685,

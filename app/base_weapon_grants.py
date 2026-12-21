@@ -1,0 +1,93 @@
+"""Verified, additive base-weapon grants. Discovery is a separate edit."""
+import hashlib
+import re
+from collections import Counter
+
+import featurelib as fl
+import guns
+import items
+
+MODE = "base_weapon_grant"
+SECTION = f"{guns.SEC:08x}"
+BATCH = "/base_weapon_grant/batch"
+PATH = re.compile(r"/base_weapon_grant/(jason|lucia)/([0-9a-f]{8})")
+READ_ERRORS = (fl.FeatureError, fl.money.SaveError, KeyError, TypeError, ValueError, IndexError)
+
+
+def inventory(save):
+    text = save.text(guns.SEC)
+    _, inventories = guns._inventories(text)
+    return text, inventories
+
+
+def offer(who, key, revision, state, count):
+    if count is None or state is None:
+        return {"reason":"Inventory could not be verified"}
+    if count:
+        return {"reason":"Already owned"}
+    recipe = items.GUNS.get(key)
+    if recipe is None or items.ITEMS.get(key,{}).get("k") != "weapon":
+        return {"reason":"No verified inventory recipe"}
+    if recipe.get("u") and recipe.get("ammo") and items._h(recipe["ammo"][0]) in state.ammo:
+        return {"reason":"Ammo already stored without a weapon row"}
+    return dict(mode=MODE,section=SECTION,path=f"/base_weapon_grant/{who}/{key:08x}",expected=revision,
+                label=who.title(),value=False,type="boolean")
+
+
+def update(editor, section, path, value, expected, error, covered=()):
+    if path != BATCH:
+        value, expected = {path:value}, {path:expected}
+    if section != SECTION or not isinstance(value,dict) or not value or not isinstance(expected,dict) or expected.keys()!=value.keys():
+        raise error("bad_value","Choose a character and verified base weapon.")
+    raw = editor.working_path.read_bytes()
+    save = fl.Save(raw)
+    if sum(entry[0]==guns.SEC for entry in save.ents)!=1:
+        raise error("not_editable","The weapon inventory is ambiguous.")
+    text, inventories = inventory(save)
+    revision = hashlib.sha256(text).hexdigest()
+    states, counts, targets, labels = {}, {}, [], []
+    for key, wanted in value.items():
+        match = PATH.fullmatch(key)
+        if not match or wanted is not True:
+            raise error("bad_value","Base weapon grants only add verified inventory items.")
+        if expected[key]!=revision:
+            raise error("stale_field","The weapon inventory changed. Reload the list.")
+        who, ident = match.groups()
+        item = int(ident,16)
+        if who not in states:
+            states[who] = items._State(inventories[guns.NTH[who]],who)
+            counts[who] = Counter(row["item"] for row in states[who].view["rows"] if row["list"]==3)
+        proposed = offer(who,item,revision,states[who],counts[who][item])
+        if "reason" in proposed:
+            raise error("not_editable",proposed["reason"])
+        if key in covered:
+            continue
+        targets.append(dict(owner=who,item=ident))
+        counts[who][item] += 1
+        labels.append(who.title()+" · "+items._gun_name(item))
+    if not targets:
+        return {"changed":False}
+    changed, _ = items.apply(raw,{"add":targets})
+    new_text, new_inv = inventory(fl.Save(changed))
+    for who, desired in counts.items():
+        rows = guns._view(new_inv[guns.NTH[who]],who)["rows"]
+        if Counter(row["item"] for row in rows if row["list"]==3) != desired:
+            raise error("write_failed","The requested weapons did not all appear in inventory.")
+    # items.apply also refreshes discovery and general unlocks by default.
+    # Its validated inventory is the only section included in this operation.
+    save.set_text(guns.SEC,new_text)
+    built = save.build()
+    if built==raw or fl.Save(built).secs != save.secs:
+        raise error("write_failed","The base weapon inventory edit did not verify.")
+    editor._commit(built,section,path,f"Base weapon grants · {len(labels)}",[],labels)
+    return {"changed":True,"history":editor._history[-1]}
+
+
+def verify_requested(raw, paths, error):
+    _, inventories = inventory(fl.Save(raw))
+    for who in guns.NTH:
+        needed = {int(match[2],16) for path in paths if (match:=PATH.fullmatch(path)) and match[1]==who}
+        if needed:
+            rows = guns._view(inventories[guns.NTH[who]],who)["rows"]
+            if not needed <= {row["item"] for row in rows if row["list"]==3}:
+                raise error("write_failed","A requested base weapon did not survive the combined inventory change.")

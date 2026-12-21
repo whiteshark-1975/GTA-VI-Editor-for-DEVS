@@ -97,6 +97,7 @@ import combat_history
 import wanted_history
 import weapon_records  # noqa: E402
 import weapon_discovery
+import base_weapon_grants
 import menu_counts  # noqa: E402
 import scan_records  # noqa: E402
 
@@ -902,7 +903,8 @@ class SaveEditor:
             entries = next(g["entries"] for g in compendium.read(data)["types"] if g["group"] == "weapons")
             # The add menu's "owned" list only covers supported templates.
             # Read all saved items, including stored and non-addable entries.
-            inventory = {}
+            inventory, grant_states = {}, {}
+            inventory_text = self._save.text(guns.SEC)
             try:
                 _, inventories = guns._inventories(self._save.text(guns.SEC))
             except (featurelib.FeatureError, ValueError, KeyError, TypeError):
@@ -913,7 +915,12 @@ class SaveEditor:
                         inventory[who] = variant_fields.base_counts(inventories[index], who)
                     except featurelib.FeatureError:
                         continue  # Unknown for this character only.
+                    try:
+                        grant_states[who] = base_weapon_grants.items._State(inventories[index],who)
+                    except base_weapon_grants.READ_ERRORS:
+                        pass
             self._weapon_data_cache = dict(entries=entries, inventory=inventory,
+                grantStates=grant_states, inventoryRevision=hashlib.sha256(inventory_text).hexdigest(),
                 discoverable=weapon_discovery.eligible(self._save),
                 states=weaponunlocks._lists(self._save)[0])
         cache = self._weapon_data_cache
@@ -955,6 +962,7 @@ class SaveEditor:
             if tab == "melee":
                 group = "Menu records" if "standard" in entry["counts"] and name != "weaponspec_melee_baton_default" else "Additional records"
             record = category_views.row(label, group if category != "explosives" else "Explosives", entry["discovered"])
+            record["weaponKey"] = f"{q:08x}"
             if q in cache["discoverable"]:
                 record["values"][0] = dict(label="Discovered", type="boolean", value=False, expected=False,
                                            section=weapon_discovery.SECTION, mode=weapon_discovery.MODE,
@@ -986,6 +994,8 @@ class SaveEditor:
                             inventoryCount=count if known else None,
                             value=("Owned" if count else "Absent") if known else "Unknown",
                             tone="good" if count else "")
+                cell["grant"] = base_weapon_grants.offer(who,q,cache["inventoryRevision"],cache["grantStates"].get(who),
+                                                         count if known else None)
                 record["values"].append(cell)
             if tab == "variants":
                 state = cache["states"].get(q)
@@ -2130,6 +2140,11 @@ class SaveEditor:
                 return region_visits.update(self, hash_value, pointer, value, expected, EditorError)
             except region_visits.READ_ERRORS as exc:
                 raise EditorError("not_editable", "The saved region visit could not be verified.") from exc
+        if mode == base_weapon_grants.MODE:
+            try:
+                return base_weapon_grants.update(self,hash_value,pointer,value,expected,EditorError)
+            except base_weapon_grants.READ_ERRORS as exc:
+                raise EditorError("not_editable",f"The base weapon grant could not verify ({exc}). Inventory unchanged.") from exc
         if mode == "base_weapon" or (isinstance(pointer, str) and pointer.startswith("/base_weapon/")):
             raise EditorError("not_editable", "Base weapon counts are inventory evidence. Edit a verified variant separately.")
         if mode == "gym_membership":

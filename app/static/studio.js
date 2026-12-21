@@ -1753,6 +1753,8 @@ function review(entries){
     }
     if(c.item.mode==="variant_owner" && c.item.recordName)
       button(line,"Go to variant",()=>locate({area:"weapons",tab:"variants",query:c.item.recordName}));
+    if(c.item.mode==="base_weapon_grant" && c.item.recordName && c.origin?.tab)
+      button(line,"Go to weapon",()=>locate({area:"weapons",tab:c.origin.tab,query:c.item.recordName}));
     if(c.item.mode==="kit_collected" && c.item.recordName && c.origin?.tab){
       node(line.firstElementChild,"small","Kit flag only · Ownership, discovery and totals stay unchanged.");
       button(line,c.origin.tab==="variants"?"Go to variant":"Go to vehicle",
@@ -4185,6 +4187,7 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
   const bar=document.createElement("div");
   bar.className="checklist-tools";
   if(state.selectedDomain==="vehicles") bar.vehicleMatches=()=>true;
+  if(state.selectedDomain==="weapons") bar.weaponMatches=()=>true;
   const text=document.createElement("span");
   text.textContent=flag+" · "+facts.filter(v=>v===true).length+" / "+facts.length+" in this list";
   const summary=parent.querySelector(".readonly-value.good");
@@ -4199,6 +4202,7 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
       current?.setAttribute("aria-pressed","false");
       current=b;b.setAttribute("aria-pressed","true");
       if(state.selectedDomain==="vehicles") bar.vehicleMatches=vehicleMatches||(()=>true);
+      if(state.selectedDomain==="weapons") bar.weaponMatches=vehicleMatches||(()=>true);
       Array.from(body.children).filter(r=>!r.matches(".weapon-history,.gun-setup")).forEach((r,i)=>{
         r.hidden=!test(facts[i],i);
         for(let detail=r.nextElementSibling;detail?.matches(".weapon-history,.gun-setup");detail=detail.nextElementSibling){
@@ -4257,7 +4261,7 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
     const inventory=fields.map(row=>row.values.filter(v=>v.weaponRecord));
     const addFilter=(title,match)=>{
       const count=inventory.filter(match).length;
-      if(count)option(title+" · "+count,(_,i)=>match(inventory[i]));
+      if(count)option(title+" · "+count,(_,i)=>match(inventory[i]),row=>match(row.values.filter(v=>v.weaponRecord)));
     };
     for(const who of ["Lucia","Jason"]){
       addFilter("Absent for "+who,items=>items.some(v=>v.label===who && v.inventoryCount===0));

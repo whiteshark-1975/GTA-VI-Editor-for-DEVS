@@ -90,6 +90,11 @@ def fields(data):
         view = guns._view(inv, who)
         weapons = view["weapons"]
         rows = {r["guid"]: r for r in view["rows"]}
+        base_rows, children = defaultdict(list), defaultdict(list)
+        for r in rows.values():
+            children[r["parent_guid"]].append(r)
+            if r["list"] == 3 and r["parent_guid"] == view["container"] and r["slot"] == guns.OWNED_SLOT:
+                base_rows[r["item"]].append(r)
         links = defaultdict(list)
         for r in rows.values():
             if r["item"] in CATALOG:
@@ -97,7 +102,7 @@ def fields(data):
                 links[r["item"]].append((parent.get("item"), r["slot"]))
         awards = guns._award_ids(inv, missing_ok=True)
         ids, counts = awards or ([], [])
-        for key, (base, _) in CATALOG.items():
+        for key, (base, slot) in CATALOG.items():
             present = bool(links[key])
             matches = by_item[key]
             award = _award(key)
@@ -145,10 +150,15 @@ def fields(data):
                     note = "Includes " + items._gun_name(base)
             elif f"{base:08x}" not in records:
                 reason = "Base inventory needs verification"
-                base_rows=[r for r in view["rows"] if r["item"]==base]
-                if len(base_rows)==1 and not any(r["parent_guid"]==base_rows[0]["guid"] for r in view["rows"]):
+                matches_base=[r for r in view["rows"] if r["item"]==base]
+                if len(matches_base)==1 and not children.get(matches_base[0]["guid"]):
                     reason=items._gun_name(base)+" has no attached kit. Ownership unverified."
                 verified = False
+            elif not base_rows[base]:
+                reason=items._gun_name(base)+" has no supported owned inventory slot for this variant."
+            elif len(base_rows[base]) != 1 or any(r["list"]!=1 or r["slot"]!=slot
+                                                 for r in children[base_rows[base][0]["guid"]]):
+                reason=items._gun_name(base)+" has an ambiguous kit layout."
             path = f"/variant_owner/{who}/{key:08x}"
             result[path] = dict(label=who.title(), type="boolean", mode="variant_owner",
                                 path=path, section=SECTION, value=present, expected=revision,

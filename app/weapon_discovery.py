@@ -1,4 +1,4 @@
-"""Use the compendium writer for individual weapon sightings."""
+"""Use the compendium writer for verified weapon sightings."""
 
 import re
 from collections import Counter
@@ -129,38 +129,54 @@ def eligible(save):
         return set()
 
 
-def update(editor, section, path, value, expected, error):
-    match = PATH.fullmatch(path)
-    if section != SECTION or not match or value is not True:
-        raise error("bad_value", "Use the weapon discovery checkbox.")
+def apply(editor, changes, error):
     raw = editor.working_path.read_bytes()
     save = fl.Save(raw)
     lists, stats = _state(save)
-    key = int(match[1], 16)
-    if expected is not False or key in dict(lists[c.T_WEAPONS]):
-        raise error("stale_field", "Reload the weapon before checking discovery.")
-    candidate = _candidate_map().get(key)
-    if not candidate or key not in eligible(save):
-        raise error("not_editable", "This weapon discovery could not be verified.")
-    amounts = {TOTAL: stats.value(*TOTAL) + int("weapons" in candidate["counts"]),
-               STANDARD: stats.value(*STANDARD) + int("standard" in candidate["counts"])}
-    if "standard" in candidate["counts"]:
+    present, requested, candidates = dict(lists[c.T_WEAPONS]), set(), _candidate_map()
+    for edit in changes:
+        match = PATH.fullmatch(edit["path"])
+        if edit["section"] != SECTION or not match or edit["value"] is not True:
+            raise error("bad_value", "Use the weapon discovery checkbox.")
+        key = int(match[1],16)
+        if edit["expected"] is not False or key in present:
+            raise error("stale_field", "Reload the weapon before checking discovery.")
+        if key not in candidates or key in requested:
+            raise error("not_editable", "This weapon discovery could not be verified.")
+        requested.add(key)
+    if not requested:
+        raise error("bad_value","Choose a missing weapon discovery.")
+    keys = [key for key in candidates if key in requested]
+    deltas = {stat:sum(role in candidates[key]["counts"] for key in keys)
+              for stat,role in ((TOTAL,"weapons"),(STANDARD,"standard"))}
+    old = {stat:stats.value(*stat) for stat in deltas}
+    amounts = {stat:old[stat]+delta for stat,delta in deltas.items()}
+    if any(n >= 2**31 for n in amounts.values()):
+        raise error("not_editable","A linked weapon counter would exceed its saved range.")
+    if deltas[STANDARD]:
         amounts[PROGRESS] = fl.pct32(amounts[STANDARD], 50)
+    label = candidates[keys[0]]["label"] + " · Discovered" if len(keys)==1 else f"Weapon discoveries · {len(keys)}"
     for stat, amount in amounts.items():
-        stats.set(*stat, amount, candidate["label"])
+        stats.set(*stat, amount, label)
     expected_stats, _ = stats.apply()
-    expected_memory = c._append(save.text(c.SEC), c.T_WEAPONS, [key], 1)
-    built, _ = c.apply(raw, {"groups": ["weapons"], "ids": [key], "flag": 1,
-                             "unverified_ok": key in OBSERVED})
+    expected_memory = c._append(save.text(c.SEC), c.T_WEAPONS, keys, 1)
+    built, _ = c.apply(raw, {"groups": ["weapons"], "ids": keys, "flag": 1,
+                             "unverified_ok": any(key in OBSERVED for key in keys)})
     checked = fl.Save(built)
     sections = list(save.secs)
     sections[save.index(c.SEC)] = expected_memory
     sections[save.index(fl.STATS)] = expected_stats
     if [entry[0] for entry in checked.ents] != [entry[0] for entry in save.ents]:
         raise error("write_failed", "Weapon discovery changed the save layout.")
-    if checked.secs != sections or c._lists(checked.text(c.SEC))[c.T_WEAPONS] != [*lists[c.T_WEAPONS], (key, 1)]:
+    if checked.secs != sections or c._lists(checked.text(c.SEC))[c.T_WEAPONS] != lists[c.T_WEAPONS] + [(key,1) for key in keys]:
         raise error("write_failed", "Weapon discovery changed unexpected data.")
-    editor._commit(built, SECTION, path, candidate["label"] + " · Discovered", False, True)
+    editor._commit(built, SECTION, changes[0]["path"] if len(keys)==1 else "/discover-weapons",label,False,True)
+    return [f"Weapons studied · {old[TOTAL]} → {amounts[TOTAL]}",
+            f"Standard issue weapons · {old[STANDARD]} → {amounts[STANDARD]}. Inventory stays unchanged."]
+
+
+def update(editor, section, path, value, expected, error):
+    apply(editor,[dict(section=section,path=path,value=value,expected=expected)],error)
     return {"changed": True, "value": True, "history": editor._history[-1]}
 
 

@@ -64,8 +64,18 @@ def decorate(domain, tab, rows, photos=None):
     photos = PHOTOS if photos is None else photos
     for row in rows:
         key = photo_key(domain, tab, row)
+        if domain == "weapons" and tab != "variants" and row.get("weaponKey"):
+            specific = "weapons/id-" + row["weaponKey"]
+            if specific in photos:
+                key = specific
         if key in photos:
             row["photo"] = photos[key]
+        if domain == "weapons" and tab == "guns" and row.get("gunSetups"):
+            # Keep presentation data off the cached inventory and writable kit records.
+            row["kitPhotos"] = {
+                kit["id"]: image for setup in row["gunSetups"] for kit in setup["kits"]
+                if (image := photos.get(key if kit["standard"] else "variants/" + slug(kit["name"])))
+            }
         if row.get("detailRows"):
             decorate(domain, tab, row["detailRows"], photos)
 

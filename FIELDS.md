@@ -118,6 +118,8 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ## Weapons
 
+[Character grants](docs/weapon-grants.png) · [Fitted kit preview](docs/weapon-kits.png) · [Inventory and discovery rules](save-library/sections/guns/README.md)
+
 ### Guns · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/weapons-01.md)
 
 **Record fields** — Actual in save, Lucia, Jason, Kills, Held time, Shots, Hits
