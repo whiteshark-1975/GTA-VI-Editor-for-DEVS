@@ -302,6 +302,8 @@ Select the Prologue, Chapters 1–5 or Unassigned. Expand a title to distinguish
 
 ## Cheats
 
+Open **Cheats → Player → Additional switches** for Super Jump. Review the listed requirement, saved tracker status, stored score and current drawbridge jumps. Expand the effect to copy the button sequence. This switch stays outside the 61 menu unlocks. Its in-game availability remains unverified.
+
 Choose Unlock cheats in bulk to review the current filter, one category, all 61 menu entries or selected cheats. Already unlocked entries and pending edits are skipped. Tracker results, the shared access switch and additional switches remain separate. Use Show sequences to see the button combinations.
 
 Choose Player, Combat, Spawn Vehicle, Environment or Screen Filter. Review each combination and effect before changing the saved unlock flag. A flag does not show whether a cheat was used. Story access can affect menu availability. Check the game’s warning before activating a cheat.

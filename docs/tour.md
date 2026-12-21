@@ -339,3 +339,11 @@ Choose a branch from the location picker on any of the eleven Robberies tabs. Fo
 ![Select a branch](branch-picker.png)
 
 ![Iron and Oak branch details](branch-counter.png)
+
+## See the Super Jump sequence and tracker evidence
+
+Open **Cheats → Player → Additional switches** for Super Jump. Review the listed requirement, saved tracker status, stored score and current drawbridge jumps. Expand the effect to copy the button sequence. This switch stays outside the 61 menu unlocks. Its in-game availability remains unverified.
+
+![Super Jump and saved tracker values](jump-guide.png)
+
+![Mobile sequence guide](jump-mobile.png)

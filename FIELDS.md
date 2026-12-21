@@ -612,6 +612,8 @@ Review replay results by chapter and return to the correct tab for staged change
 
 ## Cheats
 
+Inspect Super Jump and distinguish stored progress from current stats on four cheats. [Field notes](save-library/sections/challenges/README.md)
+
 Choose menu cheats across categories and compare unlocks with saved trackers. [Field notes](save-library/sections/challenges/README.md)
 
 ### Player · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/cheats-01.md)

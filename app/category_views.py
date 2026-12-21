@@ -1498,8 +1498,33 @@ def collection_rows(editor, data, tab):
     return result
 
 
-def saved_tracker_scores(save,stats):
+_SUPER_JUMP_UNLOCK = 0x5469BC9C
+_SUPER_JUMP_TRACKER = 0x0C7D4AE2
+_TYPED_CHEAT_SCORES = {
+    featurelib.hexid(_SUPER_JUMP_TRACKER): ("drawbridgejump", 0, "int32", ""),
+    "9b29a915": ("kills", "runover", "int32", ""),
+    "6ea8045f": ("evadedwantedlevel", "level3", "int32", ""),
+    "95f34935": ("totalplayingtimems", "partnerhandholding", "int64", "ms"),
+}
+_CHEAT_TRACKER_ERRORS = (featurelib.money.SaveError, ValueError, TypeError, KeyError, IndexError)
+
+
+def _cheat_tracker_snapshot(save):
+    if sum(entry[0] == challenges.SEC for entry in save.ents) == 1:
+        try:
+            text = save.text(challenges.SEC)
+            return text, challenges._cheat_records(text)
+        except _CHEAT_TRACKER_ERRORS:
+            pass
+    return b"", {}
+
+
+def saved_tracker_scores(save, stats, snapshot=None):
     """Keep embedded counts separate from the current values they reference."""
+    import challenge_scores
+
+    if sum(entry[0] == featurelib.STATS for entry in save.ents) != 1:
+        return {}
     expected={
         "4664be1b":(0x3cc7fbb1,0xdbe4bf79,0xa305bf01),
         "e29bc6d2":(0x846c4e99,0,0x5b5eeffe),
@@ -1508,23 +1533,68 @@ def saved_tracker_scores(save,stats):
         "ab40ebc9":(featurelib.h("shootingrangesilvermedals"),0,featurelib.h(activities2.ST)),
         "45114a22":(featurelib.h("shootingrangegoldmedals"),0,featurelib.h(activities2.ST)),
     }
-    text=save.text(challenges.SEC)
-    records=challenges._cheat_records(text)
+    expected.update({key: (featurelib.h(base), featurelib.h(qualifier), featurelib.h(featurelib.STORY))
+                     for key, (base, qualifier, _, _) in _TYPED_CHEAT_SCORES.items()})
+    text, records = _cheat_tracker_snapshot(save) if snapshot is None else snapshot
     duplicates=duplicate_stat_keys(stats)
     result={}
     for key,source in expected.items():
         record=records.get(int(key,16))
         if not record or source in duplicates:
             continue
-        scores=challenges._scores(text,*record["param"])
+        try:
+            scores = challenges._scores(text, *record["param"])
+            typed = _TYPED_CHEAT_SCORES.get(key)
+            if typed:
+                params = list(challenge_scores._params(text, record))
+                if len(params) != 1 or params[0][1:] != (challenge_scores.INTEGER_SCORE, ""):
+                    continue
+        except _CHEAT_TRACKER_ERRORS:
+            continue
         if len(scores)!=1 or scores[0][2]!=source:
             continue
         start,end,_=scores[0]
         token=text[start:end]
         value=stats.value(*source)
         if token.isdigit() and type(value) is int and value>=0:
-            result[key]=dict(score=token.decode("ascii"),counter=str(value))
+            field = dict(score=token.decode("ascii"), counter=str(value))
+            if typed:
+                _, _, kind, unit = typed
+                maximum = featurelib.savedit.TYPE_RANGE[kind][1]
+                if stats.row(*source)["type"] != kind or value > maximum or len(token) > 19 or int(token) > maximum:
+                    continue
+                if unit:
+                    field["unit"] = unit
+            result[key] = field
     return result
+
+
+def cheat_extra_fields(save):
+    """Decorate Super Jump without changing either extra unlock control."""
+    import cheat_extras
+
+    fields = cheat_extras.controls(save)
+    jump = next((field for field in fields if field["cheatExtra"] == "super-jump"), None)
+    if jump is None:
+        return fields
+    _, _, _, buttons = challenges.BY_UNLOCK[_SUPER_JUMP_UNLOCK]
+    effect, condition = challenges.CHEAT_TEXT[_SUPER_JUMP_TRACKER]
+    snapshot = _cheat_tracker_snapshot(save)
+    tracker = snapshot[1].get(_SUPER_JUMP_TRACKER, {})
+    jump.update(combo=list(buttons), effect=effect, condition=condition, trackerDone=tracker.get("done"))
+    if sum(entry[0] == featurelib.STATS for entry in save.ents) == 1:
+        try:
+            stats = featurelib.Stats(save.text(featurelib.STATS))
+            identity = (featurelib.h("drawbridgejump"), 0, featurelib.h(featurelib.STORY))
+            count = stats.row(*identity)
+            if (count and identity not in duplicate_stat_keys(stats) and count["type"] == "int32"
+                    and type(count["value"]) is int and 0 <= count["value"] <= featurelib.savedit.TYPE_RANGE["int32"][1]):
+                jump["drawbridgeCounter"] = str(count["value"])
+            if (score := saved_tracker_scores(save, stats, snapshot).get(featurelib.hexid(_SUPER_JUMP_TRACKER))):
+                jump["savedTracker"] = score
+        except _CHEAT_TRACKER_ERRORS:
+            pass
+    return fields
 
 
 def cheat_context(save):

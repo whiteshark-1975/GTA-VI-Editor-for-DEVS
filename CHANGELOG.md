@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [See the Super Jump sequence and tracker evidence](docs/jump-guide.png) · Inspect Super Jump and distinguish stored progress from current stats on four cheats.
+
 - [Find a branch and edit its saved counters](docs/branch-picker.png) · Jump to any mapped branch and inspect twelve extra venues with separate visit and robbery counts.
 
 - [Find loot across all gangs](docs/gang-loot-search.png) · Search recorded loot across gangs and distinguish saved status, pending edits and historical recovery.

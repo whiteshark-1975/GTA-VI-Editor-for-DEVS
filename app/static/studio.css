@@ -2631,3 +2631,11 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 #fieldList .extra-stat-cell .extra-restore{align-self:start;justify-self:start;max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:12px;padding:5px 9px;border:1px solid #39616a;background:#132d36;color:#a6f6ed}
 #fieldList .extra-stat-cell .extra-restore:is(:hover,:focus-visible){border-color:#6bf1dd}
 .extra-stat-cell.changed{background:#102837}
+.jump-guide{margin:8px 0 0 29px;max-width:680px}
+.jump-guide p{font-size:13px;line-height:1.55;margin:9px 0;color:#ccdaea}
+.jump-guide dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:5px;margin:10px 0}
+.jump-guide dl>div{background:#091522;padding:9px;border-radius:6px;border-left:2px solid #34747e}
+.jump-guide dt{font-size:12px;color:#b5cbe1}
+.jump-guide dd{margin:4px 0 0;font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}
+.jump-guide textarea{width:100%;color:inherit;background:#091522}
+@media(max-width:520px){.jump-guide{margin-left:0}}

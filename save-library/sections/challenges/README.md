@@ -58,3 +58,9 @@ The early fixture held zero enabled flags and no completed trackers. The Chapter
 Choose **Find an objective by name** or use a numbered shortcut in Challenges. Green segments show saved completions and teal segments show pending completions. A tracker edit alone leaves the objective incomplete. Read the separate saved Stats value below each supported tracker before editing.
 
 Four verified controls added. Exploration 4 stores separate vehicle and weapon study scores (13 and 6 on the early fixture, against Stats 17 and 9). Shopping 1 tracks vehicle modifications (2 on the baseline). Sports 5 tracks a Mariana County scoring condition (true with 9 recorded scores). Each requires a matching incomplete record. Completion replaces the tracker. Across four fixtures the editor exposed 0, 3, 9 and 11 controls respectively on the completed development save, early save, baseline and Company Cars. Browser tests confirmed all 80 named shortcuts, the nine-objective Combat batch with reward, and four tracker edits across two exports with unchanged Stats and byte-exact Undo.
+
+## See the Super Jump sequence and tracker evidence
+
+Open **Cheats → Player → Additional switches** for Super Jump. Review the listed requirement, saved tracker status, stored score and current drawbridge jumps. Expand the effect to copy the button sequence. This switch stays outside the 61 menu unlocks. Its in-game availability remains unverified.
+
+The Company Cars sample contains a Super Jump score and counter of 1 with an incomplete tracker. The later fixture has a completed tracker, no stored score and eight recorded jumps. A missing score is distinct from zero. Vehicle Force showed 8 versus 19, Raise Wanted Level 25 versus 27 and Golden Hour 615673 versus 618014 ms in Company Cars. Only exact references to unique typed stats qualify. The editor keeps the stored score, current stat and unlock independent.

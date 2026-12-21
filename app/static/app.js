@@ -2761,6 +2761,27 @@ function renderFields() {
       text.append(name,hint,saved);
       label.append(input,text);
       panel.append(label);
+      if(f.cheatExtra==="super-jump" && f.combo?.length){
+        const info=document.createElement("section");
+        info.className="jump-guide";
+        info.setAttribute("aria-label","Super Jump requirements");
+        const requirement=document.createElement("p");
+        requirement.textContent="Listed requirement · "+f.condition;
+        const metrics=document.createElement("dl");
+        for(const [title,value] of [
+          ["Tracker",f.trackerDone==null?"Unknown":f.trackerDone?"Complete":"Incomplete"],
+          ["Stored score",f.savedTracker?.score??"Not recorded"],
+          ["Drawbridge jumps",f.drawbridgeCounter??"Unknown"]
+        ]){
+          const box=document.createElement("div");
+          const term=document.createElement("dt"),amount=document.createElement("dd");
+          term.textContent=title;amount.textContent=value;
+          box.append(term,amount);metrics.append(box);
+        }
+        info.append(requirement,metrics);
+        cheatSequence(info,f,true);
+        panel.append(info);
+      }
       bindPendingInput(input,f);
       if(state.query||state.pending.has(pendingKey(f))||state.reviewTarget?.path===f.path)panel.open=true;
     }
@@ -7983,6 +8004,46 @@ function discoveryChoice(row,cell,field,controls,animal){
   sync();
 }
 
+function cheatSequence(caption,field,extra=false){
+  const details=document.createElement("details");
+  details.className=extra?"jump-sequence":"cheat-details";
+  const head=document.createElement("summary");
+  head.textContent="Effect & button sequence";
+  const info=document.createElement("p");
+  info.textContent=field.effect;
+  const keys=document.createElement("div");
+  keys.className="cheat-combo";
+  const arrows={UP:"↑",DOWN:"↓",LEFT:"←",RIGHT:"→"};
+  for(const token of field.combo){
+    const k=document.createElement("kbd");
+    k.title=token;k.textContent=arrows[token]||token;
+    k.setAttribute("aria-label",token);
+    keys.append(k);
+  }
+  const copy=document.createElement("button");
+  copy.type="button";copy.className="secondary cheat-copy";
+  copy.textContent="Copy sequence";
+  copy.setAttribute("aria-label","Copy sequence · "+field.label);
+  const text=field.combo.map(t=>arrows[t]||t).join(" ");
+  const fallback=document.createElement(extra?"textarea":"input");
+  if(!extra)fallback.type="text";
+  fallback.readOnly=true;fallback.hidden=true;
+  fallback.setAttribute("aria-label","Button sequence · "+field.label);
+  fallback.value=text;
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(text);
+      copy.textContent="Copied";
+      setTimeout(()=>copy.textContent="Copy sequence",1800);
+    }catch{
+      fallback.hidden=false;fallback.focus();fallback.select();
+      copy.textContent="Select sequence";
+    }
+  };
+  details.append(head,info,keys,copy,fallback);
+  caption.append(details);
+}
+
 function renderGroupedTable(list, fields, firstColumn, rewardControls) {
   const originals = fields;
   const unlocks=[];
@@ -8171,42 +8232,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         note.textContent="PowerPyx lists story completion alone. The extra tracker requirement is unconfirmed.";
         caption.append(note);
       }
-      const details=document.createElement("details");
-      details.className="cheat-details";
-      const head=document.createElement("summary");
-      head.textContent="Effect & button sequence";
-      const info=document.createElement("p");
-      info.textContent=field.effect;
-      const keys=document.createElement("div");
-      keys.className="cheat-combo";
-      const arrows={UP:"↑",DOWN:"↓",LEFT:"←",RIGHT:"→"};
-      for(const token of field.combo){
-        const k=document.createElement("kbd");
-        k.title=token;k.textContent=arrows[token]||token;
-        k.setAttribute("aria-label",token);
-        keys.append(k);
-      }
-      const copy=document.createElement("button");
-      copy.type="button";copy.className="secondary cheat-copy";
-      copy.textContent="Copy sequence";
-      copy.setAttribute("aria-label","Copy sequence · "+field.label);
-      const text=field.combo.map(t=>arrows[t]||t).join(" ");
-      const fallback=document.createElement("input");
-      fallback.type="text";fallback.readOnly=true;fallback.hidden=true;
-      fallback.setAttribute("aria-label","Button sequence · "+field.label);
-      fallback.value=text;
-      copy.onclick=async()=>{
-        try{
-          await navigator.clipboard.writeText(text);
-          copy.textContent="Copied";
-          setTimeout(()=>copy.textContent="Copy sequence",1800);
-        }catch{
-          fallback.hidden=false;fallback.focus();fallback.select();
-          copy.textContent="Select sequence";
-        }
-      };
-      details.append(head,info,keys,copy,fallback);
-      caption.append(details);
+      cheatSequence(caption,field);
       if(field.venueWins||field.qualifyingMedals){
         const panel=document.createElement("div");
         panel.className="tracker-comparison";
@@ -8232,7 +8258,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         for(const [title,value] of [[field.venueWins?"Boone tracker":"Saved tracker",score],[field.venueWins?"Boone counter":"Saved counter",counter]]){
           const stat=document.createElement("span");
           const amount=document.createElement("b");
-          amount.textContent=value;
+          amount.textContent=value+(field.savedTracker.unit==="ms"?" ms":"");
           stat.append(title,amount);
           panel.append(stat);
         }
