@@ -377,6 +377,14 @@ def robbery_counts(save):
             visits = amount("numvisits",key)
             if visits is not UNVERIFIED:
                 yield ("Robbery counts",key,"visits"),label+" · Visits",visits
+    for key, name, category in rf.EXTRA_BRANCHES:
+        label = f"Extra branches · {name} · {category}"
+        count = amount("robbed", key)
+        visits = amount("numvisits", key)
+        if count is not UNVERIFIED:
+            yield ("Robbery counts", key), label + " · Robberies", count
+        if visits is not UNVERIFIED:
+            yield ("Robbery counts", key, "visits"), label + " · Visits", visits
 
 
 def robbery_flags(save):
@@ -1177,6 +1185,8 @@ def history_changes(editor,left,right,before,after,issues):
                         skipped=True
                     continue
                 base,q,owner,kind,_=v["expected"]
+                if v.get("mode") == "shop_stat" and q in robbery_fields.EXTRA_BRANCH_KEYS:
+                    continue  # These aliases are indexed with the Robbery counts.
                 key=(base,q,owner,kind)
                 if key in records:
                     records[key]=None
@@ -1515,9 +1525,12 @@ def compare(editor,before,after):
                     if key[0]=="Robbery details":
                         change.update(tab=key[1],target=robbery_fields.detail_target(*key[1:]))
                     if key[0]=="Robbery counts":
-                        tab=robbery_fields.LOCATION_TABS[key[1]]
+                        extra = key[1] in robbery_fields.EXTRA_BRANCH_KEYS
+                        tab = robbery_fields.DETAIL_HOME if extra else robbery_fields.LOCATION_TABS[key[1]]
                         suffix = "visits" if key[2:] == ("visits",) else "count"
                         change.update(tab=tab,target=f"/robbery/{tab}/{key[1]:08x}/{suffix}")
+                        if extra:
+                            change.update(area="robberies", control="robbery")
                     if key[0] in ("Cards","Card inventory"):
                         change["target"]=f"/card/{key[1]:08x}"
                     if key[0]=="Card inventory":

@@ -91,6 +91,20 @@ def location_details():
 DETAILS=location_details()
 LOCATION_TABS={key:tab for key,tab,*_ in r.LOCATIONS if tab in PAGES}
 LOCATION_TABS.update({key:tab for tab,(key,_) in r.MONTAGE.items() if tab in PAGES})
+EXTRA_BRANCHES = (
+    *((key, name, r.OTHER_TYPES[kind][2]) for key, kind, name, _, _ in r.LOCATIONS
+      if kind in r.OTHER_TYPES and kind not in PAGES),
+    (0x07D34097, "The Inked Mermaid", "Tattoo shop"),
+    (0x68866258, "Game Horde", "Electronics store"),
+    (0x1A7DCA3D, "Iron & Oak", "Gun shop"),
+    (0x5DBF59AB, "Drip Drops", "Clothing store"),
+    (0x8805A4D0, "WHS – Port Gellhorn", "Shoe store"),
+    (0x3C48A423, "Hamlet Thrift", "Thrift store"),
+    (0x263E0D6A, "Delights Cabaret", "Cabaret"),
+)
+EXTRA_BRANCH_KEYS = frozenset(key for key, _, _ in EXTRA_BRANCHES)
+EXTRA_BRANCH_COUNT_PATHS = frozenset(f"/robbery/{DETAIL_HOME}/{key:08x}/{suffix}"
+                                     for key in EXTRA_BRANCH_KEYS for suffix in ("count", "visits"))
 
 
 def counters(tab):
@@ -531,6 +545,22 @@ def fields(save, tab):
             values.append(cell(f"{h:08x}/visits", "Visits", visits, ("numvisits", h)))
         return values
 
+    if tab == DETAIL_HOME:
+        extra = []
+        for key, label, category in EXTRA_BRANCHES:
+            entry = flags.get(key) if flags is not None else None
+            values = [dict(label=name, value=bool(entry[2] & mask) if entry else "Unknown",
+                           type="boolean" if entry else "string", readOnly=True) for name, mask in BITS.items()]
+            for base, suffix, name in (("robbed", "count", "Robberies"), ("numvisits", "visits", "Visits")):
+                count = amount(base, key)
+                if count is not None:
+                    counter = cell(f"{key:08x}/{suffix}", name, count, (base, key))
+                    counter["sourcePath"] = gang_fields.source_path(root, stats.row(base, key))
+                    values.append(counter)
+            extra.append(dict(label=label, description=category, sectionName="Extra branches", values=values,
+                              hasLocationFlag=entry is not None, robberyKey=f"{tab}/{key:08x}"))
+        menu[0]["extraBranches"] = extra
+
     rows = []
     full = missing = 0
     for h, kind, name, _, tags in r.LOCATIONS:
@@ -564,6 +594,11 @@ def fields(save, tab):
     summary = ""
     if total:
         counter = amount(r.FULLYHIT, qual)
+        menu[0]["locationCoverage"] = dict(
+            counter=counter, target=total, mapped=mapped, story=story,
+            unmapped=max(0, total-mapped-story), vaultTarget=VAULTS.get(tab),
+            flagged=full if flags is not None else None,
+            missing=missing if flags is not None else None)
         summary = (f"Fully hit counter · {counter if counter is not None else '—'} / {total}"
                    f" · {mapped} locations mapped")
         summary += " · Location flags unavailable" if flags is None else f" · {full} fully hit flags"
@@ -576,6 +611,26 @@ def fields(save, tab):
     if tab in VAULTS:
         summary += f" · In-game vault target {VAULTS[tab]}"
     return rows, menu, summary, targets
+
+
+def check_extra_branch_batch(save, changes, error):
+    selected = {c["path"] for c in changes if c.get("mode") == "robbery"
+                and c.get("section") == "940e954d" and c["path"] in EXTRA_BRANCH_COUNT_PATHS}
+    aliases = [c["path"] for c in changes if str(c.get("section", "")).lower().removeprefix("0x") == "0635cbd9"]
+    if not selected or not aliases:
+        return
+
+    def parts(path):
+        return tuple((part.lstrip("0") or "0") if part.isascii() and part.isdecimal() else part
+                     for part in path.split("/"))
+
+    rows = fields(save, DETAIL_HOME)[1][0]["extraBranches"]
+    sources = [parts(field["sourcePath"]) for row in rows for field in row["values"]
+               if field.get("path") in selected]
+    for path in aliases:
+        other = parts(path)
+        if any(other == source[:len(other)] or source == other[:len(source)] for source in sources):
+            raise error("bad_request", "Choose one edit for this saved branch counter.")
 
 
 def update(editor, section, path, value, expected, error):
@@ -594,7 +649,8 @@ def update(editor, section, path, value, expected, error):
         raise error("not_editable", "Missing robbery record")
     target, current, label = targets[path]
     detail_rows = [row for group in menu[0]["robberyDetails"] for row in group["rows"]]
-    row = next(row for row in rows + menu + detail_rows if any(v.get("path") == path for v in row["values"]))
+    row = next(row for row in rows + menu + detail_rows + menu[0].get("extraBranches", [])
+               if any(v.get("path") == path for v in row["values"]))
     owner = f'{row["description"]} · {row["label"]}' if row.get("robberyDetail") else row["label"]
     label = f"{PAGES[tab][0]} · {owner} · {label}"
     if type(current) is bool:
@@ -748,7 +804,7 @@ def _revert_metadata(editor, before, after, rows):
     for tab in {paths[path] for path in standalone}:
         _, _, _, original = fields(left, tab)
         locations, menu, _, current = fields(right, tab)
-        for owner in locations + menu:
+        for owner in locations + menu + menu[0].get("extraBranches", []):
             for item in owner["values"]:
                 path = item.get("path")
                 if path not in standalone or item["type"] != "integer" or path not in original:

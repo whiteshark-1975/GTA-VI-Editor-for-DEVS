@@ -2666,7 +2666,9 @@ function renderFields() {
     const activity=state.selectedDomain==="activities" &&
       ["top-fun-drones","racing-challenges","shooting-ranges"].includes(state.selectedSubnav);
     summary.textContent = (activity?"Working copy · ":"")+state.summary;
-    list.append(summary);
+    const coverage=state.selectedDomain==="robberies"&&state.menu?.[0]?.locationCoverage;
+    if(coverage)renderBranchCoverage(list,coverage);
+    else list.append(summary);
     if(activity){
       if(state.medalTotals && state.selectedSubnav!=="top-fun-drones")
         medalSummary(list,state.selectedSubnav,state.medalTotals);
@@ -3630,6 +3632,33 @@ function renderRobberyBulk(container,visibleRows,currentFlag){
   };
 }
 
+function renderBranchCoverage(list,data){
+  const panel=document.createElement("section");
+  panel.className="branch-coverage";
+  panel.setAttribute("aria-label","Saved category coverage");
+  for(const [label,value] of [
+    ["Fully hit counter",(data.counter??"—")+" / "+data.target],
+    ["Mapped branches",data.mapped],["Fully hit flags",data.flagged],["No flag record",data.missing]
+  ]){
+    const tile=document.createElement("div");
+    const number=document.createElement("strong");
+    number.textContent=value??"Unknown";
+    tile.append(label,number);
+    panel.append(tile);
+  }
+  const notes=[];
+  if(data.story)notes.push("One story location has counters only.");
+  if(data.unmapped)notes.push(data.unmapped+(data.unmapped===1?" location is":" locations are")+" still unmapped.");
+  if(data.vaultTarget!=null)notes.push("Vault target "+data.vaultTarget+".");
+  if(data.flagged==null)notes.push("Location flags unavailable.");
+  if(notes.length){
+    const note=document.createElement("small");
+    note.textContent=notes.join(" ");
+    panel.append(note);
+  }
+  list.append(panel);
+}
+
 function robberyLocationFilters(list,body,fields,columns){
   const flags=["Fully hit","Hit","Register","Safe","Vault"].filter(k=>columns.includes(k));
   if(!flags.length){
@@ -3702,7 +3731,7 @@ function robberyLocationFilters(list,body,fields,columns){
         (unknown&&saved+unset?" "+unknown+" without a verified flag.":"")+" Filters update on Apply.";
       if(fields.some(r=>r.hasLocationFlag===false&&r.values.some(v=>v.label===key&&typeof v.value==="boolean")))
         note.textContent+=" Tick a box marked Can add to create the record.";
-      if(!state.query){
+      if(!state.query&&!state.menu?.[0]?.locationCoverage){
         const counter=state.menu?.[0]?.values.find(v=>v.label.startsWith("Locations fully hit / "));
         const total=Number(counter?.label.split("/ ")[1]);
         if(total>fields.length)note.textContent+=" The game lists "+total+" locations. "+fields.length+" are in this list.";
@@ -3720,6 +3749,25 @@ function robberyLocationFilters(list,body,fields,columns){
   body.addEventListener("change",count);
   count();
   panel.append(tabs,filters,actions,note,draft);
+  const jump=document.createElement("select");
+  jump.className="branch-jump";
+  jump.setAttribute("aria-label","Jump to branch");
+  jump.add(new Option("Jump to branch…",""));
+  fields.forEach((field,i)=>{
+    const option=new Option([field.label,field.description].filter(Boolean).join(" · "),String(i));
+    jump.add(option);
+  });
+  jump.onchange=()=>{
+    if(!jump.value)return;
+    const row=rows[Number(jump.value)];
+    jump.selectedIndex=0;
+    if(row.hidden)filters.firstElementChild.click();
+    const input=row.querySelector(".flag-column input:enabled")||row.querySelector("input:enabled");
+    if(!input)row.tabIndex=-1;
+    (input||row).focus({preventScroll:true});
+    row.scrollIntoView({block:"center"});
+  };
+  panel.append(jump);
   if(fields.some(row=>row.robberyKey))renderRobberyBulk(panel,()=>fields.filter((_,index)=>!rows[index].hidden),()=>activeFlag);
   tabs.firstChild.click();
   list.append(panel);
@@ -3767,9 +3815,52 @@ function renderRobberyDetails(list,groups,history){
     renderGroupedTable(details,category.rows,"Target");
   }
   const others=groups.filter(group=>group.id!=="category");
-  if(others.length){
+  const branches=state.menu?.[0]?.extraBranches||[];
+  if(others.length||branches.length){
     const details=disclosure(list,"Other saved robbery categories","robbery-other-details");
     details.open=state.openOtherRobberies || others.some(active)||others.some(matchesGroup);
+    const visible=branches.filter(row=>!query||[row.label,row.description,"Extra branches",...row.values.map(v=>v.label)].join(" ").toLowerCase().includes(query));
+    if(visible.length){
+      const panel=disclosure(details,"Extra branches · "+visible.length,"branch-extra");
+      panel.open=!!query||active({rows:visible});
+      if(panel.open)details.open=true;
+      if(query)matched+=visible.length;
+      const info=document.createElement("p");
+      info.className="muted";
+      info.textContent="Flags are shown independently. A dash means no verified flag. Editing a branch counter leaves flags and category totals unchanged.";
+      const grid=document.createElement("div");
+      grid.className="branch-grid";
+      panel.append(info,grid);
+      for(const [index,row] of visible.entries()){
+        const card=document.createElement("section");
+        const title=document.createElement("strong");
+        title.textContent=row.label;
+        const kind=document.createElement("small");
+        kind.textContent=row.description;
+        const flags=document.createElement("div");
+        flags.className="branch-bits";
+        card.append(title,kind,flags);
+        for(const entry of row.values){
+          if(entry.readOnly){
+            const badge=document.createElement("span");
+            badge.dataset.saved=String(entry.value);
+            badge.textContent=entry.label+" "+(entry.value===true?"✓":entry.value===false?"×":"—");
+            badge.setAttribute("aria-label",entry.label+" · "+(entry.value===true?"Yes":entry.value===false?"No":"Unknown"));
+            flags.append(badge);
+          }else{
+            const {control,input,item}=renderRecordControl({...entry},row.label);
+            if(input){
+              input.id="extra-branch-"+index+"-"+entry.label;
+              input.setAttribute("aria-label",row.label+" · "+entry.label);
+              control.querySelector("label").htmlFor=input.id;
+              bindPendingInput(input,item);
+            }
+            card.append(control);
+          }
+        }
+        grid.append(card);
+      }
+    }
     if(state.openOtherRobberies){
       state.openOtherRobberies=false;
       details.firstElementChild.focus();
@@ -9735,7 +9826,8 @@ function hoopWarning(change){
 function pendingKey(item) {
   if(item.deathTotal)return "0635cbd9|"+item.path+"|";
   if(item.mode==="range_counter")return "0635cbd9|"+item.path+"|";
-  if(item.mode==="robbery" && item.robberyDetail && item.sourcePath)
+  if(item.mode==="shop_stat")return "0635cbd9|"+item.path+"|";
+  if(item.mode==="robbery" && item.sourcePath)
     return "0635cbd9|"+item.sourcePath+"|";
   const mode = item.mode === "stunt_challenge" ? "stunt_jump" : item.mode;
   return `${item.section || state.selectedSection}|${item.path}|${mode || ""}`;

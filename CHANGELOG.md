@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Find a branch and edit its saved counters](docs/branch-picker.png) · Jump to any mapped branch and inspect twelve extra venues with separate visit and robbery counts.
+
 - [Find loot across all gangs](docs/gang-loot-search.png) · Search recorded loot across gangs and distinguish saved status, pending edits and historical recovery.
 
 - [Check contact tasks and open shared hunting totals](docs/contact-randy.png) · See Randy and Tyrone’s task states and carry one draft between Bret and Animals.

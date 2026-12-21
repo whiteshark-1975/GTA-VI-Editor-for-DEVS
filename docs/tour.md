@@ -331,3 +331,11 @@ Choose **Gangs → Find loot** to search all nine groups and the bonus hideout b
 ![Weapon results across gangs](gang-loot-search.png)
 
 ![Historical recovery evidence](gang-recovery.png)
+
+## Find a branch and edit its saved counters
+
+Choose a branch from the location picker on any of the eleven Robberies tabs. For twelve additional venues open **Convenience → Other saved robbery categories → Extra branches**. Search by name and edit the recorded visits or robberies. Compare opens the changed counter directly.
+
+![Select a branch](branch-picker.png)
+
+![Iron and Oak branch details](branch-counter.png)

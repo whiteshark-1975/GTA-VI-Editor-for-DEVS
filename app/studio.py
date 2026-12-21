@@ -1065,6 +1065,7 @@ def batch(editor, body, verify, preview=False):
     studied_fields.check_batch(editor, changes, EditorError)
     robbery_fields.check_history_batch(editor._save, changes, EditorError)
     robbery_fields.check_bank_records_batch(editor._save, changes, EditorError)
+    robbery_fields.check_extra_branch_batch(editor._save, changes, EditorError)
     challenge_counters.check_batch(editor._save, changes, EditorError)
     try:
         contact_progress.check_batch(editor,changes,EditorError)

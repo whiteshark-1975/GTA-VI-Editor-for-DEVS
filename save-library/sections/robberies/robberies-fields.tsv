@@ -536,3 +536,24 @@ robberies/shorefront	ShoreFront Banks	Cash drawers	Total robbed	0x5b5eeffe	Total
 robberies/shorefront	ShoreFront Banks	Lockboxes	Total robbed	0x5b5eeffe	Total	0x79f58149	robbedlockboxes	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
 robberies/shorefront	ShoreFront Banks	Safes	Total robbed	0x5b5eeffe	Total	0x555be214	robbedsafes	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
 robberies/shorefront	ShoreFront Banks	Vaults	Total robbed	0x5b5eeffe	Total	0xa3fcc411	robbedvaults	0x82cb6d3b	shorefrontbankrobberylocations	u32		robbery	Control
+robberies/convenience	Extra branches	Vice City Gun & Pawn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0xb489bb73	ammunation_sn_45_sg11284	u32		robbery	Control
+robberies/convenience	Extra branches	Vice City Gun & Pawn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0xb489bb73	ammunation_sn_45_sg11284	u32		robbery	Control
+robberies/convenience	Extra branches	Pawn & Gun - Port Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x685c3489	ammunation_tw10_04b_sg8692	u32		robbery	Control
+robberies/convenience	Extra branches	Pawn & Gun - Port Gellhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x685c3489	ammunation_tw10_04b_sg8692	u32		robbery	Control
+robberies/convenience	Extra branches	Asian Fusion	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x9da91dea	deli_tw10_03_sg10597	u32		robbery	Control
+robberies/convenience	Extra branches	Asian Fusion	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x9da91dea	deli_tw10_03_sg10597	u32		robbery	Control
+robberies/convenience	Extra branches	La Madre Cafeteria	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x155acc78	deli_sn_44_sg71492	u32		robbery	Control
+robberies/convenience	Extra branches	La Madre Cafeteria	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x155acc78	deli_sn_44_sg71492	u32		robbery	Control
+robberies/convenience	Extra branches	Brodies Snack Bar - Waning Sands	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x4694facc	kiosk_nb_lel_02_sg97716	u32		robbery	Control
+robberies/convenience	Extra branches	The Inked Mermaid	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x07d34097	tattoo_ky_34_sg10545	u32		robbery	Control
+robberies/convenience	Extra branches	The Inked Mermaid	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x07d34097	tattoo_ky_34_sg10545	u32		robbery	Control
+robberies/convenience	Extra branches	Game Horde	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x68866258	electronics_tw10_05e_sg8219	u32		robbery	Control
+robberies/convenience	Extra branches	Iron & Oak	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x1a7dca3d	ammunation_nm_05_sg11111	u32		robbery	Control
+robberies/convenience	Extra branches	Iron & Oak	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x1a7dca3d	ammunation_nm_05_sg11111	u32		robbery	Control
+robberies/convenience	Extra branches	Drip Drops	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x5dbf59ab	clothing_sn_17_sg20044	u32		robbery	Control
+robberies/convenience	Extra branches	Drip Drops	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x5dbf59ab	clothing_sn_17_sg20044	u32		robbery	Control
+robberies/convenience	Extra branches	WHS – Port Gellhorn	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x8805a4d0	shoe_tw10_05e_sg8916	u32		robbery	Control
+robberies/convenience	Extra branches	WHS – Port Gellhorn	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x8805a4d0	shoe_tw10_05e_sg8916	u32		robbery	Control
+robberies/convenience	Extra branches	Hamlet Thrift	Robberies	0x5b5eeffe	Total	0x3cc7fbb1	robbed	0x3c48a423	clothesthrift_tw2_21_sg11415	u32		robbery	Control
+robberies/convenience	Extra branches	Hamlet Thrift	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x3c48a423	clothesthrift_tw2_21_sg11415	u32		robbery	Control
+robberies/convenience	Extra branches	Delights Cabaret	Visits	0x5b5eeffe	Total	0xd283bea7	numvisits	0x263e0d6a	stripclub_tw10_04_sg19211	u32		robbery	Control
