@@ -4,7 +4,9 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
-## Developer Preview 10.1 · Local candidate
+## [Developer Preview 10.1](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10.1) · 2026-12-22
+
+[Race results screenshot](docs/race-map.png) · Windows ZIP SHA-256 `b55d0f5d80931692b576dd3db4068ca1813bb8eeb686d4c55bdc08320f525ecd`
 
 - Race Challenges now show the saved map result beside Progress. Editing a best score or time updates its existing map record. Use **Sync map to Progress** to repair an older mismatch without changing Progress or the medal.
 

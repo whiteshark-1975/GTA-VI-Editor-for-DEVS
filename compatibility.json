@@ -18,7 +18,7 @@
     "joined_lookup_sha256": "15fceb281e1714ad1b0e0f48866239fb4545ceb549907f34738b9bc1c2d2279e"
   },
   "dev-preview-10.1": {
-    "status": "unreleased",
+    "status": "released",
     "engine": "e1f0ca41f154f00d6a1c93226c72dcc6c43cc7fd",
     "research_inputs": {
       "dataset": {
