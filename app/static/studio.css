@@ -1237,6 +1237,14 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .challenge-milestones .spawn-toggle input{cursor:pointer;flex:none}
 .challenge-milestones small.caution{color:#ffd491}
 .cabinet-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));align-items:center;gap:10px;padding:12px;border:1px solid #294358;border-radius:9px;background:#0e1b29;margin:8px 0}
+.cabinet-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:6px}
+.cabinet-links button{font-size:13px;border-left:3px solid #54dbca;white-space:normal;text-align:left}
+.cabinet-links button:nth-child(2){border-left-color:#e795cb}
+.cabinet-links button:nth-child(3){border-left-color:#9eb5ff}
+.cabinet-links button:nth-child(4){border-left-color:#efbb78}
+.cabinet-preview{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;margin:9px 0}
+.cabinet-preview button{min-height:34px}
+.cabinets article:focus-within{border-color:#54dbca}
 .cabinet-totals strong,.cabinet-totals small{display:block}
 .cabinet-totals small:not(.caution){color:var(--muted);font-variant-numeric:tabular-nums}
 .cabinet-totals .caution{grid-column:1/-1}

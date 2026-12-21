@@ -31,7 +31,7 @@ The two typed stat handlers accept actual booleans for flags and nonnegative who
 
 The Games Played line counts starts (`0x40af8eca`). Finishes use `0x57e18f3a`. Both are u8 with zero qualifier. The sum of the four individual times provides a cross-check for the stored total. A mismatch alone cannot identify which record is wrong.
 
-Street Trash's zero-qualifier bestscore is a boolean with unresolved meaning. Never substitute a numeric high score. Treat weapon and card label IDs as identifiers. The six unnamed puzzle qualifiers, 33 credit qualifiers and seven zone qualifiers have stable IDs. Their reference numbers do not establish game order. Keep raw held durations and slow-motion times in stored units.
+Street Trash's zero-qualifier bestscore is a boolean with unresolved meaning. Never substitute a numeric high score. Treat weapon and card label IDs as identifiers. The seven zone and 33 credit qualifiers have verified names. Four previously unnamed puzzle flags now have exact matches. Two remain unresolved. Credit numbers do not establish game order. Keep raw held durations and slow-motion times in stored units.
 
 The full videogames writer sets missing started flags and sets Any started when adding starts. It increments the started counter by the number newly started. It leaves individual completed flags, the finish counter, scores, times and ScriptArcadeGames alone unless separate operations target them.
 

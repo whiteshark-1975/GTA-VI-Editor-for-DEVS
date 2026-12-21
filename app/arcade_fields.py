@@ -129,20 +129,29 @@ def survivor_fields(save):
                 append(f"Card slot {i+1} · Level",f"/$0xdd4657bd/{i}/$0xd23696be",card.get("$0xd23696be"),-1)
     return result
 
-# Stable editor references. Names and in-game order are unknown.
-PUZZLES = (0x15598837,0x430dfe47,0x49fcfa83,0xaa1a624b,0xd1e5c2cd,0xdc865345)
+# Verified catalog names. Keep the existing display order by saved qualifier.
+PUZZLES = (
+    (0x15598837, "Unidentified puzzle 01"),
+    (0x430dfe47, "Unidentified puzzle 02"),
+    (0x49fcfa83, "Tattoo unlock puzzle"),
+    (0xaa1a624b, "Pier door phone puzzle"),
+    (0xd1e5c2cd, "Shipping container door sliding puzzle"),
+    (0xdc865345, "Beach shack door sliding puzzle"),
+)
 CREDITS = (
-    0x1012b3dc,0x26d9e775,0x367d059f,0x3a218aac,0x3cd215a1,0x4bb52dd3,0x4e90391d,
-    0x50b63a11,0x6360df66,0x722c001c,0x7b7190a7,0x88452936,0x89baad39,0x8ff13393,
-    0x96f0c196,0x9a82cdb1,0x9c5a4c65,0x9e8cd385,0xa1e55f8e,0xaa806dac,0xaa8ce8ca,
-    0xab43ea3c,0xafd9761e,0xb4fe83c0,0xb98006b8,0xc38c9fc4,0xc80fa3d7,0xcccfb24a,
-    0xdcda525f,0xdf26d810,0xe5f75fa6,0xed6cf49c,0xef14f6d4)
-ZONES = (0x2b2ee533,0x2f59d238,0x39b1807e,0x3b30477e,0x4ce2f7e6,0x98a297ba,0xabfc87e8)
-
-
-def unpaired(group, base, noun, keys):
-    for i, key in enumerate(keys, 1):
-        yield group, f"Unidentified {noun} {i:02}", base, "bool", key
+    (0x1012b3dc, 2), (0x26d9e775, 29), (0x367d059f, 12), (0x3a218aac, 33), (0x3cd215a1, 23),
+    (0x4bb52dd3, 32), (0x4e90391d, 22), (0x50b63a11, 11), (0x6360df66, 10), (0x722c001c, 20),
+    (0x7b7190a7, 25), (0x88452936, 15), (0x89baad39, 24), (0x8ff13393, 9), (0x96f0c196, 6),
+    (0x9a82cdb1, 14), (0x9c5a4c65, 8), (0x9e8cd385, 31), (0xa1e55f8e, 21), (0xaa806dac, 13),
+    (0xaa8ce8ca, 7), (0xab43ea3c, 5), (0xafd9761e, 30), (0xb4fe83c0, 28), (0xb98006b8, 4),
+    (0xc38c9fc4, 19), (0xc80fa3d7, 3), (0xcccfb24a, 18), (0xdcda525f, 17), (0xdf26d810, 27),
+    (0xe5f75fa6, 1), (0xed6cf49c, 26), (0xef14f6d4, 16),
+)
+ZONES = (
+    (0x2b2ee533, "Residential"), (0x2f59d238, "Slums"), (0x39b1807e, "Prologue"),
+    (0x3b30477e, "Epilogue"), (0x4ce2f7e6, "Data Vault"), (0x98a297ba, "Drug Lab"),
+    (0xabfc87e8, "Arena"),
+)
 
 
 def weapons(specs, suffix):
@@ -167,8 +176,10 @@ def schema(owner):
             yield "Puzzles solved", title + " puzzle", "puzzlesolved", "bool", q+"puzzle"
         for i in range(3):
             yield "Puzzles solved", f"Beach sliding puzzle {i}", "puzzlesolved", "bool", f"beachslidingpuzzle{i}"
-        yield from unpaired("Puzzles solved","puzzlesolved","puzzle",PUZZLES)
-        yield from unpaired("Credits seen","creditseen","credit",CREDITS)
+        for key, label in PUZZLES:
+            yield "Puzzles solved", label, "puzzlesolved", "bool", key
+        for key, number in CREDITS:
+            yield "Credits seen", f"Credit {number}", "creditseen", "bool", key
     elif owner == "arcadegamebangforyourbuck":
         yield "Stage results", "Highest grade total", "stagescompletedwithhighestgrade", "int32", "total"
         for i in range(1, 4):
@@ -197,4 +208,5 @@ def schema(owner):
         yield "Run stats", "Enemy kills", "kills", "int32", "enemy"
         yield from weapons(((".50 pistol","pistol_fiftycal"),("Assault shotgun","shotgun_assault"),
                             ("Special rifle","autorifle_special")), "_arcade_topdown")
-        yield from unpaired("Zones completed","zonecompleted","zone",ZONES)
+        for key, label in ZONES:
+            yield "Zones completed", label, "zonecompleted", "bool", key

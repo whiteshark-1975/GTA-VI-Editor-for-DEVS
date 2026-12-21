@@ -3480,20 +3480,24 @@
     "sha256": "e8ddeafd22aabf899d8a2de4d6c5816dd900161b7fe423744e4c53949c814bd0"
   },
   "sections/activities/arcade-fields.tsv": {
-    "bytes": 46840,
-    "sha256": "c6c69229dc532558dd26a0cd463c27c6bb306039948d9c56474bffdf8f51a014"
+    "bytes": 46804,
+    "sha256": "1db3e6c4f2966534e9b7446935622ea15e9cac77ee6e14847b85db79d32a96be"
   },
   "sections/activities/arcade-script.tsv": {
     "bytes": 2781,
     "sha256": "d5600711c13b856484433b1190a251b6cbb9316202b1fef1b0ca400b627d2f8d"
+  },
+  "sections/activities/arcade_fields.py.txt": {
+    "bytes": 11771,
+    "sha256": "9ce8dbdfdf7b4ccb647116eb41c7d2ba489be4d38a24bf7ae39837568a991d90"
   },
   "sections/activities/drones-fields.tsv": {
     "bytes": 22801,
     "sha256": "2211e68bafddead50beb26d3138721b714b01d323c53f16189cd2f5f81188979"
   },
   "sections/activities/field-guide.md": {
-    "bytes": 9144,
-    "sha256": "1d5f910344c4946ee8593f6d1bb5b457a52706baf86e7fc1148e6f0f1f5b88eb"
+    "bytes": 9181,
+    "sha256": "8f5507b58300ea63220b4d0c74a868e780b7bed4a8205effc270ce4228cb46d6"
   },
   "sections/activities/index.json": {
     "bytes": 4025,
@@ -3504,8 +3508,8 @@
     "sha256": "874c62c679a73b16729772393df045ecf714adc865f913f515c134be5f18c69e"
   },
   "sections/activities/README.md": {
-    "bytes": 7134,
-    "sha256": "4965c9f31ee1e7e59f64a99e0e4cd158adb0a33f99120b5383a0e7670dbd5299"
+    "bytes": 8009,
+    "sha256": "5a6860fa0ea59f6d3fc2053c64bc87158448eafff054fa2b9617948a577f2780"
   },
   "sections/activities/sports-fields.tsv": {
     "bytes": 132638,

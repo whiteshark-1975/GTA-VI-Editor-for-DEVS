@@ -297,3 +297,13 @@ Open **Collections → Kenton Treasures → N.S. del Ocio** to inspect four pick
 ![An individual change from ten to eight doubloons](ocio-details.png)
 
 ![Adding a pickup on the early save](ocio-mobile.png)
+
+## Unlock arcade games and find named records
+
+Go to **Activities → Games** and choose a cabinet to jump straight to its controls. **Unlock all games** stages access to all four cabinets. With a search active, **Unlock visible games** targets the matching games. Existing access and pending changes are skipped. Apply once to write the changes. Scores, completion, play time and checklist credit stay independent.
+
+![Cabinet shortcuts and bulk access](cabinet-jump.png)
+
+![Time Jackers Rewind zones](arcade-zones.png)
+
+![Credits in number order](arcade-credits.png)

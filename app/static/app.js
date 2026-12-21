@@ -1626,6 +1626,7 @@ function renderGamePanels(list,games=state.fields,golf=false){
     golf?"Round totals and individual holes are independent. Zero is shown as saved. Hole numbering follows the 18 stored slots.":
     "Unlocked changes only the access flag. Started and Completed are separate. Cabinet scores and checklist credit stay unchanged.");
   const grid=add(list,"div",golf?"arcade-grid":"arcade-grid cabinets");
+  const access=[];
   const marquees={
     "Tenebrae Lux":["beyond","Door to Beyond entered","Door to Beyond"],
     "Street Trash III Dezombifier (survivor)":["survivor","Highest level","Highest level"],
@@ -1665,6 +1666,8 @@ function renderGamePanels(list,games=state.fields,golf=false){
       const facts=names.filter(x=>x.type==="boolean");
       const allFlags=facts.length===names.length;
       const hint=group.includes("Identifiers")?"Raw numeric references. Only use IDs verified for this game.":
+        group==="Credits seen"?"Numbers identify saved credits. The order they appear in the game is unverified.":
+        group==="Puzzles solved"?"These are puzzle results. A solved flag alone does not confirm a reward.":
         group.startsWith("Run and card")?"Stored slot order. Card names, bit meanings and the meaning of −1 are unverified. Edit on a spare copy.":
         group.includes("Unverified")?"One yes/no flag for this game. No per-run flags or link to a numeric score have been verified.":
         names.some(x=>x.qualifierId)?"These flags have no verified in-game names or order. The ID identifies the saved flag.":
@@ -1684,8 +1687,14 @@ function renderGamePanels(list,games=state.fields,golf=false){
       return grid;
     }
     const ordered=Array.from(game.values.entries());
-    if(!golf)ordered.sort(([,a],[,b])=>Number(b.label==="Unlocked")-Number(a.label==="Unlocked") ||
-      Number(!!a.qualifierId)-Number(!!b.qualifierId));
+    if(!golf){
+      ordered.sort(([,a],[,b])=>Number(b.label==="Unlocked")-Number(a.label==="Unlocked") ||
+        Number(!!a.qualifierId)-Number(!!b.qualifierId));
+      const credits=ordered.filter(([,v])=>v.cabinetGroup==="Credits seen");
+      credits.sort(([,a],[,b])=>a.label.localeCompare(b.label,"en",{numeric:true}));
+      let n=0;
+      for(const [i,[,v]] of ordered.entries())if(v.cabinetGroup==="Credits seen")ordered[i]=credits[n++];
+    }
     for(const [i,v] of ordered){
       if(v.label==="Actual in save")continue;
       const common=["Started","Completed","Unlocked","Play time","Full challenge","Best score"].includes(v.label);
@@ -1695,6 +1704,7 @@ function renderGamePanels(list,games=state.fields,golf=false){
       destination.append(control);
       if(!input)continue;
       input.id="arcade-"+index+"-"+i;
+      if(!golf&&item.mode==="arcade_access")access.push({item,input});
       control.querySelector("label").htmlFor=input.id;
       input.setAttribute("aria-label",game.label+" · "+v.label);
       if(v.unit==="ms")input.title="HH:MM:SS.mmm or whole milliseconds";
@@ -1746,6 +1756,41 @@ function renderGamePanels(list,games=state.fields,golf=false){
     extra.addEventListener("change",badge);
     badge();
   }
+  if(golf)return;
+  const nav=document.createElement("section");
+  nav.className="cabinet-nav";
+  nav.setAttribute("aria-label","Arcade shortcuts");
+  list.prepend(nav);
+  const links=add(nav,"div","cabinet-links");
+  for(const card of grid.children){
+    const heading=card.querySelector("h3");
+    const link=add(links,"button","secondary",heading.textContent);
+    link.type="button";
+    link.onclick=()=>{
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+      card.scrollIntoView({block:"start"});
+    };
+  }
+  const preview=add(nav,"div","cabinet-preview");
+  const status=add(preview,"span","muted");
+  status.setAttribute("aria-live","polite");
+  const unlock=add(preview,"button","secondary",games.length===4?"Unlock all games":"Unlock visible games");
+  unlock.type="button";
+  const ready=()=>access.filter(({item,input})=>!input.disabled&&!item.value&&!state.pending.has(pendingKey(item)));
+  function update(){
+    const available=ready();
+    const pending=access.filter(({item})=>state.pending.has(pendingKey(item))).length;
+    status.textContent=available.length+" to unlock · "+(games.length-available.length)+" skipped"+(pending?" ("+pending+" pending)":"");
+    unlock.disabled=!available.length;
+    unlock.title=available.map(({item})=>item.recordName).join(", ");
+  }
+  unlock.onclick=()=>{
+    for(const {input} of ready())input.click();
+    update();
+  };
+  grid.addEventListener("change",update);
+  update();
 }
 
 function droneMatches(record,query){
