@@ -324,6 +324,8 @@ Preview editable scores and times for four activities and track range reward thr
 
 ## Contacts
 
+See Randy and Tyrone’s task states and carry one draft between Bret and Animals. [Field notes](save-library/sections/contacts/README.md)
+
 Compare both of Bret’s deck counters and edit six additional fields for Raul. [Field notes](save-library/sections/contacts/README.md)
 
 ### Contacts · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/contacts-01.md)

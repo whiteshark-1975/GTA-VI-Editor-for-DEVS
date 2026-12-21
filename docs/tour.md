@@ -315,3 +315,11 @@ Choose **Find an objective by name** or use a numbered shortcut in Challenges. G
 ![Jump by name on mobile](challenge-jumps.png)
 
 ![Separate study scores and Stats values](challenge-studies.png)
+
+## Check contact tasks and open shared hunting totals
+
+Randy Kozlov’s export list and Tyrone Russo’s Kitty Litter task now show saved progress alongside their independent counters. On Bret Vogel’s card, choose **View hunting totals** to edit Species sold in Animals. **View Bret Vogel** takes you back to the same draft.
+
+![Export list in progress](contact-randy.png)
+
+![Shared hunting sales draft](contact-bret.png)

@@ -1496,7 +1496,11 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .contact-navigation select{width:auto;max-width:100%}
 .contact-card .contact-history{padding:10px 12px;color:#a6bfd6;background:#142134;font-size:12px}
 .contact-card .contact-history strong{display:block;color:#e0eafa}
-.contact-card .wreck-link{display:block;margin:10px 12px;font-size:12px}
+.contact-card .wreck-link,.contact-card .species-link{display:block;margin:10px 12px;font-size:12px}
+.animal-history .species-link{margin-top:10px;font-size:12px}
+.contact-card .contact-line[data-task] small{display:block;color:#abc2d7;margin-top:3px;font-size:11px}
+.contact-card .contact-line[data-task="Complete"]{border-left:3px solid #a9e577}
+.contact-card .contact-line[data-task="In progress"]{border-left:3px solid #61daca}
 
 .hideout-heading .site-map{position:relative;display:grid;place-items:center;overflow:hidden;padding:0;width:98px;height:60px;border:1px solid #5b8299;border-radius:6px;background:#102839;color:white}
 .site-map img{position:absolute;width:128px;height:128px;max-width:none;pointer-events:none}

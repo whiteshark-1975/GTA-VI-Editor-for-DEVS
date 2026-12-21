@@ -4196,6 +4196,22 @@ function renderContactBulk(list,current){
   };
 }
 
+function sharedSpeciesLink(parent,field,fromContact){
+  if(!field?.path||field.mode!=="game_stat")return;
+  const destination=state.domains.find(d=>d.id===(fromContact?"animals":"contacts"));
+  if(!destination)return;
+  const link=document.createElement("button");
+  link.type="button";
+  link.className="secondary species-link";
+  link.textContent=fromContact?"View hunting totals":"View Bret Vogel";
+  link.title="Open the same Species sold counter. Pending edits carry over.";
+  link.onclick=()=>{
+    selectDomain(destination,fromContact?"other":null);
+    state.reviewTarget={session:state.session,request:fieldRequest,path:field.path,mode:field.mode};
+  };
+  parent.append(link);
+}
+
 function renderContacts(list, contacts) {
   const grid=document.createElement("div");
   grid.className="contact-grid";
@@ -4268,7 +4284,15 @@ function renderContacts(list, contacts) {
       const row=document.createElement("div");
       row.className="contact-line";
       const caption=document.createElement(entry.readOnly?"span":"label");
-      caption.textContent=entry.label;
+      const task=entry.readOnly&&({"Export list completed":"Export list task","Kitty Litter operation shut down":"Kitty Litter task"})[entry.label];
+      caption.textContent=task||entry.label;
+      if(task){
+        row.dataset.task=entry.value;
+        const note=document.createElement("small");
+        note.textContent=entry.value==="Complete"?"Objective and completion recorded":
+          entry.value==="In progress"?"Active objective in save":"No matching task evidence";
+        caption.append(note);
+      }
       const {control,input,item}=renderRecordControl({...entry},contact.label);
       if(input){
         input.id="contact-stat-"+index++;
@@ -4285,6 +4309,7 @@ function renderContacts(list, contacts) {
       card.append(row);
     }
     const collections=state.domains.find(d=>d.id==="collections");
+    if(contact.label==="Bret Vogel")sharedSpeciesLink(card,contact.values.find(v=>v.label==="Species sold"),true);
     if(contact.label==="Kenton Rees"&&collections?.subnav?.some(t=>t.id==="kenton-treasures")){
       const link=document.createElement("button");
       link.type="button";link.className="secondary wreck-link";
@@ -6327,6 +6352,8 @@ function renderAnimalHistory(list){
       fields.push(item);
     }
   }
+  const hunting=grid.querySelector('[data-group="Hunting totals"]');
+  if(hunting)sharedSpeciesLink(hunting,fields.find(v=>v.label==="Species sold"),false);
   const refresh=()=>{
     const n=fields.filter(item=>state.pending.has(pendingKey(item))).length;
     caption.textContent="Animal history · "+fields.length+" fields"+(n?" · "+n+" pending":"");

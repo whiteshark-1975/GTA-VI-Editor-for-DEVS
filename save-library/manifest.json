@@ -3712,12 +3712,12 @@
     "sha256": "a9430cff545611370d4df0147cb07abd4fae0f0bb615153718cfb185a389ec84"
   },
   "sections/contacts/progress-contacts.py.txt": {
-    "bytes": 6714,
-    "sha256": "047ad8ded23927fd904f8615c7a08466af51f6078e03aefe74edcb2f0ab6c20c"
+    "bytes": 10842,
+    "sha256": "1de5406762704d1acf8d6ca90a573570c65184b011889bea44333f4d86caf0d5"
   },
   "sections/contacts/README.md": {
-    "bytes": 2649,
-    "sha256": "b0bb4066ec27111f315dd81c5f0e7ca2b80cf20cefdbc6cd3f115f55708ecd40"
+    "bytes": 3487,
+    "sha256": "a1c7c7034839d8dc61131128cb643ecf83aed75410f589586ee9e2afb3b03622"
   },
   "sections/fishing/index.json": {
     "bytes": 127,
@@ -4032,8 +4032,8 @@
     "sha256": "51e0b49c6a4ef06d0562d4454fce536c2fc7bebe671d9eaa6e99e8685ed6dd9f"
   },
   "sections/stats/category_views.py.txt": {
-    "bytes": 111010,
-    "sha256": "dc1e5107d7aca0b354b764171f0cfbe021256cb791ea5e9a74b4a76ddb9c5089"
+    "bytes": 112908,
+    "sha256": "0e3561860ed39e1f593f52a321eaa7da75bed9fcf1c59a08fbec1a98582b6347"
   },
   "sections/stats/combat-fields.tsv": {
     "bytes": 107852,

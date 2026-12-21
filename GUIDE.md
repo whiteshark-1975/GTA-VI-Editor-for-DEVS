@@ -260,6 +260,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+Randy Kozlov’s export list and Tyrone Russo’s Kitty Litter task now show saved progress alongside their independent counters. On Bret Vogel’s card, choose **View hunting totals** to edit Species sold in Animals. **View Bret Vogel** takes you back to the same draft.
+
 Use Jump to contact to reach one of ten illustrated cards. Compare Bret’s personal and overall target-deck counts or check Raul’s separate sales history. Auto-set can raise supported counters to a minimum. Review skipped records, pending edits and totals before applying.
 
 The ten progress contacts are Bret Vogel, Brian Heder, Donnie Carter, Dunk Porter, Kenton Rees, Moses Watkins, Pete Wozniak, Randy Kozlov, Tyrone Russo and Yasmani Cabrera. Select a contact to inspect the available activity counts, earnings and special results. Bret separates target decks, species, animals sold and cash. Brian separates jobs and drop-off cash. Phone records belong to a different system. Randy’s export completion and Tyrone’s shutdown remain unverified.

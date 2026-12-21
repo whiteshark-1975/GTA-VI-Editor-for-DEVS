@@ -2089,6 +2089,48 @@ def _contact_counters(fields, duplicates):
     return cards
 
 
+CONTACT_TASKS = (
+    ("Randy Kozlov", "Export list completed", 0xFC713CE7),
+    ("Tyrone Russo", "Kitty Litter operation shut down", 0x0AD0EAAB),
+)
+
+
+def _unique_contact_task_members(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate task field")
+    return result
+
+
+def _contact_task_states(save):
+    sections = (tasks.SEC_COMPLETION, tasks.SEC_AMBIENT)
+    if any(sum(entry[0] == section for entry in save.ents) != 1 for section in sections):
+        return {}
+    try:
+        completion, ambient = [save.text(section) for section in sections]
+        for text in (completion, ambient):
+            json.loads(text, object_pairs_hook=_unique_contact_task_members)
+        completed = tasks.script_payload(completion, tasks.SEC_COMPLETION)[tasks.K_RECORDS]
+        objectives = tasks.script_payload(ambient, tasks.SEC_AMBIENT)[tasks.K_AO]
+        if not isinstance(completed, list) or not isinstance(objectives, list):
+            return {}
+        records = tasks.records(save)
+        states = [(tasks._hash(entry[tasks.K_AO_ID]), entry.get(tasks.K_AO_STATE)) for entry in objectives]
+    except (featurelib.money.SaveError, ValueError, TypeError, KeyError, IndexError, AttributeError):
+        return {}
+    result = {}
+    for _, _, ident in CONTACT_TASKS:
+        saved = [state for key, state in states if key == ident]
+        done = [kind for key, kind in records if key == ident]
+        if len(saved) != 1 or type(saved[0]) is not int:
+            continue
+        if saved[0] == 3 and len(done) == 1 and type(done[0]) is int and done[0] == 2:
+            result[ident] = "Complete"
+        elif saved[0] == 2 and not done:
+            result[ident] = "In progress"
+    return result
+
+
 def contact_rows(editor):
     """Progress cards in screen order. Each contact has its own set of stats."""
     unique = sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1
@@ -2106,8 +2148,10 @@ def contact_rows(editor):
     cards["Bret Vogel"].insert(4, dict(_contact_fact("Most sold species", species_name or "Unknown"),
                                       tone="good" if species_name else None))
     cards["Kenton Rees"].insert(0, wrecks)
-    cards["Randy Kozlov"].insert(0, _contact_fact("Export list completed"))
-    cards["Tyrone Russo"].insert(0, _contact_fact("Kitty Litter operation shut down"))
+    task_states = _contact_task_states(editor._save)
+    for name, label, ident in CONTACT_TASKS:
+        status = task_states.get(ident, "Unverified")
+        cards[name].insert(0, dict(_contact_fact(label, status), tone="good" if status == "Complete" else None))
     from contact_progress import bret_control
     bret = bret_control(editor._save,fields,duplicates) if fields else None
     return [dict(label=name,sectionName="Contacts",values=values,

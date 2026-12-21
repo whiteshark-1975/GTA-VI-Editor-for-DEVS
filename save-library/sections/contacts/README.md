@@ -42,3 +42,9 @@ Progress contacts and phone contacts have different scopes.
 Use Jump to contact to reach one of ten illustrated cards. Compare Bret’s personal and overall target-deck counts or check Raul’s separate sales history. Auto-set can raise supported counters to a minimum. Review skipped records, pending edits and totals before applying.
 
 The verified v1.0.2 copy exposes 70 values on ten progress cards and nine additional sales fields. The three original shared fields are total vehicles fenced, Raul’s vehicles and an unidentified item count. Raul’s six further rows cover fence missions and five proceeds counters. Stored history does not prove which items a buyer accepts. Bret’s two deck counters are distinct. Auto-set targets at least 15 for each and updates linked checklist credit without inventing individual missions.
+
+## Check contact tasks and open shared hunting totals
+
+Randy Kozlov’s export list and Tyrone Russo’s Kitty Litter task now show saved progress alongside their independent counters. On Bret Vogel’s card, choose **View hunting totals** to edit Species sold in Animals. **View Bret Vogel** takes you back to the same draft.
+
+The task indicators are read-only. Export list (showroomexportlist, fc713ce7) and Kitty Litter (destroysyntheticslabs, 0ad0eaab) require a unique ambient state 3 and completion type 2 for Complete. State 2 with no completion shows In progress. Missing or conflicting evidence stays Unverified. These parent tasks cannot be inferred from vehicle sales or individual labs. Browser checks covered both tasks and ten decoded portraits on three saves, plus exact shared-field focus and draft restore on two saves.
