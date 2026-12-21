@@ -1,4 +1,23 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+stats/combat	Combat gradings	Nonlethal gradings · Jason	Nonlethal gradings · Jason	0x25350e5c	Jason	0x2fd044fc	numgradingsnonlethal	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	Nonlethal gradings · Lucia	Nonlethal gradings · Lucia	0xb3634b85	Lucia	0x2fd044fc	numgradingsnonlethal	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	Nonlethal gradings · Total	Nonlethal gradings · Total	0x5b5eeffe	Total	0x2fd044fc	numgradingsnonlethal	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	Lethal gradings · Jason	Lethal gradings · Jason	0x25350e5c	Jason	0xd00e0ce4	numgradingslethal	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	Lethal gradings · Lucia	Lethal gradings · Lucia	0xb3634b85	Lucia	0xd00e0ce4	numgradingslethal	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	Lethal gradings · Total	Lethal gradings · Total	0x5b5eeffe	Total	0xd00e0ce4	numgradingslethal	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	High casualty gradings · Jason	High casualty gradings · Jason	0x25350e5c	Jason	0xd7c0a41d	numgradingshighcasualties	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	High casualty gradings · Lucia	High casualty gradings · Lucia	0xb3634b85	Lucia	0xd7c0a41d	numgradingshighcasualties	0x00000000		u32		additional_stat	Control
+stats/combat	Combat gradings	High casualty gradings · Total	High casualty gradings · Total	0x5b5eeffe	Total	0xd7c0a41d	numgradingshighcasualties	0x00000000		u32		additional_stat	Control
+stats/combat	Explosive hits without knockouts	Explosive damage hits	Explosive damage hits	0x5b5eeffe	Total	0x7772c949	explosivedamagehitsnotknockedout	0x00000000		u32		additional_stat	Control
+stats/combat	Explosive hits without knockouts	Explosive damage hits · Enemies	Explosive damage hits · Enemies	0x5b5eeffe	Total	0x7772c949	explosivedamagehitsnotknockedout	0x6ffa9dd3	enemy	u32		additional_stat	Control
+stats/combat	Fire hits without knockouts	Animals	Animals	0x5b5eeffe	Total	0x933144c4	litonfirenotknockedout	0x3a0eb4fd	animal	int32		additional_stat	Control
+stats/combat	Fire hits without knockouts	Humans	Humans	0x5b5eeffe	Total	0x933144c4	litonfirenotknockedout	0x4a7f0e41	human	int32		additional_stat	Control
+stats/combat	Fire hits without knockouts	Enemies	Enemies	0x5b5eeffe	Total	0x933144c4	litonfirenotknockedout	0x6ffa9dd3	enemy	int32		additional_stat	Control
+stats/combat	Vehicle destruction spree	Tanks	Tanks	0x5b5eeffe	Total	0xb081d810	vehdestructionspree	0x04044647	tank	int32		additional_stat	Control
+stats/combat	Vehicle destruction spree	Police vehicles	Police vehicles	0x5b5eeffe	Total	0xb081d810	vehdestructionspree	0x80b814c4	copveh	int32		additional_stat	Control
+stats/combat	Vehicle destruction spree	Total	Total	0x5b5eeffe	Total	0xb081d810	vehdestructionspree	0xdbe8d256	total	int32		additional_stat	Control
+stats/combat	Weapon loot	Law trunk weapons looted	Law trunk weapons looted	0x5b5eeffe	Total	0xc53cd33b	looted	0x8bd14e4d	lawtrunkweapon	int32		additional_stat	Control
+stats/combat	Vehicle damage	Vehicle windows smashed	Vehicle windows smashed	0x5b5eeffe	Total	0xd7314e14	windowssmashed	0xdd245b9c	vehicle	u32		additional_stat	Control
 stats/combat	Ammunition	Headshots · Flares	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x171f0cf9	ammo_special_flare	int32		combat_stat	Control
 stats/combat	Ammunition	Headshots · Homing launcher ammo	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x67e45803	ammo_launched_homing	int32		combat_stat	Control
 stats/combat	Ammunition	Headshots · Launched grenades	Total	0x5b5eeffe	Total	0x52bc41fa	headshots	0x57bd498f	ammo_launched_grenade	int32		combat_stat	Control

@@ -275,3 +275,9 @@ In Saved outfits, open the destination menu and choose Copy from another slot fo
 ![Review the destination and piece count](wardrobe-copy.png)
 
 ![Full-width layer choices](wardrobe-wearing.png)
+
+## Identify 31 additional Stats fields
+
+Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft.
+
+![Water timers and taxi travel](stats-water.png)

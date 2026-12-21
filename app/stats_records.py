@@ -12,7 +12,7 @@ RECORDS = (
     ("Session", "Longest play time", "longestplayingtimems", 0, "int64", "ms"),
     ("Session", "First-person camera time", "firstpersoncamtimems", 0, "int64", "ms"),
     ("Session", "Third-person camera time", "thirdpersoncamtimems", 0, "int64", "ms"),
-    ("Session", "Playing time in seconds", "totalplayinggametimesec", 0, "int64", "s"),
+    ("Session", "Recorded in-game time (seconds)", "totalplayinggametimesec", 0, "int64", "s"),
     ("Recovery", "Cash recovered from stash bags", "lifetimemoneyrecovered", "stashbag", "int64", "money"),
     ("Recovery", "Stash-bag items recovered", "numitemsrecovered", "stashbag", "u32", "count"),
     ("Recovery", "Stash-bag items lost", "numitemslost", "stashbag", "u32", "count"),

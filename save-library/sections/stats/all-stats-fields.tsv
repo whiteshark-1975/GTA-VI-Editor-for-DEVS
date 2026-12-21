@@ -92,9 +92,9 @@ stats/all-stats	Session	Autosaves	Total	0x5b5eeffe	Total	0xfcca8b27	autosaved	0x
 stats/all-stats	Session	First-person camera time	Total	0x5b5eeffe	Total	0x1d053f1f	firstpersoncamtimems	0x00000000		int64	ms	stats_record	Control
 stats/all-stats	Session	Longest play time	Total	0x5b5eeffe	Total	0x24b5dd5e	longestplayingtimems	0x00000000		int64	ms	stats_record	Control
 stats/all-stats	Session	Manual saves	Total	0x5b5eeffe	Total	0x3d76f5fa	manualsaved	0x00000000		int32	count	stats_record	Control
-stats/all-stats	Session	Playing time in seconds	Jason	0x25350e5c	Jason	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
-stats/all-stats	Session	Playing time in seconds	Lucia	0xb3634b85	Lucia	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
-stats/all-stats	Session	Playing time in seconds	Total	0x5b5eeffe	Total	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
+stats/all-stats	Session	Recorded in-game time (seconds)	Jason	0x25350e5c	Jason	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
+stats/all-stats	Session	Recorded in-game time (seconds)	Lucia	0xb3634b85	Lucia	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
+stats/all-stats	Session	Recorded in-game time (seconds)	Total	0x5b5eeffe	Total	0x90739940	totalplayinggametimesec	0x00000000		int64	s	stats_record	Control
 stats/all-stats	Session	Third-person camera time	Total	0x5b5eeffe	Total	0xd971ee40	thirdpersoncamtimems	0x00000000		int64	ms	stats_record	Control
 stats/all-stats	Session	Times cheated	Total	0x5b5eeffe	Total	0x86c74bd6	timescheated	0x00000000		int32	count	stats_record	Control
 stats/all-stats	Session	Times reloaded	Total	0x5b5eeffe	Total	0x50cc08d9	timesreloaded	0x00000000		u32	count	stats_record	Control
@@ -106,40 +106,14 @@ stats/all-stats	Stunt history	Parachute deployments · Blue	Total	0x5b5eeffe	Tot
 stats/all-stats	Stunt history	Parachute deployments · Orange	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x8dd3e414	orange	int32	count	stats_record	Control
 stats/all-stats	Stunt history	Parachute deployments · Red	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x9872324c	red	int32	count	stats_record	Control
 stats/all-stats	Stunt history	Parachute deployments · Yellow	Total	0x5b5eeffe	Total	0xcf5bf2fa	parachutedeployed	0x982c418f	yellow	int32	count	stats_record	Control
-stats/all-stats	Unverified saved values	Unverified saved value 01 · Jason	Unverified saved value 01 · Jason	0x25350e5c	Jason	0x2fd044fc		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 01 · Lucia	Unverified saved value 01 · Lucia	0xb3634b85	Lucia	0x2fd044fc		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 01 · Total	Unverified saved value 01 · Total	0x5b5eeffe	Total	0x2fd044fc		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 02 · Jason	Unverified saved value 02 · Jason	0x25350e5c	Jason	0xd00e0ce4		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 02 · Lucia	Unverified saved value 02 · Lucia	0xb3634b85	Lucia	0xd00e0ce4		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 02 · Total	Unverified saved value 02 · Total	0x5b5eeffe	Total	0xd00e0ce4		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 03 · Jason	Unverified saved value 03 · Jason	0x25350e5c	Jason	0xd7c0a41d		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 03 · Lucia	Unverified saved value 03 · Lucia	0xb3634b85	Lucia	0xd7c0a41d		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 03 · Total	Unverified saved value 03 · Total	0x5b5eeffe	Total	0xd7c0a41d		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 04	Unverified saved value 04	0x5b5eeffe	Total	0x02076db6		0x16595a36	holes18	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 05	Unverified saved value 05	0x5b5eeffe	Total	0x02076db6		0xfeaaaa45	holes09	int32		additional_stat	Control
+stats/all-stats	Golf games completed or quit	18 holes	18 holes	0x5b5eeffe	Total	0x02076db6	gamescompletedorquit	0x16595a36	holes18	int32		additional_stat	Control
+stats/all-stats	Golf games completed or quit	9 holes	9 holes	0x5b5eeffe	Total	0x02076db6	gamescompletedorquit	0xfeaaaa45	holes09	int32		additional_stat	Control
 stats/all-stats	Unverified saved values	Unverified saved value 06	Unverified saved value 06	0x5b5eeffe	Total	0x09544ec5		0x00000000		int32		additional_stat	Control
 stats/all-stats	Unverified saved values	Unverified saved value 07	Unverified saved value 07	0x5b5eeffe	Total	0x53ccc733		0x151fa137	cardio	int32		additional_stat	Control
 stats/all-stats	Unverified saved values	Unverified saved value 08	Unverified saved value 08	0x5b5eeffe	Total	0x53ccc733		0xba36579a	muscle	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 09	Unverified saved value 09	0x5b5eeffe	Total	0x583ca5b2		0x00000000		int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 10	Unverified saved value 10	0x5b5eeffe	Total	0x5bf45fbe		0x00000000		int64		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 11	Unverified saved value 11	0x5b5eeffe	Total	0x61dddef7		0x00000000		int64		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 12	Unverified saved value 12	0x5b5eeffe	Total	0x73cb6c05		0x6571c282	rhinotank	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 13	Unverified saved value 13	0x5b5eeffe	Total	0x7772c949		0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 14	Unverified saved value 14	0x5b5eeffe	Total	0x7772c949		0x6ffa9dd3	enemy	u32		additional_stat	Control
 stats/all-stats	Unverified saved values	Unverified saved value 15	Unverified saved value 15	0x5b5eeffe	Total	0x7afe7032	studied	0x0c2adc23		int32		additional_stat	Control
 stats/all-stats	Unverified saved values	Unverified saved value 16	Unverified saved value 16	0x5b5eeffe	Total	0x7afe7032	studied	0x8b30431d		int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 17	Unverified saved value 17	0x5b5eeffe	Total	0x846c4e99		0x00000000		int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 18	Unverified saved value 18	0x5b5eeffe	Total	0x933144c4		0x3a0eb4fd	animal	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 19	Unverified saved value 19	0x5b5eeffe	Total	0x933144c4		0x4a7f0e41	human	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 20	Unverified saved value 20	0x5b5eeffe	Total	0x933144c4		0x6ffa9dd3	enemy	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 21	Unverified saved value 21	0x5b5eeffe	Total	0xb081d810		0x04044647	tank	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 22	Unverified saved value 22	0x5b5eeffe	Total	0xb081d810		0x80b814c4	copveh	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 23	Unverified saved value 23	0x5b5eeffe	Total	0xb081d810		0xdbe8d256	total	int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 24	Unverified saved value 24	0x5b5eeffe	Total	0xc53cd33b	looted	0x8bd14e4d		int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 25	Unverified saved value 25	0x5b5eeffe	Total	0xd27ac355	dist	0x669041fe		float		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 26	Unverified saved value 26	0x5b5eeffe	Total	0xd65ca49e		0x00000000		u8		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 27	Unverified saved value 27	0x5b5eeffe	Total	0xd7314e14		0xdd245b9c	vehicle	u32		additional_stat	Control
+stats/all-stats	Fitness	Unique gyms used	Unique gyms used	0x5b5eeffe	Total	0xd65ca49e	uniquegymsused	0x00000000		u8		additional_stat	Control
 stats/all-stats	Unverified saved values	Unverified saved value 28	Unverified saved value 28	0x5b5eeffe	Total	0xdc68e96e	minorityreport	0x00000000		u32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 29	Unverified saved value 29	0x5b5eeffe	Total	0xed945a73		0x00000000		int32		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 30	Unverified saved value 30	0x5b5eeffe	Total	0xf9493ff6		0x00000000		int64		additional_stat	Control
-stats/all-stats	Unverified saved values	Unverified saved value 31	Unverified saved value 31	0x5b5eeffe	Total	0xfc9aa40d		0xda956bab	pool	int32		additional_stat	Control
+stats/all-stats	Character history	Current honor	Current honor	0x5b5eeffe	Total	0xed945a73	honorcurrent	0x00000000		int32		additional_stat	Control
+stats/all-stats	Recreation	Pool triple bank shots	Pool triple bank shots	0x5b5eeffe	Total	0xfc9aa40d	triplebankshots	0xda956bab	pool	int32		additional_stat	Control

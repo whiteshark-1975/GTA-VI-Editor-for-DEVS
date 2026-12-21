@@ -4011,29 +4011,33 @@
     "bytes": 39785,
     "sha256": "fa35fae19451940f6527b9955ad88653ea8d2ddd928da5c14efe035bdf2ed895"
   },
+  "sections/stats/additional_stats.py.txt": {
+    "bytes": 14470,
+    "sha256": "3dcad5253343c0d01d1c1d4e986ca34f7a224cba96d323b3356dc50e0550fec1"
+  },
   "sections/stats/all-stats-fields.tsv": {
-    "bytes": 21825,
-    "sha256": "91ef232933d71e36dec0c71476eaeb548e1edebc41273883b2fab1b5d4181342"
+    "bytes": 17323,
+    "sha256": "48c8e1cd8b3dee77f336d358a085f10ac9320bd1647a5ae33f585ccc6b32257c"
   },
   "sections/stats/category-results.csv": {
     "bytes": 5686,
     "sha256": "51e0b49c6a4ef06d0562d4454fce536c2fc7bebe671d9eaa6e99e8685ed6dd9f"
   },
   "sections/stats/combat-fields.tsv": {
-    "bytes": 104592,
-    "sha256": "4301ef503cc1f7fa57c2f12f8bbf0b711b067e42541f776a1fab8cdff6b87bc2"
+    "bytes": 107852,
+    "sha256": "e3cc6e988a6b8a1a34b2b02c0d02b7f902cded959ad9b4156fbc55dafabde8b6"
   },
   "sections/stats/combat_history.py.txt": {
     "bytes": 12679,
     "sha256": "00873eb855046844cf4e1123337461bbe4c331dc041755cc2292d107fd84af5f"
   },
   "sections/stats/field-guide.md": {
-    "bytes": 11761,
-    "sha256": "a0b72dd5ca243287b8ca6c76630a8dac57df97ea926f41a1a022b74b4d8ab7da"
+    "bytes": 11755,
+    "sha256": "55d8a9dcddfbe4bb95846e37e3de6f2a3c8bb92e01672fe3399a6b609f8d4faa"
   },
   "sections/stats/field-index.tsv": {
     "bytes": 1483,
-    "sha256": "86fbfbd7221083c0b59a518d8e9dd3ed3af3486e594499bc8bac4aea7dd8a6d9"
+    "sha256": "246e41d32de06cd0691808bc0e995c8a7cf316072fb7c5237fb747837796017b"
   },
   "sections/stats/index.json": {
     "bytes": 2237,
@@ -4044,8 +4048,8 @@
     "sha256": "13dd6b008569762b10fa9a3f759af052e1df7033bfd6b9ecf015f3a3663f2e7a"
   },
   "sections/stats/README.md": {
-    "bytes": 4442,
-    "sha256": "1604061d6983d8e3e0ed25841f8926c6655d720eb8591083f65998b4c2fdc556"
+    "bytes": 5547,
+    "sha256": "2e273bfdf94b40a400deaf68ba2b9db47355bb51d355ccd1765dffe0331556a6"
   },
   "sections/stats/shop_categories.json": {
     "bytes": 16153,
@@ -4060,12 +4064,12 @@
     "sha256": "84df491c85918b6fa5bb6070a243894b734f747d3469b0e9b6f0520d5607ad5f"
   },
   "sections/stats/stats_records.py.txt": {
-    "bytes": 7492,
-    "sha256": "953782a4b8302b8f44e8296bfce110f609ad64cd24567fa082096fbd5dcc8a2f"
+    "bytes": 7500,
+    "sha256": "b03c06100d792b17d79ab41a8768dd4635438324cdce29f3cf6567aa3506b8f3"
   },
   "sections/stats/travel-fields.tsv": {
-    "bytes": 42346,
-    "sha256": "0524cbe5e8bf845cb6894d55f0fa25c64c428c3aef9f3614e937bb5c8d6b5697"
+    "bytes": 43218,
+    "sha256": "8eb63561c8e8528699e2aa10a03d3c7c10047806035e7f156fcbeec5fcd84ebc"
   },
   "sections/stats/unmatched-fields.tsv": {
     "bytes": 126,
@@ -4140,8 +4144,8 @@
     "sha256": "8cfb5256d850cf64d00fd50078cf68b743dab509e9f7985846028ad09cbaec89"
   },
   "sections/vehicles/driving-fields.tsv": {
-    "bytes": 1500800,
-    "sha256": "3853ebaf98e2658d449179ce71af7208c126febd64dd1a4f02b4374aaa94b49d"
+    "bytes": 1501201,
+    "sha256": "faad47d71c70b174bc25234d394557e359d44fcad6d6b116c68d39efefbe580f"
   },
   "sections/vehicles/field-guide.md": {
     "bytes": 3154,

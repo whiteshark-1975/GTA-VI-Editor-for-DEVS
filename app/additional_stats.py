@@ -70,6 +70,12 @@ for base, label in (("lifetimeheatareaduration", "Time in heat areas"), ("lifeti
 
 _register(COMBAT, "Combat history", "Kills by a fall", 0x39BD984E, 0, "u32", owners=OWNERS)
 _register(COMBAT, "Combat history", "Unarmed hits on pedestrians", "unarmedpedhits", 0, "u32", owners=OWNERS)
+for base, label in (
+    ("numgradingsnonlethal", "Nonlethal gradings"),
+    ("numgradingslethal", "Lethal gradings"),
+    ("numgradingshighcasualties", "High casualty gradings"),
+):
+    _register(COMBAT, "Combat gradings", label, base, 0, "u32", owners=OWNERS)
 for base, qualifier, label, kind, unit in (
     ("longestkillspreekillcount", 0, "Longest kill spree · Kills", "int32", None),
     ("longestkillspreetimems", 0, "Longest kill spree · Time", "int64", "ms"),
@@ -79,16 +85,35 @@ for base, qualifier, label, kind, unit in (
 ):
     _register(COMBAT, "Combat history", label, base, qualifier, kind, unit)
 
-_register(TRAVEL, "Water and taxi travel", "Time in water", "timeinwater", 0, "int64")
+for qualifier, label in ((0, "Explosive damage hits"), ("enemy", "Explosive damage hits · Enemies")):
+    _register(COMBAT, "Explosive hits without knockouts", label, "explosivedamagehitsnotknockedout", qualifier, "u32")
+for qualifier, label in (("animal", "Animals"), ("human", "Humans"), ("enemy", "Enemies")):
+    _register(COMBAT, "Fire hits without knockouts", label, "litonfirenotknockedout", qualifier, "int32")
+for qualifier, label in (("tank", "Tanks"), ("copveh", "Police vehicles"), ("total", "Total")):
+    _register(COMBAT, "Vehicle destruction spree", label, "vehdestructionspree", qualifier, "int32")
+_register(COMBAT, "Vehicle damage", "Vehicle windows smashed", "windowssmashed", "vehicle", "u32")
+_register(COMBAT, "Weapon loot", "Law trunk weapons looted", "looted", "lawtrunkweapon", "int32")
+
+for base, label in (
+    ("timeinwater", "Time in water"),
+    ("timenotdrowninwater", "Time in water without drowning"),
+    ("timefullyinwater", "Time fully in water"),
+    ("timepartiallyinwater", "Time partially in water"),
+):
+    _register(TRAVEL, "Water and taxi travel", label, base, 0, "int64")
 _register(TRAVEL, "Water and taxi travel", "Distance as a taxi passenger", "dist", "passengertaxi", "float", "m")
+_register(TRAVEL, "Towing", "Distance towing occupied law vehicles", "dist", "towedoccupiedlawvehicle", "float")
+_register(TRAVEL, "Air travel", "Skydives survived", "numsurvivedskydives", 0, "int32")
 for base, label, kind in (
     ("farthest100mphstreak", "Farthest streak above 100 mph", "float"),
     ("longest100mphstreak", "Longest streak above 100 mph", "int64"),
     ("planelandingsontrain", "Plane landings on trains", "int32"),
+    ("bikelandingsontrain", "Bike landings on trains", "int32"),
     ("owneddestroyed", "Owned vehicles destroyed", "int32"),
     ("ambientdestroyed", "Ambient vehicles destroyed", "int32"),
 ):
     _register(DRIVING, "Overall driving records", label, base, 0, kind)
+_register(DRIVING, "Overall driving records", "Longest trip distance · Rhino tank", "maxtripdist", "rhinotank", "int32")
 
 for qualifier, label in (
     ("tool_lure_saltwater_small_001", "Small saltwater lure"),
@@ -105,28 +130,25 @@ for base, label in (("mostfavoritestation", "Most favorite station"), ("leastfav
 for base, label in (("screenwidth", "Recorded screen width"), ("screenheight", "Recorded screen height")):
     _register(ALL_STATS, "Recorded display dimensions", label, base, 0, "u32")
 
-# These records have known storage and exact identities. Their meaning or
-# associated category remains unresolved, so the labels identify values only.
+for qualifier, label in (("holes18", "18 holes"), ("holes09", "9 holes")):
+    _register(ALL_STATS, "Golf games completed or quit", label, "gamescompletedorquit", qualifier, "int32")
+_register(ALL_STATS, "Recreation", "Pool triple bank shots", "triplebankshots", "pool", "int32")
+_register(ALL_STATS, "Fitness", "Unique gyms used", "uniquegymsused", 0, "u8")
+_register(ALL_STATS, "Character history", "Current honor", "honorcurrent", 0, "int32")
+
+# Keep stable developer numbers where the name is missing, ambiguous, or
+# conflicts with observed save changes.
 UNVERIFIED_LABELS = (
-    (0x2FD044FC, 0, "u32", OWNERS), (0xD00E0CE4, 0, "u32", OWNERS), (0xD7C0A41D, 0, "u32", OWNERS),
-    (0x02076DB6, "holes18", "int32", (TOTAL,)), (0x02076DB6, "holes09", "int32", (TOTAL,)),
-    (0x09544EC5, 0, "int32", (TOTAL,)),
-    (0x53CCC733, "cardio", "int32", (TOTAL,)), (0x53CCC733, "muscle", "int32", (TOTAL,)),
-    (0x583CA5B2, 0, "int32", (TOTAL,)), (0x5BF45FBE, 0, "int64", (TOTAL,)), (0x61DDDEF7, 0, "int64", (TOTAL,)),
-    (0x73CB6C05, "rhinotank", "int32", (TOTAL,)), (0x7772C949, 0, "u32", (TOTAL,)),
-    (0x7772C949, "enemy", "u32", (TOTAL,)), ("studied", 0x0C2ADC23, "int32", (TOTAL,)),
-    ("studied", 0x8B30431D, "int32", (TOTAL,)), (0x846C4E99, 0, "int32", (TOTAL,)),
-    (0x933144C4, "animal", "int32", (TOTAL,)), (0x933144C4, "human", "int32", (TOTAL,)),
-    (0x933144C4, "enemy", "int32", (TOTAL,)), (0xB081D810, "tank", "int32", (TOTAL,)),
-    (0xB081D810, "copveh", "int32", (TOTAL,)), (0xB081D810, "total", "int32", (TOTAL,)),
-    ("looted", 0x8BD14E4D, "int32", (TOTAL,)), ("dist", 0x669041FE, "float", (TOTAL,)),
-    (0xD65CA49E, 0, "u8", (TOTAL,)), (0xD7314E14, "vehicle", "u32", (TOTAL,)),
-    ("minorityreport", 0, "u32", (TOTAL,)), (0xED945A73, 0, "int32", (TOTAL,)),
-    (0xF9493FF6, 0, "int64", (TOTAL,)), (0xFC9AA40D, "pool", "int32", (TOTAL,)),
+    (6, 0x09544EC5, 0, "int32"),
+    (7, 0x53CCC733, "cardio", "int32"),
+    (8, 0x53CCC733, "muscle", "int32"),
+    (15, "studied", 0x0C2ADC23, "int32"),
+    (16, "studied", 0x8B30431D, "int32"),
+    (28, "minorityreport", 0, "u32"),
 )
-for index, (base, qualifier, kind, owners) in enumerate(UNVERIFIED_LABELS, 1):
+for index, base, qualifier, kind in UNVERIFIED_LABELS:
     _register(ALL_STATS, "Unverified saved values", f"Unverified saved value {index:02d}", base, qualifier, kind,
-              owners=owners, developer=True)
+              developer=True)
 
 
 ROUTES = {spec[0] for spec in REGISTRY.values()}

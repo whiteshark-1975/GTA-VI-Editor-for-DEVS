@@ -1,4 +1,9 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+stats/travel	Water and taxi travel	Time in water without drowning	Time in water without drowning	0x5b5eeffe	Total	0x5bf45fbe	timenotdrowninwater	0x00000000		int64		additional_stat	Control
+stats/travel	Water and taxi travel	Time fully in water	Time fully in water	0x5b5eeffe	Total	0x61dddef7	timefullyinwater	0x00000000		int64		additional_stat	Control
+stats/travel	Air travel	Skydives survived	Skydives survived	0x5b5eeffe	Total	0x846c4e99	numsurvivedskydives	0x00000000		int32		additional_stat	Control
+stats/travel	Towing	Distance towing occupied law vehicles	Distance towing occupied law vehicles	0x5b5eeffe	Total	0xd27ac355	dist	0x669041fe	towedoccupiedlawvehicle	float		additional_stat	Control
+stats/travel	Water and taxi travel	Time partially in water	Time partially in water	0x5b5eeffe	Total	0xf9493ff6	timepartiallyinwater	0x00000000		int64		additional_stat	Control
 stats/travel	Activities	Combat Focus · Distance	Jason	0x25350e5c	Jason	0xd27ac355	dist	0x16e8faec	combatfocus	float	m	travel_stat	Control
 stats/travel	Activities	Combat Focus · Distance	Lucia	0xb3634b85	Lucia	0xd27ac355	dist	0x16e8faec	combatfocus	float	m	travel_stat	Control
 stats/travel	Activities	Combat Focus · Distance	Total	0x5b5eeffe	Total	0xd27ac355	dist	0x16e8faec	combatfocus	float	m	travel_stat	Control

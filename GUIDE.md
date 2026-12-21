@@ -42,6 +42,8 @@ Add stops from multiple categories, choose a card site and use Nearest first to 
 
 ## Stats
 
+Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft.
+
 Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths**. Search for **Deaths by combat** to go straight to that row. Total deaths, causes and character values are independent. Changing a cause leaves every other count as saved. Mission deaths and suicides share their edits with All Stats.
 
  In **Travel**, a taxi ride and a taxi purchase have separate counters. In **Consumption history**, a character edit can update a matching total when both character values already add up to it. An explicit total takes precedence. [See the field guide](save-library/sections/stats/field-guide.md).

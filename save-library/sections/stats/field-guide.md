@@ -4,11 +4,11 @@
 
 Choose **Edit in place** for direct controls or **Compact view** for readable durations and totals. Select a summary card to jump to its exact value. Use the group shortcuts to jump within the page. A dash means the save has no corresponding value for that owner. Shared values are under All. Apply changes commits the draft to the working copy.
 
-The sample has 159 rows with 302 controls in the main table. Separate panels add two display dimensions and 37 values whose gameplay meaning needs confirmation. The 68 additional rows expose 91 saved values across eleven groups. Availability depends on the loaded save.
+The sample has 159 rows with 302 controls in the main table. Separate panels add two display dimensions, five named records and six unresolved values. The 68 additional rows expose 91 saved values across eleven groups. Availability depends on the loaded save.
 
 | Group | Records | Examples |
 | --- | ---: | --- |
-| Session | 8 | Times cheated, manual saves, autosaves, reloads, camera times and total seconds played |
+| Session | 8 | Times cheated, manual saves, autosaves, reloads, camera times and recorded in-game seconds |
 | Recovery | 4 | Stash bag cash and items recovered, lost or impounded |
 | Other activity | 10 | Partner time, temperament events, landings, near misses and special ability use |
 | Pickups | 7 | Pickup counters by type, including armour and health |

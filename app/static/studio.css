@@ -2565,3 +2565,6 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
  #fieldList .wardrobe .wd-wearing tbody tr{grid-template-columns:1fr 2fr}
  #fieldList .wardrobe .wd-wearing tbody td:last-child{grid-column:1/-1}
 }
+#fieldList .extra-stat-cell .extra-restore{align-self:start;justify-self:start;max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:12px;padding:5px 9px;border:1px solid #39616a;background:#132d36;color:#a6f6ed}
+#fieldList .extra-stat-cell .extra-restore:is(:hover,:focus-visible){border-color:#6bf1dd}
+.extra-stat-cell.changed{background:#102837}

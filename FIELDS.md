@@ -14,6 +14,8 @@ A race reward suggestion requires all 13 known result rows, the group’s full g
 
 ## Stats
 
+Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft. [Field notes](save-library/sections/stats/README.md)
+
 [Deaths by cause](docs/death-history.png) combines 14 rows and 36 editable values. The same saved counters appear in several views.
 
 ### All Stats · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/stats-01.md)

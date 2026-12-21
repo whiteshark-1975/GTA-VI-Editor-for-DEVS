@@ -71,4 +71,12 @@ Use the stat and qualifier together. Menu totals describe the interface. Read ac
 
 Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths**. Search for **Deaths by combat** to go straight to that row. Total deaths, causes and character values are independent. Changing a cause leaves every other count as saved. Mission deaths and suicides share their edits with All Stats.
 
-Combat now shows 699 table controls plus 11 additional history controls. Deaths contains 32 controls in 12 original rows plus four aliases in two rows from All Stats. Counts overlap and cannot be summed. The four-save combat cause totals were 2, 78, 1 and 0, each with zero recorded for Jason and Lucia. Preserve those values. Weapon-specific causes remain with weapon history and sports gear. No story owner has been established for the extra unsigned overall death row.
+Combat now shows 699 table controls plus 30 additional history controls. Deaths contains 32 controls in 12 original rows plus four aliases in two rows from All Stats. Counts overlap and cannot be summed. The four-save combat cause totals were 2, 78, 1 and 0, each with zero recorded for Jason and Lucia. Preserve those values. Weapon-specific causes remain with weapon history and sports gear. No story owner has been established for the extra unsigned overall death row.
+
+## Identify 31 additional Stats fields
+
+Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft.
+
+The 96 additional controls retain their original identities and storage types. Combat has 30, Money history 22, All Stats 13, Wanted 9, Travel 7, Driving history 7, Fishing 6 and Favorites 2. Six developer controls retain numbers. Check 06 against a clean trash interaction and a separate doubloon pickup. Compare 07 and 08 around isolated cardio and strength sessions. For 15 and 16 compare studied fish and vehicle scans separately. No gameplay meaning has been verified for 28.
+
+Keep water timers independent. Full plus partial equals the total on an early sample, but differences of −5,477 to +1,499 occurred elsewhere. A timed swim is needed for units. The game-time seconds counter rose 23,632 when the world clock advanced 23,637 seconds and the playtime counter advanced 1,397,856 ms. Keep these records separate.

@@ -2381,14 +2381,16 @@ function renderAdditionalStats(list){
     const header=add(box,"summary");
     add(header,"strong",group.label);
     const count=add(header,"span");
-    if(group.description)add(box,"p",group.description,"muted");
+    const water=group.values.some(v=>v.statName==="timefullyinwater");
+    if(water)add(box,"p","Water timers use the save’s raw units. Each timer is independent. The partial and full times can differ from the total when added together.","muted");
+    else if(group.description)add(box,"p",group.description,"muted");
     const grid=add(box,"div","","extra-stats-grid");
     const rows=[];
     for(const [i,v] of values.entries()){
       const cell=add(grid,"div","","extra-stat-cell");
       const name=[...new Set([v.recordName,v.label].filter(x=>x&&x!==group.label))].join(" · ")||v.label;
       const title=add(cell,"label",name);
-      const unit=v.unit==="money"||v.unit==="dollars"?"$":v.unit==="ms"?"Time":v.unit;
+      const unit=v.unit==="money"||v.unit==="dollars"?"$":v.unit==="ms"?"Time":water&&v.gameType==="int64"?"Raw time":v.unit;
       if(unit)add(title,"small"," "+unit);
       if(v.readOnly||!v.path){
         add(cell,"span",v.displayValue??v.value??"Unavailable","muted");
@@ -2398,7 +2400,16 @@ function renderAdditionalStats(list){
         input.setAttribute("aria-label",group.label+" · "+name);
         cell.append(input);
         bindPendingInput(input,v);
-        rows.push({cell,v,input});
+        const undo=add(cell,"button","Restore "+(v.options?.[v.value]??formattedStat(v.unit,v.value)),"secondary extra-restore");
+        undo.type="button";
+        undo.setAttribute("aria-label","Restore "+group.label+" · "+name);
+        const revert=()=>{
+          input.value=v.options?String(v.value):formattedStat(v.unit,v.value);
+          input.dispatchEvent(new Event("input",{bubbles:true}));
+          if(v.options)input.dispatchEvent(new Event("change",{bubbles:true}));
+        };
+        undo.onclick=()=>{revert();input.focus();};
+        rows.push({cell,v,input,undo,revert});
       }
       if(v.hint)add(cell,"small",v.hint,"muted");
     }
@@ -2407,8 +2418,9 @@ function renderAdditionalStats(list){
     restore.setAttribute("aria-label","Restore visible values · "+group.label);
     const refresh=()=>{
       let n=0;
-      for(const {cell,v} of rows){
+      for(const {cell,v,undo} of rows){
         const dirty=state.pending.has(pendingKey(v));
+        undo.hidden=!dirty;
         cell.classList.toggle("changed",dirty);
         if(dirty)n++;
       }
@@ -2416,11 +2428,7 @@ function renderAdditionalStats(list){
       restore.hidden=!n;
     };
     restore.onclick=()=>{
-      for(const {v,input} of rows){
-        if(!state.pending.has(pendingKey(v)))continue;
-        input.value=formattedStat(v.unit,v.value);
-        input.dispatchEvent(new Event("input",{bubbles:true}));
-      }
+      for(const {v,revert} of rows)if(state.pending.has(pendingKey(v)))revert();
       refresh();
     };
     box.addEventListener("input",refresh);

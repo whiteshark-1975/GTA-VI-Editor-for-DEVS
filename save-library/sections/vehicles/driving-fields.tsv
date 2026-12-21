@@ -1,4 +1,6 @@
 Route	Group	Record	Field	Owner32	Owner label	Base32	Base label	Qualifier32	Qualifier label	Storage	Display unit	Mode	Evidence
+vehicles/driving-history	Overall driving records	Bike landings on trains	Bike landings on trains	0x5b5eeffe	Total	0x583ca5b2	bikelandingsontrain	0x00000000		int32		additional_stat	Control
+vehicles/driving-history	Overall driving records	Longest trip distance · Rhino tank	Longest trip distance · Rhino tank	0x5b5eeffe	Total	0x73cb6c05	maxtripdist	0x6571c282	rhinotank	int32		additional_stat	Control
 vehicles/driving-history	Acquisition	'07 Bravado Buffalo / Police	Acquired counter	0x5b5eeffe	Total	0x2395b4b5		0xf2ecaa9d	buffalo_police_spec	u32		driving_stat	Control
 vehicles/driving-history	Acquisition	'07 Bravado Buffalo / Police	Owned now	0x5b5eeffe	Total	0x77c40f64	ownednow	0xf2ecaa9d	buffalo_police_spec	bool		driving_stat	Control
 vehicles/driving-history	Acquisition	'07 Bravado Buffalo / Police	Owned · Purchased	0x5b5eeffe	Total	0x8cca7ddb	ownedpurchased	0xf2ecaa9d	buffalo_police_spec	u8		driving_stat	Control
