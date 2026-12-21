@@ -607,3 +607,7 @@ Choose menu cheats across categories and compare unlocks with saved trackers. [F
 ### Screen Filter · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/cheats-05.md)
 
 **Record fields** — Actual in save, Tracker complete, Unlocked
+
+## Card pickup evidence
+
+[Run 22 coverage and controlled pickup tests](save-library/sections/cards/world-pickups.md). Collection edits leave the physical world records unchanged.

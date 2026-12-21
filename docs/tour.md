@@ -211,3 +211,9 @@ Choose options in **999% Me** and select **Export preset**. Open a different sav
 Open **Story Recap → Story state & events** to check the saved chapter tags, last title, story completion records and script activity. Expand an available event, read what it changes and stage it for Apply. The 1010 x Grotti Collab action marks Lucia’s existing post as read. It does not award the car or garage. No Paws Clause and Raul’s call are experimental and require explicit opt-in. Bad Driver shows status only.
 
 ![Company Cars story checks](story-state.png)
+
+## Distinguish card collection from pickup evidence
+
+Choose Cards on the map. Collection shows which cards the save marks found. World pickups checks individual locations, including alternate sites. Filter by recorded pickups, sites with no matching record or sites without a known link. A missing record doesn’t guarantee the card is there.
+
+![Card map filters](card-world.png)

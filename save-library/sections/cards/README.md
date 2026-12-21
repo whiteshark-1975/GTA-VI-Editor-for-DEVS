@@ -35,3 +35,7 @@ Read discovery, found, sold and each inventory separately.
 - [card-family-definitions-without-exported-point.tsv](card-family-definitions-without-exported-point.tsv)
 - [card-family-world-points.tsv](card-family-world-points.tsv)
 - [card-retest-leads.tsv](card-retest-leads.tsv)
+
+## World pickups
+
+[Pickup evidence and cleanup tests](world-pickups.md) cover the shared Run 22 pool, earlier saves and separate safe, chest and card checks.

@@ -3787,7 +3787,9 @@ function atlas(data,tool,options){
   const unavailable=new Set();
   let initialized=false;
   const session=state.session;
-  const stopKey=p=>p.group==="Cards"&&p.cardKey?"card:"+p.cardKey:p.id;
+  const stopKey=p=>p.worldSite?p.id:p.group==="Cards"&&p.cardKey?"card:"+p.cardKey:p.id;
+  const pickupState=site=>site.worldRecord==="Pickup recorded"?"recorded":site.worldRecord==="No pickup record"?"none":"unknown";
+  const pickupLabels={recorded:"Pickup recorded",none:"No pickup record",unknown:"Unknown"};
   // Keep the card identity stable when changing its route destination.
   function setSite(pin,site){
     pin.site=site;
@@ -3810,8 +3812,14 @@ function atlas(data,tool,options){
     if(id&&!preferred)unavailable.add(key);
     if(sites.length>1)setSite(pin,preferred||sites[0]);
   }
-  // Keep the checklist and route keyed by card. Only the map expands alternate sites.
-  const points=()=>routeOnly?filtered:filtered.flatMap(pin=>pin.site?
+  const worldByCard=new Map(data.filter(p=>p.group==="Cards").map(pin=>[pin,
+    (pin.sites||[pin]).map((site,index)=>({...pin,...site,
+      id:"world:"+pin.cardKey+":"+site.id,site,worldSite:true,siteNumber:index+1,
+      detail:pin.team||pin.detail.split(" · ")[0],done:null,discoveryKey:null,
+      pickupState:pickupState(site)}))]));
+  const worldSites=[...worldByCard.values()].flat();
+  // Collection routes keep one stop per card; world results and stops use exact sites.
+  const points=()=>routeOnly?filtered:filtered.flatMap(pin=>pin.site&&!pin.worldSite?
     pin.sites.map(s=>s===pin.site?pin:{...pin,...s,id:s.id,site:s,card:pin}):pin);
   function cardTotals(rows){
     const sites=rows.reduce((n,p)=>n+(p.sites?.length||1),0);
@@ -3856,6 +3864,13 @@ function atlas(data,tool,options){
   const count=node(toolbar,"strong");
   const team=select(toolbar,"Card set",[["","All sets"],...[...new Set(data.filter(p=>p.group==="Cards").map(p=>p.detail.split(" · ")[0]))].sort().map(v=>[v,v])],filter);
   team.hidden=true;
+  const cardMode=select(toolbar,"Card map mode",[["collection","Collection"],["world","World pickups"]],filter);
+  cardMode.classList.add("card-atlas-mode");
+  const pickupFilter=select(toolbar,"World pickup record",[["all","All records"],...Object.entries(pickupLabels)],filter);
+  pickupFilter.classList.add("card-pickup-filter");
+  const pickupCounts=node(toolbar,"div","","card-pickup-counts");
+  pickupCounts.setAttribute("role","status");
+  const pickupNote=node(toolbar,"small","A missing record does not show whether a card is available in-game.","card-pickup-note");
   const tools=row(body);
   tools.classList.add("route-tools");
   if(options.shortlist){
@@ -3884,8 +3899,8 @@ function atlas(data,tool,options){
     for(const pin of filtered)route.add(stopKey(pin));
     filter();
   });
-  const byId=new Map(data.map(p=>[p.id,p]));
-  const byStop=new Map(data.map(p=>[stopKey(p),p]));
+  const byId=new Map([...data,...worldSites].map(p=>[p.id,p]));
+  const byStop=new Map([...data,...worldSites].map(p=>[stopKey(p),p]));
   const stops=()=>Array.from(route,id=>unavailable.has(id)?null:byStop.get(id)).filter(Boolean);
   let hideCompleted=!!saved?.hideCompleted;
   const stopNumbers=new Map();
@@ -3896,9 +3911,10 @@ function atlas(data,tool,options){
     if(filtered.includes(prior))choose(prior,false);
     hideDone.focus();
   });
+  const isRouteTarget=p=>p.done===false||p.worldSite;
   const nextOpen=button(tools,"Next open stop",()=>{
     const start=filtered.indexOf(selected)+1;
-    const next=filtered.slice(start).concat(filtered.slice(0,start)).find(p=>p.done===false);
+    const next=filtered.slice(start).concat(filtered.slice(0,start)).find(isRouteTarget);
     if(!next)return;
     choose(next,true);
     list.querySelector("button.selected")?.scrollIntoView({block:"nearest"});
@@ -3932,7 +3948,8 @@ function atlas(data,tool,options){
       const directions=pin.group==="Cards"?cardSiteDirections(pin,pin.site||pin.sites?.[0]):pin.directions;
       return [(index+1)+". "+marker+" "+pin.group+" / "+pin.label,
         pin.detail?"   "+pin.detail:"",
-        "   "+(pin.site?"Site "+(pin.sites.indexOf(pin.site)+1)+"/"+pin.sites.length+" · ":"")+"X "+site.x+" / Y "+site.y+" · "+evidence,
+        "   "+(pin.site?"Site "+(pin.worldSite?pin.siteNumber:pin.sites.indexOf(pin.site)+1)+"/"+(pin.sites?.length||1)+" · ":"")+"X "+site.x+" / Y "+site.y+" · "+evidence,
+        pin.group==="Cards"?"   World pickup in this save: "+pickupLabels[pickupState(site)]:"",
         directions?"   Where to look: "+directions:""].filter(Boolean);
     });
     saveAs("Leonida-checklist.txt",["Source: "+state.sourceName, "Source ID: "+(source||"Unavailable"),
@@ -3953,7 +3970,7 @@ function atlas(data,tool,options){
   if(options.shortlist)layers.hidden=true;
   const confidenceKey=node(side,"details","","card-confidence-key");
   node(confidenceKey,"summary","Card location confidence");
-  node(confidenceKey,"small","The dot rates the location. The ring shows your save progress.");
+  const confidenceNote=node(confidenceKey,"small","The dot rates location confidence.");
   for(const [key,reason] of Object.entries({high:"Repeated pickups",medium:"One matched pickup",low:"Reported site",unknown:"Unverified or conflicting"})){
     const [label,tint]=cardEvidence[key];
     const legendLine=node(confidenceKey,"small");
@@ -4019,7 +4036,7 @@ function atlas(data,tool,options){
   button(controls,"+",()=>zoom(1));button(controls,"−",()=>zoom(-1));button(controls,"Fit",fit);
   function reset(){
     hiddenGroups.clear();routeOnly=false;input.value=group.value=team.value="";
-    status.value="all";filter();
+    status.value="all";cardMode.value="collection";pickupFilter.value="all";filter();
   }
   button(controls,"Reset map",reset);
   const recover=button(view,"Pins outside view · Show pins",fit,"atlas-recover");
@@ -4090,7 +4107,7 @@ function atlas(data,tool,options){
       if(n===1 && items[0].group==="Cards" && !routeOnly)confidenceDot(items[0],x,y);
     }
     if(route.size&&routeOnly){
-      const path=filtered.filter(p=>p.done===false);
+      const path=filtered.filter(isRouteTarget);
       ctx.save();ctx.beginPath();
       path.forEach((p,i)=>i?ctx.lineTo(...xy(p)):ctx.moveTo(...xy(p)));
       ctx.strokeStyle="#10253a";ctx.lineWidth=4;ctx.stroke();
@@ -4175,7 +4192,8 @@ function atlas(data,tool,options){
     const doneLabel=({"Cars":"Discovered","Cards":"Found","Hideouts":"Cleared","BASE jumps":"Par beaten","Stunt jumps":"Challenge completed","Garages":"Unlocked","Race challenges":"Gold"})[p.group]||"Scanned";
     const stage=stuntStatus(p);
     const detail=stage?p.detail.split(" · ").filter(s=>!["Discovered","Jumped","Landed"].includes(s)).join(" · "):p.detail;
-    node(popup,"p",[p.group,stage||(p.done===true?doneLabel:p.done===false?"Open":"Unknown"),detail].filter(Boolean).join(" · "));
+    node(popup,"p",[p.group,p.worldSite?"Site "+p.siteNumber+" · "+pickupLabels[p.pickupState]:
+      stage||(p.done===true?doneLabel:p.done===false?"Open":"Unknown"),detail].filter(Boolean).join(" · "));
     if(p.group==="Cards"){
       const location=p.site||p;
       const clue=cardSiteDirections(p,p.site||(p.sites?.length===1?p.sites[0]:null));
@@ -4189,8 +4207,9 @@ function atlas(data,tool,options){
       confidence.style.color=tint;
       confidence.dataset.level=location.confidence||"unknown";
       const observed=location.observations;
-      const source=p.pickupVerified?"Location matched to a recorded pickup":"Reported location";
+      const source=location.pickupVerified?"Location matched to a research pickup":"Reported location";
       node(popup,"small",source+(Number.isInteger(observed)?" · "+observed+" confirmed pickup"+(observed===1?"":"s"):""));
+      if(!p.worldSite)node(popup,"small","World pickup in this save · "+pickupLabels[pickupState(location)],"card-pickup-status");
       if(unavailable.has(stopKey(p))){
         node(popup,"p","The saved route site is unavailable.","muted");
         button(popup,"Use this site for route",()=>{
@@ -4198,7 +4217,7 @@ function atlas(data,tool,options){
           choose(p,true);
         });
       }
-      if(p.site){
+      if(p.site&&!p.worldSite){
         const switcher=select(popup,"Card location",p.sites.map((s,i)=>[s.id,"Site "+(i+1)+" · "+
           (s.pickupVerified?"Recorded":"Reported")+" · "+siteEvidence(s)[0]+" · "+Math.round(s.x)+", "+Math.round(s.y)]),()=>{
           const site=p.sites.find(s=>s.id===switcher.value);
@@ -4262,15 +4281,16 @@ function atlas(data,tool,options){
     hideDone.hidden=nextOpen.hidden=!routeOnly;
     hideDone.textContent=hideCompleted?"Show completed":"Hide completed";
     hideDone.disabled=!hideCompleted&&!filtered.some(p=>p.done===true);
-    nextOpen.disabled=!filtered.some(p=>p.done===false);
+    nextOpen.textContent=filtered.some(p=>p.worldSite)?"Next route stop":"Next open stop";
+    nextOpen.disabled=!filtered.some(isRouteTarget);
     addVisible.hidden=routeOnly;
     addVisible.disabled=routeOnly||!filtered.some(p=>!route.has(stopKey(p)));
     clear.disabled=!route.size;order.disabled=available<2||!!missing;
     exportList.textContent=routeOnly?"Save full route":"Save checklist";
     exportList.disabled=routeOnly?!route.size:!filtered.length;
-    hint.textContent=routeOnly?"Lines connect open stops only · no road directions":route.size?"Open My route to see numbered stops across filters.":"Select a pin or add all results.";
+    hint.textContent=routeOnly?"Lines connect open stops and selected world sites · no road directions":route.size?"Open My route to see numbered stops across filters.":"Select a pin or add all results.";
     if(missing&&!options.shortlist)hint.textContent+=" "+missing+" unavailable stops kept in the route.";
-    for(const el of [input,group,status,team])el.disabled=routeOnly;
+    for(const el of [input,group,status,team,cardMode,pickupFilter])el.disabled=routeOnly;
   }
   function filter(){
     notice.hidden=true;filteredPin=undefined;
@@ -4285,6 +4305,19 @@ function atlas(data,tool,options){
     const unknown=scope.length-remaining-completed;
     const base=group.value==="BASE jumps", stunt=base||group.value==="Stunt jumps";
     const cards=group.value==="Cards";
+    const world=cards&&cardMode.value==="world"&&!routeOnly;
+    cardMode.hidden=!cards||routeOnly;
+    status.hidden=world||!!options.shortlist;
+    pickupFilter.hidden=pickupCounts.hidden=pickupNote.hidden=!world;
+    confidenceNote.textContent=world?"The dot rates location confidence separately from the save record.":"The dot rates location confidence. The ring shows collection progress.";
+    const worldScope=world?scope.flatMap(p=>worldByCard.get(p)||[]):[];
+    if(world){
+      const totals={recorded:0,none:0,unknown:0};
+      for(const site of worldScope)totals[site.pickupState]++;
+      for(const opt of pickupFilter.options)opt.textContent=opt.value==="all"?"All records · "+worldScope.length:pickupLabels[opt.value]+" · "+totals[opt.value];
+      pickupCounts.replaceChildren();
+      for(const [key,label] of Object.entries(pickupLabels))node(pickupCounts,"span",label+" · "+totals[key],"pickup-"+key);
+    }
     const extra={unfinished:p=>p.finished===false,retry:p=>p.finished===true&&p.done===false,
       sold:p=>p.done===true&&p.sold===true,unsold:p=>p.done===true&&p.sold===false};
     const labels=stunt?{unfinished:base?"Not landed":"Not jumped",retry:base?"Landed · par open":"Jumped · challenge open"}:
@@ -4306,16 +4339,23 @@ function atlas(data,tool,options){
     if(stunt)$("#studioStamp").textContent=scope.filter(p=>p.finished===true).length+(base?" landed  /  ":" jumped  /  ")+completed+(base?" par beaten":" challenges completed")+" · "+scope.length+" mapped";
     if(state.pending.size)$("#studioStamp").textContent+=" · "+state.pending.size+(state.pending.size===1?" pending edit":" pending edits")+" excluded from counts";
     filtered=scope.filter(extra[status.value]||(p=>status.value==="all"||(status.value==="unconfirmed"&&p.done!==true)||status.value===(p.done===true?"done":p.done===false?"open":"unknown"))).sort((a,b)=>a.label.localeCompare(b.label));
+    if(world){
+      filtered=worldScope.filter(p=>pickupFilter.value==="all"||p.pickupState===pickupFilter.value).sort((a,b)=>a.label.localeCompare(b.label));
+      $("#studioStamp").textContent=filtered.length+" / "+worldScope.length+" mapped pickup sites";
+    }
     if(routeOnly){
       filtered=stops();
       stopNumbers.clear();
       [...route].forEach((id,index)=>{if(!unavailable.has(id)&&byStop.has(id))stopNumbers.set(byStop.get(id),index+1);});
+      const sites=filtered.filter(p=>p.worldSite).length;
       const open=filtered.filter(p=>p.done===false).length,done=filtered.filter(p=>p.done===true).length;
-      $("#studioStamp").textContent="Route · "+open+" open / "+done+" completed / "+(filtered.length-open-done)+" unknown";
+      const progress=filtered.length-sites;
+      $("#studioStamp").textContent=["Route",progress?open+" open / "+done+" completed / "+(progress-open-done)+" unknown":"",
+        sites?sites+(sites===1?" world site":" world sites"):""].filter(Boolean).join(" · ");
       if(hideCompleted)filtered=filtered.filter(p=>p.done!==true);
     }
     syncTools();
-    count.textContent=cards&&!routeOnly?cardTotals(filtered):group.value==="Cars"&&!routeOnly?
+    count.textContent=world?filtered.length+(filtered.length===1?" site":" sites"):cards&&!routeOnly?cardTotals(filtered):group.value==="Cars"&&!routeOnly?
       remaining+(remaining===1?" spot":" spots")+" left · "+variants(scope)+(variants(scope)===1?" variant":" variants")+" left":filtered.length+" / "+(stunt&&!routeOnly?scope.length:data.length)+(data.length===1?" pin":" pins");
     empty.replaceChildren();
     empty.hidden=!!filtered.length;
@@ -4326,6 +4366,10 @@ function atlas(data,tool,options){
       const available=stops().length;
       node(empty,"p",available?"All available stops are completed. Choose Show completed to review them.":
         "The saved stops are unavailable in this map.");
+    }else if(!filtered.length&&world){
+      node(empty,"p","No mapped card sites match this filter.");
+      if(worldScope.length)button(empty,"Show all records",()=>{pickupFilter.value="all";filter();pickupFilter.focus();});
+      else button(empty,"Clear search",()=>{input.value=team.value="";filter();input.focus();});
     }else if(!filtered.length){
       const uncertain=status.value==="open"&&unknown>0;
       node(empty,"p",uncertain?"No confirmed open pins. "+unknown+" with unknown progress.":stunt?"No remaining pins in this view. Check Stunts for records without a map pin.":scope.length&&completed===scope.length&&status.value==="open"?
@@ -4342,7 +4386,7 @@ function atlas(data,tool,options){
         lastGroup=p.group;
         const section=node(list,"details","","atlas-section");
         const bucket=filtered.filter(x=>x.group===p.group);
-        const total=p.group==="Cards"?cardTotals(bucket):bucket.length+(bucket.length===1?" spot":" spots");
+        const total=world?bucket.length+(bucket.length===1?" site":" sites"):p.group==="Cards"?cardTotals(bucket):bucket.length+(bucket.length===1?" spot":" spots");
         node(section,"summary",marks[p.group]+"  "+p.group+" · "+total,"pin-heading");
         section.open=!!term||!!group.value||!closed.has(p.group);
         section.ontoggle=()=>{
@@ -4353,17 +4397,21 @@ function atlas(data,tool,options){
         holder=section;
       }
       const b=button(holder,(routeOnly?stopNumbers.get(p)+". ":"")+p.label,()=>choose(p,true));
+      if(p.worldSite){
+        b.classList.add("world-card-site");
+        b.dataset.pickupState=p.pickupState;
+      }
       b.style.borderLeft="3px solid "+color(p);
       if(p.group==="Cards"&&!routeOnly){
-        const locations=p.sites||[p];
+        const locations=p.worldSite?[p.site]:p.sites||[p];
         const evidence=node(b,"small","","card-location-grades");
         locations.forEach((site,i)=>{
           const [label,tint]=siteEvidence(site);
-          const caption=locations.length>1?"Site "+(i+1):"Location";
+          const caption=p.worldSite?"Site "+p.siteNumber:locations.length>1?"Site "+(i+1):"Location";
           node(evidence,"span",caption+" · "+label).style.color=tint;
         });
       }
-      node(b,"small",stuntStatus(p)||p.group+" · "+(isPending(p)?"Pending · open":p.done===true?(p.group==="Cars"?"Discovered":p.group==="Cards"?(p.sold?"Sold":"Found"):"Complete"):p.done===false?"Open":"Unknown"));
+      node(b,"small",p.worldSite?"Site "+p.siteNumber+" · "+pickupLabels[p.pickupState]:stuntStatus(p)||p.group+" · "+(isPending(p)?"Pending · open":p.done===true?(p.group==="Cars"?"Discovered":p.group==="Cards"?(p.sold?"Sold":"Found"):"Complete"):p.done===false?"Open":"Unknown"));
     }
     fit();
   }
@@ -4404,11 +4452,11 @@ function atlas(data,tool,options){
   const obs=new ResizeObserver(resize);obs.observe(view);resize();filter();
   function showFilteredPin(pin){
     filteredPin=pin.id;
-    const progress=pin.done===true?"completed":pin.done===false?"open":"unknown";
+    const progress=pin.worldSite?pickupLabels[pin.pickupState]:pin.done===true?"completed":pin.done===false?"open":"unknown";
     notice.textContent=pin.label+" · "+progress+" · hidden by current filters";
     notice.hidden=false;
     if(!filtered.length&&empty.querySelector("button"))empty.querySelector("p")?.remove();
-    (routeOnly?routeBtn:status).focus({preventScroll:true});
+    (routeOnly?routeBtn:pin.worldSite?pickupFilter:status).focus({preventScroll:true});
     rememberMap();
   }
   function restoreMap(){
@@ -4418,6 +4466,8 @@ function atlas(data,tool,options){
     group.value=groups.includes(saved.group)?saved.group:"";
     if([...status.options].some(option=>option.value===saved.status))status.value=saved.status;
     team.value=saved.team;
+    cardMode.value=saved.cardMode==="world"?"world":"collection";
+    pickupFilter.value=[...pickupFilter.options].some(option=>option.value===saved.pickupFilter)?saved.pickupFilter:"all";
     routeOnly=saved.routeOnly&&route.size>0;filter();
     fitted=!!saved.fitted;
     if(fitted&&routeOnly)fit();
@@ -4470,7 +4520,7 @@ function atlas(data,tool,options){
   function rememberMap(){
     if(!initialized||session!==state.session)return;
     if(!options.shortlist)routeData.view={hidden:[...hiddenGroups],term:input.value,group:group.value,status:status.value,
-      team:team.value,cx,cy,scale,selected:selected?.id??filteredPin,routeOnly,returnPin,hideCompleted,fitted};
+      team:team.value,cardMode:cardMode.value,pickupFilter:pickupFilter.value,cx,cy,scale,selected:selected?.id??filteredPin,routeOnly,returnPin,hideCompleted,fitted};
     retainRoute(routeData);
     announcePersistence();
   }

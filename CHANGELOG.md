@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Card map](docs/card-world.png) · Distinguish card collection from pickup evidence.
+
 - [Story state](docs/story-state.png) · Inspect story state and re-offer eligible events.
 
 - [Portable presets](docs/preset-import.png) · Save a reusable 999% Me selection, review skipped choices and preview its effect on a different save.

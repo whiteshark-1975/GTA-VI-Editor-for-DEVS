@@ -2438,3 +2438,20 @@ body[data-area=collections] #fieldList .card-filters{display:flex;align-items:ce
  .story-event-list:has(.story-event-preview) .story-event:has(.story-event-preview){grid-column:1;grid-row:span 3;align-self:stretch}
  .story-event-list:has(.story-event-preview) .story-event:not(:has(.story-event-preview)){grid-column:2;align-self:stretch}
 }
+
+/* Card atlas · physical pickup evidence is independent of collection progress. */
+#studio .atlas-filters .card-atlas-mode{background-color:#12343b;color:#9bfff1;border-color:#339b9a;font-weight:650}
+#studio .atlas-filters .card-pickup-filter{border-color:#628baa}
+#studio .card-pickup-counts{font-variant-numeric:tabular-nums;color:#c5e1fb;line-height:1.45}
+#studio .card-pickup-note{color:#acbfd2;line-height:1.4;overflow-wrap:anywhere}
+#studio .world-card-site{font-variant-numeric:tabular-nums;line-height:1.35;overflow-wrap:anywhere}
+#studio .world-card-site:focus-visible{outline:2px solid #73ecd9;outline-offset:-3px}
+@media(max-width:760px){
+ #studio .atlas-filters :is(.card-pickup-counts,.card-pickup-note){grid-column:1/-1;font-size:12px}
+ #studio.atlas .atlas-filters:has(.card-pickup-filter:not([hidden])){position:static}
+}
+#studio .card-pickup-counts:not([hidden]){display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+#studio .card-pickup-counts span{white-space:nowrap}
+#studio .pickup-recorded{color:#7ce6c5}
+#studio .pickup-none{color:#ffd297}
+#studio .pickup-unknown{color:#bfcee1}

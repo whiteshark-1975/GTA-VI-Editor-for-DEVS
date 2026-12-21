@@ -3572,8 +3572,12 @@
     "sha256": "cb93c1ef5e15a8bcbb1b02f73abc911d9e1350f8de4217c9d8fcd8148141f9fd"
   },
   "sections/cards/README.md": {
-    "bytes": 1263,
-    "sha256": "d48801ab484b0c448e1d6e3f61c2bcc1b4e410c0634b6aebb029b0fa84ea298a"
+    "bytes": 1422,
+    "sha256": "7d96cac950c96b3c4e24a4acf899b43011cf668eec1b1a674ebaf7ca7f220b1f"
+  },
+  "sections/cards/world-pickups.md": {
+    "bytes": 3550,
+    "sha256": "04dbabb45aff0ce925f8bd46437f95902bb8bf975620beae90acc94eff404b6b"
   },
   "sections/challenges/challenge_counters.py.txt": {
     "bytes": 12163,

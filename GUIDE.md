@@ -283,3 +283,7 @@ Choose Player, Combat, Spawn Vehicle, Environment or Screen Filter. Review each 
 ## Verify an edit
 
 Keep an original and an export. Open the export as a fresh session. Compare the edited row, its owner and related records against the original. For a variant, verify discovery, possession and the active kit independently. For a garage move, check the source and destination. For a body change, check the active appearance and saved outfits. Report the editor version, area, expected result and observed result without publishing private identifiers.
+
+## Card map modes
+
+Choose Cards on the map. Collection shows which cards the save marks found. World pickups checks individual locations, including alternate sites. Filter by recorded pickups, sites with no matching record or sites without a known link. A missing record doesn’t guarantee the card is there.
