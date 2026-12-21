@@ -4189,6 +4189,7 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
   bar.className="checklist-tools";
   if(state.selectedDomain==="vehicles") bar.vehicleMatches=()=>true;
   if(state.selectedDomain==="weapons") bar.weaponMatches=()=>true;
+  if(state.selectedDomain==="animals") bar.animalMatches=()=>true;
   const text=document.createElement("span");
   text.textContent=flag+" · "+facts.filter(v=>v===true).length+" / "+facts.length+" in this list";
   const summary=parent.querySelector(".readonly-value.good");
@@ -4204,6 +4205,10 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
       current=b;b.setAttribute("aria-pressed","true");
       if(state.selectedDomain==="vehicles") bar.vehicleMatches=vehicleMatches||(()=>true);
       if(state.selectedDomain==="weapons") bar.weaponMatches=vehicleMatches||(()=>true);
+      if(state.selectedDomain==="animals"){
+        const allowed=new Set(fields.filter((row,i)=>test(facts[i],i)).map(row=>row.animalKey));
+        bar.animalMatches=row=>allowed.has(row.animalKey);
+      }
       Array.from(body.children).filter(r=>!r.matches(".weapon-history,.gun-setup")).forEach((r,i)=>{
         r.hidden=!test(facts[i],i);
         for(let detail=r.nextElementSibling;detail?.matches(".weapon-history,.gun-setup");detail=detail.nextElementSibling){
@@ -4307,15 +4312,16 @@ globalThis.unlockActions=(list,targets)=>{
     }
     refresh();
   }
-  const all=vehicles?null:make(bar,"",()=>stage(targets));
+  const all=vehicles||animals?null:make(bar,"",()=>stage(targets));
   const help=document.createElement("span");
   help.textContent="Verified "+scope+" in this list only";
   bar.append(help);
   const filters=list.lastElementChild;
-  if(!vehicles && filters?.classList.contains("checklist-tools")){
+  if(animals&&filters?.classList.contains("checklist-tools"))filters.addEventListener("click",refresh);
+  if(!vehicles && !animals && filters?.classList.contains("checklist-tools")){
     filters.addEventListener("click",refresh);
     filters.append(bar);
-  }else if(!vehicles) list.append(bar);
+  }else if(!vehicles && !animals) list.append(bar);
   function refresh(){
     let n=0;
     for(const t of targets){

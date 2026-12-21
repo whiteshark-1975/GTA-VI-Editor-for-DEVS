@@ -122,6 +122,7 @@ async function openEditor(resuming=false) {
   state.vehicleSelection=new Set();
   state.weaponSelection=new Set();
   state.wardrobeSelection=new Set();
+  state.animalSelection=new Set();
   state.equipmentSelection=new Set();
   state.equipmentFilter="all";
   state.rangeLevels.clear();
@@ -2444,6 +2445,7 @@ function renderFields() {
     renderVehicleBulk(list);
   if(state.selectedDomain==="weapons" && weaponBulkTabs.has(state.selectedSubnav))
     renderWeaponBulk(list);
+  if(state.selectedDomain==="animals" && state.selectedSubnav)renderAnimalBulk(list);
   if(state.selectedDomain==="stats" && state.selectedSubnav==="favorites"){
     renderFavorites(list);
     return;
@@ -5779,6 +5781,157 @@ function renderWeaponBulk(list) {
   };
 }
 
+function planAnimalBulk(entries, operation, pending) {
+  return entries.map(({row,tab,tabId})=>{
+    const result={name:row.label,tab};
+    const sighting=row.values.find(v=>v.mode==="animal_discovery");
+    const examined=row.values.find(v=>v.label==="Examined"&&v.mode==="memory_flag");
+    const source=operation==="discover"?sighting:operation==="examine"?examined:examined||sighting;
+    if([sighting,examined].some(field=>field&&pending.has(pendingKey(field))))
+      return {...result,reason:"Already has a pending edit"};
+    if(row.animalStatus==="Seen via variant")return {...result,reason:"Seen through a variant · Parent flag unavailable"};
+    if(operation==="examine"&&row.animalStatus==="Undiscovered")return {...result,reason:"Discover this animal first"};
+    if(operation==="discover"&&["Seen","Examined"].includes(row.animalStatus))return {...result,reason:"Already discovered"};
+    if(examined?.value===true)return {...result,reason:"Already examined"};
+    if(!source || source.readOnly)return {...result,reason:"No verified edit for this saved record"};
+    const together=source===sighting&&operation==="complete";
+    if(together&&!row.discoverExamined?.path)return {...result,reason:"Combined discovery and examination unavailable"};
+    const description=source===examined?"Mark as examined":together?"Discover and examine":"Discover as seen";
+    const item={...source,recordName:row.label,bulkAnimalExamined:source===examined};
+    return {...result,key:pendingKey(source),change:{item,value:true,expected:source.expected,description,
+      drivePath:together?row.discoverExamined.path:undefined,origin:{area:"animals",tab:tabId}}};
+  });
+}
+
+function renderAnimalBulk(list){
+  const add=(parent,tag,label="",className="")=>{
+    const el=document.createElement(tag);
+    el.textContent=label;
+    if(className)el.className=className;
+    parent.append(el);
+    return el;
+  };
+  const title="Bulk animal progress";
+  const open=add(list,"button",title,"secondary animal-bulk-open");
+  open.type="button";
+  open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const tabs=state.domains.find(domain=>domain.id==="animals")?.subnav||[];
+    const current=tabs.find(tab=>tab.id===state.selectedSubnav);
+    if(!current)return;
+    const revision=state.revision;
+    const filters=[...list.querySelectorAll(".checklist-tools")].find(bar=>bar.animalMatches)?.animalMatches||(()=>true);
+    const active=state.fields.filter(filters).map(row=>({row,tab:current.title,tabId:current.id}));
+    const controller=new AbortController();
+    state.animalSelection??=new Set();
+    const dialog=add(document.body,"dialog","","animal-bulk-dialog");
+    dialog.setAttribute("aria-label",title);
+    add(dialog,"h2",title);
+    const help=add(dialog,"p","","muted");
+    const controls=add(dialog,"div","","animal-bulk-controls");
+    function select(label, options){
+      const el=add(add(controls,"label",label+" "),"select");
+      for(const [key,text] of options)add(el,"option",text).value=key;
+      return el;
+    }
+    const operation=select("Action",[["discover","Discover as seen"],["complete","Discover and examine"],["examine","Examine seen animals"]]);
+    const scope=select("Scope",[["current","Current category and filters"],["all","All Animals categories"],["selected","Pick animals"]]);
+    const manual=add(dialog,"section","","animal-bulk-selection");
+    const search=add(add(manual,"label","Find animals to select "),"input");
+    search.type="search";
+    const choices=add(manual,"div","","animal-bulk-choices");
+    const count=add(dialog,"p","","animal-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const detail=add(dialog,"details","","animal-bulk-details");
+    add(detail,"summary","Review changes and skips");
+    const lines=add(detail,"ul");
+    const actions=add(dialog,"div","","animal-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    dialog.onclose=()=>{controller.abort();dialog.remove();if(open.isConnected)open.focus();};
+    let rows=[], all, generation=0, loading=true;
+    const plan=()=>planAnimalBulk(scope.value==="selected"?rows.filter(({row})=>state.animalSelection.has(row.animalKey)):rows,
+      operation.value,state.pending);
+    function preview(){
+      help.textContent=operation.value==="examine"?"Marks existing sightings as examined. Discovery counters are kept.":
+        operation.value==="complete"?"Adds missing sightings and marks supported animals as examined. New sightings update the discovery counters.":
+          "Adds missing sightings and updates discovery counters. Examination stays as saved.";
+      if(loading)return;
+      const result=plan();
+      const ready=result.filter(r=>r.change).length;
+      count.textContent=ready+" to change · "+(result.length-ready)+" skipped"+(scope.value==="selected"?" · "+result.length+" selected":"");
+      stage.disabled=!ready;
+      lines.replaceChildren();
+      if(detail.open)for(const {name,tab,reason,change} of result)add(lines,"li",name+" · "+tab+" — "+(reason||change.description),reason?"muted":"");
+    }
+    function drawChoices(){
+      choices.replaceChildren();
+      const term=search.value.trim().toLowerCase();
+      const found=rows.filter(({row,tab})=>(row.label+" "+tab).toLowerCase().includes(term));
+      for(const {row,tab} of found){
+        const label=add(choices,"label","","animal-bulk-pick");
+        const tick=add(label,"input");
+        tick.type="checkbox";
+        tick.checked=state.animalSelection.has(row.animalKey);
+        add(label,"span",row.label+" · "+tab);
+        tick.onchange=()=>{
+          if(tick.checked)state.animalSelection.add(row.animalKey);
+          else state.animalSelection.delete(row.animalKey);
+          preview();
+        };
+      }
+      if(!found.length)add(choices,"p","No animals match this search.","muted");
+    }
+    async function read(tab){
+      const params=new URLSearchParams({section:tab.section,domain:"animals",subnav:tab.id,limit:500});
+      const payload=await api("/api/fields?"+params,{signal:controller.signal});
+      if(!Array.isArray(payload.fields)||payload.fields.length!==payload.total||payload.fields.some(row=>!row.animalKey))
+        throw Error("The Animals catalog could not be loaded. Restart the editor if it is out of date.");
+      return payload.fields.map(row=>({row,tab:tab.title,tabId:tab.id}));
+    }
+    async function load(){
+      const request=++generation;
+      loading=true;
+      stage.disabled=true;
+      manual.hidden=scope.value!=="selected";
+      choices.replaceChildren();
+      lines.replaceChildren();
+      count.textContent="Reading animal records…";
+      preview();
+      try{
+        if(scope.value!=="current")all??=Promise.all(tabs.map(read)).then(groups=>groups.flat()).catch(error=>{all=null;throw error;});
+        const loaded=scope.value==="current"?active:await all;
+        if(controller.signal.aborted||request!==generation)return;
+        rows=loaded;
+        loading=false;
+        if(!manual.hidden)drawChoices();
+        preview();
+      }catch(error){
+        if(!controller.signal.aborted&&request===generation)count.textContent=error.message;
+      }
+    }
+    scope.onchange=load;
+    operation.onchange=detail.ontoggle=preview;
+    search.oninput=drawChoices;
+    stage.onclick=()=>{
+      if(loading||state.revision!==revision||state.applying||state.historyBusy){
+        stage.disabled=true;
+        count.textContent="The working save changed. Close this review and open it again.";
+        return;
+      }
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();
+      renderFields();
+      refreshApplyButton();
+      $(".animal-bulk-open")?.focus();
+    };
+    dialog.showModal();
+    load();
+  };
+}
+
 function discoveryChoice(row,cell,field,controls,animal){
   const found=controls.find(c=>animal?c.item.mode==="animal_discovery":vehicleDiscoveryModes.has(c.item.mode));
   const target=animal?field.discoverExamined:field.discoverDriven;
@@ -5984,6 +6137,12 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         flag.append(bound.control);
         identity.append(flag);
       } else tile.append(bound.control);
+    }
+    if(animals&&tile){
+      const seen=main?.value===true||["Seen","Examined","Seen via variant"].includes(field.animalStatus);
+      const missing=main?.value===false||field.animalStatus==="Undiscovered";
+      tile.dataset.saved=seen?"yes":missing?"no":"unknown";
+      tile.dataset.flag=seen?"Seen":missing?"Not seen":"Unknown";
     }
     if(field.combo?.length && state.selectedDomain==="cheats"){
       const conflict=["$250,000","Unlimited Focus","Attack Force","Cycle Weather"].includes(field.label);
@@ -8078,7 +8237,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)

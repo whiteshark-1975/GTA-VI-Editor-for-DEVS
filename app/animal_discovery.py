@@ -292,3 +292,48 @@ def apply(raw, ids, *, examined=()):
     if ([e[0] for e in checked.ents] != [e[0] for e in before.ents] or checked.secs != sections):
         raise fl.FeatureError("write_failed", "Animal sightings or linked stats did not verify.")
     return built
+
+
+def stage_examinations(editor, changes, error):
+    """Coalesce verified Seen-to-Examined choices without rebuilding per sighting."""
+    candidates = [change for change in changes if change["mode"] == "memory_flag"
+                  and change["section"].lower() == fl.hexid(c.SEC) and change["value"] is True]
+    if not candidates or sum(e[0] == c.SEC for e in editor._save.ents) != 1:
+        return set()
+    save = editor._save
+    memory = category_views.memory_flags(save, c.T_ANIMALS)
+    menu, _ = _catalogs()
+    direct = {path:(ident,flag) for ident,(flag,path) in memory.items() if ident in menu}
+    selected, want = set(), set()
+    for change in candidates:
+        path = change["path"]
+        if path not in direct:
+            continue
+        ident, flag = direct[path]
+        if change["expected"] != [str(ident),flag]:
+            raise error("stale_field", "The animal sighting changed. Reload before editing.")
+        if flag == 1:
+            selected.add(path)
+            want.add(ident)
+    if not selected:
+        return selected
+    paths = Counter("/".join(str(int(part)) if re.fullmatch(r"[0-9]{1,14}",part) else part
+                             for part in change["path"].split("/")) for change in changes
+                    if str(change.get("section") or "").lower().removeprefix("0x") == fl.hexid(c.SEC))
+    if any(paths[path] != 1 for path in selected):
+        raise error("bad_request", "Choose one edit for each examined flag.")
+    original = save.text(c.SEC)
+    changed,count = c._raise_flags(original,c.T_ANIMALS,want,3)
+    if count != len(want):
+        raise error("write_failed", "The examined flags could not be verified.")
+    candidate = fl.Save(editor.working_path.read_bytes())
+    candidate.set_text(c.SEC,changed)
+    built = candidate.build()
+    verified = fl.Save(built)
+    after = category_views.memory_flags(verified,c.T_ANIMALS)
+    expected = {ident:(3 if ident in want else flag,path) for ident,(flag,path) in memory.items()}
+    if verified.secs != candidate.secs or after != expected:
+        raise error("write_failed", "The examined flags could not be verified.")
+    names = [entry["label"] for entry in c.CANDIDATES[c.T_ANIMALS] if entry["hash"] in want]
+    editor._commit(built,fl.hexid(c.SEC),"/animals-examined","Animals examined",[],names)
+    return selected

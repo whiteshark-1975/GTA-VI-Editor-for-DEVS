@@ -99,3 +99,13 @@ Mission clothing and luxury watches have separate opt-ins because they can affec
 Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths**. Search for **Deaths by combat** to go straight to that row. Total deaths, causes and character values are independent. Changing a cause leaves every other count as saved. Mission deaths and suicides share their edits with All Stats.
 
 ![Combat records](death-history.png)
+
+## Discover and examine animals in bulk
+
+Open **Animals → Bulk animal progress**. Choose **Discover as seen**, **Discover and examine**, or **Examine seen animals**. Target the current filters, all eight groups or a hand-picked list. Review skipped entries and add your choices to the global changes.
+
+A photo badge shows the saved sighting. The checkbox previews your edit. For supported missing Photos and Attacks on player counters, zero leaves the file untouched. A positive entry creates the counter.
+
+![Review all animals](animal-progress.png)
+
+![Saved state and editing on mobile](animal-mobile.png)

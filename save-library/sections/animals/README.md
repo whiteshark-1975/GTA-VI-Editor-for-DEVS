@@ -22,3 +22,11 @@ Use the Progress page grouping. Check discovery and activity statistics separate
 ## Reference logic
 
 - [animal_discovery.py](../../../app/animal_discovery.py)
+
+## Discover and examine animals in bulk
+
+Open **Animals → Bulk animal progress**. Choose **Discover as seen**, **Discover and examine**, or **Examine seen animals**. Target the current filters, all eight groups or a hand-picked list. Review skipped entries and add your choices to the global changes.
+
+A photo badge shows the saved sighting. The checkbox previews your edit. For supported missing Photos and Attacks on player counters, zero leaves the file untouched. A positive entry creates the counter.
+
+Verified 255 images and 1,491 metric controls, comprising 1,461 existing counters and 30 supported creation controls across 15 entries in Other. The browser test on SARC0003 wrote 255 examined records with value 3, exported the result and restored the original bytes with Undo. An existing sighting can be examined without increasing discovery totals. Variant-only evidence does not grant an unverified parent. Console persistence of newly created counters remains experimental.

@@ -890,6 +890,7 @@ class SaveEditor:
             values.extend(dict(control, animalExtra=True) for base, control in counters.items() if base not in metrics)
             rows.append({
                 "label": label or f"Unidentified animal {position}",
+                "animalKey": ident, "animalStatus": status,
                 "description": "",
                 "sectionName": "Animals", "kind": "Animal", "values": values,
             })

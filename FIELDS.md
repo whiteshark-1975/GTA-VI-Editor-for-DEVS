@@ -158,6 +158,8 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 
 ## Animals
 
+Review all 255 entries, a filter or a selection. Saved photo badges distinguish seen and unseen animals. [Field notes](save-library/sections/animals/README.md)
+
 ### Hunting · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/animals-01.md)
 
 **Record fields** — Actual in save, Examined, Sold, Kills, Hunting cash collected, Photos, Attacks on player

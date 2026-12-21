@@ -152,6 +152,10 @@ The catalogue describes recognized recipes. The actual dropdown is filtered for 
 
 ## Animals
 
+Open **Animals → Bulk animal progress**. Choose **Discover as seen**, **Discover and examine**, or **Examine seen animals**. Target the current filters, all eight groups or a hand-picked list. Review skipped entries and add your choices to the global changes.
+
+A photo badge shows the saved sighting. The checkbox previews your edit. For supported missing Photos and Attacks on player counters, zero leaves the file untouched. A positive entry creates the counter.
+
 Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amphibians**, **Birds**, **Aquatic** or **Other**. Check seen status first and examine the separate study flag. Review available photos, encounters, attacks, kills, sales and hunting income or species-specific catch fields. An examined counter can disagree with individual flags. Use the species record to investigate. The Other group includes special entries such as Patriot Cat.
 
 ## Equipment

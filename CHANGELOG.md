@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Discover and examine animals in bulk](docs/animal-progress.png) · Review all 255 entries, a filter or a selection. Saved photo badges distinguish seen and unseen animals.
+
 - [Edit deaths by cause](docs/death-history.png) directly from All Stats. Search using the in-game wording. Shared fields use one pending edit.
 - Compare now recognizes a confirmed absent vest and still flags ambiguous armour.
 - Invalid kit values now explain the expected checkbox input.

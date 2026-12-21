@@ -1102,10 +1102,10 @@ def batch(editor, body, verify, preview=False):
         if standouts:
             import standout_discovery
             effects.extend(standout_discovery.apply(stage,standouts,EditorError))
+        import animal_discovery
         animals = [change for change in changes if change.get("mode") == "animal_discovery"]
         animal_picks = {}
         if animals:
-            import animal_discovery
             for change in animals:
                 target = animal_discovery.target(change.get("path"))
                 if (change.get("section") != "dbf71c51" or not target or change.get("expected") is not False
@@ -1133,6 +1133,9 @@ def batch(editor, body, verify, preview=False):
             offset_note = animal_discovery.other_offset_note(featurelib.Save(updated))
             if offset_note:
                 effects.append(offset_note)
+        examinations = animal_discovery.stage_examinations(stage, changes, EditorError)
+        if examinations:
+            effects.append(f"Existing sightings marked examined · {len(examinations)}. Discovery counts are kept.")
         if preset:
             kinds=[c["path"] for c in changes if c["mode"]=="preset_stunts"]
             if kinds:
@@ -1149,6 +1152,8 @@ def batch(editor, body, verify, preview=False):
         for change in ([] if staged_ranges else changes):
             mode = change.get('mode')
             if mode in ("gun_setup", challenge_scores.MODE):
+                continue
+            if mode=="memory_flag" and change["path"] in examinations:
                 continue
             if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected',
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
