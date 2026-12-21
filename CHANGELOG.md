@@ -8,6 +8,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ### Preview 10 · [Illustrated tour](docs/tour.md)
 
+- [Preview equipment totals and check Pry Bar inventory](docs/equipment-count-review.png) · Bulk acquisition previews the total across all 12 flags, including pending edits. Select Match stored count to stage that number with the acquisition changes. Empty filters return to All after Apply. Each tool shows its own measure, such as crates opened or locks cut.
+
 - [Restore missing Sedan records at full count](docs/sedan-refill.png) · If Sedans shows 29 but a verified entry is missing, choose Discover or Driven on that row to restore it. The preview identifies repairs that leave totals unchanged.
 
 - [Give the Arras Flasher and Machete to either character](docs/weapon-skip-list.png) · Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progress, expand a skip reason to see the affected weapons and characters. Discovery stays separate. The Pipe Wrench and Candy Suxxx Bat use labelled illustrations alongside 209 verified images.

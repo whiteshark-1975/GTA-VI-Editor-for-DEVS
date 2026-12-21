@@ -253,3 +253,11 @@ Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progre
 If Sedans shows 29 but a verified entry is missing, choose Discover or Driven on that row to restore it. The preview identifies repairs that leave totals unchanged.
 
 ![Obey Animus entry restoration](sedan-refill.png)
+
+## Preview equipment totals and check Pry Bar inventory
+
+Bulk acquisition previews the total across all 12 flags, including pending edits. Select Match stored count to stage that number with the acquisition changes. Empty filters return to All after Apply. Each tool shows its own measure, such as crates opened or locks cut.
+
+![Match the acquisition count](equipment-count-review.png)
+
+![Saved inventory by character](equipment-owner.png)

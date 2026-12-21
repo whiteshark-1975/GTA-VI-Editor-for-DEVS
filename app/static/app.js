@@ -6681,6 +6681,12 @@ function renderCollectionBulk(list,currentRows){
   };
 }
 
+const equipmentUsageLabels={
+  binoculars:"Time used · raw",flashlight:"Time equipped · raw",headphones:"Time equipped · raw",
+  dufflebag:"Times used",prybar:"Crates opened",masks:"Masks equipped",metaldetector:"Items found",
+  slimjim:"Vehicle doors opened",snapgun:"Locks opened",cutofftool:"Locks cut",
+  keycloner:"Keys cloned",dyepackjammer:"Dye packs disabled"
+};
 function equipmentFilterMatch(filter, acquired) {
   return filter==="missing" ? acquired===false : filter==="acquired" ? acquired===true : true;
 }
@@ -6698,7 +6704,7 @@ function planEquipmentBulk(rows, pending) {
   });
 }
 
-function renderEquipmentBulk(list, filter, visibleFields) {
+function renderEquipmentBulk(list, filter, visibleFields, countInput, stageCount) {
   const add=(parent,tag,label="",className="")=>{
     const el=document.createElement(tag);
     el.textContent=label;
@@ -6717,7 +6723,7 @@ function renderEquipmentBulk(list, filter, visibleFields) {
     const dialog=add(document.body,"dialog","","equipment-bulk-dialog");
     dialog.setAttribute("aria-label","Bulk equipment acquisition");
     add(dialog,"h2","Bulk equipment acquisition");
-    add(dialog,"p","Updates acquisition in Progress. The stored count, item inventory and usage stay unchanged.","muted");
+    add(dialog,"p","Mark equipment acquired in Progress.","muted");
     const scope=add(add(dialog,"label","Scope "),"select");
     add(scope,"option","Current filter").value="current";
     add(scope,"option","All 12 equipment items").value="all";
@@ -6726,6 +6732,12 @@ function renderEquipmentBulk(list, filter, visibleFields) {
     const count=add(dialog,"p","","equipment-bulk-count");
     count.setAttribute("aria-live","polite");
     const review=add(dialog,"div","","equipment-bulk-details");
+    const matchLabel=add(dialog,"label","","equipment-bulk-match");
+    const match=add(matchLabel,"input");
+    match.type="checkbox";
+    add(matchLabel,"span","Match stored count");
+    const projected=add(dialog,"p","","muted");
+    projected.setAttribute("aria-live","polite");
     const actions=add(dialog,"div","","equipment-bulk-actions");
     const cancel=add(actions,"button","Cancel","secondary");
     const stage=add(actions,"button","Add to changes");
@@ -6738,15 +6750,35 @@ function renderEquipmentBulk(list, filter, visibleFields) {
       const wanted=scope.value==="current" ? current : (rows||[]).filter(row=>!selected||state.equipmentSelection.has(row.equipmentKey));
       return planEquipmentBulk(wanted,state.pending);
     }
+    function projectedCount(changes){
+      if(!rows)return null;
+      const selected=new Set(changes.filter(row=>row.change).map(row=>row.key));
+      const flags=new Map();
+      for(const row of rows){
+        const item=row.values.find(v=>v.label==="Acquired");
+        if(!item?.equipmentAcquired || item.readOnly || !item.path || typeof item.value!=="boolean")return null;
+        const key=pendingKey(item);
+        const draft=state.pending.get(key);
+        if(flags.has(key) || (draft && (draft.error || typeof draft.value!=="boolean")))return null;
+        flags.set(key,selected.has(key) || (draft?.value??item.value));
+      }
+      return [...flags.values()].filter(Boolean).length;
+    }
     function draw(){
       manual.hidden=scope.value!=="selected";
       review.replaceChildren();
+      const data=plan();
+      const total=projectedCount(data);
+      const input=countInput();
+      match.disabled=total===null || !input || input.disabled;
+      if(match.disabled)match.checked=false;
+      projected.textContent=total===null ? "Projected total requires 12 verified acquisition flags." :
+        "Projected acquired · "+total+"/12";
       if(scope.value!=="current"&&!rows){
         stage.disabled=true;
         count.textContent="Loading equipment records…";
         return;
       }
-      const data=plan();
       const ready=data.filter(row=>row.change).length;
       const picked=scope.value==="selected"?state.equipmentSelection.size+" selected · ":"";
       count.textContent=picked+ready+" to change · "+(data.length-ready)+" skipped";
@@ -6761,7 +6793,10 @@ function renderEquipmentBulk(list, filter, visibleFields) {
         count.textContent="The working save changed. Close this review and open it again.";
         return;
       }
-      for(const {key,change} of plan().filter(row=>row.change)) state.pending.set(key,change);
+      const changes=plan();
+      const total=match.checked&&!match.disabled ? projectedCount(changes) : null;
+      for(const {key,change} of changes.filter(row=>row.change)) state.pending.set(key,change);
+      if(total!==null)stageCount(total);
       dialog.close();
       renderFields();
       refreshApplyButton();
@@ -6772,7 +6807,8 @@ function renderEquipmentBulk(list, filter, visibleFields) {
     try {
       const payload=await api("/api/fields?section=0635cbd9&domain=equipment&limit=100",{signal:abort.signal});
       if(abort.signal.aborted) return;
-      if(!Array.isArray(payload.fields)||payload.fields.length!==12||payload.fields.some(row=>!row.equipmentKey))
+      if(!Array.isArray(payload.fields)||payload.fields.length!==12||payload.fields.some(row=>!row.equipmentKey)||
+          new Set(payload.fields.map(row=>row.equipmentKey)).size!==12)
         throw Error("The full Equipment list could not be verified.");
       rows=payload.fields;
       for(const row of rows){
@@ -6817,6 +6853,8 @@ function equipmentActions(list,body,fields){
   bar.append(tally);
   const filters=[];
   let filter=state.equipmentFilter||"all";
+  if(filter!=="all" && !entries.some(entry=>equipmentFilterMatch(filter,entry.acquired)))
+    filter=state.equipmentFilter="all";
   for(const [key,label] of [["all","All"],["missing","Missing"],["acquired","Acquired"]]){
     const test=e=>equipmentFilterMatch(key,e.acquired);
     const n=entries.filter(test).length;
@@ -6833,16 +6871,20 @@ function equipmentActions(list,body,fields){
   const stored=(state.menu||[]).flatMap(f=>f.values||[]).find(v=>v.equipmentStoredCount);
   const complete=entries.length===12 && entries.every(e=>typeof e.acquired==="boolean" && e.tick);
   const countInput=()=>stored && [...list.querySelectorAll("input[data-path]")].find(el=>el.dataset.path===stored.path);
-  const sync=button("Match stored count",()=>{
+  function stageCount(total){
     const input=countInput();
-    if(!complete || !input || input.disabled)return;
-    input.value=String(entries.filter(e=>e.tick.checked).length);
+    if(!input || input.disabled)return;
+    input.value=String(total);
     input.dispatchEvent(new Event("input",{bubbles:true}));
     input.dispatchEvent(new Event("change",{bubbles:true}));
+  }
+  const sync=button("Match stored count",()=>{
+    if(!complete)return;
+    stageCount(entries.filter(e=>e.tick.checked).length);
     refresh();
   });
   sync.title="Use all 12 checkboxes, including rows hidden by the Missing or Acquired filter";
-  renderEquipmentBulk(bar,()=>filter,fields);
+  renderEquipmentBulk(bar,()=>filter,fields,countInput,stageCount);
   function refresh(){
     const input=countInput();
     const selected=entries.filter(e=>e.tick?.checked).length;
@@ -7906,7 +7948,13 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         if(field.equipmentInventory){
           for(const [owner,title] of [["lucia","Lucia"],["jason","Jason"]]){
             const count=field.equipmentInventory[owner];
-            addEvidence(title,count==null?"Unknown":count===0?"No matched row":count+(count===1?" row":" rows"));
+            const entry=document.createElement("small");
+            entry.className="equipment-owner";
+            const status=document.createElement("span");
+            status.textContent=count==null?"Unknown":count===0?"No entry":count===1?"Present":count+" entries";
+            status.classList.toggle("present",count>0);
+            entry.append(title,status);
+            evidence.append(entry);
           }
         }else addEvidence("Inventory","No verified pairing");
         if(Object.hasOwn(field,"equipmentWorldFound")){
@@ -7976,7 +8024,8 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
         if(usage){
           cell.classList.add("equipment-count");
           const unit=document.createElement("small");
-          unit.textContent=item.label==="Time used"?"Raw time":item.label;
+          unit.textContent=equipmentUsageLabels[field.equipmentKey]||item.label;
+          if(control.input)control.input.setAttribute("aria-label",recordName+" · "+unit.textContent);
           cell.append(unit);
         }
         if(equipmentTable && column==="Actual in save" && item.value!=="Yes")cell.classList.add("equipment-absent");

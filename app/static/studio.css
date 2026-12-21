@@ -2524,3 +2524,12 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 
 .record-control .grant-reason{display:block;max-width:28ch;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .weapon-illustration svg{width:100%;height:100%;border-radius:7px;background:linear-gradient(145deg,#17263b,#080d15);box-shadow:inset 0 0 0 1px var(--border)}
+#fieldList .equipment-items .equipment-owner {display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:160px}
+.equipment-owner span {font-weight:600;color:#afbdd1}
+.equipment-owner .present {color:#81e7cd}
+.equipment-owner .present::before {content:"✓ ";font-weight:bold}
+.equipment-bulk-dialog .equipment-bulk-match {display:flex;align-items:center;gap:8px;cursor:pointer;background:#142639;border:1px solid #354c62;border-radius:8px;padding:10px;font-weight:650}
+.equipment-bulk-match input {margin:0;width:17px;height:17px;accent-color:#66e8d6}
+.equipment-bulk-dialog .equipment-bulk-match:has(:checked) {background:#123338;border-color:#51cabb;color:#aeffed}
+.equipment-bulk-dialog .equipment-bulk-match:has(:disabled) {opacity:.7;cursor:default}
+.equipment-bulk-dialog .equipment-bulk-match + p {margin:6px 0 0;font-size:13px;font-variant-numeric:tabular-nums}

@@ -85,6 +85,14 @@ Preserve owner, parent, slot and row identity. Use the inventory engine on a wor
 
 Usage counts are unsigned 32-bit integers. The three time fields use nonnegative signed 64-bit values. The unit is unverified. Keep exact decimal strings. The stored count is an unsigned byte. A normal complete set is 12. Slim Jim thefts use the same field as Travel and are separate from uses. The v1.0.2 save has 48 uses and 46 thefts.
 
-Check Lucia and Jason separately. Binoculars and Flashlight use inventory list 3. Slim Jim, Snap Gun, Cut-Off Tool, Key Cloner and Dye Pack Jammer use list 1. Count exact item matches only. Unexpected lists are unknown. No physical inventory pairing is established here for Duffel Bag, Headphones, Pry Bar, Masks or Metal Detector. Metal Detector compendium evidence uses the type 6 equipment list separately from acquisition. No inventory grant is implied by a progress edit.
+Check Lucia and Jason separately. Binoculars and Flashlight use inventory list 3. Pry Bar, Slim Jim, Snap Gun, Cut-Off Tool, Key Cloner and Dye Pack Jammer use list 1. Count exact item matches only. Unexpected lists are unknown. No physical inventory pairing is established here for Duffel Bag, Headphones, Masks or Metal Detector. Metal Detector compendium evidence uses the type 6 equipment list separately from acquisition. No inventory grant is implied by a progress edit.
 
 The early save changed only nine Boolean values when all missing acquisition flags were selected. Its stored count remained 3 until separately matched. The browser test exported and restored the original bytes with Undo.
+
+## Preview equipment totals and check Pry Bar inventory
+
+Bulk acquisition previews the total across all 12 flags, including pending edits. Select Match stored count to stage that number with the acquisition changes. Empty filters return to All after Apply. Each tool shows its own measure, such as crates opened or locks cut.
+
+Pry Bar maps to tool_crowbar (7f0af9fe) in list 1 under slotid_tool. Six saves each showed one row per character. Eight equipment items now have verified inventory identities. A physical row alone cannot establish usage. No inventory changes are made by acquisition edits.
+
+PROG_EQUIP_*_STAT1 distinguishes Binoculars time used from Flashlight and Headphones time equipped. Keep all three exact raw values until a timed comparison establishes their unit. Duffel Bag counts uses, Pry Bar crates opened, Masks masks equipped, Metal Detector items found, Slim Jim vehicle doors opened, Snap Gun locks opened, Cut-Off Tool locks cut, Key Cloner keys cloned and Dye Pack Jammer dye packs disabled. Record a before and after pickup for each of the four unpaired tools with no other inventory changes.

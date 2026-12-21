@@ -8,6 +8,7 @@ import guns
 ITEMS = {
     "binoculars": (3, {"weaponspec_tool_binoculars_hightech"}),
     "flashlight": (3, {"weaponspec_tool_flashlight_default"}),
+    "prybar": (1, {"tool_crowbar"}),
     "slimjim": (1, {"tool_slim_jim"}),
     "snapgun": (1, {"tool_snap_gun"}),
     "cutofftool": (1, {"tool_cutoff_tool"}),

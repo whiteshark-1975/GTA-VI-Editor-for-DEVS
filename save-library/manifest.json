@@ -3891,13 +3891,17 @@
     "bytes": 393,
     "sha256": "45e9ba44e6e2cc287e5abce96115675863f6853b39493d7b4300d9f8118c362c"
   },
+  "sections/inventory/equipment_inventory.py.txt": {
+    "bytes": 2167,
+    "sha256": "3afa8dec20bd87dcf9f5302669ef93211da13e30890d51fca945b41d09267986"
+  },
   "sections/inventory/index.json": {
     "bytes": 2897,
     "sha256": "1d64d822ff04659a190567565d121c7641975bdf87bc9368247c7e5f6541204c"
   },
   "sections/inventory/README.md": {
-    "bytes": 6158,
-    "sha256": "a92270e630a5427118b18888aeb13d8b09ddcc0d324e9a1a01fa172455afc865"
+    "bytes": 7281,
+    "sha256": "913c68af61da7dae8e01f473344597c291cd1a44488267e053f3d739ac7559c3"
   },
   "sections/map/index.json": {
     "bytes": 1374,
