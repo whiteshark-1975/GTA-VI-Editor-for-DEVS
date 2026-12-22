@@ -4,6 +4,14 @@
 
 [Full catalogue](#complete-catalogue) · [Data overlap and gaps](#data-comparison) · [78 screenshots](#visual-reference-index) · [Setup](#before-writing-code) · [Tests](#how-to-test-in-astra) · [Claude prompt](#copy-this-into-claude)
 
+## Choose your own scope
+
+[Download the offline planner](https://raw.githubusercontent.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/main/docs/Astra-Planner.html) · [View the planner file on GitHub](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/main/docs/Astra-Planner.html)
+
+Save the HTML file and open it locally. Every choice starts blank. Select individual ideas or entire sections, add your own notes and export a Markdown brief for Claude. Search and filters never change the selection. You can also use this document alone by copying any row IDs into the prompt at the end.
+
+Each row stands on its own. The ID is a reference, not a ranking. A missing dependency is a reason to check feasibility, never permission to add another feature. The 134 rows are comparison opportunities, not a claim that Astra lacks 134 features.
+
 ## Section index
 
 | Area | Checks | Player benefit |
@@ -27,16 +35,6 @@
 | [Story recap and events](#story-recap-and-events) | 6 | Distinguish replay results from story state |
 | [Cheats](#cheats) | 3 | Explain availability before unlocking |
 
-## Where I would start
-
-**First, make the loaded save and the effect of an edit obvious.** Start with TOOLS-07, TOOLS-01 and TOOLS-10. A player should be able to confirm the source, distinguish recorded facts from counters and remove an accidental edit without starting over.
-
-**Next, make ownership clear across the editor.** Compare VEH-03, GAR-01, GUN-01 and EQ-02. A scanned vehicle, a parked car, an earned award and an inventory entry answer different questions. Reuse the same labels and layout where the save makes those distinctions.
-
-**Then make bulk actions predictable.** Compare CHAR-01, LOOK-01, ANM-01 and CH-03. Show exactly which records will change, what will be skipped, and which related counters or rewards will be affected. Keep individual edits available alongside the shortcut.
-
-**Check the data before importing anything.** Both projects already share the same 480 card definitions and the named item and slot tables match. The [data comparison](#data-comparison) explains which additional records have evidence and which still lack names.
-
 [Raw Markdown for Claude](https://raw.githubusercontent.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/main/docs/ASTRA-XO.md) · [Astra contributor rules](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/AGENTS.md) · [Whiteshark guide](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/GUIDE.md)
 
 ## Complete catalogue
@@ -46,10 +44,6 @@
 [Return to the section index](#section-index)
 
 [Visual reference index](#visual-reference-index) · [Data comparison](#data-comparison) · [Testing](#how-to-test-in-astra)
-
-**Example request for Claude**
-
-> Review GAR-08 against my current Astra checkout. Read the linked player workflow and both projects’ code. Tell me which protections already exist, which are missing and whether the same data is available. If there is a gap, implement only that difference following the project rules. Show one failing case before the change and a passing test afterward. Leave the other features alone.
 
 **How to decide what to build**
 
@@ -264,7 +258,7 @@
 | ACT-06 | Connect hunting and fishing | [animal_history.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/animal_history.py) | Link species records and deck progress to the relevant animal or contact. Do not equate catch and sale. |
 | ACT-07 | Compare six racing venues | [race_results.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/race_results.py) | Show unique entries, unique wins, starts, wins, cash and losses per venue. Preserve stored values above expected counts for review. |
 | ACT-08 | Inspect individual races | [race_course_names.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/race_course_names.py), [race_results.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/race_results.py), [category_views.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/category_views.py) | Expose starts, finishes, wins, losses and prizes. Preserve unassigned rows and avoid forcing 41 results into 40 menu entries. |
-| ACT-09 | Repair race challenge map results | [race_results.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/race_results.py) | Compare all 13 paired keys. Follow option 1 for a scoped repair and stale-value checks. |
+| ACT-09 | Repair race challenge map results | [race_results.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/race_results.py) | Compare all 13 paired keys. See ACT-09 below for a scoped repair and stale-value checks. |
 | ACT-10 | Review race rewards | [progress_compare.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/progress_compare.py) | Compare six Mud Club events for Coal Roll with seven remaining events for Red Headlights. Review the saved reward flags. |
 | ACT-11 | Handle every range difficulty | [range_counters.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/range_counters.py) | Build the 42 rows from the actual course table. Check access, medal, score or time, completion and cancellation separately. |
 | ACT-12 | Inspect range access | [range_access.py](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/range_access.py) | Distinguish locked access from an absent result. Do not infer access from a medal. |
@@ -426,11 +420,11 @@ git -C astra rev-parse HEAD
 
 Keep a copy of this guide from the raw link above. The pinned source predates the guide. For each GitHub source link, the path after the commit is the relative path in that checkout. If Claude has no web access, give it this Markdown file and the two local directories.
 
-## Worked examples
+## Additional source notes by catalogue ID
 
-These optional walkthroughs expand on selected catalogue rows. The section index above covers the entire editor.
+These notes provide extra source details. Every catalogue row can be selected independently.
 
-## 1. Edit one race result and see what the map will show
+### ACT-09 — Edit one race result and see what the map will show
 
 A player changed the Waning Sands score to 3,935 in Progress and still saw 900 on the map. This was reported against Whiteshark. It makes a useful test case for Astra, not a confirmed Astra bug.
 
@@ -465,7 +459,7 @@ A player changed the Waning Sands score to 3,935 in Progress and still saw 900 o
 
 These are save-level checks. Verify the two in-game screens separately before claiming console parity.
 
-## 2. Let players tune one shooting range difficulty
+### ACT-11 — Let players tune one shooting range difficulty
 
 **Player choice** — “Change Advanced and leave my other results alone.”
 
@@ -477,17 +471,17 @@ Use [the tier layout](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/
 
 **Done when** a single tier change survives reload, the other tiers retain their values, and the preview shows any linked count or reward changes. Include an untouched course and a fully played course. Do not reuse race map keys for shooting ranges.
 
-## 3. Add editable suggestions for players who want to skip the grind
+### ACT-14 — Add editable suggestions for players who want to skip the grind
 
 [See the existing screen](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/docs/activity-auto.png) · [Read the selection and suggestion logic](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L9219) · [Preview controls](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L9328)
 
-Start with ranges after option 2. Compare [the per-course examples](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L9174) against Astra’s course identifiers. Offer one result, filtered courses or the whole activity. Display old value, suggested value and reason for each skip. Let players adjust the suggestion before Prepare. Preserve better results and pending manual edits.
+For range suggestions, read the applicable tiers from Astra’s course table. Compare [the per-course examples](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L9174) against Astra’s course identifiers. Offer one result, filtered courses or the whole activity. Display old value, suggested value and reason for each skip. Let players adjust the suggestion before Prepare. Preserve better results and pending manual edits.
 
 One important detail in [the range comparison](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L9252) is that more time remaining can be better. A single “lower is better” rule breaks that course. Use recorded examples only where supported. Describe them as suggestions, never as guaranteed medal thresholds.
 
 **Done when** a filtered run leaves hidden courses alone, a better score survives, the remaining-time case works, and a second identical operation proposes no further changes. Extend to race challenges, stunts and drones separately.
 
-## 4. Explain missing cards without changing a save
+### COL-03 — Explain missing cards without changing a save
 
 Start with [Astra’s card and pocket handling](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/completion.py#L41). Add a read-only detail view first. Show found, held by Jason or Lucia, sold, and whether the save contains evidence for the specific location. A player can hold a card while its map pickup remains available.
 
@@ -495,33 +489,33 @@ Use [inventory](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a
 
 **Done when** sold cards, duplicate copies, held cards without location evidence and unrelated safe records produce distinct results. Opening the detail view must change zero save bytes.
 
-## More options to pick individually
 
-### 5. Show one item on the map
+
+### MAP-01 — Show one item on the map
 
 Start with [the selected card](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L5131), [map behavior](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/GUIDE.md#tools-and-map) and [site selection](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/studio.js#L3801). Filter by card or vehicle identity. Keep alternative locations visible. Test that a different edition or nearby vehicle is excluded. Confirm rights to map and picture assets separately.
 
-### 6. Turn selected locations into a checklist
+### MAP-03 — Turn selected locations into a checklist
 
-Build on option 5. See [route state and storage](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/studio.js#L3569) and [route action](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/studio.js#L4156). Keep the list per save. Nearest first uses straight-line distance. Test two files with the same name and different content. Clearing a route must leave the save untouched.
+Use an available map or location list. See [route state and storage](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/studio.js#L3569) and [route action](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/studio.js#L4156). Keep the list per save. Nearest first uses straight-line distance. Test two files with the same name and different content. Clearing a route must leave the save untouched.
 
-### 7. Find animals seen but never examined
+### ANM-01 — Find animals seen but never examined
 
 [Astra’s flag notes](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/sgx/compendium.py#L24) already describe the distinction. Compare [discovery](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/animal_discovery.py), [supported missing counters](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/animal_stat_creation.py#L94) and [bulk selection](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L7882). Filter to seen-only animals. Examining one again must not add another discovery. Display zero for supported absent counters without creating them until edited.
 
-### 8. Compare weapon ownership
+### GUN-01 — Compare weapon ownership
 
 Start with [Astra’s weapon module](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/neon_weapons.py) and compare [Whiteshark’s screen](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/docs/weapon-grants.png), [discovery](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/weapon_discovery.py), [base weapon grants](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/base_weapon_grants.py) and [bulk planning](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L7693). Test a range award with no owned gun. Grant one character the missing variant and check that the other inventory stays intact.
 
-### 9. Identify the exact gun being customized
+### GUN-05 — Identify the exact gun being customized
 
 Astra already handles kits, finishes and ammunition. Review [its weapon tests](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/test_neon_weapons.py) first. Compare [setup selection](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/gun_setups.py), [finish choices](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/gun_finish_catalog.py) and [user flow](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/GUIDE.md#gun-setup). Show owner and copy number before editing. Change one of two copies and verify the other keeps its fitted parts.
 
-### 10. Reuse a car style safely
+### GAR-11 — Reuse a car style safely
 
 Astra already has [saved car looks](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/test_car_looks.py#L47). Compare [the same-model and option checks](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/studio.js#L1477) with [Whiteshark’s garage workflow](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/GUIDE.md#garage). Only take missing safeguards. An incompatible import should stage nothing. Check destination plate, registration and cargo after a compatible change.
 
-### 11. Remove just one pending change
+### TOOLS-01 — Remove just one pending change
 
 Compare [Astra’s pending selections](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/ui/completion.js#L84) with [the Whiteshark change list](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/app/static/app.js#L10342) and [review workflow](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/blob/a0059def62d2c941cd647e9569325ca9f9d591e6/GUIDE.md#workspace). Stage two independent edits, remove one and regenerate preview. The remaining edit and its linked effects must survive. Undoing a draft should never trigger upload.
 
@@ -536,10 +530,10 @@ py -3.13 -m venv .venv
 .venv/Scripts/python.exe tools/run_checks.py
 ```
 
-- Write an offline test following [the project format](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/test_whats_new.py). Use synthetic records. For option 1, a proposed new file is engine/test_trial_results.py. Once it exists, run `.venv/Scripts/python.exe tools/run_checks.py --only test_trial_results`. Register it in [CI_TESTS](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/tools/run_checks.py#L29) once it passes without private data. Existing [Completion tests](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/test_completion.py#L32) may depend on local saves. A skip does not demonstrate a pass.
+- Write an offline test following [the project format](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/test_whats_new.py). Use synthetic records. For a race result test, a proposed new file is engine/test_trial_results.py. Once it exists, run `.venv/Scripts/python.exe tools/run_checks.py --only test_trial_results`. Register it in [CI_TESTS](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/tools/run_checks.py#L29) once it passes without private data. Existing [Completion tests](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/engine/test_completion.py#L32) may depend on local saves. A skip does not demonstrate a pass.
 - Update [mock data](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/ui/mock.js) and [the page self-test](https://github.com/jazzbuzz/astraxo-gta6-save-editor/blob/509dd8d5adbb772e339477182f23266306c4da57/ui/selftest.cjs) for new controls. Verify empty, existing and conflicting cases. Run the full command above after focused checks.
 - For writes, export a copy, reopen it and compare target values and unrelated records. Report source checks, save round-trips and console observations separately. These notes are a source review. No Astra change or console test is claimed here.
 
 ## Copy this into Claude
 
-> Read https://raw.githubusercontent.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/main/docs/ASTRA-XO.md and the current Astra AGENTS.md. If Jazz selects an ID, work on that row. Otherwise review all 18 areas and return a coverage table before coding. For each row give the evidence, status, missing data and next step. Compare the current implementation with the linked examples first. If it already works, show evidence and stop. Otherwise implement only the smallest missing piece in Astra-owned code.  Leave engine/sgx untouched. Keep bulk operations working. Add translations and offline tests, run tools/run_checks.py and report files changed, actual results and anything still unverified. Keep explicit writes in a separate follow-up after the reader is verified. Do not publish or upload saves.
+> My selected catalogue IDs are [paste IDs or attach the exported brief]. Read ASTRA-XO.md and the current Astra AGENTS.md. Work only on my selection. If there are no selections, wait for my choices. For each selected ID trace the existing UI, reader, preview, write and reload. Report overlap, missing data and prerequisites. Keep existing functionality intact. Do not expand scope to adjacent features. Propose a plan grouped by my priorities. Implement only what I approve, following Astra’s rules for translations, Trial labels, backups, tests and attribution. Report actual results and anything still unverified. Do not publish, upload saves or commit private data.
