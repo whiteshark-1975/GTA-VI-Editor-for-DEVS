@@ -4,6 +4,11 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
+## Unreleased
+
+- Garage separates Big Pine and Salton from standard unlocks. Review parking occupancy and the Key Lento estate flag separately from ownership.
+
+
 ## [Developer Preview 11](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-11) · 2026-12-23
 
 - Card Pickup Hotfix 1.0.0 is built into Collections. Select one edition, a group or all 480. The editor uses 467 world records and 13 pickup counts. Twelve count-based locations await individual in-game confirmation. [View the selection](docs/card-selection.png) · [Repair an existing collection](docs/card-repair.png)

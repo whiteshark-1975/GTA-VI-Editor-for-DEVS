@@ -63,5 +63,22 @@
       "world": 467,
       "count": 13
     }
+  },
+  "unreleased": {
+    "status": "local",
+    "engine": "e1f0ca41f154f00d6a1c93226c72dcc6c43cc7fd",
+    "research_inputs": {
+      "library": {
+        "version": "1.0.0",
+        "manifest_sha256": "632d002179f2858edecb9fab398c36040d098a9b85f1c954bae834b2be0245a5",
+        "commit": "eb94482395c7c65cc131f83c9882a75102671555"
+      },
+      "dataset": {
+        "version": "1.0.0",
+        "manifest_sha256": "62484fdda09db30b3abb547d44c09a5942a4cbeac261300d51c1720075b17936",
+        "commit": "53988cc25a8e3518a00be71d65a14318bf87cbb6"
+      }
+    },
+    "bundled_library_manifest_sha256": "3b73dc969686cbf66fe8bf858a7392405b6dfd72a00c99b249ae548c93411dad"
   }
 }

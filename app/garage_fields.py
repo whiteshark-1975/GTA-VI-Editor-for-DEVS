@@ -23,6 +23,22 @@ AREAS = {"72254fb4": "Ocean Beach · Interior", "4b6dc92f": "Ambrosia",
 SECTION = "d3f59a5e"
 # Confirmed in-game by the Survivor Riata and KD's SFB 1000 in slots 1 and 2.
 GARAGE_NAMES = {"bb1c2bf6": "NE 15th Street Garage"}
+# The player confirmed these two reference layouts work in game outside normal progression.
+NON_VANILLA_GARAGES = {"242f09fb", "3bb3ec12"}
+KEY_LENTO_PROPERTY = "85e736e9"
+ESTATE_SECTION = 0xe576e2f2
+
+
+def key_lento_estate(save):
+    if sum(entry[0] == ESTATE_SECTION for entry in save.ents) != 1:
+        return "Unknown"
+    try:
+        places = garage.fl.payload(save.text(ESTATE_SECTION), ESTATE_SECTION)["$0xb75e2e50"]
+        rows = [row for row in places if row["$key"] == "0x4fdf20e8"]
+        flag = rows[0].get("$0x67d26872") if len(rows) == 1 else None
+    except (garage.fl.FeatureError, garage.money.SaveError, ValueError, KeyError, TypeError):
+        return "Unknown"
+    return {0: "Off", 1: "On"}.get(flag, "Unknown") if type(flag) is int else "Unknown"
 
 
 def restorations():
@@ -98,17 +114,20 @@ def snapshot(data):
             continue
         pid = p["id"]
         label = GARAGE_NAMES.get(pid) or AREAS.get(pid) or readable(p["label"], f"Unnamed location {index}")
+        non_vanilla = pid in NON_VANILLA_GARAGES
         place = dict(propertyId=pid, label=label, area=pid in AREAS, kind=p["kind"], owned=p["owned"],
-                     reference=p["layout"] == "mega", spaces=[])
+                     nonVanilla=non_vanilla, reference=p["layout"] == "mega" and not non_vanilla, spaces=[])
+        if pid == KEY_LENTO_PROPERTY:
+            place["estate"] = key_lento_estate(save)
         if not p.get("inGame",True):
             place["label"] += " · Unavailable in game"
-        elif not p["owned"] and p["sold"] and p["kind"] == "garage":
+        elif not p["owned"] and p["sold"] and p["kind"] == "garage" and not place["reference"]:
             place["unlock"] = control("give/"+pid, "Unlock", False)
             for loc in garage._garages(view, [int(pid, 16)]):
                 if loc["row"] is None and not loc["ambient"]:
                     for i in range(loc["capacity"]):
                         sid = garage._spot_id(loc["pid"], False, i)
-                        result["planned"].append(dict(label=label, number=i+1, unlock=place["unlock"], reference=place["reference"],
+                        result["planned"].append(dict(label=label, number=i+1, unlock=place["unlock"], reference=place["reference"], nonVanilla=non_vanilla,
                             add=control("add/"+sid, "Unlock and add", "", "models")))
         for s in spots.values():
             if s["property"] != pid:

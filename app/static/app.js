@@ -12020,18 +12020,22 @@ function planGarageMaintenance(page, cars, action, pending) {
   });
 }
 
-function planGarageUnlocks(page, pending) {
+function planGarageUnlocks(page, pending, scope="standard") {
   return page.locations.map(place => {
     const name=place.label;
+    if (place.reference) return {name, reason:"Unverified layout"};
     if (place.owned) return {name, reason:"Already unlocked"};
     const path=place.unlock;
     const spec=page.controls[path];
     if (!path || spec?.value !== false) return {name, reason:"No supported unlock in this save"};
+    if (place.nonVanilla && scope==="standard") return {name, reason:"Non-vanilla garage · outside selected scope"};
+    if (!place.nonVanilla && scope==="non-vanilla") return {name, reason:"Standard garage · outside selected scope"};
     const item={mode:"garage", section:"d3f59a5e", path, expected:page.expected,
       sectionName:name, label:spec.label, value:spec.value};
     const key=pendingKey(item);
     if (pending.has(key)) return {name, reason:"Already pending"};
-    return {name, key, change:{item, value:true, description:"Unlock garage"}};
+    return {name, key, change:{item, value:true,
+      description:place.nonVanilla?"Unlock non-vanilla garage":"Unlock garage"}};
   });
 }
 
@@ -12311,17 +12315,17 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   }
   function addPanel() {
     const box=add(body,"details","garage-add");
-    const empty=owned.flatMap(p=>p.spaces.filter(s=>s.add).map(s=>({...s,label:p.label,standard:p.kind==="garage"})));
+    const empty=owned.flatMap(p=>p.spaces.filter(s=>s.add).map(s=>({...s,label:p.label,nonVanilla:p.nonVanilla,standard:p.kind==="garage"})));
     const options=[...empty,...page.planned.map(s=>({...s,standard:true}))];
     const count=options.filter(s=>pendingGarage(s.add)).length;
     add(box,"summary","",count ? "Add vehicle · "+count+" pending" : "+ Add vehicle");
-    add(box,"p","muted","Choose a space first, then a vehicle. Unlocking a property changes the property count. Reference layouts may not appear in-game.");
+    add(box,"p","muted","Choose a space first, then a vehicle. Unlocking a property changes the property count. Non-vanilla garages are outside normal story progression.");
     if (!options.length) {add(box,"p","","No eligible indoor spaces.");return;}
     const slots=add(box,"select");
     slots.setAttribute("aria-label","Destination space");
     add(slots,"option","","Choose an empty space…").value="";
     for (const s of options) {
-      const label=(s.unlock?"Unlock · ":"")+s.label+" · Space "+s.number+(s.reference?" · Reference layout":"")+(s.dubsta && page.dubsta?.available?" · SNOOP available":"");
+      const label=(s.unlock?"Unlock · ":"")+s.label+" · Space "+s.number+(s.nonVanilla?" · Non-vanilla":s.reference?" · Reference layout":"")+(s.dubsta && page.dubsta?.available?" · SNOOP available":"");
       add(slots,"option","",label).value=s.add;
     }
     const controls=add(box,"div","garage-controls");
@@ -13191,19 +13195,30 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         dialog.setAttribute("aria-label","Unlock all garages");
         add(dialog,"h2","","Unlock all garages");
         add(dialog,"p","muted","Only eligible garages in this save can be unlocked. Review the list before adding them to your pending changes.");
-        const plan=planGarageUnlocks(page,state.pending);
-        const ready=plan.filter(row=>row.change);
-        add(dialog,"p","garage-maintenance-count",ready.length+" to unlock · "+(plan.length-ready.length)+" skipped");
+        const scopeLabel=add(dialog,"label","garage-unlock-scope","Garage scope");
+        const scope=add(scopeLabel,"select");
+        for (const [value,label] of [["standard","Standard garages"],["all","Standard and non-vanilla garages"],["non-vanilla","Non-vanilla garages only"]]){
+          add(scope,"option","",label).value=value;
+        }
+        const count=add(dialog,"p","garage-maintenance-count");
+        count.setAttribute("aria-live","polite");
         const review=add(dialog,"ul","garage-maintenance-preview");
-        renderBatchPreview(review,plan,row=>row.reason||"Unlock garage");
         const buttons=add(dialog,"div","garage-controls");
         const cancel=add(buttons,"button","secondary","Cancel");
         const stage=add(buttons,"button","","Add to changes");
         cancel.type=stage.type="button";
         cancel.onclick=()=>dialog.close();
-        stage.disabled=!ready.length;
+        const refreshPlan=()=>{
+          const plan=planGarageUnlocks(page,state.pending,scope.value);
+          const ready=plan.filter(row=>row.change).length;
+          count.textContent=ready+" to unlock · "+(plan.length-ready)+" skipped";
+          stage.disabled=!ready;
+          renderBatchPreview(review,plan,row=>row.reason||row.change.description);
+        };
+        scope.onchange=refreshPlan;
+        refreshPlan();
         stage.onclick=()=>{
-          for (const {key,change} of planGarageUnlocks(page,state.pending).filter(row=>row.change))
+          for (const {key,change} of planGarageUnlocks(page,state.pending,scope.value).filter(row=>row.change))
             state.pending.set(key,change);
           dialog.close();
           renderFields();
@@ -13221,11 +13236,17 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       const box=add(body,"section","garage-location");
       const head=add(box,"div","garage-place");
       add(head,"strong","",p.label);
-      const indoor=p.spaces.filter(s=>!s.outdoor);
       const kind=({garage:"Garage",safehouse:"Safehouse",edition:"Edition",unavailable:"Special"})[p.kind];
       add(head,"span","muted",[p.area && "Area label",kind].filter(Boolean).join(" · "));
-      add(head,"span",p.owned?"garage-actual":"",p.owned ? "Unlocked" : p.reference ? "Reference layout · Unverified" : "Locked");
-      if (indoor.length) add(head,"span","",indoor.filter(s=>!s.free).length+" / "+indoor.length+" indoor");
+      if (p.nonVanilla) add(head,"span","garage-property-tag","Non-vanilla");
+      add(head,"span",p.owned?"garage-actual":"",p.reference ? "Reference layout · Unverified" : p.owned ? "Unlocked" : "Locked");
+      for (const [outdoor,label] of [[false,"Indoor"],[true,"Outdoor"]]){
+        const spaces=p.spaces.filter(s=>s.outdoor===outdoor);
+        const occupied=spaces.filter(s=>here.some(c=>c.spot===s.id)).length;
+        const free=spaces.filter(s=>s.free && !here.some(c=>c.spot===s.id)).length;
+        if (spaces.length) add(head,"span","",label+" parking records · "+occupied+" occupied · "+free+" empty");
+      }
+      if (p.estate) add(head,"span","muted","Estate flag · "+p.estate);
       if (p.unlock) field(head,p.unlock);
       if (p.owned && !p.spaces.length) add(box,"p","muted","No verified spaces");
       for (const s of p.spaces) {

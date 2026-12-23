@@ -1770,6 +1770,9 @@ dialog.studio.garage-maintenance-dialog[open] {display:flex;flex-direction:colum
 .garage-maintenance-dialog .garage-field {flex:1 1 190px;min-width:0;display:grid;gap:4px;color:#c6d8e9;font-size:13px}
 .garage-maintenance-dialog select {min-width:0;width:100%;padding:9px;color:#eff7ff;background:#0b1421}
 .garage-maintenance-count {font-weight:650;color:#7ce6d6;font-variant-numeric:tabular-nums}
+.garage-unlock-scope {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.garage-unlock-scope select {width:auto;max-width:100%}
+.garage-property-tag {color:#ffd59c;font-weight:650}
 .garage-maintenance-preview {list-style:none;padding:0;margin:0;min-height:90px;overflow:auto;overscroll-behavior:contain;border:1px solid #304457;border-radius:9px;background:#0b1421}
 .garage-maintenance-preview li {display:flex;align-items:baseline;gap:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
 .garage-maintenance-preview li+li {border-top:1px solid #243448}

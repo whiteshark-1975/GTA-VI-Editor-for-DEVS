@@ -72,6 +72,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Under **Locked locations → Unlock all garages**, choose standard garages, standard and non-vanilla together, or non-vanilla only. Big Pine and Salton can also be unlocked individually. Review the locations, choose **Add to changes**, then **Apply changes**. Parking counts describe saved spaces. Jason’s house shows the estate flag independently of ownership.
+
 Select vehicles in **Garage** or narrow the list by owner. Open **Bulk maintenance** to repair, clean, refuel or remove supported trackers. Check the vehicles and skipped rows, then choose **Add to changes**. Under **Locked locations**, use **Unlock all garages** to review eligible locations. Both actions wait for **Apply changes**.
 
 Compare the installed part with a candidate for the same model and slot. The picker covers 505 combinations across 169 models. Check fit in game. [See the controls](docs/tour.md#find-a-replacement-by-name).

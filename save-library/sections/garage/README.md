@@ -176,3 +176,27 @@ The saved no-scale components are front `74151025`, middle `5131ca5f` and rear `
 For linked street records, the validated TLV sequence has tags 2–9 and flags 0,1,1,1,0,0,0,0. Read little-endian float32 fuel at tag 5 offset 0 and dirt at tag 6 offset 8, subject to the engine length and range checks. Stored values are fractions in [0,1]. Present them as percentages and leave unedited bytes alone. All 20 fuel and 11 dirt readings in six saves have individual inputs. No field is created when a tag is absent. A conflicting typed value and its matching shortcut must be rejected.
 
 The engine reports tracker eligibility independently of component editing. An impounded Tempesta and a Thrax with a mismatched tracker attachment remained protected. A military tracker on a Lazer could be removed independently. The six fixtures contained no eligible safehouse parking example. Test one with an occupied safehouse parking space, verify the vehicle and its tracker in-game after reload, and compare the other tracker records.
+
+## Safehouses and parking
+
+Keep safehouses under Garage. Their parking capacity matters when choosing where to store a vehicle. Report usable spaces, occupied spaces and property access independently. A parking record alone does not establish that a bed, wardrobe or other facilities work.
+
+For Jason's Key Lento house, the player reports an intact safehouse during the prologue and Chapter 1. After the fire at the end of Chapter 1, the building remains burned and normal safehouse use ends for Chapters 2–5. This is expected story progression. Do not repair it automatically.
+
+| Field in OpportunityDataStorage (e576e2f2) | Genesis | 999% v1.0.3 |
+|---|---|---|
+| Place safeh_st000_jasonkeysapt | 4fdf20e8 | 4fdf20e8 |
+| flags (67d26872) | 1 | 0 |
+| owner (8c060170) | 1 | 1 |
+
+The two snapshots establish a changed flags value with the same owner. They do not prove a universal unlock bit, a visual repair or the exact transition trigger. Check property records, estate flags, parking containers and discovery separately. [Upstream investigation](https://github.com/NotHGM/save-garage/blob/d0eb3fda972e5bd9cd8600da6db3a061d503a198/engine/safehouse.py#L10-L41).
+
+Treat reactivating previous homes, opening future garages and enabling the two player-reported non-vanilla mega garages as explicit overrides. Exclude these from normal completion actions. Verify each property's ID, prerequisites and usable parking independently before assigning a chapter rule. Do not infer the same lock sequence for every house.
+
+For vehicle modifications, check whether a customization word also has an inventory child. The reported engine level 4 pair is e76c57be and 05f7b77f. Both IDs are known. Check them on the same vehicle before treating the relationship as established. Generated axle and tyre choices require per-model testing.
+
+## Non-vanilla garages
+
+Big Pine (3bb3ec12) and Salton (242f09fb) are working locations reported by the player outside normal progression. Non-vanilla describes access through modification. The layout source alone does not determine whether a garage works. Do not extend the classification to Ocean Beach or unnamed properties based on the same layout tag.
+
+The current inventory reader exposes one planned indoor position per location on Genesis. That measures addressable records in this reader, not the size of the building. A normal completion action must not change property ownership. Keep intentional garage unlocks available and review their scope before applying.
