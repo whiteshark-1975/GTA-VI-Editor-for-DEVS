@@ -5661,6 +5661,7 @@ function renderStoryRecords(parent,rows){
     ["All",()=>true],
     ["Editable results",r=>r.values.some(v=>v.path&&!v.readOnly)],
     ["Incomplete",r=>r.values.some(v=>v.label==="Actual in save" && v.value==="No")],
+    ["From stats",r=>r.storyEvidence==="Stats-backed"],
     ["Multiple tasks",r=>r.storyRecords?.length>1],
     ["Without results",r=>!r.values.some(v=>v.path&&!v.readOnly)]
   ];
@@ -5694,8 +5695,9 @@ function renderStoryRecords(parent,rows){
     const times=field.values.filter(v=>v.unit==="ms");
     const saved=field.values.find(v=>v.label==="Actual in save")?.value;
     const count=records.filter(r=>r.recorded).length;
-    const panel=add(host,records.length?"details":"div","story-item");
-    const heading=add(panel,records.length?"summary":"div","story-heading");
+    const expandable=records.length || field.storyParts?.length;
+    const panel=add(host,expandable?"details":"div","story-item");
+    const heading=add(panel,expandable?"summary":"div","story-heading");
     const identity=add(heading,"span","story-identity");
     if(field.photo)photoTile(identity,field);
     const title=add(identity,"span","story-title");
@@ -5707,8 +5709,10 @@ function renderStoryRecords(parent,rows){
     if(medals.length)summary.push(medals.length===1?"Medal code "+medals[0].value:medals.length+" medal codes");
     if(flags.length)summary.push(flags.reduce((n,v)=>n+Number(v.value).toString(2).replaceAll("0","").length,0)+" flags set");
     if(summary.length)add(title,"small","story-brief",summary.join(" · "));
-    add(heading,"span",saved==="Yes"?"good":"muted",saved==="Yes"?"Completed":saved==="No"?"Incomplete":saved);
-    add(heading,"span","story-count",count?count+(count===1?" record":" records"):records.length?(saved==="No completion record"?"Results only":"No completion record"):"No task details");
+    const inferred=field.storyEvidence==="Stats-backed";
+    const source=({"Record-backed":"Completion recorded","Stats-backed":"From saved medal","Partial evidence":"Some parts recorded","Unverified evidence":"Conflicting records"})[field.storyEvidence] || field.storyEvidence;
+    add(heading,"span",saved==="Yes"&&!inferred?"good":"muted",inferred?"Likely complete":saved==="Yes"?"Completed":saved==="No"?"Incomplete":saved);
+    add(heading,"span","story-count",source || (count?count+(count===1?" record":" records"):records.length?(saved==="No completion record"?"Results only":"No completion record"):"No task details"));
     add(heading,"span","story-time",times.length===1?formattedStat("ms",times[0].value):
       times.length?times.length+" saved times":"No saved time");
     const edits=field.values.filter(v=>v.path&&!v.readOnly);
@@ -5740,6 +5744,13 @@ function renderStoryRecords(parent,rows){
       panel.addEventListener("input",sync);
       panel.addEventListener("change",sync);
       sync();
+    }
+    if(field.storyParts?.length){
+      const evidence=add(panel,"p","muted story-evidence");
+      evidence.textContent=field.storyParts.map((part,index)=>{
+        const label=part.records.length>1?part.records.length+" completion records":part.evidence;
+        return field.storyParts.length>1?"Part "+(index+1)+" · "+label:label;
+      }).join(" / ");
     }
     records.forEach((rec,index)=>{
       const line=add(panel,"div","story-result");

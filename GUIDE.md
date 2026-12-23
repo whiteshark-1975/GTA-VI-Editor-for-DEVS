@@ -310,6 +310,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Mission alternatives share a title. **From stats** shows missions inferred from a positive medal where a completion record is missing. **Likely complete** is an inference, especially on edited saves. Expand a title to see the individual results. Changing a medal does not trigger a mission or change your chapter.
+
 Choose **Story Recap → Story state & events → Heist preparation** to see both heists, Hidden Charges tower progress and Monty’s intel. Use the chapter picker to jump to a title in the current filter. Compare opens the changed time, medal code or first changed challenge bit.
 
 Open **Story Recap → Story state & events** to check the saved chapter tags, last title, story completion records and script activity. Expand an available event, read what it changes and stage it for Apply. The 1010 x Grotti Collab action marks Lucia’s existing post as read. It does not award the car or garage. No Paws Clause and Raul’s call are experimental and require explicit opt-in. Bad Driver shows status only.

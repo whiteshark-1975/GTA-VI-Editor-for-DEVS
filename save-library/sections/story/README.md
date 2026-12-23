@@ -81,3 +81,39 @@ A chapter tag, highest completed chapter tag and recorded mission result are dis
 Choose **Story Recap → Story state & events → Heist preparation** to see both heists, Hidden Charges tower progress and Monty’s intel. Use the chapter picker to jump to a title in the current filter. Compare opens the changed time, medal code or first changed challenge bit.
 
 A replay time, medal code and challenge mask can exist without a completion entry. Slam Dunk in the Moses baseline and Lawyer Up in Company Cars now appear in their verified chapters 2 and 4. Unknown chapters stay Unassigned. Three fixtures exposed all 429 controls exactly once. Heist evidence comes from one ScriptHeist section. Recorded requirements do not prove that a particular mission can launch. No change to heist flags or story progression is made by viewing this panel.
+
+## Mission branches and evidence
+
+[Save Garage mission grouping by NotHGM](https://github.com/NotHGM/save-garage/blob/d0eb3fda972e5bd9cd8600da6db3a061d503a198/engine/missions.py#L91-L204) covers 115 distinct completion IDs including all 99 in our Preview 11 chapter index. The difference is 16 records, not 16 new missions. Seven occur in the 999% reference. See the table below. Presence confirms the record, while grouping follows the external catalogue.
+
+Read ScriptGameCompletion per mission part. Any listed alternative can satisfy a part. Require all parts for a whole title. Keep all observed IDs and show positive highestmedal evidence separately at qualifier zero for the part's stats owner. Do not infer player decisions from an edited reference or generate every mutually exclusive branch.
+
+| Reference | All parts evidenced by records | Additional titles relying on stats | Total under this catalogue |
+|---|---:|---:|---:|
+| Genesis | 2 | 0 | 2/101 |
+| 999% v1.0.3 | 98 | 3 | 101/101 |
+
+Ambulance Chaser, Play Nurse and Daily Driver use the stats fallback in 999%. Ocean Beach has only the autolaunch record there. Both prologue IDs occur in Genesis. These counts do not measure vanilla completion percentage. [Garage dependencies](../garage/README.md#safehouses-and-parking) require separate checks before any chapter change.
+
+| ID outside chapter index | Proposed title | 999% v1.0.3 |
+|---|---|---|
+| `030b538d` | Play Nurse | Absent |
+| `03cdad54` | Thrillbillies | Present |
+| `11609837` | Spin on This | Present |
+| `2625203a` | Ocean Beach | Absent |
+| `32367abd` | Ocean Beach | Present |
+| `4f235ee9` | Tyrone | Present |
+| `69804b7d` | Delivery Day | Present |
+| `7e930962` | Coming Home | Absent |
+| `8d56c37d` | Crosstown Traffic | Absent |
+| `94e786df` | Twist Wrist, Smash, Grab | Present |
+| `9d45afc5` | Overnight Charges | Absent |
+| `ab5b5242` | Gear Up | Present |
+| `d87e30f8` | Behind on Payments | Absent |
+| `de5b4ebf` | Dubious Provenance | Absent |
+| `e0f59574` | Checking Out | Absent |
+| `ea21629b` | Play Nurse | Absent |
+
+## Chapter presentation
+
+The 101-title catalogue preserves distinct editable result owners. Keep the 99-ID chapter order as a historical placement index, then resolve aliases through the catalogue. Respect existing side mission placements when they differ from reference chapter numbers. Treat a positive medal without a matching completion record as inferred progress. A zero result is not a pass. Editing replay stats can change the inference but does not advance the story.

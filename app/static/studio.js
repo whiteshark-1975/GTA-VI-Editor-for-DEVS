@@ -3129,18 +3129,18 @@ function storyResults(parent){
         if(!box.isConnected||revision!==state.revision)return;
         if(page.total>page.fields.length)throw Error();
         for(const r of page.fields){
-          if(r.description!=="Story mission")continue;
-          (r.storyRecords||[]).forEach((rec,i)=>{
-            if(!rec.recorded||!["story","story and optional"].includes(rec.kind))return;
-            const time=r.values.find(v=>v.label===rec.timeLabel&&v.unit==="ms");
+          (r.storyParts||[]).forEach((part,i)=>{
+            if(!part.records.length)return;
+            const rec=r.storyRecords?.[part.replay]||{};
+            const time=r.values.find(v=>rec.timePath&&v.path===rec.timePath&&v.unit==="ms");
             const valid=time&&/^\d+$/.test(String(time.value));
-            const title=r.label+(r.storyRecords.length>1?" · Record "+(i+1):"");
+            const title=r.label+(r.storyParts.length>1?" · Part "+(i+1):"");
             const result=valid?formattedStat("ms",time.value):time?"Unknown time":"No saved time";
-            items.push({title,chapter,rec,result,time});
+            items.push({title,mission:r.label,chapter,rec,result,time});
           });
         }
       }
-      note.textContent="Completed story records by chapter. A title can cover several tasks. Story medal grades are unverified.";
+      note.textContent="Story parts with saved completion records. Story medal grades are unverified.";
       const controls=row(box);
       const chapter=select(controls,"Story chapter",[["","All chapters"],...chapters.map(t=>[t.id,t.title])],draw);
       const term=search(controls,"Find a story mission",draw);
@@ -3151,8 +3151,8 @@ function storyResults(parent){
         list.replaceChildren();
         const query=term.value.trim().toLowerCase();
         const matches=items.filter(x=>(!chapter.value||chapter.value===x.chapter.id)&&x.title.toLowerCase().includes(query));
-        const titles=new Set(matches.map(x=>x.title.replace(/ · Record \d+$/,"")));
-        count.textContent=matches.length+" of "+items.length+" completed records · "+titles.size+(titles.size===1?" title":" titles")+" · "+matches.filter(x=>x.time).length+" with time fields";
+        const titles=new Set(matches.map(x=>x.mission));
+        count.textContent=matches.length+" of "+items.length+" completed parts · "+titles.size+(titles.size===1?" title":" titles")+" · "+matches.filter(x=>x.time).length+" with time fields";
         for(const item of matches){
           const d=node(list,"details");
           const title=node(d,"summary");

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Story Recap groups alternative mission records, preserves individual results and separates recorded completions from positive medals.
+
 - Garage separates Big Pine and Salton from standard unlocks. Review parking occupancy and the Key Lento estate flag separately from ownership.
 
 

@@ -109,7 +109,17 @@ def verified_standout_key(preset, label):
     return (ident in STANDOUTS and internal.startswith("vehiclepreset_")
             and vehicles.key_of(internal) == int(ident,16) and bool(standout_source(preset,label)))
 STORY_ORDER = json.loads(Path(__file__).with_name("story-order.json").read_text(encoding="utf8"))
+# The Save Library's mission research records these branches and stats owners.
+# Keep the original chapter index as the source for existing chapter placements.
+STORY_CATALOGUE = STORY_ORDER.pop("catalogue")
 STORY_CHAPTER = {int(key, 16): page for page, keys in STORY_ORDER.items() for key in keys}
+STORY_PARTS = {
+    item["id"]: [(tuple(int(key, 16) for key in part["records"]), int(part["owner"], 16))
+                 for part in item["parts"]]
+    for item in STORY_CATALOGUE
+}
+STORY_COMPLETION_IDS = {key for parts in STORY_PARTS.values() for aliases, _ in parts for key in aliases}
+STORY_STATS_OWNERS = {owner for parts in STORY_PARTS.values() for _, owner in parts}
 
 DRONE_STATES = {0:"No finish", 1:"Flown", 3:"Par beaten"}
 DRONE_VENUES = ("Hamlet", "Watson Bay", "Capri", "Buckskin Swamp", "Balsero", "Downtown",
@@ -1831,7 +1841,7 @@ def _story_owner(owner, completed, repeated, fields, duplicates):
         if owner in STORY_CHAPTER:
             return owner not in sidemissions.SMD.TASKS and type(kind) is int and kind in (1, 3)
         return type(kind) is int and kind in tasks.TYPES
-    if owner in sidemissions.SMD.TASKS:
+    if owner in sidemissions.SMD.TASKS or owner in STORY_STATS_OWNERS:
         return True
     # Before completion, identify a result-only task by its full unqualified
     # record signature. An isolated medal (for example, at a range) cannot qualify.
@@ -1975,7 +1985,9 @@ def story_rows(editor, data, tab):
 
     titles = tasks._titles()
     side = sidemissions.read(data)["tasks"]
-    side_ids = {int(task["id"], 16) for task in side}
+    side_by_id = {int(task["id"], 16): task for task in side}
+    side_ids = set(side_by_id)
+    story_placement = set(STORY_CHAPTER) | STORY_COMPLETION_IDS | STORY_STATS_OWNERS
     result_only = set()
     if unique_sections:
         medal_base = featurelib.h("highestmedal")
@@ -1986,26 +1998,83 @@ def story_rows(editor, data, tab):
     result = []
     if tab == "unassigned":
         for n, (key, kind) in enumerate(completed.items(), 1):
-            if key in STORY_CHAPTER or key in side_ids:
+            if key in side_ids or key in story_placement and kind in (1, 3) and key not in repeated:
                 continue
             result.append(mission(row(clean(titles.get(key), f"Unnamed completion {n}"),
                               tasks.TYPES.get(kind, "Unknown").title() + " · chapter unknown", True), [key]))
-        for n, owner in enumerate(sorted(result_only - STORY_CHAPTER.keys()), 1):
+        for n, owner in enumerate(sorted(result_only - story_placement), 1):
             result.append(mission(row(clean(titles.get(owner), f"Unnamed task {n}"),
                                       "Saved results · chapter unknown", "No completion record"), [owner]))
         return result
-    story = defaultdict(list)
-    for ident in STORY_ORDER.get(tab, []):
-        key = int(ident, 16)
-        if completed.get(key) in (1, 3) or key in result_only:
-            story[titles[key]].append(key)
-    for title, owners in story.items():
-        count = sum(owner in completed for owner in owners)
-        if count:
-            record = row(title, "Story mission", True, **{"Completion records": count})
+    story = set()
+    chapter_order = {int(key, 16): index for index, key in enumerate(STORY_ORDER.get(tab, []))}
+
+    def placement(item):
+        aliases = {key for part, _ in STORY_PARTS[item["id"]] for key in part}
+        known_side = aliases & side_ids
+        if known_side and not aliases & STORY_CHAPTER.keys():
+            return f"chapter-{side_by_id[min(known_side)]['chapter']}"
+        return item["tab"]
+
+    def rank(item):
+        return min((chapter_order[key] for aliases, _ in STORY_PARTS[item["id"]]
+                    for key in aliases if key in chapter_order), default=len(chapter_order))
+
+    for item in sorted((item for item in STORY_CATALOGUE if placement(item) == tab), key=rank):
+        parts = STORY_PARTS[item["id"]]
+        aliases = {key for branch, _ in parts for key in branch}
+        title = item["title"]
+        details = []
+        owners = []
+        for branch, owner in parts:
+            found = [key for key in branch if key not in repeated and completed.get(key) in (1, 3)]
+            medal = (_story_result_field(fields, stats_duplicates, featurelib.h("highestmedal"), owner)
+                     if unique_sections and _story_owner(owner, completed, repeated, fields, stats_duplicates)
+                     else None)
+            ambiguous = any(key in repeated or key in completed and completed[key] not in (1, 3) for key in branch)
+            evidence = ("Completion record" if found else "Unverified records" if ambiguous
+                        else "Positive saved result" if medal and medal["value"] > 0
+                        else "Saved medal is zero" if medal else "No saved evidence")
+            details.append(dict(evidence=evidence, records=[f"{key:08x}" for key in found]))
+            # Branch records stay in storyParts even when only their shared replay owner has results.
+            for key in dict.fromkeys((owner, *branch)):
+                if (key not in owners and unique_sections
+                        and _story_owner(key, completed, repeated, fields, stats_duplicates)
+                        and any(_story_result_field(fields, stats_duplicates, base, key)
+                                for base in STORY_RESULT_FIELDS)):
+                    owners.append(key)
+        record_count = sum(len(part["records"]) for part in details)
+        done = sum(part["evidence"] in ("Completion record", "Positive saved result") for part in details)
+        optional = next((side_by_id[key] for key in sorted(aliases & side_ids)), None)
+        if not (record_count or done or owners or optional):
+            continue
+        ambiguous = any(part["evidence"] == "Unverified records" for part in details)
+        if done == len(details):
+            actual = True
+        elif done:
+            actual = "Partially recorded"
+        elif ambiguous or not unique_sections:
+            actual = None
+        elif optional:
+            actual = optional["state"].replace("_", " ")
         else:
-            record = row(title, "Saved results", "No completion record")
-        result.append(mission(record, owners))
+            actual = "No completion record"
+        label = f"Story and optional · {optional['kind']}" if optional else (
+            "Story mission" if record_count or done else "Saved results")
+        record = row(title, label, actual, **({"Completion records": record_count} if record_count else {}))
+        record.update(storyParts=details, storyEvidence=(
+            "Record-backed" if done == len(details) and all(part["records"] for part in details) else
+            "Stats-backed" if done == len(details) else "Partial evidence" if done else
+            "Unverified evidence" if ambiguous else "Results only" if owners else "No completion record"))
+        mission(record, owners)
+        for detail, (branch, owner) in zip(details, parts):
+            if not detail["records"]:
+                continue
+            # A completion record can have replay results under a different owner.
+            candidates = (owner, *(key for key in branch if f"{key:08x}" in detail["records"]))
+            detail["replay"] = next((owners.index(key) for key in candidates if key in owners), None)
+        result.append(record)
+        story.add(title)
     if tab == "prologue":
         return result
     chapter = int(tab.split("-")[-1])
@@ -2018,6 +2087,8 @@ def story_rows(editor, data, tab):
         if task["chapter"] != chapter:
             continue
         key = int(task["id"], 16)
+        if key in STORY_COMPLETION_IDS:
+            continue
         title = clean(task["title"] or titles.get(key), f"Unnamed {task['kind']} {n}")
         role = "Story and optional" if completed.get(key) == 3 else "Optional"
         result.append(mission(row(title, f"{role} · {task['kind']}", task["state"].replace("_", " ")), [key]))
