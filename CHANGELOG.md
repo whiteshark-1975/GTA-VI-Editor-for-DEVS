@@ -6,9 +6,11 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Skiller’s second 23 December snapshot (673cae63fb06) brings the lookup to 613,769 IDs. Its 610,613 entries add 4,612 new IDs, cover 20 formerly local-only IDs and fill 853 display names. All 548 alternate names are preserved. The 20 newly covered project IDs include 15 Wyman parts, four appearance kits and one reconstructed category. Treat the 624 collectible placement GUIDs as location labels. They do not prove a pickup, map removal or a magazine read. No card associations or editor writes changed.
+
 - Added 18 verified card locations from Run 24 and the first cleanup booklet. The shared table now pairs 342 of 466 world records. The revisit confirmed Mario Rugama (Deep Red) beside the chair after the first ladder. Vanessa (Gold) remains unpaired because the recorded object was the safe.
 
-- Skiller’s 23 December hashmap adds 1,331 IDs and covers 29 previously local-only IDs. The shared lookup now contains 609,157 IDs, including 548 recorded alternate names. The full library also gained 285 display names on previously imported entries. No editor writes changed.
+- Skiller’s 23 December hashmap adds 1,331 IDs and covers 29 previously local-only IDs. That first snapshot brought the shared lookup to 609,157 IDs, including 548 recorded alternate names. The full library also gained 285 display names on previously imported entries. No editor writes changed.
 
 ## [Developer Preview 10.1](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10.1) · 2026-12-22
 

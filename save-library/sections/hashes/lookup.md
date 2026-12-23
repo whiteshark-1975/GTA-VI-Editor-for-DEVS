@@ -18,3 +18,7 @@ Incoming name, Catalog names and Unverified suggestions preserve separate source
 ## 23 December 2026 import
 
 Skiller’s 23 December hashmap adds 1,331 IDs and covers 29 previously local-only IDs. The shared lookup now contains 609,157 IDs, including 548 recorded alternate names. The full library also gained 285 display names on previously imported entries. No editor writes changed. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.
+
+## 23 December 2026 · second import
+
+Skiller’s second 23 December snapshot (673cae63fb06) brings the lookup to 613,769 IDs. Its 610,613 entries add 4,612 new IDs, cover 20 formerly local-only IDs and fill 853 display names. All 548 alternate names are preserved. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.
