@@ -41,6 +41,20 @@ def key_lento_estate(save):
     return {0: "Off", 1: "On"}.get(flag, "Unknown") if type(flag) is int else "Unknown"
 
 
+def property_warning(prop, reference):
+    if not prop["inGame"]:
+        return "Adds the saved garage record. The game may show no garage or parking access here."
+    if prop["kind"] == "safehouse":
+        return "Adds saved parking records. The story still controls safehouse access and appearance."
+    if prop["kind"] == "edition":
+        return "Adds the saved garage record. In-game access may require the matching edition."
+    if reference or prop["kind"] == "unavailable":
+        return "Adds the saved garage record. In-game access and parking are unverified."
+    if not prop["sold"]:
+        return "Adds the saved garage record outside its normal story or quest unlock."
+    return None
+
+
 def restorations():
     result = {}
     for model, (_, name) in category_views.WYMAN_REWARDS.items():
@@ -115,14 +129,16 @@ def snapshot(data):
         pid = p["id"]
         label = GARAGE_NAMES.get(pid) or AREAS.get(pid) or readable(p["label"], f"Unnamed location {index}")
         non_vanilla = pid in NON_VANILLA_GARAGES
+        reference = p["layout"] == "mega" and not non_vanilla
+        warning = property_warning(p, reference)
         place = dict(propertyId=pid, label=label, area=pid in AREAS, kind=p["kind"], owned=p["owned"],
-                     nonVanilla=non_vanilla, reference=p["layout"] == "mega" and not non_vanilla, spaces=[])
+                     nonVanilla=non_vanilla, reference=reference, unlockWarning=warning, spaces=[])
         if pid == KEY_LENTO_PROPERTY:
             place["estate"] = key_lento_estate(save)
-        if not p.get("inGame",True):
-            place["label"] += " · Unavailable in game"
-        elif not p["owned"] and p["sold"] and p["kind"] == "garage" and not place["reference"]:
-            place["unlock"] = control("give/"+pid, "Unlock", False)
+        if not p["owned"] and p["kind"] in ("garage", "safehouse", "edition", "unavailable"):
+            place["unlock"] = control("give/"+pid, "Add parking record" if warning else "Unlock", False,
+                                      warning=warning, propertyLabel=label)
+        if place.get("unlock") and not warning:
             for loc in garage._garages(view, [int(pid, 16)]):
                 if loc["row"] is None and not loc["ambient"]:
                     for i in range(loc["capacity"]):
@@ -494,6 +510,9 @@ def update(editor, section, path, value, expected, error):
     checked = garage.read(built)
     if checked.get("problem"):
         raise error("write_failed", "Garage verification failed")
+    requested = {key.split("/")[1] for key, enabled in value.items() if key.startswith("give/") and enabled}
+    if requested - {prop["id"] for prop in checked["properties"] if prop["owned"]}:
+        raise error("write_failed", "The requested parking record did not verify. Garage unchanged.")
     garage_records.verify(data, built, value, error)
     if dubsta is not None:
         try:

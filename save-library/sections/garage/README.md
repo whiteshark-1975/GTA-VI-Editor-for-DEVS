@@ -204,3 +204,7 @@ The current inventory reader exposes one planned indoor position per location on
 ## Engine level 4 evidence
 
 In 999% v1.0.3 one linked Thrax (3e3d1f59) carries inventory child e76c57be under slot e1beda02 (slotid_vmod_thrax_base_engine) and word 05f7b77f once each. The other 26 linked vehicles have neither. The same Thrax pattern appears in related reference files, so do not count those as independent vehicles. Report the observed pair on this model. A single record does not establish a general engine replacement rule.
+
+## Individual parking records
+
+A locked location can accept a parking record independently of story access. The editor offers those actions individually with confirmation and omits them from bulk unlocks. On a 999% v1.0.3 copy, Big Pine, Ocean Beach and Jason's parking records survived Apply and export together. The Key Lento estate flag stayed off and Undo restored the original bytes. Ocean Beach has no verified in-game parking access. Do not count this as restoring a building or unlocking story facilities.

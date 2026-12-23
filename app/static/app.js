@@ -12075,8 +12075,9 @@ function planGarageMaintenance(page, cars, action, pending) {
 function planGarageUnlocks(page, pending, scope="standard") {
   return page.locations.map(place => {
     const name=place.label;
-    if (place.reference) return {name, reason:"Unverified layout"};
     if (place.owned) return {name, reason:"Already unlocked"};
+    if (place.reference) return {name, reason:"Unverified layout · Review individually"};
+    if (place.unlockWarning) return {name, reason:"Review individually"};
     const path=place.unlock;
     const spec=page.controls[path];
     if (!path || spec?.value !== false) return {name, reason:"No supported unlock in this save"};
@@ -12157,10 +12158,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   reset.onclick=()=>discardScope("garage","garage");
   const free = spaces.filter(s=>s.free).length;
   const usable=spaces.filter(s=>s.add).length;
-  add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor spaces occupied or reserved · ${usable} available to add${free>usable?" · "+(free-usable)+" empty but unsupported":""}. Outdoor parking is listed separately. Garage edits are experimental.`);
+  add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor parking records occupied or reserved · ${usable} available to add${free>usable?" · "+(free-usable)+" empty but unsupported":""}. Outdoor parking is listed separately.`);
   function field(parent,path,standard=false) {
     const spec = page.controls[path];
     const item = {mode:"garage",section:"d3f59a5e",path,expected:page.expected,label:spec.label,value:spec.value};
+    if(spec.propertyLabel)item.sectionName=spec.propertyLabel;
     const [vehicleId,kind,part]=path.split("/");
     const vehicle=page.cars.find(c=>c.guid===vehicleId);
     const component=kind==="word"&&vehicle?.componentChoices?.find(ref=>ref.path===path);
@@ -12231,6 +12233,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     } else if (tick) {
       input.type="checkbox";
       input.checked=current;
+      if(spec.propertyLabel)input.setAttribute("aria-label",spec.label+" · "+spec.propertyLabel);
     } else {
       input.type="text";
       input.maxLength=path.includes("/bytes/") ? spec.value.length : path.endsWith("/append") ? 1152 : path.includes("/column/") ? 21 : 8;
@@ -12313,6 +12316,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     label.classList.toggle("changed",state.pending.has(key));
     input.oninput=()=>{
       const value=tick ? input.checked : input.value;
+      if(spec.warning && value===true && !state.pending.has(key) &&
+         !confirm(spec.propertyLabel+"\n\n"+spec.warning+"\n\nStage this individual change?")){
+        input.checked=false;
+        return;
+      }
       if(snoop && value===page.dubsta.value){
         const other=[...destinations.keys()].find(p=>p!==path && pendingGarage(p)?.value===value);
         if(other){
@@ -12337,6 +12345,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
           (conditionHelp&&!error&&Number(value)===Number(spec.value))) state.pending.delete(key);
       else {
         const change={item,input,value,error};
+        if(spec.warning)change.description=spec.warning;
         if(priceHelp&&!error)change.description="$"+spec.value+" → $"+value+" · Repair price only";
         if(conditionHelp&&!error)change.description=spec.value+"% → "+value+"%";
         if(spec.liveryReference&&!value)change.description="Remove component · "+spec.liveryReference.label;
@@ -13286,20 +13295,24 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       const here=page.cars.filter(c=>p.spaces.some(s=>s.id===c.spot));
       if (!matches(p.label,p.kind) && !here.some(c=>carMatches(c,p.label))) continue;
       const box=add(body,"section","garage-location");
-      const head=add(box,"div","garage-place");
-      add(head,"strong","",p.label);
+      const head=add(box,"div","garage-place garage-property-head");
+      const identity=add(head,"div","garage-property-identity");
+      add(identity,"strong","",p.label);
+      const facts=add(identity,"div","garage-property-facts");
       const kind=({garage:"Garage",safehouse:"Safehouse",edition:"Edition",unavailable:"Special"})[p.kind];
-      add(head,"span","muted",[p.area && "Area label",kind].filter(Boolean).join(" · "));
-      if (p.nonVanilla) add(head,"span","garage-property-tag","Non-vanilla");
-      add(head,"span",p.owned?"garage-actual":"",p.reference ? "Reference layout · Unverified" : p.owned ? "Unlocked" : "Locked");
+      add(facts,"span","muted",[p.area && "Area label",kind].filter(Boolean).join(" · "));
+      if (p.nonVanilla) add(facts,"span","garage-property-tag","Non-vanilla");
+      add(facts,"span",p.owned?"garage-actual":"",p.owned ? (p.unlockWarning?"Parking record present":"Unlocked") : "Locked");
+      if (p.reference) add(facts,"span","muted","Reference layout");
       for (const [outdoor,label] of [[false,"Indoor"],[true,"Outdoor"]]){
         const spaces=p.spaces.filter(s=>s.outdoor===outdoor);
         const occupied=spaces.filter(s=>here.some(c=>c.spot===s.id)).length;
         const free=spaces.filter(s=>s.free && !here.some(c=>c.spot===s.id)).length;
-        if (spaces.length) add(head,"span","",label+" parking records · "+occupied+" occupied · "+free+" empty");
+        if (spaces.length) add(facts,"span","",label+" parking records · "+occupied+" occupied · "+free+" empty");
       }
-      if (p.estate) add(head,"span","muted","Estate flag · "+p.estate);
+      if (p.estate) add(facts,"span","muted","Estate flag · "+p.estate);
       if (p.unlock) field(head,p.unlock);
+      if (p.unlockWarning) add(identity,"small","muted",p.unlockWarning);
       if (p.owned && !p.spaces.length) add(box,"p","muted","No verified spaces");
       for (const s of p.spaces) {
         const cars=here.filter(c=>c.spot===s.id);
