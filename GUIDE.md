@@ -1,4 +1,4 @@
-# GTA VI Editor for DEVS · Preview 10.1 manual
+# GTA VI Editor for DEVS · Preview 11 manual
 
 [Start here](README.md) · [Download for Windows](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) · [Field reference](FIELDS.md) · [Example save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save)
 
@@ -199,6 +199,16 @@ Choose a team or category and open its bulk review. Use the current filters, the
 Card history, inventory and world pickup evidence are separate. A missing pickup record does not prove a card is still on the map. Scan review skips unverified pairings and records without a usable save time.
 
 ### Cards
+
+**One card** — Choose the edition under Collections → Collectible Cards. Mark **Found** or choose Jason or Lucia. Apply checks the pickup for that edition only. Clearing Found does not restore a world object. Use Undo to reverse the whole edit.
+
+**Several or all** — Open **Bulk card progress**. Choose **Pick records** for a hand-picked list, **Current group and filters** for the visible selection or **Entire tab** for all 480. Select **Give unheld cards to Jason** or **Give unheld cards to Lucia** to grant inventory. Existing holders, stacks and sold history are preserved. **Mark cards found** only records progress and pickups.
+
+**Repair an older save** — Choose **Record pickups for found cards**. This checks missing pickups without granting inventory or discovering new cards. Review changes and skips, select **Add to changes**, then use **Apply changes**. Review any linked rewards before confirming.
+
+Of 480 editions, 467 use linked world records and 13 use pickup counts. A positive count is preserved. These are save records, not a guarantee of in-game disappearance. The [Hotfix booklet](https://borderlands.be/card-booklets/index.html?region=hotfix) lists 12 locations still awaiting console confirmation.
+
+[Grant preview](docs/card-grant.png) · [Hand-picked editions](docs/card-selection.png) · [Repair preview](docs/card-repair.png)
 
 Open a team and expand its cards. **Found** records discovery. **Inbox J** and **Inbox L** move the card into Jason’s or Lucia’s inventory. **Sold** retains discovery and removes the held card without paying cash. Clearing Found removes the card and its collection history. Check the character and set total after Apply.
 

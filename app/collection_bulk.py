@@ -1,4 +1,4 @@
-"""Add verified collection records together without moving world pickup evidence."""
+"""Apply bulk collection state and inventory edits before linking card pickups."""
 from collections import Counter, defaultdict
 import json
 import re

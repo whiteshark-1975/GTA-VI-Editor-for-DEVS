@@ -588,7 +588,7 @@ def set_unlock(data, key, enabled, variant=False, reward=None, vinyl=False, acti
     return built
 
 
-def update(editor, section, path, value, expected, mode, error):
+def update(editor, section, path, value, expected, mode, error, *, card_pickups=None):
     data = editor.working_path.read_bytes()
     if not re.fullmatch(f"/{mode}/[0-9a-f]{{8}}", path):
         raise error("bad_value", "Invalid progress record")
@@ -640,8 +640,14 @@ def update(editor, section, path, value, expected, mode, error):
         if reward_state(fl.Save(built), mode) != value:
             raise error("write_failed", "Reward verification failed")
     elif mode == "card" and section == "e4fcc5fa":
-        built, old, value = change_card(data, int(ident, 16), value, expected, error)
-        label = coll.CARD_LABEL[int(ident, 16)]
+        key = int(ident, 16)
+        built, old, value = change_card(data, key, value, expected, error)
+        label = coll.CARD_LABEL[key]
+        if value["found"]:
+            if card_pickups is None:
+                built, _ = apply_card_pickups(built, {key}, error)
+            else:
+                card_pickups.add(key)
     elif mode == COLLECTION_TIME_MODE:
         planned = plan_collection_times(fl.Save(data), [dict(mode=mode, section=section, path=path, value=value,
                                                             expected=expected)], error)
@@ -691,7 +697,21 @@ def update(editor, section, path, value, expected, mode, error):
             raise error("write_failed", "Progress verification failed")
     else:
         raise error("bad_value", "Invalid progress edit")
-    if old == value:
+    if old == value and (mode != "card" or built == data):
         return {"changed": False, "value": value}
     editor._commit(built, section, path, label, old, value)
     return {"changed": True, "value": value, "history": editor._history[-1]}
+
+
+def apply_card_pickups(data, keys, error):
+    import card_hotfix_core
+
+    tables = coll._tables(fl.Save(data).text(coll.SEC))
+    for key in keys:
+        positions = tables["I"]["pos"].get(key, ())
+        if key not in coll.CARDS or len(positions) != 1 or coll._entry(tables, "I", positions[0])[1] not in (5, 7):
+            raise error("not_editable", "Mark the selected card found before adding its pickup record.")
+    try:
+        return card_hotfix_core.patch(data, card_keys=keys)
+    except card_hotfix_core.PatchError as exc:
+        raise error("not_editable", f"Card pickups could not be verified. {exc}") from exc

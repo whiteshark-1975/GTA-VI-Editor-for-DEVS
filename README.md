@@ -1,10 +1,12 @@
 # GTA VI Editor for DEVS
 
+**New in Preview 11** · [Grant one card, a selection or all 480](GUIDE.md#cards) with linked pickup records. Repair older collections without changing inventory.
+
 [Card pickup hotfix 1.0.0](docs/CARD-HOTFIX.md) · Apply world records to a new decrypted save copy while keeping your card inventory intact.
 
-**Whiteshark Gaming · Windows x64 · Developer Preview 10.1**
+**Whiteshark Gaming · Windows x64 · Developer Preview 11**
 
-[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Download Preview 10.1](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10.1)
+[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Download Preview 11](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-11)
 
 [Astra XO implementation notes for Jazz](docs/ASTRA-XO.md) - source links, build order and test cases.
 
@@ -12,7 +14,7 @@ Read a decrypted GTA VI story save, explore its progress on the offline map and 
 
 The [developer lookup](save-library/sections/hashes/lookup.md) now covers 621,997 IDs in the working source. Use it to identify labels such as Off-Road Mod Shop. A label alone does not establish a writable field.
 
-## Try Preview 10.1 locally
+## Try Preview 11 locally
 
 [Reuse your selections](docs/preset-import.png) across saves with **999% Me**. Check eligible choices, skipped items and linked rewards before applying.
 
@@ -39,7 +41,7 @@ Extract the whole ZIP before starting **Whiteshark GTA VI Editor.exe**.
 
 ## Explore the editor
 
-[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10.1) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
+[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-11) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
 
 | Section | What to look for |
 |---|---|

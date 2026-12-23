@@ -2844,7 +2844,7 @@ function renderFields() {
   if(grouped[0]?.editGroup==="Cocaine Flamingos")notices.collections="Destroying the 50th collectible offers the Inflatable Flamingo spawn cheat on Apply. Garage and vehicle discovery stay unchanged.";
   if(grouped[0]?.editGroup==="Luxury Watches")notices.collections="Found records the pickup using save time. Review linked wardrobe items and 10 or 20 watch rewards on Apply. Clearing a pickup leaves owned items intact.";
   if (grouped.some(r => r.values.some(v => v.mode === "card"))) {
-    notices[state.selectedDomain] = "Inbox J and L move cards to Jason and Lucia. Sold keeps Found and removes the card without paying cash. Clearing Found removes the inventory item and collection history. World pickup records stay unchanged. Respawns are unverified.";
+    notices[state.selectedDomain] = "Inbox J and L move cards to Jason and Lucia. Found cards get their mapped pickup record or pickup count when applied. Sold removes the card without paying cash. Clearing Found removes the inventory item and collection history. Respawns are unverified.";
     if(grouped.some(r=>r.values.some(v=>v.mode==="card"&&v.linkedLoot)))notices[state.selectedDomain]+=" Finding all 24 Flamingos cards offers the Bubblegum filter on Apply.";
   }
   if (grouped.some(r=>r.values.some(v=>v.mode==="place_discovery"))) {
@@ -6784,15 +6784,15 @@ function cardFilters(list,body,fields){
   toolbar.setAttribute("aria-label","Saved card status");
   const saved=f=>{
     const flags=Object.fromEntries(f.values.filter(v=>v.role).map(v=>[v.role,v.value]));
-    return {...flags,world:f.worldRecord};
+    return {...flags,pickup:f.pickupRecorded};
   };
   const cards=fields.map((f,i)=>({...saved(f),row:body.children[i]}));
   const choices=[
     ["All",()=>true],["Missing",v=>v.found===false],["Sold",v=>v.sold===true],
     ["Jason",v=>v.jason===true],["Lucia",v=>v.lucia===true],
     ["Found without holder",v=>v.found===true && v.sold===false && v.jason===false && v.lucia===false],
-    ["Pickup recorded",v=>v.world==="Pickup recorded"],
-    ["No pickup record",v=>v.world==="No pickup record"],
+    ["Pickup recorded",v=>v.pickup===true],
+    ["No pickup record",v=>v.pickup===false],
     ["Unknown",v=>["found","sold","jason","lucia"].some(k=>typeof v[k]!=="boolean")]
   ];
   const [active, matches]=choices.find(([label,test])=>label===state.cardStatusFilter&&cards.some(test))||choices[0];
@@ -6894,6 +6894,15 @@ function planCollectionBulk(entries, operation, pending) {
       const cardBefore=Object.fromEntries(fields.map(v=>[v.role,v.value]));
       const item=fields.find(v=>v.role==="found");
       if(item?.path&&pending.has(pendingKey(item)))return {...result,reason:"Already has a pending edit"};
+      const pickup={mode:"studio",section:"e4fcc5fa",path:"/card-pickup/"+row.cardKey,expected:state.revision};
+      if(pending.has(pendingKey(pickup)))return {...result,reason:"Pickup already has a pending edit"};
+      const repair=cardBefore.found===true && (
+        operation==="pickup"||operation==="found"||cardBefore.sold||cardBefore.jason||cardBefore.lucia||
+        fields.some(v=>v.stack)
+      );
+      if(repair&&row.pickupRecorded===false)return stage(pickup,true,"Record pickup · Inventory kept");
+      if(operation==="pickup")return {...result,reason:cardBefore.found!==true?"Card not found":
+        row.pickupRecorded?"Pickup already recorded":"Pickup status unavailable"};
       if(cardBefore.sold===true)return {...result,reason:"Sold card · History kept"};
       if(fields.some(v=>v.stack))return {...result,reason:"Stack or split ownership · Inventory kept"};
       if(cardBefore.jason===true||cardBefore.lucia===true)return {...result,reason:"Already held · Inventory kept"};
@@ -7064,7 +7073,7 @@ function renderCollectionBulk(list,currentRows){
     const dialog=add(document.body,"dialog","","collection-bulk-dialog");
     dialog.setAttribute("aria-label",title);
     add(dialog,"h2",title);
-    add(dialog,"p",cards?"Found, Sold and inventory stay separate from the world pickup record. Existing holders and card stacks are kept.":
+    add(dialog,"p",cards?"Marking or giving cards also records their pickups. Existing holders and card stacks are kept.":
       scans?"Add paired scans after story completion using the save time.":tab==="messages-in-bottles"?
         "Set the message flags. The stored count can be edited separately.":"Add missing progress and review any linked rewards before applying.","muted");
     const controls=add(dialog,"div","","collection-bulk-controls");
@@ -7073,7 +7082,8 @@ function renderCollectionBulk(list,currentRows){
       for(const [key,text] of options)add(el,"option",text).value=key;
       return el;
     }
-    const actions=cards?[["found","Mark cards found"],["jason","Give unheld cards to Jason"],["lucia","Give unheld cards to Lucia"]]:
+    const actions=cards?[["found","Mark cards found"],["jason","Give unheld cards to Jason"],["lucia","Give unheld cards to Lucia"],
+      ["pickup","Record pickups for found cards"]]:
       scans?[["found","Record verified scans"]]:exploration?[["found","Mark collection records found"],["meditation","Mark meditation spots complete"],
         ["map","Discover map locations"]]:[["found","Mark records found"]];
     const operation=select("Action",actions);
@@ -8421,11 +8431,14 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       }
     }
     if(field.collectionTime)collectionClock(label,field);
-    if (field.worldRecord) {
+    if (field.cardKey) {
       const evidence=document.createElement("small");
       evidence.className="muted";
-      evidence.textContent="World · "+field.worldRecord;
-      evidence.title="The save tracks physical pickups separately from the collection and inventory.";
+      evidence.textContent=field.countPickup ?
+        (field.pickupRecorded===true?"Pickup count set":field.pickupRecorded===false?"Pickup count not set":"Pickup count unverified") :
+        (field.pickupRecorded===true?"World pickup recorded":field.pickupRecorded===false?"No world pickup record":"World pickup unverified");
+      evidence.title=field.countPickup?"Count-based pickup tracking. Some locations still await in-game confirmation.":
+        "The save tracks physical pickups separately from the collection and inventory.";
       label.append(evidence);
     }
     if (field.lockedRace) {
@@ -10196,6 +10209,7 @@ function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
   if(item.mode==="studio"&&item.path==="card-world-transfer")return {title:item.label,change:c.description};
+  if(item.mode==="studio"&&item.path.startsWith("/card-pickup/"))return {title:item.recordName,change:c.description};
   if(item.countyCapacity && !c.error && BigInt(value)>BigInt(item.countyCapacity))
     return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+" · Above "+item.countyCapacity+" locations. Saves as entered."};
   if(item.mode==="last_mission")return {title:"Last mission",change:item.displayValue+" → "+(item.options.find(o=>String(o.value)===String(value))?.label||"Unknown mission")};

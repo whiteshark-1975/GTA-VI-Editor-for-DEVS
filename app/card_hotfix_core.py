@@ -36,9 +36,14 @@ def require(condition, message):
 
 
 @lru_cache(maxsize=1)
+def _resource():
+    return json.loads((ROOT / "card_hotfix_data" / "cards.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
 def _data():
     try:
-        data = json.loads((ROOT / "card_hotfix_data" / "cards.json").read_text(encoding="utf-8"))
+        data = _resource()
         records = {}
         for guid, guide, clear, expiration, _source_sha in data["world"]:
             require(guid not in records and json.loads(guide)[transfer.GUID] == guid,
@@ -51,6 +56,18 @@ def _data():
         return records, count_only
     except (OSError, KeyError, TypeError, ValueError) as exc:
         raise PatchError("The bundled card records could not be loaded.") from exc
+
+
+@lru_cache(maxsize=1)
+def pickup_ids():
+    records, fallbacks = _data()
+    try:
+        by_card = {int(key, 16): int(guid, 16) for key, guid in _resource()["world_by_card"].items()}
+        require(len(by_card) == len(records) and set(by_card.values()) == records.keys()
+                and by_card.keys().isdisjoint(fallbacks), "The bundled card mappings are inconsistent.")
+        return by_card, fallbacks
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        raise PatchError("The bundled card mappings could not be loaded.") from exc
 
 
 def _read(raw):
@@ -157,40 +174,79 @@ def _counts(text, fallbacks, summary):
     return fl.splice(text, start, end, b",".join(counts)) if summary["counts_raised"] else text
 
 
-def patch(raw: bytes) -> tuple[bytes, dict]:
-    """Return a rebuilt, verified save and a summary. An already patched save is returned verbatim."""
+def pickup_status(save):
+    """Return verified pickup states by collectible ID for the collection view."""
+    records, _ = _data()
+    by_card, fallbacks = pickup_ids()
+    states = {}
+    read_errors = (fl.FeatureError, ValueError, TypeError, KeyError, IndexError)
+    try:
+        links = transfer.links(transfer.persistence(save)[2])
+        states.update({
+            key: guid in links and _compatible_clear(links[guid][1], json.loads(records[guid][1]))
+            for key, guid in by_card.items()
+        })
+    except read_errors:
+        pass
+    try:
+        _, keys, values = _count_table(save.text(COLLECTIBLES))
+        results = {}
+        for key, value in zip(keys, values, strict=True):
+            if key in fallbacks:
+                results[key] = None if key in results else int(value) > 0
+        states.update(results)
+    except read_errors:
+        pass
+    return states
+
+
+def patch(raw: bytes, *, card_keys=None) -> tuple[bytes, dict]:
+    """Apply all audited pickup records, or only records for the supplied collectible IDs."""
     records, fallbacks = _data()
+    if card_keys is not None:
+        by_card, all_fallbacks = pickup_ids()
+        selected = set(card_keys)
+        require(selected <= by_card.keys() | all_fallbacks, "A selected card has no bundled pickup method.")
+        guids = {by_card[key] for key in selected if key in by_card}
+        records = {guid: row for guid, row in records.items() if guid in guids}
+        fallbacks = selected & all_fallbacks
     summary = dict(world_added=0, world_repaired=0, world_present=0, counts_raised=0, counts_present=0)
     try:
         save = _read(raw)
         require(sum(entry[0] == COLLECTIBLES for entry in save.ents) == 1,
                 "The save must have exactly one Collectibles section.")
-        world_text, old_links = _world(save, records, summary)
-        counts_text = _counts(save.text(COLLECTIBLES), fallbacks, summary)
+        if records:
+            world_text, old_links = _world(save, records, summary)
+        if fallbacks:
+            counts_text = _counts(save.text(COLLECTIBLES), fallbacks, summary)
         summary["changed"] = bool(summary["world_added"] or summary["world_repaired"] or summary["counts_raised"])
         if not summary["changed"]:
             for section in save.secs:
                 json.loads(section)
             return raw, summary
 
-        save.set_text(WORLD, world_text)
-        save.set_text(COLLECTIBLES, counts_text)
+        if records:
+            save.set_text(WORLD, world_text)
+        if fallbacks:
+            save.set_text(COLLECTIBLES, counts_text)
         output = save.build()
         checked = _read(output)
         require(checked.secs == save.secs and checked.gaps == save.gaps and checked.tail == save.tail,
                 "The rebuilt save changed data outside the requested edits.")
-        new_links = transfer.links(transfer.persistence(checked)[2])
-        require(all(new_links.get(guid) == link for guid, link in old_links.items() if guid not in records)
-                and all(guid in new_links and _compatible_clear(new_links[guid][1], json.loads(row[1]))
-                        for guid, row in records.items()),
-                "The rebuilt save did not preserve the expected Persistence links.")
-        _, keys, values = _count_table(checked.text(COLLECTIBLES))
-        require(all(int(value) >= 1 for key, value in zip(keys, values, strict=True) if key in fallbacks),
-                "The rebuilt save did not retain the requested found counts.")
+        if records:
+            new_links = transfer.links(transfer.persistence(checked)[2])
+            require(all(new_links.get(guid) == link for guid, link in old_links.items() if guid not in records)
+                    and all(guid in new_links and _compatible_clear(new_links[guid][1], json.loads(row[1]))
+                            for guid, row in records.items()),
+                    "The rebuilt save did not preserve the expected Persistence links.")
+        if fallbacks:
+            _, keys, values = _count_table(checked.text(COLLECTIBLES))
+            require(all(int(value) >= 1 for key, value in zip(keys, values, strict=True) if key in fallbacks),
+                    "The rebuilt save did not retain the requested found counts.")
         return output, summary
     except PatchError:
         raise
     except transfer.TransferError as exc:
         raise PatchError(str(exc)) from exc
-    except (fl.money.SaveError, ValueError, KeyError, TypeError, IndexError, struct.error) as exc:
+    except (fl.FeatureError, fl.money.SaveError, ValueError, KeyError, TypeError, IndexError, struct.error) as exc:
         raise PatchError("The save could not be edited and verified as a decrypted GTA VI story save.") from exc

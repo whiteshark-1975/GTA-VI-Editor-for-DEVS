@@ -473,7 +473,8 @@ class SaveEditor:
         self.original_path = self.work_dir / "original.sarc"
         self.working_path = self.work_dir / "working.sarc"
         shutil.copy2(self.source, self.original_path)
-        shutil.copy2(self.original_path, self.working_path)
+        # A read-only source can still be edited through the disposable working copy.
+        shutil.copyfile(self.original_path, self.working_path)
 
         self.key_names = self._load_json_map(LIBRARY_ROOT / "generated" / "key-names-catalog.json")
         self.section_names = self._load_section_names()
@@ -614,7 +615,14 @@ class SaveEditor:
     def _card_set_rows(self) -> list[dict[str, Any]]:
         import card_world
         import card_inventory
+        import card_hotfix_core
         physical=card_world.paired(self._save)
+        try:
+            _, count_pickups = card_hotfix_core.pickup_ids()
+            pickup_states = card_hotfix_core.pickup_status(self._save)
+        except card_hotfix_core.PatchError:
+            pickup_states = {}
+            count_pickups = ()
         index = self._section_index("e4fcc5fa")
         try:
             tabs = collectibles2._tables(self._save.secs[index])
@@ -654,7 +662,8 @@ class SaveEditor:
                     dict(category_views.attach(category_views.row(collectibles2.CARD_LABEL[key], collectibles2.carddata.TEAM_NAMES[team],
                         {0: "Not found", 5: "Found", 7: "Sold"}.get(flags.get(key))),
                         *progress_fields.card_controls(tabs, pockets, key, flags.get(key),holders), group=collectibles2.carddata.TEAM_NAMES[team]),
-                         cardKey=f"{key:08x}",worldRecord=physical.get(f"{key:08x}"))
+                         cardKey=f"{key:08x}",worldRecord=physical.get(f"{key:08x}"),
+                         pickupRecorded=pickup_states.get(key), countPickup=key in count_pickups)
                     for key in keys],
                 "kind": "Collectibles",
                 "sectionName": "Cards",
@@ -2164,6 +2173,7 @@ class SaveEditor:
         mode: str | None = None,
         *,
         expected_map_best: Any = None,
+        card_pickups: set[int] | None = None,
     ) -> dict[str, Any]:
         if mode == weapon_discovery.MODE:
             try:
@@ -2247,7 +2257,8 @@ class SaveEditor:
         if mode in ("card", "collection", progress_fields.COLLECTION_TIME_MODE, progress_fields.OCIO_MODE, "challenge", "cheat", "variant_new",
                     "vinyl", "drone_fee", "arcade_access", *progress_fields.RACE_REWARDS):
             try:
-                return progress_fields.update(self, hash_value, pointer, value, expected, mode, EditorError)
+                return progress_fields.update(self, hash_value, pointer, value, expected, mode, EditorError,
+                                              card_pickups=card_pickups)
             except featurelib.FeatureError as exc:
                 raise EditorError("not_editable", str(exc)) from exc
         if mode == gang_fields.DISCOVERY_MODE:

@@ -2087,7 +2087,8 @@ function review(entries){
     if(c.item.mode==="wardrobe" && /^(lucia|jason)\/item\//.test(c.item.path))
       button(line,"Go to clothing",()=>locate({area:"wardrobe",tab:c.item.path.split("/")[0],wardrobeGroup:c.origin?.wardrobe}));
     if(c.item.mode==="card" && c.item.recordName){
-      node(line.firstElementChild,"small","World · "+(c.worldRecord||"No verified pickup link")+" · World data stays unchanged.");
+      node(line.firstElementChild,"small",c.value.found?"Adds or checks this edition’s pickup record.":
+        "Clears collection progress. Respawns are unverified.");
       button(line,"Go to card",()=>locate({area:"collections",tab:"collectible-cards",query:c.item.recordName}));
     }
     if(c.item.mode==="variant_owner" && c.item.recordName)

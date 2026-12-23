@@ -1036,6 +1036,7 @@ def batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    card_pickups = set()
     transfers=[c for c in changes if c["mode"]=="studio" and c["path"]==card_world_transfer.PATH]
     if len(transfers)>1:
         raise EditorError("bad_request","Choose one matched capture at a time.")
@@ -1208,6 +1209,9 @@ def batch(editor, body, verify, preview=False):
             bulk_collections = collection_bulk.stage(stage, changes, EditorError)
         except collection_bulk.READ_ERRORS as exc:
             raise EditorError("not_editable", "The collection records or available inventory space could not be verified.") from exc
+        card_pickups.update(int(c["path"][-8:], 16) for c in changes
+                            if c["mode"] == "card" and c["path"] in bulk_collections
+                            and c.get("collectionBulk") is True)
         import activity_auto
         try:
             staged_stunts = activity_auto.stage_stunts(stage,changes,EditorError)
@@ -1283,6 +1287,9 @@ def batch(editor, body, verify, preview=False):
                     if fog.read(built)['missing']: raise EditorError('write_failed')
                 elif path==card_world_transfer.PATH:
                     continue
+                elif re.fullmatch(r"/card-pickup/[0-9a-f]{8}", path) and value is True:
+                    card_pickups.add(int(path[-8:], 16))
+                    continue
                 elif path.startswith("story-event/"):
                     if type(value) is not str or value not in story_events.SECTIONS or path != "story-event/"+value or value in story_reoffers:
                         raise EditorError("bad_request","Choose a supported story event once.")
@@ -1313,7 +1320,7 @@ def batch(editor, body, verify, preview=False):
                 time_changes.append(dict(label=timer["label"],path=timer["path"],before=timer["value"],after=change["value"]))
                 mode=None
             stage.update(change['section'],change['path'],change['value'],expected,mode,
-                         expected_map_best=change.get("expectedMapBest"))
+                         expected_map_best=change.get("expectedMapBest"), card_pickups=card_pickups)
         robbery_fields.stage_location_bulk(stage,robbery_bulk,EditorError)
         category_views.stage_story_results(stage,story_bulk,EditorError)
         story_events.stage(stage,original,story_reoffers,EditorError)
@@ -1424,6 +1431,15 @@ def batch(editor, body, verify, preview=False):
                 stage.update(change["section"],change["path"],change["value"],change["expected"],challenge_scores.MODE)
         if transfers:
             effects.append(card_world_transfer.apply(editor,stage,revision,transfers[0],EditorError))
+        if card_pickups:
+            adjusted, summary = progress_fields.apply_card_pickups(stage.working_path.read_bytes(), card_pickups, EditorError)
+            if summary["changed"]:
+                stage._commit(adjusted, "studio", "/card-pickup", "Card pickups", None, summary)
+            effects.append(
+                f"Card pickups · {summary['world_added']} records added · "
+                f"{summary['world_repaired']} repaired · {summary['world_present']} world records already present · "
+                f"{summary['counts_raised'] + summary['counts_present']} pickup counts verified"
+            )
         built = stage.working_path.read_bytes()
         if animal_picks:
             memory = compendium._lists(featurelib.Save(built).text(compendium.SEC))[compendium.T_ANIMALS]
