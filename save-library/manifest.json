@@ -3816,8 +3816,8 @@
     "sha256": "bcf184963e3188873fb1712eafbad76a08f978fee43e66bf50b7287b3b1e8ab5"
   },
   "sections/garage/README.md": {
-    "bytes": 17740,
-    "sha256": "489c6d9aa078347b6748966fab49be595185a832615fc3ecdbf0ed9ce5598924"
+    "bytes": 18185,
+    "sha256": "9bae33ceba36d540ed9c700758d295502c696450a7ebf88fbf855e5d015047fb"
   },
   "sections/garage/garage-livery-references.json": {
     "bytes": 561195,
@@ -3928,8 +3928,8 @@
     "sha256": "73fe0114633a1176d68f0a2a104227baf7a884b16285dd434558dc53611fec1d"
   },
   "sections/inventory/README.md": {
-    "bytes": 7281,
-    "sha256": "913c68af61da7dae8e01f473344597c291cd1a44488267e053f3d739ac7559c3"
+    "bytes": 8986,
+    "sha256": "85fa6e128404522bfbfbf6c15a6321ffd9f492af598f972506c2326826e46402"
   },
   "sections/inventory/equipment-fields.tsv": {
     "bytes": 3609,

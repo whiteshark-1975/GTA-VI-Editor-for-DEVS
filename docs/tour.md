@@ -72,7 +72,7 @@ Open **Gun setup** to see each character’s fitted kit. Selecting a different k
 
 Choose **Bulk acquisition** for all 12 tools, your current filter or a selection. Compare saved progress with the pending total. Choose **Match stored count** separately if you want to align the counter. Apply once. Acquisition leaves inventory and usage untouched.
 
-Compare Lucia and Jason’s inventory rows for seven tools. The other five have no verified inventory pairing. Edit Slim Jim uses and vehicles stolen independently. The three time fields preserve raw integers because their unit is unknown.
+Compare Lucia and Jason’s physical inventory rows for eight tools. The other four have no verified inventory pairing. Edit Slim Jim uses and vehicles stolen independently. The three time fields preserve raw integers because their unit is unknown.
 
 ![Equipment and inventory](equipment.png)
 

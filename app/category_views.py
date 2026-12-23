@@ -1810,19 +1810,23 @@ def equipment_rows(editor):
 
 
 def equipment_usage_rows(editor):
-    if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) != 1:
-        return []
-    fields = StatFields(editor)
-    duplicates = duplicate_stat_keys(fields.stats)
+    import equipment_inventory
+
     rows = []
-    for qualifier, label in EQUIPMENT_USAGE_SUMMARY:
-        control = equipment_usage_control(fields, duplicates, qualifier, label)
-        if control is not None:
-            rows.append(dict(label=label, description="Other equipment usage", sectionName="Equipment", values=[control]))
-    count = equipment_acquired_count(fields, duplicates)
-    if count:
-        rows.append(dict(label=EQUIPMENT_ACQUIRED_COUNT, description="Independent saved counter",
-                         sectionName="Equipment", values=[count]))
+    if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
+        fields = StatFields(editor)
+        duplicates = duplicate_stat_keys(fields.stats)
+        for qualifier, label in EQUIPMENT_USAGE_SUMMARY:
+            control = equipment_usage_control(fields, duplicates, qualifier, label)
+            if control is not None:
+                rows.append(dict(label=label, description="Other equipment usage", sectionName="Equipment", values=[control]))
+        count = equipment_acquired_count(fields, duplicates)
+        if count:
+            rows.append(dict(label=EQUIPMENT_ACQUIRED_COUNT, description="Independent saved counter",
+                             sectionName="Equipment", values=[count]))
+    if not rows:
+        rows.append(dict(label="Saved inventory outside the checklist", sectionName="Equipment", values=[]))
+    rows[0]["extraInventory"] = equipment_inventory.extra_inventory(editor._save)
     return rows
 
 

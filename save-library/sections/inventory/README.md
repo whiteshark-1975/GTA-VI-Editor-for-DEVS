@@ -96,3 +96,15 @@ Bulk acquisition previews the total across all 12 flags, including pending edits
 Pry Bar maps to tool_crowbar (7f0af9fe) in list 1 under slotid_tool. Six saves each showed one row per character. Eight equipment items now have verified inventory identities. A physical row alone cannot establish usage. No inventory changes are made by acquisition edits.
 
 PROG_EQUIP_*_STAT1 distinguishes Binoculars time used from Flashlight and Headphones time equipped. Keep all three exact raw values until a timed comparison establishes their unit. Duffel Bag counts uses, Pry Bar crates opened, Masks masks equipped, Metal Detector items found, Slim Jim vehicle doors opened, Snap Gun locks opened, Cut-Off Tool locks cut, Key Cloner keys cloned and Dye Pack Jammer dye packs disabled. Record a before and after pickup for each of the four unpaired tools with no other inventory changes.
+
+## Physical tools and carried loot
+
+Read-only comparison of both characters in Genesis and 999% v1.0.3 found holder add53a2d in slot 5e21b84f in all four inventories, with zero children. Do not count the holder as a filled bag. The external carried-bag example places a bag under the holder and loot leaves in slot e2f17c38. A loaded local bag is still needed to verify that structure. Separate carried loot from pockets and trunks.
+
+Both characters have c7b2d735 in both saves. Both have cbbc1170 only in 999%. These are list 1 entries in slot c4de1c03. Keep physical presence separate from checklist acquisition, compendium and award flags. Metal Detector spec d17e2826 is named in the lookup but absent from all four inventories. The proposed list 3 weapon-container pairing needs a controlled pickup comparison.
+
+Research sources include [carried items](https://github.com/Whattaxes/Vice-Vault/blob/aebc902335db143ffd362676828d93ac79b413df/engine/carried.py#L36-L81) and [tool references](https://github.com/Joshhooger/twist-it-gta/blob/32a3fdd740a776972d2ff1ce411f16589dafc80c/app/tools-library.json).
+
+## Equipment parent and slot checks
+
+In Genesis, the 999% v1.0.3 save and the sample SARC0000, all 38 observed rows across eight checklist tool identities were direct children of the respective character root in slotid_tool (c4de1c03). Binoculars and Flashlight use list 3. The other six use list 1. Count exact structural matches. Treat unexpected parents, slots or lists as unknown. Do not equate an acquired flag with physical possession. Screwdriver and Police Scanner use the same parent and slot, outside the 12 objectives. Keep the empty carried holder separate from its bag and contents.

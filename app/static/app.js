@@ -2664,8 +2664,13 @@ function renderFields() {
   const equipment=state.selectedDomain==="equipment";
   const equipmentExtras=equipment?(menu||[]).filter(r=>r.values?.some(v=>v.equipmentUsage) &&
     [r.label,...r.values.map(v=>v.label),"Other equipment usage"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
+  const extraInventory=equipment&&menu?.find(row=>row.extraInventory)?.extraInventory;
+  const inventoryQuery=(state.query||"").trim().toLowerCase();
+  const showExtraInventory=extraInventory&&(!inventoryQuery||Object.values(extraInventory).some(({tools,carried})=>
+    ["Extra tools","Carried bag",...Object.keys(tools),carried.status,...(carried.contents||[]).map(item=>item.name)]
+      .some(label=>label.toLowerCase().includes(inventoryQuery))));
   const hasMenu = !equipment && !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
-  const matchCount = state.total + historyMatches + equipmentExtras.length + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
+  const matchCount = state.total + historyMatches + equipmentExtras.length + Number(!!showExtraInventory) + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
     (droneSearch && state.droneTotals && droneMatches(state.droneTotals,droneSearch)?1:0);
   $("#fieldTotal").textContent = !state.selectedSection ? "" : state.query || (state.stuntFilters && state.stuntFilter!=="all")
     ? `${matchCount.toLocaleString()} matching ${matchCount === 1 ? "record" : "records"}`
@@ -2941,7 +2946,7 @@ function renderFields() {
     $(".pagination").hidden = true;
     return;
   }
-  if (!state.fields.length && !historyMatches && !equipmentExtras.length && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
+  if (!state.fields.length && !historyMatches && !equipmentExtras.length && !showExtraInventory && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
     const empty=document.createElement("p");
     empty.className="muted";
     empty.textContent="No fields match this filter. ";
@@ -2987,6 +2992,7 @@ function renderFields() {
   } else if (grouped.length) renderGroupedTable(records, grouped, equipment ? "Equipment" : robbery ? "Location" : shops ? "Shop or venue"
     : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : deathHistory ? "Death record" : travel ? "Record" : undefined);
   if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
+  if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
   if (showBonus) {
@@ -7368,6 +7374,41 @@ function renderEquipmentBulk(list, filter, visibleFields, countInput, stageCount
       }
     }
   };
+}
+
+function renderExtraEquipmentInventory(parent,inventory,open){
+  const add=(host,tag,label="")=>{
+    const node=document.createElement(tag);
+    node.textContent=label;
+    host.append(node);
+    return node;
+  };
+  const panel=add(parent,"details");
+  panel.className="equipment-extra-inventory";
+  panel.open=open;
+  add(panel,"summary","Extra tools and carried bags");
+  add(panel,"p","Saved inventory outside the 12 equipment objectives. Read only.");
+  const grid=add(panel,"div");
+  for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
+    const card=add(grid,"section");
+    add(card,"h4",title);
+    const entries=add(card,"dl");
+    const {tools,carried}=inventory[who];
+    for(const [name,count] of Object.entries(tools)){
+      add(entries,"dt",name);
+      add(entries,"dd",count==null?"Unknown":count===0?"No entry":count===1?"Present":count+" entries");
+    }
+    add(entries,"dt","Carried bag");
+    const bag=add(entries,"dd",carried.status);
+    if(carried.contents===null)add(bag,"p","Contents could not be verified");
+    else if(carried.contents?.length){
+      add(bag,"ul").append(...carried.contents.map(item=>{
+        const row=document.createElement("li");
+        row.textContent=item.quantity+" × "+item.name;
+        return row;
+      }));
+    }else if(carried.contents)add(bag,"p","No saved contents");
+  }
 }
 
 function equipmentActions(list,body,fields){

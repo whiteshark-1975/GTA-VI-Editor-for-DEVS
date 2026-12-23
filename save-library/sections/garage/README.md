@@ -200,3 +200,7 @@ For vehicle modifications, check whether a customization word also has an invent
 Big Pine (3bb3ec12) and Salton (242f09fb) are working locations reported by the player outside normal progression. Non-vanilla describes access through modification. The layout source alone does not determine whether a garage works. Do not extend the classification to Ocean Beach or unnamed properties based on the same layout tag.
 
 The current inventory reader exposes one planned indoor position per location on Genesis. That measures addressable records in this reader, not the size of the building. A normal completion action must not change property ownership. Keep intentional garage unlocks available and review their scope before applying.
+
+## Engine level 4 evidence
+
+In 999% v1.0.3 one linked Thrax (3e3d1f59) carries inventory child e76c57be under slot e1beda02 (slotid_vmod_thrax_base_engine) and word 05f7b77f once each. The other 26 linked vehicles have neither. The same Thrax pattern appears in related reference files, so do not count those as independent vehicles. Report the observed pair on this model. A single record does not establish a general engine replacement rule.

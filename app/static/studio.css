@@ -2594,6 +2594,15 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .equipment-owner span {font-weight:600;color:#afbdd1}
 .equipment-owner .present {color:#81e7cd}
 .equipment-owner .present::before {content:"✓ ";font-weight:bold}
+.equipment-extra-inventory {margin:14px 0;padding:10px 12px;border:1px solid #2d485e;border-radius:8px}
+.equipment-extra-inventory summary {cursor:pointer;font-weight:650}
+.equipment-extra-inventory > p {color:#b1c6dc;margin:8px 0}
+.equipment-extra-inventory > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px}
+.equipment-extra-inventory section {background:#13263a;padding:8px 10px;border-radius:6px;min-width:0}
+.equipment-extra-inventory h4 {margin:0 0 6px}
+.equipment-extra-inventory dl {display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0}
+.equipment-extra-inventory dd {margin:0;overflow-wrap:anywhere}
+.equipment-extra-inventory dd p,.equipment-extra-inventory dd ul {margin:3px 0}
 .equipment-bulk-dialog .equipment-bulk-match {display:flex;align-items:center;gap:8px;cursor:pointer;background:#142639;border:1px solid #354c62;border-radius:8px;padding:10px;font-weight:650}
 .equipment-bulk-match input {margin:0;width:17px;height:17px;accent-color:#66e8d6}
 .equipment-bulk-dialog .equipment-bulk-match:has(:checked) {background:#123338;border-color:#51cabb;color:#aeffed}
