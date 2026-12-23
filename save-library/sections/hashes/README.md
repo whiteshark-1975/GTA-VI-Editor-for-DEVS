@@ -59,3 +59,7 @@ Skiller’s 23 December hashmap adds 1,331 IDs and covers 29 previously local-on
 ## 23 December 2026 · second import
 
 Skiller’s second 23 December snapshot (673cae63fb06) brings the lookup to 613,769 IDs. Its 610,613 entries add 4,612 new IDs, cover 20 formerly local-only IDs and fill 853 display names. All 548 alternate names are preserved. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.
+
+## 23 December 2026 · third import
+
+Skiller’s third 23 December snapshot (0b4304954f34) contains 618,841 IDs. It adds 8,228 IDs, bringing the shared lookup to 621,997. All 548 alternate names are preserved. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.

@@ -6,7 +6,9 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
-- Skiller’s second 23 December snapshot (673cae63fb06) brings the lookup to 613,769 IDs. Its 610,613 entries add 4,612 new IDs, cover 20 formerly local-only IDs and fill 853 display names. All 548 alternate names are preserved. The 20 newly covered project IDs include 15 Wyman parts, four appearance kits and one reconstructed category. Treat the 624 collectible placement GUIDs as location labels. They do not prove a pickup, map removal or a magazine read. No card associations or editor writes changed.
+- Skiller’s third 23 December snapshot (0b4304954f34) contains 618,841 IDs. It adds 8,228 IDs, bringing the shared lookup to 621,997. All 548 alternate names are preserved. The import adds 7,027 candidate IDs, 988 model IDs, 163 reconstructed model IDs and 50 bagged item GUIDs. Four of the 50 occur in the v1.0.2 reference save. None of the additions match the 466 recorded card GUIDs or their prop IDs. No editor writes changed.
+
+- Skiller’s second 23 December snapshot (673cae63fb06) brought the lookup to 613,769 IDs. Its 610,613 entries add 4,612 new IDs, cover 20 formerly local-only IDs and fill 853 display names. All 548 alternate names are preserved. The 20 newly covered project IDs include 15 Wyman parts, four appearance kits and one reconstructed category. Treat the 624 collectible placement GUIDs as location labels. They do not prove a pickup, map removal or a magazine read. No card associations or editor writes changed.
 
 - Added 18 verified card locations from Run 24 and the first cleanup booklet. The shared table now pairs 342 of 466 world records. The revisit confirmed Mario Rugama (Deep Red) beside the chair after the first ladder. Vanessa (Gold) remains unpaired because the recorded object was the safe.
 

@@ -9,7 +9,7 @@ def main():
     if not sep or not first.startswith(header + sep):
         raise SystemExit("TSV headers differ")
     data = first + body
-    if hashlib.sha256(data).hexdigest() != "f1b0a3e3226dc42855b831c1965bffe61b3900cb050ae18f34a23b65d8d7f0a4":
+    if hashlib.sha256(data).hexdigest() != "6900c9d34f214b7e9686911e384dd54b0a70f66d71f34cf3785b6f0ec2e3b585":
         raise SystemExit("Pairing table checksum mismatch")
     output = folder / "hashes-and-pairings.tsv"
     if output.exists():

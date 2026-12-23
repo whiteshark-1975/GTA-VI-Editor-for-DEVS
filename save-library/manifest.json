@@ -996,12 +996,12 @@
     "sha256": "0937de5cf1c9c39bbd78bb976908997b8a3468fd774dcc647a337dc7b366615d"
   },
   "generated/hashes-and-pairings-1.tsv": {
-    "bytes": 90594807,
-    "sha256": "f229081545d82865506dbf337ffceec718a589c48133f9cb5191329c97c7c24c"
+    "bytes": 95989335,
+    "sha256": "079a5460003a6021fa5db436f4db636fdc2909d5296f50225a83a2df71ddda4c"
   },
   "generated/hashes-and-pairings-2.tsv": {
-    "bytes": 90594715,
-    "sha256": "b09cf52769b542ab4429cb9678df2edd58df00bba84cbd02b857bb2f9af601ee"
+    "bytes": 95989538,
+    "sha256": "f541f07ab9fd6e0481fc69a5cc5eff9dcd29710b4af96d78a2cef9df767b4ebd"
   },
   "generated/hashmap-07bcec962e7d-additions.tsv": {
     "bytes": 1165690,
@@ -3461,7 +3461,7 @@
   },
   "join_hashes.py": {
     "bytes": 960,
-    "sha256": "c9fa3a9959cd672c33de976ced5b5d3f77aaa4f1d0112db5e80ad43f536925d3"
+    "sha256": "ed883943ff3bc99a6b05678170647ff5c8fb7f327f9333822074c1d58ae582ba"
   },
   "README.md": {
     "bytes": 1850,
@@ -3876,16 +3876,16 @@
     "sha256": "1c824665ad9894ac286d56eea3bc698986fc4007f08b85782af2ebeb1897bfbc"
   },
   "sections/hashes/lookup.md": {
-    "bytes": 2594,
-    "sha256": "62f563386e771414c59cc2945541f992f676a0efcfaaa30bb47bf657a28439e6"
+    "bytes": 2970,
+    "sha256": "347fae1980f45dcd2b84ae6187d8d9da20fa11cb502263c4eebbe1fe9a5b941f"
   },
   "sections/hashes/PAIRED-HASHES.md": {
     "bytes": 762,
     "sha256": "17e3d2033bfb7e7d4e9aa3413e1c21efbfa9aa31988d5b27281179ec94128c20"
   },
   "sections/hashes/README.md": {
-    "bytes": 3691,
-    "sha256": "86f7fc06e334c8d41c56240121a36229ef338e15c18812e5210277cfcc387b42"
+    "bytes": 4067,
+    "sha256": "f8ef94010e1fca3551a9d4f728c59ed1cfe6f83b99f841758e7ef2e849f60257"
   },
   "sections/hashes/triaged-names.tsv": {
     "bytes": 1245,
