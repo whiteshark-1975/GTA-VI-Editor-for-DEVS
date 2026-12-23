@@ -1,12 +1,14 @@
-# Card locations through Run 23
+# Card locations through Run 25
 
 A card can be held, marked found and still have no matching world pickup record. A sold card can still be marked found. Use the record at the exact site to investigate map persistence. An absent record cannot prove a pickup remains available.
 
-The current world table, atlas and archived evidence through Run 23 agree. The table contains 448 distinct GUIDs for 447 distinct props. There are 324 distinct GUID-to-card associations, 124 observed GUIDs without a card association and 156 catalog cards without a measured GUID. Fifteen associations rely on route order. Of 489 atlas card pins, 165 lack a measured association. All eight Book 26 alternate sites still need independent evidence. The research retest table has 162 candidate rows, including 39 based on sibling editions or shared scenario types and ten marked unresolved. Candidate rows represent research leads.
+The current world table, atlas and archived evidence through Run 25 agree. The table contains 466 distinct GUIDs for 465 distinct props. There are 342 distinct GUID-to-card associations, 124 observed GUIDs without a card association and 138 catalog cards without a measured GUID. Fifteen Run 4 rows carry the historical batch_route_order label. All 15 have matching named props and editions 1.8–10.9 m from the associated pins. Do not use order to assign identities or request retests. These remain batch observations, not isolated pickups. Of 489 atlas card pins, 147 lack a measured association. All eight Book 26 alternate sites still need independent evidence. The research retest table has 162 candidate rows, including 39 based on sibling editions or shared scenario types and ten marked unresolved. Candidate rows represent research leads.
 
 ## Cleanup routes
 
-The local booklet generator loaded with the Run 23 results includes all 18 unresolved stops. Book 25's static file alone omits seven. The results feed distributes them between both groups. See [Earlier save 01](https://borderlands.be/card-booklets/run-25.html?batch=earlier-1), with 12 stops. [Pickup retry 01](https://borderlands.be/card-booklets/run-25.html?batch=pickup-1) has six, including Captain Krueks (Maroon) at the Corsair Key rest stop. The two groups are recalculated as results arrive. Book 26 tests eight alternate sites separately.
+The live cleanup guides regroup by straight-line proximity and include a free-text observation per pin in Copy summary. Keep each contributor’s baseline separate. At the Jacob Schneeman alternate pin, the Run 22 Moses save already records Georgia (Purple) about 7 m away. Do not assign that GUID to Jacob.
+
+The Run 25 revisit leaves [15 earlier-save checks](https://borderlands.be/card-booklets/run-25.html?batch=earlier-1). Vanessa Gold, Laki Maivia Bronze and Gerry Northgate are already held in the post-retry save. Mario Rugama Deep Red was confirmed on a separate visit. Captain Krueks is resolved. Book 26 checks eight alternate sites separately.
 
 For the following six earlier-save cases, capture before and after each interaction where possible. If two actions cannot be separated, record that limitation.
 

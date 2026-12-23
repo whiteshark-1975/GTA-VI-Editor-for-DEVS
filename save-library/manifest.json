@@ -36,8 +36,8 @@
     "sha256": "8199aab8d270a1cb75cda0bc8cb90775367ac14cda83243bfd2b1c0f82e3487c"
   },
   "11-collectible-cards.md": {
-    "bytes": 22057,
-    "sha256": "0aac91c53c773e847b182f22a13f472c4d6ec43e56de4de55ed18b36bd420dce"
+    "bytes": 23463,
+    "sha256": "fccb78d4a16856cb1f3b7d381fb4134bb0057968e714a82c7c5cca67e14e7d37"
   },
   "12-animals.md": {
     "bytes": 13820,
@@ -748,12 +748,12 @@
     "sha256": "86af1b785a0396b0bd97d3ab87f584cd1a298fe4ef8f8bd5e7a2931d9480700c"
   },
   "generated/card-guid-pairings.tsv": {
-    "bytes": 113427,
-    "sha256": "e211609c1a6346d76105cc094c122fe384466f36816356b2db51ad66b1f14464"
+    "bytes": 119961,
+    "sha256": "85b0038c8eb0d06db71cedbacf007706253a3465fe83c61a123381eab95ce5f4"
   },
   "generated/card-world.tsv": {
-    "bytes": 102983,
-    "sha256": "1a0fbfe6f8878b59e4f1849eb80633792764f3eee4e2839ca502023ccece227d"
+    "bytes": 107523,
+    "sha256": "9acead5baaa7d1c67617494a40a69017265efd2d47542fac335caf84dbad5dfc"
   },
   "generated/carddata-catalog.json": {
     "bytes": 778,
@@ -996,12 +996,12 @@
     "sha256": "0937de5cf1c9c39bbd78bb976908997b8a3468fd774dcc647a337dc7b366615d"
   },
   "generated/hashes-and-pairings-1.tsv": {
-    "bytes": 87633388,
-    "sha256": "d6a3ab2e0e81208e767723cd4a44e83835d006277c39a18c40723db306d3a5ac"
+    "bytes": 85470560,
+    "sha256": "23751b568af02e2e89da8e4b686c6b3b991d31691ee875d2b23252398166bfbc"
   },
   "generated/hashes-and-pairings-2.tsv": {
-    "bytes": 98555095,
-    "sha256": "2119a47e8326aaf81f178c7e94108120ab859e75c4fb23840393739eef4109f4"
+    "bytes": 85470300,
+    "sha256": "997521c1b4baa3031337b93f9b45e9a4f48f3e46849b234f1fb0e432a0bbfa25"
   },
   "generated/hashmap-07bcec962e7d-additions.tsv": {
     "bytes": 1165690,
@@ -3461,7 +3461,7 @@
   },
   "join_hashes.py": {
     "bytes": 960,
-    "sha256": "f4dda62c6693a44194a187d4662873a8dda9997b25b73380e567431832088a35"
+    "sha256": "ddc3c536ca085c1c289b46589491418a11d29162a1545d332717a8d00bf60c9e"
   },
   "README.md": {
     "bytes": 1850,
@@ -3585,11 +3585,11 @@
   },
   "sections/cards/README.md": {
     "bytes": 1422,
-    "sha256": "e103a5c5b260e47f3ae570abb0df1584c0332c430bed380e5628a1f3e23229dd"
+    "sha256": "a69a32744183529d3e6fd4867ce8f6b9ee3d316bbb0525cb710c6dbe8bb970cd"
   },
   "sections/cards/world-pickups.md": {
-    "bytes": 6550,
-    "sha256": "1a3cf37136c35150256407a156f7a2c18856430a3729c64b98805d54c192694c"
+    "bytes": 6878,
+    "sha256": "f0acb866090e872251b12f956df9fb7faec3d7968480ae0c59a9d5d1b1f413d1"
   },
   "sections/challenges/challenge_counters.py.txt": {
     "bytes": 12163,
@@ -3876,16 +3876,16 @@
     "sha256": "1c824665ad9894ac286d56eea3bc698986fc4007f08b85782af2ebeb1897bfbc"
   },
   "sections/hashes/lookup.md": {
-    "bytes": 1707,
-    "sha256": "913bacb77b982a386b3a03e5e412d6a6df53d839090ea95911a9c4e297cab4e8"
+    "bytes": 2162,
+    "sha256": "394b9d75777a308272d1bdaeb8835b2ea51a3826cdb3ab69bdfd669a6e3194ac"
   },
   "sections/hashes/PAIRED-HASHES.md": {
     "bytes": 762,
     "sha256": "17e3d2033bfb7e7d4e9aa3413e1c21efbfa9aa31988d5b27281179ec94128c20"
   },
   "sections/hashes/README.md": {
-    "bytes": 2788,
-    "sha256": "bc92c05b43d2b168e4c21b29f2edc938e48e6336fab60b47ac04ff65e80a422a"
+    "bytes": 3259,
+    "sha256": "85cfcf9f07f6888cd3e1a6e0db2e3f2d6e4ce851b67003b78c103ed4d1a84104"
   },
   "sections/hashes/triaged-names.tsv": {
     "bytes": 1245,

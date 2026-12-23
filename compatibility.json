@@ -34,5 +34,23 @@
     },
     "bundled_library_manifest_sha256": "2ef9f4120116e383b4842cc6a62cf312766bbd81e30748e9bfcaa8745e16c448",
     "joined_lookup_sha256": "15fceb281e1714ad1b0e0f48866239fb4545ceb549907f34738b9bc1c2d2279e"
+  },
+  "unreleased": {
+    "status": "local research update",
+    "engine": "e1f0ca41f154f00d6a1c93226c72dcc6c43cc7fd",
+    "research_inputs": {
+      "dataset": {
+        "version": "1.0.0",
+        "manifest_sha256": "1ca368f5fc7d699b15b349de0f49a931219e722ad6041cde5ef9b30894c2f52f",
+        "commit": "256708dd941be99bca39052cb14083079422d289"
+      },
+      "library": {
+        "version": "1.0.0",
+        "manifest_sha256": "e215e2da5d826a4d81b0f44799892f32e6787fab9b06eec76338b1c4ea7c7de4",
+        "commit": "247be114f1ceaf3ad95947e96bc2de5b363ab7bc"
+      }
+    },
+    "bundled_library_manifest_sha256": "5a284ac778203ffa2568b7674007d93b1ec9420428bf32f5f559b5f38935653a",
+    "joined_lookup_sha256": "4c0fcd6c2a9dcdaca58b448635d51860c2ab72d72365c7d479229fdab058abd5"
   }
 }

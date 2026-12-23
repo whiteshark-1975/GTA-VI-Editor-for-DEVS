@@ -8,7 +8,9 @@
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
 
-## Try Preview 10 locally
+The [developer lookup](save-library/sections/hashes/lookup.md) now covers 609,157 IDs in the working source. Use it to identify labels such as Off-Road Mod Shop. A label alone does not establish a writable field.
+
+## Try Preview 10.1 locally
 
 [Reuse your selections](docs/preset-import.png) across saves with **999% Me**. Check eligible choices, skipped items and linked rewards before applying.
 
@@ -35,7 +37,7 @@ Extract the whole ZIP before starting **Whiteshark GTA VI Editor.exe**.
 
 ## Explore the editor
 
-[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
+[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10.1) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
 
 | Section | What to look for |
 |---|---|
@@ -112,7 +114,7 @@ Choose **Read my save** and open [SARC0001](save-library/sample-save/SARC0001) t
 - [Desktop source](app/) and [local save engine](save-library/engine/)
 - [Library index](save-library/README.md) and [field dictionaries](save-library/sections/stats/field-index.tsv)
 - Hash lookup ([part 1](save-library/generated/hashes-and-pairings-1.tsv) and [part 2](save-library/generated/hashes-and-pairings-2.tsv)) · run `python save-library/join_hashes.py` to recreate one verified TSV. Preserve IDs as strings.
-- [Card evidence](save-library/11-collectible-cards.md) · [Developer TSV](save-library/generated/card-guid-pairings.tsv) · Through Run 22, 312 of 436 observed world records have both IDs paired. The remaining 124 need a full match. Inventory ownership alone cannot prove map clearance.
+- [Card evidence](save-library/11-collectible-cards.md) · [Developer TSV](save-library/generated/card-guid-pairings.tsv) · In the unreleased source through Run 25, 342 of 466 observed world records have both IDs paired. The remaining 124 need a full match. Inventory ownership alone cannot prove map clearance.
 
 The reader evolves as more saves are compared. Unverified mappings, some stunt units and in-game persistence need further checks. Report the tab, expected value, observed value and what happened after export and reopen. Keep personal saves and console IDs out of issues.
 

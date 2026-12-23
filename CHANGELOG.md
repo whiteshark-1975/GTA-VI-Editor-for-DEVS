@@ -4,6 +4,12 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
+## Unreleased
+
+- Added 18 verified card locations from Run 24 and the first cleanup booklet. The shared table now pairs 342 of 466 world records. The revisit confirmed Mario Rugama (Deep Red) beside the chair after the first ladder. Vanessa (Gold) remains unpaired because the recorded object was the safe.
+
+- Skiller’s 23 December hashmap adds 1,331 IDs and covers 29 previously local-only IDs. The shared lookup now contains 609,157 IDs, including 548 recorded alternate names. The full library also gained 285 display names on previously imported entries. No editor writes changed.
+
 ## [Developer Preview 10.1](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10.1) · 2026-12-22
 
 [Race results screenshot](docs/race-map.png) · Windows ZIP SHA-256 `b55d0f5d80931692b576dd3db4068ca1813bb8eeb686d4c55bdc08320f525ecd`

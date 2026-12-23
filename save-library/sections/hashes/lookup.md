@@ -14,3 +14,7 @@ Hash lookup ([part 1](../../generated/hashes-and-pairings-1.tsv) and [part 2](..
 | Unknown | No name in these sources. |
 
 Incoming name, Catalog names and Unverified suggestions preserve separate source columns. Review notes retain alternate source names, types and source tags. At `0x3f1ad693`, both `kellyartpuzzle` and `murderislandtranq` reproduce the ID. Check the event context before choosing a name. Details JSON contains individual evidence records for multiple contexts, model versus discovery IDs, alternate weapon parents, race rewards and marker references. ParMs and MaxBestMs use milliseconds. The Open filter covers the active pairing queue.
+
+## 23 December 2026 import
+
+Skiller’s 23 December hashmap adds 1,331 IDs and covers 29 previously local-only IDs. The shared lookup now contains 609,157 IDs, including 548 recorded alternate names. The full library also gained 285 display names on previously imported entries. No editor writes changed. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.

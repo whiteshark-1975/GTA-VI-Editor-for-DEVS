@@ -1,4 +1,4 @@
-# Preview 10 field reference
+# Preview 10.1 field reference
 
 [Editor manual](GUIDE.md) · [Reader and downloads](README.md)
 
@@ -13,6 +13,8 @@ Open **Combat** to inspect deaths by cause alongside the overall count. In **Tra
 A race reward suggestion requires all 13 known result rows, the group’s full gold count (6 for Coal Roll or 7 for Red Headlights), one reward section and a locked state of 13. Apply rechecks the reward against both original and staged results. An inventory repair targets one character and compares the proposed structural changes again before applying. An unlinked garage record is a review finding. Missing weapon ownership, ammunition and sold cards alone do not prove damage.
 
 ## Stats
+
+**Favorites** — Choose a recorded favorite to update its ID and label together. Edit times and kills separately. Setting a favorite does not grant ownership.
 
 Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft. [Field notes](save-library/sections/stats/README.md)
 
@@ -218,6 +220,8 @@ Bulk acquisition previews the total across all 12 flags, including pending edits
 
 ## Collections
 
+**Messages in Bottles** — Review the found flags and tally, change individual entries and check locations.
+
 Review four Ocio pickups individually and open Exploration bulk actions on the selected task. [Field notes](save-library/sections/collectibles/README.md)
 
 Give unheld cards to a character or mark records found without clearing world pickups. [Field notes](save-library/sections/collectibles/README.md)
@@ -292,7 +296,7 @@ Preview editable scores and times for four activities and track range reward thr
 
 **Overview** — Gold medals, Actual in save, Reward
 
-**Record fields** — Actual in save, Medal, Best time, Best score
+**Record fields** — Actual in save, Medal, Best time, Best score. Compare the saved Map result with Progress. Use **Sync map to Progress** to align them, then review and apply the change.
 
 ### Shooting Ranges · [save example](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save/blob/main/progress/activities-04.md)
 

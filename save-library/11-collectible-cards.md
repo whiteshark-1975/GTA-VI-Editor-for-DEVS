@@ -1,16 +1,26 @@
 # 11 — Collectible cards (480 / 18 sets)
 
-[Developer TSV with 324 matched world GUIDs](generated/card-guid-pairings.tsv) covers 323 matches from Runs 1–23 and one separate Gold Badge test. Filter out `batch_route_order` in MatchMethod to exclude the 15 order-dependent matches. Keep the 64-bit IDs as hexadecimal text.
+[Developer TSV with 342 matched world GUIDs](generated/card-guid-pairings.tsv) covers 341 matches from Runs 1–25 and one separate Gold Badge test. The 15 historical batch_route_order rows also have matching named props and coordinates. Pickup sequence alone never establishes identity. Keep the 64-bit IDs as hexadecimal text.
 
-## World pickup research through Run 23
+## World pickup research through Run 25
 
-The [shared world table](generated/card-world.tsv) contains 448 observed world records. Of these, 324 have both collectible and inventory IDs and 124 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+The [shared world table](generated/card-world.tsv) contains 466 observed world records. Of these, 342 have both collectible and inventory IDs and 124 still lack a complete match. These figures describe pooled research. A player's inventory count and their cleared locations must be read from that player's save separately.
+
+### Run 25 · Pickup retry 01
+
+Chapter 1 Recalibration gained four cards, from 28 to 32. Jason gained Lalo Velasco Silver and Bronze and Ratface Bronze with matching new card props within 3.9–7.6 m. Vanessa Gold entered inventory at Uncle Jack’s Liquor. The reinforced safe 0x298e91b88f725cfb was recorded 5.9 m from the pin. It is not a card GUID. Mario Rugama Deep Red was absent and skipped. No other inventory card changed. The separate revisit raised the inventory from 32 to 33. Mario Rugama Deep Red was the only card added and 0xd3ecc14de3bb0051 was the only new world record. Climb the first ladder by the red door and look beside the chair. This leaves 336 of 351 original stops matched.
+
+### Run 24 · Leonida Keys
+
+The manual save confirms 14 new cards at 15 stops. Thirteen named card props match their pins within 1.2–8.2 m. At stop 8 Jason gained MonaLi$a (Gold) without a matching nearby record. At stop 10 Jason already held Laki Maivia (Bronze). Neither a safe nor another nearby object counts as a card pickup.
+
+The same comparison includes seven earlier Run 23 pickups, taking the personal inventory from 319 to 340 distinct cards. Captain Kreuks (Maroon), spelled Krueks on the route, adds a new match 3.5 m from the pin. Five prior matches repeat. Leroy Rook (Silver) still lacks a card GUID. At that point the shared main routes had 332 of 351 stops resolved.
 
 ### Run 23 · Central Leonida
 
-Jason gained 13 cards, bringing the contributor’s total from 103 to 116. Stops 3–14 produced 12 new matching world records within 4.2–12.5 metres of their pins. Retry Captain Krueks (Maroon) at the Corsair Key rest stop. Neither save showed a pickup there. Leroy Rook (Silver) entered inventory without a matching card or safe record within 50 metres. Revisit Apollo Aggregates on an earlier save and record the safe and pickup separately if possible. No safe interaction was inferred.
+Jason gained 13 cards, bringing the contributor’s total from 103 to 116. Stops 3–14 produced 12 new matching world records within 4.2–12.5 metres of their pins. Captain Krueks (Maroon) was later resolved on a revisit. Leroy Rook (Silver) entered inventory without a matching card or safe record within 50 metres. Revisit Apollo Aggregates on an earlier save and record the safe and pickup separately if possible. No safe interaction was inferred.
 
-Run 24 is next with 15 planned stops. Run 25 splits misses and earlier-save checks into booklets of up to 15 and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
+All 24 main routes have now been reviewed. Run 25 splits misses and earlier-save checks into booklets of up to 15 and Run 26 checks alternate sites. A stop may yield a repeat or no new evidence. Compare each contributor's save with their own previous capture before pooling the results. Match the collectible timestamp, inventory change, prop, coordinates and world GUID. Keep event and safe GUIDs separate from card identities.
 
 The goal is to suppress verified physical pickups using linked GuidData, ClearData and ExpirationData records. Rebuild references against the destination save. Check the physical pickup and map marker independently after reload, then check for respawn. The controlled Gold Badge result below does not establish that all cards or containers behave alike. Inventory edits alone leave world records unchanged.
 

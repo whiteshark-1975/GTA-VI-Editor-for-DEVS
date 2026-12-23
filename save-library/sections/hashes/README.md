@@ -51,3 +51,7 @@ Skiller supplied Hashmap.txt@2893f9f6acd4. All 577,542 incoming IDs appear in th
 ## Additional references
 
 - [triaged-names.tsv](triaged-names.tsv)
+
+## 23 December 2026 import
+
+Skiller’s 23 December hashmap adds 1,331 IDs and covers 29 previously local-only IDs. The shared lookup now contains 609,157 IDs, including 548 recorded alternate names. The full library also gained 285 display names on previously imported entries. No editor writes changed. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.
