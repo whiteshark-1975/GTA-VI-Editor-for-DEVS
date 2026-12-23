@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Save health checks range records, earned challenge rewards and pickup evidence for found or sold cards.
+
 - Equipment checks each tool’s inventory list, parent and slot. The reference dataset adds 12 observed inventory relationships.
 
 - Wardrobe includes appearance records in its section metadata and checks untouched saved outfits for both characters.

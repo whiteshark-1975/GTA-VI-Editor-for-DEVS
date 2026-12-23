@@ -41,3 +41,7 @@ Read discovery, found, sold and each inventory separately.
 ## World pickups
 
 [Pickup evidence and cleanup tests](world-pickups.md) cover the shared Run 25 pool, earlier saves and separate safe, chest and card checks.
+
+## Save health review
+
+For found or sold cards, compare the assigned pickup evidence independently from current possession. Report the 467 world-record mappings separately from the 13 count-based mappings. Unknown evidence is not a missing record. Review any proposed repair from Collections. A count does not prove that a world pickup has disappeared.

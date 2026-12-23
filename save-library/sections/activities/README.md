@@ -103,3 +103,7 @@ On the early test save the four previews proposed 26 edits across 13 race challe
 Go to **Activities → Games** and choose a cabinet to jump straight to its controls. **Unlock all games** stages access to all four cabinets. With a search active, **Unlock visible games** targets the matching games. Existing access and pending changes are skipped. Apply once to write the changes. Scores, completion, play time and checklist credit stay independent.
 
 Seven Time Jackers Rewind zones, 33 Tenebrae Lux credits and four puzzle flags now use verified names. Credit numbers identify saved records. Two puzzles remain unidentified. The DeZombifier Best score flag is a Boolean with no proven connection to a numeric leaderboard. Early-save export changed exactly four access bytes. On a completed save a pending manual lock was preserved. The separate game detail test exercised 15 edits, export, reload and Undo.
+
+## Save health review
+
+For each range difficulty compare a unique medal record with access and finish evidence. Review award history separately from character ownership. Missing or ambiguous access is not proof of a locked course. A mismatch does not justify granting an item silently.

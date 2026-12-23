@@ -1730,7 +1730,24 @@ function health(data){
           jump({...x,query:x.title});
           state.reviewTarget={session,request:fieldRequest,reward:x.title};
         });
-      }else if(!x.unlinkedVehicles)button(c,x.status==="check"?"Review record":"Open "+x.area,()=>jump(x));
+      }else if(x.rangeChoice){
+        const recipient=x.rangeChoice.character==="jason"?"Jason":"Lucia";
+        button(c,"Preview range award for "+recipient,()=>open("preset",{
+          rangeChoice:{...x.rangeChoice,working:state.working}
+        }));
+      }else if(!x.unlinkedVehicles){
+        button(c,x.reviewLabel||(x.status==="check"?"Review record":"Open "+x.area),()=>jump(x));
+      }
+      if(x.pickupReview?.length){
+        const details=node(c,"details");
+        node(details,"summary","Review "+x.pickupReview.length+" affected cards");
+        node(details,"p","Use Record pickups for found cards in Collections to preview the repair.");
+        const list=node(details,"ul","","missing-results");
+        for(const entry of x.pickupReview){
+          const row=node(list,"li");
+          button(row,entry.label+" · "+entry.progress,()=>jump({...x,query:entry.label}));
+        }
+      }
       if(x.unlinkedVehicles){
         const links=node(c,"ul","","health-vehicle-links");
         for(const vehicle of x.unlinkedVehicles){

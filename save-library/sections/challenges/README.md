@@ -64,3 +64,7 @@ Four verified controls added. Exploration 4 stores separate vehicle and weapon s
 Open **Cheats → Player → Additional switches** for Super Jump. Review the listed requirement, saved tracker status, stored score and current drawbridge jumps. Expand the effect to copy the button sequence. This switch stays outside the 61 menu unlocks. Its in-game availability remains unverified.
 
 The Company Cars sample contains a Super Jump score and counter of 1 with an incomplete tracker. The later fixture has a completed tracker, no stored score and eight recorded jumps. A missing score is distinct from zero. Vehicle Force showed 8 versus 19, Raise Wanted Level 25 versus 27 and Golden Hour 615673 versus 618014 ms in Company Cars. Only exact references to unique typed stats qualify. The editor keeps the stored score, current stat and unlock independent.
+
+## Save health review
+
+When the saved milestone count reaches a reward threshold but the corresponding menu flag is still locked, identify the reward by its expected flag and tracker pair. Show progress and tracker state separately. The review does not itself unlock rewards.

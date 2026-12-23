@@ -17,6 +17,7 @@ import compendium
 import discovery
 import progress_fields
 import challenge_counters
+import challenge_rewards
 import contact_progress
 import challenge_scores
 import last_mission
@@ -26,6 +27,7 @@ import animal_history
 import animal_stat_creation
 import preset_stunts
 import preset_medals
+import range_access
 import range_awards
 import range_counters
 import weapon_discovery
@@ -1685,6 +1687,99 @@ def health_race_rewards(e, page=None):
     return rewards
 
 
+def health_challenge_rewards(data):
+    """Offer a review only when saved challenge records meet a known locked reward."""
+    try:
+        milestones = challenge_rewards.milestones(data)
+    except (featurelib.FeatureError, featurelib.money.SaveError, ValueError, TypeError, KeyError, IndexError):
+        return []
+    return [
+        dict(title=entry["name"],
+             detail=f"{entry['count']} completed · Requires {entry['limit']} · Menu flag locked · "
+                    f"Tracker {'complete' if entry['trackerDone'] else 'incomplete'}",
+             area="challenges", tab="combat" if entry["group"] == "overall" else entry["group"],
+             status="check", reviewLabel="Review challenge reward", challengeReward=entry["name"])
+        for entry in milestones if (entry["count"] >= entry["limit"] and entry["state"] == 0
+                                     and entry["unlocked"] is False and type(entry["trackerDone"]) is bool)
+    ]
+
+
+def health_ranges(save, data):
+    findings = []
+    if sum(entry[0] == featurelib.STATS for entry in save.ents) == 1:
+        try:
+            stats = featurelib.Stats(save.text(featurelib.STATS))
+            duplicates = category_views.duplicate_stat_keys(stats)
+            for venue, course, tier in activities2._courses():
+                if not range_access.unique(stats, duplicates, "highestmedal", tier, course, "u8"):
+                    continue
+                medal = stats.value("highestmedal", tier, course)
+                if type(medal) is not int or medal not in (2, 3, 4):
+                    continue
+                access = range_access.classify(stats, venue, course, tier, duplicates)
+                if access == "played":
+                    continue
+                label = activities2.RANGE_LABELS[course[len(venue):-len("range")]]
+                detail = {"locked":"Saved medal · Difficulty locked", "unplayed":"Saved medal · No saved finishes",
+                          "unknown":"Saved medal · Access or finishes unavailable"}[access]
+                findings.append(dict(title=f"{venue.title()} · {label} · {tier.title()}", detail=detail,
+                                     area="activities", tab="shooting-ranges", query=label,
+                                     status="info" if access == "unknown" else "check",
+                                     reviewLabel="Review range access"))
+        except (featurelib.FeatureError, featurelib.money.SaveError, ValueError, TypeError, KeyError, IndexError):
+            pass
+    try:
+        report = range_awards.inspect(data)
+    except (featurelib.FeatureError, featurelib.money.SaveError, ValueError, TypeError, KeyError, IndexError):
+        return findings
+    recipient = report.get("character")
+    for award in report["rows"]:
+        recorded = award.get("recordedFor")
+        unlocked = award.get("granted")
+        if (type(unlocked) is not bool or not isinstance(recorded, list)
+                or any(who not in ("lucia", "jason") for who in recorded) or unlocked != bool(recorded)):
+            continue
+        if recipient in ("lucia", "jason") and award.get("choice") and unlocked is False:
+            findings.append(dict(title=award["name"], detail=f"42 golds verified · No award entry · Recipient {recipient.title()}",
+                                 area="activities", tab="shooting-ranges", status="check",
+                                 rangeChoice=dict(choice=award["choice"], name=award["name"],
+                                                  character=recipient, revision=digest(data))))
+        elif unlocked is True and award["missing"] == 0 and award["enabled"] < award["total"]:
+            findings.append(dict(title=award["name"], detail=f"Award recorded · {award['enabled']} of {award['total']} linked flags enabled",
+                                 area="stats", tab="completion", status="check",
+                                 reviewLabel="Review range award history"))
+    return findings
+
+
+def health_card_pickups(cards):
+    missing = {False: [], True: []}
+    unknown = {False: 0, True: 0}
+    for card in cards:
+        roles = {value["role"]: value["value"] for value in card["values"] if "role" in value}
+        if roles.get("found") is not True and roles.get("sold") is not True:
+            continue
+        method = card.get("countPickup")
+        if type(method) is not bool:
+            continue
+        recorded = card.get("pickupRecorded")
+        if recorded is False:
+            missing[method].append(dict(label=card["label"], progress="Sold" if roles.get("sold") is True
+                                        else "Found" if roles.get("sold") is False else "Found · Sale unknown"))
+        elif recorded is not True:
+            unknown[method] += 1
+    findings = []
+    for method, label in ((False, "World pickups"), (True, "Pickup counts")):
+        if not cards:
+            break
+        rows = missing[method]
+        sold = sum(entry["progress"] == "Sold" for entry in rows)
+        detail = f"{len(rows)} missing ({len(rows)-sold} found · {sold} sold) · {unknown[method]} unavailable"
+        findings.append(dict(title="Cards · "+label, detail=detail,
+                             area="collections", tab="collectible-cards", status="check" if rows else "info",
+                             reviewLabel="Review card pickups", pickupReview=rows))
+    return findings
+
+
 def health(e):
     data=e.working_path.read_bytes()
     checks=[]
@@ -1716,6 +1811,8 @@ def health(e):
         control=next((v for v in r["values"] if v.get("mode") in rewards),None)
         if control:
             checks[-1]["rewardFix"]=rewards[control["mode"]]
+    checks.extend(health_ranges(e._save, data))
+    checks.extend(health_challenge_rewards(data))
     garage=fields(e,'garage')['fields'][0]
     issues=[dict(label=x.get("variant") or x["name"],plate=x.get("plate"),guid=x["guid"])
             for x in garage["cars"] if not x["linked"]]
@@ -1731,6 +1828,7 @@ def health(e):
         summary=(f'{n} / {len(cards)}' if cards else 'Records unavailable')+(f' · {unknown} unknown' if unknown else '')
         add('Cards · '+role,summary+(' · Sold cards can be absent at home' if role=='sold' else ''),
             'collections','info','collectible-cards')
+    checks.extend(health_card_pickups(cards))
     return checks
 
 
