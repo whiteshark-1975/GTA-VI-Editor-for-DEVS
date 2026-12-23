@@ -5,6 +5,7 @@ from pathlib import Path
 from collections import Counter
 
 import equip
+import charlooks
 import featurelib
 import garmentnames
 import items
@@ -137,11 +138,16 @@ def snapshot(data, who):
             for kit, state in record["kits"]:
                 story.setdefault(kit, set()).add(state)
         owned = set(outfit["owned"]) if outfit.get("owned") is not None else None
-        result.update(inUse=saved["inUse"], limit=outfits.LIMIT, free=saved["free"])
+        # A name reserves the slot even when the outfit contains no pieces.
+        used = sum(not slot["empty"] or slot["label"] not in (None, "00000000")
+                   for slot in saved["outfitSlots"])
+        free = sum(slot["listed"] and slot["empty"] and slot["label"] in (None, "00000000")
+                   for slot in saved["outfitSlots"])
+        result.update(inUse=used, limit=outfits.LIMIT, free=max(0, min(free, outfits.LIMIT-used)))
         for s in saved["outfitSlots"]:
             if not s["listed"]:
                 continue
-            empty = s["empty"] or s["leftover"]
+            empty = s["empty"] and s["label"] in (None, "00000000")
             if s["worn"]:
                 result["wornSlot"] = s["number"]
             protected = s["worn"] or s["unknown"]
@@ -301,6 +307,45 @@ def _bulk_add(data, requests, error):
     return result
 
 
+def _verify_untouched_outfits(before, after, targets, wearers, error, body_targets=()):
+    """Check all saved-outfit candidates, including hidden slots, after the whole edit."""
+    def appearance(data):
+        save = featurelib.Save(data)
+        return tuple(text for entry, text in zip(save.ents, save.secs, strict=True)
+                     if entry[0] == outfits.SEC)
+
+    original, updated = appearance(before), appearance(after)
+    if original == updated:
+        return
+    try:
+        old, = original
+        new, = updated
+        old_layout, new_layout = outfits._layout(old), outfits._layout(new)
+        for who in PEOPLE:
+            if who in body_targets:
+                # Full appearance restoration explicitly replaces this character's outfits and pointers.
+                continue
+            active_pointer = charlooks.worn_state(old, who)["ptr"].get(equip.K_ACTIVE)
+            active = int(active_pointer[1], 16) if active_pointer else None
+            new_pointer = charlooks.worn_state(new, who)["ptr"].get(equip.K_ACTIVE)
+            if active in old_layout[who] and (not new_pointer or new_pointer[1] != active_pointer[1]):
+                raise ValueError("Active outfit changed")
+            allowed = targets.get(who, set())
+            if who in wearers and active in outfits.OUTFIT_SLOTS:
+                slot = slice(*old_layout[who][active])
+                worn = slice(*new_layout[who][active])
+                old_name, old_flag, _ = outfits._what(old[slot])
+                new_name, new_flag, _ = outfits._what(new[worn])
+                if (old_name, old_flag) != (new_name, new_flag):
+                    raise ValueError("Worn outfit metadata changed")
+                allowed = allowed | {active}
+            if any(old[slice(*old_layout[who][slot])] != new[slice(*new_layout[who][slot])]
+                   for slot in outfits.OUTFIT_SLOTS - allowed):
+                raise ValueError("Untouched outfit changed")
+    except (featurelib.FeatureError, ValueError, KeyError, TypeError, IndexError):
+        raise error("write_failed", "An untouched saved outfit or active slot changed. No edits saved.") from None
+
+
 def update(editor, section, path, value, expected, error):
     if section != SECTION or path != "/wardrobe/batch" or not isinstance(value, dict) or not value:
         raise error("bad_value", "Invalid wardrobe request")
@@ -309,12 +354,15 @@ def update(editor, section, path, value, expected, error):
         raise error("stale_field", "The save changed. Discard wardrobe edits and reload.")
     if any("/body/" in field for field in value):
         built, before = body_fields.apply(data, editor.original_path.read_bytes(), value, error)
+        _verify_untouched_outfits(data, built, {}, set(), error,
+                                 {field.split("/")[0] for field in value})
         editor._commit(built, section, path, "Body", before, value)
         return dict(changed=True, value=value, history=editor._history[-1])
     additions, removals, plans, before, take_off = [], {}, {}, {}, {}
     bulk = []
     extras = 0
     pages, wear, custom, state_only, reorders, strict = {}, {}, {}, {}, {}, {}
+    targets = {}
     slot_kinds = ("slot", "catalogue", "pieces", "copy")
     for field, target in value.items():
         parts = field.split("/")
@@ -326,8 +374,10 @@ def update(editor, section, path, value, expected, error):
             pages[who] = ({r["id"]: r for r in page["clothes"]}, {r["id"]: r for r in page["slots"]}, page)
         clothes, slots, page = pages[who]
         looks = page["looks"]
-        if kind in slot_kinds and sum(f"{who}/{other}/{key}" in value for other in slot_kinds) > 1:
-            raise error("bad_value", "Choose one change per saved outfit slot.")
+        if kind in slot_kinds and key in slots:
+            if sum(f"{who}/{other}/{key}" in value for other in slot_kinds) > 1:
+                raise error("bad_value", "Choose one change per saved outfit slot.")
+            targets.setdefault(who, set()).add(int(key, 16))
         if kind == "wear":
             layer = next((x for x in page["layers"] if x["id"] == key), None)
             if not layer or len(layer["worn"]) > 1 or not isinstance(target,str):
@@ -465,6 +515,7 @@ def update(editor, section, path, value, expected, error):
             raise error("write_failed", "The saved outfit edit affected another save section. No edits saved.")
     if reorders:
         built = _reorder_saved_kits(built, reorders, error)
+    _verify_untouched_outfits(data, built, targets, set(wear) | set(take_off), error)
     after = {who: snapshot(built, who) for who in pages}
     final_clothes = {who: {row["id"]:row for row in page["clothes"]} for who,page in after.items()}
     for field, target in value.items():

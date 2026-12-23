@@ -159,7 +159,7 @@ DOMAINS = (
         "id": "wardrobe",
         "title": "Wardrobe",
         "description": "Clothing, accessories and saved outfits",
-        "sections": ("d3f59a5e",),
+        "sections": ("d3f59a5e", "9653b39d"),
         "subnav": tuple({"id": who, "title": who.title(), "section": "d3f59a5e"}
                         for who in wardrobe_fields.PEOPLE),
     },

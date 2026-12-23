@@ -70,8 +70,8 @@
     "research_inputs": {
       "library": {
         "version": "1.0.0",
-        "manifest_sha256": "1e6aed77858814241dadc7d45e44003a0725f2b0be77384c04db58ac3280c0fd",
-        "commit": "720b7dacd7355939cad52fe2374e952de9b7beaf"
+        "manifest_sha256": "fcf5ebdc53667920b4c9cf8fb191488727da2a157750bd09684ed796ad61825d",
+        "commit": "4748e0addf78684bf6c572a8ffff21ad3024a952"
       },
       "dataset": {
         "version": "1.0.0",
@@ -79,6 +79,6 @@
         "commit": "53988cc25a8e3518a00be71d65a14318bf87cbb6"
       }
     },
-    "bundled_library_manifest_sha256": "0e7f6dd431ef167b6e0cf97d8fbca88d65ea029413498e82286e1dd1801f920e"
+    "bundled_library_manifest_sha256": "94545b20c14d58eb2f22ac451f9ea765141ce4a2a936261e90cc5b9e9d9ba7c6"
   }
 }
