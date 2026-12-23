@@ -17,6 +17,13 @@
     "sections/cards/card-family-world-points.tsv",
     "sections/cards/card-retest-leads.tsv",
     "sections/cards/world-pickups.md",
-    "sections/cards/card-replay-cases.tsv"
+    "sections/cards/card-replay-cases.tsv",
+    "sections/cards/fixed-card-audit.tsv",
+    "sections/cards/genesis-trilogy.md",
+    "sections/cards/final-14.md",
+    "sections/cards/foundcount-runs.tsv",
+    "sections/cards/foundcount-changes.tsv",
+    "sections/cards/pickup-scope.tsv",
+    "sections/cards/pickup-runs.tsv"
   ]
 }

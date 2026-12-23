@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Added standalone Card Hotfix 1.0.0 source and the 480-edition lookup. The editor atlas now has 344 observed pickup links. Existing preview downloads remain unchanged.
+
 - Skiller’s third 23 December snapshot (0b4304954f34) contains 618,841 IDs. It adds 8,228 IDs, bringing the shared lookup to 621,997. All 548 alternate names are preserved. The import adds 7,027 candidate IDs, 988 model IDs, 163 reconstructed model IDs and 50 bagged item GUIDs. Four of the 50 occur in the v1.0.2 reference save. None of the additions match the 466 recorded card GUIDs or their prop IDs. No editor writes changed.
 
 - Skiller’s second 23 December snapshot (673cae63fb06) brought the lookup to 613,769 IDs. Its 610,613 entries add 4,612 new IDs, cover 20 formerly local-only IDs and fill 853 display names. All 548 alternate names are preserved. The 20 newly covered project IDs include 15 Wyman parts, four appearance kits and one reconstructed category. Treat the 624 collectible placement GUIDs as location labels. They do not prove a pickup, map removal or a magazine read. No card associations or editor writes changed.

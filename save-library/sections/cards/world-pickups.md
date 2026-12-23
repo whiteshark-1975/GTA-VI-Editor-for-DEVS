@@ -1,25 +1,40 @@
-# Card locations through Run 25
+# Fixed card pickups · Runs 1–25 and Genesis
 
-A card can be held, marked found and still have no matching world pickup record. A sold card can still be marked found. Use the record at the exact site to investigate map persistence. An absent record cannot prove a pickup remains available.
+**468/480 resolved under the project rule (97.50%). 12 unresolved.** Use the [480-edition audit](fixed-card-audit.tsv) before planning visits. Count each collectible ID once across both players. One fixed location suffices. Do not send players to alternate sites to complete an edition.
 
-The current world table, atlas and archived evidence through Run 25 agree. The table contains 466 distinct GUIDs for 465 distinct props. There are 342 distinct GUID-to-card associations, 124 observed GUIDs without a card association and 138 catalog cards without a measured GUID. Fifteen Run 4 rows carry the historical batch_route_order label. All 15 have matching named props and editions 1.8–10.9 m from the associated pins. Do not use order to assign identities or request retests. These remain batch observations, not isolated pickups. Of 489 atlas card pins, 147 lack a measured association. All eight Book 26 alternate sites still need independent evidence. The research retest table has 162 candidate rows, including 39 based on sibling editions or shared scenario types and ten marked unresolved. Candidate rows represent research leads.
+| Evidence | Editions |
+|---|---:|
+| Recorded pickup associations including Chastity and Gerry Northgate | 344 |
+| Named world records verified against archived saves | 112 |
+| Single scenario point with two sibling editions | 10 |
+| Gold suppression test using a proxy | 1 |
+| Quinton Bronze count-only suppression | 1 |
 
-## Cleanup routes
+The binary score records identification. It does not claim that every location has passed a console suppression test. Only use observed, compatible records for writes. Keep the [pickup evidence table](../../generated/card-guid-pairings.tsv) separate from the identification score.
 
-The live cleanup guides regroup by straight-line proximity and include a free-text observation per pin in Copy summary. Keep each contributor’s baseline separate. At the Jacob Schneeman alternate pin, the Run 22 Moses save already records Georgia (Purple) about 7 m away. Do not assign that GUID to Jacob.
+## Recheck of both save sources
 
-The Run 25 revisit leaves [15 earlier-save checks](https://borderlands.be/card-booklets/run-25.html?batch=earlier-1). Vanessa Gold, Laki Maivia Bronze and Gerry Northgate are already held in the post-retry save. Mario Rugama Deep Red was confirmed on a separate visit. Captain Krueks is resolved. Book 26 checks eight alternate sites separately.
+All 25 numbered runs were checked against raw saves. The 361 archived report entries include revisions, repeated cards and non-pickups. Of those entries, 344 carry a world GUID. Each matched its recorded prop and coordinates. Run 05 branches from the same 75-card baseline as Run 04. The contributor's Runs 05, 11 and 23 end at 89, 103 and 116 cards. Run 24 includes a personal revisit of Run 23. Retry 25 starts at 28 cards, reaches 32 and then 33 with Mario. Baselines follow each player's history. Results share one pool. Never assign a GUID by pickup order.
 
-For the following six earlier-save cases, capture before and after each interaction where possible. If two actions cannot be separated, record that limitation.
+The initial pass read 405 distinct saves. A supplemental pass read 271 additional distinct archived files, including ZIP members and autosaves. One supplemental file could be read for world and found state only. The comparison covers all reported outcomes, including the two early duplicate slots. Missing historical paths do not count as additional saves.
 
-| Card | Capture |
-|---|---|
-| Quinton Allen (Silver) | Room 115 event. Save before opening the safe, after opening, and after taking the card when saving is allowed. Confirm the card prop separately from the safe GUID. |
-| Quinton Allen (Gold) | Start from an earlier save. Record exact container, stage and availability, then capture one card pickup without adjacent interactions. |
-| Gerry Northgate (Standard) | Return on a save where Gerry is uncollected. Lance was a separate observed prop and collectible. |
-| Anthony Herndon (Gold) | Start before opening the chest. Capture the card without taking the rifle. Validate chest, card and weapon evidence independently. |
-| Leroy Rook (Silver) | Revisit Apollo Aggregates before collection. Separate safe and card interactions. |
-| Leroy Rook (Bronze) | Capture keypad safe and card steps separately. Check whether the candidate props appear after opening or only after pickup. |
+All 113 additional world rows were already in the Run 17 snapshot. Each matches a pre-test raw record, its linked prop, position, team, internal player name or reviewed abbreviation, edition and found state. Each corresponding atlas label is within 20 metres. The Green and Dusty Pink John Morgan pins are close together, so use the edition on the prop. Vicki has two world points and counts once. Of the 112 editions, 78 also have a matching held item in the supplemental and main archive comparison. These structural matches are not new isolated pickup observations.
+
+## Genesis evidence
+
+Chastity, 15:28. Comparing the downloaded SARC0001 and SARC0003 shows Jason gained Chastity alone. All 16 injected records persisted and 0x5b7788d36c067352 was added at (-1168.28, -702.91), near card-americas-next-top-hooker-011. The proxy 0x0ceba9020bcce902 did not suppress this pickup. No alternate test is required.
+
+The [sixteen-candidate sheet](genesis-16.tsv) records the specific injected hypotheses. A negative candidate result does not override a match at a different fixed site. See [the trilogy comparison](genesis-trilogy.md) for the controls.
+
+## MonaLi$a Gold island test
+
+On 23 December 2026 the player observed MonaLi$a Gold absent with the full pool, absent with 70 additions ($6,000), absent with the single added record ($3,000), and visible again with the original 101 world records ($1,000). The single addition used GUID 0xd2c8e7da35c2b2cb with the Bronze prop, Bronze coordinates and a borrowed expiration record. This supports suppression at the island site with that test record. The game did not write a Gold ClearData row during three repeated pickups. Native Gold prop, position, expiration and the effect of the GUID alone remain unverified.
+
+## What still needs work
+
+The audit has 467 GUID associations. Of the 13 editions without an assigned GUID, Quinton Bronze has confirmed count-only suppression. The remaining 12 need visibility evidence. See [staged pickups](final-14.md). Container and ammo records remain separate.
+
+The scenario export has 13 definitions without an exported point. Missing points do not prove the game has no pickup state. Do not assign missing GUIDs from sequence alone.
 
 ## Evidence for clearing a location
 

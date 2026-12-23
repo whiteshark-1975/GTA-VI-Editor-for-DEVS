@@ -1,5 +1,7 @@
 # GTA VI Editor for DEVS
 
+[Card pickup hotfix 1.0.0](docs/CARD-HOTFIX.md) · Apply world records to a new decrypted save copy while keeping your card inventory intact.
+
 **Whiteshark Gaming · Windows x64 · Developer Preview 10.1**
 
 [All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Download Preview 10.1](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-10.1)
@@ -114,7 +116,7 @@ Choose **Read my save** and open [SARC0001](save-library/sample-save/SARC0001) t
 - [Desktop source](app/) and [local save engine](save-library/engine/)
 - [Library index](save-library/README.md) and [field dictionaries](save-library/sections/stats/field-index.tsv)
 - Hash lookup ([part 1](save-library/generated/hashes-and-pairings-1.tsv) and [part 2](save-library/generated/hashes-and-pairings-2.tsv)) · run `python save-library/join_hashes.py` to recreate one verified TSV. Preserve IDs as strings.
-- [Card evidence](save-library/11-collectible-cards.md) · [Developer TSV](save-library/generated/card-guid-pairings.tsv) · In the unreleased source through Run 25, 342 of 466 observed world records have both IDs paired. The remaining 124 need a full match. Inventory ownership alone cannot prove map clearance.
+- [Card evidence](save-library/11-collectible-cards.md) · [Developer TSV](save-library/generated/card-guid-pairings.tsv) · The current research includes 344 directly paired pickup observations and a separate 480-edition coverage audit. Inventory ownership alone cannot prove map clearance.
 
 The reader evolves as more saves are compared. Unverified mappings, some stunt units and in-game persistence need further checks. Report the tab, expected value, observed value and what happened after export and reopen. Keep personal saves and console IDs out of issues.
 

@@ -1,6 +1,8 @@
 # 11 — Collectible cards (480 / 18 sets)
 
-[Developer TSV with 342 matched world GUIDs](generated/card-guid-pairings.tsv) covers 341 matches from Runs 1–25 and one separate Gold Badge test. The 15 historical batch_route_order rows also have matching named props and coordinates. Pickup sequence alone never establishes identity. Keep the 64-bit IDs as hexadecimal text.
+[Current coverage](sections/cards/world-pickups.md) · [480-edition table](sections/cards/fixed-card-audit.tsv). Older run totals below describe historical evidence.
+
+[Developer TSV with 344 measured pickup associations](generated/card-guid-pairings.tsv) includes historical run observations and the subsequent Genesis pickups. The 15 historical batch_route_order rows also have matching named props and coordinates. Pickup sequence alone never establishes identity. Keep the 64-bit IDs as hexadecimal text.
 
 ## World pickup research through Run 25
 
