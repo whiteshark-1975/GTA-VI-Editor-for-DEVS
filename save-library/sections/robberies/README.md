@@ -1,5 +1,20 @@
 # Robberies and stores
 
+## Checklist totals
+
+The four job groups in the stats definitions match all 68 saved totals across 17 snapshots, including many zeroes. Resolve each fully hit sum separately.
+
+| Job | Included categories | Reference sum |
+| --- | --- | ---: |
+| Banks | Fleeca, Shorefront, Lombank, other banks | 8 + 6 + 6 + 2 = 22 |
+| Payday loans | Payday loan stores | 7 |
+| Smash and grabs | Pawn, jewellery | 15 + 20 = 35 |
+| Stick-ups | Convenience, fast food, liquor | 72 + 23 + 14 = 109 |
+
+Bars, gun shops, electronics, barbers, tattoo parlours, delis and ATMs cannot widen that last sum. In the modified Chapter 4 checkpoint those extra categories would incorrectly allow eight for a total of six. Vault hits use a different counter. An aggregate edit does not establish a location flag.
+
+The location catalogues and saved flags have different coverage. The stats convenience list includes A&L Surf Mart and Sarena’s Bargain Store. Sugar Shack was inferred in the older flag list and its lookup is deli_tw4_26_sg81443. The fast food list includes Hank’s Waffles and Burger Shot at Ocean Beach. The reference has no FlagState entry for either, even though Hank’s Waffles has a robbery counter. Never generate extra flags from group membership alone. For each disputed shop, compare a visit, a first full hit and a reload before revising the map writer.
+
 ## Door catalogue
 
 The **Door groups and names** dataset joins two tables using the entire 64-bit GUID. Preserve leading zeros. There are 188 groups with 2,913 memberships covering 2,577 distinct GUIDs. Of those, 811 occur among the 3,570 named door records. Keep repeated memberships, unnamed doors and ungrouped records separate.

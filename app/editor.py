@@ -716,17 +716,10 @@ class SaveEditor:
         except (KeyError, TypeError, featurelib.FeatureError):
             pass
         try:
-            lines = robberies.read(data)["lines"]
-            robbery_data = {line["key"]: line["typesMin"] for line in lines}
-            for line in lines:
-                if line["typesMin"] is not None:
-                    self._track_notes[line["key"]] = {
-                        "bounded": line["typesMin"] != line["typesMax"] or
-                                   not (line["typesConsistent"] and line["locationsConsistent"]),
-                        "upper": line["typesMax"]}
-            for key in ("bankjobs", "paydayloans", "smashngrabs", "stickups", "vaults"):
-                if isinstance(robbery_data.get(key), int):
-                    actuals[key] = robbery_data[key]
+            audits = robbery_fields.completion_group_audit(self._save)
+            for key, audit in audits.items():
+                self._track_notes[key] = {"robberyGroups":audit}
+                if isinstance(audit["total"],int):actuals[key]=audit["total"]
         except (KeyError, TypeError, featurelib.FeatureError):
             pass
         try:
@@ -1364,12 +1357,9 @@ class SaveEditor:
             values = []
             actual = self._completion_actuals().get(line["key"])
             if actual is not None:
-                values.append(
-                    self._actual_value(
-                        actual,
-                        unit="sets" if line["key"] == "kenton" else "count",
-                    )
-                )
+                entry=self._actual_value(actual,unit="sets" if line["key"]=="kenton" else "count")
+                if line["key"] in robberies.LINE_SUMS:entry["label"]="Category sum"
+                values.append(entry)
             percent = resolve("totalprogressmade", line["qual"], "story000")
             if percent:
                 if line["key"] in ("flamingos_or_playlists_1", "flamingos_or_playlists_2"):

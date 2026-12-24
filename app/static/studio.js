@@ -3361,22 +3361,23 @@ function completion(parent,records){
   }
   for(const r of records){
     if(r===overall||!r.track)continue;
-    const actual=get(r,"Actual in save"),counter=get(r,"Linked counter")||get(r,"Counter");
+    const actual=get(r,"Actual in save")||get(r,"Category sum"),counter=get(r,"Linked counter")||get(r,"Counter");
     const rate=pct(r),numeric=typeof rate?.value==="number",goal=r.target;
     const value=actual||counter;
     const count=value&&/^\d+$/.test(String(value.value))?BigInt(value.value):null;
     const limit=goal?BigInt(r.fullCredit||goal):null;
     const partial=r.bounded||["styles","magazines"].includes(r.track);
     const groupConflict=(r.challengeGroups||r.stuntGroups)?.some(g=>g.records==null||g.counter!=null&&g.counter!==g.records);
+    const flagMismatch=r.robberyGroups&&r.robberyGroups.flagsConsistent===false;
     const mismatch=groupConflict||!r.cardAudit&&!r.bonusStore&&!r.bounded&&actual&&counter&&String(actual.value)!==String(counter.value);
     const unavailable=!!r.partialResults||(["races","stunts","shootingranges"].includes(r.track)&&!actual);
-    const unknown=unavailable||!!r.collectionCredit&&!numeric;
+    const unknown=unavailable||!!r.collectionCredit&&!numeric||!!r.robberyGroups&&(r.robberyGroups.total==null||r.robberyGroups.aggregate==null);
     const stuntTotal=r.stuntGroups?.reduce((n,g)=>n+g.total,0);
     const remainingStunts=stuntTotal&&actual?stuntTotal-actual.value:null;
     const separate=r.track==="standouts";
     const exact=count!==null&&limit!==null&&!partial&&!mismatch&&!unknown&&!separate;
     const disagrees=exact&&numeric&&((rate.value>=100)!==(count>=limit));
-    const done=numeric&&rate.value>=100&&!mismatch&&!unknown&&!disagrees&&!remainingStunts;
+    const done=numeric&&rate.value>=100&&!mismatch&&!flagMismatch&&!unknown&&!disagrees&&!remainingStunts;
     const format=n=>r.measure==="dollars"?"$"+formattedStat("money",n):String(n);
     const track=node(pane,"article","","finish-track");
     groups.push([track,done]);
@@ -3384,7 +3385,8 @@ function completion(parent,records){
     const summary=node(d,"summary");
     const label=node(summary,"span","","finish-label");
     node(label,"strong",r.label.replace("Bret'S","Bret’s").replace("Waink","WAiNK"));
-    const note=r.track==="challenges"?creditText({records:actual?.value,counter:counter?.value,target:goal,percent:rate?.value})+(mismatch?" · Check values":""):mismatch?"Records "+(actual?.value??"unknown")+" · Counter "+(counter?.value??"unknown")+(groupConflict?" · Compare categories":" · Check mismatch"):
+    const note=r.robberyGroups?`Category sum ${r.robberyGroups.total??"Unknown"} · Aggregate ${r.robberyGroups.aggregate??"Unknown"} · Target ${goal}${flagMismatch?" · Location flags differ":""}`:
+      r.track==="challenges"?creditText({records:actual?.value,counter:counter?.value,target:goal,percent:rate?.value})+(mismatch?" · Check values":""):mismatch?"Records "+(actual?.value??"unknown")+" · Counter "+(counter?.value??"unknown")+(groupConflict?" · Compare categories":" · Check mismatch"):
       unknown?"Unverified requirement":separate?"Outside the 100% checklist":
       r.kentonAudit?"Sites fully sold "+(r.kentonAudit.sold??"unknown")+" / "+r.kentonAudit.sites+" · Set counter "+(counter?.value??"unknown")+" · Target "+goal:
       r.cardAudit?"Teams found "+count+" / "+r.cardAudit.teams+" · Target "+goal+" · Set counter "+(counter?.value??"unknown"):
@@ -3396,7 +3398,7 @@ function completion(parent,records){
       r.collectionCredit&&numeric?"Checklist target "+goal+" · Saved percentage":
       r.track==="story"?"Story progress only":limit?"Target "+format(limit)+" · count unknown":"Count unknown";
     const partialNote=r.partialResults&&r.partialResults.verified+" verified of "+r.partialResults.total+" · "+r.partialResults.unknown+" unknown";
-    node(label,"small",partialNote||(unavailable?"Records not available in this save":note),mismatch||unknown?"caution":"muted");
+    node(label,"small",partialNote||(unavailable?"Records not available in this save":note),mismatch||unknown||flagMismatch?"caution":"muted");
     if(remainingStunts!=null){
       node(label,"small","Working copy · "+actual.value+" / "+stuntTotal+" individual results · "+remainingStunts+" remaining","muted");
       const {edits,delta}=stagedStunts();
@@ -3410,12 +3412,35 @@ function completion(parent,records){
       meter.setAttribute("aria-label",r.label+" saved percentage");
     }
     node(bar,"b",unavailable?"—":(r.track==="stunts"?"Game credit ":"")+prettyStat(rate));
-    const remainingLabel=node(summary,"span",disagrees?"Check values":exact?(count>=limit?"Target met":format(limit-count)+" left"):
+    const remainingLabel=node(summary,"span",disagrees?"Check values":mismatch?"Check values":flagMismatch?"Check map flags":exact?(count>=limit?"Target met":format(limit-count)+" left"):
       done?"100% saved":mismatch?"Check values":separate&&actual?actual.value+" found":"View details","finish-left");
     const fields=node(d,"div","","finish-fields");
     if(unavailable)remainingLabel.textContent=r.partialResults?"Partial":"Unavailable";
     if(remainingStunts)remainingLabel.textContent=remainingStunts+" remaining";
-    for(const v of r.values)editStat(fields,r,v);
+    let aggregateInput;
+    for(const v of r.values){const input=editStat(fields,r,v);if(v===counter)aggregateInput=input;}
+    if(r.robberyGroups){
+      const audit=r.robberyGroups,section=node(fields,"section","","challenge-audit robbery-group-audit");
+      node(section,"strong",`Category sum ${audit.total??"Unknown"} · Saved aggregate ${audit.aggregate??"Unknown"}`);
+      const table=node(section,"table");table.setAttribute("aria-label",r.label+" category breakdown");
+      const head=node(node(table,"thead"),"tr");for(const h of ["Category","Saved count","Location flags"])node(head,"th",h).scope="col";
+      const rows=node(table,"tbody");
+      for(const member of audit.members){
+        const tr=node(rows,"tr"),label=node(tr,"th",member.label);label.scope="row";
+        if(member.hint)node(label,"small",member.hint,"muted");
+        node(tr,"td",member.counter??"Unknown");
+        node(tr,"td",member.flags??"Unknown",member.consistent===false?"caution":"muted");
+      }
+      node(section,"p",audit.flagsConsistent===false?"Saved location flags differ from some category counters. The category sum remains exact.":audit.flagsConsistent===true?"Mapped location flags agree with the category counters.":"Location flag agreement is unverified.",flagMismatch?"caution":"muted");
+      if(audit.control&&counter&&aggregateInput&&audit.control.path===counter.path){
+        button(section,"Use category sum",()=>{
+          aggregateInput.value=String(audit.control.value);aggregateInput.dispatchEvent(new Event("input"));
+          const draft=state.pending.get(pendingKey(counter));
+          if(draft){draft.robberySum=audit.control.expected;draft.description="Use exact category sum · "+audit.control.value;refreshApplyButton();}
+        });
+        node(section,"p","Stages the aggregate count only. Category counters, location flags and completion percentage stay independent.","muted");
+      }
+    }
     if(r.collectionCredit){
       const {caption,found,total}=r.collectionCredit;
       const section=node(fields,"section","","challenge-audit");

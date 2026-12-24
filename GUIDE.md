@@ -46,6 +46,8 @@ Add stops from multiple categories, choose a card site and use Nearest first to 
 
 ## Stats
 
+Expand a robbery line under Completion to see the categories included in its total. Use category sum stages a correction when the saved counter differs. Location flags, checklist percentages and individual business records remain separate.
+
 The visit planner groups 651 shop locations, including 35 with counters under Robberies. Fill missing visits to set zeroes to one while preserving return visits. A visit alone does not clear a robbery or mark a map discovery.
 
 Cocaine flamingos and Unique playlists each have a separate saved percentage. Changing one percentage leaves the other and the world records alone. The checklist asks for 100 flamingos out of 125 world locations. Seven music locations belong to two sets.

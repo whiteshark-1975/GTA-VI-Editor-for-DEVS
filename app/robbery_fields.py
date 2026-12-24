@@ -333,6 +333,67 @@ def robbery_stats(save):
     return None
 
 
+def completion_group_audit(save, info=None):
+    """The five exact checklist category sums, independent of mapped location flags."""
+    stats=robbery_stats(save)
+    if stats is None:return {}
+    duplicates=category_views.duplicate_stat_keys(stats)
+    root=fl.payload(stats.txt,fl.STATS)
+    if info is None:
+        try:info=r.read(save.orig)
+        except (fl.FeatureError,fl.money.SaveError,ValueError,TypeError,KeyError,IndexError):info={}
+    mapped={row['type']:row for row in info.get('types',[])}
+    type_map={q:(kind,label) for kind,(q,_,label) in r.ALL_TYPES.items() if kind!='kiosk'}
+    output={}
+    for key,(base,quals) in r.LINE_SUMS.items():
+        aggregate_base,aggregate_qual=r.LINES[key][2]
+        aggregate=verified_counter(stats,duplicates,aggregate_base,aggregate_qual)
+        members=[]
+        for qual in quals:
+            kind,label=type_map[qual];row=mapped.get(kind,{})
+            value=verified_counter(stats,duplicates,base,qual)
+            if key=='vaults':flags=row.get('vaultsHit');consistent=row.get('vaultConsistent');hint=''
+            else:
+                flags=row.get('fullyHit');consistent=row.get('consistent');hint=''
+                if kind=='convenience' and flags is not None:
+                    kiosks=row.get('kiosksFullyHit',0);flags+=kiosks
+                    if kiosks:hint=f'{kiosks} kiosk flags included'
+                if kind=='fastfood':hint='Story montage credit may lack a location flag'
+            members.append(dict(label=label,counter=value,flags=flags,consistent=consistent if value is not None else None,hint=hint))
+        total=sum(x['counter'] for x in members) if all(x['counter'] is not None for x in members) else None
+        signature=dict(key=key,aggregate=aggregate,members=[x['counter'] for x in members])
+        path=_stat_path(root,stats.row(aggregate_base,aggregate_qual)) if aggregate is not None else None
+        flags_known=all(x['consistent'] is not None for x in members)
+        output[key]=dict(members=members,total=total,aggregate=aggregate,flagsConsistent=all(x['consistent'] for x in members) if flags_known else None,
+            control=dict(path=path,expected=signature,value=total) if path and total is not None and total!=aggregate and 0<=total<=fl.M32 else None)
+    return output
+
+
+def plan_completion_sums(save,changes,error):
+    picks=[c for c in changes if 'robberySum' in c]
+    if not picks:return {}
+    audits=completion_group_audit(save);planned={}
+    for c in picks:
+        signature=c['robberySum'];key=signature.get('key') if isinstance(signature,dict) and isinstance(signature.get('key'),str) else None
+        audit=audits.get(key,{});control=audit.get('control')
+        if (not control or key in planned or signature!=control['expected'] or c.get('mode') is not None or c['section']!='0635cbd9' or c['path']!=control['path'] or
+                type(c['expected']) is not int or c['expected']!=audit['aggregate'] or type(c['value']) not in (int,str) or str(c['value'])!=str(control['value'])):
+            raise error('stale_field','Review the robbery category sum again. A saved counter may have changed.')
+        planned[key]=signature
+        if sum(1 for other in changes if other.get('section')=='0635cbd9' and other['path']==control['path'])!=1:
+            raise error('bad_request','Choose one edit for the robbery aggregate.')
+    return planned
+
+
+def verify_completion_sums(save,planned,error):
+    if not planned:return
+    audits=completion_group_audit(save)
+    for key,signature in planned.items():
+        audit=audits.get(key,{})
+        if [m['counter'] for m in audit.get('members',[])]!=signature['members'] or audit.get('aggregate')!=sum(signature['members']):
+            raise error('stale_field','Another edit changed a member of the robbery category sum. Apply those edits separately.')
+
+
 def location_flags(save):
     """Only trust flags from one well-formed Discovery section."""
     if sum(entry[0] == r.SEC_DISC for entry in save.ents) == 1:

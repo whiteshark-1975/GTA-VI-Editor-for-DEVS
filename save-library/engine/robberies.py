@@ -129,14 +129,10 @@ TILLS AND SAFES (banks and payday loan stores)
 
 LINE CHECKS (read: lines[*].typesMin / typesMax / typesConsistent, locationsConsistent, itemsAgree)
   * Each checklist line against its per-type counters: bankrobbery = the four bank types, paydayloanrobbery = payday,
-    smashngrabsrobbery = jewelry + pawn, robbedvaultsunique = the four banks' robbedvaultsunique; STICK UPS between
-    convenience + liquor + fast food and that plus the types that are 0 in every game-written save (delis, gun shops,
-    electronics, bars, barbers, tattoo parlours, ATMs). All of them
-    hold in the owner's 25 distinct saves (game-written and Save Garage edits), the 20 research saves and the mega
-    save. (Up to 1.45.0 the STICK UPS range allowed clothing instead of fast food; the narrower range is checked on
-    a 62% game-written save and the saves of one player, not yet on the research saves.) The 100% save fails four
-    (22 for 2, 7 for 2, 34 for 4, 50 for 8 to 11) and VAULTS HIT (8 for 5): its lines
-    were set without the locations behind them.
+    smashngrabsrobbery = jewelry + pawn, robbedvaultsunique = the four banks' robbedvaultsunique. OpenSix stat groups
+    identify holdupsrobbery as exactly convenience + fast food + liquor; other business counters are independent.
+    The historical 100% save failed several category checks because its aggregate lines were set without the
+    locations behind them.
   * locationsConsistent: the line's per-type counters against the flagged table locations (FlagState bit 0x80, 0x800
     for vaults; kiosks with the convenience stores). A hit location of these types missing from the table would show
     as a counter above its flags.
@@ -206,8 +202,8 @@ MONTAGE = {'fastfood': (0x04ceda3c, "Hank's Waffles")}
 # Up to 1.45.0 Dutch Courage was an inferred convenience store, so marking it raised the convenience stores' counter
 # instead of the liquor stores'. apply() moves that one count back when it marks liquor stores (see _dc_miscounted).
 DUTCH_COURAGE = 0xcbcf59dd
-# Types read but never written: no checklist line is known to count them (STICK UPS may count delis and gun shops,
-# see LINE CHECKS). A fully hit kiosk is counted on the convenience stores' counter (VIC: 5 = 4 stores + Brodies
+# Types read but never written by the location writer. The exact hold-up group excludes delis and gun shops.
+# A fully hit kiosk is counted on the convenience stores' counter (VIC: 5 = 4 stores + Brodies
 # Snack Bar), but there are about 80 kiosk locations, so kiosks are not among the line's 72 stores and are never marked.
 OTHER_TYPES = {
     'deli': ('delistorerobberylocations', None, 'Delis'),
@@ -218,20 +214,17 @@ OTHER_TYPES = {
 }
 ALL_TYPES = dict(TYPES, **OTHER_TYPES)
 
-# checklist line -> (counter base, the per-type qualifiers it is the sum of)
+# checklist line -> exact base and child category qualifiers (OpenSix stat groups).
 _BANK_QUALS = tuple(TYPES[t][0] for t in BANK_TYPES)
+STICKUP_TYPES = ('convenience', 'fastfood', 'liquor')
+STICKUP_SURE = tuple(ALL_TYPES[t][0] for t in STICKUP_TYPES)
 LINE_SUMS = {
     'bankjobs': (FULLYHIT, _BANK_QUALS),
     'paydayloans': (FULLYHIT, (TYPES['payday'][0],)),
     'smashngrabs': (FULLYHIT, (TYPES['jewelry'][0], TYPES['pawn'][0])),
+    'stickups': (FULLYHIT, STICKUP_SURE),
     'vaults': ('robbedvaultsunique', _BANK_QUALS),
 }
-# STICK UPS: convenience + liquor + fast food (Hank's Waffles from the story's montage included; clothing is not
-# counted, see the docstring), and possibly the types that are 0 in every game-written save. So it is checked as a range.
-STICKUP_TYPES = ('convenience', 'liquor', 'fastfood')
-STICKUP_SURE = tuple(ALL_TYPES[t][0] for t in STICKUP_TYPES)
-STICKUP_MAYBE = ('delistorerobberylocations', 'ammunationrobberylocations', 'electronicsstorerobberylocations',
-                 'barrobberylocations', 'barberrobberylocations', 'tattoorobberylocations', 'atmrobberylocations')
 
 # key: (label, total, counter (base, qualifier), percent qualifier or None, types, where it is shown)
 LINES = {
@@ -497,19 +490,14 @@ def _line_state(st, key):
 
 
 def _types_range(st, key):
-    """(min, max) the line counter may be, from its per-type counters; None when a counter is missing."""
+    """Exact category sum in the legacy (min, max) shape; None when a member counter is missing."""
     if key in LINE_SUMS:
         base, quals = LINE_SUMS[key]
-        vals = [st.value(base, q) for q in quals]
-        if None in vals:
+        records = [st.row(base, q) for q in quals]
+        if any(not row or row['type'] != 'u32' or type(row['value']) is not int or not 0 <= row['value'] <= fl.M32 for row in records):
             return None
-        return sum(vals), sum(vals)
-    if key == 'stickups':
-        sure = [st.value(FULLYHIT, q) for q in STICKUP_SURE]
-        maybe = [st.value(FULLYHIT, q) for q in STICKUP_MAYBE]
-        if None in sure + maybe:
-            return None
-        return sum(sure), sum(sure) + sum(maybe)
+        total=sum(row['value'] for row in records)
+        return total,total
     return None                                             # the Robberies page lines are per-type counters themselves
 
 

@@ -1073,6 +1073,7 @@ def batch(editor, body, verify, preview=False):
     range_counters.check_batch(editor, changes, EditorError)
     weapon_discovery.check_batch(editor, changes, EditorError)
     studied_fields.check_batch(editor, changes, EditorError)
+    robbery_sums=robbery_fields.plan_completion_sums(editor._save,changes,EditorError)
     robbery_fields.check_history_batch(editor._save, changes, EditorError)
     robbery_fields.check_bank_records_batch(editor._save, changes, EditorError)
     robbery_fields.check_extra_branch_batch(editor._save, changes, EditorError)
@@ -1534,6 +1535,9 @@ def batch(editor, body, verify, preview=False):
             import barber_fields
             effects.extend(barber_fields.apply(stage,original,barber_changes,EditorError))
         built = stage.working_path.read_bytes()
+        robbery_fields.verify_completion_sums(featurelib.Save(built),robbery_sums,EditorError)
+        for key,signature in robbery_sums.items():
+            effects.append(f"{robbery_fields.r.LINES[key][0].title()} · Aggregate {signature['aggregate']} → {sum(signature['members'])} · Category counters, location flags and percentage unchanged.")
         if animal_picks:
             memory = compendium._lists(featurelib.Save(built).text(compendium.SEC))[compendium.T_ANIMALS]
             selected = {int(ident, 16): flag for ident, flag in animal_picks.items()}
