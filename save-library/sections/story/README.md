@@ -1,5 +1,11 @@
 # Story, missions and heists
 
+## Replay text and branch identity
+
+The replay table contains 145 distinct mission IDs. All 115 distinct aliases in the Story Recap catalogue have an exact replay text match. Branch review covers 143 rows with 142 distinct members. Of those members, 124 have an exact description, including nine outside the recap aliases. The same member occurs twice in the branch matrix, so 125 rows can have text.
+
+Match the member ID directly. A shared title, a parent mission or a results owner does not establish which alternative ran. A description explains a possible replay. Only a separate saved record can establish completion. Continue collecting controlled Chapter 1 checkpoints before changing story state, housing or choice-dependent follow-up missions.
+
 [Read the metadata evidence](mission-evidence.md) · [mission-keys](mission-keys.tsv) · [story-links](story-links.tsv)
 
 [All topics](../README.md) · [AI file list](index.json)

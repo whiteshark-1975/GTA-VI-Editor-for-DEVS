@@ -2649,6 +2649,12 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .lure-inventory-status {display:flex;flex-wrap:wrap;gap:4px 8px}
 .lure-inventory-status small {color:#b4c9dc;font-size:11px}
 .lure-inventory-status small[data-present="true"] {color:#8aeace}
+.story-replay-text {margin:8px 0;padding:9px 12px;border:1px solid #344d63;border-radius:7px;background:#101d2c;min-width:0;overflow-wrap:anywhere}
+.story-replay-text summary {cursor:pointer;color:#a8e3f6;font-weight:600;font-size:12px}
+.story-replay-text p {margin:7px 0 0;font-size:13px;line-height:1.55}
+.story-replay-entry {border-top:1px solid #2b4053;padding-top:8px;margin-top:8px}
+.story-replay-entry small {font-size:12px}
+.progression .story-replay-text {max-width:380px;padding:6px 8px}
 .equipment-bulk-dialog .equipment-bulk-match {display:flex;align-items:center;gap:8px;cursor:pointer;background:#142639;border:1px solid #354c62;border-radius:8px;padding:10px;font-weight:650}
 .equipment-bulk-match input {margin:0;width:17px;height:17px;accent-color:#66e8d6}
 .equipment-bulk-dialog .equipment-bulk-match:has(:checked) {background:#123338;border-color:#51cabb;color:#aeffed}

@@ -336,6 +336,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Search for a detail from a mission, then expand the replay description to read it. Descriptions stay closed until you choose one. In **Compare story branches**, a description explains the possible event. Check the completion column for evidence from the current save.
+
 Mission alternatives share a title. **From stats** shows missions inferred from a positive medal where a completion record is missing. **Likely complete** is an inference, especially on edited saves. Expand a title to see the individual results. Changing a medal does not trigger a mission or change your chapter.
 
 Choose **Story Recap → Story state & events → Heist preparation** to see both heists, Hidden Charges tower progress and Monty’s intel. Use the chapter picker to jump to a title in the current filter. Compare opens the changed time, medal code or first changed challenge bit.

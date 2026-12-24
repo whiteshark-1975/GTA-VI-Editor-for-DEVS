@@ -22,6 +22,7 @@ def generate(research):
     unlock_rows = rows("unlock-membership")
     garment_ids = {int(r["Unlock ID"], 16) for r in unlock_rows
                    if r["Existing lookup"].startswith("garment_")}
+    branches = rows("branch-matrix")
     return {
         "cheats": [[r[k] for k in ("Tracker ID", "Unlock ID", "Simple threshold",
                                     "Stat base", "Stat qualifier", "Stat scope")]
@@ -38,8 +39,17 @@ def generate(research):
                                          "Group IDs", "Card inventory ID")]
                         for r in rows("collection-membership")],
         "branches": [[r[k] for k in ("Chapter", "Title", "Owner", "Member", "Member lookup", "Evidence")]
-                     for r in rows("branch-matrix")],
+                     for r in branches],
+        "replayDescriptions": replay_descriptions(rows("mission-replay"), {r["Member"] for r in branches}),
     }
+
+
+def replay_descriptions(rows, members):
+    """Only exact, unambiguous replay IDs shared by the branch matrix."""
+    counts = Counter(row["ID"] for row in rows)
+    return {row["ID"]: row["English matches"] for row in rows
+            if row["ID"] in members and counts[row["ID"]] == 1 and row["English matches"]
+            and fl.h(row["Mission"].lower()) == int(row["ID"],16)}
 
 
 def garment_awards(research, garment_ids):
@@ -435,7 +445,8 @@ def read(data, stat_path=None):
         return bool(count) if count <= 1 else None
 
     branches = [dict(chapter=chapter, title=title, owner=owner, member=member,
-                     name=lookup, evidence=evidence, completed=completed(member), kind=kinds.get(member))
+                     name=lookup, evidence=evidence, completed=completed(member), kind=kinds.get(member),
+                     replayDescription=meta.get("replayDescriptions", {}).get(member))
                 for chapter, title, owner, member, lookup, evidence in meta["branches"]]
     return dict(cheats=cheats, awards=awards, savedUnlocks=saved_unlocks,
                 unlockGroups=sorted(unlock_groups.values(), key=lambda r: (-r["total"], r["name"])),

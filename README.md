@@ -10,6 +10,8 @@
 
 [All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Download Preview 11](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-11)
 
+[Editor coverage by section](docs/opensix-section-audit.md) · Tests, supported changes and remaining gameplay checks.
+
 [Astra XO implementation notes for Jazz](docs/ASTRA-XO.md) - source links, build order and test cases.
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
@@ -61,7 +63,7 @@ Extract the whole ZIP before starting **Whiteshark GTA VI Editor.exe**.
 | [Gangs](GUIDE.md#gangs) | [Pick hideouts](docs/gangs-clear.png) across gangs or follow a location thumbnail. **Cleared** updates linked loot together. **Taken** controls individual pickups. Review linked changes before applying. |
 | [Robberies](GUIDE.md#robberies) | [Review multiple locations](docs/robberies-review.png) across business categories. Check individual registers, safes and vaults alongside location totals. |
 | [Challenges](GUIDE.md#challenges) | [Pick objectives](docs/challenge-selection.png) across eight groups and preview counters, skips and tracker changes. |
-| Story Recap | [Review replay results](docs/story-results.png), edit mission totals and select the last mission reference. See the [mission and stage research plan](save-library/06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) for playable rollback, which is still under investigation. |
+| Story Recap | Search mission descriptions, [review replay results](docs/story-results.png), edit mission totals and select the last mission reference. See the [mission and stage research plan](save-library/06-completion-dead-angles.md#mission-playbook-for-batches-of-up-to-15-manual-saves) for playable rollback, which is still under investigation. |
 | [Cheats](GUIDE.md#cheats) | [Preview menu unlocks](docs/cheats-bulk.png) by type or across all five categories. An unlock flag alone cannot establish use. |
 
 Availability varies by save. Read-only evidence, unsupported combinations and missing records can limit editing. See the [999% save’s full section index](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save) for real examples of all 16 sections.

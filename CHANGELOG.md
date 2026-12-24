@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Search Story Recap by replay description and open the text on demand. Branch details use exact mission IDs, including alternatives with a shared title.
+
 - Compare each character’s fishing gear with catch totals by lure. Jump from Equipment to Fishing and check the Relay Box and Parachute Backpack separately from the twelve objectives.
 
 - Mark weapon kits collected independently of ownership and discovery. Choose individual variants, filtered results or all 130 and review the selection before applying.

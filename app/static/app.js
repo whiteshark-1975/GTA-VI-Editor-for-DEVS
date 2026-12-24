@@ -5872,6 +5872,7 @@ function renderStoryRecords(parent,rows){
     ["Incomplete",r=>r.values.some(v=>v.label==="Actual in save" && v.value==="No")],
     ["From stats",r=>r.storyEvidence==="Stats-backed"],
     ["Multiple tasks",r=>r.storyRecords?.length>1],
+    ["Replay text",r=>r.replayDescriptions?.length],
     ["Without results",r=>!r.values.some(v=>v.path&&!v.readOnly)]
   ];
   for(const [name,test] of choices){
@@ -5904,7 +5905,7 @@ function renderStoryRecords(parent,rows){
     const times=field.values.filter(v=>v.unit==="ms");
     const saved=field.values.find(v=>v.label==="Actual in save")?.value;
     const count=records.filter(r=>r.recorded).length;
-    const expandable=records.length || field.storyParts?.length;
+    const expandable=records.length || field.storyParts?.length || field.replayDescriptions?.length;
     const panel=add(host,expandable?"details":"div","story-item");
     const heading=add(panel,expandable?"summary":"div","story-heading");
     const identity=add(heading,"span","story-identity");
@@ -5918,6 +5919,7 @@ function renderStoryRecords(parent,rows){
     if(medals.length)summary.push(medals.length===1?"Medal code "+medals[0].value:medals.length+" medal codes");
     if(flags.length)summary.push(flags.reduce((n,v)=>n+Number(v.value).toString(2).replaceAll("0","").length,0)+" flags set");
     if(summary.length)add(title,"small","story-brief",summary.join(" · "));
+    if(field.replayDescriptions?.length)add(title,"small","story-brief","Replay text available");
     const inferred=field.storyEvidence==="Stats-backed";
     const source=({"Record-backed":"Completion recorded","Stats-backed":"From saved medal","Partial evidence":"Some parts recorded","Unverified evidence":"Conflicting records"})[field.storyEvidence] || field.storyEvidence;
     add(heading,"span",saved==="Yes"&&!inferred?"good":"muted",inferred?"Likely complete":saved==="Yes"?"Completed":saved==="No"?"Incomplete":saved);
@@ -5965,6 +5967,16 @@ function renderStoryRecords(parent,rows){
         const label=part.records.length>1?part.records.length+" completion records":part.evidence;
         return field.storyParts.length>1?"Part "+(index+1)+" · "+label:label;
       }).join(" / ");
+    }
+    if(field.replayDescriptions?.length){
+      const replay=add(panel,"details","story-replay-text");
+      add(replay,"summary","",`Replay descriptions · ${field.replayDescriptions.length} · Spoilers`);
+      add(replay,"p","muted","Catalogue descriptions include possible alternatives. Use the saved completion evidence above to see your progress.");
+      for(const entry of field.replayDescriptions){
+        const part=add(replay,"section","story-replay-entry");
+        add(part,"small","muted",entry.status+(entry.recordCount?` · ${entry.recordCount} matching members`:""));
+        add(part,"p","",entry.description);
+      }
     }
     records.forEach((rec,index)=>{
       const line=add(panel,"div","story-result");
@@ -14628,6 +14640,7 @@ async function openProgression(opener,mission=""){
         ["Mission","Chapter","Evidence","Completion record","Type"],report.branches.map(r=>({
           cells:[r.title,pretty(r.chapter.replace(/-/g," ")),pretty(r.evidence),r.completed==null?"Unknown":r.completed?"Present":"Absent",r.kind?pretty(r.kind):"—"],
           note:branchLabels[r.name]||(r.name?pretty(r.name):"Unnamed entry"),
+          replayDescription:r.replayDescription,
           state:r.completed==null?"Unknown":r.completed?"Present":"Absent"}))]
     };
     const cheatRows=sections.cheats[2];
@@ -14800,7 +14813,7 @@ async function openProgression(opener,mission=""){
       select.hidden=!editable||active==="saved"||active==="action";footer.hidden=!editable&&!picks.size;
       select.textContent=active==="cheats"?"Unlock visible":"Select visible";
       lockVisible.hidden=active!=="cheats";
-      visible=rows.filter(r=>(!status.value||r.state===status.value)&&(!mission||active!=="story"||r.cells[0]===mission)&&[...r.cells,r.note].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
+      visible=rows.filter(r=>(!status.value||r.state===status.value)&&(!mission||active!=="story"||r.cells[0]===mission)&&[...r.cells,r.note,r.replayDescription].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
       count.textContent=visible.length+" / "+rows.length;
       area.replaceChildren();
       const table=add(area,"table"),header=add(add(table,"thead"),"tr");
@@ -14899,6 +14912,11 @@ async function openProgression(opener,mission=""){
             drill.onclick=()=>{const group=report.unlockGroups.find(r=>title(r)===row.cells[0]);switchTab("saved");status.value=group.name;draw();};
           }
           if(i===0&&row.note)add(cell,"small",row.note,"muted");
+          if(active==="story"&&i===0&&row.replayDescription){
+            const details=add(cell,"details","","story-replay-text");
+            add(details,"summary","Replay description · Spoilers");
+            add(details,"p",row.replayDescription);
+          }
           if(["Complete","Present","Unlocked"].includes(v))cell.className="pg-good";
         });
       }

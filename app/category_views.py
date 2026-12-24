@@ -1999,6 +1999,8 @@ def stage_story_results(editor, edits, error):
 
 
 def story_rows(editor, data, tab):
+    import progression_catalog
+
     fields = StatFields(editor)
     stats_duplicates = duplicate_stat_keys(fields.stats)
     records = tasks.records(editor._save)
@@ -2006,8 +2008,26 @@ def story_rows(editor, data, tab):
     repeated = {key for key, count in Counter(key for key, _ in records).items() if count > 1}
     unique_sections = all(sum(entry[0] == section for entry in editor._save.ents) == 1
                           for section in (featurelib.STATS, tasks.SEC_COMPLETION))
+    descriptions = progression_catalog.catalog().get("replayDescriptions", {})
 
-    def mission(record, owners):
+    def replay_descriptions(record, members):
+        entries = {}
+        for key in dict.fromkeys(members):
+            text = descriptions.get(f"{key:08x}")
+            if not text:
+                continue
+            status = ("Unverified completion record" if not unique_sections or key in repeated else
+                      "Completion record present" if key in completed else "No completion record")
+            pair = (text,status)
+            if pair in entries:
+                entries[pair]["recordCount"] = entries[pair].get("recordCount",1)+1
+            else:
+                entries[pair] = dict(description=text,status=status)
+        if entries:
+            record["replayDescriptions"] = list(entries.values())
+            record["searchAliases"] = " ".join(dict.fromkeys(text for text,_ in entries))
+
+    def mission(record, owners, members=None):
         # One localized title can cover several owners. A missing stat is not a zero.
         record["storyRecords"] = []
         for n, owner in enumerate(owners, 1):
@@ -2029,6 +2049,7 @@ def story_rows(editor, data, tab):
                 medalCode=str(medal["value"]) if medal else None,
                 bitsPath=bits["path"] if bits else None))
             attach(record, clock, medal, bits)
+        replay_descriptions(record, owners if members is None else members)
         return record
 
     titles = tasks._titles()
@@ -2110,13 +2131,12 @@ def story_rows(editor, data, tab):
         label = f"Story and optional · {optional['kind']}" if optional else (
             "Story mission" if record_count or done else "Saved results")
         record = row(title, label, actual, **({"Completion records": record_count} if record_count else {}))
-        import progression_catalog
         record["relatedEntries"] = progression_catalog.story_counts().get(title, 0)
         record.update(storyParts=details, storyEvidence=(
             "Record-backed" if done == len(details) and all(part["records"] for part in details) else
             "Stats-backed" if done == len(details) else "Partial evidence" if done else
             "Unverified evidence" if ambiguous else "Results only" if owners else "No completion record"))
-        mission(record, owners)
+        mission(record, owners, (key for branch, _ in parts for key in branch))
         for detail, (branch, owner) in zip(details, parts):
             if not detail["records"]:
                 continue
