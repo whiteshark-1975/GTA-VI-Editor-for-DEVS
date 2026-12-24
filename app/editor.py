@@ -83,6 +83,7 @@ import encounter_fields  # noqa: E402
 import radio_fields  # noqa: E402
 import race_results
 import animal_history
+import hunting_sales
 import animal_stat_creation
 import bottle_records
 import contact_progress
@@ -2169,6 +2170,7 @@ class SaveEditor:
             **({"studiedCounters": studied_counters} if studied_counters else {}),
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
+            **({"huntingSales": hunting_sales.snapshot(self._save)} if (domain,subnav)==("animals","hunting") and not raw else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
             **({"radioFlags": radio_fields.snapshot(self.working_path.read_bytes())} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"ocioPickups": category_views.ocio_rows(self)}

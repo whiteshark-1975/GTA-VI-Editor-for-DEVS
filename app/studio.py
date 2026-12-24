@@ -1086,6 +1086,8 @@ def batch(editor, body, verify, preview=False):
     cheat_extras.check_batch(editor._save, changes, EditorError)
     additional_stats.check_batch(changes, EditorError)
     animal_history.check_batch(editor, changes, EditorError)
+    import hunting_sales
+    hunting_sales.check_batch(editor._save,changes,EditorError)
     animal_stat_creation.check_batch(changes, EditorError)
     try:
         challenge_scores.check_batch(editor._save, changes, EditorError)
@@ -1273,7 +1275,7 @@ def batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour',
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale',
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1522,6 +1524,9 @@ def batch(editor, body, verify, preview=False):
         if radio_changes:
             import radio_fields
             effects.extend(radio_fields.apply(stage,original,radio_changes,EditorError))
+        hunting_changes=[c for c in changes if c.get("mode")=="hunting_sale"]
+        if hunting_changes:
+            effects.extend(hunting_sales.apply(stage,original,hunting_changes,EditorError))
         vest_changes=[c for c in changes if c.get("mode")=="vest_colour"]
         if vest_changes:
             import vest_fields

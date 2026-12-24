@@ -1,0 +1,1036 @@
+{
+ "00b907d4": {
+  "name": "Albino Spectacled Caiman",
+  "legendary": false,
+  "prices": {
+   "69905ad4": [
+    "Albino Spectacled Caiman (Pristine)",
+    2250
+   ],
+   "f1f04a01": [
+    "Albino Spectacled Caiman (Good)",
+    1300
+   ]
+  }
+ },
+ "07cea999": {
+  "name": "Cubalaya Chicken",
+  "legendary": false,
+  "prices": {}
+ },
+ "0b50cead": {
+  "name": "Leonida Black Panther",
+  "legendary": false,
+  "prices": {
+   "08983124": [
+    "Beaded Collar Black Panther (Pristine)",
+    13000
+   ],
+   "a570f661": [
+    "Leonida Black Panther (Good)",
+    1950
+   ],
+   "d44afe72": [
+    "Leonida Black Panther (Pristine)",
+    3400
+   ],
+   "ed78a12f": [
+    "Beaded Collar Black Panther (Good)",
+    7400
+   ]
+  }
+ },
+ "151d06a0": {
+  "name": "Unique Black Bear",
+  "legendary": true,
+  "prices": {
+   "05f42c33": [
+    "Unique Bear (Good)",
+    6800
+   ],
+   "5a01468d": [
+    "Unique Bear (Pristine)",
+    12000
+   ]
+  }
+ },
+ "165901f7": {
+  "name": "American Black Bear",
+  "legendary": false,
+  "prices": {
+   "ace9d76b": [
+    "American Black Bear (Good)",
+    480
+   ],
+   "d4167008": [
+    "American Black Bear (Pristine)",
+    840
+   ]
+  }
+ },
+ "21d94d34": {
+  "name": "Nutria",
+  "legendary": false,
+  "prices": {
+   "1464ec4f": [
+    "Nutria (Pristine)",
+    320
+   ],
+   "cc2df1a9": [
+    "Nutria (Good)",
+    180
+   ]
+  }
+ },
+ "246aeef1": {
+  "name": "Leonida Panther",
+  "legendary": false,
+  "prices": {
+   "038fb580": [
+    "Leonida Panther (Good)",
+    720
+   ],
+   "3676b702": [
+    "Leonida Panther (Pristine)",
+    1300
+   ]
+  }
+ },
+ "2d7f701d": {
+  "name": "Cane Toad",
+  "legendary": false,
+  "prices": {
+   "39fc3289": [
+    "Cane Toad (Pristine)",
+    160
+   ],
+   "8e31fb26": [
+    "Cane Toad (Good)",
+    115
+   ]
+  }
+ },
+ "2e92cfed": {
+  "name": "Leonida Wild Turkey",
+  "legendary": false,
+  "prices": {
+   "4086e9c5": [
+    "Leonida Wild Hen (Pristine)",
+    310
+   ],
+   "5c4fcaa1": [
+    "Leonida Wild Tom (Good)",
+    210
+   ],
+   "a24d73cf": [
+    "Leonida Wild Tom (Pristine)",
+    365
+   ],
+   "e4ec8c90": [
+    "Leonida Wild Hen (Good)",
+    180
+   ]
+  }
+ },
+ "31043138": {
+  "name": "Indian Peacock",
+  "legendary": false,
+  "prices": {
+   "06f9797f": [
+    "Indian Peacock (Pristine)",
+    320
+   ],
+   "661cb1fd": [
+    "Indian Peacock (Good)",
+    180
+   ]
+  }
+ },
+ "3161f5be": {
+  "name": "Leonida Wild White Tom",
+  "legendary": false,
+  "prices": {
+   "4665f945": [
+    "Leonida Wild White Tom (Good)",
+    910
+   ],
+   "625543af": [
+    "Leonida Wild White Tom (Pristine)",
+    1600
+   ]
+  }
+ },
+ "355331fa": {
+  "name": "Eastern Cottontail Rabbit",
+  "legendary": false,
+  "prices": {
+   "7371edb4": [
+    "Eastern Cottontail Rabbit (Pristine)",
+    200
+   ],
+   "cf9f134d": [
+    "Eastern Cottontail Rabbit (Good)",
+    140
+   ]
+  }
+ },
+ "3583dd57": {
+  "name": "Spotted Wild Boar",
+  "legendary": false,
+  "prices": {
+   "80ea8646": [
+    "Spotted Wild Boar (Pristine)",
+    2500
+   ],
+   "ab6c1985": [
+    "Spotted Wild Boar (Good)",
+    1450
+   ]
+  }
+ },
+ "3627b478": {
+  "name": "American Crocodile",
+  "legendary": false,
+  "prices": {
+   "05ac10cc": [
+    "American Crocodile (Good)",
+    255
+   ],
+   "0f5aacba": [
+    "American Crocodile (Good)",
+    440
+   ],
+   "62a1f350": [
+    "American Crocodile (Pristine)",
+    775
+   ],
+   "9bb5491a": [
+    "American Crocodile (Pristine)",
+    440
+   ],
+   "b1cfebdc": [
+    "American Crocodile (Pristine)",
+    535
+   ],
+   "eccf608e": [
+    "American Crocodile (Good)",
+    305
+   ]
+  }
+ },
+ "367d1200": {
+  "name": "Wild Boar",
+  "legendary": false,
+  "prices": {
+   "4c65dbe6": [
+    "Wild Boar (Pristine)",
+    480
+   ],
+   "538e7429": [
+    "Wild Boar (Good)",
+    275
+   ]
+  }
+ },
+ "3a399858": {
+  "name": "Holstein Cattle",
+  "legendary": false,
+  "prices": {}
+ },
+ "3aa89429": {
+  "name": "Marsh Rabbit",
+  "legendary": false,
+  "prices": {
+   "33312427": [
+    "Marsh Rabbit (Pristine)",
+    255
+   ],
+   "7da7f0b3": [
+    "Marsh Rabbit (Good)",
+    145
+   ]
+  }
+ },
+ "3c1dae67": {
+  "name": "Unique Crocodile",
+  "legendary": true,
+  "prices": {
+   "842daa30": [
+    "Unique Crocodile (Good)",
+    16250
+   ],
+   "8f4972f5": [
+    "Unique Crocodile (Pristine)",
+    28250
+   ]
+  }
+ },
+ "420acb0e": {
+  "name": "Eastern Gray Squirrel",
+  "legendary": false,
+  "prices": {
+   "4e24c179": [
+    "Eastern Gray Squirrel (Pristine)",
+    140
+   ],
+   "781b6dd0": [
+    "Eastern Gray Squirrel (Good)",
+    115
+   ]
+  }
+ },
+ "46c560e0": {
+  "name": "Piebald Whitetail Buck",
+  "legendary": false,
+  "prices": {
+   "230cd064": [
+    "Piebald Whitetail Buck (Good)",
+    1300
+   ],
+   "ab8e7b8f": [
+    "Piebald Whitetail Buck (Pristine)",
+    2250
+   ]
+  }
+ },
+ "4a86d088": {
+  "name": "Northern Albino Raccoon",
+  "legendary": false,
+  "prices": {
+   "053bd42a": [
+    "Northern Albino Raccoon (Pristine)",
+    1600
+   ],
+   "f14b782d": [
+    "Northern Albino Raccoon (Good)",
+    910
+   ]
+  }
+ },
+ "4ac7e236": {
+  "name": "Corn Snake",
+  "legendary": false,
+  "prices": {
+   "41e9a07c": [
+    "Corn Snake (Pristine)",
+    170
+   ],
+   "8804ef7c": [
+    "Corn Snake (Good)",
+    135
+   ]
+  }
+ },
+ "4e4be138": {
+  "name": "Ginger Longhair",
+  "legendary": false,
+  "prices": {}
+ },
+ "51a7ec17": {
+  "name": "Blue Axanthic Iguana",
+  "legendary": false,
+  "prices": {
+   "0bf1e8bc": [
+    "Blue Axanthic Iguana (Good)",
+    665
+   ],
+   "586a4968": [
+    "Blue Axanthic Iguana (Pristine)",
+    1200
+   ]
+  }
+ },
+ "5587611d": {
+  "name": "Box Turtle",
+  "legendary": false,
+  "prices": {
+   "50031af3": [
+    "Box Turtle (Pristine)",
+    140
+   ],
+   "cbabaa56": [
+    "Box Turtle (Good)",
+    115
+   ]
+  }
+ },
+ "5822a301": {
+  "name": "Albino American Alligator",
+  "legendary": false,
+  "prices": {
+   "3ceddea6": [
+    "Albino American Alligator (Good)",
+    2100
+   ],
+   "3e8fd52a": [
+    "Golf Course Alligator (Good)",
+    14250
+   ],
+   "9f42798c": [
+    "Albino American Alligator (Pristine)",
+    3650
+   ],
+   "fb0a3c1e": [
+    "Golf Course Alligator (Pristine)",
+    25000
+   ]
+  }
+ },
+ "5bacfb3d": {
+  "name": "Whitetail Deer",
+  "legendary": false,
+  "prices": {
+   "1384c816": [
+    "Whitetail Buck (Pristine)",
+    505
+   ],
+   "548a74a3": [
+    "Whitetail Buck (Good)",
+    290
+   ],
+   "81cd863a": [
+    "Whitetail Doe (Good)",
+    220
+   ],
+   "8595d1dc": [
+    "Whitetail Doe (Pristine)",
+    380
+   ]
+  }
+ },
+ "5f35f70b": {
+  "name": "Leonida Cottonmouth Snake",
+  "legendary": false,
+  "prices": {
+   "79143356": [
+    "Leonida Cottonmouth (Good)",
+    180
+   ],
+   "d66c9e94": [
+    "Leonida Cottonmouth (Pristine)",
+    320
+   ]
+  }
+ },
+ "615b0213": {
+  "name": "Eastern Spotted Skunk",
+  "legendary": false,
+  "prices": {
+   "0b4ad810": [
+    "Eastern Spotted Skunk (Pristine)",
+    290
+   ],
+   "18cadcfb": [
+    "Eastern Spotted Skunk (Good)",
+    165
+   ]
+  }
+ },
+ "62ac7c3d": {
+  "name": "North American River Otter",
+  "legendary": false,
+  "prices": {
+   "72a41d15": [
+    "North American River Otter (Pristine)",
+    310
+   ],
+   "871a26e1": [
+    "North American River Otter (Good)",
+    180
+   ]
+  }
+ },
+ "62c90b38": {
+  "name": "Unique Swamp Alligator",
+  "legendary": true,
+  "prices": {
+   "2d531daf": [
+    "Unique Alligator (Pristine)",
+    13750
+   ],
+   "440e0ad1": [
+    "Unique Alligator (Good)",
+    7900
+   ]
+  }
+ },
+ "65d7cc8d": {
+  "name": "Golden Fox",
+  "legendary": false,
+  "prices": {
+   "21dc283c": [
+    "Golden Fox (Pristine)",
+    2300
+   ],
+   "8f67f7ed": [
+    "Golden Fox (Good)",
+    1350
+   ]
+  }
+ },
+ "6c94f124": {
+  "name": "Softshell Turtle",
+  "legendary": false,
+  "prices": {
+   "8a56500b": [
+    "Softshell Turtle (Good)",
+    140
+   ],
+   "d038a801": [
+    "Softshell Turtle (Pristine)",
+    245
+   ]
+  }
+ },
+ "6d96dc11": {
+  "name": "Mottled Duck",
+  "legendary": false,
+  "prices": {
+   "b83dd765": [
+    "Mottled Duck (Good)",
+    140
+   ],
+   "bd484d48": [
+    "Mottled Duck (Pristine)",
+    200
+   ]
+  }
+ },
+ "6e8f7845": {
+  "name": "Unique Buck",
+  "legendary": true,
+  "prices": {
+   "74e81f6b": [
+    "Unique Deer (Pristine)",
+    11250
+   ],
+   "b7f0046f": [
+    "Unique Deer (Good)",
+    6400
+   ]
+  }
+ },
+ "71165689": {
+  "name": "Black Fox",
+  "legendary": false,
+  "prices": {
+   "1119aa3e": [
+    "Black Fox (Good)",
+    1350
+   ],
+   "7118259e": [
+    "Black Fox (Pristine)",
+    2300
+   ]
+  }
+ },
+ "71d3bbd3": {
+  "name": "Unique Panther",
+  "legendary": true,
+  "prices": {
+   "997b218d": [
+    "Unique Panther (Pristine)",
+    15000
+   ],
+   "c424e7da": [
+    "Unique Panther (Good)",
+    8600
+   ]
+  }
+ },
+ "83d91ead": {
+  "name": "Bengal Tiger",
+  "legendary": false,
+  "prices": {
+   "2af4334b": [
+    "Bengal Tiger (Good)",
+    6100
+   ],
+   "2ec408af": [
+    "Diamond Collar Bengal Tiger (Pristine)",
+    12250
+   ],
+   "a47d816f": [
+    "Beaded Collar Bengal Tiger (Pristine)",
+    9700
+   ],
+   "a7ddc4cc": [
+    "Diamond Collar Bengal Tiger (Good)",
+    6900
+   ],
+   "c3af40a5": [
+    "Beaded Collar Bengal Tiger (Good)",
+    5600
+   ],
+   "e7fc0cbd": [
+    "Bengal Tiger (Pristine)",
+    10750
+   ]
+  }
+ },
+ "83fdec2b": {
+  "name": "Northern Raccoon",
+  "legendary": false,
+  "prices": {
+   "948803e3": [
+    "Northern Raccoon (Good)",
+    130
+   ],
+   "d20b64e9": [
+    "Northern Raccoon (Pristine)",
+    225
+   ]
+  }
+ },
+ "8431ef2c": {
+  "name": "Gray Fox",
+  "legendary": false,
+  "prices": {
+   "d94724eb": [
+    "Gray Fox (Pristine)",
+    450
+   ],
+   "eeefbe1e": [
+    "Gray Fox (Good)",
+    260
+   ]
+  }
+ },
+ "88af0c2e": {
+  "name": "Soot-Spotted Cottontail Rabbit",
+  "legendary": false,
+  "prices": {
+   "30942078": [
+    "Soot-Spotted Cottontail Rabbit (Good)",
+    1050
+   ],
+   "6b60b454": [
+    "Soot-Spotted Cottontail Rabbit (Pristine)",
+    1800
+   ]
+  }
+ },
+ "8a1f42bf": {
+  "name": "Leonida Kingsnake",
+  "legendary": false,
+  "prices": {
+   "6314b21e": [
+    "Leonida Kingsnake (Pristine)",
+    170
+   ],
+   "87cdb8a7": [
+    "Leonida Kingsnake (Good)",
+    135
+   ]
+  }
+ },
+ "8f654394": {
+  "name": "Nile Monitor",
+  "legendary": false,
+  "prices": {
+   "63fa4b11": [
+    "Nile Monitor (Pristine)",
+    440
+   ],
+   "95006fc5": [
+    "Nile Monitor (Good)",
+    255
+   ]
+  }
+ },
+ "9ad2d0c6": {
+  "name": "Eastern Diamondback Rattlesnake",
+  "legendary": false,
+  "prices": {
+   "447e8c62": [
+    "Eastern Diamondback Rattlesnake (Pristine)",
+    290
+   ],
+   "c94920d1": [
+    "Eastern Diamondback Rattlesnake (Good)",
+    165
+   ]
+  }
+ },
+ "9cffb50a": {
+  "name": "Unique Wild Boar",
+  "legendary": true,
+  "prices": {
+   "6e0569a3": [
+    "Unique Boar (Good)",
+    10500
+   ],
+   "b37b58cb": [
+    "Unique Boar (Pristine)",
+    18250
+   ]
+  }
+ },
+ "9fa41c79": {
+  "name": "Karkinos",
+  "legendary": false,
+  "prices": {
+   "661d1d51": [
+    "Karkinos (Good)",
+    11500
+   ],
+   "de7184aa": [
+    "Karkinos (Pristine)",
+    20250
+   ]
+  }
+ },
+ "a21653a7": {
+  "name": "Leonida Bobcat",
+  "legendary": false,
+  "prices": {
+   "096c6ee5": [
+    "Leonida Bobcat (Good)",
+    400
+   ],
+   "1b818486": [
+    "Leonida Bobcat (Pristine)",
+    700
+   ]
+  }
+ },
+ "a7efba2b": {
+  "name": "Leonida Black Bobcat",
+  "legendary": false,
+  "prices": {
+   "afa24201": [
+    "Leonida Black Bobcat (Good)",
+    1150
+   ],
+   "bfe29971": [
+    "Leonida Black Bobcat (Pristine)",
+    2050
+   ]
+  }
+ },
+ "a986d6ec": {
+  "name": "Canada Goose",
+  "legendary": false,
+  "prices": {
+   "15dbae83": [
+    "Canada Goose (Good)",
+    200
+   ],
+   "a73cbbba": [
+    "Canada Goose (Pristine)",
+    355
+   ]
+  }
+ },
+ "a99ef737": {
+  "name": "Nine-Banded Armadillo",
+  "legendary": false,
+  "prices": {
+   "173f20c9": [
+    "Nine-Banded Armadillo (Pristine)",
+    255
+   ],
+   "65f4fc6e": [
+    "Nine-Banded Armadillo (Good)",
+    145
+   ]
+  }
+ },
+ "ac3d0087": {
+  "name": "Gloriana Opossum",
+  "legendary": false,
+  "prices": {
+   "208149f1": [
+    "Gloriana Opossum (Good)",
+    160
+   ],
+   "473878bb": [
+    "Gloriana Opossum (Pristine)",
+    280
+   ]
+  }
+ },
+ "b3667cdd": {
+  "name": "Green Iguana",
+  "legendary": false,
+  "prices": {
+   "194e64e7": [
+    "Adult Green Iguana (Pristine)",
+    200
+   ],
+   "81a7f37e": [
+    "Adult Green Iguana (Good)",
+    140
+   ],
+   "86669f41": [
+    "Juvenile Green Iguana (Pristine)",
+    140
+   ],
+   "f8095e97": [
+    "Juvenile Green Iguana (Good)",
+    115
+   ]
+  }
+ },
+ "bdca9b8c": {
+  "name": "Eastern Coral Snake",
+  "legendary": false,
+  "prices": {
+   "57e72b27": [
+    "Eastern Coral Snake (Good)",
+    145
+   ],
+   "8bf0e6d7": [
+    "Eastern Coral Snake (Pristine)",
+    255
+   ]
+  }
+ },
+ "c038cabb": {
+  "name": "Unique Coyote",
+  "legendary": true,
+  "prices": {
+   "2daad74e": [
+    "Unique Coyote (Good)",
+    9500
+   ],
+   "8136266c": [
+    "Unique Coyote (Pristine)",
+    16750
+   ]
+  }
+ },
+ "c3eab4fd": {
+  "name": "Northern Silver Coyote",
+  "legendary": false,
+  "prices": {
+   "92337282": [
+    "Northern Silver Coyote (Pristine)",
+    2850
+   ],
+   "e5af5bbb": [
+    "Northern Silver Coyote (Good)",
+    1650
+   ]
+  }
+ },
+ "c412574d": {
+  "name": "Leghorn Chicken",
+  "legendary": false,
+  "prices": {}
+ },
+ "ca90372f": {
+  "name": "Round-Tailed Muskrat",
+  "legendary": false,
+  "prices": {
+   "75fbc9d2": [
+    "Round-Tailed Muskrat (Good)",
+    180
+   ],
+   "b8b10b61": [
+    "Round-Tailed Muskrat (Pristine)",
+    320
+   ]
+  }
+ },
+ "cb57b1a2": {
+  "name": "Super Red Iguana",
+  "legendary": false,
+  "prices": {
+   "08f159f4": [
+    "Super Red Iguana (Pristine)",
+    1550
+   ],
+   "4b0fc783": [
+    "Super Red Iguana (Good)",
+    865
+   ]
+  }
+ },
+ "cde64dea": {
+  "name": "Red Fox",
+  "legendary": false,
+  "prices": {
+   "34b38765": [
+    "American Red Fox (Good)",
+    260
+   ],
+   "72b10959": [
+    "American Red Fox (Pristine)",
+    450
+   ]
+  }
+ },
+ "d168511d": {
+  "name": "Spectacled Caiman",
+  "legendary": false,
+  "prices": {
+   "9d46ddcd": [
+    "Spectacled Caiman (Good)",
+    220
+   ],
+   "b9545b53": [
+    "Spectacled Caiman (Pristine)",
+    380
+   ]
+  }
+ },
+ "df411a45": {
+  "name": "American Alligator",
+  "legendary": false,
+  "prices": {
+   "0b8da305": [
+    "American Alligator (Good)",
+    325
+   ],
+   "13a5f2d0": [
+    "Gary the Alligator (Good)",
+    5900
+   ],
+   "3006e604": [
+    "Gary the Alligator (Pristine)",
+    10500
+   ],
+   "322b3cb7": [
+    "Jumbo the Alligator (Good)",
+    7400
+   ],
+   "55c863ff": [
+    "American Alligator (Good)",
+    260
+   ],
+   "973bb452": [
+    "American Alligator (Pristine)",
+    450
+   ],
+   "99ab5804": [
+    "American Alligator (Pristine)",
+    505
+   ],
+   "aab1be19": [
+    "American Alligator (Good)",
+    290
+   ],
+   "b0f31710": [
+    "American Alligator (Pristine)",
+    570
+   ],
+   "d3ad4cfa": [
+    "Jumbo the Alligator (Pristine)",
+    13000
+   ]
+  }
+ },
+ "df47f33b": {
+  "name": "Polar Bear",
+  "legendary": false,
+  "prices": {
+   "4a760078": [
+    "Polar Bear (Good)",
+    9800
+   ],
+   "72f5a84c": [
+    "Polar Bear (Pristine)",
+    17250
+   ]
+  }
+ },
+ "e084c821": {
+  "name": "Northern Coyote",
+  "legendary": false,
+  "prices": {
+   "4e1152ef": [
+    "Northern Coyote (Good)",
+    240
+   ],
+   "e2356a5d": [
+    "Northern Coyote (Pristine)",
+    420
+   ]
+  }
+ },
+ "e41ea0bc": {
+  "name": "Snapping Turtle",
+  "legendary": false,
+  "prices": {
+   "3a35a301": [
+    "Snapping Turtle (Pristine)",
+    310
+   ],
+   "f760a65e": [
+    "Snapping Turtle (Good)",
+    180
+   ]
+  }
+ },
+ "e5764c5d": {
+  "name": "North American White River Otter",
+  "legendary": false,
+  "prices": {
+   "3ca65183": [
+    "White River Otter (Good)",
+    1050
+   ],
+   "78a0f8d9": [
+    "White River Otter (Pristine)",
+    1800
+   ]
+  }
+ },
+ "e8227060": {
+  "name": "Mosaic Mottled Duck",
+  "legendary": false,
+  "prices": {
+   "3380ba6b": [
+    "Mosaic Mottled Duck (Good)",
+    935
+   ],
+   "5ed4fe5f": [
+    "Mosaic Mottled Duck (Pristine)",
+    1650
+   ]
+  }
+ },
+ "ee9f2447": {
+  "name": "Northern Black Coyote",
+  "legendary": false,
+  "prices": {
+   "e29743d5": [
+    "Northern Black Coyote (Good)",
+    1450
+   ],
+   "f73807f3": [
+    "Northern Black Coyote (Pristine)",
+    2500
+   ]
+  }
+ },
+ "f744c689": {
+  "name": "Gulf Coast Box Turtle",
+  "legendary": false,
+  "prices": {
+   "11d67023": [
+    "Gulf Coast Box Turtle (Good)",
+    1050
+   ],
+   "940697dd": [
+    "Gulf Coast Box Turtle (Pristine)",
+    1850
+   ]
+  }
+ },
+ "fdc10b19": {
+  "name": "Unique White Fox",
+  "legendary": true,
+  "prices": {
+   "b4c09bbe": [
+    "Unique Fox (Pristine)",
+    18250
+   ],
+   "e5fc56d3": [
+    "Unique Fox (Good)",
+    10500
+   ]
+  }
+ }
+}

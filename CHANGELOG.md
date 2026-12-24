@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Record hunting sales at 156 catalogue prices across 65 species. Update linked totals without affecting wallet balances, inventory or target decks.
+
 - Compare five robbery totals against their category counters. Correct a mismatched aggregate without rewriting location flags. Stick-ups now count only convenience, fast food and liquor stores.
 
 - Review 651 shop visit counters together and fill missing visits without overwriting higher totals or changing robbery flags.

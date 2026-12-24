@@ -2961,3 +2961,22 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .visit-plan-actions {justify-content:flex-end;}
 @media (max-width:500px){.visit-plan-dialog {padding:10px;}.visit-plan-table :is(th,td){padding:5px;}.visit-plan-filters select{flex:1;min-width:0;}.visit-plan-table input:not([type=checkbox]) {min-width:50px;}}
 .robbery-group-audit .robbery-member-note {display:block;margin-top:3px;font-weight:400;line-height:1.35;}
+.hunting-sales-launch {display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #33546b;background:#14283a;border-radius:8px;padding:12px;margin:12px 0;}
+.hunting-sales-launch button {margin-left:auto;}
+.hunting-sales-dialog {box-sizing:border-box;width:min(980px,96vw);max-height:92dvh;background:#101d2c;color:#ecf5ff;border:1px solid #405672;border-radius:12px;padding:18px;overflow:auto;}
+.hunting-sales-dialog::backdrop {background:#050a14bf;}
+.hunting-sales-facts,.hunting-sales-tools,.hunting-sales-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;}
+.hunting-sales-facts span {padding:8px;background:#1a3043;border-radius:6px;}
+.hunting-sales-tools input {flex:1;min-width:170px;width:auto;}
+.hunting-sales-tools select {width:auto;min-width:140px;}
+.hunting-sales-summary {padding:10px;border-radius:6px;background:#10343c;color:#87f4dd;font-weight:650;}
+.hunting-sales-scroll {max-height:43dvh;overflow:auto;}
+.hunting-sales-table {width:100%;border-collapse:collapse;}
+.hunting-sales-table th {position:sticky;top:0;background:#203349;text-align:left;}
+.hunting-sales-table :is(th,td) {padding:8px;border-bottom:1px solid #304658;}
+.hunting-sales-table small {display:block;margin-top:3px;}
+.hunting-sales-table input[type=checkbox] {width:18px;height:18px;accent-color:#66e8d6;}
+.hunting-sales-table select {width:100%;max-width:320px;min-width:155px;}
+.hunting-sales-table input:not([type=checkbox]) {width:68px;text-align:right;}
+.hunting-sales-actions {justify-content:flex-end;}
+@media (max-width:500px){.hunting-sales-dialog {padding:10px;}.hunting-sales-table :is(th,td){padding:5px;}.hunting-sales-tools select {flex:1;min-width:0;}}

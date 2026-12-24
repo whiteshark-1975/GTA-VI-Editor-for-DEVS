@@ -576,6 +576,7 @@ async function readFields(request){
   state.weaponCosmetics = payload.weaponCosmetics || [];
   state.missionLoadouts = payload.missionLoadouts || [];
   state.animalHistory = payload.animalHistory || [];
+  state.huntingSales = payload.huntingSales || null;
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
   state.studiedCounters = payload.studiedCounters || [];
@@ -2834,6 +2835,7 @@ function renderFields() {
   if(state.selectedDomain==="weapons"&&state.selectedSubnav==="variants")renderWeaponShops(list);
   if(state.selectedDomain==="weapons" && weaponBulkTabs.has(state.selectedSubnav))
     {renderWeaponBulk(list);renderMissionLoadouts(list);}
+  if(state.selectedDomain==="animals" && state.selectedSubnav==="hunting")renderHuntingSales(list);
   if(state.selectedDomain==="animals" && state.selectedSubnav)renderAnimalBulk(list);
   if(state.selectedDomain==="stats" && state.selectedSubnav==="favorites"){
     renderFavorites(list);
@@ -7256,6 +7258,84 @@ function weaponHistoryInputs(cell,record,entries,index,refresh){
     }
     panel.addEventListener("input",refresh);
     panel.addEventListener("change",refresh);
+}
+
+function renderHuntingSales(list){
+  const data=state.huntingSales;if(!data)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const bar=add(list,"section","","hunting-sales-launch");add(bar,"strong","Hunting sale history");
+  if(data.problem){add(bar,"small",data.problem,"muted");return;}
+  const {rows,totals}=data;
+  const money=n=>"$"+BigInt(n).toLocaleString("en-US");
+  add(bar,"span",`${totals.sold} recorded sales · ${money(totals.cash)} proceeds · ${totals.unique} species`,"muted");
+  const launch=add(bar,"button","Plan sale history","secondary");launch.type="button";
+  launch.onclick=()=>{
+    const revision=state.revision;
+    const field=r=>({mode:"hunting_sale",section:"0635cbd9",path:"/hunting_sale/"+r.id,expected:data.expected,recordName:r.name,label:"Hunting sale history"});
+    const selected=new Set(),choices=new Map();let offset=0;
+    for(const r of rows){const pending=state.pending.get(pendingKey(field(r)));if(pending)selected.add(r.id);choices.set(r.id,{commodity:pending?.value?.commodity||r.default,quantity:String(pending?.value?.quantity||1)});}
+    const existing=new Set(selected);
+    const targets=new Set(data.sourcePaths);
+    const conflict=()=>[...state.pending.values()].some(c=>{if(c.item.mode==="hunting_sale"||c.item.section!=="0635cbd9")return false;const path=c.item.sourcePath||c.item.path;return targets.has(path)||data.sourcePaths.some(p=>p.startsWith(path+"/"));});
+    const dialog=add(document.body,"dialog","","hunting-sales-dialog");dialog.setAttribute("aria-label","Hunting sale history planner");
+    add(dialog,"h2","Hunting sale history planner");
+    add(dialog,"p","Record sale history at known commodity prices. Adds the corresponding species and Bret counters while preserving their existing differences. Inventory, cash balances, discoveries, kills and target decks are separate.","muted");
+    const facts=add(dialog,"div","","hunting-sales-facts");
+    add(facts,"span",`Animals · ${totals.sold} · ${money(totals.cash)}`);add(facts,"span",`Bret · ${totals.bretSold} · ${money(totals.bretCash)}`);
+    add(facts,"span",`${totals.unique} unique · ${totals.legendary} legendary`);
+    add(dialog,"p",`Saved leaders · Most sold: ${totals.mostSold} · Most profitable: ${totals.mostCash}`,"muted");
+    if(totals.sold!==totals.speciesSold||totals.cash!==totals.speciesCash||totals.bretSold!==totals.sold||totals.bretCash!==totals.cash)add(dialog,"p","Saved totals differ from species records or Bret’s totals. New sales add the same deltas while retaining the existing differences.","caution");
+    const filters=add(dialog,"div","","hunting-sales-tools");const search=add(filters,"input");search.type="search";search.placeholder="Find a species";search.setAttribute("aria-label","Find a hunting species");
+    const status=add(filters,"select");status.setAttribute("aria-label","Sale history filter");for(const [v,n] of [["all","All species"],["missing","Never sold"],["sold","Previously sold"],["legendary","Legendary"],["selected","Selected plan"],["unpriced","Price unavailable"]])status.add(new Option(n,v));
+    const tools=add(dialog,"div","","hunting-sales-tools");
+    function button(parent,label,fn){const b=add(parent,"button",label,"secondary");b.type="button";b.onclick=fn;return b;}
+    const matching=()=>rows.filter(r=>[r.name,...r.offers.map(o=>o.name)].join(" ").toLowerCase().includes(search.value.trim().toLowerCase())&&
+      (status.value==="all"||status.value==="missing"&&r.sold===0||status.value==="sold"&&r.sold>0||status.value==="legendary"&&r.legendary||status.value==="selected"&&selected.has(r.id)||status.value==="unpriced"&&!r.offers.length));
+    function oneEach(scope){for(const r of scope)if(r.sold===0&&r.default&&!selected.has(r.id)){selected.add(r.id);choices.set(r.id,{commodity:r.default,quantity:"1"});}draw();}
+    const selectMatching=button(tools,"One sale each · matching missing",()=>oneEach(matching()));
+    const selectAll=button(tools,"One sale each · all missing",()=>oneEach(rows));
+    const clear=button(tools,"Clear plan",()=>{selected.clear();draw();});
+    const summary=add(dialog,"p","","hunting-sales-summary");summary.setAttribute("aria-live","polite");
+    const projected=add(dialog,"p","","muted");
+    const table=add(add(dialog,"div","","hunting-sales-scroll"),"table","","hunting-sales-table");
+    const head=add(add(table,"thead"),"tr");for(const h of ["Select","Species / saved sales","Commodity and quality","Quantity","Proceeds"])add(head,"th",h).scope="col";
+    const body=add(table,"tbody"),nav=add(dialog,"div","","hunting-sales-tools");const prev=button(nav,"Previous",()=>{offset-=20;draw();});const count=add(nav,"span","","muted");const next=button(nav,"Next",()=>{offset+=20;draw();});
+    const actions=add(dialog,"div","","hunting-sales-actions");button(actions,"Cancel",()=>dialog.close());
+    const stage=button(actions,"Stage sale history",()=>{
+      const p=plan();if(state.revision!==revision||state.applying||state.historyBusy||p.invalid||conflict())return;
+      for(const r of rows){const item=field(r),key=pendingKey(item);if(!selected.has(r.id)){if(existing.has(r.id))state.pending.delete(key);continue;}
+        const choice=choices.get(r.id),offer=r.offers.find(o=>o.id===choice.commodity),quantity=Number(choice.quantity);
+        state.pending.set(key,{item,value:{commodity:offer.id,quantity},expected:item.expected,description:`${quantity} × ${offer.name} · ${money(BigInt(quantity)*BigInt(offer.price))} recorded proceeds`,origin:{area:"animals",tab:"hunting"}});
+      }
+      dialog.close();refreshApplyButton();
+    });
+    function option(r){const c=choices.get(r.id);return r.offers.find(o=>o.id===c.commodity);}
+    function valid(r){const c=choices.get(r.id);return !!option(r)&&/^\d+$/.test(c.quantity)&&Number.isSafeInteger(Number(c.quantity))&&Number(c.quantity)>=1&&Number(c.quantity)<=4294967295;}
+    function plan(){
+      let sales=0n,cash=0n,unique=0,legendary=0,invalid=false;
+      for(const r of rows.filter(r=>selected.has(r.id))){if(!valid(r)){invalid=true;continue;}const qty=BigInt(choices.get(r.id).quantity),proceeds=qty*BigInt(option(r).price);sales+=qty;cash+=proceeds;
+        if(r.sold===0){unique++;if(r.legendary)legendary++;}if(BigInt(r.sold)+qty>4294967295n||BigInt(r.cash)+proceeds>9223372036854775807n)invalid=true;}
+      if(BigInt(totals.sold)+sales>4294967295n||BigInt(totals.bretSold)+sales>4294967295n||BigInt(totals.cash)+cash>9223372036854775807n||BigInt(totals.bretCash)+cash>9223372036854775807n||BigInt(totals.unique+unique)>4294967295n||BigInt(totals.legendary+legendary)>4294967295n)invalid=true;
+      return {sales,cash,unique,legendary,invalid};
+    }
+    function sync(){const p=plan();summary.textContent=`${selected.size} species selected · ${p.sales.toLocaleString("en-US")} sales · ${money(p.cash)} proceeds · ${p.unique} first sales · ${p.legendary} legendary first sales`;
+      projected.textContent=conflict()?"Apply the pending manual hunting counters separately.":p.invalid?"Check quantities or saved counter limits.":`Projected animals: ${(BigInt(totals.sold)+p.sales).toLocaleString("en-US")} · ${money(BigInt(totals.cash)+p.cash)} | Bret: ${(BigInt(totals.bretSold)+p.sales).toLocaleString("en-US")} · ${money(BigInt(totals.bretCash)+p.cash)}`;
+      selectMatching.disabled=!matching().some(r=>r.sold===0&&r.default&&!selected.has(r.id));selectAll.disabled=!rows.some(r=>r.sold===0&&r.default&&!selected.has(r.id));clear.disabled=!selected.size;stage.disabled=conflict()||p.invalid||(!selected.size&&!existing.size);}
+    function draw(){const shown=matching();offset=Math.min(Math.max(0,offset),Math.max(0,Math.floor((shown.length-1)/20)*20));body.replaceChildren();
+      for(const r of shown.slice(offset,offset+20)){
+        const tr=add(body,"tr"),tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.checked=selected.has(r.id);tick.disabled=!r.offers.length;tick.setAttribute("aria-label","Select "+r.name);tick.onchange=()=>{if(tick.checked)selected.add(r.id);else selected.delete(r.id);sync();};
+        const details=add(tr,"td");add(details,"strong",r.name);add(details,"small",`${r.sold} sold · ${money(r.cash)}${r.legendary?" · Legendary":""}`,"muted");
+        const select=add(add(tr,"td"),"select");select.setAttribute("aria-label",r.name+" · Commodity");
+        select.add(new Option(r.offers.length?"Choose commodity":"Price unavailable",""));
+        for(const o of r.offers)select.add(new Option(`${o.name} · ${money(o.price)}`,o.id));
+        select.value=choices.get(r.id).commodity||"";select.disabled=!r.offers.length;
+        const qty=add(add(tr,"td"),"input");qty.inputMode="numeric";qty.value=choices.get(r.id).quantity;qty.disabled=!r.offers.length;qty.setAttribute("aria-label",r.name+" · Quantity");
+        const subtotal=add(tr,"td","","good");function update(){const c=choices.get(r.id);c.commodity=select.value;c.quantity=qty.value;subtotal.textContent=valid(r)?money(BigInt(c.quantity)*BigInt(option(r).price)):"—";sync();}
+        select.onchange=qty.oninput=update;subtotal.textContent=valid(r)?money(BigInt(qty.value)*BigInt(option(r).price)):"—";
+      }
+      count.textContent=shown.length?`${offset+1}–${Math.min(offset+20,shown.length)} of ${shown.length}`:"No matches";prev.disabled=offset===0;next.disabled=offset+20>=shown.length;sync();}
+    search.oninput=status.onchange=()=>{offset=0;draw();};dialog.onclose=()=>{dialog.remove();renderFields();refreshApplyButton();};dialog.showModal();draw();
+  };
 }
 
 function renderAnimalHistory(list){
@@ -11761,6 +11841,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
+    const huntingEdits=changes.some(c=>c.mode==="hunting_sale");
     const robberySumEdits=changes.some(c=>c.robberySum);
     const visitEdits=changes.some(c=>c.mode==="shop_stat"&&c.expected?.[0]===0xd283bea7||c.mode==="robbery"&&c.path.endsWith("/visits"));
     const vestEdits=changes.some(c=>c.mode==="vest_colour");
@@ -11770,14 +11851,14 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }

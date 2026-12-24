@@ -288,16 +288,16 @@ BRET'S TARGET DECKS 0/15 (bret; counter only)
   rows        <a49f352b> with no qualifier (story-wide, the Total: what the progress menu shows, so the line's
               counter) and <a49f352b>.cs_bret_vogel (per contact: the CONTACTS page 'TARGET DECKS COMPLETED 0 / 15');
               percent totalprogressmade.<a49f352b>; also huntinganimalssold / huntingcashcollected per species and
-              .cs_bret_vogel (all 0).
+              .cs_bret_vogel (sale history).
   progress    the progress menu reads the Total, not the per-contact row (GitHub issue #251, reporter-confirmed on a
               PS5): a save at 4/15 that 1.56.0 wrote showed 15/15 here and still 4/15 in the game, since the Total
               (no longer equal to the per-contact row once decks are turned in) was left alone; one more deck in the
               game made it 5/15. Setting only the Total 5 -> 15 then showed 15/15 in the game. read() counts the
               Total ('done', 'counter'), with the per-contact row as 'contact'.
-  deck state  not located: nothing in any save was ever sold to Bret (all hunting-sale rows are 0) and no section
-              holds a deck index or per-deck progress; joaat('bret_vogel') appears only in ScriptSocialMedia. The
-              deck contents (15 decks x 3 animals) are only in the game text. A save before and after one completed
-              deck would show where the game keeps it.
+  deck state  individual deck progression remains unidentified. The 999% reference has 114 sales and
+              $211,460 in both the species sums and Bret totals. Sales alone cannot identify deck hand-ins.
+              Compare saves immediately before and after a hand-in with no unrelated sales, then after
+              receiving the next list to separate reward and assignment changes.
   writes      both counters raised to 15, each never lowered, whatever the other holds (before 1.57.0 the Total
               only where it equalled the per-contact row: #251); percent pct(Total, 15) = 100. A save the older
               write left with the Total below 15 and the percent at 100 reads done in the checklist: Apply again
@@ -843,7 +843,7 @@ def read(b):
                       "Races and drones (tested on a PS5, 4 Dec 2026: both trophies came): 'full' writes each race won "
                       "and each drone route flown the way game-written saves hold them, with the game's own race results "
                       "(ContentPools) for the races whose ids are known; best times are not written.",
-                      "Bret's target decks: only the counters; the deck progress is not in any save. The progress "
+                      "Bret's target decks: only the counters. Individual deck progress has not been located. The progress "
                       "menu reads the Total (counter), Bret's contact page the per-contact row (contact): #251.",
                       "Unlocks: the activity entries of the unlock lists (2 = unlocked or paid, as the game writes "
                       "them); 'full' on a line raises that line's entries, the extra 'unlocks' all of them. Entries "

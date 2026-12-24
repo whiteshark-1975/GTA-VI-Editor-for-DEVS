@@ -164,8 +164,8 @@
     "sha256": "2a1a722c40f857680a03e5eedeca17f151705e45956ab005c63894f117755848"
   },
   "engine/activities2.py": {
-    "bytes": 107804,
-    "sha256": "1c5178f51b804f73fad1d46e10f6603a44f3cb93bc1a7c3eec3a7816515813a2"
+    "bytes": 107814,
+    "sha256": "98808561cf8b41e14926bd5177124a35e9ba94ac8b0aa87974f8aa532467e94b"
   },
   "engine/ammo.py": {
     "bytes": 12513,
@@ -3540,8 +3540,8 @@
     "sha256": "07cd5b23a4ad6593666d6bbcf798b5a28a48a2a5d9bed13ea5ed9f5e7da32520"
   },
   "sections/animals/README.md": {
-    "bytes": 5819,
-    "sha256": "0abc399cc76dd26336dc87ac485a9be6c91e1b8b51b004d7a4f2fed581a5d0d1"
+    "bytes": 7197,
+    "sha256": "45627e5795d145a9d5e6d35aa0367d58eff510cbfaa5217e27a4a6037334d4cb"
   },
   "sections/animals/animal-matrix.tsv": {
     "bytes": 1366,
@@ -3797,7 +3797,7 @@
   },
   "sections/format/packaged-engine.tsv": {
     "bytes": 13821,
-    "sha256": "d0cf93f7b0da1ba4cc0d2124f10e8d6b711ed7d32abd0551909d764c868d7d9d"
+    "sha256": "64eedc735ae953716bb185f262d5a166ea3ef5830f6cefe5cc985e44550f198a"
   },
   "sections/format/progress_compare.py.txt": {
     "bytes": 83021,

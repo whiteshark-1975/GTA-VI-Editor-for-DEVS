@@ -1,5 +1,13 @@
 # Animals and hunting
 
+## Hunting sale history
+
+Use the hunting-prices table to join a progress species to its sale items. The discovery collection links 69 species to 176 aliases. The 156 priced commodities cover 65 species. Do not assign arbitrary prices to the remaining four. On the 999% reference all 54 species with recorded sales admit a combination of the listed prices at the saved quantity. Multiple combinations may fit the same proceeds.
+
+For each selected species add the integer quantity to huntinganimalssold and quantity times unit price to huntingcashcollected. Apply the same deltas to the animal and cs_bret_vogel totals, preserving any pre-existing differences. Increment unique species only on a first sale and legendary only for a qualifying first sale. Keep a tied record holder unchanged. The reference has 54 unique and five legendary species, with ten whitetail deer and $34,500 from polar bear sales leading the two rankings. No money or inventory is transferred.
+
+Deck progress is separate. The game reports 15 decks. Searching English strings for Target Deck found 12 titles, insufficient to identify their order or completion flags. Compare saves immediately before and after a hand-in and after the next assignment, without selling anything unrelated. Compare both a49f352b counters and isolate changes outside sales and rewards before adding individual deck controls.
+
 ## Animal loot paths
 
 The dataset's animal-loot table follows 417 type 12 links across 603 tables. Of 206 tables that point to another, 186 are roots and 20 are nested. The terminal entries include 505 type 5 and 535 type 11 paths. All 624 distinct commodity IDs have display text. A path identifies a possible item, without establishing a guaranteed drop, its quality or an inventory position.

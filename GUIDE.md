@@ -228,6 +228,8 @@ The catalogue describes recognized recipes. The actual dropdown is filtered for 
 
 ## Animals
 
+Record hunting sales by choosing an item and quantity. Review the proceeds before applying. Species history, Bret’s totals and first-sale counts update together. Your wallet, carried items and target decks stay unchanged.
+
 Use **Variants to examine** to find alternate sightings with their own flags. Open **Study & variants** to change one recorded variant. Bulk examination includes saved variants and keeps the species count unchanged. Missing siblings are never created. Choose **Study details** or search by habitat or weapon to narrow the list. The value is a tier. A female turkey sighting alone does not establish a menu count because the in-game observations disagree.
 
 In **Fishing → Fish caught by lure**, compare the six catch counters with the gear in each character’s inventory. Editing catches leaves inventory and species records unchanged.
