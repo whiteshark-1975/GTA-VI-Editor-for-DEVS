@@ -1,5 +1,13 @@
 # Contacts and social events
 
+## Phone directory and published news
+
+The ten progress contacts track activities. The phone list uses section `96f1a1c3`, contact rows `3c6eac0e` and target SIMs `6c35465f`. An empty target list and an absent contact require different actions. Restore only where the recipient list is known. Add a missing contact with its observed SIMs and keep names, saved order and existing marks intact. Adding someone does not advance their missions or guarantee they will answer.
+
+In the early comparison save 18 entries have phones and 44 have known add recipes. The reference save has 118 entries, 112 with phones, and five supported restorations. The sixth unplaced record hashes exactly to `sticky_bomb_detonation` (`d7bc1572`). It does not appear in the 14 Chapter 1 checkpoints. Leave this special entry alone. Raina targets Nate only. In Chapter 1, Yolanda appears on Lucia's phone in the first home repair comparison. Joey was already present before the recorded mod shop visit.
+
+News uses section `94038a79`, list `fd98f03c` and flag `6fe7bcc4`. Resolve the article's label with its identifier extended by `_header`. Each of 294 reference IDs resolved to one distinct English string per ID, including all 21 early entries. There are 43 additions and four complete versions of shortened titles compared with the engine label dictionary. Change only the selected published rows. Preserve the separate featured record and never generate future articles. To check console display, open one unread article in game, save and compare the flag and featured record.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Progress contacts and phone contacts have different scopes.

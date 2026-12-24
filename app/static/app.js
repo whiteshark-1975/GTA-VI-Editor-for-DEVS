@@ -576,6 +576,7 @@ async function readFields(request){
   state.weaponCosmetics = payload.weaponCosmetics || [];
   state.animalHistory = payload.animalHistory || [];
   state.contactTotals = payload.contactTotals || [];
+  state.phoneRecords = payload.phoneRecords || {};
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
   state.missionTotals = payload.missionTotals || [];
@@ -3154,8 +3155,9 @@ function renderFields() {
       list.append(section);
       if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
     }
+    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query);
     if(state.fields.length)renderContacts(list,state.fields);
-    else if(!totals.length){
+    else if(!totals.length&&!phoneMatches){
       const reset=document.createElement("button");
       reset.type="button";reset.textContent="No matches · Clear filter";reset.onclick=clearRecordFilter;
       list.append(reset);
@@ -4559,6 +4561,96 @@ function sharedSpeciesLink(parent,field,fromContact){
     state.reviewTarget={session:state.session,request:fieldRequest,path:field.path,mode:field.mode};
   };
   parent.append(link);
+}
+
+function renderPhoneRecords(list, data, query=""){
+  if(!data)return 0;
+  const add=(parent,tag,text,cls)=>{
+    const node=document.createElement(tag);if(text!=null)node.textContent=text;
+    if(cls)node.className=cls;parent.append(node);return node;
+  };
+  const namePhones=phones=>phones.map(name=>name[0].toUpperCase()+name.slice(1)).join(", ");
+  let matches=0;
+  for(const [kind,title] of [["contacts","Phone directory"],["news","Published news"]]){
+    const group=data[kind];
+    if(!group)continue;
+    const contacts=kind==="contacts";
+    const searchText=row=>[title,row.name,row.status,namePhones(row.phones||[]),namePhones(row.targets||[]),contacts?"":row.read?"Read":"Unread"].join(" ").toLowerCase();
+    const records=group.rows.filter(row=>searchText(row).includes(query));
+    if(query&&!records.length)continue;
+    matches+=records.length;
+    const panel=add(list,"details",null,"phone-panel");panel.dataset.phonePanel=kind;
+    const summary=add(panel,"summary",group.problem?title:title+" · "+(contacts?group.onPhones+" on phones · "+records.filter(r=>r.control).length+" available":""+group.rows.length+" published · "+group.unread+" unread"));
+    if(group.problem){add(panel,"p",group.problem,"muted");continue;}
+    panel.open=!!query||records.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+    add(panel,"p",contacts?"Contacts can be added or restored to the phones observed in saved story progress. This may change when the story advances.":"Only articles already published in this save are listed. Headlines may contain story spoilers.","muted");
+    if(contacts&&group.unknown)add(panel,"p",`${group.unknown} other saved contacts have no verified name (${group.unknownOnPhones} currently on phones).`,"muted");
+    const tools=add(panel,"div",null,"phone-filters");
+    const search=add(tools,"input");search.type="search";search.placeholder=contacts?"Find a contact":"Find a headline";search.setAttribute("aria-label",search.placeholder);
+    const filter=add(tools,"select");filter.setAttribute("aria-label",contacts?"Contact status":"News status");
+    for(const [value,name] of contacts?[["all","All named contacts"],["available","Can add or restore"],["present","On phone"],["restore","Removed by story"],["add","Not in save"]]:[["all","All published"],["unread","Unread"],["read","Read"]])filter.add(new Option(name,value));
+    const bulk=add(panel,"div",null,"phone-bulk");
+    const primary=add(bulk,"button",contacts?"Add / restore matching":"Mark matching read","secondary");primary.type="button";
+    const secondary=add(bulk,"button",contacts?"Clear matching drafts":"Mark matching unread","secondary");secondary.type="button";
+    const status=add(bulk,"span",null,"muted");status.setAttribute("aria-live","polite");
+    const scroll=add(panel,"div",null,"phone-table-wrap");
+    const table=add(scroll,"table",null,"phone-table");
+    const head=add(add(table,"thead"),"tr");
+    for(const caption of contacts?["Contact","Saved phones","Action"]:["Headline","Saved","Read"])add(head,"th",caption).scope="col";
+    const rows=add(table,"tbody");
+    const footer=add(panel,"div",null,"phone-pages");
+    const prev=add(footer,"button","Previous","secondary");prev.type="button";
+    const count=add(footer,"span",null,"muted");count.setAttribute("aria-live","polite");
+    const next=add(footer,"button","Next","secondary");next.type="button";
+    let offset=0;
+    const field=row=>({...row.control,recordName:row.name,sectionName:title});
+    const value=row=>state.pending.get(pendingKey(row.control))?.value??row.control.value;
+    const matching=()=>records.filter(row=>searchText(row).includes(search.value.trim().toLowerCase())&&
+      (filter.value==="all"||(contacts?filter.value==="available"?!!row.control:filter.value==="present"?row.phones.length:row.control?.expected[0]===filter.value:
+        row.read===(filter.value==="read"))));
+    function updateStatus(){
+      const current=matching().filter(row=>row.control);
+      const n=current.filter(row=>value(row)!==true).length;
+      const m=current.filter(row=>value(row)!==false).length;
+      primary.disabled=!n;secondary.disabled=!m;
+      status.textContent=current.length+" editable in matching records · "+current.filter(row=>state.pending.has(pendingKey(row.control))).length+" pending";
+    }
+    function draw(){
+      const found=matching(),size=12;
+      offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/size)*size));rows.replaceChildren();
+      for(const row of found.slice(offset,offset+size)){
+        const tr=add(rows,"tr");
+        add(tr,"th",row.name).scope="row";
+        add(tr,"td",contacts?namePhones(row.phones)||row.status:row.read?"Read":"Unread",row.phones?.length||row.read?"good":"muted");
+        const action=add(tr,"td");
+        if(row.control){
+          const item=field(row),tick=inputFor(item);
+          const label=add(action,"label");label.append(tick);
+          tick.setAttribute("aria-label",item.label);
+          if(contacts)add(label,"span",(item.expected[0]==="add"?"Add to ":"Restore to ")+namePhones(row.targets));
+          bindPendingInput(tick,item);tick.addEventListener("change",updateStatus);
+        }else add(action,"span",contacts&&row.phones.length?"Already present":"Unverified","muted");
+      }
+      count.textContent=found.length?(offset+1)+"–"+Math.min(offset+size,found.length)+" of "+found.length:"No matching records";
+      prev.disabled=offset===0;next.disabled=offset+size>=found.length;
+      updateStatus();
+    }
+    function setMatching(desired){
+      for(const row of matching().filter(row=>row.control)){
+        const item=field(row),key=pendingKey(item);
+        if(desired===item.value)state.pending.delete(key);
+        else if(value(row)!==desired)state.pending.set(key,{item,value:desired,expected:item.expected});
+      }
+      draw();refreshApplyButton();
+    }
+    search.oninput=filter.onchange=()=>{offset=0;draw();};
+    primary.onclick=()=>setMatching(true);secondary.onclick=()=>setMatching(false);
+    prev.onclick=()=>{offset-=12;draw();};next.onclick=()=>{offset+=12;draw();};
+    const review=records.findIndex(row=>row.control?.path===state.reviewTarget?.path);
+    if(review>=0)offset=Math.floor(review/12)*12;
+    draw();
+  }
+  return matches;
 }
 
 function renderContacts(list, contacts) {

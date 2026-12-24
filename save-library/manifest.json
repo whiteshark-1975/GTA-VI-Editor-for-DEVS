@@ -3760,8 +3760,8 @@
     "sha256": "5c7809d6d585acc43b01467e041495919168ca0bf8e7280a97f568e4097a1da4"
   },
   "sections/contacts/README.md": {
-    "bytes": 3487,
-    "sha256": "a1c7c7034839d8dc61131128cb643ecf83aed75410f589586ee9e2afb3b03622"
+    "bytes": 5045,
+    "sha256": "ceca068000a2a0c9ef3c77e05eda7e28a086764f36dc1e933f5c476bc1b7ef5a"
   },
   "sections/contacts/contact_progress.py.txt": {
     "bytes": 4441,

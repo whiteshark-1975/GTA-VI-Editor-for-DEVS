@@ -75,6 +75,7 @@ import tasks  # noqa: E402
 import guns  # noqa: E402
 import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
+import phone_records  # noqa: E402
 import race_results
 import animal_history
 import animal_stat_creation
@@ -2157,7 +2158,8 @@ class SaveEditor:
             **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save),
                 "storyEvidence": story_events.evidence(self._save)}
                if domain == "story-recap" and not raw else {}),
-            **({"contactTotals": category_views.contact_totals(self)} if domain == "contacts" and not raw else {}),
+            **({"contactTotals": category_views.contact_totals(self),
+                "phoneRecords": phone_records.snapshot(self.working_path.read_bytes())} if domain == "contacts" and not raw else {}),
             **({"additionalStats": additional_stats.rows(self._save, domain, subnav)} if not raw else {}),
             "menu": menu,
             "offset": offset,

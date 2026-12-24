@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Contacts now offers phone additions and restorations by recipient alongside the ten activity contacts. Change read flags for published news with 294 complete headline matches.
+
 - Garage now compares stock ratings for all 144 regular add and replacement choices. Sorting the list leaves your selection alone.
 
 - Weapons now identifies 28 store variants and their prices. Record missing independent award history for owned variants by character.

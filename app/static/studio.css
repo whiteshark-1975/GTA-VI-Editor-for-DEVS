@@ -2778,3 +2778,17 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .garage-rating-table tr.chosen {background:#153a41}
 .garage-rating-table button {padding:4px 8px;font-size:12px}
 .garage-rating-pages {display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;margin-top:8px}
+.phone-panel {padding:12px;border:1px solid #2a4357;background:#111b29;border-radius:8px;margin:12px 0;min-width:0}
+.phone-panel>summary {color:#72e0d5;font-weight:650;cursor:pointer}
+.phone-panel>p {font-size:12px;margin:10px 0}
+.phone-filters,.phone-bulk,.phone-pages {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.phone-filters input {flex:1;min-width:150px}
+.phone-bulk span {font-size:12px}
+.phone-pages {justify-content:space-between;font-size:12px}
+.phone-table-wrap {overflow-x:auto;border:1px solid #263d50;border-radius:6px;max-width:100%}
+.phone-table {width:100%;border-collapse:collapse;font-size:13px}
+.phone-table th,.phone-table td {padding:9px 10px;text-align:left;border-bottom:1px solid #263d50}
+.phone-table thead {background:#1b2c3e;color:#b9d1e4}
+.phone-table th {font-weight:600}
+.phone-table td label {display:flex;align-items:center;gap:6px;min-width:85px;font-size:12px}
+.phone-table td input {flex-shrink:0}
