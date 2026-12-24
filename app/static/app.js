@@ -10930,6 +10930,7 @@ function pendingDetails(c) {
   if(item.countyCapacity && !c.error && BigInt(value)>BigInt(item.countyCapacity))
     return {title:item.recordName+" · "+item.label,change:item.value+" → "+value+" · Above "+item.countyCapacity+" locations. Saves as entered."};
   if(item.mode==="last_mission")return {title:"Last mission",change:item.displayValue+" → "+(item.options.find(o=>String(o.value)===String(value))?.label||"Unknown mission")};
+  if(item.mode==="shop_intro")return {title:item.recordName+" · Mod shop tutorial",change:value?"Record tutorial as seen":"Clear seen record · Allow tutorial replay"};
   if(item.missionTotal && !c.error){
     const manual=[...state.pending.values()].some(p=>p.item.missionTotal &&
       p.item.recordName===item.recordName && p.item.label==="Total");
@@ -11355,17 +11356,18 @@ $("#applyChanges").addEventListener("click", async () => {
     const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
+    const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
-        if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
+      if((tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+        if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
       if(removals.length){
@@ -13047,6 +13049,58 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   const free = spaces.filter(s=>s.free).length;
   const usable=spaces.filter(s=>s.add).length;
   add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor parking records occupied or reserved · ${usable} available to add${free>usable?" · "+(free-usable)+" empty but unsupported":""}. Outdoor parking is listed separately.`);
+  if(page.shopIntros&&(!query||"mod shop tutorials".includes(query)||page.shopIntros.rows.some(r=>r.name.toLowerCase().includes(query)))){
+    const data=page.shopIntros;
+    const panel=add(body,"details","garage-shop-intros");
+    const heading=add(panel,"summary","",data.problem?"Mod shop tutorials":"Mod shop tutorials · "+data.seen+" / "+data.rows.length+" seen");
+    panel.open=!!query||data.rows.some(r=>state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path);
+    if(data.problem)add(panel,"p","muted",data.problem);
+    else {
+      add(panel,"p","muted","Mark tutorials seen to skip introductions, or uncheck a seen record to allow replay. Shop availability and purchases are separate. In-game replay has yet to be verified.");
+      if(data.unlabelled)add(panel,"p","muted",data.unlabelled+" unlabelled saved tutorial records are preserved.");
+      const tools=add(panel,"div","shop-intro-tools");
+      const search=add(tools,"input");search.type="search";search.setAttribute("aria-label","Find mod shop tutorial");search.placeholder="Find a mod shop";
+      const mark=add(tools,"button","secondary","Mark matching seen");mark.type="button";
+      const clear=add(tools,"button","secondary","Clear matching drafts");clear.type="button";
+      const status=add(tools,"span","muted");status.setAttribute("aria-live","polite");
+      const rows=add(panel,"div","shop-intro-grid");
+      const matches=()=>data.rows.filter(r=>(!query||"mod shop tutorials".includes(query)||r.name.toLowerCase().includes(query))&&r.name.toLowerCase().includes(search.value.trim().toLowerCase()));
+      const value=r=>state.pending.get(pendingKey(r.control))?.value??r.seen;
+      const update=()=>{
+        const found=matches();
+        const pending=data.rows.filter(r=>state.pending.has(pendingKey(r.control))).length;
+        mark.disabled=!found.some(r=>!value(r));clear.disabled=!found.some(r=>state.pending.has(pendingKey(r.control)));
+        status.textContent=found.length+" matching · "+pending+" pending";
+        heading.textContent="Mod shop tutorials · "+data.seen+" / "+data.rows.length+" seen"+(pending?" · "+pending+" pending":"");
+        for(const [index,line] of [...rows.children].entries()){
+          const row=found[index],draft=state.pending.get(pendingKey(row.control));
+          line.dataset.changed=String(!!draft);
+          line.querySelector("small").textContent=(row.seen?"Saved · Seen":"Saved · Not seen")+(draft?(draft.value?" · Seen pending":" · Replay pending"):"");
+        }
+      };
+      function draw(){
+        rows.replaceChildren();
+        for(const row of matches()){
+          const item={...row.control,sectionName:"Mod shop tutorials"};
+          const line=add(rows,"label","shop-intro-row");
+          const tick=inputFor(item);line.append(tick);tick.setAttribute("aria-label",row.name+" tutorial seen");
+          const name=add(line,"span");add(name,"strong","",row.name);add(name,"small",row.seen?"good":"muted",row.seen?"Saved · Seen":"Saved · Not seen");
+          bindPendingInput(tick,item);tick.addEventListener("change",update);
+        }
+        update();
+      }
+      mark.onclick=()=>{
+        for(const row of matches()){
+          const item={...row.control,sectionName:"Mod shop tutorials"},key=pendingKey(item);
+          if(row.seen)state.pending.delete(key);
+          else state.pending.set(key,{item,value:true,expected:item.expected});
+        }
+        draw();refreshApplyButton();
+      };
+      clear.onclick=()=>{for(const r of matches())state.pending.delete(pendingKey(r.control));draw();refreshApplyButton();};
+      search.oninput=draw;draw();
+    }
+  }
   function ratingPicker(parent,input,vehicle) {
     const ratings=page.modelRatings||{};
     const entries=Object.entries(page.models).filter(([id])=>ratings[id]);
@@ -14353,7 +14407,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       }
     }
   }
-  if (!body.querySelector(".garage-location,.garage-car")) add(body,"p","muted",query?"No matches in this view.":"No records in this view.");
+  if (!body.querySelector(".garage-location,.garage-car,.garage-shop-intros")) add(body,"p","muted",query?"No matches in this view.":"No records in this view.");
 }
 
 function planCharacterSkills(rows, target, pending) {

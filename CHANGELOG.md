@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Garage now lets you mark or clear first-visit tutorial records at 13 mod shops, individually or by search results.
+
 - Wardrobe now edits Lucia’s story hairstyle across her saved looks. Compare mixed styles, preserve individual colours and review eligible repairs separately.
 
 - Wallet distinguishes standard checking from stacked balances. Preview a deliberate rewrite, including counter differences and the actual capacity of this save. Phone checkboxes also keep their size in compact views.

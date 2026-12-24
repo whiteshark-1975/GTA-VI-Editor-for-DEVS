@@ -80,6 +80,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Open **Mod shop tutorials**. Search by shop name and mark one or the matching set as seen. Clearing a seen record lets the game decide whether to offer the introduction again. Shop access and vehicle storage are independent.
+
 Compare stock models when adding or replacing a vehicle. Use road or off-road ratings to narrow the list, then explicitly pick your model. Ratings are game points. Speed does not represent mph or km/h. Installed upgrades can change performance.
 
 To unlock a subset, go to **Locked locations → Unlock all garages** and choose the option to pick locations. Search by garage name or area. Select matching locations, then narrow the search again to add more. Review the selected names before adding them to changes. Properties that need separate confirmation remain available individually.

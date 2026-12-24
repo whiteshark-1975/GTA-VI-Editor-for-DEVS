@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Mod shop tutorials
+
+Read section `7459c1a4`, list `0328bf05`, shop ID `94c33bd6` and seen count `36671760`. All 13 known workshop names match their IDs. Preserve retained rows in their original order. Seen rows use count one. When the last row is cleared, restore the single zero ID and zero count placeholder. Never combine this placeholder with real rows. Reject duplicate IDs or unsupported counts.
+
+The early save had no seen rows. The modded Chapter 4 checkpoint had four and the reference had eight. Unlocking shops in the Chapter 1 comparison did not add tutorial rows. To test replay, remove a seen row on a copy, visit that same unlocked shop and save after the introduction. Compare against an untouched visit.
+
 ## Comparing stock vehicles
 
 Use the model key from CVehicleBaseRatingsAndEstimatesMap. Lowercase the key before joining by model ID. There are 252 distinct records, 234 exact base discovery matches and 144 normal garage choices with ratings. An unmatched model or a rating does not establish a valid parking recipe.

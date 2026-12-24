@@ -3840,8 +3840,8 @@
     "sha256": "bcf184963e3188873fb1712eafbad76a08f978fee43e66bf50b7287b3b1e8ab5"
   },
   "sections/garage/README.md": {
-    "bytes": 20390,
-    "sha256": "e9e398830a90208bb1860e02f0b14485c18146f9c009c81f5a9cdaa9c45a9b0a"
+    "bytes": 21115,
+    "sha256": "e1ea8bf839eb7e9d8cb20a29d98d6378906a464874e175b106ff9084b74ff580"
   },
   "sections/garage/garage-livery-references.json": {
     "bytes": 561195,

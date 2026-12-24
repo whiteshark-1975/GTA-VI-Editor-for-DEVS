@@ -133,6 +133,8 @@ def snapshot(data):
               if m["tag"] == "garage_seen" and not m["crashWarn"] and not m["editionMissing"]
               and not m["noRecord"] and m["name"] and m["trunk"] is not None}
     result["models"] = dict(sorted(models.items(), key=lambda pair: pair[1].casefold()))
+    import shop_intro_fields
+    result["shopIntros"]=shop_intro_fields.snapshot(data)
     relevant = set(models) | {v["model"] for v in info["vehicles"]}
     result["modelRatings"] = {key: value for key, value in vehicle_ratings.catalog().items() if key in relevant}
 
