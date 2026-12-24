@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Plan wardrobe grants within a budget using 4,625 listed garment prices. Review missing items and estimated cost without spending character funds.
+
 - Edit flamingo and playlist percentages independently. Playlist location changes target only the seven identified records.
 
 - Switch linked nail polish, clear a supported manicure or keep the equipped polish when removing duplicate choices. Preserve unrelated looks.

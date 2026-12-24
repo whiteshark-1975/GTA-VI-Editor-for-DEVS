@@ -123,6 +123,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Use a budget to pick missing garments by base price. Review selected items, exclusions and the total before applying. Prices can vary in shops. The editor leaves cash and bank balances untouched. Clear the budget to include items without known prices.
+
 In the nail salon, change a polish when its equipped row matches the saved appearances. Review the affected looks before applying. You can clear a linked manicure or keep the equipped choice when extra rows exist. A first salon purchase needs a matching saved look before it can be switched here.
 
 Open Barber for a character to change hair and colour together. Lucia also has brow and lash choices. Jason has beard styles and beard colours. Check the source of each choice and review the preview before applying. Use the separate story colour controls when you want to keep different hairstyles across Lucia’s looks.

@@ -25,6 +25,12 @@ try:
     DISPLAY_NAMES = json.loads(Path(__file__).with_name("clothing-display-names.json").read_bytes())
 except (OSError,ValueError):
     DISPLAY_NAMES = {}
+try:
+    GARMENT_PRICES = json.loads(Path(__file__).with_name("garment-prices.json").read_bytes())
+except (OSError,ValueError):
+    GARMENT_PRICES = {}
+GARMENT_PRICES = {key: value for key, value in GARMENT_PRICES.items()
+                  if key in CATALOG and type(value) is int and 0 <= value <= 2**53-1}
 GROUPS = {"tops": "Tops", "bottoms": "Bottoms", "shoes": "Shoes", "hats": "Headwear",
           "glasses": "Eyewear", "jewellery": "Jewellery",
           "piercings": "Piercings", "underwear": "Underwear", "other": "Other"}
@@ -249,7 +255,7 @@ def snapshot(data, who):
         result["clothes"][-1].update(
             unlockRow=None if unlocks is None else saved is not None,
             unlockState=saved[2] if saved is not None else None,
-            awardItem=k in award_items)
+            awardItem=k in award_items, cataloguePrice=GARMENT_PRICES.get(k))
         if owned and state and "warning" not in result and int(k,16) in evidence.owned:
             options=[_catalogue_state(k,f"{candidate:08x}") for candidate in evidence.catalogue_states(int(k,16))
                      if not evidence.garment(int(k,16),candidate)]

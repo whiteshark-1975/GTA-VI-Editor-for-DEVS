@@ -2929,3 +2929,10 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .radio-tools select {width:auto;min-width:180px;}
 .salon-editor {margin-top:16px;}
 .salon-editor .barber-card {min-height:245px;}
+.wd-budget-plan {background:#14283a;border:1px solid #35516b;border-radius:8px;padding:12px;display:grid;grid-template-columns:1fr minmax(110px,185px);gap:8px 14px;align-items:center;margin:12px 0;}
+.wd-budget-toggle {display:flex;align-items:center;gap:8px;font-weight:650;}
+.wd-budget-input {display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.wd-budget-input input {width:100%;min-width:0;text-align:right;}
+.wd-budget-plan p {grid-column:1/-1;margin:0!important;}
+.wd-budget-summary {font-weight:650;color:#9beede;}
+@media (max-width:480px){.wd-budget-plan {grid-template-columns:1fr;}.wd-budget-input {white-space:normal;}}

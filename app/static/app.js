@@ -11983,47 +11983,61 @@ function wardrobeEvidenceLabel(row){
   return row.unlockState===0?"Unlock row · Zero state":"Unlock row · Nonzero state";
 }
 
+function wardrobePrice(row){
+  return Number.isSafeInteger(row.cataloguePrice)&&row.cataloguePrice>=0?row.cataloguePrice:null;
+}
+function wardrobePriceLabel(row){
+  const price=wardrobePrice(row);
+  return price===null?"Price unavailable":"$"+price.toLocaleString("en-US");
+}
 function planWardrobeBulk(pages, filter, options, pending) {
   const wardrobeDrafts=[...pending.values()].filter(change=>change.item.mode==="wardrobe");
   const bodyPending=wardrobeDrafts.some(change=>change.item.path.includes("/body/"));
   let extraReady=wardrobeDrafts.some(change=>change.item.bulkExtra);
-  const output=[];
-  for(const page of pages){
-    const planned=new Set();
+  const output=[],budgeted=options.budget!==undefined&&options.budget!==null;
+  if(budgeted&&(!Number.isSafeInteger(options.budget)||options.budget<0))return output;
+  let budgetLeft=options.budget;
+  const contexts=pages.map(page=>{
     const who=page.who;
     const alreadyAdding=new Set(wardrobeDrafts.filter(change=>change.item.path.startsWith(who+"/item/")&&change.value===true)
       .map(change=>change.item.path.split("/")[2]));
-    let remaining=(page.bulkRoom??0)-alreadyAdding.size;
-    let verifiedRemaining=(page.bulkVerifiedRoom??page.bulkRoom??0)-alreadyAdding.size;
-    for(const garment of page.clothes.filter(row=>filter(row,who))){
-      const {id,name,group}=garment;
-      const row={id,name,group,who,owned:garment.owned};
-      const item={mode:"wardrobe",section:"d3f59a5e",path:who+"/item/"+id,label:name,sectionName:who,
-        expected:page.expected,value:garment.owned,bulkWardrobe:true,bulkExtra:garment.extra};
-      const key=pendingKey(item);
-      let reason="";
-      if(planned.has(id)) reason="Same saved item already included";
-      else if(pending.has(key)) reason="Already has a pending edit";
-      else if(garment.owned) reason="Already owned";
-      else if(bodyPending) reason="Apply the pending body change separately";
-      else if(page.warning||garment.reason==="Unverified") reason="Ownership could not be verified";
-      else if(garment.reason==="Wearing") reason="Currently worn without a verified inventory row";
-      else if((garment.missionSensitive||garment.story)&&!options.story) reason="Mission-sensitive item";
-      else if(garment.luxury&&!options.watches) reason="Luxury-watch reward";
-      else if(garment.extra&&(!options.extra||options.scope!=="selected")) reason="Select an experimental item individually";
-      else if(garment.extra&&extraReady) reason="Only one experimental database item per batch";
-      else if(remaining<=0) reason="Inventory capacity reserved or reached";
-      if(reason) output.push({...row,reason});
-      else{
-        planned.add(id);
-        remaining--;
-        if(garment.extra) extraReady=true;
-        const warnings=[garment.missionSensitive||garment.story?"Mission-sensitive":null,
-          garment.luxury?"May affect hideout credit":null,garment.experimental?"Experimental":null,
-          verifiedRemaining--<=0?"Beyond verified console inventory size":null].filter(Boolean);
-        output.push({...row,key,change:{item,value:true,description:["Give clothing",...warnings].join(" · "),
-          origin:{area:"wardrobe",tab:who,wardrobe:group}}});
-      }
+    return {page,planned:new Set(),remaining:(page.bulkRoom??0)-alreadyAdding.size,
+      verifiedRemaining:(page.bulkVerifiedRoom??page.bulkRoom??0)-alreadyAdding.size};
+  });
+  const candidates=contexts.flatMap(context=>context.page.clothes.filter(row=>filter(row,context.page.who)).map(garment=>({context,garment})));
+  if(budgeted)candidates.sort((a,b)=>(wardrobePrice(a.garment)??Infinity)-(wardrobePrice(b.garment)??Infinity));
+  for(const {context,garment} of candidates){
+    const {page,planned}=context,who=page.who;
+    const {id,name,group}=garment;
+    const row={id,name,group,who,owned:garment.owned,cataloguePrice:wardrobePrice(garment)};
+    const item={mode:"wardrobe",section:"d3f59a5e",path:who+"/item/"+id,label:name,sectionName:who,
+      expected:page.expected,value:garment.owned,bulkWardrobe:true,bulkExtra:garment.extra};
+    const key=pendingKey(item);
+    let reason="";
+    if(planned.has(id)) reason="Same saved item already included";
+    else if(pending.has(key)) reason="Already has a pending edit";
+    else if(garment.owned) reason="Already owned";
+    else if(bodyPending) reason="Apply the pending body change separately";
+    else if(page.warning||garment.reason==="Unverified") reason="Ownership could not be verified";
+    else if(garment.reason==="Wearing") reason="Currently worn without a verified inventory row";
+    else if((garment.missionSensitive||garment.story)&&!options.story) reason="Mission-sensitive item";
+    else if(garment.luxury&&!options.watches) reason="Luxury-watch reward";
+    else if(garment.extra&&(!options.extra||options.scope!=="selected")) reason="Select an experimental item individually";
+    else if(garment.extra&&extraReady) reason="Only one experimental database item per batch";
+    else if(budgeted&&row.cataloguePrice===null) reason="Catalogue price unavailable";
+    else if(budgeted&&row.cataloguePrice>budgetLeft) reason="Over budget";
+    else if(context.remaining<=0) reason="Inventory capacity reserved or reached";
+    if(reason) output.push({...row,reason});
+    else{
+      planned.add(id);
+      context.remaining--;
+      if(budgeted)budgetLeft-=row.cataloguePrice;
+      if(garment.extra) extraReady=true;
+      const warnings=[garment.missionSensitive||garment.story?"Mission-sensitive":null,
+        garment.luxury?"May affect hideout credit":null,garment.experimental?"Experimental":null,
+        context.verifiedRemaining--<=0?"Beyond verified console inventory size":null].filter(Boolean);
+      output.push({...row,key,change:{item,value:true,description:["Give clothing",...warnings].join(" · "),
+        origin:{area:"wardrobe",tab:who,wardrobe:group}}});
     }
   }
   return output;
@@ -12169,6 +12183,15 @@ function renderWardrobe(list) {
     const story=option("Include mission-sensitive clothing · Early ownership may block missions");
     const watches=option("Include luxury watches · Early ownership may affect hideout credit");
     const extra=option("Include one extra database item when picked · The game may drop it");
+    const budgetBox=add(dialog,"section","wd-budget-plan");
+    const budgetToggle=add(add(budgetBox,"label","wd-budget-toggle"),"input");budgetToggle.type="checkbox";budgetToggle.setAttribute("aria-label","Use catalogue budget");
+    add(budgetToggle.parentElement,"span","","Use catalogue budget");
+    const budgetLabel=add(budgetBox,"label","wd-budget-input","Budget ($) ");
+    const budgetInput=add(budgetLabel,"input");budgetInput.type="text";budgetInput.inputMode="numeric";budgetInput.value="1000";budgetInput.disabled=true;budgetInput.setAttribute("aria-label","Catalogue budget in dollars");
+    add(budgetBox,"p","muted","Plan by lowest known base catalogue price first, within your scope and inventory room. Store offers may vary. Grants leave balances unchanged.");
+    const budgetSummary=add(budgetBox,"p","wd-budget-summary");budgetSummary.setAttribute("aria-live","polite");
+    const budgetValue=()=>!budgetToggle.checked?null:/^\d+$/.test(budgetInput.value.trim())?Number(budgetInput.value.trim()):NaN;
+    const validBudget=()=>budgetValue()===null||Number.isSafeInteger(budgetValue())&&budgetValue()>=0;
     const manual=add(dialog,"section","wd-bulk-selection");
     const search=add(add(manual,"label","","Find clothing to select "),"input");
     search.type="search";
@@ -12207,6 +12230,7 @@ function renderWardrobe(list) {
     const actions=add(dialog,"div","wd-bulk-actions");
     button(actions,"Cancel",()=>dialog.close()).className="secondary";
     const stage=button(actions,"Add to changes",()=>{
+      if(!validBudget())return;
       if(loading||state.revision!==revision||state.applying||state.historyBusy){
         count.textContent="The working save changed. Close this review and open it again.";
         return;
@@ -12227,9 +12251,9 @@ function renderWardrobe(list) {
     function setMatching(on){
       if(on){
         const candidates=planWardrobeBulk(activePages,pickerMatches,
-          {scope:"selected",story:story.checked,watches:watches.checked,extra:extra.checked},state.pending);
-        for(const candidate of candidates)if(candidate.change)
-          state.wardrobeSelection.add(candidate.change.item.path);
+          {scope:"selected",story:story.checked,watches:watches.checked,extra:extra.checked,budget:budgetValue()},state.pending);
+        for(const candidate of candidates)if(candidate.change||budgetToggle.checked&&["Over budget","Catalogue price unavailable","Inventory capacity reserved or reached"].includes(candidate.reason))
+          state.wardrobeSelection.add(selectionKey(candidate.who,candidate.id));
       }else{
         for(const {who,clothes} of activePages)for(const row of clothes)
           if(pickerMatches(row))state.wardrobeSelection.delete(selectionKey(who,row.id));
@@ -12239,20 +12263,28 @@ function renderWardrobe(list) {
     const rewardFilter=row=>rewardChoice?.ids.has(row.id)||false;
     const plan=()=>planWardrobeBulk(activePages,scope.value==="all"?()=>true:scope.value==="current"?localFilter:
       scope.value==="reward-sets"?rewardFilter:selectionFilter,
-      {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked},state.pending);
+      {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked,budget:budgetValue()},state.pending);
     function preview(){
       extra.parentElement.hidden=scope.value!=="selected";
       if(loading) return;
       const data=plan();
       const ready=data.filter(row=>row.change);
+      const subtotal=ready.reduce((sum,row)=>sum+BigInt(row.cataloguePrice??0),0n);
+      const unpriced=ready.filter(row=>row.cataloguePrice===null).length;
+      let totalLabel=`Catalogue subtotal $${subtotal.toLocaleString("en-US")}${unpriced?` · ${unpriced} selected without prices`:""}`;
+      if(budgetToggle.checked){
+        if(!validBudget())totalLabel="Enter a whole, non-negative dollar budget.";
+        else totalLabel+=` · $${(BigInt(budgetValue())-subtotal).toLocaleString("en-US")} remaining · ${data.filter(row=>row.reason==="Over budget").length} over budget · ${data.filter(row=>row.reason==="Catalogue price unavailable").length} unpriced skipped`;
+      }
+      budgetSummary.textContent=totalLabel;
       count.textContent=ready.length+" to give · "+(data.length-ready.length)+" skipped"+
         (scope.value==="selected"?" · "+data.length+" selected":"")+
         (ready.some(row=>row.change.description.includes("Beyond verified console inventory size"))?
           " · Some grants exceed the verified console inventory size":"");
-      stage.disabled=!ready.length;
+      stage.disabled=!ready.length||!validBudget();
       lines.replaceChildren();
       if(detail.open) for(const row of data)
-        add(lines,"li",row.reason?"muted":"",ownerLabel(row.who)+" · "+row.name+" — "+(row.reason||row.change.description));
+        add(lines,"li",row.reason?"muted":"",ownerLabel(row.who)+" · "+row.name+" · "+wardrobePriceLabel(row)+" — "+(row.reason||row.change.description));
       if(scope.value==="reward-sets"){
         rewardContents.replaceChildren();
         if(!rewardChoice){add(rewardContents,"p","muted","Select a set to review its pieces.");return;}
@@ -12265,7 +12297,7 @@ function renderWardrobe(list) {
           const list=add(rewardContents,"ul");
           for(const row of pieces){
             const line=add(list,"li","wd-reward-piece");
-            add(line,"span","",row.name);
+            add(line,"span","",row.name+" · "+wardrobePriceLabel(row));
             add(line,"small",row.change?"good":"muted",row.reason||row.change.description);
           }
         }
@@ -12315,7 +12347,7 @@ function renderWardrobe(list) {
         const key=selectionKey(who,row.id);
         tick.checked=state.wardrobeSelection.has(key);
         const text=add(line,"span","",ownerLabel(who)+" · "+row.name);
-        add(text,"small","muted",[row.owned?"Owned":"Missing",wardrobeEvidenceLabel(row),row.awardItem?"Item grant in award catalogue":""].filter(Boolean).join(" · "));
+        add(text,"small","muted",[row.owned?"Owned":"Missing",wardrobePriceLabel(row),wardrobeEvidenceLabel(row),row.awardItem?"Item grant in award catalogue":""].filter(Boolean).join(" · "));
         tick.onchange=()=>{
           if(tick.checked) state.wardrobeSelection.add(key);
           else state.wardrobeSelection.delete(key);
@@ -12359,6 +12391,8 @@ function renderWardrobe(list) {
     }
     owner.onchange=scope.onchange=load;
     story.onchange=watches.onchange=extra.onchange=preview;
+    budgetToggle.onchange=()=>{budgetInput.disabled=!budgetToggle.checked;preview();};
+    budgetInput.oninput=preview;
     search.oninput=selectEvidence.onchange=()=>{pickerPage=0;drawChoices();};
     rewardSearch.oninput=drawRewardChoices;
     rewardSelect.onchange=()=>{rewardChoice=activeRewards.find(set=>set.key===rewardSelect.value)||null;preview();};

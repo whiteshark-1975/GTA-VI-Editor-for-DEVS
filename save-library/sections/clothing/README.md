@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Wardrobe budget
+
+The base price uses a single unit in tier c96fec6b, type 537ee473, with a single currency 7c407083 and no secondary cost. The catalogue key must agree with the item field. All 28 weapon variants with separate shop and award prices match. The 23,985 matching catalogue items include 4,634 clothing rows in the engine, of which 80 have alternative offers. No price means unknown. Never infer a zero price or charge the player.
+
+The Wardrobe lists 2,374 priced items for Lucia and 2,251 for Jason. The other nine priced clothing rows are body armour and chest guards with their own handling. This also excludes one additional armour colour found in the price catalogue outside the general clothing table. The budget limits a grant selection using base prices. Shop modifiers, unlock eligibility and actual purchase history are independent. Compare the same garment on the store screen before and after a discount to establish a transaction price.
+
 ## Nail salon
 
 The inventory catalogue contains 111 Lucia manicure and five pedicure entries. Their kit names match all 116 IDs. The English table names 108. For the other eight, show the model design number without inferring the colour.
