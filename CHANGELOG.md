@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Reset individual or selected encounter cooldowns, including separate permanent and timed entries. Keep engagement history intact.
+
 - Add and remove tattoos by character. All 772 items have names, including 85 newly labelled entries. Separate the tattoos you own from alternate looks.
 
 - Add either shooting range waiver or both missing documents without changing results.

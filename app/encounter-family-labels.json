@@ -1,0 +1,694 @@
+{
+  "5dd52079": [
+    "abandonedcar",
+    "Abandoned car"
+  ],
+  "6a20753b": [
+    "armoredcarrobbery",
+    "Armoured car robbery"
+  ],
+  "28903d12": [
+    "atmmuggingemergent",
+    "ATM mugging"
+  ],
+  "84386a09": [
+    "atmrobbery",
+    "ATM robbery"
+  ],
+  "d5258221": [
+    "backseatholdup",
+    "Back seat holdup"
+  ],
+  "594a80e9": [
+    "bankrobberygetawayamateur",
+    "Bank robbery getaway · amateur"
+  ],
+  "e1268732": [
+    "baysideresidentsinteractionsargument",
+    "Bayside residents arguing"
+  ],
+  "050b4a2f": [
+    "beachbumpreacherrant",
+    "Beach preacher"
+  ],
+  "d75ebaa9": [
+    "boatdisaster",
+    "Boat disaster"
+  ],
+  "53144c8a": [
+    "bodybuilderhenchmanbdips",
+    "Bodybuilder · dips"
+  ],
+  "2106b619": [
+    "brokendowncarracer",
+    "Broken down car · racer"
+  ],
+  "cb3c169b": [
+    "brokendowncarshady",
+    "Broken down car · shady"
+  ],
+  "b90c3361": [
+    "brokendowncarwanted",
+    "Broken down car · wanted"
+  ],
+  "328b6b47": [
+    "bulletproofdemo",
+    "Bulletproof demonstration"
+  ],
+  "767db466": [
+    "busybodyneighbournemesis",
+    "Busybody neighbour"
+  ],
+  "1c1053aa": [
+    "carcrashpttjoyride",
+    "Car crash · joyride"
+  ],
+  "1e7f6fba": [
+    "carcrashtrapped",
+    "Car crash · trapped"
+  ],
+  "0a816a2c": [
+    "carjacking",
+    "Carjacking"
+  ],
+  "3d093ae9": [
+    "carthieffail",
+    "Failed car theft"
+  ],
+  "ceaccd56": [
+    "cashierrobberyreactionspanicattack",
+    "Cashier panic attack"
+  ],
+  "12f3691c": [
+    "clothesshopping",
+    "Clothes shopping"
+  ],
+  "98e27987": [
+    "conciergeguesthelp",
+    "Concierge helping guest"
+  ],
+  "f84d6f7b": [
+    "conveniencestorerobberybananarobber",
+    "Convenience store · banana robber"
+  ],
+  "cf2253e6": [
+    "conveniencestorerobberyfleeing",
+    "Convenience store · fleeing robber"
+  ],
+  "596d3ae4": [
+    "coppatdown3amclub",
+    "Police pat-down · 3 AM Club"
+  ],
+  "1074d8cf": [
+    "coppatdownplanted",
+    "Police pat-down · planted evidence"
+  ],
+  "ca6d261c": [
+    "criminalfail",
+    "Failed crime"
+  ],
+  "440d2da0": [
+    "criminalseaplaneimport",
+    "Seaplane import"
+  ],
+  "0926e24f": [
+    "dealershiprepo",
+    "Dealership repossession"
+  ],
+  "21e8b892": [
+    "dealershiptheft",
+    "Dealership theft"
+  ],
+  "6bf9fb5b": [
+    "dirtycopshakedownfoundcash",
+    "Police shakedown · cash"
+  ],
+  "e0fa7f78": [
+    "dirtycopshakedownfounddrugs",
+    "Police shakedown · drugs"
+  ],
+  "12f536f7": [
+    "drive thru meltdown",
+    "Drive-through meltdown"
+  ],
+  "2af71dd2": [
+    "drivebyai",
+    "Drive-by"
+  ],
+  "ca62933d": [
+    "duisobrietytestdragqueen",
+    "Sobriety test · drag queen"
+  ],
+  "5a4d41dc": [
+    "duisobrietytestdrunkstealscar",
+    "Sobriety test · stolen car"
+  ],
+  "b4d0c0e0": [
+    "duisobrietytestrichgirl",
+    "Sobriety test · rich girl"
+  ],
+  "3a4319f1": [
+    "dumpsterped",
+    "Dumpster Lawyer"
+  ],
+  "6aa9bfb8": [
+    "emergencylanding",
+    "Emergency landing"
+  ],
+  "abe30df4": [
+    "emergencyvehicledruglab",
+    "Emergency vehicle · drug lab"
+  ],
+  "fb1a8a7c": [
+    "emergentstickup",
+    "Stickup"
+  ],
+  "c7e0117b": [
+    "emergentstickupptt",
+    "Stickup · PTT"
+  ],
+  "ab5ca883": [
+    "escapetime",
+    "Escape time"
+  ],
+  "1bd90394": [
+    "flashrobbery",
+    "Flash robbery"
+  ],
+  "a71fd372": [
+    "foundabandonedvan",
+    "Abandoned van"
+  ],
+  "60bad94e": [
+    "freewaychallengepartybros",
+    "Freeway challenge · party bros"
+  ],
+  "a4fc950c": [
+    "freewaychallengepartygirl",
+    "Freeway challenge · party girl"
+  ],
+  "82da1785": [
+    "freewaychallengepartygirlsecondencounter",
+    "Freeway challenge · party girl return"
+  ],
+  "803ed23f": [
+    "freewaychallengerednecks",
+    "Freeway challenge · rednecks"
+  ],
+  "de679878": [
+    "freewayprotest",
+    "Freeway protest"
+  ],
+  "c9bd000b": [
+    "gangexecution",
+    "Gang execution"
+  ],
+  "4688e4a2": [
+    "gasfillup",
+    "Fuel stop"
+  ],
+  "de580022": [
+    "gasfillupconfrontation",
+    "Fuel stop confrontation"
+  ],
+  "77edab43": [
+    "gunnut",
+    "Gun enthusiast"
+  ],
+  "66f9b315": [
+    "hauntedwarehouse",
+    "Haunted warehouse"
+  ],
+  "ba93c454": [
+    "highwayheistaccident",
+    "Highway heist accident"
+  ],
+  "0455c0fd": [
+    "hopoutambushkingfishers",
+    "Kingfishers ambush"
+  ],
+  "577ba161": [
+    "hopoutambushkolt",
+    "Kolt ambush"
+  ],
+  "2a8a7df4": [
+    "hopoutattack",
+    "Hop-out attack"
+  ],
+  "b657c843": [
+    "hotelplayboyintro",
+    "Hotel playboy introduction"
+  ],
+  "8d822471": [
+    "huntingaccident",
+    "Hunting accident"
+  ],
+  "a8e09873": [
+    "ie_brjmp",
+    "IE · BRJMP"
+  ],
+  "a1d640dd": [
+    "ie_elklt",
+    "IE · ELKLT"
+  ],
+  "8101febf": [
+    "ie_gngf",
+    "IE · GNGF"
+  ],
+  "dc4ed606": [
+    "ie_gngfs",
+    "IE · GNGFS"
+  ],
+  "a6f4f6fc": [
+    "ie_snipe",
+    "IE · SNIPE"
+  ],
+  "9fd23f8a": [
+    "ieblockingvehiclegang",
+    "Gang blocking vehicle"
+  ],
+  "d3fa7faa": [
+    "ieemergentmeleeexpertsparring",
+    "Melee expert sparring"
+  ],
+  "df844fc3": [
+    "keysbossneighborrentaftermath",
+    "Neighbour rent aftermath"
+  ],
+  "e7bde5fe": [
+    "luciabodybuilderdeadlift",
+    "Lucia · deadlift"
+  ],
+  "a84e304a": [
+    "m7torturewarehouse",
+    "M7 · torture warehouse"
+  ],
+  "ab4596f9": [
+    "mistakenvalet",
+    "Mistaken valet"
+  ],
+  "64636ecb": [
+    "mistermangrove",
+    "Mister Mangrove"
+  ],
+  "103f8375": [
+    "motelcreepinteractionstrash",
+    "Motel creep · trash"
+  ],
+  "08e07ada": [
+    "motelcreepinteractionswindow",
+    "Motel creep · window"
+  ],
+  "010a7b89": [
+    "moteldancerphonecall",
+    "Motel dancer phone call"
+  ],
+  "ad50a293": [
+    "motelmanagercomplaint",
+    "Motel manager complaint"
+  ],
+  "e94f3148": [
+    "muggingmobilityscooter",
+    "Mobility scooter mugging"
+  ],
+  "dea69078": [
+    "nervousclerk",
+    "Nervous clerk"
+  ],
+  "21330593": [
+    "nieanimalinroad",
+    "Animal in road"
+  ],
+  "d6292188": [
+    "nieanimalonvehicle",
+    "Animal on vehicle"
+  ],
+  "82280af1": [
+    "niebottlethrow",
+    "Bottle throw"
+  ],
+  "49c054ef": [
+    "niebreaktalkphonepacing",
+    "Pacing on phone"
+  ],
+  "e5e2f076": [
+    "niecatcarryrat",
+    "Cat carrying rat"
+  ],
+  "41a98927": [
+    "niecatplaywithball",
+    "Cat playing with ball"
+  ],
+  "c2551356": [
+    "nieconversationend",
+    "Conversation ending"
+  ],
+  "381d3a72": [
+    "niedoghumpdog",
+    "Dogs mating"
+  ],
+  "8e660fac": [
+    "niedogjumpontotruckbed",
+    "Dog jumping into truck bed"
+  ],
+  "c2cc049e": [
+    "niedogpickupwalkstick",
+    "Dog carrying stick"
+  ],
+  "46c93e43": [
+    "niedogplaywithball",
+    "Dog playing with ball"
+  ],
+  "d375dcb9": [
+    "niedolphinpodjump",
+    "Dolphin pod jumping"
+  ],
+  "35995c38": [
+    "niedrugsduococainebump",
+    "Pair · cocaine"
+  ],
+  "6cd06974": [
+    "niedrugsduoweed",
+    "Pair · weed"
+  ],
+  "352e4f58": [
+    "niedrugsgroupweed",
+    "Group · weed"
+  ],
+  "7e45b0e3": [
+    "nieeaglecatchfish",
+    "Eagle catching fish"
+  ],
+  "1c094707": [
+    "nieeaglestealfood",
+    "Eagle stealing food"
+  ],
+  "86125816": [
+    "niefindbottledrink",
+    "Found drink"
+  ],
+  "17f20c38": [
+    "niegivetohomeless",
+    "Giving to homeless person"
+  ],
+  "77c09568": [
+    "niehomelessbatheinfountain",
+    "Bathing in fountain"
+  ],
+  "581c69e1": [
+    "nieiguanavsiguana",
+    "Iguanas fighting"
+  ],
+  "c3e209cf": [
+    "nieleaninwindowdrugdeal",
+    "Drug deal at window"
+  ],
+  "77783188": [
+    "niemaintenancepacktrashtruck",
+    "Packing rubbish truck"
+  ],
+  "3e51687e": [
+    "niemilitaryflyby",
+    "Military flyby"
+  ],
+  "246e6644": [
+    "nieparamedicload",
+    "Paramedics loading patient"
+  ],
+  "fb4af35f": [
+    "niepartycoolergrabdrinktoss",
+    "Party · cooler drink"
+  ],
+  "2eb0f31d": [
+    "niepartydrinkingduoshotsbar",
+    "Party · bar shots"
+  ],
+  "6e7fb3ed": [
+    "niepedbreaksmokepacing",
+    "Smoking break"
+  ],
+  "5c61182f": [
+    "niepedcarryitem",
+    "Carrying item"
+  ],
+  "10213d39": [
+    "niepeddoorbang",
+    "Banging on door"
+  ],
+  "271f11da": [
+    "niepedgarbagetossandwheel",
+    "Taking out rubbish"
+  ],
+  "5cc764e4": [
+    "niepedopencarryholstered",
+    "Holstered open carry"
+  ],
+  "eee60060": [
+    "niepedposeforphotosolo",
+    "Posing for photo"
+  ],
+  "b1975ba0": [
+    "niepedvomit",
+    "Vomiting"
+  ],
+  "4bdfaf72": [
+    "niepelicandive",
+    "Pelican diving"
+  ],
+  "395d82ba": [
+    "niepolicepulledoverticketsedan",
+    "Traffic stop · sedan"
+  ],
+  "3fc75d89": [
+    "niepropportobog",
+    "Portable toilet"
+  ],
+  "51c465cc": [
+    "nieraccoonclimboutgarbage",
+    "Raccoon climbing out of bin"
+  ],
+  "63498715": [
+    "nieraccoonrummagetrash",
+    "Raccoon searching rubbish"
+  ],
+  "004e0efa": [
+    "nieraccoonvsiguana",
+    "Raccoon and iguana"
+  ],
+  "ac751c8f": [
+    "nieragemachine",
+    "Rage machine"
+  ],
+  "a814152e": [
+    "nieroadrage",
+    "Road rage"
+  ],
+  "1f042a2a": [
+    "nieroostervsrooster",
+    "Roosters fighting"
+  ],
+  "6cfa55b7": [
+    "nieseagullcatchfish",
+    "Seagull catching fish"
+  ],
+  "a32794af": [
+    "nieseagullsfightingoverfood",
+    "Seagulls fighting over food"
+  ],
+  "66252764": [
+    "nieshowfriendphone",
+    "Showing phone to friend"
+  ],
+  "8d4f833e": [
+    "niesobrietytest",
+    "Sobriety test"
+  ],
+  "abaeb4a1": [
+    "nievehiclecyclistchuckbike",
+    "Cyclist throwing bike"
+  ],
+  "5b907f28": [
+    "nievehiclejointraffic",
+    "Vehicle joining traffic"
+  ],
+  "c0acd092": [
+    "nievehicleshowoffwheelie",
+    "Wheelie"
+  ],
+  "5857bc33": [
+    "niewatercraftdonuts",
+    "Watercraft doughnuts"
+  ],
+  "d72b258a": [
+    "overpassidiots",
+    "Overpass antics"
+  ],
+  "6b668875": [
+    "planesmugglingdoublecross",
+    "Plane smuggling double-cross"
+  ],
+  "8b1609a8": [
+    "playervehiclecarjackingauthored",
+    "Player carjacking · scripted"
+  ],
+  "ca5763d7": [
+    "playervehiclecarjackingemergent",
+    "Player carjacking · ambient"
+  ],
+  "8833c1bc": [
+    "policechopperhunt",
+    "Police helicopter hunt"
+  ],
+  "f3a97b42": [
+    "prerobbery",
+    "Before robbery"
+  ],
+  "adee2bfc": [
+    "quickquestion",
+    "Quick question"
+  ],
+  "d96442c3": [
+    "quickquestioncigarettetrick",
+    "Quick question · cigarette trick"
+  ],
+  "5a02b3c4": [
+    "roguedeputydrummer",
+    "Rogue deputy · drummer"
+  ],
+  "fa795529": [
+    "roguedeputystreetperformercopless",
+    "Rogue deputy · performer"
+  ],
+  "912b566f": [
+    "secrebcm",
+    "SEC · REBCM"
+  ],
+  "2ad783bd": [
+    "seniorvigilante",
+    "Senior vigilante"
+  ],
+  "7db5d051": [
+    "sfh_ch3_misc_newapt_balcon",
+    "Chapter 3 · apartment balcony"
+  ],
+  "7a8ee38d": [
+    "smashandgrab",
+    "Smash and grab"
+  ],
+  "b0aa0dac": [
+    "stalkedhiker",
+    "Stalked hiker"
+  ],
+  "2ae53d60": [
+    "stuckvehicle",
+    "Stuck vehicle"
+  ],
+  "822fd795": [
+    "stuntinfluencer",
+    "Stunt influencer"
+  ],
+  "baad28db": [
+    "swatraidapartment",
+    "SWAT raid · apartment"
+  ],
+  "80b1dd74": [
+    "swatraidgarage",
+    "SWAT raid · garage"
+  ],
+  "5d599c35": [
+    "switchscenebodybuilderworkoutentergym",
+    "Switch · entering gym"
+  ],
+  "007be9eb": [
+    "switchscenech1safehousefridge",
+    "Switch · Chapter 1 fridge"
+  ],
+  "f0c03f9d": [
+    "switchscenech1safehousemirror",
+    "Switch · Chapter 1 mirror"
+  ],
+  "f845ef03": [
+    "switchscenech1safehousenap",
+    "Switch · Chapter 1 nap"
+  ],
+  "d8934c0a": [
+    "switchscenech1safehousetv",
+    "Switch · Chapter 1 TV"
+  ],
+  "659dd942": [
+    "switchscenech2safehousesleep",
+    "Switch · Chapter 2 sleep"
+  ],
+  "19c3f0a3": [
+    "switchscenech3safehousemirrorlucia",
+    "Switch · Chapter 3 Lucia mirror"
+  ],
+  "56f10207": [
+    "switchscenech3safehousetvjason",
+    "Switch · Chapter 3 Jason TV"
+  ],
+  "4c6ce4e4": [
+    "switchscenech4safehousemirrorjason",
+    "Switch · Chapter 4 Jason mirror"
+  ],
+  "831aa7cd": [
+    "switchscenech5safehousesleep",
+    "Switch · Chapter 5 sleep"
+  ],
+  "1ad1d2cd": [
+    "switchscenegunrange",
+    "Switch · gun range"
+  ],
+  "b2007b0b": [
+    "switchscenehotelfriendchat",
+    "Switch · hotel conversation"
+  ],
+  "10e31a43": [
+    "switchscenejewelleryscope",
+    "Switch · jewellery scouting"
+  ],
+  "beffb303": [
+    "switchscenesafehousepet",
+    "Switch · pet"
+  ],
+  "fa8cda24": [
+    "switchscenesafehousephonecallsofa",
+    "Switch · sofa phone call"
+  ],
+  "f9b0f3ee": [
+    "switchscenesquatchallenge",
+    "Switch · squat challenge"
+  ],
+  "0ab5c84d": [
+    "ufoabductionescapeufo",
+    "UFO abduction escape"
+  ],
+  "43a856ba": [
+    "vanloadrobberycriminal",
+    "Van robbery · criminal"
+  ],
+  "28645789": [
+    "vanloadrobberymotherdaughter",
+    "Van robbery · mother and daughter"
+  ],
+  "246557a2": [
+    "vehiclehitsquadkingfishers",
+    "Kingfishers hit squad"
+  ],
+  "131f4b60": [
+    "vehiclehitsquadkolt",
+    "Kolt hit squad"
+  ],
+  "7e32d3bd": [
+    "vehicleinfluencer",
+    "Vehicle influencer"
+  ],
+  "315c957c": [
+    "watercraftdog",
+    "Dog on watercraft"
+  ],
+  "c052c159": [
+    "yardsaleportgellhorn",
+    "Port Gellhorn yard sale"
+  ]
+}

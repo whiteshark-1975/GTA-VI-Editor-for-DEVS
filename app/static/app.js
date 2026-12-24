@@ -584,6 +584,7 @@ async function readFields(request){
   state.lastMission = payload.lastMission || null;
   state.storyEvidence = payload.storyEvidence || null;
   state.helpGates = payload.helpGates || [];
+  state.encounterCooldowns = payload.encounterCooldowns || null;
   state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
   state.rangeWaivers = payload.rangeWaivers || null;
@@ -2740,7 +2741,7 @@ function renderFields() {
   }
   renderStudiedCounters(list);
   if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
-  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHelpGates(list);}
+  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHelpGates(list);renderEncounterCooldowns(list);}
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
@@ -5562,6 +5563,83 @@ function renderRangeWaivers(parent){
   all.onclick=()=>{for(const {tick} of controls){tick.checked=true;tick.dispatchEvent(new Event("input"));}sync();};
   clear.onclick=()=>{for(const {tick} of controls){tick.checked=false;tick.dispatchEvent(new Event("input"));}sync();};
   sync();
+}
+
+function renderEncounterCooldowns(parent){
+  const data=state.encounterCooldowns;if(!data)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(parent,"details","","encounter-cooldowns");
+  add(panel,"summary",data.problem?"Street encounter cooldowns":"Street encounter cooldowns · "+data.rows.length+" records · "+Object.keys(data.families).length+" families");
+  if(data.problem){add(panel,"p",data.problem,"muted");return;}
+  panel.open=data.rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  add(panel,"p","Reset the saved expiry to zero. Permanent records and character switch scenes may be intentional story outcomes. Re-triggering an encounter is unverified; engagement and group cooldowns are preserved.","muted");
+  const filters=add(panel,"div","","encounter-filters");
+  const search=add(filters,"input");search.type="search";search.placeholder="Find encounter family";search.setAttribute("aria-label","Find encounter family");
+  const family=add(filters,"select");family.setAttribute("aria-label","Encounter family");family.add(new Option("All families",""));
+  for(const [key,f] of Object.entries(data.families).sort((a,b)=>a[1].name.localeCompare(b[1].name)))family.add(new Option(f.name,key));
+  const condition=add(filters,"select");condition.setAttribute("aria-label","Cooldown state");
+  for(const [key,label] of [["all","All cooldown states"],["timed","Timed"],["never","Permanent"],["free","Zero expiry"]])condition.add(new Option(label,key));
+  const kind=add(filters,"select");kind.setAttribute("aria-label","Encounter family type");
+  for(const label of ["All family types","Named encounter","Switch scene","Family name unresolved"])kind.add(new Option(label,label));
+  const tools=add(panel,"div","","encounter-tools");
+  const button=(text,action)=>{const b=add(tools,"button",text,"secondary");b.type="button";b.onclick=action;return b;};
+  const selected=new Set();
+  const matches=()=>data.rows.filter(r=>{
+    const f=data.families[r.key];return (!family.value||r.key===family.value)&&(condition.value==="all"||condition.value===r.state)&&
+      (kind.value==="All family types"||kind.value===f.kind)&&[f.name,f.kind].join(" ").toLowerCase().includes(search.value.trim().toLowerCase());
+  });
+  const eligible=r=>r.control&&!state.pending.has(pendingKey(r.control));
+  const cap=20;let offset=0;
+  const selectVisible=button("Select visible",()=>{for(const r of matches().slice(offset,offset+cap))if(r.control)selected.add(r.index);draw();});
+  const clear=button("Clear selection",()=>{selected.clear();draw();});
+  const resetSelected=button("Reset selected",()=>stage(data.rows.filter(r=>selected.has(r.index))));
+  const resetFiltered=button("Reset matching",()=>stage(matches()));
+  const resetFamily=button("Reset family",()=>stage(data.rows.filter(r=>r.key===family.value)));
+  const discard=button("Clear matching drafts",()=>{for(const r of matches())if(r.control)state.pending.delete(pendingKey(r.control));refreshApplyButton();draw();});
+  const status=add(tools,"span","","muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div","","encounter-scroll"),"table","","encounter-table");
+  const head=add(add(table,"thead"),"tr");for(const label of ["Select","Family / type","Variation","Category","Saved expiry","Reset"])add(head,"th",label).scope="col";
+  const rows=add(table,"tbody");
+  const footer=add(panel,"div","","encounter-tools");const prev=add(footer,"button","Previous","secondary");prev.type="button";const count=add(footer,"span","","muted");const next=add(footer,"button","Next","secondary");next.type="button";
+  function stage(records){
+    for(const row of records.filter(eligible)){
+      const item=row.control;
+      state.pending.set(pendingKey(item),{item,value:true,expected:item.expected,description:"Reset expiry for variation "+row.variation+" · Category "+row.category+" · "+row.expiry+" → 0"});
+    }
+    refreshApplyButton();draw();
+  }
+  function update(){
+    const found=matches();const picked=data.rows.filter(r=>selected.has(r.index));
+    const pending=data.rows.filter(r=>r.control&&state.pending.has(pendingKey(r.control))).length;
+    status.textContent=picked.length+" selected · "+found.filter(eligible).length+" matching to reset · "+pending+" pending";
+    selectVisible.disabled=!found.slice(offset,offset+cap).some(r=>r.control&&!selected.has(r.index));clear.disabled=!picked.length;
+    resetSelected.disabled=!picked.some(eligible);resetFiltered.disabled=!found.some(eligible);resetFamily.disabled=!family.value||!data.rows.some(r=>r.key===family.value&&eligible(r));
+    discard.disabled=!found.some(r=>r.control&&state.pending.has(pendingKey(r.control)));
+  }
+  function draw(){
+    const found=matches();offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/cap)*cap));rows.replaceChildren();
+    for(const row of found.slice(offset,offset+cap)){
+      const f=data.families[row.key];const tr=add(rows,"tr");const label=f.name+" · Record "+(row.index+1);
+      const tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.disabled=!row.control;tick.checked=selected.has(row.index);tick.setAttribute("aria-label","Select "+label);
+      tick.onchange=()=>{if(tick.checked)selected.add(row.index);else selected.delete(row.index);update();};
+      const title=add(tr,"th");title.scope="row";add(title,"strong",f.name);add(title,"small",f.kind+" · Record "+(row.index+1),"muted");
+      if(f.engagement)add(title,"small","Attract "+f.engagement[0]+" · Engage "+f.engagement[1]+" · Exhaust "+f.engagement[2],"muted");
+      add(tr,"td",String(row.variation));add(tr,"td",String(row.category));
+      const expiry=add(tr,"td");add(expiry,"strong",row.state==="never"?"Permanent":row.state==="timed"?"Timed":"Zero expiry",row.state==="never"?"crew-warning":"");add(expiry,"small",String(row.expiry),"muted");
+      const cell=add(tr,"td");
+      if(row.control){
+        const item=row.control,key=pendingKey(item),pending=state.pending.has(key);
+        const reset=add(cell,"button",pending?"Undo reset":"Reset to 0","secondary");reset.type="button";reset.setAttribute("aria-label",(pending?"Undo reset ":"Reset ")+label);
+        reset.onclick=()=>{if(pending){state.pending.delete(key);refreshApplyButton();draw();}else stage([row]);};
+        tr.dataset.changed=String(pending);
+      }else add(cell,"span","Already zero","muted");
+    }
+    count.textContent=found.length?(offset+1)+"–"+Math.min(offset+cap,found.length)+" of "+found.length:"No matching cooldown records";
+    prev.disabled=offset===0;next.disabled=offset+cap>=found.length;update();
+  }
+  search.oninput=family.onchange=condition.onchange=kind.onchange=()=>{offset=0;draw();};
+  prev.onclick=()=>{offset-=cap;draw();};next.onclick=()=>{offset+=cap;draw();};
+  draw();
 }
 
 function renderHelpGates(parent){
@@ -11550,16 +11628,17 @@ $("#applyChanges").addEventListener("click", async () => {
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
+    const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }

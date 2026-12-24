@@ -2886,3 +2886,15 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 #fieldList .tattoo-table input[type=checkbox] {width:18px;height:18px;min-width:18px;accent-color:#5ce1cb;margin:0}
 .tattoo-table select {min-width:135px;font-size:12px}
 .tattoo-notice {color:#ffd39b}
+.encounter-cooldowns {padding:10px 12px;border:1px solid #293d51;border-radius:8px;background:#111b29;margin:10px 0;min-width:0}
+.encounter-cooldowns>summary {color:#72e0d5;font-weight:650;cursor:pointer}
+.encounter-cooldowns>p {font-size:12px;line-height:1.45}
+.encounter-filters,.encounter-tools {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.encounter-filters input {flex:1;min-width:130px}
+.encounter-scroll {overflow-x:auto;border:1px solid #263d50;border-radius:6px;max-width:100%}
+.encounter-table {width:100%;min-width:580px;border-collapse:collapse;font-size:12px}
+.encounter-table th,.encounter-table td {text-align:left;padding:7px 8px;border-bottom:1px solid #263d50}
+.encounter-table thead {background:#1b2c3e;color:#b9d1e4}
+.encounter-table small {display:block;margin-top:3px;font-size:11px}
+.encounter-table tr[data-changed=true] {background:#17333d}
+#fieldList .encounter-table input[type=checkbox] {width:18px;height:18px;min-width:18px;accent-color:#5ce1cb;margin:0}

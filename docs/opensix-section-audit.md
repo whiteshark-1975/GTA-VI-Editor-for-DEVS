@@ -33,3 +33,33 @@ The browser checks used working copies and compared exported records with the re
 - Compare a former safehouse or special garage before and after entering, parking and reloading. Check indoor storage and story access separately.
 - For a hideout, record the approach, container opening, pickup and return visit separately. Record whether the prompt returns.
 - For a story choice, save both outcomes from the same checkpoint and capture the later call or reward. A replay result alone cannot reconstruct a playable chapter.
+
+## Evidence since the initial 90-view review
+
+The comparison starts at editor revision `5d29192`. Counts below describe source records or tested operations. They do not measure console acceptance.
+
+| Sources reviewed | What changed or what is still required |
+|---|---|
+| 2,388 single-player awards and 35,734 target entries | Complete missing pieces from 85 reward sets. Four additional torso sets lack matching Wardrobe recipes. Capture one vest before and after purchase to locate the locker records. |
+| Main item catalogue, English and hash tables | Joined 21,811 plain English display names by label ID. Internal names stay separate. Ambiguous text, formatting and unmatched entries were excluded. |
+| Rank, shops and 28,028 unlock definitions | The first rank has 25,015 rules. Most have no saved override. Change up to 221 named shop records using only the three known availability flags. Compare the same item before unlock, after unlock and after purchase to test a missing row. |
+| Item slot definitions, Chapter 1 and consumable recipes | Set 14 quantities per owner. The two-character refill targets nine observed supplies each. A catalogue cap can exceed the old suggested quantity. Reload a single item from the five manual-only types to verify retention. |
+| Animal, weapon and vehicle discovery XML | 255 animal entries agree in 254 ordered positions. Check Other entry seven before and after the Dodo encounter and mission completion separately. All 196 weapon and 558 vehicle IDs appear in the reference memory. Aliases identify shared progress, never automatic possession. |
+| Physique, challenge definitions and stats | The previous pass already covers the 33 visual states and six training point balances, 80 challenges and 62 cheat paths. Keep point totals separate from levels. A challenge score does not prove a side activity or a linked item was granted. |
+| Missions, story manifest, stats groups and script references | Compare the 145 mission IDs with 143 branch rows and 13 parent deltas. Three independent paint branches have one distinct colour tag each. A shared stats owner can also identify an intermediate stage. Continue from Pipework with a time-only save and a second save immediately after Shirley. Change the final repair order once to isolate the house completion trigger. |
+| Collectibles, door logic and door names | The existing card editor covers 480 editions. Four other definitions lack a direct row in both saves. Capture a single missing pickup and a reload. Of 3,570 named doors, 811 GUIDs joined door groups and none matched the two comparison saves directly. Save outside, after entering and after opening one specific safe to separate location, door and loot. |
+| Loot tables and conditions | 1,036 definitions across six nonempty tables have 1,013 distinct IDs. Twenty object and three container IDs also occur in rewards. Use the source and ID together. Two other tables, item groups and passthrough, contain empty arrays. Container passthrough is separate and has 135 entries. Isolate opening a container, taking one item and revisiting before tying a drop to a cleared world record. |
+| Vehicle generation, garage definitions and media | Two generator keys and two settings records describe population. The garage XML contains an empty list. Neither establishes saved garage capacity or access. Test a specific property immediately before and after unlocking it and parking one car. Preserve story and non-vanilla distinctions. |
+
+The retained inventory lists 10,654 files. There are 6,766 metadata files with 6,577 distinct payloads, 2,347 English sources, 746 scripts and 795 archive or media entries. All 6,577 stored metadata payloads passed digest checks. The 23 decoded documents contain 173,757 indexed entries across 21 nonempty families. The 433 XML payloads include 310 with an initial XML declaration, 121 with byte order marks and two without the expected header. The remaining formats comprise 4,135 PSIN, 1,942 zero-prefixed payloads, 24 RBF0, 20 JSON and 23 other payloads. Script offsets and bare numeric matches alone cannot establish save writes.
+
+### Additional structural checks
+
+- The character kit arrays identified 1,927 exact state pairs across 726 garments. The 56 pairs shared with bundled outfits agree. Test new state combinations with outerwear in game.
+- Of 483 hair strand presets, 37 exact suffixes match known hair colours and the story dark key resolves separately. Ten further string hits identify components. Compare the same look before and after a salon purchase to establish any extra colour mapping.
+- Help metadata yields 30 references to 11 saved unlock bytes. The selling goods record first rose to 6 at Lab Fees. Check separately after each collection and call. Copying these records does not select a mission stage.
+- The 1,012 business PSIN files contain 215 typed references to 189 labelled items. The two range waivers match player-root documents in the reference. Other item links require an isolated purchase and a reload to distinguish a shop listing, award and stocked item.
+- The 2,309 mostly animation-related PSIN files produced only isolated aligned mission ID hits and no joined branch aliases. The story stats payload matched 123 mission IDs. The 467 card scenario types matched the dedicated scenario payload. The comparison found no aligned world GUID join for the 474 known world points. Test a new point with arrival, pickup and reload saves before assigning it.
+- 1,941 zero-prefixed payloads share a 0DRPz signature. The remaining payload is a ZASD file. These require layout evidence before treating an offset as a saved record. An isolated vehicle lighting change can establish a save-side key for comparison.
+- Tattoo names now cover 772 choices. The English table supplied 85 and confirmed 687. Kit names identify 289 body areas. Compare the worn base look, switched look and wardrobe after a single tattoo change.
+- Seventeen saves cover 266 encounter families. Script hashes verify 173 names. Reset one cooldown at a time and replay the same approach on a copy. For the 93 unnamed families, compare an isolated encounter against a time-only control.

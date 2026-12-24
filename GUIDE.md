@@ -364,6 +364,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Review encounter cooldowns by family, variation and category. Reset only the timers you intend to change. Check permanent records and switch scenes separately. Engagement history and group cooldowns remain intact. Clearing a timer cannot guarantee another encounter or a second reward.
+
 Expand the Help panel to compare 11 stored values covering 30 topic references. Pick rows before copying the early or 999% profile, or set one value from 0 to 255. Inspect the preview. These records may affect other gameplay and cannot restore a chapter by themselves.
 
 Search for a detail from a mission, then expand the replay description to read it. Descriptions stay closed until you choose one. In **Compare story branches**, a description explains the possible event. Check the completion column for evidence from the current save.

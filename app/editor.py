@@ -79,6 +79,7 @@ import phone_records  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
 import range_waivers  # noqa: E402
+import encounter_fields  # noqa: E402
 import race_results
 import animal_history
 import animal_stat_creation
@@ -2166,7 +2167,8 @@ class SaveEditor:
                if (domain, subnav) == ("collections", "kenton-treasures") and not raw else {}),
             **({"consumptionHistory": consumption_history} if consumption_history else {}),
             **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save),
-                "storyEvidence": story_events.evidence(self._save),"helpGates":help_gates.snapshot(self._save)}
+                "storyEvidence": story_events.evidence(self._save),"helpGates":help_gates.snapshot(self._save),
+                "encounterCooldowns":encounter_fields.snapshot(self._save)}
                if domain == "story-recap" and not raw else {}),
             **({"contactTotals": category_views.contact_totals(self),
                 "phoneRecords": phone_records.snapshot(self.working_path.read_bytes())} if domain == "contacts" and not raw else {}),

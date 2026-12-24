@@ -1,5 +1,13 @@
 # Story, missions and heists
 
+## Encounter cooldowns
+
+Across 14 Chapter 1 checkpoints, an early save, the reference and a modded Chapter 4 checkpoint, 266 encounter families appeared. Of these, 173 have script names whose hashes reproduce the stored family ID. The remaining 93 are unidentified. Human labels are summaries. Use the family, variation, category and original row when addressing an expiry. Cooldown groups and engagement counters are independent.
+
+Kingfishers ambush (0455c0fd) was absent through C01-008. After the reported attack and Donny call, C01-009 contained 3561196 on variation 0 / category 0, plus 4294967295 on 2 / 2 and 3 / 1. The first fell to 2060449 by C01-014. The other two remained at the sentinel. This distinguishes a running timer from permanent records without assigning a reward or replay outcome.
+
+Check one expiry reset on a spare copy, reload and repeat the same approach in the same conditions. Compare family engagement and new expiry records against an untouched control. A reset does not guarantee a repeat encounter or reward. Do not equate switch scenes with chapter selection.
+
 ## Story-linked Help records
 
 In uiHelpDataset, field 11 is UnlockId. All 30 populated references lead to distinct English label keys and 11 unique saved IDs. Match each ID in the paired unlock arrays in 6df5d2cf and 7f587594 and require a unique occurrence. The dataset Help unlocks table gives the source offsets, labels and observed values.
