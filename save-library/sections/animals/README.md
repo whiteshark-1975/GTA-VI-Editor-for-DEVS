@@ -1,5 +1,19 @@
 # Animals and hunting
 
+## Animal loot paths
+
+The dataset's animal-loot table follows 417 type 12 links across 603 tables. Of 206 tables that point to another, 186 are roots and 20 are nested. The terminal entries include 505 type 5 and 535 type 11 paths. All 624 distinct commodity IDs have display text. A path identifies a possible item, without establishing a guaranteed drop, its quality or an inventory position.
+
+The hash library names 183 roots. These three further lookup candidates reproduce the exact source ID from the commodity name with prefix and quality removed. Retain the game's spelling. They remain derived names until independently confirmed.
+
+| Source ID | Derived lookup | Display text without quality |
+|---|---|---|
+| 330c53fd | crm_dog_carolina_f_00 | Gloriana Dog |
+| 6011e8de | crm_cattle_holsetin_f_00 | Holstein Heifer |
+| a4d5c19e | crm_dog_retrieverlabrador_f_00 | Labrador Retriever |
+
+No source ID equals any of the 255 menu records. None of the 624 IDs appeared in the two owner inventories examined in the early, Chapter 4 or 999% saves. Save before taking one known animal, after carrying it and after stowing it in a vehicle. Compare item, owner, quality, slot and parent identity separately from examination and hunting statistics.
+
 ## When XML and in-game observations disagree
 
 Keep the 13 mappings in `animal-variants.json` as the original three-screen evidence. The player discovery table contains 16 more associations. Female Leonida Wild Turkey (`e9712689`) links to the turkey entry (`2e92cfed`) in metadata, yet the 07:42 screen did not show that turkey. Recheck a save containing only the female, with the direct and male entries absent, before treating it as independent proof that the menu counter changed.
