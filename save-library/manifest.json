@@ -3992,8 +3992,8 @@
     "sha256": "733284b0cd2ae39e9bae3ca2953e442f9f88e98174fe1754f6ac4bea8f02c32e"
   },
   "sections/money/README.md": {
-    "bytes": 1398,
-    "sha256": "a96609058a9707aa1f745b8e44af1a8c31379b483a8b5ff786f82a5dc68ad4e5"
+    "bytes": 3129,
+    "sha256": "fe0ddb86f1b016558d92f7f81d1d968d368184284a2d61c116e9cfd716061ede"
   },
   "sections/money/history-fields.tsv": {
     "bytes": 41329,

@@ -11062,6 +11062,7 @@ function pendingDetails(c) {
 }
 
 function accountEffect(item){
+  if(item.checkingStack)return "Explicit checking stack rewrite. Existing overflow rows are redistributed; the latest ledger balance and matching saved counters are reviewed.";
   return ({
     bank:"Updates matching totals and the latest checking ledger balance when present.",
     savings:"Savings are separate from checking and pocket cash.",
@@ -14298,7 +14299,8 @@ function renderCharacter(list) {
   const trainingSessions=state.fields.flatMap(row=>row.values.map(v=>v.trainingMeter).filter(Boolean));
   const trainingPoints=state.fields.flatMap(row=>row.values.map(v=>v.trainingPointControl).filter(Boolean));
   const histories=state.fields.flatMap(row=>row.values.flatMap(v=>v.trainingHistory||[]));
-  const characterRows=[...state.fields,...[...trainingSessions,...trainingPoints,...histories].map(v=>({label:v.recordName,values:[v]}))];
+  const stacks=state.fields.flatMap(row=>row.values.map(v=>v.checkingStackControl).filter(Boolean));
+  const characterRows=[...state.fields,...[...trainingSessions,...trainingPoints,...histories,...stacks].map(v=>({label:v.recordName,values:[v]}))];
   for (const row of characterRows) for (const item of row.values) {
     if (!item.path || item.readOnly) continue;
     item.recordName=row.label;
@@ -14477,10 +14479,12 @@ function renderCharacter(list) {
     };
     const limit=button(summary,"Max",()=>updateCash(f.item.maximum),account?caption+" · Max":person+" · Set cash to the wallet limit");
     const reset=button(summary,"Reset",()=>updateCash(f.item.value),account?caption+" · Reset":person+" · Reset cash to the saved amount");
+    let stackEnabled=false;
     const syncCash=()=>{
       const draft=state.pending.get(pendingKey(f.item));
       reset.disabled=!draft;
-      limit.disabled=!draft?.error && String(draft?.value??f.item.value)===String(f.item.maximum);
+      f.input.disabled=stackEnabled||!!f.item.stackRewriteRequired;
+      limit.disabled=f.input.disabled||(!draft?.error && String(draft?.value??f.item.value)===String(f.item.maximum));
       box.dataset.changed=String(!!draft);
       delta.hidden=!draft || !!draft.error;
       if(!delta.hidden){
@@ -14490,6 +14494,50 @@ function renderCharacter(list) {
     };
     watch(f,syncCash);
     f.input.addEventListener("change",syncCash);
+    if(account==="bank"&&f.item.checkingStackInfo){
+      const info=f.item.checkingStackInfo;
+      const facts=add(box,"small","wallet-stack-facts");
+      facts.textContent=(info.tier?info.tier[0].toUpperCase()+info.tier.slice(1)+" tier · ":"")+info.stacks+" extra checking stacks · "+info.extraRows+" additional rows outside stack box";
+      if(info.extraRows||info.stuck||info.stacks||info.foreignBoxes){
+        add(box,"small","crew-warning","Stored rows may show on the phone without being spendable. Bank boxes total $"+formattedStat("money",info.spendable)+". Other-box amount $"+formattedStat("money",info.stuck)+".");
+      }
+      const stack=get("shared","bankStacks");
+      if(stack){
+        const details=add(box,"details","wallet-stack-editor");
+        add(details,"summary","", "Checking stack edit");
+        const existing=state.pending.has(pendingKey(stack.item));
+        details.open=existing||f.item.stackRewriteRequired||state.reviewTarget?.path===stack.item.path;
+        add(details,"p","muted","Limit with additional stacks $"+formattedStat("money",stack.item.maximum)+". Each added stack holds up to $85,000; these rows may not be spendable in every game state.");
+        if(f.item.stackRewriteRequired)add(details,"p","crew-warning","Changing this balance rearranges checking rows and empties overflow rows outside the stack box. Review the effects before applying.");
+        const opt=add(details,"label","wallet-stack-opt");
+        const tick=add(opt,"input");tick.type="checkbox";tick.checked=existing;tick.setAttribute("aria-label","Enable checking stack rewrite");
+        opt.append("Enable checking stack rewrite");
+        const amount=add(details,"div","wallet-amount");add(amount,"span","","$");amount.append(stack.input);
+        stack.input.setAttribute("aria-label","Stacked checking amount");
+        const status=add(details,"small","wallet-stack-preview");status.setAttribute("aria-live","polite");
+        const actions=add(details,"div","wallet-stack-actions");
+        const stackMax=button(actions,"Stack limit",()=>set("shared","bankStacks",formattedStat("money",stack.item.maximum)),"Set stacked checking to supported limit");
+        const cancel=button(actions,"Reset",()=>{
+          state.pending.delete(pendingKey(stack.item));stack.input.value=formattedStat("money",stack.item.value);sync();refreshApplyButton();
+        },"Reset stacked checking draft");
+        function sync(){
+          stackEnabled=tick.checked;const draft=state.pending.get(pendingKey(stack.item));
+          tick.disabled=state.pending.has(pendingKey(f.item));
+          stack.input.disabled=stackMax.disabled=!stackEnabled;
+          cancel.disabled=!draft;syncCash();
+          if(draft&&!draft.error){
+            const excess=BigInt(draft.value)-BigInt(f.item.maximum);
+            const needed=excess>0n?(excess+84999n)/85000n:0n;
+            status.textContent="Target $"+formattedStat("money",draft.value)+" · "+needed+" funded extra stack"+(needed===1n?"":"s")+" · Review saved counter effects before applying.";
+          }else status.textContent="Choose a target to see the required stack count.";
+        }
+        tick.onchange=()=>{
+          if(!tick.checked){state.pending.delete(pendingKey(stack.item));stack.input.value=formattedStat("money",stack.item.value);}
+          sync();refreshApplyButton();
+        };
+        f.input.addEventListener("input",sync);stack.input.addEventListener("input",sync);sync();
+      }
+    }
   }
   add(wallet,"p","muted","Edit balances independently. Apply changes saves all pending amounts together.");
   const counters=state.fields.filter(r=>r.values.some(v=>v.walletCounter));

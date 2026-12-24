@@ -772,7 +772,7 @@ def _account_warning(info, item, ledger_value):
     elif not any(_account_mirror(info, "stash", i) == [amount] for i in range(len(PEOPLE))):
         warnings.append("No saved stash stat matches the account amount.")
     if amount > item["max"]:
-        warnings.append("The current amount exceeds the supported edit limit.")
+        warnings.append("The current amount exceeds the ordinary checking limit." if kind=="bank" else "The current amount exceeds the supported edit limit.")
     return " ".join(warnings)
 
 
@@ -859,6 +859,18 @@ def account_rows(data):
         if account["editable"]:
             field.update(mode="character", section=SECTION, path=f"/character/shared/{kind}", minimum=0,
                          maximum=item["max"], expected=[item["inv"], item["idx"], item["value"], item["max"], account["fingerprint"]])
+            if kind=="bank":
+                rewrite=bool(item["stacks"] or item["extraRows"] or item["foreignBoxes"])
+                field["checkingStackInfo"]={key:item[key] for key in ("tier","stacks","extraRows","spendable","stuck","foreignBoxes","maxStacks","stackCap")}
+                field["stackRewriteRequired"]=rewrite
+                if 0<item["maxStacks"]<2**31 and (rewrite or item["maxStacks"]>item["max"]):
+                    # Preserve the regular field and require a distinct explicit stack edit.
+                    values=money._inventory(fl.Save(data).text(money.SEC_INV),item["inv"])
+                    quantities=[(values["guid"][pos],values["qty"][pos]) for box in money._account(values,"bank") for pos in box["rows"]]
+                    digest=hashlib.sha256(json.dumps(quantities,separators=(",",":")).encode("ascii")).hexdigest()
+                    field["checkingStackControl"]=dict(field,checkingStackInfo=field["checkingStackInfo"],checkingStack=True,
+                        path="/character/shared/bankStacks",recordName="BuckMe checking · Stack edit",maximum=item["maxStacks"],
+                        expected=[*field["expected"],item["maxStacks"],item["stacks"],item["extraRows"],digest])
         else:
             field["readOnly"] = True
         result.append(dict(label=label, description="", sectionName="Wallet", accountKind=kind, values=[field]))
@@ -1006,19 +1018,22 @@ def _verify_account_mirrors(info, checked, item, target):
             if _account_mirror(checked, mirror, owner) != values:
                 raise fl.FeatureError("account_verify")
 
-def _apply_account(data, kind, target, error):
+def _apply_account(data, kind, target, error, *, stacks=False):
     try:
         before, info, state = _account_state(data)
         current = state.get(kind)
         if not current or not current["editable"]:
             raise error("not_editable", "This shared account could not be verified.")
         item = current["item"]
-        if target > item["max"]:
+        limit=item["maxStacks"] if stacks else item["max"]
+        if target > limit:
             raise error("out_of_range", "The shared account limit changed.")
+        if kind=="bank" and not stacks and (item["stacks"] or item["extraRows"] or item["foreignBoxes"]) and target!=item["value"]:
+            raise error("bad_value", "Review and choose the checking stack edit before rewriting existing rows.")
         if target == item["value"]:
             return data
         inv = item["inv"]
-        built, _ = money.patch(data, [dict(inv=inv, idx=item["idx"], value=item["value"], newValue=target)])
+        built, _ = money.patch(data, [dict(inv=inv, idx=item["idx"], value=item["value"], newValue=target, stacks=stacks)])
         built = _register_account_rows(before, fl.Save(built), inv)
         after, checked, _ = _account_state(built)
         _verify_account_mirrors(info, checked, item, target)
@@ -1039,6 +1054,34 @@ def _apply_account(data, kind, target, error):
         minted = new_view["by_guid"].keys() - old_view["by_guid"].keys()
         if any(minted & money._inventory(old_text, i)["used"] for i in range(len(old_inventories)) if i != inv):
             raise fl.FeatureError("account_verify")
+        if stacks:
+            old_values,new_values=(money._inventory(text,inv) for text in (old_text,new_text))
+            bank_rows={pos for box in money._account(old_values,"bank") for pos in box["rows"]}
+            if (any(new_view["by_guid"].get(guid)!=row for guid,row in old_view["by_guid"].items()) or
+                    any(value!=new_values["qty"][pos] for pos,value in enumerate(old_values["qty"]) if pos not in bank_rows)):
+                raise fl.FeatureError("account_verify")
+            bank=next(row for row in checked["items"] if row["kind"]=="bank")
+            if bank["value"]!=target or bank["stuck"] or bank["stacks"]<item["stacks"]:
+                raise fl.FeatureError("account_verify")
+            new_bank_rows={new_values["guid"][pos] for box in money._account(new_values,"bank") for pos in box["rows"]}
+            if not minted<=new_bank_rows:
+                raise fl.FeatureError("account_verify")
+            # The engine only rewrites a counter when its old value matches
+            # a recognized account basis. Preserve unmatched counters exactly.
+            old,spend,pending=item["value"],item["spendable"],info["pending_qty"].get(inv,0)
+            checking=_account_mirror(info,"checking",inv)
+            candidates=((spend+pending,spend),(old+pending,old),(spend,spend),(old,old))
+            basis=next((basis for observed,basis in candidates if checking==[observed]),None)
+            combined=_account_mirror(info,"combined",inv)
+            expected=[]
+            for value in combined:
+                amount=basis if basis is not None else old if value>=old+pending else spend
+                expected.append(value-amount+target if value>=spend and value>=amount else value)
+            if _account_mirror(checked,"combined",inv)!=expected:
+                raise fl.FeatureError("account_verify")
+            if any(a!=b for entry,a,b in zip(before.ents,before.secs,after.secs,strict=True)
+                   if entry[0] not in (money.SEC_INV,money.SEC_LEDGER,fl.STATS)):
+                raise fl.FeatureError("account_verify")
         return built
     except WALLET_READ_ERRORS:
         raise error("write_failed", "The shared account change did not verify. Wallet unchanged.") from None
@@ -1058,6 +1101,9 @@ def fields(data):
                 controls[points["path"]] = points
             for counter in field.get("trainingHistory", []):
                 controls[counter["path"]] = counter
+            stack=field.get("checkingStackControl")
+            if stack:
+                controls[stack["path"]]=stack
     return controls
 
 
@@ -1088,6 +1134,9 @@ def update(editor, section, path, value, expected, error):
             or value.keys() != expected.keys() or not value.keys() <= before.keys()):
         raise error("bad_value", "Unsupported character field")
     caps, gym, person, attrs, targets, world_changes, accounts = {}, {}, {}, [], {}, {}, {}
+    stack_edit="/character/shared/bankStacks" in value
+    if stack_edit and "/character/shared/bank" in value:
+        raise error("bad_value", "Choose either regular checking or checking stack editing.")
     counters = {}
     meters = {}
     points = {}
@@ -1128,6 +1177,9 @@ def update(editor, section, path, value, expected, error):
             continue
         targets[name] = n
         if key == "cash":
+            continue
+        if key=="bankStacks":
+            accounts["bank"]=n
             continue
         if key in ACCOUNT_LABELS:
             accounts[key] = n
@@ -1205,7 +1257,7 @@ def update(editor, section, path, value, expected, error):
                     raise error("write_failed", "Verify personal cash and its mirrors before editing shared accounts.")
         for kind in ACCOUNT_LABELS:
             if kind in accounts:
-                built = _apply_account(built, kind, accounts[kind], error)
+                built = _apply_account(built, kind, accounts[kind], error, stacks=stack_edit and kind=="bank")
         after_accounts = _wallet_states(built)
         if any((ready[who]["amount"], ready[who]["pocket"]) != (after_accounts[who]["amount"], after_accounts[who]["pocket"])
                for who in PEOPLE):
@@ -1237,6 +1289,9 @@ def update(editor, section, path, value, expected, error):
             if (cell.get("value") != target or
                     (not accounts and cell["expected"][2] != total + target - old)):
                 raise error("write_failed", "Wallet and linked totals disagree")
+        elif name.endswith("/bankStacks"):
+            if after.get("/character/shared/bank",{}).get("value")!=target:
+                raise error("write_failed", "The stacked checking amount did not verify.")
         elif name.rsplit("/", 1)[-1] in accounts:
             if cell.get("value") != target:
                 raise error("write_failed", "The shared account amount did not verify.")

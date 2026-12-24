@@ -62,6 +62,8 @@ Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths*
 
 ## Character
 
+In Wallet, expand stacked checking to inspect the saved rows. Changing a stacked balance requires a separate opt-in. The preview shows the target and any counters left unchanged. Rewriting can zero balances on existing rows and redistribute the target into $85,000 stacks. Check the ledger and keep your original. Console spending above the regular limit is unverified.
+
 In **Training**, each character has separate Strength, Cardio and Focus points. Choose a level first, then adjust points if you want to override the reset that accompanies a level change. The target follows the selected level. At maximum level there is no further target. Session meters and lifetime counts remain separate. Strength points were zero in the game-written samples. Changing them is an advanced edit and body repair can clear them.
 
 Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review the projected changes before applying. Higher values and pending edits are preserved. The names are inferred, and raising a value may have unwanted effects.

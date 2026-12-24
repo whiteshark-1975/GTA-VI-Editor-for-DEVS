@@ -1544,7 +1544,7 @@ def batch(editor, body, verify, preview=False):
                 effects.extend(character_fields.training_effects(original,built))
             if any(c.get("mode")=="character" and any(
                     key.endswith("/cash") or key.rsplit("/",1)[-1].startswith("moneyownednow")
-                    or key in {"/character/shared/"+kind for kind in ("bank","savings","pending","stash")}
+                    or key in {"/character/shared/"+kind for kind in ("bank","bankStacks","savings","pending","stash")}
                     for key in (c["value"] if c.get("path")=="/character/batch" else [c["path"]]))
                     for c in changes):
                 import character_fields as cf
@@ -1562,11 +1562,17 @@ def batch(editor, body, verify, preview=False):
                 account_keys={key for c in changes if c.get("mode")=="character"
                               for key in (c["value"] if c.get("path")=="/character/batch" else [c["path"]])}
                 for row in cf.account_rows(built):
-                    if "/character/shared/"+row["accountKind"] not in account_keys:
+                    if "/character/shared/"+row["accountKind"] not in account_keys and not (row["accountKind"]=="bank" and "/character/shared/bankStacks" in account_keys):
                         continue
                     warning=row["values"][0].get("accountWarning")
                     if warning and warning not in effects:
                         effects.append(warning)
+                if "/character/shared/bankStacks" in account_keys:
+                    old=next(x for x in old_money["items"] if x["kind"]=="bank")
+                    new=next(x for x in new_money["items"] if x["kind"]=="bank")
+                    effects.append(f"Checking stack rewrite · {old['stacks']} → {new['stacks']} additional stack rows · {old['extraRows']} overflow rows reviewed.")
+                    if cf._account_mirror(old_money,"checking",old["inv"])==cf._account_mirror(new_money,"checking",new["inv"]):
+                        effects.append("The saved checking counter is unchanged. Review it separately if the saved counter differs from the account balance.")
             import range_access
             warnings=range_access.conflicts(stage._save,changes)
             if warnings:
