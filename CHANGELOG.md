@@ -6,7 +6,12 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
-Updated the bundled reference library with mission branches, collectible groups and cheat reward paths. Editor controls and save writes are unchanged.
+- Open Progression review from Challenges, Cheats, Collections or Story Recap. Filter saved records and review selections across tabs before applying.
+- Complete selected local profile awards. Edit existing numeric action scores independently of rewards.
+- Auto-set gameplay counters with editable targets and optional linked cheat unlocks. Shared counters appear once. Exact 64-bit values survive export.
+- Edit 43 more discovery records under Exploration. Review all 18 card teams and repair pickups or grant missing cards by team.
+- Search matching unlock records, inspect catalogue links and edit individual state bytes separately. Compare 143 story relationships and distinguish optional records from story completions.
+- Updated the bundled save library with the corresponding save evidence.
 
 - Ocean Beach and Big Pine show individual non-vanilla Unlock switches.
 

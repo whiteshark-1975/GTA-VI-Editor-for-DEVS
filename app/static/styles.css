@@ -1093,3 +1093,38 @@ dialog::backdrop {background:#0009}
 .trial-map-result button {padding:5px 9px;font-size:12px;color:#071923;background:#71efe3;border-color:#337575}
 .trial-map-result button:hover {background:#a2fff5;color:#071923}
 .trial-map-result button[hidden] {display:none}
+
+.progression-open {margin:4px 0 10px;justify-self:start}
+dialog.progression {width:min(1050px,96vw);max-width:96vw;height:min(780px,91vh);max-height:91vh;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:20px}
+dialog.progression[open]{display:flex;flex-direction:column;gap:12px}
+.progression::backdrop{background:#020811c9}
+.progression :is(header,nav,footer,.pg-filters){display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:static;background:none;padding:0;width:auto;height:auto}
+.progression h2,.progression p{margin:0;line-height:1.55}
+.progression h2,.progression footer button:nth-child(2){margin-right:auto}
+.progression nav button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent);background:#19364a}
+.progression .pg-filters input{flex:1;min-width:140px}
+.progression .pg-filters select{width:auto;max-width:100%}
+.progression .pg-filters strong,.progression .pg-good{color:var(--accent)}
+.progression .pg-rows{overflow:auto;min-height:0;flex:1;border:1px solid var(--border);border-radius:10px}
+.progression table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-variant-numeric:tabular-nums}
+.progression :is(td,th){padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
+.progression th{position:sticky;top:0;background:#1a2b3c;white-space:nowrap;z-index:1}
+.progression td:first-child,.progression td:has(small){font-weight:600}
+.progression small{display:block;font-weight:400;line-height:1.5;margin-top:3px;min-width:160px}
+.progression tbody tr:hover,.progression tr:has(:checked){background:#123343}
+.progression input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.progression [hidden]{display:none!important}
+@media(max-width:600px){dialog.progression{padding:10px;gap:6px}.progression button{padding:5px 8px;font-size:12px}.progression p{font-size:12px}.progression h2{font-size:18px}}
+
+.progression .pg-linked{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.progression .pg-linked small{max-height:58px;overflow:auto;flex:1 1 260px}
+.progression .pg-linked[hidden]{display:none}
+.progression td button{margin-left:10px;font-size:12px;padding:5px 10px}
+.progression button{transition:background-color .15s ease,box-shadow .15s ease}
+@media(prefers-reduced-motion:reduce){.progression button{transition:none}}
+
+.progression .pg-review{font-size:13px;max-height:23vh;overflow:auto;flex-shrink:0}
+.progression .pg-review summary{cursor:pointer;color:var(--accent);padding:4px}
+.progression .pg-review ul{padding:0 6px;margin:6px 0}
+.progression .pg-review li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px;border-top:1px solid var(--border)}
+.progression .pg-review button{padding:4px 8px;font-size:12px}

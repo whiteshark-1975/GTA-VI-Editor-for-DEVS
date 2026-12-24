@@ -18,6 +18,15 @@ work = root / "demo/work" if (root / "demo/work").is_dir() else None
 with tempfile.TemporaryDirectory(dir=work) as tmp:
     session = server.SaveEditor(sample, Path(tmp) / "copy")
     assert server.export_copy(session) == sample.read_bytes()
+    import progression_catalog as pc
+    import progress_fields as pf
+    report = pc.read(session.working_path.read_bytes(), session._stat_value_path)
+    assert len(report["awards"]) == 70 and len(report["cheats"]) == 62
+    assert len(report["branches"]) == 143
+    assert sum(len(g["cards"]) for g in report["collectionGroups"]) == 480
+    assert sum(g["total"] for g in report["unlockGroups"]) == 28028
+    assert len(pf.EXTRA_KEYS) == 43
+    assert server.export_copy(session) == sample.read_bytes()
     count = 0
     for area in session.domains():
         if not area.get("nav", True) or not area.get("sections"):

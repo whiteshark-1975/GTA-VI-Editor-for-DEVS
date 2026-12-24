@@ -363,3 +363,24 @@ Open a vehicle in **Garage → Garage & service**. Fuel and dirt appear above th
 ## Vehicle discovery
 
 Discover Airport Bus, Bus, Dashound, Rental Bus, Seacab and Stanley Furrow individually or in bulk. Open a skip reason to see exactly which vehicles it covers. Driven has its own action. Neither action puts a vehicle in your garage.
+
+## Progression review
+
+Open **Challenges → Profile & action awards**, **Cheats → Review cheat requirements**, **Collections → Explore collection groups** or **Story Recap → Compare story branches**. These shortcuts open the same review on the relevant tab. Filters change the visible list. Selections stay across tabs until you clear them or close the review. Expand **Review selection across tabs** to remove individual picks. **Add to changes** stages the selection. Use the main **Apply changes** button and review the export.
+
+### Awards and cheats
+
+- **Profile awards** shows 54 local records grouped by their internal achievement categories. Select an incomplete entry or select all visible entries. The editor cannot award PSN trophies.
+- **Action awards** shows 16 records. When an incomplete record contains one recognised score, type a new value. The editor preserves the completion flag and linked rewards. A dash means the save has no supported score there.
+- **Cheats** separates the target, tracker score, gameplay counter and menu flag. Super Jump retains its separate control under Player. Use the status filter to find completed trackers with locked flags.
+- **Auto-set counters** offers a suggested value that preserves higher progress. Change it before staging. For a shared 25 and 50 target, 25 qualifies for the first flag and 50 qualifies for both. Select **Include linked menu unlocks** to preview eligible flags. Stored tracker scores remain separate. Time counters use milliseconds.
+
+### Collections and unlocks
+
+**Collections** compares found records with the catalogue across 56 categories. Missing matches can indicate that the game stores progress elsewhere. Select **Review team** to repair pickups, mark found or give missing cards to either character. Review skips for existing stacks and sold cards. Under **Collections → Exploration**, the four additional groups expose 43 discoveries individually or in bulk. Clearing a discovery also clears its recorded time.
+
+**Unlocks** groups 28,028 definitions by family. Choose **Inspect** to see unique matching records in this save. **Advanced states** edits a complete byte from 0 to 255. Individual bits differ by family. Use a known state for the same item and apply the edits separately. Presence, price linkage and ownership are distinct.
+
+### Story
+
+**Story** shows 143 relationships across 104 groups. Search by mission name or compare related entries directly from an expanded mission. A record can be story, optional or both. Statistics and paired tables can connect two events without establishing a choice. This view does not change the chapter or trigger missions.

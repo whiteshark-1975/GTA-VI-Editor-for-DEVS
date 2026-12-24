@@ -2522,6 +2522,7 @@ function renderFields() {
   }
   list.replaceChildren();
   renderStudiedCounters(list);
+  if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
   if(state.selectedDomain==="story-recap")renderStoryEvidence(list);
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
@@ -5721,6 +5722,11 @@ function renderStoryRecords(parent,rows){
     add(heading,"span","story-count",source || (count?count+(count===1?" record":" records"):records.length?(saved==="No completion record"?"Results only":"No completion record"):"No task details"));
     add(heading,"span","story-time",times.length===1?formattedStat("ms",times[0].value):
       times.length?times.length+" saved times":"No saved time");
+    if(field.relatedEntries>1){
+      const compare=add(panel,"button","secondary","Compare "+field.relatedEntries+" related entries");
+      compare.type="button";
+      compare.onclick=()=>openProgression(compare,field.label);
+    }
     const edits=field.values.filter(v=>v.path&&!v.readOnly);
     if(edits.length){
       const changed=add(title,"small","story-draft");
@@ -13992,3 +13998,311 @@ function renderCharacter(list) {
 }
 
 initializeEditor();
+
+// Progression review shares the normal pending queue and Apply changes.
+function progressionButton(list){
+  const button=document.createElement("button");
+  button.type="button"; button.className="secondary progression-open";
+  button.textContent=({"challenges":"Profile & action awards",cheats:"Review cheat requirements",
+    collections:"Explore collection groups","story-recap":"Compare story branches"})[state.selectedDomain];
+  button.onclick=()=>openProgression(button);
+  list.append(button);
+}
+
+async function openProgression(opener,mission=""){
+  const revision=state.revision,session=state.session,domain=state.selectedDomain;
+  const tabs={profile:"Profile awards",action:"Action awards",cheats:"Cheats",counters:"Auto-set counters",collections:"Collections",unlocks:"Unlocks",saved:"Advanced states",story:"Story"};
+  let active=({challenges:"profile",cheats:"cheats",collections:"collections","story-recap":"story"})[domain];
+  const add=(parent,tag,text="",cls="")=>{
+    const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
+  };
+  const dialog=add(document.body,"dialog","","progression");
+  dialog.setAttribute("aria-label","Progression review");
+  const head=add(dialog,"header");
+  add(head,"h2","Progression review");
+  const close=add(head,"button","Close","secondary");
+  close.onclick=()=>dialog.close();
+  const valid=()=>dialog.open&&state.revision===revision&&state.session===session;
+  dialog.onclose=()=>{dialog.remove();opener.focus();};
+  const loading=add(dialog,"p","Comparing catalogue records with this save…");
+  dialog.showModal();
+  try{
+    const report=await api("/api/progression");
+    if(!valid()||report.revision!==revision)throw Error("Save changed. Reopen this review.");
+    loading.remove();
+    const nav=add(dialog,"nav"),help=add(dialog,"p","","muted");
+    const filters=add(dialog,"div","","pg-filters");
+    const search=add(filters,"input");search.type="search";search.placeholder="Filter by name or requirement";
+    search.setAttribute("aria-label","Filter progression");
+    const status=add(filters,"select");status.setAttribute("aria-label","Progress filter");
+    const count=add(filters,"strong");count.setAttribute("aria-live","polite");
+    const linked=add(dialog,"label","","pg-linked");
+    const linkCheck=add(linked,"input");linkCheck.type="checkbox";
+    linkCheck.setAttribute("aria-label","Include linked menu unlocks");
+    add(linked,"span","Include linked menu unlocks");
+    const linkCount=add(linked,"small","", "muted");
+    const area=add(dialog,"div","","pg-rows");
+    const review=add(dialog,"details","","pg-review");
+    const selection=add(review,"summary");
+    const breakdown=add(review,"ul");
+    const footer=add(dialog,"footer");
+    const select=add(footer,"button","Select visible","secondary");
+    const clear=add(footer,"button","Clear selection","secondary");
+    const stage=add(footer,"button","Add to changes","primary");
+    const picks=new Map();
+    const pretty=s=>s.replace(/^collectiblecards(.+)set$/,"Cards · $1").replace(/^photoopsexcons/,"Photos · ")
+      .replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+    const fmt=v=>v==null?"—":typeof v==="number"?v.toLocaleString("en-US"):v;
+    const mark=v=>v==null?"Unknown":v?"Complete":"Incomplete";
+    const mappings={streetartaholtrash:"Ahol street art",basketballcollectible:"Basketball hoops",
+      watchesunique:"Unique watches",destructiblepinkflamingos:"Pink flamingos",vehiclemod:"Vehicle modifications",vehiclespec:"Vehicle specifications",vehiclepreset:"Vehicle presets",
+      weapondeco:"Weapon finishes",weaponmod:"Weapon modifications",weaponspec:"Weapon specifications",weaponkit:"Weapon kits",
+      hatsunique:"Unique hats",masksunique:"Unique masks",glassesunique:"Unique glasses",uniquetattoos:"Unique tattoos",
+      vehiclesambient:"Ambient vehicles",divespotnorth:"Dive spots · North",divespotwest:"Dive spots · West",
+      kentoncharterdivespot:"Kenton charter dive spots",musicmixlocationshaitian:"Music mix · Haitian",
+      musicmixlocationsthevaultradio:"Music mix · The Vault Radio",golddoubloons:"Gold doubloons",
+      wymanprojectvehicles:"Wyman project vehicles",wymanmambaparts:"Wyman · Mamba parts",wymanriataparts:"Wyman · Riata parts",
+      wymantransgressorparts:"Wyman · Transgressor parts",wymankitcarparts:"Wyman · Kit car parts",
+      photoopsexconsunderwaterdiscoveries:"Underwater discoveries",garment:"Clothing",uniquelooksjason:"Jason · Unique looks",
+      uniquelookslucia:"Lucia · Unique looks",librarybooks:"Library books",ambientreadables:"World reading material"};
+    const title=r=>mappings[r.name]||pretty(r.name.replace(/^shipwreck00/,"Shipwreck ").replace(/^photoopspuzz/,"Photo puzzle · "));
+    const branchLabels={
+      ft_up_mmrent_manager_initial:"Initial meeting with the manager",
+      ft_up_mmrent_manager_late_no_cops:"Late payment · No police",
+      ft_up_mmrent_manager_late_cops:"Late payment · Police involved",
+      ft_up_mmrent_janitor:"Janitor",ft_up_mmrent_manager_confronted:"Manager confronted",
+      bil_pick_night_time_start:"Nighttime start",mtl_mont_autolaunch:"Automatic start",
+      mtl_mont_normal:"Normal start",bil_motel_autolaunch:"Automatic start",
+      clb_video_jason:"Jason video",clb_video_lucia:"Lucia video",air_final_data_hack_failed:"Data hack failed"
+    };
+    const counters=new Map();
+    for(const r of report.cheats.filter(r=>r.counterField)){
+      const key=pendingKey(r.counterField);
+      if(!counters.has(key))counters.set(key,{...r,names:[],targets:[],conditions:[]});
+      const c=counters.get(key);
+      c.names.push(r.name);c.targets.push(r.threshold);c.conditions.push(r.condition);
+      c.threshold=Math.max(c.threshold,r.threshold);
+    }
+    const sections={
+      profile:["Local profile records only. Completing an award changes the save and does not grant a platform trophy.",
+        ["Award","Saved status","Stored progress"],report.awards.filter(r=>r.kind==="profile").map(r=>({
+          cells:[r.name,mark(r.done),r.scores.join(" · ")||"—"],state:mark(r.done),
+          item:r.done===false?{section:"3000010d",mode:"profile_award",path:"/profile_award/"+r.id,value:false}:null}))],
+      action:["Edit stored progress where the save contains a single numeric score. Completion, linked rewards and gameplay counters stay unchanged.",
+        ["Action","Saved status","Stored progress","New value","Reward link"],report.awards.filter(r=>r.kind==="action").map(r=>({
+          cells:[r.name,mark(r.done),r.scores.join(" · ")||"—",r.field?"":"—",r.rewardLinked?"Linked":"—"],state:mark(r.done),item:r.field,proposed:r.field?.value}))],
+      cheats:["Compare the saved tracker with the live counter. Select a locked menu entry to unlock it without changing your stats. Multi-part conditions have no single target.",
+        ["Cheat and requirement","Target","Score","Counter","Tracker","Menu"],report.cheats.map(r=>({
+          cells:[r.name,fmt(r.threshold),fmt(r.savedScore),fmt(r.counter),mark(r.trackerDone),r.unlocked?"Unlocked":"Locked"],
+          note:r.condition,state:r.unlocked?"Unlocked":r.trackerDone?"Completed but locked":r.eligible?"Target met":"Locked",
+          item:r.controlPath&&r.unlocked===false?{section:"3000010d",mode:"cheat",path:r.controlPath,value:false}:null}))],
+      counters:["Select gameplay counters to set. Adjust the suggestions before applying. Stored tracker scores stay separate. Shared counters use the highest target. Times use milliseconds. Only directly linked counters are listed.",
+        ["Requirement","Saved","Target","New value"],[...counters.values()].map(r=>({
+          cells:[r.names.join(" / "),fmt(r.counter),r.targets.map(fmt).join(" / "),""],note:r.conditions.join(" · "),state:BigInt(r.counter)<BigInt(r.threshold)?"Below target":"Target reached",
+          item:{...r.counterField,label:r.names.join(" / ")+" · Gameplay counter"},proposed:String(BigInt(r.counter)>BigInt(r.threshold)?r.counter:r.threshold)}))],
+      collections:["Found includes returned items. Matched counts unique save records. Choose a card team to review missing cards and pickups.",
+        ["Collection","Found","Matched","Definitions"],report.collectionGroups.map(r=>({cells:[title(r),r.present?r.found:"—",r.present,r.total],cards:r.cards,state:r.cards.length?"Card teams":"Other collections"}))],
+      unlocks:["Grouped by item family. A saved record can still be locked. Award and price links describe the game catalogue.",
+        ["Family","Saved records","Definitions","Award links","Price links"],report.unlockGroups.map(r=>({cells:[title(r),r.present,r.total,r.awardCount,r.priceCount]}))],
+      saved:["Advanced · These numbers combine several flags. Use a known state for the same item. A value of 1 does not mean unlocked for every family. Edit these separately from other changes.",
+        ["Saved item","Family","State","New state","Catalogue links"],report.savedUnlocks.map(r=>({
+          cells:[pretty(r.name),title({name:r.family}),r.value,"",[r.award?"Award":"",r.price?"Price":""].filter(Boolean).join(" · ")||"—"],
+          state:r.family,item:{section:r.section,path:r.path,label:pretty(r.name),type:"integer",value:r.value,maximum:255,packed:true,mode:"catalog_state"},
+          proposed:String(r.value)}))],
+      story:["A completion record belongs to the individual entry. Shared statistics can link related events without establishing a choice or prerequisite.",
+        ["Mission","Chapter","Evidence","Completion record","Type"],report.branches.map(r=>({
+          cells:[r.title,pretty(r.chapter.replace(/-/g," ")),pretty(r.evidence),r.completed==null?"Unknown":r.completed?"Present":"Absent",r.kind?pretty(r.kind):"—"],
+          note:branchLabels[r.name]||(r.name?pretty(r.name):"Unnamed entry"),
+          state:r.completed==null?"Unknown":r.completed?"Present":"Absent"}))]
+    };
+    let visible=[],busy=false;
+    function selectedChanges(){
+      const chosen=new Map(picks);
+      if(linkCheck.checked)for(const cheat of report.cheats){
+        if(!cheat.counterField||!cheat.controlPath||cheat.unlocked!==false)continue;
+        const row=picks.get(pendingKey(cheat.counterField));
+        if(!row||!/^[0-9]{1,19}$/.test(row.proposed)||BigInt(row.proposed)<BigInt(cheat.threshold))continue;
+        const item={mode:"cheat",section:"3000010d",path:cheat.controlPath};
+        const key=pendingKey(item);
+        if(!state.pending.has(key)&&!chosen.has(key))chosen.set(key,{item,linked:cheat.name});
+      }
+      return chosen;
+    }
+    linkCheck.onchange=update;
+    function update(){
+      const selected=selectedChanges();
+      const grants=[...selected.values()].filter(r=>r.linked).map(r=>r.linked);
+      linked.hidden=active!=="counters"&&!grants.length;
+      linkCount.textContent=linkCheck.checked?(grants.length?grants.join(" · "):"No additional unlocks"):"";
+      const changed=[...selected.values()].filter(r=>!r.item.maximum||r.proposed!==String(r.item.value));
+      review.hidden=!changed.length;
+      selection.textContent="Review selection across tabs · "+changed.length;
+      breakdown.replaceChildren();
+      for(const row of changed){
+        const li=add(breakdown,"li");
+        if(row.linked)add(li,"span","Linked unlock · "+row.linked);
+        else{
+          add(li,"span",row.cells[0]+" · "+(row.proposed!=null?row.item.value+" → "+row.proposed:row.item.mode==="profile_award"?"Complete":"Unlock"));
+          const remove=add(li,"button","Remove","secondary");
+          remove.setAttribute("aria-label","Remove "+row.cells[0]);
+          remove.onclick=()=>{picks.delete(pendingKey(row.item));draw();};
+        }
+      }
+      stage.textContent="Add to changes ("+changed.length+")";stage.disabled=busy||!changed.length;
+      select.disabled=!visible.some(r=>r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item))&&!picks.has(pendingKey(r.item)));
+      clear.disabled=!picks.size;
+    }
+    function draw(){
+      const [description,columns,rows]=sections[active];
+      help.textContent=description;
+      const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved";
+      select.hidden=!editable||active==="saved"||active==="action";footer.hidden=!editable&&!picks.size;
+      visible=rows.filter(r=>(!status.value||r.state===status.value)&&(!mission||active!=="story"||r.cells[0]===mission)&&[...r.cells,r.note].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
+      count.textContent=visible.length+" / "+rows.length;
+      area.replaceChildren();
+      const table=add(area,"table"),header=add(add(table,"thead"),"tr");
+      if(editable)add(header,"th","Select");
+      for(const col of columns)add(header,"th",col);
+      const body=add(table,"tbody");
+      const drawPage=(start=0)=>{
+      for(const row of visible.slice(start,start+100)){
+        const tr=add(body,"tr");
+        if(editable){
+          const box=add(tr,"td");
+          if(row.item){
+            const key=pendingKey(row.item);
+            if(state.pending.has(key))box.textContent="Pending";
+            else{
+              const check=add(box,"input");check.type="checkbox";check.checked=picks.has(key);
+              check.setAttribute("aria-label",row.cells[0]);if(row.item.maximum||row.item.mode==="action_score")check.disabled=row.proposed===String(row.item.value);
+              check.onchange=()=>{if(check.checked)picks.set(key,row);else picks.delete(key);update();};
+            }
+          }else box.textContent="—";
+        }
+        row.cells.forEach((v,i)=>{
+          const cell=add(tr,"td",String(v));
+          if((active==="counters"||active==="saved"||active==="action"&&row.item)&&i===3){
+            const key=pendingKey(row.item);
+            const input=add(cell,"input");
+            input.type="text";input.inputMode=row.item.gameType==="float"?"decimal":"numeric";input.style.width="115px";
+            input.setAttribute("aria-label",(active==="saved"?"New state for ":active==="action"?"Score for ":"New counter for ")+row.cells[0]);
+            input.value=row.proposed;input.disabled=state.pending.has(key);
+            input.oninput=()=>{
+              row.proposed=input.value.trim();
+              const check=tr.querySelector("input[type=checkbox]");
+              check.disabled=row.proposed===String(row.item.value);
+              check.checked=!check.disabled;
+              if(check.checked)picks.set(key,row);else picks.delete(key);
+              update();
+            };
+          }
+          if(active==="collections"&&i===0&&row.cards.length===row.cells[3]){
+            const review=add(cell,"button","Review team","secondary");
+            review.onclick=async()=>{
+              if(picks.size){help.textContent="Stage or clear your other selections before reviewing a team.";return;}
+              review.disabled=true;
+              try{
+                const data=await api("/api/fields?section=e4fcc5fa&domain=collections&subnav=collectible-cards&limit=500");
+                const members=data.fields.flatMap(r=>r.detailRows||[r]).filter(r=>row.cards.includes(r.cardKey));
+                if(!valid()||members.length!==row.cards.length||new Set(members.map(r=>r.cardKey)).size!==row.cards.length)
+                  throw Error("The card team does not match the saved records.");
+                const entries=members.map(r=>({row:r,group:r.editGroup}));
+                const panel=add(document.body,"dialog","","progression");
+                panel.setAttribute("aria-label","Review team");
+                add(panel,"h2",row.cells[0]);
+                add(panel,"p","Existing stacks, sales and ownership stay intact. Missing pickups for found cards can be repaired.","muted");
+                const operation=add(panel,"select");operation.setAttribute("aria-label","Card action");
+                for(const [id,label] of [["pickup","Repair missing pickups"],["jason","Give missing cards to Jason"],["lucia","Give missing cards to Lucia"],["found","Mark found"]])add(operation,"option",label).value=id;
+                const summary=add(panel,"strong"),preview=add(panel,"div","","pg-rows"),buttons=add(panel,"footer");
+                const cancel=add(buttons,"button","Back","secondary"),apply=add(buttons,"button","Add to changes","primary");
+                const plans=()=>planCollectionBulk(entries,operation.value,state.pending);
+                const refresh=()=>{
+                  const plansNow=plans(),ready=plansNow.filter(r=>r.change).length;
+                  summary.textContent=ready+" changes · "+(entries.length-ready)+" skipped";apply.disabled=!ready;
+                  preview.replaceChildren();const t=add(preview,"table");
+                  for(const r of plansNow){const tr=add(t,"tr");add(tr,"td",r.name);add(tr,"td",r.reason||r.change.description,r.reason?"muted":"pg-good");}
+                };
+                operation.onchange=refresh;cancel.onclick=()=>panel.close();panel.onclose=()=>panel.remove();
+                apply.onclick=()=>{
+                  if(!valid()||state.applying||state.historyBusy){summary.textContent="Save changed. Reopen this review.";return;}
+                  for(const {key,change} of plans())if(change){
+                    change.origin={area:"collections",tab:"collectible-cards"};state.pending.set(key,change);
+                  }
+                  panel.close();dialog.close();renderFields();refreshApplyButton();
+                };
+                refresh();panel.showModal();
+              }catch(e){help.textContent=e.message;}finally{review.disabled=false;}
+            };
+          }
+          if(active==="unlocks"&&i===0&&row.cells[1]){
+            const drill=add(cell,"button","Inspect","secondary");
+            drill.onclick=()=>{const group=report.unlockGroups.find(r=>title(r)===row.cells[0]);switchTab("saved");status.value=group.name;draw();};
+          }
+          if(i===0&&row.note)add(cell,"small",row.note,"muted");
+          if(["Complete","Present","Unlocked"].includes(v))cell.className="pg-good";
+        });
+      }
+      if(start+100<visible.length){
+        const more=add(area,"button","Show next 100","secondary");
+        more.onclick=()=>{more.remove();drawPage(start+100);};
+      }
+      };
+      drawPage();
+      if(!visible.length)add(area,"p","No matches. Try another filter.");
+      update();
+    }
+    function switchTab(key){
+      if(key!==active)mission=""; active=key;search.value="";area.scrollTop=0;
+      for(const b of nav.children)b.setAttribute("aria-pressed",String(b.dataset.key===key));
+      status.replaceChildren();add(status,"option","All records").value="";
+      for(const v of new Set(sections[key][2].map(r=>r.state).filter(Boolean)))add(status,"option",active==="saved"?title({name:v}):v).value=v;
+      status.hidden=status.options.length<2;draw();
+    }
+    for(const [key,name] of Object.entries(tabs)){
+      const b=add(nav,"button",name,"secondary");b.dataset.key=key;b.onclick=()=>switchTab(key);
+    }
+    search.oninput=()=>{mission="";draw();};status.onchange=draw;
+    select.onclick=()=>{for(const r of visible)if(r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item)))picks.set(pendingKey(r.item),r);draw();};
+    clear.onclick=()=>{picks.clear();draw();};
+    stage.onclick=async()=>{
+      if(busy)return;
+      busy=true;stage.disabled=true;
+      try{
+        const chosen=selectedChanges(),changes=[];
+        if([...chosen.values()].some(r=>r.item.packed)&&(state.pending.size||[...chosen.values()].some(r=>!r.item.packed)))
+          throw Error("Apply advanced states separately. Clear the other selections or apply pending changes first.");
+        if([...chosen.values()].some(r=>r.item.mode==="cheat")){
+          const cats=state.domains.find(d=>d.id==="cheats").subnav;
+          const rows=(await Promise.all(cats.map(c=>api("/api/fields?section=3000010d&domain=cheats&subnav="+encodeURIComponent(c.id)+"&limit=100")))).flatMap(p=>p.fields);
+          for(const plan of planCheatBulk(rows,state.pending))if(plan.change&&chosen.has(plan.key))changes.push(plan);
+        }
+        for(const [key,r] of chosen)if(r.item.mode==="profile_award"){
+          const item={...r.item,label:r.cells[0],recordName:r.cells[0]};
+          changes.push({key,change:{item,expected:false,value:true,description:r.cells[0]+" · Complete local award",origin:{area:"challenges",tab:"combat"}}});
+        }
+        for(const [key,r] of chosen)if(r.item.mode==="action_score"){
+          const item={...r.item,recordName:r.cells[0]};
+          const pattern=item.gameType==="float"?/^[0-9]{1,13}(?:[.][0-9]{1,6})?$/:/^[0-9]{1,10}$/;
+          if(!pattern.test(r.proposed))throw Error("Check the score for "+r.cells[0]+".");
+          changes.push({key,change:{item,expected:item.expected,value:r.proposed,
+            description:item.label+" · "+item.value+" → "+r.proposed,origin:{area:"challenges",tab:"combat"}}});
+        }
+        for(const [key,r] of chosen)if(r.item.maximum){
+          if(!/^(0|[1-9][0-9]{0,18})$/.test(r.proposed)||BigInt(r.proposed)>BigInt(r.item.maximum))
+            throw Error(r.cells[0]+" needs a whole number from 0 to "+r.item.maximum+".");
+          const item={...r.item,recordName:r.cells[0]},value=r.item.packed?Number(r.proposed):r.proposed;
+          changes.push({key,change:{item,expected:item.value,value,
+            description:item.label+" · "+item.value+" → "+value,origin:{area:r.item.packed?"challenges":"cheats",tab:r.item.packed?"combat":"player"}}});
+        }
+        const current=selectedChanges();
+        if(current.size!==chosen.size||[...chosen.keys()].some(key=>!current.has(key)))throw Error("Selection changed. Review and add again.");
+        if(!valid()||state.historyBusy||state.applying||changes.length!==chosen.size||changes.some(c=>state.pending.has(c.key)))
+          throw Error("Selection changed or overlaps a pending edit. Reopen the review.");
+        for(const c of changes)if(c.change.value!==c.change.expected)state.pending.set(c.key,c.change);
+        dialog.close();renderFields();refreshApplyButton();
+      }catch(e){busy=false;help.textContent=e.message;update();}
+    };
+    switchTab(active);
+    if(mission){search.value=mission;draw();}
+  }catch(e){loading.textContent=e.message;}
+}

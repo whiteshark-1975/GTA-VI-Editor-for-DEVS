@@ -19,6 +19,63 @@ EXPLORATION = {
     "Luxury Watches": coll.WATCHES,
     "Magazine Styles": coll.MAGSTYLES,
 }
+# Reviewed single-entry collection records. Labels describe catalogue names, not item grants.
+EXTRA_COLLECTIONS = {
+    "Books & comics · Additional": {
+        "Book · Ashes": 0x01832c64,
+        "Book · Cowboy’s Prayer": 0x366ba856,
+        "Book · Deep": 0x71722012,
+        "Book · Fantasy": 0xb472752c,
+        "Book · Law": 0x73cf7b3a,
+        "Book · Lethal": 0xf23c4e7e,
+        "Book · Memoir": 0x5ff750e5,
+        "Book · Military Memoir": 0x6e69f5f0,
+        "Book · Orca": 0x970debe3,
+        "Book · Passion": 0xf117fc1a,
+        "Book · Pyramid": 0xbddb04f2,
+        "Book · Romance": 0xdcda07aa,
+        "Comic · Johnsons": 0xb62aeacf,
+        "Comic · Placebo": 0x224543af,
+        "Comic · Ratface": 0x5de029f9,
+        "Comic · Special Friends": 0x4354f2a1,
+    },
+    "Music mix locations": {
+        "Haitian 1": 0x6b0a8203,
+        "Haitian 2": 0x7d35264c,
+        "Haitian 3": 0x6b7782d1,
+        "Haitian 4": 0xe04d6c7b,
+        "The Vault Radio 1": 0x03b2ce68,
+        "The Vault Radio 2": 0x0e91e426,
+        "The Vault Radio 3": 0x9d1f8143,
+    },
+    "Unique accessories": {
+        "Glasses 1": 0x51abdf52,
+        "Glasses 2": 0x19a8ef4d,
+        "Glasses 3": 0xeb6492c5,
+        "Hat 1": 0x449c4b78,
+        "Hat 2": 0x52ca67d4,
+        "Hat 3": 0x3d123c64,
+        "Hat 4": 0x0b005831,
+        "Hat 5": 0x19b975a3,
+        "Hat 6 · J": 0xf563683a,
+        "Hat 6 · L": 0xaa05517f,
+        "Hat 7 · J": 0x163f266d,
+        "Hat 7 · L": 0x327c5ee3,
+        "Mask 1": 0xb251a511,
+        "Mask 4": 0x0eab5dc3,
+    },
+    "Facial hair discoveries": {
+        "Beard 1": 0xe219f40f,
+        "Beard 2": 0xadbf8b5b,
+        "Moustache 1": 0x5e1fabd5,
+        "Moustache 2": 0x4e590c48,
+        "Moustache 3": 0xf288d4ad,
+        "Moustache 4": 0xddc7ab2b,
+    },
+}
+EXTRA_KEYS = {key for group in EXTRA_COLLECTIONS.values() for key in group.values()}
+EXPLORATION.update(EXTRA_COLLECTIONS)
+
 UNIQUE = set(coll.AHOL) | set(coll.MURALS_1010) | set(coll.KENTON_ALL)
 for pool in EXPLORATION.values():
     UNIQUE.update(pool.values())
@@ -313,7 +370,7 @@ def record_control(tables, key):
         choices[7] = "Sold"
     if flags not in choices or (flags == 0 and any(entry)):
         return None
-    if key in coll.AHOL and flags and not 0 < stamp <= 253402300799:
+    if (key in coll.AHOL or key in EXTRA_KEYS) and flags and not 0 < stamp <= 253402300799:
         return None
     # Retain repeated pickups. A status switch cannot express their history.
     if family == "I" and entry[2:] != {0: (0, 0), 5: (1, 0), 7: (1, 1)}[flags]:
@@ -339,7 +396,7 @@ def change_record(data, key, value, expected, error):
     family = "I" if key in coll.CARDS else "U"
     index, = tables[family]["pos"][key]
     stamp = int(expected[0]) or coll._save_time(save)
-    if key in coll.AHOL and new and not 0 < stamp <= 253402300799:
+    if (key in coll.AHOL or key in EXTRA_KEYS) and new and not 0 < stamp <= 253402300799:
         raise error("not_editable", "The save time is unavailable for this pickup.")
     target = (stamp if new else 0, new)
     if family == "I":

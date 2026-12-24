@@ -1367,6 +1367,8 @@ def place_expected(records, key):
 
 
 def exploration_label(title, name, number):
+    if title in pf.EXTRA_COLLECTIONS:
+        return name
     if title=="Magazines, Books & Comics":
         return name.title()
     if title=="Luxury Watches":
@@ -1434,6 +1436,9 @@ def collection_rows(editor, data, tab):
               for g in groups if g["key"] in labels]
     tables = collectibles2._tables(editor._save.text(collectibles2.SEC))
     time_verified = pf.collection_time_layout(editor._save)
+    for title, pool in pf.EXTRA_COLLECTIONS.items():
+        found, other, missing = collectibles2._found(tables, "U", pool.values())
+        result.append(row(title, "Discovery only", found if not (other or missing) else None, Entries=len(pool)))
     for group in result:
         title = group["label"]
         group["detailRows"] = []
@@ -2066,6 +2071,8 @@ def story_rows(editor, data, tab):
         label = f"Story and optional · {optional['kind']}" if optional else (
             "Story mission" if record_count or done else "Saved results")
         record = row(title, label, actual, **({"Completion records": record_count} if record_count else {}))
+        import progression_catalog
+        record["relatedEntries"] = progression_catalog.story_counts().get(title, 0)
         record.update(storyParts=details, storyEvidence=(
             "Record-backed" if done == len(details) and all(part["records"] for part in details) else
             "Stats-backed" if done == len(details) else "Partial evidence" if done else

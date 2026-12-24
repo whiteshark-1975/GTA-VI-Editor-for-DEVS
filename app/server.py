@@ -316,6 +316,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.require_editor()
                 json_response(self, 200, {"domains": EDITOR.domains()})
                 return
+            if parsed.path == "/api/progression":
+                self.require_editor()
+                import progression_catalog
+                current = EDITOR
+                raw = current.working_path.read_bytes()
+                report = progression_catalog.read(raw, current._stat_value_path)
+                report["revision"] = studio.digest(raw)
+                json_response(self, 200, report)
+                return
             if parsed.path == "/api/outfit-catalogue":
                 self.require_editor()
                 import outfit_browser

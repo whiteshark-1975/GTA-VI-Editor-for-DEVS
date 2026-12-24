@@ -1117,6 +1117,31 @@ def batch(editor, body, verify, preview=False):
         stage._history, stage._undo_stack, stage._redo_stack = [], [], []
         stage._save = featurelib.Save(original)
         stage._weapon_data_cache = stage._completion_actuals_cache = None
+        packed = [c for c in changes if c.get("mode") == "catalog_state"]
+        if packed:
+            import progression_catalog
+            if len(packed) != len(changes):
+                raise EditorError("bad_request", "Apply advanced unlock states separately from other edits.")
+            saved = progression_catalog.read(original)["savedUnlocks"]
+            targets = {(r["section"],r["path"]):r["value"] for r in saved}
+            for c in packed:
+                target = (c["section"],c["path"])
+                if (target not in targets or type(c["expected"]) is not int
+                        or targets.pop(target) != c["expected"]):
+                    raise EditorError("stale_field", "Review the saved unlock state again.")
+                if type(c["value"]) is not int or not 0 <= c["value"] <= 255:
+                    raise EditorError("bad_value", "Enter a whole unlock state from 0 to 255.")
+            changes = [dict(c, mode=None) for c in changes]
+        actions = [c for c in changes if c.get("mode") == "action_score"]
+        if actions:
+            import progression_catalog
+            built = progression_catalog.update_actions(original, changes, EditorError)
+            stage._commit(built, "3000010d", "/action_score", "Action scores edited", 0, len(actions))
+        profile = [c for c in changes if c.get("mode") == "profile_award"]
+        if profile:
+            import progression_catalog
+            built = progression_catalog.complete_profile(stage.working_path.read_bytes(), changes, EditorError)
+            stage._commit(built, "3000010d", "/profile_award", "Profile awards completed", 0, len(profile))
         base_grants=[c for c in changes if c.get("mode")==base_weapon_grants.MODE]
         if len(base_grants)>1 or (base_grants and base_grants[0]["path"]!=base_weapon_grants.BATCH):
             raise EditorError("bad_request","Stage base weapon grants as one inventory batch.")
@@ -1321,6 +1346,8 @@ def batch(editor, body, verify, preview=False):
                 timer=time_records.validate(stage,change['section'],change['path'],change['value'])
                 time_changes.append(dict(label=timer["label"],path=timer["path"],before=timer["value"],after=change["value"]))
                 mode=None
+            if mode in ("profile_award", "action_score"):
+                continue
             stage.update(change['section'],change['path'],change['value'],expected,mode,
                          expected_map_best=change.get("expectedMapBest"), card_pickups=card_pickups)
         robbery_fields.stage_location_bulk(stage,robbery_bulk,EditorError)
