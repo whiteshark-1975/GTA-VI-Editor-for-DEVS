@@ -12858,6 +12858,75 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   const free = spaces.filter(s=>s.free).length;
   const usable=spaces.filter(s=>s.add).length;
   add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor parking records occupied or reserved · ${usable} available to add${free>usable?" · "+(free-usable)+" empty but unsupported":""}. Outdoor parking is listed separately.`);
+  function ratingPicker(parent,input,vehicle) {
+    const ratings=page.modelRatings||{};
+    const entries=Object.entries(page.models).filter(([id])=>ratings[id]);
+    if(!entries.length)return;
+    const box=add(parent,"details","garage-ratings");
+    add(box,"summary","","Compare stock ratings · "+entries.length+" models");
+    add(box,"p","muted","Stock model points from the game catalogue. Custom builds may differ. Choose a vehicle explicitly to stage it.");
+    const filters=add(box,"div","garage-rating-filters");
+    const search=add(filters,"input");
+    search.type="search";search.placeholder="Find a model";search.setAttribute("aria-label","Find rated vehicles");
+    const category=add(filters,"select");category.setAttribute("aria-label","Vehicle rating category");
+    add(category,"option","","All categories").value="";
+    for(const group of [...new Set(entries.map(([id])=>ratings[id].group))].sort())add(category,"option","",group).value=group;
+    const surface=add(filters,"select");surface.setAttribute("aria-label","Rating surface");
+    add(surface,"option","","On-road points").value="road";
+    add(surface,"option","","Off-road points").value="offroad";
+    const metric=add(filters,"select");metric.setAttribute("aria-label","Rank by rating");
+    const measures=["overall","speed","handling","acceleration","brakes"];
+    for(const key of measures)add(metric,"option","",title(key)+" · highest first").value=key;
+    add(metric,"option","","Strength · highest first").value="strength";
+    add(metric,"option","","Name · A–Z").value="name";
+    const summary=add(box,"p","garage-rating-summary");summary.setAttribute("aria-live","polite");
+    const scroller=add(box,"div","garage-rating-scroll");
+    const table=add(scroller,"table","garage-rating-table");
+    const head=add(add(table,"thead"),"tr");
+    for(const label of ["Model",...measures.map(title),"Strength","Selection"])add(head,"th","",label).scope="col";
+    const rows=add(table,"tbody");
+    const footer=add(box,"div","garage-rating-pages");
+    const previous=add(footer,"button","secondary","Previous");previous.type="button";
+    const status=add(footer,"span","muted");status.setAttribute("aria-live","polite");
+    const next=add(footer,"button","secondary","Next");next.type="button";
+    let offset=0;
+    const points=n=>n.toLocaleString("en-US",{maximumFractionDigits:1,minimumFractionDigits:1});
+    const normalize=text=>text.toLowerCase();
+    const rank=id=>metric.value==="strength"?ratings[id].strength:ratings[id][surface.value][metric.value];
+    function describe(id,label){
+      const score=ratings[id]?.[surface.value];
+      return score?label+" · "+measures.map(key=>title(key)+" "+points(score[key])).join(" · ")+" · Strength "+ratings[id].strength:label+" · No exact stock rating";
+    }
+    function draw(){
+      const selected=input.value;
+      summary.replaceChildren();
+      if(vehicle)add(summary,"span","",describe(vehicle.model,"Saved "+vehicle.name));
+      if(selected)add(summary,"span","",describe(selected,input.selectedOptions[0]?.textContent||"Selected vehicle"));
+      else add(summary,"span","muted","No replacement or addition selected.");
+      const terms=normalize(search.value.trim()).split(/\s+/);
+      const filtered=entries.filter(([id,name])=>(!category.value||ratings[id].group===category.value)&&terms.every(term=>normalize(name+" "+ratings[id].group).includes(term)));
+      filtered.sort((a,b)=>metric.value==="name"?a[1].localeCompare(b[1]):rank(b[0])-rank(a[0])||a[1].localeCompare(b[1]));
+      const size=8;
+      offset=Math.min(offset,Math.max(0,Math.floor((filtered.length-1)/size)*size));
+      rows.replaceChildren();
+      for(const [id,name] of filtered.slice(offset,offset+size)){
+        const row=add(rows,"tr",selected===id?"chosen":"");
+        const label=add(row,"th","",name);label.scope="row";
+        for(const key of measures)add(row,"td",key===metric.value?"ranked":"",points(ratings[id][surface.value][key]));
+        add(row,"td",metric.value==="strength"?"ranked":"",String(ratings[id].strength));
+        const pick=add(add(row,"td"),"button","secondary",selected===id?"Selected":"Choose");
+        pick.type="button";pick.disabled=selected===id;pick.setAttribute("aria-label","Choose "+name);
+        pick.onclick=()=>{input.value=id;input.dispatchEvent(new Event("input",{bubbles:true}));};
+      }
+      status.textContent=filtered.length?(offset+1)+"–"+Math.min(offset+size,filtered.length)+" of "+filtered.length+" models":"No matching models";
+      previous.disabled=offset===0;next.disabled=offset+size>=filtered.length;
+    }
+    function reset(){offset=0;draw();}
+    search.oninput=category.onchange=surface.onchange=metric.onchange=reset;
+    previous.onclick=()=>{offset-=8;draw();};next.onclick=()=>{offset+=8;draw();};
+    input.addEventListener("input",draw);
+    box.addEventListener("toggle",()=>{if(box.open)draw();});
+  }
   function field(parent,path,standard=false) {
     const spec = page.controls[path];
     const item = {mode:"garage",section:"d3f59a5e",path,expected:page.expected,label:spec.label,value:spec.value};
@@ -13071,6 +13140,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       label.classList.toggle("changed",state.pending.has(key));
       refreshApplyButton();
     };
+    if(spec.options==="models")ratingPicker(parent,input,vehicle);
     return input;
   }
   function addPanel() {

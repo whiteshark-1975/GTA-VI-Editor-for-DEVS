@@ -11,6 +11,7 @@ import garage_dubsta
 import garage_audit
 import garage_direct
 import garage_trunks
+import vehicle_ratings
 from garage_part_names import PART_NAMES, catalog_label, PART_IDENTIFIERS
 import vehicleshare
 import wyman_cars
@@ -132,6 +133,8 @@ def snapshot(data):
               if m["tag"] == "garage_seen" and not m["crashWarn"] and not m["editionMissing"]
               and not m["noRecord"] and m["name"] and m["trunk"] is not None}
     result["models"] = dict(sorted(models.items(), key=lambda pair: pair[1].casefold()))
+    relevant = set(models) | {v["model"] for v in info["vehicles"]}
+    result["modelRatings"] = {key: value for key, value in vehicle_ratings.catalog().items() if key in relevant}
 
     def control(key, label, value="", options=None, **metadata):
         result["controls"][key] = dict(label=label, value=value, options=options, **metadata)

@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Comparing stock vehicles
+
+Use the model key from CVehicleBaseRatingsAndEstimatesMap. Lowercase the key before joining by model ID. There are 252 distinct records, 234 exact base discovery matches and 144 normal garage choices with ratings. An unmatched model or a rating does not establish a valid parking recipe.
+
+Keep road and off-road overall, speed, handling, acceleration and brakes separate. Read overall straight from the supplied rating. Strength has its own scale. These are stock points. Current upgrades, presets and a saved vehicle's condition can change the driving experience. To measure changes from upgrades, compare the same car before and after a single upgrade, keeping tyres and the surface fixed.
+
 ## Finding a property
 
 All 27 editor locations have a matching property definition in the extracted catalogue. Use the locality to find a property even when its displayed garage name differs. For example, Stockyard identifies NE 15th Street and Starlet identifies Mitchel Auto Center. Salton occurs on several properties, so use the individual property ID when staging a change.

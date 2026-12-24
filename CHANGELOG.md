@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Garage now compares stock ratings for all 144 regular add and replacement choices. Sorting the list leaves your selection alone.
+
 - Weapons now identifies 28 store variants and their prices. Record missing independent award history for owned variants by character.
 
 - Animals now groups 29 variants under 17 species. Edit saved variant examination flags individually or in bulk. Search study details for 65 species by weapon or habitat.
