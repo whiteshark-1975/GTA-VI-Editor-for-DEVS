@@ -671,6 +671,13 @@ input:invalid {
 .crew-levels button[data-filled=true]:not([aria-pressed=true]) { color:var(--tone); background:color-mix(in srgb,var(--tone) 14%,#101924); border-color:color-mix(in srgb,var(--tone) 36%,#101924); }
 .crew [data-changed=true] { box-shadow:inset 3px 0 #e9c366; background-color:#31261544; }
 .crew .crew-change, .crew .crew-warning { color:#ffce85; margin-top:4px; }
+.crew .training-points input{width:96px!important}
+.crew .points-actions{display:flex;gap:4px;flex-wrap:wrap}
+.crew .points-actions button{font-size:11px;padding:4px 7px}
+.crew .points-guide{display:block;color:var(--tone);font-variant-numeric:tabular-nums;margin-top:3px;line-height:1.45}
+.crew .appearance-preview{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.crew .appearance-title{flex-basis:100%}
+.crew .appearance-value{font-size:11px;padding:3px 6px;border:1px solid var(--border);border-radius:4px;color:var(--tone);font-variant-numeric:tabular-nums}
 .crew input:invalid { outline:2px solid var(--danger); }
 .crew :focus-visible { outline:2px solid var(--tone); outline-offset:2px; }
 .crew-foot { margin:10px 0; }

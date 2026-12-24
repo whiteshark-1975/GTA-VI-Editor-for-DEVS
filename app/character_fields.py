@@ -21,6 +21,23 @@ LEVEL_COUNTERS = (("numlevelups", "LevelUps", "Level ups"), ("numleveldowns", "L
 LEVEL_COUNTER_MAX = fl.savedit.TYPE_RANGE["int32"][1]
 TRAINING_SESSIONS = {"muscle": "muscleSessions", "cardio": "cardioSessions"}
 TRAINING_SESSION_MAX = 2  # levels.METER: completing the next session advances the level and resets the meter.
+TRAINING_POINTS = {key: key + "Points" for key in TRAINING}
+TRAINING_POINT_MAX = fl.savedit.TYPE_RANGE["int32"][1]
+# story000physique characterConfigs, verified by check_opensix_coverage.physique().
+# Entries are (nextLevelRequirement, maintenanceRequirement), indexed by the
+# saved zero-based level. The final entry belongs to the maximum level.
+TRAINING_REQUIREMENTS = {
+    "lucia": {
+        "muscle": ((30, 72), (60, 72), (90, 72), (90, 48), (120, 48)),
+        "cardio": ((30, 120), (60, 120), (90, 96), (100, 96)),
+        "focus": ((100, 0), (200, 0), (500, 0), (0, 0)),
+    },
+    "jason": {
+        "muscle": ((30, 72), (60, 72), (90, 72), (90, 48)),
+        "cardio": ((30, 120), (60, 120), (90, 96), (100, 96)),
+        "focus": ((100, 0), (200, 0), (500, 0), (0, 0)),
+    },
+}
 ATTRIBUTES = {"meter": player.METER_SLOT, **{
     f"skill{i}": slot for i, slot in enumerate(player.SKILL_SLOTS, 1)}}
 WALLET_ITEM = money.joaat("currency_container_wallet")
@@ -144,6 +161,13 @@ def training_effects(before, after):
 
 
 
+def _unique_physique_members(entries):
+    obj = dict(entries)
+    if len(obj) != len(entries):
+        raise fl.FeatureError("levels_layout")
+    return obj
+
+
 def _training_meters(data):
     """Keep the verified physique meter distinct from level and workout totals."""
     from category_views import duplicate_stat_keys
@@ -155,17 +179,11 @@ def _training_meters(data):
         for who in PEOPLE for key, path in TRAINING_SESSIONS.items()
     }
 
-    def unique_members(entries):
-        obj = dict(entries)
-        if len(obj) != len(entries):
-            raise fl.FeatureError("levels_layout")
-        return obj
-
     try:
         save, physique, stats = levels._load(data)
         if any(sum(entry[0] == section for entry in save.ents) != 1 for section in (levels.SEC, fl.STATS)):
             return meters
-        json.loads(save.text(levels.SEC), object_pairs_hook=unique_members)
+        json.loads(save.text(levels.SEC), object_pairs_hook=_unique_physique_members)
         repeated = duplicate_stat_keys(stats)
     except WALLET_READ_ERRORS:
         return meters
@@ -199,9 +217,58 @@ def _training_meters(data):
     return meters
 
 
-def _write_training_meters(data, targets, before, error):
+def _training_points(data):
+    """Expose the character-specific saved level progress, independent of sessions."""
+    from category_views import duplicate_stat_keys
+
+    controls = {
+        f"/character/{who}/{path}": dict(label=who.title(), recordName=f"{TRAINING[key]} points",
+                                        trainingPoints=key, type="integer", value="Unavailable", readOnly=True,
+                                        hint="The saved training points could not be verified.")
+        for who in PEOPLE for key, path in TRAINING_POINTS.items()
+    }
     try:
-        current = _training_meters(data)
+        save, physique, stats = levels._load(data)
+        if any(sum(entry[0] == section for entry in save.ents) != 1 for section in (levels.SEC, fl.STATS)):
+            return controls
+        json.loads(save.text(levels.SEC), object_pairs_hook=_unique_physique_members)
+        repeated = duplicate_stat_keys(stats)
+    except WALLET_READ_ERRORS:
+        return controls
+    for who in PEOPLE:
+        for key, path_key in TRAINING_POINTS.items():
+            path = f"/character/{who}/{path_key}"
+            item = controls[path]
+            record = physique[who].get(key)
+            if not record or record.get("points") is None:
+                continue
+            token = record["points"]
+            level = record["level"][1]
+            identity = (fl.h("currentlevel"), fl.h(key), fl.h(levels.OWNER[who]))
+            mirror = stats.row(*identity)
+            requirements = TRAINING_REQUIREMENTS[who][key]
+            if (identity in repeated or not mirror or mirror["type"] != "int32"
+                    or type(mirror["value"]) is not int or mirror["value"] != level
+                    or not 0 <= level <= levels.CHAR_MAX[who][key]
+                    or len(requirements) != levels.CHAR_MAX[who][key]+1
+                    or not 0 <= token[1] <= TRAINING_POINT_MAX):
+                item.update(value=token[1], hint="The saved level or points are outside the verified storage range.")
+                continue
+            item.pop("readOnly")
+            item.update(value=token[1], minimum=0, maximum=TRAINING_POINT_MAX, gameType="int32",
+                        mode="character", section=SECTION, path=path,
+                        expected=[token[1], level, mirror["value"]], sourceSection=f"{levels.SEC:08x}",
+                        sourcePath="/" + "/".join((*levels.PATH, levels.RECORD[who], levels.POINTS[key])),
+                        requirements=[list(pair) for pair in requirements],
+                        hint=("Advanced · Strength points were zero in observed game-written saves. "
+                              "In-game effects of changing them are unverified." if key=="muscle" else
+                              "Saved points. Changing level resets them unless you enter an explicit value."))
+    return controls
+
+
+def _write_physique_values(data, targets, before, error, reader, keys, control_kind, label):
+    try:
+        current = reader(data)
         save = fl.Save(data)
         text = save.text(levels.SEC)
         edits = []
@@ -214,7 +281,7 @@ def _write_training_meters(data, targets, before, error):
             if control["value"] == target:
                 continue
             who = path.split("/")[2]
-            (start, end), value = levels._token(text, who, levels.METER[control["trainingSession"]])
+            (start, end), value = levels._token(text, who, keys[control[control_kind]])
             if value != control["value"]:
                 raise fl.FeatureError("levels_layout")
             edits.append((start, end, target))
@@ -224,15 +291,27 @@ def _write_training_meters(data, targets, before, error):
             text = fl.splice(text, start, end, str(target).encode("ascii"))
         save.set_text(levels.SEC, text)
         built = save.build()
-        reread = _training_meters(built)
+        reread = reader(built)
         for path, item in current.items():
             if path in targets and item["value"] != targets[path]:
                 item = dict(item, value=targets[path], expected=[targets[path], *item["expected"][1:]])
             if reread.get(path) != item:
                 raise fl.FeatureError("levels_layout")
+        if fl.Save(built).secs != save.secs:
+            raise fl.FeatureError("levels_layout")
         return built
     except WALLET_READ_ERRORS:
-        raise error("write_failed", "The saved training meter edit did not verify.") from None
+        raise error("write_failed", f"The saved training {label} edit did not verify.") from None
+
+
+def _write_training_meters(data, targets, before, error):
+    return _write_physique_values(data, targets, before, error, _training_meters,
+                                  levels.METER, "trainingSession", "meter")
+
+
+def _write_training_points(data, targets, before, error):
+    return _write_physique_values(data, targets, before, error, _training_points,
+                                  levels.POINTS, "trainingPoints", "points")
 
 def _vest_amount_records(data, profile):
     """Resolve the single saved torso armour amount for verified worn or stored vests."""
@@ -342,6 +421,7 @@ def rows(data, *, include_wallet=True):
     for who in PEOPLE:
         cell(who, "meter", people[who]["meter"], 0, player.METER_FULL)
     meters = _training_meters(data)
+    points = _training_points(data)
     history = {}
     for record in training_counter_rows(data):
         for field in record["values"]:
@@ -357,6 +437,7 @@ def rows(data, *, include_wallet=True):
                 cell(who, key, None)
             if key in TRAINING_SESSIONS:
                 result[-1]["values"][-1]["trainingMeter"] = meters[f"/character/{who}/{TRAINING_SESSIONS[key]}"]
+            result[-1]["values"][-1]["trainingPointControl"] = points[f"/character/{who}/{TRAINING_POINTS[key]}"]
             result[-1]["values"][-1]["trainingHistory"] = history.get((who, key), [])
     row("Weight", "Training", "Body weight · Excluded from Max")
     for who in PEOPLE:
@@ -364,11 +445,17 @@ def rows(data, *, include_wallet=True):
         cell(who, "weight", weight["value"] + 1 if weight else None, 1, training["weightMax"] + 1 if training["weightOffered"] else None,
              [weight, bodies[who]["levels"].get("muscle", {}).get("value")])
         result[-1]["values"][-1]["trainingHistory"] = history.get((who, "weight"), [])
+        body = bodies[who]["body"]
+        if body and body.get("look"):
+            result[-1]["values"][-1]["appearancePreview"] = dict(
+                saved=body["look"], muscle=list(levels.MUSCLE_LOOK[who]), weight=list(levels.WEIGHT_LOOK))
     row("Repair body", "Body", "Restore matching strength, body and weight records")
     for who in PEOPLE:
         body = bodies[who]["body"]
         cell(who, "repair", 0, 0, 1, body)
         result[-1]["values"][-1].update(available=bool(body and body["needsRepair"]), known=bool(body))
+        if body and "points" in body["problems"]:
+            result[-1]["values"][-1]["hint"] = "Repair clears saved Strength and Weight points."
     row("Criminal profile", "Reputation", "Professional sets the score to +4 and clears breaking points")
     for who in PEOPLE:
         c = people[who]
@@ -966,6 +1053,9 @@ def fields(data):
             meter = field.get("trainingMeter")
             if meter and "path" in meter:
                 controls[meter["path"]] = meter
+            points = field.get("trainingPointControl")
+            if points and "path" in points:
+                controls[points["path"]] = points
             for counter in field.get("trainingHistory", []):
                 controls[counter["path"]] = counter
     return controls
@@ -1000,6 +1090,7 @@ def update(editor, section, path, value, expected, error):
     caps, gym, person, attrs, targets, world_changes, accounts = {}, {}, {}, [], {}, {}, {}
     counters = {}
     meters = {}
+    points = {}
     history = {}
     vest_amounts = {}
     for name, raw in value.items():
@@ -1018,6 +1109,8 @@ def update(editor, section, path, value, expected, error):
             raise error("bad_value", "Enter a whole number of training sessions.")
         if cell.get("trainingCounter") and type(raw) not in (str, int):
             raise error("bad_value", "Enter a whole number for the saved training counter.")
+        if cell.get("trainingPoints") and type(raw) not in (str, int):
+            raise error("bad_value", "Enter a whole number of training points.")
         if type(raw) not in (str, int, float):
             raise error("bad_value", "Enter a number")
         _, _, who, key = name.split("/")
@@ -1026,6 +1119,9 @@ def update(editor, section, path, value, expected, error):
             raise error("out_of_range", f"Choose a value from {cell['minimum']} to {cell['maximum']}")
         if cell.get("trainingSession"):
             meters[name] = n
+            continue
+        if cell.get("trainingPoints"):
+            points[name] = n
             continue
         if cell.get("trainingCounter"):
             history[name] = n
@@ -1157,6 +1253,9 @@ def update(editor, section, path, value, expected, error):
     if history:
         built = _write_stored_counters(built, history, before, error, training_counter_rows, "training")
         targets.update(history)
+    if points:
+        built = _write_training_points(built, points, before, error)
+        targets.update(points)
     if built == data:
         return {"changed": False, "value": value}
     editor._commit(built, section, path, "Character", {k: before[k]["value"] for k in targets}, targets)

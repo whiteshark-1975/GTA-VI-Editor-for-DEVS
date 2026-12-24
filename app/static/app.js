@@ -10865,7 +10865,7 @@ $("#applyChanges").addEventListener("click", async () => {
     }
     const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
-    const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions)$/.test(c.item.path));
+    const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
     if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
@@ -13544,8 +13544,9 @@ function renderCharacter(list) {
   const skills = Array.from({length:7}, (_, i) => "skill" + (i + 1));
   const controls = new Map();
   const trainingSessions=state.fields.flatMap(row=>row.values.map(v=>v.trainingMeter).filter(Boolean));
+  const trainingPoints=state.fields.flatMap(row=>row.values.map(v=>v.trainingPointControl).filter(Boolean));
   const histories=state.fields.flatMap(row=>row.values.flatMap(v=>v.trainingHistory||[]));
-  const characterRows=[...state.fields,...[...trainingSessions,...histories].map(v=>({label:v.recordName,values:[v]}))];
+  const characterRows=[...state.fields,...[...trainingSessions,...trainingPoints,...histories].map(v=>({label:v.recordName,values:[v]}))];
   for (const row of characterRows) for (const item of row.values) {
     if (!item.path || item.readOnly) continue;
     item.recordName=row.label;
@@ -13888,6 +13889,63 @@ function renderCharacter(list) {
   for (const [i,k] of training.entries()) {
     const name=["Strength","Cardio","Focus"][i];
     row(main,name,i===0?"Max strength sets weight to 1.":"",(cell,p)=>value(cell,p,k,true));
+    row(main,name+" points",k==="muscle"?"Advanced · observed saves had zero points.":"Configured next-level target",(cell,p)=>{
+      const saved=trainingPoints.find(m=>m.label===p&&m.trainingPoints===k);
+      const f=get(p,k+"Points"),level=get(p,k);
+      if(!f||!level){
+        add(cell,"span","",String(saved?.value??"Unavailable"));
+        if(saved?.hint)add(cell,"small","",saved.hint);
+        return;
+      }
+      const line=add(cell,"div","crew-line training-points");
+      line.append(f.input);
+      const guide=add(cell,"small","points-guide");
+      const actions=add(line,"div","points-actions");
+      const nextTarget=()=>{
+        const n=Number(level.input.value);
+        return Number.isInteger(n)&&n>=1&&n<level.item.maximum?f.item.requirements[n-1]?.[0]:null;
+      };
+      const oneShort=button(actions,"One short",()=>{
+        const target=nextTarget();
+        if(target>0)set(p,k+"Points",target-1);
+      },p+" · "+name+" points one short");
+      const reset=button(actions,"Reset 0",()=>set(p,k+"Points",0),p+" · "+name+" points reset");
+      const dependencies=[level,...(k==="muscle"?[get(p,"weight"),get(p,"repair")].filter(Boolean):[])];
+      const resetByLevel=()=>dependencies.some(dep=>{
+        const draft=state.pending.get(pendingKey(dep.item));
+        return draft&&!draft.error;
+      });
+      function refresh(){
+        const draft=state.pending.get(pendingKey(f.item));
+        const automatic=resetByLevel();
+        if(!draft)f.input.value=String(automatic?0:f.item.value);
+        const target=nextTarget(),value=Number(f.input.value);
+        oneShort.disabled=!(target>0)||dependencies.some(dep=>state.pending.get(pendingKey(dep.item))?.error);
+        reset.disabled=value===0&&!draft?.error;
+        cell.dataset.changed=String(!!draft);
+        if(draft?.error||dependencies.some(dep=>state.pending.get(pendingKey(dep.item))?.error)){
+          guide.textContent="Check points and level values.";
+          return;
+        }
+        const progress=target>0?value+" / "+target+(value<target?" · "+(target-value)+" short":" · Target reached"):
+          +level.input.value===level.item.maximum?"Maximum level · Points stay editable":"Next-level target unavailable";
+        const context=draft?"Saved "+f.item.value+" · Manual override":
+          automatic?"Saved "+f.item.value+" · Resets to 0":"";
+        guide.textContent=[progress,context].filter(Boolean).join(" · ");
+      }
+      function syncBaseline(){
+        f.input.dataset.expectedDisplay=String(resetByLevel()?0:f.item.value);
+        const draft=state.pending.get(pendingKey(f.item));
+        if(draft&&!draft.error&&String(draft.value)===f.input.dataset.expectedDisplay){
+          state.pending.delete(pendingKey(f.item));
+          refreshApplyButton();
+        }
+        refresh();
+      }
+      watch(f,refresh);
+      dependencies.forEach(dep=>watch(dep,syncBaseline));
+      if(k==="muscle")add(cell,"small","crew-warning","Effects of changing Strength points are unverified in-game.");
+    });
     if(!trainingSessions.some(m=>m.trainingSession===k))continue;
     row(main,name+" sessions","Toward next level",(cell,p)=>{
       const saved=trainingSessions.find(m=>m.label===p && m.trainingSession===k);
@@ -13930,8 +13988,34 @@ function renderCharacter(list) {
   row(main,"Weight","Level 1 is lightest.",(cell,p)=>{
     value(cell,p,"weight",true);
     const f=get(p,"repair");
-    if (f?.item.available) action(cell,p,"repair",1,"Repair body",true);
+    if (f?.item.available){
+      action(cell,p,"repair",1,"Repair body",true);
+      if(f.item.hint)add(cell,"small","crew-warning",f.item.hint);
+    }
     else add(cell,"small","",f?.item.known?"Body values agree":"Body check unavailable");
+    const strength=get(p,"muscle"),weight=get(p,"weight"),appearance=weight?.item.appearancePreview;
+    if(!strength||!weight||!appearance)return;
+    const preview=add(cell,"div","appearance-preview");
+    const title=add(preview,"small","appearance-title");
+    const muscle=add(preview,"span","appearance-value");
+    const fat=add(preview,"span","appearance-value");
+    function updateAppearance(){
+      const dependencies=[strength,weight,f].filter(Boolean);
+      const drafts=dependencies.map(dep=>state.pending.get(pendingKey(dep.item)));
+      const changed=drafts.some(d=>d&&!d.error);
+      if(drafts.some(d=>d?.error)||drafts[2]&&(drafts[0]||drafts[1])){
+        title.textContent="Check body changes";muscle.textContent=fat.textContent="";return;
+      }
+      let level=drafts[2]?f.item.expected.pick:Number(strength.input.value)-1;
+      let weightLevel=Number(weight.input.value)-1;
+      if(level===strength.item.maximum-1)weightLevel=0;
+      const m=changed?appearance.muscle[level]:appearance.saved.muscle;
+      const w=changed?appearance.weight[weightLevel]:appearance.saved.weight;
+      title.textContent=changed?"Appearance after Apply":"Saved appearance";
+      muscle.textContent="Muscle · "+(m??"Unavailable");
+      fat.textContent="Weight · "+(w??"Unavailable");
+    }
+    [strength,weight,f].filter(Boolean).forEach(dep=>watch(dep,updateAppearance));
   });
   for(const key of [...training,"weight"]){
     const fields=histories.filter(h=>h.trainingAttribute===key);

@@ -1,5 +1,21 @@
 # Jason and Lucia
 
+## Training levels and appearance
+
+The character configuration has 17 visual states for Lucia and 16 for Jason. Every visual state matches the saved body formula `4 × stored strength + stored weight`. Displayed levels start at one. Character appearance slots 29 and 14 use the muscle and weight values respectively.
+
+| Attribute | Lucia requirements by level | Jason requirements by level |
+|---|---|---|
+| Strength | 30, 60, 90, 90, 120 | 30, 60, 90, 90 |
+| Cardio | 30, 60, 90, 100 | 30, 60, 90, 100 |
+| Focus | 100, 200, 500, 0 | 100, 200, 500, 0 |
+| Weight | 76, 76, 76, 76 | 76, 76, 76, 76 |
+
+Read `nextLevelRequirement` from the configuration entry for the stored level. A nonzero value at the last level does not mean another level exists. Keep points, session meters and lifetime counts separate. The configuration provides maintenance values without a verified time unit. Do not infer a countdown.
+
+Jason's visual states 13, 14 and 15 combine maximum strength with higher weights. The existing editor chooses state 12 at maximum strength because regular training has only been verified with the lowest weight at that strength. Lucia has only state 16 at maximum strength. Check in-game persistence before revising this rule.
+
+
 [Story outcome checks](../story/mission-evidence.md) distinguish character state from replay entries.
 
 [All topics](../README.md) · [AI file list](index.json)

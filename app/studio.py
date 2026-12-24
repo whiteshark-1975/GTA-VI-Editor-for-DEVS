@@ -1520,7 +1520,8 @@ def batch(editor, body, verify, preview=False):
                 if any(c.get("mode")=="race_medal" for c in changes):
                     effects.append("Race medals leave the saved gold counter, completion credit and best results unchanged.")
             if any(c.get("mode")=="character" and any(
-                    key.endswith(("/cardio","/focus","/muscle","/weight","/repair","/muscleSessions","/cardioSessions"))
+                    key.endswith(("/cardio","/focus","/muscle","/weight","/repair","/muscleSessions","/cardioSessions",
+                                  "/musclePoints","/cardioPoints","/focusPoints"))
                     for key in (c["value"] if c.get("path")=="/character/batch" else [c["path"]]))
                     for c in changes):
                 import character_fields

@@ -48,7 +48,7 @@ Extract the whole ZIP before starting **Whiteshark GTA VI Editor.exe**.
 | Section | What to look for |
 |---|---|
 | [Stats](GUIDE.md#stats) | Find 43 progression requirements across 33 counters. Compare current balances with earnings and spending. Inspect completion, shops, travel, [deaths by cause](docs/death-history.png), combat and wanted history. |
-| [Character](GUIDE.md#character) | Check health, armour, bar capacities, strength, skills and relationship. Use individual controls or **Max Love**. |
+| [Character](GUIDE.md#character) | Check health, armour, bar capacities, strength, training points, skills and relationship. Use individual controls or **Max Love**. |
 | [Garage](GUIDE.md#garage) | Locate stored vehicles by property and parking space, inspect their saved configuration or use **Add vehicle** in an eligible space. |
 | [Wardrobe](GUIDE.md#wardrobe) | Change the active look, edit saved outfits piece by piece, [give clothing in bulk](docs/wardrobe-bulk.png) and try body or face presets. |
 | [Vehicles](GUIDE.md#vehicles) | Check discovery and driven status separately. Look up cars by class, bikes, watercraft, aircraft, service vehicles and standouts. |

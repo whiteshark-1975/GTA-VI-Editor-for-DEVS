@@ -62,6 +62,8 @@ Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths*
 
 ## Character
 
+In **Training**, each character has separate Strength, Cardio and Focus points. Choose a level first, then adjust points if you want to override the reset that accompanies a level change. The target follows the selected level. At maximum level there is no further target. Session meters and lifetime counts remain separate. Strength points were zero in the game-written samples. Changing them is an advanced edit and body repair can clear them.
+
 Choose individual attributes in Auto Set skills for Lucia, Jason or both. Review the projected changes before applying. Higher values and pending edits are preserved. The names are inferred, and raising a value may have unwanted effects.
 
 In **Vitals**, check who is active before changing current health. A stored vest can hold 150 armour while the character wears something else. Edit either stored amount independently. Wearing the vest is a separate outfit change.
