@@ -13539,7 +13539,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       unlock.type="button";
       unlock.setAttribute("aria-haspopup","dialog");
       unlock.onclick=()=>{
-        const dialog=add(document.body,"dialog","garage studio garage-maintenance-dialog");
+        const dialog=add(document.body,"dialog","garage studio garage-maintenance-dialog garage-unlock-dialog");
         dialog.setAttribute("aria-label","Unlock all garages");
         add(dialog,"h2","","Unlock all garages");
         add(dialog,"p","muted","Only eligible garages in this save can be unlocked. Review the list before adding them to your pending changes.");

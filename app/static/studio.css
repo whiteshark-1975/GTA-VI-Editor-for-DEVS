@@ -1772,6 +1772,8 @@ dialog.studio.garage-maintenance-dialog[open] {display:flex;flex-direction:colum
 .garage-maintenance-count {font-weight:650;color:#7ce6d6;font-variant-numeric:tabular-nums}
 .garage-unlock-scope {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .garage-unlock-scope select {width:auto;max-width:100%}
+dialog.studio.garage-unlock-dialog {height:fit-content}
+.garage-unlock-dialog input[type=checkbox]{accent-color:#66e8d6}
 .garage-location-picker {display:grid;gap:8px;min-height:0}
 .garage-location-picker[hidden] {display:none}
 .garage-location-picker>label {font-size:13px;color:#c6d8e9}
