@@ -3,6 +3,7 @@ from collections import defaultdict
 import re
 
 import category_views as cv
+import equipment_inventory
 import featurelib as fl
 from travel_history import distance_text, distance_value
 
@@ -115,14 +116,7 @@ for base, label, kind in (
     _register(DRIVING, "Overall driving records", label, base, 0, kind)
 _register(DRIVING, "Overall driving records", "Longest trip distance · Rhino tank", "maxtripdist", "rhinotank", "int32")
 
-for qualifier, label in (
-    ("tool_lure_saltwater_small_001", "Small saltwater lure"),
-    ("tool_lure_saltwater_med_001", "Medium saltwater lure"),
-    ("tool_lure_saltwater_large_001", "Large saltwater lure"),
-    ("tool_lure_freshwater_small_001", "Small freshwater lure"),
-    ("tool_lure_freshwater_med_001", "Medium freshwater lure"),
-    ("tool_lure_freshwater_special_001", "Special freshwater lure"),
-):
+for label, qualifier in equipment_inventory.LURES.items():
     _register(FISHING, "Fish caught by lure", label, "fishcaughtwithbait", qualifier, "int32")
 
 for base, label in (("mostfavoritestation", "Most favorite station"), ("leastfavoritestation", "Least favorite station")):
@@ -216,11 +210,15 @@ def controls(save, domain=None, tab=None):
 
 def rows(save, domain, tab):
     by_group = defaultdict(list)
+    inventory = equipment_inventory.extra_inventory(save) if (domain, tab) == FISHING else None
     for field in controls(save, domain, tab):
+        if inventory is not None and field["label"] in equipment_inventory.LURES:
+            field["lureInventory"] = {who: owner["tools"][field["label"]] for who, owner in inventory.items()}
         by_group[field["additionalGroup"]].append(field)
     return [dict(label=group, developerOnly=values[0]["developerOnly"], values=values,
                  description=("Developer values. Their in-game meaning is unverified." if values[0]["developerOnly"]
-                              else "Saved Stats records. Editing these fields only changes their stored values."))
+                              else "Saved total catches by lure. Inventory shows each character’s saved tool entries."
+                              if group == "Fish caught by lure" else "Saved Stats records. Editing these fields only changes their stored values."))
             for group, values in by_group.items()]
 
 

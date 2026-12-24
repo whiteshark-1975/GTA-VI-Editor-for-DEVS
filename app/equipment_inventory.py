@@ -18,6 +18,15 @@ ITEMS = {
     "dyepackjammer": (1, {"tool_dyepack_jammer"}),
 }
 EXTRA_TOOLS = {"Screwdriver": 0xc7b2d735, "Police Scanner": 0xcbbc1170}
+LURES = {
+    "Small saltwater lure": "tool_lure_saltwater_small_001",
+    "Medium saltwater lure": "tool_lure_saltwater_med_001",
+    "Large saltwater lure": "tool_lure_saltwater_large_001",
+    "Small freshwater lure": "tool_lure_freshwater_small_001",
+    "Medium freshwater lure": "tool_lure_freshwater_med_001",
+    "Special freshwater lure": "tool_lure_freshwater_special_001",
+}
+CATALOG_TOOLS = {"Relay Box": "tool_relay_box", "Parachute Backpack": "tool_parachute_backpack", **LURES}
 TOOL_SLOT = 0xc4de1c03
 CARRIED_HOLDER = 0xadd53a2d
 CARRIED_SLOT = 0x5e21b84f
@@ -98,10 +107,17 @@ def _carried_bag(inventory, view):
 
 
 def extra_inventory(save):
-    result = {who: {"tools": dict.fromkeys(EXTRA_TOOLS), "carried": {"status": "Unknown"}}
+    import progression_catalog
+
+    names = progression_catalog.catalog()["unlockNames"]
+    catalog_keys = {label: fl.h(internal) if names.get(f"{fl.h(internal):08x}") == internal else None
+                    for label, internal in CATALOG_TOOLS.items()}
+    tools = EXTRA_TOOLS | catalog_keys
+    result = {who: {"tools": dict.fromkeys(tools), "carried": {"status": "Unknown"}}
               for who in guns.NTH}
     for who, inventory, view in _inventories(save):
-        result[who] = {"tools": {name: _tool_count(view, 1, {key}) for name, key in EXTRA_TOOLS.items()},
+        result[who] = {"tools": {name: _tool_count(view, 1, {key}) if key is not None else None
+                                 for name, key in tools.items()},
                        "carried": _carried_bag(inventory, view)}
     return result
 

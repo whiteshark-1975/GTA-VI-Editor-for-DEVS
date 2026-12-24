@@ -194,6 +194,8 @@ The catalogue describes recognized recipes. The actual dropdown is filtered for 
 
 ## Animals
 
+In **Fishing → Fish caught by lure**, compare the six catch counters with the gear in each character’s inventory. Editing catches leaves inventory and species records unchanged.
+
 Open **Animals → Animal history** to filter photography, hunting, fishing and extra records. Edit total photos, fish caught or unique species sold alongside their related counters. The same value shares a draft with its other editor views. Peaches and Cheddar Biscuit appear under **Named sightings** when the save records them.
 
 Open **Animals → Bulk animal progress**. Choose **Discover as seen**, **Discover and examine**, or **Examine seen animals**. Target the current filters, all eight groups or a hand-picked list. Review skipped entries and add your choices to the global changes.
@@ -203,6 +205,8 @@ A photo badge shows the saved sighting. The checkbox previews your edit. For sup
 Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amphibians**, **Birds**, **Aquatic** or **Other**. Check seen status first and examine the separate study flag. Review available photos, encounters, attacks, kills, sales and hunting income or species-specific catch fields. An examined counter can disagree with individual flags. Use the species record to investigate. The Other group includes special entries such as Patriot Cat.
 
 ## Equipment
+
+Check the extra tools for the Relay Box, Parachute Backpack and fishing lures. Follow the link to Fishing to edit saved catches by lure.
 
 Physical possession is checked separately from acquisition. Extra tools and carried items are shown outside the 12 objectives. An empty holder does not count as a bag.
 

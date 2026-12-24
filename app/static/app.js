@@ -224,7 +224,7 @@ function renderDomains() {
   markPendingTabs();
 }
 
-function selectDomain(domain, requestedTab = null) {
+function selectDomain(domain, requestedTab = null, initialQuery) {
   ++fieldRequest;
   state.fieldRead=null;
   state.selectedDomain = domain.id;
@@ -264,7 +264,7 @@ function selectDomain(domain, requestedTab = null) {
   $("#sectionTitle").textContent = domain.description;
   const firstSubnav = domain.subnav?.find(tab => tab.id === requestedTab) || domain.subnav?.[0];
   if (firstSubnav) {
-    selectSubnav(firstSubnav);
+    selectSubnav(firstSubnav,initialQuery);
   } else {
     selectSection(available[0]);
   }
@@ -2492,6 +2492,14 @@ function renderAdditionalStats(list){
         rows.push({cell,v,input,undo,revert});
       }
       if(v.hint)add(cell,"small",v.hint,"muted");
+      if(v.lureInventory){
+        const inventory=add(cell,"div","","lure-inventory-status");
+        for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
+          const number=v.lureInventory[who];
+          const status=add(inventory,"small",title+" · "+inventoryPresence(number));
+          status.dataset.present=String(number==null?"unknown":number>0);
+        }
+      }
     }
     const restore=add(box,"button","Restore visible values","secondary");
     restore.type="button";
@@ -2514,7 +2522,7 @@ function renderAdditionalStats(list){
     box.addEventListener("input",refresh);
     box.addEventListener("change",refresh);
     refresh();
-    box.open=!!search||!restore.hidden||rows.some(({v})=>v.path===state.reviewTarget?.path);
+    box.open=group.label==="Fish caught by lure"||!!search||!restore.hidden||rows.some(({v})=>v.path===state.reviewTarget?.path);
     total+=values.length;
   }
   return total;
@@ -7576,6 +7584,10 @@ function renderEquipmentBulk(list, filter, visibleFields, countInput, stageCount
   };
 }
 
+function inventoryPresence(count){
+  return count==null?"Unknown":count===0?"No entry":count===1?"Present":count+" entries";
+}
+
 function renderExtraEquipmentInventory(parent,inventory,open){
   const add=(host,tag,label="")=>{
     const node=document.createElement(tag);
@@ -7595,8 +7607,17 @@ function renderExtraEquipmentInventory(parent,inventory,open){
     const entries=add(card,"dl");
     const {tools,carried}=inventory[who];
     for(const [name,count] of Object.entries(tools)){
-      add(entries,"dt",name);
-      add(entries,"dd",count==null?"Unknown":count===0?"No entry":count===1?"Present":count+" entries");
+      const label=add(entries,"dt");
+      const animals=state.domains.find(domain=>domain.id==="animals");
+      if(name.endsWith(" lure")&&animals?.subnav?.some(tab=>tab.id==="fishing")){
+        const action=add(label,"button",name);
+        action.type="button";
+        action.className="equipment-lure-link";
+        action.title="Edit fish caught by this lure";
+        action.setAttribute("aria-label",`Edit catches with ${name} · ${title} inventory`);
+        action.onclick=()=>selectDomain(animals,"fishing",name);
+      }else label.textContent=name;
+      add(entries,"dd",inventoryPresence(count));
     }
     add(entries,"dt","Carried bag");
     const bag=add(entries,"dd",carried.status);

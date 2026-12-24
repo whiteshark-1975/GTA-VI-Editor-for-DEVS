@@ -2643,6 +2643,12 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .equipment-extra-inventory dl {display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0}
 .equipment-extra-inventory dd {margin:0;overflow-wrap:anywhere}
 .equipment-extra-inventory dd p,.equipment-extra-inventory dd ul {margin:3px 0}
+.equipment-lure-link {font:inherit;text-align:left;background:none;border:0;padding:0;color:#83dff5;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.equipment-lure-link:hover {text-decoration:underline}
+.equipment-lure-link:focus-visible {outline:1px solid var(--accent);outline-offset:3px}
+.lure-inventory-status {display:flex;flex-wrap:wrap;gap:4px 8px}
+.lure-inventory-status small {color:#b4c9dc;font-size:11px}
+.lure-inventory-status small[data-present="true"] {color:#8aeace}
 .equipment-bulk-dialog .equipment-bulk-match {display:flex;align-items:center;gap:8px;cursor:pointer;background:#142639;border:1px solid #354c62;border-radius:8px;padding:10px;font-weight:650}
 .equipment-bulk-match input {margin:0;width:17px;height:17px;accent-color:#66e8d6}
 .equipment-bulk-dialog .equipment-bulk-match:has(:checked) {background:#123338;border-color:#51cabb;color:#aeffed}

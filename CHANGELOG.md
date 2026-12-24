@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Compare each character’s fishing gear with catch totals by lure. Jump from Equipment to Fishing and check the Relay Box and Parachute Backpack separately from the twelve objectives.
+
 - Mark weapon kits collected independently of ownership and discovery. Choose individual variants, filtered results or all 130 and review the selection before applying.
 
 - Garage search recognizes property areas as well as display names. Hand-pick garages to unlock in one batch and review which locations require individual confirmation.

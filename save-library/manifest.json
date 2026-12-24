@@ -3780,8 +3780,8 @@
     "sha256": "1de5406762704d1acf8d6ca90a573570c65184b011889bea44333f4d86caf0d5"
   },
   "sections/fishing/README.md": {
-    "bytes": 370,
-    "sha256": "e68ca473f8ff2b26bffd6eb9803e79671215750c756e679fb77035e3050f42c9"
+    "bytes": 1032,
+    "sha256": "4199d27ff55b550c5dcd448b603ba8e790e79f429016dd09ce93a2468277da2e"
   },
   "sections/fishing/index.json": {
     "bytes": 127,
@@ -3952,8 +3952,8 @@
     "sha256": "73fe0114633a1176d68f0a2a104227baf7a884b16285dd434558dc53611fec1d"
   },
   "sections/inventory/README.md": {
-    "bytes": 9087,
-    "sha256": "b4b0e429b29d600cc00c268a251db55c8f7514a115446482477b35ab948d6ef4"
+    "bytes": 9493,
+    "sha256": "318a7cf1c954a24336da2542ad090ecf8c7c040328f4e1e93c0f6efcf877f598"
   },
   "sections/inventory/catalogue-membership.md": {
     "bytes": 1185,

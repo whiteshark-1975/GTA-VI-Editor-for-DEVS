@@ -1,5 +1,9 @@
 # Equipment, items and slots
 
+## Extra tools and fishing gear
+
+The Relay Box, Parachute Backpack and fishing lures use the same list 1 root tool slot as the Screwdriver and Police Scanner. Match the exact catalogue ID and require the expected parent and slot. Treat an unreadable inventory or misplaced item as unknown. These records sit outside the twelve equipment objectives. They do not establish which tool is currently equipped.
+
 [Read the metadata evidence](catalogue-membership.md) · [catalogue-overlap](catalogue-overlap.tsv)
 
 [All topics](../README.md) · [AI file list](index.json)
