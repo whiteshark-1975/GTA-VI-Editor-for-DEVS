@@ -1128,6 +1128,7 @@ dialog.progression[open]{display:flex;flex-direction:column;gap:12px}
 .progression .pg-review ul{padding:0 6px;margin:6px 0}
 .progression .pg-review li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px;border-top:1px solid var(--border)}
 .progression .pg-review button{padding:4px 8px;font-size:12px}
+.progression .pg-cheat-pending{min-width:0;color:var(--muted);font-size:11px}
 .pg-collection-records td:first-child{width:64px;text-align:center}
 .pg-collection-records th:first-child{text-align:center}
 .pg-collection-records td:nth-child(2){font-weight:600}

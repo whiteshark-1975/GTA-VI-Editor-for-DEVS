@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Lock or unlock any of the 62 saved cheat flags, including Super Jump. Filter the list to change a group while keeping tracker history and gameplay counters intact.
+
 - Review individual collection entries and select missing discoveries by category. Keep earlier discoveries, timestamps and sold records intact.
 
 - Updated the developer lookup to 622,175 IDs. Preserved alternate names and excluded two time targets from hash indexing.

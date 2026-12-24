@@ -303,7 +303,10 @@ def read(data, stat_path=None):
     cheats = []
     actual = {r["tracker"]: r for r in ch.read_cheats(data)["cheats"]}
     import cheat_extras
+    import category_views
+    import progress_fields
     extra_controls = {f["cheatExtra"]: f for f in cheat_extras.controls(save)} if actual else {}
+    found, _ = ch._unlock_lists(save) if actual else ({}, {})
     for tracker, unlock, threshold, base, qualifier, scope in meta["cheats"]:
         row = actual.get(tracker)
         if not row or row["id"] != unlock:
@@ -336,11 +339,23 @@ def read(data, stat_path=None):
                                               "int64":"9223372036854775807"}[stat["type"]])
         # A matched save parameter is required for threshold eligibility.
         eligible = limit is not None and score is not None and score >= limit
+        tab = category_views.cheat_group(row)
+        if is_jump:
+            control = extra_controls.get("super-jump")
+        else:
+            control = progress_fields.toggle("Unlocked", "cheat", row, row["unlocked"])
+            index, pos, _ = found[int(unlock, 16)]
+            section = save.ents[index][0]
+            physical = f"/{fl.CODE}/{fl.key(section)}"
+            control.update(unlockSection=fl.hexid(section),
+                           sourcePath=f"{physical}/{ch.K_UNLOCK_STATES}/$data/{pos}",
+                           sourceIdPath=f"{physical}/{ch.K_UNLOCK_IDS}/$data/{pos}")
         cheats.append(dict(name=row["name"], id=unlock, threshold=limit, counterField=field,
                            savedScore=_browser_integer(score), counter=_browser_integer(counter), trackerDone=row["trackerDone"],
                            unlocked=row["unlocked"], eligible=eligible,
                            controlPath="/cheat/" + unlock if not is_jump else None,
                            extraControl=extra_controls.get("super-jump") if is_jump else None,
+                           control=control, tab=tab,
                            condition=row["condition"]))
     action_controls = dict(action_fields(text))
     awards = []

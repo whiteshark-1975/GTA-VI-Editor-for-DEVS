@@ -3038,7 +3038,7 @@ function renderFields() {
   $("#nextPage").disabled = state.offset + state.limit >= state.total;
 }
 
-function planCheatBulk(rows,pending){
+function planCheatBulk(rows,pending,desired=null){
   const raw=[...pending.values()].filter(edit=>!edit.item.mode).map(edit=>edit.item);
   const pathParts=path=>path.split("/").map(part=>/^\d+$/.test(part)?part.replace(/^0+(?=\d)/,""):part);
   const overlaps=(left,right)=>{
@@ -3047,17 +3047,19 @@ function planCheatBulk(rows,pending){
   };
   return rows.map(row=>{
     const base={name:row.label};
-    const item=row.values.find(value=>value.mode==="cheat");
+    const item=row.values.find(value=>["cheat","cheat_extra"].includes(value.mode));
     if(!item?.path||item.readOnly||typeof item.value!=="boolean")return {...base,reason:"No verified saved unlock flag"};
     const key=pendingKey(item);
     if(pending.has(key))return {...base,reason:"Already has a pending edit"};
-    if(item.value)return {...base,reason:"Already unlocked"};
-    if(raw.some(edit=>String(edit.section).toLowerCase()===item.unlockSection&&edit.path&&
+    const wanted=desired===null?true:desired.get(key);
+    if(typeof wanted!=="boolean")return {...base,reason:"No selected change"};
+    if(item.value===wanted)return {...base,reason:wanted?"Already unlocked":"Already locked"};
+    if(raw.some(edit=>String(edit.section).toLowerCase()===(item.unlockSection||item.section)&&edit.path&&
       [item.sourcePath,item.sourceIdPath].some(path=>path&&overlaps(path,edit.path))))
       return {...base,reason:"Apply the pending raw unlock record edit first"};
-    const description="Unlock flag · Off → On";
+    const description="Unlock flag · "+(wanted?"Off → On":"On → Off");
     return {...base,key,description,change:{item:{...item,recordName:row.label,cheatTab:row.cheatTab},
-      value:true,expected:false,description,origin:{area:"cheats",tab:row.cheatTab}}};
+      value:wanted,expected:item.expected??item.value,description,origin:{area:"cheats",tab:row.cheatTab}}};
   });
 }
 
@@ -14047,9 +14049,11 @@ async function openProgression(opener,mission=""){
     const breakdown=add(review,"ul");
     const footer=add(dialog,"footer");
     const select=add(footer,"button","Select visible","secondary");
+    const lockVisible=add(footer,"button","Lock visible","secondary");
     const clear=add(footer,"button","Clear selection","secondary");
     const stage=add(footer,"button","Add to changes","primary");
     const picks=new Map();
+    const suppressedLinks=new Set();
     const pretty=s=>s.replace(/^collectiblecards(.+)set$/,"Cards · $1").replace(/^photoopsexcons/,"Photos · ")
       .replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
     const fmt=v=>v==null?"—":typeof v==="number"?v.toLocaleString("en-US"):v;
@@ -14094,11 +14098,11 @@ async function openProgression(opener,mission=""){
       action:["Edit stored progress where the save contains a single numeric score. Completion, linked rewards and gameplay counters stay unchanged.",
         ["Action","Saved status","Stored progress","New value","Reward link"],report.awards.filter(r=>r.kind==="action").map(r=>({
           cells:[r.name,mark(r.done),r.scores.join(" · ")||"—",r.field?"":"—",r.rewardLinked?"Linked":"—"],state:mark(r.done),item:r.field,proposed:r.field?.value}))],
-      cheats:["Compare the saved tracker with the live counter. Select a locked cheat to unlock its saved flag. Multi-part conditions have no single target.",
-        ["Cheat and requirement","Target","Score","Counter","Tracker","Menu"],report.cheats.map(r=>({
+      cheats:["Check to unlock and uncheck to lock. Bulk actions affect only the filtered list. Tracker history and gameplay counters stay independent.",
+        ["Cheat and requirement","Target","Score","Counter","Tracker","Saved menu"],report.cheats.map(r=>({
           cells:[r.name,fmt(r.threshold),fmt(r.savedScore),fmt(r.counter),mark(r.trackerDone),r.unlocked?"Unlocked":"Locked"],
           note:r.condition,state:r.unlocked?"Unlocked":r.trackerDone?"Completed but locked":r.eligible?"Target met":"Locked",
-          item:r.unlocked===false?(r.extraControl||(r.controlPath?{section:"3000010d",mode:"cheat",path:r.controlPath,value:false}:null)):null}))],
+          item:r.control,cheat:true,cheatTab:r.tab}))],
       counters:["Select gameplay counters to set. Adjust the suggestions before applying. Stored tracker scores stay separate. Shared counters use the highest target. Times use milliseconds. Only directly linked counters are listed.",
         ["Requirement","Saved","Target","New value"],[...counters.values()].map(r=>({
           cells:[r.names.join(" / "),fmt(r.counter),r.targets.map(fmt).join(" / "),""],note:r.conditions.join(" · "),state:BigInt(r.counter)<BigInt(r.threshold)?"Below target":"Target reached",
@@ -14118,6 +14122,19 @@ async function openProgression(opener,mission=""){
           note:branchLabels[r.name]||(r.name?pretty(r.name):"Unnamed entry"),
           state:r.completed==null?"Unknown":r.completed?"Present":"Absent"}))]
     };
+    const cheatRows=sections.cheats[2];
+    function setCheatDesired(row,wanted){
+      const key=pendingKey(row.item);
+      if(state.pending.has(key))return;
+      if(wanted) suppressedLinks.delete(key);
+      else suppressedLinks.add(key);
+      if(wanted===row.item.value)picks.delete(key);
+      else picks.set(key,{...row,wanted});
+    }
+    function cheatDesired(row, selected){
+      const key=pendingKey(row.item);
+      return state.pending.get(key)?.value??selected.get(key)?.wanted??row.item.value;
+    }
     let visible=[],busy=false;
     function openCollectionRecords(row, opener){
       if(picks.size){help.textContent="Stage or clear your other selections before reviewing records.";return;}
@@ -14228,16 +14245,17 @@ async function openProgression(opener,mission=""){
     function selectedChanges(){
       const chosen=new Map(picks);
       if(linkCheck.checked)for(const cheat of report.cheats){
-        if(!cheat.counterField||!(cheat.controlPath||cheat.extraControl)||cheat.unlocked!==false)continue;
+        if(!cheat.counterField||!cheat.control||cheat.unlocked!==false)continue;
         const row=picks.get(pendingKey(cheat.counterField));
         if(!row||!/^[0-9]{1,19}$/.test(row.proposed)||BigInt(row.proposed)<BigInt(cheat.threshold))continue;
-        const item=cheat.extraControl||{mode:"cheat",section:"3000010d",path:cheat.controlPath};
+        const item=cheat.control;
         const key=pendingKey(item);
-        if(!state.pending.has(key)&&!chosen.has(key))chosen.set(key,{item,linked:cheat.name});
+        if(!state.pending.has(key)&&!chosen.has(key)&&!suppressedLinks.has(key))
+          chosen.set(key,{item,linked:cheat.name,wanted:true});
       }
       return chosen;
     }
-    linkCheck.onchange=update;
+    linkCheck.onchange=draw;
     function update(){
       const selected=selectedChanges();
       const grants=[...selected.values()].filter(r=>r.linked).map(r=>r.linked);
@@ -14249,16 +14267,22 @@ async function openProgression(opener,mission=""){
       breakdown.replaceChildren();
       for(const row of changed){
         const li=add(breakdown,"li");
-        if(row.linked)add(li,"span","Linked unlock · "+row.linked);
-        else{
-          add(li,"span",row.cells[0]+" · "+(row.proposed!=null?row.item.value+" → "+row.proposed:row.item.mode==="profile_award"?"Complete":"Unlock"));
-          const remove=add(li,"button","Remove","secondary");
-          remove.setAttribute("aria-label","Remove "+row.cells[0]);
-          remove.onclick=()=>{picks.delete(pendingKey(row.item));draw();};
-        }
+        const label=row.linked||row.cells[0];
+        add(li,"span",row.linked?"Linked unlock · "+label:label+" · "+
+          (row.cheat?(row.wanted?"Unlock":"Lock"):row.proposed!=null?row.item.value+" → "+row.proposed:row.item.mode==="profile_award"?"Complete":"Unlock"));
+        const remove=add(li,"button","Remove","secondary");
+        remove.setAttribute("aria-label","Remove "+label);
+        remove.onclick=()=>{
+          const key=pendingKey(row.item);
+          if(row.cheat||row.linked)suppressedLinks.add(key);
+          picks.delete(key);draw();
+        };
       }
       stage.textContent="Add to changes ("+changed.length+")";stage.disabled=busy||!changed.length;
-      select.disabled=!visible.some(r=>r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item))&&!picks.has(pendingKey(r.item)));
+      const editableCheats=visible.filter(r=>r.cheat&&r.item&&!state.pending.has(pendingKey(r.item)));
+      select.disabled=active==="cheats"?!editableCheats.some(r=>!cheatDesired(r,selected)):
+        !visible.some(r=>r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item))&&!picks.has(pendingKey(r.item)));
+      lockVisible.disabled=!editableCheats.some(r=>cheatDesired(r,selected));
       clear.disabled=!picks.size;
     }
     function draw(){
@@ -14266,11 +14290,13 @@ async function openProgression(opener,mission=""){
       help.textContent=description;
       const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved";
       select.hidden=!editable||active==="saved"||active==="action";footer.hidden=!editable&&!picks.size;
+      select.textContent=active==="cheats"?"Unlock visible":"Select visible";
+      lockVisible.hidden=active!=="cheats";
       visible=rows.filter(r=>(!status.value||r.state===status.value)&&(!mission||active!=="story"||r.cells[0]===mission)&&[...r.cells,r.note].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
       count.textContent=visible.length+" / "+rows.length;
       area.replaceChildren();
       const table=add(area,"table"),header=add(add(table,"thead"),"tr");
-      if(editable)add(header,"th","Select");
+      if(editable)add(header,"th",active==="cheats"?"Unlocked":"Select");
       for(const col of columns)add(header,"th",col);
       const body=add(table,"tbody");
       const drawPage=(start=0)=>{
@@ -14280,7 +14306,20 @@ async function openProgression(opener,mission=""){
           const box=add(tr,"td");
           if(row.item){
             const key=pendingKey(row.item);
-            if(state.pending.has(key))box.textContent="Pending";
+            if(row.cheat){
+              const check=add(box,"input");
+              check.type="checkbox";
+              check.checked=cheatDesired(row,selectedChanges());
+              check.setAttribute("aria-label",row.cells[0]);
+              check.disabled=state.pending.has(key);
+              const preview=add(box,"small","","pg-cheat-pending");
+              const showChoice=()=>{
+                preview.textContent=check.disabled?"Pending":check.checked===row.item.value?"":check.checked?"Unlock":"Lock";
+                preview.hidden=!preview.textContent;
+              };
+              showChoice();
+              check.onchange=()=>{setCheatDesired(row,check.checked);showChoice();update();};
+            }else if(state.pending.has(key))box.textContent="Pending";
             else{
               const check=add(box,"input");check.type="checkbox";check.checked=picks.has(key);
               check.setAttribute("aria-label",row.cells[0]);if(row.item.maximum||row.item.mode==="action_score")check.disabled=row.proposed===String(row.item.value);
@@ -14375,8 +14414,14 @@ async function openProgression(opener,mission=""){
       const b=add(nav,"button",name,"secondary");b.dataset.key=key;b.onclick=()=>switchTab(key);
     }
     search.oninput=()=>{mission="";draw();};status.onchange=draw;
-    select.onclick=()=>{for(const r of visible)if(r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item)))picks.set(pendingKey(r.item),r);draw();};
-    clear.onclick=()=>{picks.clear();draw();};
+    select.onclick=()=>{
+      if(active==="cheats"){
+        for(const row of visible)if(row.item)setCheatDesired(row,true);
+      }else for(const r of visible)if(r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item)))picks.set(pendingKey(r.item),r);
+      draw();
+    };
+    lockVisible.onclick=()=>{for(const row of visible)if(row.item)setCheatDesired(row,false);draw();};
+    clear.onclick=()=>{picks.clear();suppressedLinks.clear();draw();};
     stage.onclick=async()=>{
       if(busy)return;
       busy=true;stage.disabled=true;
@@ -14384,15 +14429,11 @@ async function openProgression(opener,mission=""){
         const chosen=selectedChanges(),changes=[];
         if([...chosen.values()].some(r=>r.item.packed)&&(state.pending.size||[...chosen.values()].some(r=>!r.item.packed)))
           throw Error("Apply advanced states separately. Clear the other selections or apply pending changes first.");
-        if([...chosen.values()].some(r=>r.item.mode==="cheat")){
-          const cats=state.domains.find(d=>d.id==="cheats").subnav;
-          const rows=(await Promise.all(cats.map(c=>api("/api/fields?section=3000010d&domain=cheats&subnav="+encodeURIComponent(c.id)+"&limit=100")))).flatMap(p=>p.fields);
-          for(const plan of planCheatBulk(rows,state.pending))if(plan.change&&chosen.has(plan.key))changes.push(plan);
-        }
-        for(const [key,r] of chosen)if(r.item.mode==="cheat_extra"){
-          const item=r.item;
-          changes.push({key,change:{item,expected:item.expected,value:true,
-            description:item.label+" · Unlock flag",origin:{area:"cheats",tab:"player"}}});
+        const desired=new Map([...chosen].filter(([,r])=>["cheat","cheat_extra"].includes(r.item.mode))
+          .map(([key,r])=>[key,r.wanted]));
+        if(desired.size){
+          const rows=cheatRows.filter(r=>r.item).map(r=>({label:r.cells[0],cheatTab:r.cheatTab,values:[r.item]}));
+          for(const plan of planCheatBulk(rows,state.pending,desired))if(plan.change)changes.push(plan);
         }
         for(const [key,r] of chosen)if(r.item.mode==="profile_award"){
           const item={...r.item,label:r.cells[0],recordName:r.cells[0]};
