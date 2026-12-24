@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Complete any of 85 reward clothing sets for one or both characters. Only eligible missing pieces are added.
+
 - Search Story Recap by replay description and open the text on demand. Branch details use exact mission IDs, including alternatives with a shared title.
 
 - Compare each character’s fishing gear with catch totals by lure. Jump from Equipment to Fishing and check the Relay Box and Parachute Backpack separately from the twelve objectives.

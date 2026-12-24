@@ -115,6 +115,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Choose **Reward clothing sets** in the bulk picker and search by a garment name. Select Jason, Lucia or both. Review owned, missing and skipped pieces before staging the set and choosing **Apply changes**. This leaves your outfit and award history alone.
+
 Choose **Award grants the item** to find garments listed as direct rewards. Pick **Owned with zero unlock state** to compare your inventory with the saved unlock records. A missing row differs from an existing zero. Neither proves that you lack the garment. Combine these filters with a category and search. In the bulk picker, **Select matching missing** adds the matching unowned pieces to your selection. Review the selection before **Apply changes**.
 
 A named slot with no clothing pieces can still be occupied. Wardrobe checks untouched saved outfits for both characters before committing changes, including the hidden position. Restoring a whole appearance explicitly restores the chosen character’s look.

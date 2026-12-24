@@ -1,5 +1,7 @@
 # GTA VI Editor for DEVS
 
+**Wardrobe preview** · [Complete reward sets](GUIDE.md#wardrobe) by garment name for either character or both.
+
 **Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, 62 reversible cheat switches including Super Jump, local awards, individual and bulk collection review, 43 additional discoveries and mission branch comparisons.
 
 **New in Preview 11** · [Grant one card, a selection or all 480](GUIDE.md#cards) with linked pickup records. Repair older collections without changing inventory.

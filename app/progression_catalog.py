@@ -35,6 +35,7 @@ def generate(research):
                      bool(r["Main item table"]), bool(r["SP award"]), bool(r["Price table keys"])]
                     for r in unlock_rows],
         "garmentAwards": garment_awards(research, garment_ids),
+        "garmentAwardSets": garment_award_sets(research, garment_ids),
         "collections": [[r[k] for k in ("Definition", "Lookup", "Category", "Category lookup",
                                          "Group IDs", "Card inventory ID")]
                         for r in rows("collection-membership")],
@@ -52,10 +53,8 @@ def replay_descriptions(rows, members):
             and fl.h(row["Mission"].lower()) == int(row["ID"],16)}
 
 
-def garment_awards(research, garment_ids):
-    """Direct item grants in SP awards, distinguished from unlock-only grants."""
+def direct_awards(research):
     import sqlite3
-    grants = defaultdict(set)
     db = (research / "metadata/research.sqlite").resolve().as_uri() + "?mode=ro"
     with sqlite3.connect(db, uri=True) as conn:
         rows = conn.execute("select body from records where source like 'catalog_awards_sp-%' "
@@ -65,15 +64,35 @@ def garment_awards(research, garment_ids):
             award, item = row["Key"], row["Item"]
             if item["e9806307"] != award:
                 raise ValueError("Award ID mismatch")
-            for grant in item["f64f10f4"].get("c53812ff", []):
-                ident = grant.get("e9806307")
-                if ident in garment_ids:
-                    if grant["_struct"] != "f1e8ea76" or grant["bf743bf6"] != 1:
-                        raise ValueError("Unexpected garment grant layout")
-                    grants[fl.hexid(ident)].add(fl.hexid(award))
+            yield award,item["f64f10f4"].get("c53812ff", [])
+
+
+def garment_awards(research, garment_ids):
+    """Direct item grants in SP awards, distinguished from unlock-only grants."""
+    grants = defaultdict(set)
+    for award, items in direct_awards(research):
+        for grant in items:
+            ident = grant.get("e9806307")
+            if ident in garment_ids:
+                if grant["_struct"] != "f1e8ea76" or grant["bf743bf6"] != 1:
+                    raise ValueError("Unexpected garment grant layout")
+                grants[fl.hexid(ident)].add(fl.hexid(award))
     if not grants:
         raise ValueError("No direct garment award grants were found")
     return {ident: sorted(awards) for ident, awards in sorted(grants.items())}
+
+
+def garment_award_sets(research, garment_ids):
+    """Collapse exact, all-garment direct rewards sharing the same piece IDs."""
+    sets = defaultdict(set)
+    for award, grants in direct_awards(research):
+        if not grants or any(grant.get("e9806307") not in garment_ids or
+                             grant.get("_struct") != "f1e8ea76" or grant.get("bf743bf6") != 1 for grant in grants):
+            continue
+        pieces = tuple(sorted({fl.hexid(grant["e9806307"]) for grant in grants}))
+        if len(pieces)>1:
+            sets[pieces].add(fl.hexid(award))
+    return [dict(items=list(pieces),awards=sorted(awards)) for pieces,awards in sorted(sets.items())]
 
 
 @lru_cache(maxsize=1)

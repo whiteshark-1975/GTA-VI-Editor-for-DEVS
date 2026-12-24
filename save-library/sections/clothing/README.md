@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Complete a reward set
+
+Group the 95 single-player awards with multiple distinct direct garments by their exact piece IDs. Keep only unit grants and reject mixed rewards. This gives 89 different sets. The Wardrobe picker matches 85 sets to inventory, including 55 spanning both characters and 15 exclusive to each. Four military torso groups require separate vest evidence. Compare a save immediately before and after earning a vest to locate its storage before treating it as clothing.
+
+Add only missing eligible pieces for the selected character or both. Preserve equipped outfits and award history. In the early save one set is partial, one is complete and 83 are empty. All 85 are complete in the reference save.
+
 ## Award items and saved rows
 
 Of 4,996 garment definitions, 439 occur as direct award items and 4,941 occur in unlock rules. These sets overlap. Check the character inventory for ownership and the outfit for what is worn.

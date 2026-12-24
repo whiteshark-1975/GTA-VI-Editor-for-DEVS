@@ -121,6 +121,7 @@ def snapshot(data, who):
     except (featurelib.FeatureError, featurelib.money.SaveError):
         unlocks = None
     award_items = progression_catalog.catalog().get("garmentAwards", {})
+    result["rewardSets"] = reward_sets()
     result["bulkRoom"] = items.money.item_cap(inv["items"],items.ITEM_MAX,items.ITEM_HEADROOM,who)-inv["items"]
     result["bulkVerifiedRoom"] = max(0,items.ITEM_MAX-inv["items"])
     have = set(inv["have"])
@@ -190,9 +191,7 @@ def snapshot(data, who):
             model_context = wardrobe_npc_references.get(who, k, st) if not blocked else {}
             result["costumes"].append(dict(id=k, state=st, name=garmentnames.label(k) or "Unidentified piece",
                                            source=source, blocked=blocked, **model_context))
-    ids = items.clothing_ids(who)
-    extra = [k for k, m in CATALOG.items() if "itemdb" in m["tg"] and items.WHO_CODE[who] in m["c"]
-             and int(k, 16) not in items.VEST_GARMENTS]
+    ids,extra = clothing_menu_ids(who)
     names = Counter(garmentnames.label(k) for k in ids + extra)
     layers = {}
     for k in ids + extra:
@@ -246,6 +245,19 @@ def snapshot(data, who):
     result["values"] = [dict(label="Owned", value=len(have.intersection(ids)), readOnly=True),
                         dict(label="Catalogue", value=len(ids), readOnly=True)]
     return result
+
+
+def clothing_menu_ids(who):
+    ids = items.clothing_ids(who)
+    extra = [k for k, m in CATALOG.items() if "itemdb" in m["tg"] and items.WHO_CODE[who] in m["c"]
+             and int(k, 16) not in items.VEST_GARMENTS]
+    return ids,extra
+
+
+def reward_sets():
+    menu_ids = {key for who in PEOPLE for part in clothing_menu_ids(who) for key in part}
+    return [reward for reward in progression_catalog.catalog().get("garmentAwardSets", [])
+            if set(reward["items"]) <= menu_ids]
 
 
 def _reorder_saved_kits(data, plan, error):

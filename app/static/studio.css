@@ -2645,6 +2645,15 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .equipment-extra-inventory dd p,.equipment-extra-inventory dd ul {margin:3px 0}
 .equipment-lure-link {font:inherit;text-align:left;background:none;border:0;padding:0;color:#83dff5;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 .equipment-lure-link:hover {text-decoration:underline}
+.wd-reward-picker {display:grid;gap:8px;min-width:0}
+.wd-reward-picker[hidden] {display:none}
+.wd-reward-picker>label {display:grid;gap:4px;min-width:0}
+.wd-reward-picker select {width:100%;min-width:0;text-overflow:ellipsis}
+.wd-reward-contents {max-height:30dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #304457;border-radius:8px;background:#0b1522;padding:8px 10px}
+.wd-reward-owner {display:block;color:#a6e5e0;font-size:13px;margin:6px 0}
+.wd-reward-contents ul {list-style:none;padding:0;margin:0}
+.wd-reward-piece {display:flex;align-items:flex-start;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid #283b4e;overflow-wrap:anywhere;font-size:12px}
+.wd-reward-piece small {text-align:right;max-width:45%;flex-shrink:0}
 .equipment-lure-link:focus-visible {outline:1px solid var(--accent);outline-offset:3px}
 .lure-inventory-status {display:flex;flex-wrap:wrap;gap:4px 8px}
 .lure-inventory-status small {color:#b4c9dc;font-size:11px}

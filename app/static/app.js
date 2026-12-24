@@ -11302,7 +11302,7 @@ function planWardrobeBulk(pages, filter, options, pending) {
     let verifiedRemaining=(page.bulkVerifiedRoom??page.bulkRoom??0)-alreadyAdding.size;
     for(const garment of page.clothes.filter(row=>filter(row,who))){
       const {id,name,group}=garment;
-      const row={name,group,who};
+      const row={id,name,group,who,owned:garment.owned};
       const item={mode:"wardrobe",section:"d3f59a5e",path:who+"/item/"+id,label:name,sectionName:who,
         expected:page.expected,value:garment.owned,bulkWardrobe:true,bulkExtra:garment.extra};
       const key=pendingKey(item);
@@ -11453,7 +11453,7 @@ function renderWardrobe(list) {
     for(const name of [...owners,"both"])add(owner,"option","",name==="both"?"Both characters":ownerLabel(name)).value=name;
     owner.value=who;
     const scope=add(add(controls,"label","","Scope "),"select");
-    for(const [key,label] of [["current","Current category, search and filter"],["all","All clothing categories"],["selected","Pick individual items"]]){
+    for(const [key,label] of [["current","Current category, search and filter"],["all","All clothing categories"],["selected","Pick individual items"],["reward-sets","Reward clothing sets"]]){
       const choice=add(scope,"option","",label);
       choice.value=key;
       if(key==="current") choice.disabled=!queryScope;
@@ -11491,6 +11491,15 @@ function renderWardrobe(list) {
     const back=button(pageTools,"Previous",()=>{pickerPage--;drawChoices();back.focus();});
     const pageCount=add(pageTools,"span","muted");
     const next=button(pageTools,"Next",()=>{pickerPage++;drawChoices();next.focus();});
+    const rewards=add(dialog,"section","wd-reward-picker");
+    add(rewards,"p","muted","Each set groups clothing granted together. Preview the actual pieces and give only the missing eligible items.");
+    const rewardSearch=add(add(rewards,"label","","Find reward clothing sets "),"input");
+    rewardSearch.type="search";
+    const rewardSelect=add(add(rewards,"label","","Reward clothing set "),"select");
+    rewardSelect.setAttribute("aria-label","Reward clothing set");
+    const rewardCount=add(rewards,"small","muted");
+    rewardCount.setAttribute("aria-live","polite");
+    const rewardContents=add(rewards,"div","wd-reward-contents");
     const count=add(dialog,"p","wd-bulk-count");
     count.setAttribute("aria-live","polite");
     const detail=add(dialog,"details","wd-bulk-details");
@@ -11511,6 +11520,7 @@ function renderWardrobe(list) {
     });
     dialog.onclose=()=>{abort.abort();dialog.remove();if(launch.isConnected)launch.focus();};
     let loading=true, revisionRequest=0, activePages=[], pickerPage=0;
+    let activeRewards=[],rewardChoice=null;
     const selectionKey=(owner,id)=>owner+"/item/"+id;
     const selectionFilter=(row,owner)=>state.wardrobeSelection.has(selectionKey(owner,row.id));
     const pickerMatches=row=>wardrobeEvidenceMatch(row,selectEvidence.value)&&
@@ -11527,7 +11537,9 @@ function renderWardrobe(list) {
       }
       drawChoices();preview();
     }
-    const plan=()=>planWardrobeBulk(activePages,scope.value==="all"?()=>true:scope.value==="current"?localFilter:selectionFilter,
+    const rewardFilter=row=>rewardChoice?.ids.has(row.id)||false;
+    const plan=()=>planWardrobeBulk(activePages,scope.value==="all"?()=>true:scope.value==="current"?localFilter:
+      scope.value==="reward-sets"?rewardFilter:selectionFilter,
       {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked},state.pending);
     function preview(){
       extra.parentElement.hidden=scope.value!=="selected";
@@ -11542,6 +11554,48 @@ function renderWardrobe(list) {
       lines.replaceChildren();
       if(detail.open) for(const row of data)
         add(lines,"li",row.reason?"muted":"",ownerLabel(row.who)+" · "+row.name+" — "+(row.reason||row.change.description));
+      if(scope.value==="reward-sets"){
+        rewardContents.replaceChildren();
+        if(!rewardChoice){add(rewardContents,"p","muted","Select a set to review its pieces.");return;}
+        for(const who of activePages.map(p=>p.who)){
+          const pieces=data.filter(row=>row.who===who);
+          if(!pieces.length)continue;
+          const owned=pieces.filter(row=>row.owned).length;
+          const heading=add(rewardContents,"strong","",`${ownerLabel(who)} · ${owned}/${pieces.length} already owned`);
+          heading.className="wd-reward-owner";
+          const list=add(rewardContents,"ul");
+          for(const row of pieces){
+            const line=add(list,"li","wd-reward-piece");
+            add(line,"span","",row.name);
+            add(line,"small",row.change?"good":"muted",row.reason||row.change.description);
+          }
+        }
+      }
+    }
+    function drawRewardChoices(){
+      const previous=rewardChoice?.key||"";
+      const query=rewardSearch.value.trim().toLowerCase();
+      const found=activeRewards.filter(set=>set.search.includes(query));
+      rewardSelect.replaceChildren(new Option("Choose a reward set", ""));
+      for(const set of found){
+        const label=`${set.pieces.length} pieces · ${set.names.slice(0,2).join(" / ")}`;
+        rewardSelect.append(new Option(label,set.key));
+      }
+      rewardSelect.value=found.some(set=>set.key===previous)?previous:"";
+      rewardChoice=found.find(set=>set.key===rewardSelect.value)||null;
+      rewardCount.textContent=found.length+" matching set"+(found.length===1?"":"s");
+      preview();
+    }
+    function loadRewardChoices(){
+      const wardrobeMaps=activePages.map(p=>new Map(p.clothes.map(row=>[row.id,row])));
+      activeRewards=(page.rewardSets||[]).flatMap(set=>{
+        const pieces=wardrobeMaps.flatMap(map=>set.items.map(id=>map.get(id)).filter(Boolean));
+        if(!pieces.length)return [];
+        const names=[...new Set(pieces.map(row=>row.name))].sort((a,b)=>a.localeCompare(b));
+        return [{key:set.awards[0],ids:new Set(set.items),pieces,names,
+          search:pieces.flatMap(row=>[row.name,...row.aliases,row.group]).join(" ").toLowerCase()}];
+      }).sort((a,b)=>a.names[0].localeCompare(b.names[0]));
+      drawRewardChoices();
     }
     function drawChoices(){
       choices.replaceChildren();
@@ -11585,6 +11639,7 @@ function renderWardrobe(list) {
       count.textContent="Reading clothing ownership…";
       lines.replaceChildren();
       manual.hidden=scope.value!=="selected";
+      rewards.hidden=scope.value!=="reward-sets";
       choices.replaceChildren();
       try{
         const data=await Promise.all((owner.value==="both"?owners:[owner.value]).map(read));
@@ -11595,6 +11650,7 @@ function renderWardrobe(list) {
         loading=false;
         pickerPage=0;
         if(!manual.hidden)drawChoices();
+        if(!rewards.hidden)loadRewardChoices();
         preview();
         const unavailable=data.filter(r=>r.problem||r.warning).map(r=>ownerLabel(r.who));
         if(unavailable.length)count.textContent+=" · Unverified wardrobe for "+unavailable.join(", ");
@@ -11605,6 +11661,8 @@ function renderWardrobe(list) {
     owner.onchange=scope.onchange=load;
     story.onchange=watches.onchange=extra.onchange=preview;
     search.oninput=selectEvidence.onchange=()=>{pickerPage=0;drawChoices();};
+    rewardSearch.oninput=drawRewardChoices;
+    rewardSelect.onchange=()=>{rewardChoice=activeRewards.find(set=>set.key===rewardSelect.value)||null;preview();};
     detail.ontoggle=preview;
     dialog.showModal();
     load();
