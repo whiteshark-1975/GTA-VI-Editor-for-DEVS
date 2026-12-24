@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Finding a property
+
+All 27 editor locations have a matching property definition in the extracted catalogue. Use the locality to find a property even when its displayed garage name differs. For example, Stockyard identifies NE 15th Street and Starlet identifies Mitchel Auto Center. Salton occurs on several properties, so use the individual property ID when staging a change.
+
+A matching definition does not show that the location is active. Read the actual property and parking records. A garage edit at a former safehouse does not restore that chapter’s story state.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 A vehicle discovery or hideout pickup alone cannot establish garage ownership. Inspect the saved garage entry.

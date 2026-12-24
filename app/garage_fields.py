@@ -29,6 +29,29 @@ KEY_LENTO_PROPERTY = "85e736e9"
 ESTATE_SECTION = 0xe576e2f2
 
 
+PROPERTY_AREAS = {
+    "ocean_beach": "Ocean Beach", "oceanbeach": "Ocean Beach", "stockyard": "Stockyard",
+    "starlet": "Starlet", "salton": "Salton", "capri": "Capri", "belville": "Belville",
+    "ambrosia": "Ambrosia", "washington_beach": "Washington Beach", "balsero": "Balsero",
+    "laperle": "Laperle", "bigpine": "Big Pine", "crosstown": "Crosstown",
+    "watson_bay": "Watson Bay", "port_gellhorn": "Port Gellhorn", "hamlet": "Hamlet", "key_lento": "Key Lento",
+}
+PROPERTY_PLACES = {
+    "property_jason_safehouse": "Jason's safehouse", "property_motel_portgellhorn": "Port Gellhorn",
+    "property_apartment_bayside": "Bayside", "property_hotel_y": "Hotel Y",
+    "property_bil_penthouse": "Billionaire penthouse",
+}
+
+
+def property_area(pid, names):
+    """Return a readable locality only when the property name hashes to this ID."""
+    name = names.get(pid, "")
+    if not name or garage.J(name) != int(pid,16):
+        return None
+    match = re.fullmatch(r"property_(.+?)_garage(?:_.*)?",name)
+    return PROPERTY_AREAS.get(match.group(1)) if match else PROPERTY_PLACES.get(name)
+
+
 def key_lento_estate(save):
     if sum(entry[0] == ESTATE_SECTION for entry in save.ents) != 1:
         return "Unknown"
@@ -123,6 +146,8 @@ def snapshot(data):
             conflicts.add(v["spotId"])
     result["dubsta"] = dict(value=garage_dubsta.VALUE, name=garage_dubsta.NAME, available=False)
     standard = {p["id"] for p in info["properties"] if p["kind"] == "garage"}
+    import progression_catalog
+    property_names = progression_catalog.catalog()["unlockNames"]
     for index, p in enumerate(info["properties"], 1):
         if not p["garages"]:
             continue
@@ -133,6 +158,7 @@ def snapshot(data):
         warning = property_warning(p, reference)
         place = dict(propertyId=pid, label=label, area=pid in AREAS, kind=p["kind"], owned=p["owned"],
                      nonVanilla=non_vanilla, reference=reference, unlockWarning=warning, spaces=[])
+        place["areaAlias"] = property_area(pid, property_names)
         if pid == KEY_LENTO_PROPERTY:
             place["estate"] = key_lento_estate(save)
         if not p["owned"] and p["kind"] in ("garage", "safehouse", "edition", "unavailable"):

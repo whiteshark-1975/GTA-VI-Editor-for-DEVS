@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Garage search recognizes property areas as well as display names. Hand-pick garages to unlock in one batch and review which locations require individual confirmation.
+
 - Find all 281 standouts across 143 model families. Jump from a base vehicle to its variants, then edit individual results or the filtered group.
 
 - Wardrobe now filters by direct award items, saved unlock rows and ownership. Search and select missing pieces together, or clear just the matching selection.

@@ -12359,8 +12359,8 @@ function planGarageMaintenance(page, cars, action, pending) {
   });
 }
 
-function planGarageUnlocks(page, pending, scope="standard") {
-  return page.locations.map(place => {
+function planGarageUnlocks(page, pending, scope="standard", selected=new Set()) {
+  return page.locations.filter(place=>scope!=="selected"||selected.has(place.propertyId)).map(place => {
     const name=place.label;
     if (place.owned) return {name, reason:"Already unlocked"};
     if (place.reference) return {name, reason:"Unverified layout · Review individually"};
@@ -13548,6 +13548,25 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         for (const [value,label] of [["standard","Standard garages"],["all","Standard and non-vanilla garages"],["non-vanilla","Non-vanilla garages only"]]){
           add(scope,"option","",label).value=value;
         }
+        add(scope,"option","","Select locations").value="selected";
+        const selected=new Set();
+        const picker=add(dialog,"section","garage-location-picker");
+        const searchLabel=add(picker,"label","","Search locations by name or area");
+        searchLabel.htmlFor="garageLocationSearch";
+        const search=add(picker,"input");
+        search.id="garageLocationSearch";
+        search.type="search";
+        const selectionTools=add(picker,"div","garage-picker-tools");
+        const selectMatching=add(selectionTools,"button","secondary","Select matching");
+        const clearMatching=add(selectionTools,"button","secondary","Clear matching");
+        selectMatching.type=clearMatching.type="button";
+        const selectedLabel=add(selectionTools,"label","garage-picker-selected");
+        const showSelected=add(selectedLabel,"input");
+        showSelected.type="checkbox";
+        add(selectedLabel,"span","","Show selected");
+        const selectionSummary=add(selectionTools,"small","muted");
+        selectionSummary.setAttribute("aria-live","polite");
+        const choices=add(picker,"div","garage-picker-choices");
         const count=add(dialog,"p","garage-maintenance-count");
         count.setAttribute("aria-live","polite");
         const review=add(dialog,"ul","garage-maintenance-preview");
@@ -13557,16 +13576,64 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         cancel.type=stage.type="button";
         cancel.onclick=()=>dialog.close();
         const refreshPlan=()=>{
-          const plan=planGarageUnlocks(page,state.pending,scope.value);
+          const plan=planGarageUnlocks(page,state.pending,scope.value,selected);
           const ready=plan.filter(row=>row.change).length;
           count.textContent=ready+" to unlock · "+(plan.length-ready)+" skipped";
           stage.disabled=!ready;
           renderBatchPreview(review,plan,row=>row.reason||row.change.description);
+          picker.hidden=scope.value!=="selected";
+          review.hidden=scope.value==="selected";
         };
-        scope.onchange=refreshPlan;
+        const eligible=()=>planGarageUnlocks(page,state.pending,"all").map((plan,i)=>({plan,place:places[i]}));
+        const matching=()=>{
+          if(showSelected.checked)return eligible().filter(({place})=>selected.has(place.propertyId));
+          const term=search.value.trim().toLowerCase();
+          return eligible().filter(({place})=>[place.label,place.areaAlias,place.kind,place.nonVanilla?"Non-vanilla": "Standard"].join(" ").toLowerCase().includes(term));
+        };
+        function summarize(){
+          selectionSummary.textContent=selected.size+" selected";
+          const visible=matching();
+          selectMatching.disabled=!visible.some(({plan,place})=>plan.change&&!selected.has(place.propertyId));
+          clearMatching.disabled=!visible.some(({place})=>selected.has(place.propertyId));
+          refreshPlan();
+        }
+        function renderChoices(){
+          choices.replaceChildren();
+          for(const {place,plan} of matching()){
+            const label=add(choices,"label","garage-picker-row");
+            const tick=add(label,"input");
+            tick.type="checkbox";
+            tick.checked=selected.has(place.propertyId);
+            tick.disabled=!plan.change;
+            tick.setAttribute("aria-label",place.label);
+            const detail=add(label,"span");
+            add(detail,"strong","",place.label);
+            const meta=[place.areaAlias&& !place.label.toLowerCase().includes(place.areaAlias.toLowerCase())?place.areaAlias:"",plan.reason||plan.change.description].filter(Boolean).join(" · ");
+            add(detail,"small","muted",meta);
+            tick.onchange=()=>{
+              if(tick.checked)selected.add(place.propertyId);
+              else selected.delete(place.propertyId);
+              if(showSelected.checked)renderChoices();
+              else summarize();
+            };
+          }
+          if(!choices.children.length)add(choices,"p","muted","No locations match this search.");
+          summarize();
+        }
+        selectMatching.onclick=()=>{
+          for(const {place,plan} of matching())if(plan.change)selected.add(place.propertyId);
+          renderChoices();
+        };
+        clearMatching.onclick=()=>{
+          for(const {place} of matching())selected.delete(place.propertyId);
+          renderChoices();
+        };
+        search.oninput=renderChoices;
+        showSelected.onchange=()=>{search.disabled=showSelected.checked;renderChoices();};
+        scope.onchange=()=>scope.value==="selected"?renderChoices():refreshPlan();
         refreshPlan();
         stage.onclick=()=>{
-          for (const {key,change} of planGarageUnlocks(page,state.pending,scope.value).filter(row=>row.change))
+          for (const {key,change} of planGarageUnlocks(page,state.pending,scope.value,selected).filter(row=>row.change))
             state.pending.set(key,change);
           dialog.close();
           renderFields();
@@ -13580,7 +13647,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     for (const p of places) {
       if (p.owned !== (state.garageTab===1)) continue;
       const here=page.cars.filter(c=>p.spaces.some(s=>s.id===c.spot));
-      if (!matches(p.label,p.kind) && !here.some(c=>carMatches(c,p.label))) continue;
+      if (!matches(p.label,p.areaAlias,p.kind) && !here.some(c=>carMatches(c,p.label))) continue;
       const box=add(body,"section","garage-location");
       const head=add(box,"div","garage-place garage-property-head");
       const identity=add(head,"div","garage-property-identity");
@@ -13588,6 +13655,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       const facts=add(identity,"div","garage-property-facts");
       const kind=({garage:"Garage",safehouse:"Safehouse",edition:"Edition",unavailable:"Special"})[p.kind];
       add(facts,"span","muted",[p.area && "Area label",kind].filter(Boolean).join(" · "));
+      if(p.areaAlias&&!p.label.toLowerCase().includes(p.areaAlias.toLowerCase()))add(facts,"span","muted",p.areaAlias);
       if (p.nonVanilla) add(facts,"span","garage-property-tag","Non-vanilla");
       add(facts,"span",p.owned?"garage-actual":"",p.owned ? (p.unlockWarning?"Parking record present":"Unlocked") : "Locked");
       if (p.reference) add(facts,"span","muted","Reference layout");

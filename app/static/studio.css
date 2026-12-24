@@ -1772,6 +1772,24 @@ dialog.studio.garage-maintenance-dialog[open] {display:flex;flex-direction:colum
 .garage-maintenance-count {font-weight:650;color:#7ce6d6;font-variant-numeric:tabular-nums}
 .garage-unlock-scope {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .garage-unlock-scope select {width:auto;max-width:100%}
+.garage-location-picker {display:grid;gap:8px;min-height:0}
+.garage-location-picker[hidden] {display:none}
+.garage-location-picker>label {font-size:13px;color:#c6d8e9}
+.garage-location-picker>input {width:100%;margin:0}
+.garage-picker-tools {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.garage-picker-tools small {margin-left:auto}
+.garage-picker-selected {display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;cursor:pointer}
+.garage-picker-selected input {width:16px;height:16px;margin:0}
+.garage-picker-choices {min-height:94px;max-height:min(38vh,330px);overflow:auto;border:1px solid #304457;border-radius:9px;background:#0b1421}
+.garage-picker-row {display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-size:13px}
+.garage-picker-row+ .garage-picker-row {border-top:1px solid #243448}
+.garage-picker-row>input {flex:none;margin:0;width:18px;height:18px}
+.garage-picker-row>span {display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.garage-picker-row small {font-size:12px;color:#a8bed2}
+.garage-picker-row:has(input:checked) {background:#123139;box-shadow:inset 3px 0 #5ee3d6}
+.garage-picker-row:has(input:disabled) {cursor:default;color:#a8bed2}
+.garage-picker-choices>p {padding:12px}
+.garage-maintenance-preview[hidden] {display:none}
 .garage-property-tag {color:#ffd59c;font-weight:650}
 .garage-property-head {justify-content:space-between}
 .garage-property-identity {display:grid;min-width:0;gap:4px;flex:1 1 270px}

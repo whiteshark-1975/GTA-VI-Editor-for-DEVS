@@ -78,6 +78,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+To unlock a subset, go to **Locked locations → Unlock all garages** and choose the option to pick locations. Search by garage name or area. Select matching locations, then narrow the search again to add more. Review the selected names before adding them to changes. Properties that need separate confirmation remain available individually.
+
 **Ocean Beach garage** and **Big Pine** both have a non-vanilla **Unlock** switch. Turn it off before Apply to cancel. Ocean Beach requires individual confirmation because in-game access remains unverified.
 
 Use **Add parking record** on a locked safehouse or special location and confirm before applying. These individual actions leave story access and building appearance unchanged. Ocean Beach may remain inaccessible in game.
