@@ -1,5 +1,7 @@
 # Equipment, items and slots
 
+[Read the metadata evidence](catalogue-membership.md) · [catalogue-overlap](catalogue-overlap.tsv)
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Preserve owner, parent, slot and row identity. Use the inventory engine on a working copy.

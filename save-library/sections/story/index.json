@@ -44,6 +44,9 @@
     "generated/named/full/tasks__SIDE_MISSIONS.json",
     "generated/named/full/tasks__STORY_TITLES.json",
     "generated/named/full/tasks__TYPES.json",
-    "sections/story/mission-layout-leads.tsv"
+    "sections/story/mission-layout-leads.tsv",
+    "sections/story/mission-evidence.md",
+    "sections/story/mission-keys.tsv",
+    "sections/story/story-links.tsv"
   ]
 }

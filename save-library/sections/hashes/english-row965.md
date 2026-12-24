@@ -1,5 +1,9 @@
 # English text resource, row 965
 
+## Cross-version check · 24 December 2026
+
+The Xbox 1.0.2.1 pass decoded 2,347 English resources with 579,495 records and 579,458 distinct label hashes. All 37 conflicting hashes keep their source context. For 0691181643bace08, the older table contains 36,928 records and the newer one 36,888. There are 36,874 identical pairs, 13 changed texts, 41 older-only hashes and one newer-only hash. Use the source version when selecting a label. The full English corpus stays local.
+
 The source file is `0x0691181643bace08-row-965.raw.bin` (3,866,640 bytes, SHA-256 `b8a1dc812e6067e6296fe2cb14aeee07505f17b08e497ce616412e387a49fc9e`). The reference hashmap lists the resource as a candidate named `global`. The identification as table 0898 remains unverified.
 
 Run the [offline decoder](../../tools/decode_english_row965.py) with Python 3.10+ and explicit paths. Use a new output file.

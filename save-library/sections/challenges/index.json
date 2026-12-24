@@ -26,6 +26,9 @@
     "generated/named/full/challenges__OTHER_SETS.json",
     "generated/named/full/challenges__REWARDS.json",
     "generated/named/full/cheatdata__CHEATS.json",
-    "generated/named/full/trophydata__REASONS.json"
+    "generated/named/full/trophydata__REASONS.json",
+    "sections/challenges/progression-evidence.md",
+    "sections/challenges/challenge-groups.tsv",
+    "sections/challenges/progression-analysis.tsv"
   ]
 }

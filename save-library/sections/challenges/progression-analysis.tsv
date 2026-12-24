@@ -1,0 +1,63 @@
+Tracker ID	Metadata name	Library label	Award ID	Unlock ID	Condition structure	Simple threshold	Stat base	Stat qualifier	Stat scope
+93c167e8	cheatunlockspplayercash	$250,000	c59558b9	7f287fc1	577aeba2	250000	d5188146	2d980212	5b5eeffe
+731194da	cheatunlockspplayerdrunk	Drunk	48f01e89	1dbf68a3	577aeba2	2500	f5f071e8	7d6ba517	5b5eeffe
+eb403ceb	cheatunlockspplayerheat	Raise Heat Level	06954d6d	008ed056	577aeba2	25	60d17e5d	b87eac8c	5b5eeffe
+6ea8045f	cheatunlockspplayerwanted	Raise Wanted Level	1e5a2efd	b4d6e48e	577aeba2	50	60d17e5d	b87eac8c	5b5eeffe
+0c7d4ae2	cheatunlockspplayerjumpsuper	Super Jump	c3c12bd7	5469bc9c	8ed3b311				
+1c461386	cheatunlockspplayerspecialinfinite	Unlimited Focus	6e6d9d62	c8ebd173	577aeba2	100	52bc41fa	6ffa9dd3	5b5eeffe
+91a70a6b	cheatunlockspplayerinvinciblefall	No Fall Damage	b48d0ace	19129ec4	8ed3b311				
+e29bc6d2	cheatunlockspplayerparachute	Parachute	32026330	469e81ec	8ed3b311				
+33ac72c7	cheatunlockspplayerbodyarmor	Body Armor	36dda654	aa4633e9	577aeba2	100	0a5c48b6	00000000	5b5eeffe
+9a79a2b4	cheatunlockspvehiclerepair	Repair Vehicle	0dbbf8be	d0a22d4c	6b3541cd				
+25f5ca4f	cheatunlockspvehicleboostinfinite	Unlimited Nitrous	15d7505a	fde0f9ee	577aeba2	50	278c5cfb	3cd8dd9f	5b5eeffe
+69ea7515	cheatunlockspplayerammoall	Max Ammo	fa2adda0	9dee5781	577aeba2	25	a740f858	00000000	5b5eeffe
+ab40ebc9	cheatunlockspplayerammoinfinite	Infinite Ammo	8d5dbac5	3adb11e6	577aeba2	25	27f23e0f	00000000	5b5eeffe
+45114a22	cheatunlockspplayerammoinfinitebottomless	No Reload	5b5f7ea7	813bb5b8	577aeba2	25	3568f5fe	00000000	5b5eeffe
+e7fb8d9d	cheatunlockspplayergrenades	All Explosive Weapons	f66e6f2d	6f326b08	577aeba2	100	bac2b791	2144350e	5b5eeffe
+b47e7a74	cheatunlockspplayerammoincendiary	Incendiary Ammo	324f673d	65f55e03	577aeba2	100	679f192c	6ffa9dd3	5b5eeffe
+3ad12871	cheatunlockspworldboombottles	Exploding Bottles	8c76dd03	92817186	577aeba2	100	bac2b791	5633f9d5	5b5eeffe
+4d256389	cheatunlockspplayerboomstick	Explosive Shotgun	8e0656b9	64957d65	577aeba2	100	077da106	6ffa9dd3	5b5eeffe
+2185857e	cheatunlockspplayerrocketlauncher	Hauners H-AT	c4d87c44	f57f51bf	6b3541cd				
+7251a43b	cheatunlockspplayerultraforce	Attack Force	043f7b58	6c8e9cd4	577aeba2	100	c6f6a787	3b8f078a	5b5eeffe
+357874b7	cheatunlockspworldextremesports	Exploding Balls	3e174c96	56bb6e7c	577aeba2	20	077da106	6ffa9dd3	5b5eeffe
+9b29a915	cheatunlockspvehicleultraforce	Vehicle Force	3b27bd8e	1e0527b4	8ed3b311				
+03ace5ed	cheatunlockspvehiclespawnambulance	Interstate Ambulance	9c908ce1	8d026b8a	577aeba2	1			
+f01756a3	cheatunlockspvehiclespawnairboat	Airboat 09	4a456eec	139e9b12	577aeba2	5	a1a4b648	afab26e8	5b5eeffe
+d40c07aa	cheatunlockspvehiclespawnbanshee	Bravado Banshee	833f7948	b92c5887	577aeba2	10	a1a4b648	f5d004cf	5b5eeffe
+69d73f42	cheatunlockspvehiclespawnbmx	Tuff BMX	77b8fb12	f0623e2a	577aeba2	5	a1a4b648	b246908b	5b5eeffe
+fb6c7959	cheatunlockspvehiclespawnmobilityscooter	Maibatsu Boomazoom	1d3afd50	2891bfcc	577aeba2	5	a1a4b648	10ee1f26	5b5eeffe
+73049a44	cheatunlockspvehiclespawncarbonrs	Nagasaki Carbon RS	feb221c0	afbb1143	577aeba2	10	a1a4b648	8d42de3f	5b5eeffe
+95e3faca	cheatunlockspvehiclespawndominatorclassic	'65 Vapid Dominator	58516d1f	17f89863	577aeba2	10	a1a4b648	b246908b	5b5eeffe
+81b4c218	cheatunlockspvehiclespawnemerus	Progen Emerus	eef7f14a	d6b40416	577aeba2	10	a1a4b648	fa3d2fd7	5b5eeffe
+cc6427bc	cheatunlockspvehiclespawnflamingotube	Inflatable Flamingo	1e669a17	298f1645	b8a04940				
+ce2b3393	cheatunlockspvehiclespawnfiretruck	MTL Pumper	86edc5dd	04d370a8	577aeba2	1			
+ccda9645	cheatunlockspvehiclespawnstanierg2	Vapid Stanier G2 Taxi	10a46d47	2429a411	577aeba2	5	a1a4b648	c7cd04f0	5b5eeffe
+a976680f	cheatunlockspvehiclespawnp996lazer	Hauners P-996 LAZER	10f3e177	9cd9ebef	6b3541cd				
+869e9aa8	cheatunlockspvehiclespawnbulldozer	HVY Bulldozer	dd7a9f18	474db6d9	577aeba2	1			
+71d02e27	cheatunlockspvehiclespawnmallard	Lapwing Mallard	78b68365	26404ec9	577aeba2	5	a1a4b648	fa3d2fd7	5b5eeffe
+5d5dc42e	cheatunlockspvehiclespawngolfcart	Brimstone Golfer	59d38313	e13de1d8	577aeba2	10	a1a4b648	c7cd04f0	5b5eeffe
+fbd6b7fe	cheatunlockspvehiclespawnrhinotank	Hauners Rhino Tank	71aa55d2	6a5de5c5	577aeba2	10	a1a4b648	afab26e8	5b5eeffe
+d67c8051	cheatunlockspvehiclespawnsanchez	Maibatsu Sanchez	a73b8cb1	a7ad0fda	577aeba2	5	a1a4b648	073d2400	5b5eeffe
+6ca2e622	cheatunlockspvehiclespawnseasparrow	Nagasaki Sea Sparrow	44add230	c6d9590b	577aeba2	5	a1a4b648	8d42de3f	5b5eeffe
+c2737d73	cheatunlockspvehiclespawnspeeder700gt	Speeder 700 GT	814bdd51	bb1b89c4	577aeba2	5	a1a4b648	f5d004cf	5b5eeffe
+e9902a97	cheatunlockspvehiclespawnthrax	Truffade Thrax	7bb7d4d0	0e0ac767	577aeba2	10	a1a4b648	10ee1f26	5b5eeffe
+9896d0e2	cheatunlockspvehiclespawnzombiebobber	Western Zombie Bobber	6c499e02	2f1e4968	577aeba2	10	a1a4b648	073d2400	5b5eeffe
+d7c77713	cheatunlockspworldtimeset	Move Time Forward	55ac7fb8	e117791c	b8a04940				
+6ae016a0	cheatunlockspworldtimestop	Pause Time of Day	c99a8773	d5998d92	b8a04940				
+676be3fa	cheatunlockspworldweather	Cycle Weather	bfe93774	9b194b6f	b8a04940				
+95f34935	cheatunlockspworldanimpostfxmod0	Golden Hour	3331a55f	d32171b5	577aeba2	14400000	fcf37417	1c857fcb	5b5eeffe
+c77c2c46	cheatunlockspworldanimpostfxmod1	Powdered Sugar	e88b9010	a43f93f2	b8a04940				
+b0f97f25	cheatunlockspworldanimpostfxmod2	Pinhole	fb43357f	b5fe376f	577aeba2	25	5ed90554	336165a1	a305bf01
+9f3bdbaa	cheatunlockspworldanimpostfxmod3	Neon Jungle	0c18d72a	7ec5c8ff	6b3541cd				
+8194a05c	cheatunlockspworldanimpostfxmod4	Yesteryear	1e9ffc38	90676c42	577aeba2	1			
+7f9c9c6c	cheatunlockspworldanimpostfxmod5	Cataclysm	a06b7fd1	5b080184	577aeba2	1			
+6683ea3b	cheatunlockspworldanimpostfxmod6	Videotape	a22d8355	6cd2a519	577aeba2	50	0921ad3c	00000000	5b5eeffe
+5428c585	cheatunlockspworldanimpostfxmod7	Dark Mirror	b30f2518	8053cbf3	577aeba2	500000	d5188146	45d2d4c4	5b5eeffe
+1bb8d4be	cheatunlockspworldanimpostfxmod8	Migraine	c5c84a8a	91e96f1e	73dc4ca3				
+38d30eda	cheatunlockspworldanimpostfxmod9	Dollhouse	2215032a	5b9e0288	577aeba2	28800000	fcf37417	00000000	99b6b6dc
+54a75aa0	cheatunlockspworldanimpostfxmod10	Bubblegum	98774419	bb75eddf	b8a04940				
+5ae6671e	cheatunlockspworldanimpostfxmod11	Fast Forward	a6b4e094	a8d04890	577aeba2	50	75e82aea	00000000	5b5eeffe
+303291b7	cheatunlockspworldanimpostfxmod12	Fisheye	860a9f40	bb7eeded	577aeba2	100	85715126	612920b7	5b5eeffe
+4664be1b	cheatunlockspworldanimpostfxmod13	Faded Glory	94513bcd	853f816f	577aeba2	50	3cc7fbb1	dbe4bf79	a305bf01
+fe29adb2	cheatunlockspworldanimpostfxmod14	Pixel Art	a1ee56ff	980126f2	577aeba2	250000	d5188146	a8f1106e	5b5eeffe
+0bfc4957	cheatunlockspworldanimpostfxmod15	Hellscape	afa7f272	f1bbda66	577aeba2	100	18a68431	80b814c4	5b5eeffe

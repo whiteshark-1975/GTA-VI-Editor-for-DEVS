@@ -1,5 +1,7 @@
 # Wardrobe, appearance and tattoos
 
+[Style group evidence](../challenges/progression-evidence.md#collectibles) includes six facial-hair definitions beyond watches and magazine styles.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Keep unlock records separate from equipped clothing.

@@ -1,5 +1,7 @@
 # Challenges, trophies and cheats
 
+[Read the metadata evidence](progression-evidence.md) · [challenge-groups](challenge-groups.tsv) · [progression-analysis](progression-analysis.tsv)
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Distinguish challenge counters from the underlying records.

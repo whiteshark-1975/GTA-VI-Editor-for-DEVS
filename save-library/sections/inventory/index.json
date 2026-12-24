@@ -64,6 +64,8 @@
     "generated/named/full/magstyleunlocks__GROUP_ITEMS.json",
     "generated/named/full/magstyleunlocks__GROUPS_NOT_WRITTEN.json",
     "generated/named/full/magstyleunlocks__TATTOOS_KNOWN.json",
-    "generated/named/full/slotnotes__SCOPES.json"
+    "generated/named/full/slotnotes__SCOPES.json",
+    "sections/inventory/catalogue-membership.md",
+    "sections/inventory/catalogue-overlap.tsv"
   ]
 }

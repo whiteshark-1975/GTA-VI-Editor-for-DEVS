@@ -1,5 +1,7 @@
 # Hash lookup and pairing methods
 
+[Mission index evidence](../story/mission-evidence.md) · [Catalogue joins](../inventory/catalogue-membership.md) · [English resource coverage](english-row965.md)
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Search both TSV parts below. Use ID and namespace together. Preserve leading zeros. Exact hash reproduction proves spelling only. Keep candidate labels separate.

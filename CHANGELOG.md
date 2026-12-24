@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+Updated the bundled reference library with mission branches, collectible groups and cheat reward paths. Editor controls and save writes are unchanged.
+
 - Ocean Beach and Big Pine show individual non-vanilla Unlock switches.
 
 - Garage offers individual parking records for safehouses and special locations, with confirmation and separate access information. Bulk unlocks leave these records alone.

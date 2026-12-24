@@ -1,5 +1,7 @@
 # Collections and Kenton
 
+[Read the metadata evidence](group-evidence.md) · [collection-groups](collection-groups.tsv) · [collection-membership](collection-membership.tsv)
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Keep pickup, sale, site and search task IDs distinct. The Book Swap pilot is a test plan.

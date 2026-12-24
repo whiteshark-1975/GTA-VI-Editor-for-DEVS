@@ -1,0 +1,144 @@
+Group ID	Member ID	Title or lookup	Member lookup	Editor pairing	Decoded group	Paired tables	Mission index ID match	999% v1.0.3 completion
+62131f35	62131f35	Prologue	int_prolo	yes			INT_PROLO	present
+62131f35	98c85f2a	Prologue	int_cred	yes			INT_CRED	present
+03da4607	03da4607	Gone Fishing	int_chase	yes			INT_CHASE	present
+cc31ef42	5cb7db5c	Gear Up	ft_amuco_first_interaction	yes	yes	yes	FT_AMUCO_FIRST_INTERACTION	present
+cc31ef42	ab5b5242	Gear Up	ft_amuco_second_interaction	yes		yes	FT_AMUCO_SECOND_INTERACTION	present
+349c946f	d244cb70	Just a Scratch	ft_kmodshp_first	yes	yes	yes	FT_KMODSHP_FIRST	present
+349c946f	e48c934a	Just a Scratch	ft_kmodshp_second	yes	yes	yes	FT_KMODSHP_SECOND	present
+2d7d2164	2d7d2164	Lab Fees	com_kbos_shop	yes			COM_KBOS_SHOP	present
+5ae70594	5ae70594	Unwanted Attention	com_kbos_colat	yes			COM_KBOS_COLAT	present
+c8513199	c8513199	Pipework	com_kbos_neighb	yes			COM_KBOS_NEIGHB	present
+21d03e4f	21d03e4f	Hey Arnold!	com_kbos_radr	yes			COM_KBOS_RADR	present
+617a1865	617a1865	Island Dreams	csc_trh_chart	yes			CSC_TRH_CHART	present
+2f494854	2f494854	Feng Shui	com_sfh_mvfn	yes			COM_SFH_MVFN	present
+97628e9f	e5a812fe	Coming Home	int_priso_trigger_early	yes	yes	yes	INT_PRISO_TRIGGER_EARLY	present
+97628e9f	7e930962	Coming Home	int_priso_trigger_late	yes	yes	yes	INT_PRISO_TRIGGER_LATE	absent
+07560abe	07560abe	Buck Me	int_bank	yes			INT_BANK	present
+063d968f	0094c57a	Donnie's Drop	recoverdroptipshackdonniealive	yes			RecoverDropTipShackDonnieAlive	present
+063d968f	eab842ac	Donnie's Drop	recoverdroptipshackdonniedeadunknown	yes			RecoverDropTipShackDonnieDeadUnknown	present
+4cb8cc47	3aa96629	Down to Earth	com_kbos_plndate_plane_n_dinner_date	yes		yes	COM_KBOS_PLNDATE_PLANE_N_DINNER_DATE	present
+69342474	69342474	Building a Life	com_sfh_fltpk	yes			COM_SFH_FLTPK	present
+fe5bfe97	fe5bfe97	Clear Skies	int_plnsh	yes			INT_PLNSH	present
+a4f1724d	a4f1724d	Day Release	bil_fun	yes			BIL_FUN	present
+30f17e42	30f17e42	Swamped	int_air	yes			INT_AIR	present
+10be4c94	10be4c94	Don Gone	com_kbos_clean	yes			COM_KBOS_CLEAN	present
+420623af	420623af	Recalibration	ho_par_keyco	yes			HO_PAR_KEYCO	present
+8b35b6cc	bbbbebf6	Tourist Trap	bil_pick_day_time_start	yes	yes	yes	BIL_PICK_DAY_TIME_START	present
+8b35b6cc	c943252b	Tourist Trap	bil_pick_night_time_start		yes	yes	BIL_PICK_NIGHT_TIME_START	absent
+1a05c1ab	1a05c1ab	Home Sweet Home	bil_house	yes			BIL_HOUSE	present
+f59bc26a	f59bc26a	Discharge Time	bil_wheel	yes			BIL_WHEEL	present
+3c9b93b4	3c9b93b4	What's in the Bag?	mtl_wake	yes			MTL_WAKE	present
+145c5b23	145c5b23	Just Moved In	ft_motel_shop	yes			FT_MOTEL_SHOP	present
+a3e62b5f	030b538d	Play Nurse	mtl_check_high_rel	yes	yes	yes	MTL_CHECK_HIGH_REL	absent
+a3e62b5f	ea21629b	Play Nurse	mtl_check_low_rel	yes	yes	yes	MTL_CHECK_LOW_REL	absent
+a3e62b5f	0f9ed9c2	Play Nurse			yes			absent
+80c53aad	80c53aad	Girls' Trip	mtl_drive	yes			MTL_DRIVE	present
+e5de4b4d	e5de4b4d	Overnight Charges	up_mlspm	yes			UP_MLSPM	present
+e5de4b4d	9d45afc5	Overnight Charges	up_mlspm_confront	yes		yes	UP_MLSPM_CONFRONT	absent
+0bda9996	cc9c15c2	Behind on Payments	ft_up_mmrent_manager_initial	yes	yes	yes	FT_UP_MMRENT_MANAGER_INITIAL	present
+0bda9996	d87e30f8	Behind on Payments	ft_up_mmrent_manager_late_no_cops	yes	yes	yes	FT_UP_MMRENT_MANAGER_LATE_NO_COPS	absent
+0bda9996	5c0b9ce8	Behind on Payments	ft_up_mmrent_manager_late_cops		yes	yes	FT_UP_MMRENT_MANAGER_LATE_COPS	absent
+0bda9996	fc42c6b7	Behind on Payments	ft_up_mmrent_janitor		yes			absent
+0bda9996	7d0390a1	Behind on Payments	ft_up_mmrent_manager_confronted			yes	FT_UP_MMRENT_MANAGER_CONFRONTED	absent
+6b92d0ba	6b92d0ba	Moses	com_mech_intr	yes			COM_MECH_INTR	present
+91e56ead	91e56ead	Slam Dunk	mtl_pain	yes			MTL_PAIN	present
+9b42c930	9b42c930	Breakfast Run	mtl_mont	yes			MTL_MONT	present
+9b42c930	22c08062	Breakfast Run	mtl_mont_autolaunch		yes			absent
+9b42c930	4cb4eb61	Breakfast Run	mtl_mont_normal		yes			absent
+2c9251ad	2c9251ad	Coffee Break	ho_par_frint	yes			HO_PAR_FRINT	present
+f7fabd00	f7fabd00	Afternoon Delight	mtl_cont	yes			MTL_CONT	present
+0a2f20f8	23bf8778	Checking Out	bil_motel_non_violent	yes		yes	BIL_MOTEL_NON_VIOLENT	present
+0a2f20f8	e0f59574	Checking Out	bil_motel_violent	yes		yes	BIL_MOTEL_VIOLENT	absent
+0a2f20f8	6f5d85d4	Checking Out	bil_motel_autolaunch		yes			absent
+0a2f20f8	24ab0c66	Checking Out			yes			absent
+03cdad54	03cdad54	Thrillbillies	mtl_mud	yes			MTL_MUD	present
+94e786df	94e786df	Twist Wrist, Smash, Grab	csc_drt_cnvy	yes			CSC_DRT_CNVY	present
+44457a80	44457a80	Welcome to Vice City	clb_meet	yes			CLB_MEET	present
+d1e3e73e	d1e3e73e	Dealer's Choice	clb_deal	yes			CLB_DEAL	present
+b68ccbec	b68ccbec	Meet the Heders	rob_veh	yes			ROB_VEH	present
+5c00d590	3ad0562c	Dubious Provenance	ant_intro_apartment	yes		yes	ANT_INTRO_APARTMENT	present
+5c00d590	d3fdd3be	Dubious Provenance	ant_intro_storage			yes	ANT_INTRO_STORAGE	absent
+f17f1279	f17f1279	Dubious Provenance	ant_srch	yes			ANT_SRCH	present
+ae78970f	ae78970f	Dubious Provenance	ant_chase	yes			ANT_CHASE	present
+ae78970f	de5b4ebf	Dubious Provenance	ant_chase_autolaunch	yes		yes	ANT_CHASE_AUTOLAUNCH	absent
+07134551	07134551	Mami Knows Best	csc_mom_flip	yes			CSC_MOM_FLIP	present
+02a29f45	02a29f45	South Leonida Real Estate	csc_mom_msevn	yes			CSC_MOM_MSEVN	present
+4f235ee9	4f235ee9	Tyrone	com_deal_intr	yes			COM_DEAL_INTR	present
+04914e8d	04914e8d	Here, Kitty Kitty	com_dlr_miss	yes			COM_DLR_MISS	present
+2be94893	2be94893	Car Service	com_rob_driveprep	yes			COM_ROB_DRIVEPREP	present
+ff79e6ec	ff79e6ec	Top Billing	clb_scuff	yes			CLB_SCUFF	present
+ce6ef82c	ce6ef82c	Boobie Time	com_cbo_cbint	yes			COM_CBO_CBINT	present
+e0b68a56	e0b68a56	First Impressions	rob_drive	yes			ROB_DRIVE	present
+5c5386eb	5c5386eb	Caught Slipping	bil_red	yes			BIL_RED	present
+8c6fadd2	d30cf4ae	Crosstown Traffic	rob_boat_l_lucia	yes	yes		ROB_BOAT_L_LUCIA	present
+8c6fadd2	8d56c37d	Crosstown Traffic	rob_boat_j_jason	yes	yes	yes	ROB_BOAT_J_JASON	absent
+8c6fadd2	a10e570f	Crosstown Traffic	rob_boat_l		yes			absent
+75c603d9	75c603d9	Credit Check	rob_bank	yes			ROB_BANK	present
+1fb50a82	1fb50a82	Sinfrontera National Bank	ban_setup	yes			BAN_SETUP	present
+5288aa0f	5288aa0f	Security Expert	ban_rescu	yes			BAN_RESCU	present
+73bfc775	73bfc775	Ride or Die	clb_steal	yes			CLB_STEAL	present
+ee41dcf6	ee41dcf6	Company Property	ban_explo	yes			BAN_EXPLO	present
+b9f57af0	b9f57af0	The Missing Link	ban_carte	yes			BAN_CARTE	present
+2b2ca2c9	2b2ca2c9	Safe Word	ban_safe	yes			BAN_SAFE	present
+b5c5cbea	b5c5cbea	Cooties	clb_video	yes			CLB_VIDEO	present
+b5c5cbea	6cfedc48	Cooties	clb_video_jason		yes			absent
+b5c5cbea	df910e37	Cooties	clb_video_lucia		yes			absent
+ef2899ea	ef2899ea	Bricked Up	clb_tower	yes			CLB_TOWER	present
+6bf5fc36	6bf5fc36	Hidden Charges	ban_pkbmb	yes			BAN_PKBMB	present
+e9816d77	e9816d77	The Cartel Heist	ban_final	yes			BAN_FINAL	present
+11609837	11609837	Spin on This	com_dlr_cook	yes			COM_DLR_COOK	present
+2625203a	2625203a	Ocean Beach	mny_hotel	yes			MNY_HOTEL	absent
+2625203a	32367abd	Ocean Beach	mny_hotel_autolaunch	yes	yes	yes	MNY_HOTEL_AUTOLAUNCH	present
+0044803f	0044803f	Another Life	sfh_taxi	yes			SFH_TAXI	present
+c90e04b5	c90e04b5	Dubious Provenance (Statue recovery)	ant_recov	yes			ANT_RECOV	present
+641c4974	641c4974	Company Cars	mny_car	yes			MNY_CAR	present
+41183694	41183694	Lawyer Up	csc_dig_data	yes			CSC_DIG_DATA	present
+f8869e20	f8869e20	Party Hard	mny_party	yes			MNY_PARTY	present
+c78679a8	c78679a8	Heavy Lifting	air_tail	yes			AIR_TAIL	present
+b8033a30	b8033a30	Photo/Shoot	clb_heli	yes			CLB_HELI	present
+5184743f	5184743f	Making Gainz	air_train	yes			AIR_TRAIN	present
+489055b6	489055b6	Blood Sweat and Gear	com_up_bbwor	yes			COM_UP_BBWOR	present
+d39f75a7	d39f75a7	Watch It	clb_promo	yes			CLB_PROMO	present
+1b5b1c56	1b5b1c56	Cash Injections	air_beach	yes			AIR_BEACH	present
+6fb30a0f	6fb30a0f	Amateur Hour	air_bus	yes			AIR_BUS	present
+6f300b0f	6f300b0f	Dirty Work	air_gang	yes			AIR_GANG	present
+c9bb6db9	c9bb6db9	Too Much Baggage	air_scope	yes			AIR_SCOPE	present
+87ea06e1	87ea06e1	Adventures in Babysitting	mny_escrt	yes			MNY_ESCRT	present
+71431e6f	71431e6f	Fresh Evidence	clb_evi	yes			CLB_EVI	present
+404ec96f	404ec96f	Power Play	air_truck	yes			AIR_TRUCK	present
+766ee092	766ee092	Child's Play	mny_kidnp	yes			MNY_KIDNP	present
+766ee092	2fad3b86	Child's Play	mny_kidnp_auto-launch		yes	yes	MNY_KIDNP_AUTO-LAUNCH	absent
+125aa80e	125aa80e	Headliners	clb_party	yes			CLB_PARTY	present
+0a980553	0a980553	Close Surveillance	air_drone	yes			AIR_DRONE	present
+3d819159	3d819159	Delivery Method	air_hack	yes			AIR_HACK	present
+e3b184f3	e3b184f3	Team Building	air_recru	yes			AIR_RECRU	present
+58fb9d4b	af46f8c6	Fully Catered	air_cater_dhs	yes		yes	AIR_CATER_DHS	present
+58fb9d4b	a28a5f4d	Fully Catered	air_cater_dhp			yes	AIR_CATER_DHP	absent
+58fb9d4b	36e707dc	Fully Catered	air_cater_dhf			yes	AIR_CATER_DHF	absent
+37108ffc	360a9f27	VCIA Takedown	air_final_data_hack_passed	yes	yes	yes	AIR_FINAL_DATA_HACK_PASSED	present
+37108ffc	6c107a05	VCIA Takedown	air_final_data_hack_failed		yes	yes	AIR_FINAL_DATA_HACK_FAILED	absent
+10a6af1b	10a6af1b	Sunset	rob_death	yes			ROB_DEATH	present
+34a82283	34a82283	Starting From Zero	bil_confr	yes			BIL_CONFR	present
+5f04e6e1	5f04e6e1	Bird in the Hand	coa_helis	yes			COA_HELIS	present
+b55619a6	b55619a6	Honest Abe	bil_law	yes			BIL_LAW	present
+74367573	74367573	Taking Liberties	bil_boss	yes			BIL_BOSS	present
+dd0de1f0	dd0de1f0	VC Baby	bil_preg	yes			BIL_PREG	present
+58ca4532	58ca4532	Doggie Bag	coa_dog	yes			COA_DOG	present
+050f6e37	050f6e37	Operation Savage Glory	coa_ship	yes			COA_SHIP	present
+7acf21d1	7acf21d1	Protective Custody	bil_preci	yes			BIL_PRECI	present
+070c0c9b	9530ab91	The End of the Road	fin_cont	yes			FIN_CONT	present
+070c0c9b	96f9a142	The End of the Road	bil_final_b	yes			BIL_FINAL_B	present
+070c0c9b	9fd04b65	The End of the Road	bil_pent_b_brian	yes	yes		BIL_PENT_B_BRIAN	present
+070c0c9b	14108683	The End of the Road	bil_pent_m_mendez		yes		BIL_PENT_M_MENDEZ	absent
+070c0c9b	16437c4f	The End of the Road	bil_pent_b		yes			absent
+070c0c9b	99d28373	The End of the Road	bil_pent_m		yes			absent
+69804b7d	69804b7d	Delivery Day	com_show_trailer	yes			COM_SHOW_TRAILER	present
+ec68edb2	7f67da0f	cti_pil_rd_sh	cti_pil_rd_shk_donnie_dead_unknown		yes			absent
+ec68edb2	7770cb25	cti_pil_rd_sh	cti_pil_rd_shk_donnie_alive		yes			absent
+42c1fe07	e7cb8e2f	csc_eco_finale			yes			absent
+42c1fe07	5f5aa1da	csc_eco_finale			yes			absent
+42c1fe07	e97d8b07	csc_eco_finale			yes			absent
+42c1fe07	bc0c6be8	csc_eco_finale			yes			absent
+2ce5451c	96f9a142	bil_final	bil_final_b		yes		BIL_FINAL_B	present
+2ce5451c	22ceb912	bil_final	bil_final_m		yes			absent

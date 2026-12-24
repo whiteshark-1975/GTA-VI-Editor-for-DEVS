@@ -1,5 +1,7 @@
 # GTA VI save knowledge
 
+[Mission branches](story/mission-evidence.md) · [Challenge rewards](challenges/progression-evidence.md) · [Collection groups](collectibles/group-evidence.md) · [Unlock catalogue](inventory/catalogue-membership.md)
+
 Select one topic. Each page links to its own data, evidence and reference logic. For AI clients use [topics.json](topics.json).
 
 - [Weapons, variants and ammo](guns/README.md)

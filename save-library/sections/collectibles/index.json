@@ -50,6 +50,9 @@
     "generated/named/full/collectibles2__WRITABLE.json",
     "generated/named/full/collectibles2__WYMAN_SHELLS.json",
     "generated/named/full/collectibles2__WYMAN_SHELLS_ALL.json",
-    "sections/collectibles/bottles-fields.tsv"
+    "sections/collectibles/bottles-fields.tsv",
+    "sections/collectibles/group-evidence.md",
+    "sections/collectibles/collection-groups.tsv",
+    "sections/collectibles/collection-membership.tsv"
   ]
 }

@@ -1,5 +1,7 @@
 # Collectible cards
 
+[Card definition and inventory cross-check](../collectibles/group-evidence.md) · All 480 pairs match. World pickup evidence stays separate.
+
 The [480-edition audit](fixed-card-audit.tsv) covers 467 linked world records and 13 count-only entries. One count-only result was confirmed in game. Twelve remain experimental. See [field tests](final-14.md) and [run comparisons](foundcount-runs.tsv).
 
 [All topics](../README.md) · [AI file list](index.json)

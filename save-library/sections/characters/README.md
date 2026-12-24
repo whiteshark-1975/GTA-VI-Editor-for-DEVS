@@ -1,5 +1,7 @@
 # Jason and Lucia
 
+[Story outcome checks](../story/mission-evidence.md) distinguish character state from replay entries.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Read each character separately. Capacity, current health and armour are different values. Check mirrored growth fields. Displayed training levels start at one. Top strength sets weight level 1. Professional uses score +4 and zero breaking points.

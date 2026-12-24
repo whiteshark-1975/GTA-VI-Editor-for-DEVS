@@ -1016,8 +1016,8 @@
     "sha256": "0937de5cf1c9c39bbd78bb976908997b8a3468fd774dcc647a337dc7b366615d"
   },
   "generated/hashes-and-pairings-1.tsv": {
-    "bytes": 95989335,
-    "sha256": "079a5460003a6021fa5db436f4db636fdc2909d5296f50225a83a2df71ddda4c"
+    "bytes": 95999049,
+    "sha256": "fa093362c6033be389b8ff86dd50e31a625baf17fb61d0d2fd421dd5cdb2fd89"
   },
   "generated/hashes-and-pairings-2.tsv": {
     "bytes": 95989538,
@@ -3476,8 +3476,8 @@
     "sha256": "2fd917afb9e3df4bbe5fb72ce4187fc10a7d3cd0ed10af7d237af7d480e82eb2"
   },
   "sections/README.md": {
-    "bytes": 1410,
-    "sha256": "54935a2c514835519c32dfda93f8d2baaf005b976faaf724f276da9896857d2f"
+    "bytes": 1628,
+    "sha256": "02b04ee56d700b952b0cad30a312606b94c52d6fd46bbfae30a988aff9254a21"
   },
   "sections/activities/README.md": {
     "bytes": 8296,
@@ -3572,8 +3572,8 @@
     "sha256": "ab324a1493f0e967c25658a3c30e7f24b4de7c3878476856b579331c9e6d940e"
   },
   "sections/cards/README.md": {
-    "bytes": 2030,
-    "sha256": "fc89b4b1430570eb366be07f42fac6b97fba4b17d958be654275884b685fb6e7"
+    "bytes": 2172,
+    "sha256": "e64737050a0b0e9aea59c9d00dd8370d29ea2c276734161653782d191f084910"
   },
   "sections/cards/card-family-definitions-without-exported-point.tsv": {
     "bytes": 1079,
@@ -3628,8 +3628,12 @@
     "sha256": "913a3b200b9b35020a1a7040c3e2bbdde636914e3378a5af5fb6b439b68750ad"
   },
   "sections/challenges/README.md": {
-    "bytes": 6112,
-    "sha256": "749e515afcf689165de0b706c8e5a57d97da30521b08164fa9cf81b86866af49"
+    "bytes": 6263,
+    "sha256": "fdd9beacfaad1db50d2c18ae7ee1555dc98acf751eda6aae7f1a95494730b388"
+  },
+  "sections/challenges/challenge-groups.tsv": {
+    "bytes": 17343,
+    "sha256": "ee933df46f59624c60c77b62d2b2d3b30eeea9d60c936b9ee18dd096cf7b2a29"
   },
   "sections/challenges/challenge_counters.py.txt": {
     "bytes": 12163,
@@ -3648,16 +3652,24 @@
     "sha256": "4bf8b2297f512de6acdaf11f48e4adaccf308b1815fceccae8f088d960d8a60c"
   },
   "sections/challenges/index.json": {
-    "bytes": 1256,
-    "sha256": "14a0ec4a4a52e24bd1b9f6026c5686e6047ee067f9bd0cb572a05d61b5ddc20d"
+    "bytes": 1376,
+    "sha256": "7c5ad4159aec6c297f21e70b3ad9dd1c664ff9dec319e8d123688e79a8a11198"
   },
   "sections/challenges/progress-counts.json": {
     "bytes": 108,
     "sha256": "cc1c3a9978b05f3dd2c1f95fa7d84d9232933ecd6eca74ce2ae0c2786f22bd33"
   },
+  "sections/challenges/progression-analysis.tsv": {
+    "bytes": 6701,
+    "sha256": "ddfdda76912f443c241d9461a9233459007f64c46a2d17e6c477481cdcd5b20e"
+  },
+  "sections/challenges/progression-evidence.md": {
+    "bytes": 5875,
+    "sha256": "6cb3d921cdcebb91eb675e90d6cb1d1262fecec5b159f28c5fb3e65545493d50"
+  },
   "sections/characters/README.md": {
-    "bytes": 6209,
-    "sha256": "58deef9f44695600022b3f23f1ea0d66d7b5fb1d2404178ba7f90a5066479271"
+    "bytes": 6312,
+    "sha256": "68c334463f84f9df13c60a7a8a711daa07138b97c3a29fc11daa64a382d16305"
   },
   "sections/characters/character-fields.tsv": {
     "bytes": 8202,
@@ -3672,8 +3684,8 @@
     "sha256": "8e1ce792c8ac4a95da88ebccf58a090323d36e2b7b9baea8427f36de5dc27450"
   },
   "sections/clothing/README.md": {
-    "bytes": 12859,
-    "sha256": "68bda1ceebb94afc9f260eb77f4bc53185eaa407131a44b3e4b3ba3974318f44"
+    "bytes": 13008,
+    "sha256": "2cb3658de70b2767bd35e84780b20d88c5b3ad3cc74dd2913c07cc4bdf396cd2"
   },
   "sections/clothing/clothing-display-names.json": {
     "bytes": 461428,
@@ -3712,12 +3724,20 @@
     "sha256": "ee2daceb85708dc794f0e06a90125cf1c4b1b06f4f203ef07d73467cc2733e1d"
   },
   "sections/collectibles/README.md": {
-    "bytes": 6399,
-    "sha256": "5f08b9ff03ef1f8269c5cad1ac4092664b39d447ea4f978240da93f33f0f59d9"
+    "bytes": 6548,
+    "sha256": "82e0a6567fb17b24b3ae57edd2a468bcdde9ce9171c4b84395d8dc8b07e31dd1"
   },
   "sections/collectibles/bottles-fields.tsv": {
     "bytes": 989,
     "sha256": "27075366b645f9b3fa9c08ca15b0c03036297565e1f6e95d96f4fd7a578e5e56"
+  },
+  "sections/collectibles/collection-groups.tsv": {
+    "bytes": 1773,
+    "sha256": "d1999a3c5416529a98ddc44673ef5b5afb8eaf654d20d3e723ff251bd90849d4"
+  },
+  "sections/collectibles/collection-membership.tsv": {
+    "bytes": 119314,
+    "sha256": "9230584344ea1e9906eb1e0928f9f2c5718d73bb1a3b64ee1102b242d675b46b"
   },
   "sections/collectibles/collection_bulk.py.txt": {
     "bytes": 6472,
@@ -3727,9 +3747,13 @@
     "bytes": 2655,
     "sha256": "7dcaf195931025ddbc8f18217ef6403b57a5303baded82ac03e81808c5016989"
   },
+  "sections/collectibles/group-evidence.md": {
+    "bytes": 503,
+    "sha256": "db06d2bd49e3e808b86d5eecad93bff741bd9ca043f4c649f32f720059a83a0a"
+  },
   "sections/collectibles/index.json": {
-    "bytes": 2707,
-    "sha256": "4fefe7d72a1f7a3d07b73872961e2bb3e30e3fc4216b9ae0bd53ccaf3ee8a15b"
+    "bytes": 2860,
+    "sha256": "1ccf65f6b699ed771b7dc3a53884fd4f3c212326fb515448126b8a4e03166bd1"
   },
   "sections/collectibles/progress-counts.json": {
     "bytes": 153,
@@ -3908,12 +3932,12 @@
     "sha256": "17e3d2033bfb7e7d4e9aa3413e1c21efbfa9aa31988d5b27281179ec94128c20"
   },
   "sections/hashes/README.md": {
-    "bytes": 4067,
-    "sha256": "f8ef94010e1fca3551a9d4f728c59ed1cfe6f83b99f841758e7ef2e849f60257"
+    "bytes": 4232,
+    "sha256": "e1af692d35bcd4d5ea3dd8cdd655ad47349865b96e7d48e87fac9504ff2de930"
   },
   "sections/hashes/english-row965.md": {
-    "bytes": 3009,
-    "sha256": "c5f163808da92a98c220d1b941e262487e3e74b524e97c05ba805ad845c11ebc"
+    "bytes": 3457,
+    "sha256": "ecd966f5f9d297114a69d31a7d2d075c8120f2d344025ae3b10137434c8d0839"
   },
   "sections/hashes/index.json": {
     "bytes": 1383,
@@ -3928,8 +3952,16 @@
     "sha256": "73fe0114633a1176d68f0a2a104227baf7a884b16285dd434558dc53611fec1d"
   },
   "sections/inventory/README.md": {
-    "bytes": 8986,
-    "sha256": "85fa6e128404522bfbfbf6c15a6321ffd9f492af598f972506c2326826e46402"
+    "bytes": 9087,
+    "sha256": "b4b0e429b29d600cc00c268a251db55c8f7514a115446482477b35ab948d6ef4"
+  },
+  "sections/inventory/catalogue-membership.md": {
+    "bytes": 1185,
+    "sha256": "839ecb4700912d803b98bbc8fea78fd102b342b68b78546b042cdffbb6f51b82"
+  },
+  "sections/inventory/catalogue-overlap.tsv": {
+    "bytes": 1008,
+    "sha256": "f122977cb08a89bf4a0f36285068ea8067cccfde3956121d97ec500b57810b2d"
   },
   "sections/inventory/equipment-fields.tsv": {
     "bytes": 3609,
@@ -3944,8 +3976,8 @@
     "sha256": "3afa8dec20bd87dcf9f5302669ef93211da13e30890d51fca945b41d09267986"
   },
   "sections/inventory/index.json": {
-    "bytes": 2897,
-    "sha256": "1d64d822ff04659a190567565d121c7641975bdf87bc9368247c7e5f6541204c"
+    "bytes": 2995,
+    "sha256": "1d96989db4674d3539ec7147ccf15c2af9f081529c669883152219f9c18b8889"
   },
   "sections/map/README.md": {
     "bytes": 2286,
@@ -4128,8 +4160,8 @@
     "sha256": "cb62451fe4ef9a8d9b927955a8e31a800aa05f73da544f192b2646c50925da4e"
   },
   "sections/story/README.md": {
-    "bytes": 8372,
-    "sha256": "d7ed2f36c753caa16bc10c9444baaa7541fbdb06d73b94d7f85a5ff43aa93bd6"
+    "bytes": 8493,
+    "sha256": "fe8f3ac551095056e2cb49193fe76b23bac3e15b913fe9c24089286986e5f535"
   },
   "sections/story/capture-guide.md": {
     "bytes": 3668,
@@ -4140,16 +4172,28 @@
     "sha256": "98c33e23a08aafc117a59ca922edc749de979a8fa1a1b922aaadcd3b7f338612"
   },
   "sections/story/index.json": {
-    "bytes": 2045,
-    "sha256": "a7b72126d1028e8ca07d7067a94b5a28a84119d2c35fd71a3acfbd97d466cb95"
+    "bytes": 2164,
+    "sha256": "f107440eb1a0a32708f5601ad1a1f9411af6e4f5c7c3c8c6150693ec4917575a"
   },
   "sections/story/mission-captures.tsv": {
     "bytes": 2216,
     "sha256": "bd1bf5165e53ed141c239878c11f3beb294ccd1dd9b79c23a5c779f3ecc59077"
   },
+  "sections/story/mission-evidence.md": {
+    "bytes": 2643,
+    "sha256": "cd9592211ff667bbb6ec303cfc2afb1207ad76a9183b3f492a81a621853f53ec"
+  },
+  "sections/story/mission-keys.tsv": {
+    "bytes": 16306,
+    "sha256": "40ea0ac79a44e315bbacb072d49f1f0f96976033835bb6aa349fe0298bfddda1"
+  },
   "sections/story/mission-layout-leads.tsv": {
     "bytes": 2603,
     "sha256": "616838a51854e0027738d39a73ab67ffc753aa64eaca9f59cb3428163525d8da"
+  },
+  "sections/story/story-links.tsv": {
+    "bytes": 10620,
+    "sha256": "e8ae0912b7c34220772f8dc987221fe7c3169a9490d3bc7e0cf96259a4c088ab"
   },
   "sections/story/story-order.json": {
     "bytes": 1219,

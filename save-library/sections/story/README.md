@@ -1,5 +1,7 @@
 # Story, missions and heists
 
+[Read the metadata evidence](mission-evidence.md) · [mission-keys](mission-keys.tsv) · [story-links](story-links.tsv)
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Check prerequisites before writing progression or rewards.
