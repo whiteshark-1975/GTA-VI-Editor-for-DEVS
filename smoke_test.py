@@ -24,6 +24,7 @@ with tempfile.TemporaryDirectory(dir=work) as tmp:
     assert len(report["awards"]) == 70 and len(report["cheats"]) == 62
     assert len(report["branches"]) == 143
     assert sum(len(g["cards"]) for g in report["collectionGroups"]) == 480
+    assert sum(len(g["records"]) for g in report["collectionGroups"]) == 605
     assert sum(g["total"] for g in report["unlockGroups"]) == 28028
     assert len(pf.EXTRA_KEYS) == 43
     assert server.export_copy(session) == sample.read_bytes()

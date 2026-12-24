@@ -186,6 +186,106 @@ def update_actions(data, changes, error):
     return built
 
 
+def collection_groups(save, definitions):
+    """Catalogue entries and the existing, verified collection edit routes."""
+    import category_views as cv
+    import collection_bulk
+    import progress_fields as pf
+    import scan_records
+    import watch_rewards
+
+    tables = coll._tables(save.text(coll.SEC))
+    scan_rows = {int(row["scanPath"][-8:], 16): row for row in scan_records.rows(save)}
+    watches = watch_rewards.status(save)
+    now = coll._save_time(save)
+    groups = {}
+    definition_counts = Counter(row[0] for row in definitions)
+    for key, lookup, category, label, group_ids, inv in definitions:
+        if category == "6f99fad6":
+            label = "Meteorite fragments"
+        info = groups.setdefault(category, dict(name=label or "Unlabelled collection", total=0,
+                                                present=0, found=0, cards=[], records=[]))
+        info["total"] += 1
+        ident = int(key, 16)
+        card = bool(inv and coll.CARD_ITEM.get(ident) == int(inv, 16))
+        if card:
+            info["cards"].append(key)
+            info["name"] = "Cards · " + coll.carddata.TEAM_NAMES[coll.CARD_TEAM[ident]]
+        positions = [(family, pos) for family in ("U", "I")
+                     for pos in tables[family]["pos"].get(ident, [])]
+        entry = coll._entry(tables, *positions[0]) if len(positions) == 1 else None
+        if entry is not None:
+            info["present"] += 1
+            info["found"] += entry[1] in (coll.DONE, coll.RETURNED)
+        if card:
+            continue
+
+        name = cv.collection_time_record_name(ident)
+        if name == "Collection record":
+            # Use explicit catalogue ordinals where they exist, otherwise
+            # provide a stable entry number without guessing a display name.
+            ordinal = re.fullmatch(r"(?:basketballhoop|exconphotooplocation)(\d+)", lookup)
+            if ordinal:
+                name = ("Basketball hoop " if lookup.startswith("basketball") else "Photo location ") + str(int(ordinal[1]))
+            else:
+                name = f"Catalogue entry {info['total']}"
+        tab = ("ahol-street-art" if ident in coll.AHOL else
+               "1010-murals" if ident in coll.MURALS_1010 else
+               "kenton-treasures" if ident in coll.KENTON_ALL else "exploration")
+        status = "Unknown"
+        reason = "No verified collection edit for this record"
+        values = []
+        if len(positions) != 1 or definition_counts[key] != 1:
+            reason = "Missing save record" if not positions else "Ambiguous record identity"
+        elif entry[1] in (coll.DONE, coll.RETURNED):
+            status = "Found" if entry[1] == coll.DONE else "Returned / sold"
+            reason = "Existing collection history kept"
+        elif entry[1] != 0 or any(entry):
+            reason = "Unsupported saved state"
+        else:
+            status = "Not found"
+            if not 0 < now <= pf._MAX_UTC:
+                reason = "Save time unavailable"
+            elif ident in scan_rows:
+                scan = scan_rows[ident]
+                reason = scan["bulkScanReason"] or ("No verified scan edit" if not scan["values"] else "")
+                values = scan["values"] if not reason else []
+            elif ident in collection_bulk.WRITABLE:
+                control = pf.record_control(tables, ident)
+                watch = collection_bulk.WATCHES.get(ident)
+                if watch and watches[watch][1] is False:
+                    reason = "Recover the watch at its gang hideout first"
+                elif control and control["value"] == 0:
+                    if watch:
+                        control["linkedLoot"] = True
+                    reason, values = "", [control]
+            elif ident in coll.MAGSTYLES.values():
+                reason = "Use Magazine Styles in Collections for linked group edits"
+        if ident in scan_rows:
+            name, tab = scan_rows[ident]["label"], "waink-locations"
+        route = None
+        if label == "basketballcollectible":
+            route = dict(area="activities", tab="sports", label="Open Sports")
+            reason = "Basketball uses dedicated discovery and scoring stats"
+        elif ident in scan_rows:
+            route = dict(area="collections", tab="waink-locations", label="Open WAiNK")
+        elif ident in coll.MAGSTYLES.values():
+            route = dict(area="collections", tab="exploration", label="Open Magazine Styles")
+        elif ident in coll.DOUBLOONS_OCIO:
+            route = dict(area="collections", tab="kenton-treasures", label="Open Kenton Treasures")
+            reason = "Use the dedicated doubloon quantity control"
+        elif ident in collection_bulk.WATCHES and watches[collection_bulk.WATCHES[ident]][1] is False and status == "Not found":
+            route = dict(area="gangs", tab=None, label="Open Gangs")
+        elif ident in coll.WYMAN.values():
+            route = dict(area="collections", tab="exploration", label="Open Exploration")
+            reason = "Wyman vehicles use restoration controls"
+        info["records"].append(dict(label=name, status=status, reason=reason, tab=tab, values=values,
+                                    route=route,
+                                    collectionTime=dict(mode=pf.COLLECTION_TIME_MODE, section=pf.COLLECTION_TIME_SECTION,
+                                                        path="/collection_time/" + key)))
+    return sorted(groups.values(), key=lambda row: (-row["total"], row["name"]))
+
+
 def read(data, stat_path=None):
     """Report metadata matches, actual save values and existing editable cheat paths."""
     meta = catalog()
@@ -275,23 +375,6 @@ def read(data, stat_path=None):
                 saved_unlocks.append(dict(name=meta["unlockNames"][key], family=group, section=section,
                                           path=path, value=states[key], award=award, price=price))
             info["bit2"] += bool(states[key] & ch.UNLOCKED)
-    groups = {}
-    tables = coll._tables(save.text(coll.SEC))
-    for key, lookup, category, label, group_ids, inv in meta["collections"]:
-        info = groups.setdefault(category, dict(name=label or "Unlabelled collection", total=0,
-                                                present=0, found=0, cards=[]))
-        info["total"] += 1
-        ident = int(key, 16)
-        if inv and coll.CARD_ITEM.get(ident) == int(inv, 16):
-            info["cards"].append(key)
-            info["name"] = "Cards · " + coll.carddata.TEAM_NAMES[coll.CARD_TEAM[ident]]
-        positions = [(family, pos) for family in ("U", "I")
-                     for pos in tables[family]["pos"].get(ident, [])]
-        if len(positions) == 1:
-            info["present"] += 1
-            flags = coll._entry(tables, *positions[0])[1]
-            info["found"] += flags in (coll.DONE, coll.RETURNED)
-
     completion_counts = None
     kinds = {}
     if sum(entry[0] == tasks.SEC_COMPLETION for entry in save.ents) == 1:
@@ -313,7 +396,7 @@ def read(data, stat_path=None):
                 for chapter, title, owner, member, lookup, evidence in meta["branches"]]
     return dict(cheats=cheats, awards=awards, savedUnlocks=saved_unlocks,
                 unlockGroups=sorted(unlock_groups.values(), key=lambda r: (-r["total"], r["name"])),
-                collectionGroups=sorted(groups.values(), key=lambda r: (-r["total"], r["name"])),
+                collectionGroups=collection_groups(save, meta["collections"]),
                 branches=branches,
                 summary=dict(definitions=len(meta["definitions"]), unlocks=len(meta["unlocks"]),
                              collections=len(meta["collections"]), branches=len(branches),

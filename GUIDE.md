@@ -377,7 +377,7 @@ Open **Challenges → Profile & action awards**, **Cheats → Review cheat requi
 
 ### Collections and unlocks
 
-**Collections** compares found records with the catalogue across 56 categories. Missing matches can indicate that the game stores progress elsewhere. Select **Review team** to repair pickups, mark found or give missing cards to either character. Review skips for existing stacks and sold cards. Under **Collections → Exploration**, the four additional groups expose 43 discoveries individually or in bulk. Clearing a discovery also clears its recorded time.
+**Collections** compares found records with the catalogue across 56 categories. Missing matches can indicate that the game stores progress elsewhere. Choose **Review records** to see individual entries. Pick one discovery or use **Select missing** to fill gaps. Already found, sold and returned entries keep their history. Choose **Add to changes**, then use the global **Apply changes** button. Select **Review team** to repair pickups, mark found or give missing cards to either character. Review skips for existing stacks and sold cards. Under **Collections → Exploration**, the four additional groups expose 43 discoveries individually or in bulk. Clearing a discovery also clears its recorded time.
 
 **Unlocks** groups 28,028 definitions by family. Choose **Inspect** to see unique matching records in this save. **Advanced states** edits a complete byte from 0 to 255. Individual bits differ by family. Use a known state for the same item and apply the edits separately. Presence, price linkage and ownership are distinct.
 

@@ -14063,7 +14063,10 @@ async function openProgression(opener,mission=""){
       musicmixlocationsthevaultradio:"Music mix · The Vault Radio",golddoubloons:"Gold doubloons",
       wymanprojectvehicles:"Wyman project vehicles",wymanmambaparts:"Wyman · Mamba parts",wymanriataparts:"Wyman · Riata parts",
       wymantransgressorparts:"Wyman · Transgressor parts",wymankitcarparts:"Wyman · Kit car parts",
-      photoopsexconsunderwaterdiscoveries:"Underwater discoveries",garment:"Clothing",uniquelooksjason:"Jason · Unique looks",
+      photoopsexconsunderwaterdiscoveries:"Underwater discoveries",photoopsexconscuriosities:"WAiNK · Curiosities",
+      photoopsexconslandmarks:"WAiNK · Landmarks",photoopsexconssculptures:"WAiNK · Sculptures",
+      photoopspuzzumpsu:"No Flusher tags",photoopspuzzbp:"Peewees billboards",photoopspuzzsap:"1010 murals",
+      garment:"Clothing",uniquelooksjason:"Jason · Unique looks",
       uniquelookslucia:"Lucia · Unique looks",librarybooks:"Library books",ambientreadables:"World reading material"};
     const title=r=>mappings[r.name]||pretty(r.name.replace(/^shipwreck00/,"Shipwreck ").replace(/^photoopspuzz/,"Photo puzzle · "));
     const branchLabels={
@@ -14100,8 +14103,8 @@ async function openProgression(opener,mission=""){
         ["Requirement","Saved","Target","New value"],[...counters.values()].map(r=>({
           cells:[r.names.join(" / "),fmt(r.counter),r.targets.map(fmt).join(" / "),""],note:r.conditions.join(" · "),state:BigInt(r.counter)<BigInt(r.threshold)?"Below target":"Target reached",
           item:{...r.counterField,label:r.names.join(" / ")+" · Gameplay counter"},proposed:String(BigInt(r.counter)>BigInt(r.threshold)?r.counter:r.threshold)}))],
-      collections:["Found includes returned items. Matched counts unique save records. Choose a card team to review missing cards and pickups.",
-        ["Collection","Found","Matched","Definitions"],report.collectionGroups.map(r=>({cells:[title(r),r.present?r.found:"—",r.present,r.total],cards:r.cards,state:r.cards.length?"Card teams":"Other collections"}))],
+      collections:["Found includes returned items. Matched counts unique save records. Review individual records or a card team.",
+        ["Collection","Found","Matched","Definitions"],report.collectionGroups.map(r=>({cells:[title(r),r.present?r.found:"—",r.present,r.total],cards:r.cards,records:r.records,state:r.cards.length?"Card teams":"Other collections"}))],
       unlocks:["Grouped by item family. A saved record can still be locked. Award and price links describe the game catalogue.",
         ["Family","Saved records","Definitions","Award links","Price links"],report.unlockGroups.map(r=>({cells:[title(r),r.present,r.total,r.awardCount,r.priceCount]}))],
       saved:["Advanced · These numbers combine several flags. Use a known state for the same item. A value of 1 does not mean unlocked for every family. Edit these separately from other changes.",
@@ -14116,6 +14119,112 @@ async function openProgression(opener,mission=""){
           state:r.completed==null?"Unknown":r.completed?"Present":"Absent"}))]
     };
     let visible=[],busy=false;
+    function openCollectionRecords(row, opener){
+      if(picks.size){help.textContent="Stage or clear your other selections before reviewing records.";return;}
+      const panel=add(document.body,"dialog","","progression pg-collection-records");
+      panel.setAttribute("aria-label","Review collection records");
+      const heading=add(panel,"header");
+      add(heading,"h2",row.cells[0]);
+      const back=add(heading,"button","Back","secondary");
+      back.onclick=()=>panel.close();
+      panel.onclose=()=>{panel.remove();opener.focus();};
+      add(panel,"p","Select missing records to mark them found. Existing pickups and returned items keep their history.","muted");
+      const filters=add(panel,"div","","pg-filters");
+      const search=add(filters,"input");
+      search.type="search";
+      search.placeholder="Filter records";
+      search.setAttribute("aria-label","Filter records");
+      const summary=add(filters,"strong");
+      summary.setAttribute("aria-live","polite");
+      const records=add(panel,"div","","pg-rows");
+      const footer=add(panel,"footer");
+      const selectMissing=add(footer,"button","Select missing","secondary");
+      const clear=add(footer,"button","Clear selection","secondary");
+      const stage=add(footer,"button","Add to changes (0)","primary");
+      const warning=add(panel,"p","","muted");
+      warning.setAttribute("role","status");
+      const chosen=new Set();
+      const entries=[...row.records].sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}));
+      for(const route of new Map(entries.filter(r=>r.route).map(r=>[r.route.label,r.route])).values()){
+        const link=add(heading,"button",route.label,"secondary");
+        heading.insertBefore(link,back);
+        link.onclick=()=>{
+          const destination=state.domains.find(d=>d.id===route.area);
+          if(!destination)return;
+          if(chosen.size){warning.textContent="Stage or clear your selected records before leaving.";return;}
+          panel.close();dialog.close();selectDomain(destination,route.tab);
+        };
+      }
+      if(!entries.some(r=>r.values.length)){
+        selectMissing.hidden=clear.hidden=stage.hidden=true;
+        panel.querySelector("p").textContent=entries.some(r=>r.route)?"Use the shortcut above for linked edits.":"No missing records can be added here. Review the saved status below.";
+      }
+      const plans=()=>entries.map(r=>{
+        const plan=r.reason?{reason:r.reason}:planCollectionBulk([{row:r,group:row.cells[0]}],"found",state.pending)[0];
+        return {...plan,row:r};
+      });
+      const filtered=all=>all.filter(({row:r,reason})=>
+        [r.label,r.status,reason||""].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
+      function render(){
+        const all=plans();
+        const visible=filtered(all);
+        const eligible=all.filter(p=>p.change);
+        const picked=eligible.filter(p=>chosen.has(p.key));
+        summary.textContent=picked.length+" selected · "+eligible.length+" available · "+visible.length+" shown";
+        selectMissing.disabled=!visible.some(p=>p.change&&!chosen.has(p.key));
+        clear.disabled=!chosen.size;
+        stage.disabled=!picked.length;
+        stage.textContent="Add to changes ("+picked.length+")";
+        records.replaceChildren();
+        const table=add(records,"table");
+        const headings=add(add(table,"thead"),"tr");
+        for(const label of ["Select","Record","Saved status","Action"])add(headings,"th",label);
+        const body=add(table,"tbody");
+        for(const p of visible){
+          const tr=add(body,"tr"),cell=add(tr,"td");
+          if(p.change){
+            const check=add(cell,"input");
+            check.type="checkbox";
+            check.checked=chosen.has(p.key);
+            check.setAttribute("aria-label",p.row.label);
+            check.onchange=()=>{
+              if(check.checked)chosen.add(p.key);else chosen.delete(p.key);
+              updateSelection();
+            };
+          }else cell.textContent="—";
+          add(tr,"td",p.row.label);
+          add(tr,"td",p.row.status,["Found","Returned / sold"].includes(p.row.status)?"pg-good":"");
+          const action=add(tr,"td",p.reason||p.change.description,p.reason?"muted":"");
+        }
+        if(!visible.length)add(records,"p","No matching records.");
+        function updateSelection(){
+          const n=eligible.filter(p=>chosen.has(p.key)).length;
+          summary.textContent=n+" selected · "+eligible.length+" available · "+visible.length+" shown";
+          selectMissing.disabled=!visible.some(p=>p.change&&!chosen.has(p.key));
+          clear.disabled=!chosen.size;
+          stage.disabled=!n;
+          stage.textContent="Add to changes ("+n+")";
+        }
+      }
+      search.oninput=render;
+      selectMissing.onclick=()=>{for(const p of filtered(plans()))if(p.change)chosen.add(p.key);render();};
+      clear.onclick=()=>{chosen.clear();render();};
+      stage.onclick=()=>{
+        if(!valid()||state.applying||state.historyBusy){warning.textContent="Save changed. Reopen this review.";return;}
+        const selected=plans().filter(p=>p.change&&chosen.has(p.key));
+        if(!selected.length||selected.length!==chosen.size){
+          warning.textContent="Selection changed. Clear the selection and review again.";
+          return;
+        }
+        for(const {row:r,key,change} of selected){
+          change.origin={area:"collections",tab:r.tab};
+          state.pending.set(key,change);
+        }
+        panel.close();dialog.close();renderFields();refreshApplyButton();
+      };
+      render();
+      panel.showModal();
+    }
     function selectedChanges(){
       const chosen=new Map(picks);
       if(linkCheck.checked)for(const cheat of report.cheats){
@@ -14233,6 +14342,10 @@ async function openProgression(opener,mission=""){
                 refresh();panel.showModal();
               }catch(e){help.textContent=e.message;}finally{review.disabled=false;}
             };
+          }
+          if(active==="collections"&&i===0&&row.records?.length){
+            const review=add(cell,"button","Review records","secondary");
+            review.onclick=()=>openCollectionRecords(row,review);
           }
           if(active==="unlocks"&&i===0&&row.cells[1]){
             const drill=add(cell,"button","Inspect","secondary");

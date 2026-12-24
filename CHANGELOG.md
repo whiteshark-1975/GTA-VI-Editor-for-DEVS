@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Review individual collection entries and select missing discoveries by category. Keep earlier discoveries, timestamps and sold records intact.
+
 - Updated the developer lookup to 622,175 IDs. Preserved alternate names and excluded two time targets from hash indexing.
 
 - Fixed the missing Super Jump checkbox in Cheats → Review cheat requirements. It uses the same unlock flag as Additional switches.
