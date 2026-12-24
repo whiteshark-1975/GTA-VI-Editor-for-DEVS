@@ -3427,7 +3427,7 @@ function completion(parent,records){
       const rows=node(table,"tbody");
       for(const member of audit.members){
         const tr=node(rows,"tr"),label=node(tr,"th",member.label);label.scope="row";
-        if(member.hint)node(label,"small",member.hint,"muted");
+        if(member.hint)node(label,"small",member.hint,"muted robbery-member-note");
         node(tr,"td",member.counter??"Unknown");
         node(tr,"td",member.flags??"Unknown",member.consistent===false?"caution":"muted");
       }
@@ -3448,7 +3448,7 @@ function completion(parent,records){
       node(section,"p",`Checklist target ${goal}. The editable cached percentage is independent of these saved records and radio flags.`);
     }
     if(disagrees)node(fields,"small","The saved percentage and count disagree on completion.","caution");
-    if(mismatch)node(fields,"small","Records and counters disagree. No correction has been applied.","caution");
+    if(mismatch)node(fields,"small",r.robberyGroups?"The saved aggregate and category sum disagree.":"Records and counters disagree. No correction has been applied.","caution");
     if(r.saleEarnings){
       const {Total,Jason,Lucia}=r.saleEarnings;
       const section=node(fields,"section","","challenge-audit");
