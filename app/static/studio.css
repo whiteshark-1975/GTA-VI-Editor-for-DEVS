@@ -2668,6 +2668,8 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .animal-study-record small {font-size:11px;line-height:1.35}
 .animal-study-record .record-control {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 #fieldList.gallery-mode .animal-stat-table.visual-records .animal-study-details {order:2;padding:6px 0;margin:0 10px;border-top:1px solid var(--border)}
+#fieldList .animal-study-record .record-control {display:flex!important;justify-content:space-between;align-items:center;width:100%;max-width:none;gap:6px}
+#fieldList .animal-study-record .record-control label {display:inline-block!important;color:#c5d7e9;font-size:12px}
 @media(max-width:600px){.pocket-table th:first-child{width:34%}.pocket-table th,.pocket-table td{padding:5px 3px}.pocket-table input{max-width:100%}.pocket-refill-open{font-size:12px}}
 .equipment-lure-link {font:inherit;text-align:left;background:none;border:0;padding:0;color:#83dff5;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 .equipment-lure-link:hover {text-decoration:underline}
