@@ -121,6 +121,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+In Lucia’s story hair controls, select one saved look or all eligible looks and choose a shade. The colour-only edit preserves each hairstyle. Reuse an existing shade, choose story dark or try one of 37 matched presets. Apply style or repair edits separately.
+
 In **Saved outfits**, choose a garment to inspect its available states. Catalogue choices belong to that exact item. Some depend on another piece, such as a hood or a shirt. Preview the outfit before applying and keep a copy for in-game checks.
 
 Choose Lucia and open **Story hair**. Compare the styles and colours on her saved looks. Choose one of 35 story styles and either preserve each colour or apply Story dark. Check the preview before replacing multiple styles. Where detected, piercing and hairstyle state repair has its own control. This edit does not buy or unlock clothing.

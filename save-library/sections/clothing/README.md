@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Independent hair colour
+
+The strand preset database has 483 distinct named keys. Require the exact key and repeated UniqueName to agree, then match the lowercase suffix of a hash-verified groomcolor_s01_hair_ kit in the known hair colour family. This yields 37 exact matches. Counting component names instead would give 47 and mix ingredient shades into the picker. Story dark remains a separate choice. Lucia can also reuse her existing unambiguous colours.
+
+Select one look or all eligible looks. Preserve each hairstyle and its state, other characters and inventory. Test persistence by recolouring one secondary look, equipping it, saving and reloading, then visiting a barber and checking both the base and secondary looks. Preset membership alone cannot establish that the barber retains a change.
+
 ## Exact garment states
 
 The character kit metadata contains explicit state arrays for 726 catalogue garments. Of those, 561 have at least one state other than base. The 1,927 distinct pairs include 56 also present in bundled outfits and 1,871 additional pairs. All 52 overlapping exact-item wear pairs agreed. The 115 states include 80 with hash-matched names. An array proves the garment defines the state. Some states depend on another piece, pose or animation.

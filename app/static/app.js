@@ -12176,9 +12176,11 @@ function renderWardrobe(list) {
     const current=data.current;
     const styleItem={mode:"story_hair",section:"9653b39d",path:"/story_hair/lucia/style",label:"Story hairstyle",recordName:"Lucia",expected:data.expected};
     const repairItem={mode:"story_hair",section:"9653b39d",path:"/story_hair/lucia/repair",label:"Repair saved look",recordName:"Lucia",expected:data.repairExpected};
-    const styleKey=pendingKey(styleItem),repairKey=pendingKey(repairItem);
+    const colourItem={mode:"story_hair",section:"9653b39d",path:"/story_hair/lucia/colour",label:"Independent hair colours",recordName:"Lucia",expected:data.expected};
+    const styleKey=pendingKey(styleItem),repairKey=pendingKey(repairItem),colourKey=pendingKey(colourItem);
     const draft=state.pending.get(styleKey);
     let repairTick=null;
+    let refreshStyle=()=>{},refreshColour=()=>{};
     add(box,"p","muted","Changes Lucia’s saved hairstyle kits. Existing clothing ownership and other characters’ looks are kept.");
     const facts=add(box,"div","story-hair-facts");
     for(const [caption,value] of [["Saved primary style",current.styleName||"Unknown"],["Saved primary colour",current.colourName||"Unknown"],
@@ -12212,9 +12214,9 @@ function renderWardrobe(list) {
         if(!pick)return;
         state.pending.set(styleKey,{item:styleItem,expected:styleItem.expected,value:{style:pick.id,colour:colour.value},
           description:indicator.textContent});
-        refreshApplyButton();drawPreview();
+        refreshApplyButton();drawPreview();refreshColour();
       });
-      const clear=button(buttons,"Discard hairstyle draft",()=>{state.pending.delete(styleKey);fill("");colour.value="keep";refreshApplyButton();drawPreview();});
+      const clear=button(buttons,"Discard hairstyle draft",()=>{state.pending.delete(styleKey);fill("");colour.value="keep";refreshApplyButton();drawPreview();refreshColour();});
       function drawPreview(){
         const pick=data.styles.find(r=>r.id===style.value);
         let changedStyles=0,changedColours=0;
@@ -12231,16 +12233,56 @@ function renderWardrobe(list) {
         }
         const pending=state.pending.get(styleKey);
         const matches=pending?.value.style===style.value&&pending?.value.colour===colour.value;
-        const blocked=state.pending.has(repairKey)&&data.repair.some(row=>row.action==="base");
-        indicator.textContent=pick?`${pick.name} · ${changedStyles} style changes · ${changedColours} colour changes across ${data.rows.length} eligible looks`+(matches?" · Pending":"")+(blocked?" · Apply look repair first":""):"Choose one of "+data.styles.length+" story hairstyles.";
+        const blocked=state.pending.has(colourKey)||state.pending.has(repairKey)&&data.repair.some(row=>row.action==="base");
+        indicator.textContent=pick?`${pick.name} · ${changedStyles} style changes · ${changedColours} colour changes across ${data.rows.length} eligible looks`+(matches?" · Pending":"")+(blocked?" · Apply the pending appearance change first":""):"Choose one of "+data.styles.length+" story hairstyles.";
         stage.disabled=!pick||(!changedStyles&&!changedColours)||matches||blocked;
         clear.disabled=!pending;
         if(repairTick)repairTick.disabled=!!pending&&data.repair.some(row=>row.action==="base");
       }
       search.oninput=()=>fill(style.value);style.onchange=colour.onchange=drawPreview;
+      refreshStyle=drawPreview;
       drawPreview();
       if(current.otherState.length||current.twoColours.length||current.skipped.length)
         add(box,"p","crew-warning",`${current.skipped.length} looks skipped · ${current.otherState.length} special-state looks · ${current.twoColours.length} ambiguous colours. Preserved where their replacement cannot be verified.`);
+    }
+    if(data.shades){
+      const section=add(box,"details","story-hair-repair story-hair-shades");
+      section.open=state.pending.has(colourKey)||state.reviewTarget?.path===colourItem.path;
+      add(section,"summary","","Independent hair recolour · "+Object.keys(data.shades).length+" shades");
+      add(section,"p","muted","Keep every hairstyle and recolour one saved look or all eligible looks. Ambiguous or special-state colours are preserved.");
+      const options=Object.entries(data.shades).sort((a,b)=>a[1].localeCompare(b[1]));
+      const eligible=data.rows.filter(row=>row.colour);
+      const targets={...(state.pending.get(colourKey)?.value||{})};
+      const controls=add(section,"div","story-hair-controls");
+      const bulk=add(controls,"select");bulk.setAttribute("aria-label","Shade for all eligible looks");
+      bulk.add(new Option("Choose a shade for all looks…",""));
+      for(const [id,name] of options)bulk.add(new Option(name+" · "+data.shadeSources[id],id));
+      const all=button(controls,"Stage shade for all looks",()=>{for(const r of eligible){if(r.colour===bulk.value)delete targets[r.record];else targets[r.record]=bulk.value;}update();});
+      const reset=button(controls,"Discard recolour draft",()=>{for(const key of Object.keys(targets))delete targets[key];update();});
+      const status=add(section,"p","story-hair-status");status.setAttribute("aria-live","polite");
+      const table=add(add(section,"div","story-hair-table-wrap"),"table","story-hair-table");
+      const head=add(add(table,"thead"),"tr");for(const name of ["Look","Saved hairstyle","Saved colour","New shade"])add(head,"th","",name).scope="col";
+      const body=add(table,"tbody"),inputs=[];
+      for(const row of data.rows){
+        const tr=add(body,"tr");add(tr,"th","",row.name).scope="row";add(tr,"td","",row.styleName);add(tr,"td","",row.colourName);
+        const cell=add(tr,"td");
+        if(!row.colour){add(cell,"span","muted","Preserved");continue;}
+        const pick=add(cell,"select");pick.setAttribute("aria-label","Shade for "+row.name);pick.add(new Option("Keep saved colour",""));
+        for(const [id,name] of options)pick.add(new Option(name+" · "+data.shadeSources[id],id));
+        inputs.push({row,pick});pick.onchange=()=>{if(!pick.value||pick.value===row.colour)delete targets[row.record];else targets[row.record]=pick.value;update();};
+      }
+      function redraw(){
+        const blocked=state.pending.has(styleKey)||state.pending.has(repairKey);
+        for(const {row,pick} of inputs){pick.value=targets[row.record]||"";pick.disabled=blocked;}
+        bulk.disabled=blocked;all.disabled=blocked||!bulk.value||!eligible.length;reset.disabled=!Object.keys(targets).length;
+        status.textContent=Object.keys(targets).length+" of "+eligible.length+" eligible look colours pending"+(blocked?" · Apply the pending appearance change first":"");
+      }
+      function update(){
+        if(Object.keys(targets).length)state.pending.set(colourKey,{item:colourItem,expected:colourItem.expected,value:{...targets},description:Object.keys(targets).length+" saved hair colours · Existing styles kept"});
+        else state.pending.delete(colourKey);
+        refreshApplyButton();redraw();refreshStyle();if(repairTick)repairTick.disabled=state.pending.has(colourKey);
+      }
+      bulk.onchange=redraw;refreshColour=redraw;redraw();
     }
     const repair=add(box,"details","story-hair-repair");
     add(repair,"summary","", "Optional look repair · "+data.repair.filter(row=>row.action==="removed").length+" stray piercing kits detected");
@@ -12253,7 +12295,7 @@ function renderWardrobe(list) {
       const changes=add(repair,"ul");for(const row of data.repair)add(changes,"li","",row.name+" · "+(row.action==="removed"?"Remove stray piercing from "+row.where:"Restore base hair state"));
       const label=add(repair,"label");const tick=add(label,"input");tick.type="checkbox";tick.checked=state.pending.has(repairKey);tick.setAttribute("aria-label","Repair stray piercing kits");label.append("Stage look repair");
       repairTick=tick;
-      tick.disabled=state.pending.has(styleKey)&&states>0;
+      tick.disabled=state.pending.has(colourKey)||state.pending.has(styleKey)&&states>0;
       tick.onchange=()=>{
         if(tick.checked)state.pending.set(repairKey,{item:repairItem,expected:repairItem.expected,value:true,description:count+" stray piercing kits · "+states+" hair states restored"});
         else state.pending.delete(repairKey);
