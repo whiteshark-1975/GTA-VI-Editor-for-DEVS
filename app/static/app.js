@@ -12348,7 +12348,7 @@ function renderWardrobe(list) {
     const owner=who==="lucia"?"Lucia":"Jason";
     add(box,"h3","",owner+"’s barber");
     if(!data||data.problem){add(box,"p","muted","Saved barber records unavailable.");return;}
-    add(box,"p","muted",`${data.records} eligible saved looks. Barber purchases replace or add the associated inventory item. Story and other character styles change appearance only. Colour samples are approximate. Review exact changes before applying.`);
+    add(box,"p","muted",`${data.records} eligible saved looks. Barber purchases replace or add the associated inventory item. Story and other character styles change appearance only. Colour samples are approximate. Appearance changes are experimental; review exact changes before applying.`);
     if(data.skipped.length) add(box,"p","muted",`${data.skipped.length} unusual saved looks will be skipped.`);
     if(data.doubled.length) add(box,"p","muted","Selecting a corresponding style, colour or beard can merge duplicate kits in a saved look.");
     if(data.rowsProblem) add(box,"p","muted","Some saved inventory rows could not be verified. Purchase options are unavailable.");
@@ -12367,7 +12367,7 @@ function renderWardrobe(list) {
       if(data.beardStuck){
         const repair=add(box,"label","barber-repair");
         const cb=add(repair,"input");cb.type="checkbox";cb.checked=!!draft("beardReset");
-        add(repair,"span","","Repair duplicate saved beard kits and inventory rows");
+        add(repair,"span","","Repair duplicate beard kits and facial/chest hair inventory rows");
         cb.onchange=()=>{stage("beardReset",cb.checked?true:undefined,"Repair duplicate beard records");draw();};
       }
     }
@@ -12397,7 +12397,7 @@ function renderWardrobe(list) {
         for(const r of shown){const opt=new Option(r.name+(r.primary?" · Saved appearance":"")+(r.owned?" · Saved item":"")+" · "+sources[r.source],r.id);opt.disabled=!!blocked(r);select.add(opt);}
         select.value=chosen;const selected=shown.find(r=>r.id===select.value);
         swatches.replaceChildren();
-        for(const r of shown.filter(r=>r.swatch).slice(0,20)){
+        for(const r of shown.filter(r=>r.swatch)){
           const sw=button(swatches,"",()=>{chosen=r.id;render();},r.id===chosen);sw.title=r.name;sw.setAttribute("aria-label","Preview "+r.name);sw.disabled=!!blocked(r);
           const [a,b]=r.swatch;sw.style.background=b?`linear-gradient(90deg,${a} 50%,${b} 50%)`:a;
         }
