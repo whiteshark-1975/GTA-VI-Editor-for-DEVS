@@ -586,6 +586,7 @@ async function readFields(request){
   state.helpGates = payload.helpGates || [];
   state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
+  state.rangeWaivers = payload.rangeWaivers || null;
   state.raceTotals = payload.raceTotals;
   state.stuntFilters = payload.stuntFilters;
   state.artStatus = payload.artStatus;
@@ -2919,6 +2920,7 @@ function renderFields() {
   if (state.selectedDomain === "activities" && state.selectedSubnav === "stunts" && state.stuntTotals)
     renderStuntTotals(list, state.stuntTotals);
   if(state.selectedDomain==="activities" && state.selectedSubnav==="shooting-ranges"){
+    renderRangeWaivers(list);
     const venue=state.menu.find(row=>row.rangeCounters?.length);
     if(venue)renderShootingCounters(list,venue.rangeCounters);
   }
@@ -5527,6 +5529,39 @@ function progressRow(row) {
     return item;
   });
   return {...row, values};
+}
+
+function renderRangeWaivers(parent){
+  const data=state.rangeWaivers;if(!data)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const box=add(parent,"section","","range-waivers");
+  add(box,"h4","Shooting range waiver documents");
+  if(data.problem){add(box,"p",data.problem,"muted");return;}
+  add(box,"p","Adds the missing waiver document to the saved inventory. Range access, medals and scores are separate.","muted");
+  const grid=add(box,"div","","range-waiver-grid");
+  const controls=[];
+  for(const row of data.rows){
+    const card=add(grid,"div","","range-waiver-card");
+    add(card,"strong",row.name);
+    add(card,"small",row.owned?"Saved · Owned":"Saved · Missing",row.owned?"good":"muted");
+    if(row.control){
+      const label=add(card,"label");const tick=inputFor(row.control);label.append(tick,"Add waiver document");
+      tick.setAttribute("aria-label","Add "+row.name);bindPendingInput(tick,row.control);controls.push({row,tick});
+      tick.addEventListener("change",sync);
+    }else if(!row.owned)add(card,"small","Inventory space unavailable","muted");
+  }
+  const bar=add(box,"div","","range-waiver-actions");
+  const all=add(bar,"button","Add all missing waivers","secondary");all.type="button";
+  const clear=add(bar,"button","Clear waiver drafts","secondary");clear.type="button";
+  const status=add(bar,"span","","muted");status.setAttribute("aria-live","polite");
+  function sync(){
+    const pending=controls.filter(({row})=>state.pending.has(pendingKey(row.control))).length;
+    all.disabled=controls.length===pending||controls.length>data.capacity;clear.disabled=!pending;
+    status.textContent=data.rows.filter(r=>r.owned).length+" / 2 saved · "+pending+" pending";
+  }
+  all.onclick=()=>{for(const {tick} of controls){tick.checked=true;tick.dispatchEvent(new Event("input"));}sync();};
+  clear.onclick=()=>{for(const {tick} of controls){tick.checked=false;tick.dispatchEvent(new Event("input"));}sync();};
+  sync();
 }
 
 function renderHelpGates(parent){
@@ -11513,16 +11548,17 @@ $("#applyChanges").addEventListener("click", async () => {
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
     const gateEdits=changes.some(c=>c.mode==="help_gate");
+    const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }

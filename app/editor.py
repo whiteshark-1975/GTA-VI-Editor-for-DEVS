@@ -78,6 +78,7 @@ import category_views  # noqa: E402
 import phone_records  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
+import range_waivers  # noqa: E402
 import race_results
 import animal_history
 import animal_stat_creation
@@ -2138,6 +2139,7 @@ class SaveEditor:
             **({"missionLoadouts": mission_loadouts.snapshot(self._save)} if domain=="weapons" and not raw else {}),
             **({"stuntTotals":stunt_totals,"stuntFilters":stunt_filters} if stunt_totals else {}),
             **({"medalTotals":medal_totals} if medal_totals else {}),
+            **({"rangeWaivers":range_waivers.snapshot(self._save)} if domain=="activities" and subnav=="shooting-ranges" and not raw else {}),
             **({"raceTotals":race_totals} if race_totals else {}),
             **({"artStatus":art_status} if art_status else {}),
             **({"droneTotals":drone_totals} if drone_totals else {}),

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Add either shooting range waiver or both missing documents without changing results.
+
 - Edit 11 story-linked Help records individually or copy selected values from the early or 999% save. Review the affected topics first.
 
 - Recolour one or all of Lucia’s eligible looks while preserving each haircut. Includes 37 matched presets, story dark and colours from your save.
