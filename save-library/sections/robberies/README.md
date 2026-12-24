@@ -1,5 +1,11 @@
 # Robberies and stores
 
+## Door catalogue
+
+The **Door groups and names** dataset joins two tables using the entire 64-bit GUID. Preserve leading zeros. There are 188 groups with 2,913 memberships covering 2,577 distinct GUIDs. Of those, 811 occur among the 3,570 named door records. Keep repeated memberships, unnamed doors and ungrouped records separate.
+
+A scan of the early SARC0003 and 999% v1.0.3 sections found no direct matches to these GUIDs as contiguous 16-digit hex or decimal integers. This leaves packed or indirect references unresolved. A controlled before and after save at one door is needed before associating any group with a stored lock state or robbery outcome.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Fast Food reached 23/23 at West Vice-Dale Marbles. Convenience Stores reached 72/72. Catalog row counts do not determine missing stores. Match numvisits by exact branch key and story000 owner. Only a unique u32 row supports Visits. Visits, robberies and location flags are separate. Missing rows do not imply zero visits.
