@@ -4816,6 +4816,9 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
     const missing=row=>row.values.some(v=>v.mode==="kit_collected"&&v.value===false);
     const count=fields.filter(missing).length;
     if(count)option("Missing kit · "+count,(_,i)=>missing(fields[i]),missing);
+    const history=row=>Object.values(row.variantAwards||{}).some(v=>v.control);
+    const missingHistory=fields.filter(history).length;
+    if(missingHistory)option("Missing award history · "+missingHistory,(_,i)=>history(fields[i]),history);
   }
   parent.append(bar);
 

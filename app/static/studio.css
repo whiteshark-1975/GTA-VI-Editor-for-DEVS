@@ -1870,6 +1870,14 @@ dialog:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) {widt
 .weapon-picker-missing {display:flex;align-items:center;gap:5px;cursor:pointer}
 .weapon-picker-missing[hidden] {display:none}
 .weapon-picker-missing input {margin:0;width:17px;height:17px;accent-color:#66e8d6}
+.variant-shop-filter {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#b8cce1;margin:7px 0}
+.variant-shop-filter select {min-width:0;width:min(100%,300px);max-width:100%}
+.variant-shop-price {display:block;color:#a6e5e0;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.variant-award-history {display:grid;gap:3px;margin-top:6px;border-top:1px solid #2e4355;padding-top:5px;font-size:11px;min-width:0;white-space:normal}
+.variant-award-history small {color:#b4c9dc;line-height:1.35;overflow-wrap:anywhere}
+.variant-award-history small.good {color:#8aeace}
+.variant-award-history label {display:flex!important;align-items:center;justify-content:flex-start!important;gap:6px;color:#c6e7ee;font-size:12px;cursor:pointer}
+.variant-award-history input {width:17px;height:17px;margin:0;flex:none;accent-color:#66e8d6}
 :is(.vehicle-bulk-count,.weapon-bulk-count,.equipment-bulk-count) {background:#102e35;color:#9cf4e6;padding:12px;border-radius:8px;line-height:1.5;font-size:14px;font-weight:600}
 :is(.vehicle-bulk-details,.weapon-bulk-details,.equipment-bulk-details) summary {cursor:pointer;color:#abdbff;font-size:14px;padding:5px 0}
 :is(.vehicle-bulk-details,.weapon-bulk-details,.equipment-bulk-details) li {list-style:none;padding:6px 0;font-size:13px;border-bottom:1px solid #243649}

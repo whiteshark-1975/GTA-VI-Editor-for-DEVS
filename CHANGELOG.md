@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Weapons now identifies 28 store variants and their prices. Record missing independent award history for owned variants by character.
+
 - Animals now groups 29 variants under 17 species. Edit saved variant examination flags individually or in bulk. Search study details for 65 species by weapon or habitat.
 
 - Equipment now edits 14 pocket supplies per character. Preview refills for nine observed types. Five additional types are manual only. Higher stacks are preserved on refill.

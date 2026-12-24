@@ -151,6 +151,8 @@ In **Standouts**, choose **Mark kits collected** to edit the separate kit flags.
 
 ## Weapons
 
+Filter variants by store and compare prices. Check each character separately. For an owned kit with an independent award, you can record missing award history without buying another copy. Existing history is preserved, including repeated grants. Linked awards follow the ownership controls.
+
 To update only variant collection, open **Variants → Bulk weapon progress → Mark kits collected**. Use current results, all variants or a hand-picked group. Select matching missing kits and check the preview before applying. This flag is shared. Giving a weapon, fitting a kit and discovering it remain separate actions.
 
 Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progress, expand a skip reason to see the affected weapons and characters. Discovery stays separate. The Pipe Wrench and Candy Suxxx Bat use labelled illustrations alongside 209 verified images.

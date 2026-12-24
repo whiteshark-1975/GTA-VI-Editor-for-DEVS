@@ -1,5 +1,13 @@
 # Weapons, variants and ammo
 
+## Variant awards and shop sources
+
+For each of 130 kit IDs there is exactly one single-player award whose distinct direct items are the kit and its correct base weapon. Repeated entries in a definition do not prescribe how many times the award was earned. Validate both item IDs before using a recipe. The 66 engine-linked recipes agree with the catalogue. The other 64 have separate history. Of those, 28 have no unlock entries in that particular award, 29 reference ammunition as well as the base and kit, five reference only the base and kit and two include edition progression. Neither an award ID nor an ammunition rule proves which mission was played.
+
+For the 28 shop-exclusive variants, the item quote under `11f28028` agrees with the award quote under `074b0bf3`. Require exactly one quote and one `currency_cash` amount per side. The item text of type 1807008700 identifies 24 stores. Prices range from $1,160 to $5,930 and total $79,010 for one of each. Use the quotes as reference amounts. They do not prove a specific player paid that price.
+
+Award IDs and counts are paired arrays within each character inventory. Never flatten repeated counts. In the reference save Lucia owns all 64 independent kits and has 39 single counts, 11 double counts and 14 without an award entry. Jason has 48 single counts, four double counts and 12 without an entry. Inventory alone cannot establish entitlement, purchase or world pickup. For a gameplay comparison, save immediately before buying one shop variant and again after buying it. Compare each owner's history, equipped kit, ammo, shop state and cash.
+
 ## Variant collection
 
 All 130 variant identities occur in both direct award item entries and unlock rules. These are configuration links. The saved **Kit collected** field is an independent shared boolean, separate from a character’s physical kit, fitted parts, award handling and compendium discovery.

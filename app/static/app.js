@@ -304,6 +304,7 @@ function renderSubnav(domain) {
 function selectSubnav(item, initialQuery, vehicleFamily="") {
   state.selectedSubnav = item.id;
   state.vehicleFamily = item.id==="standouts" ? vehicleFamily : "";
+  state.weaponShop = "";
   const savedSearch = state.selectedDomain === "wardrobe" ? state.wardrobeView?.pages?.[item.id]?.search : "";
   $("#fieldSearch").value = typeof initialQuery === "string" ? initialQuery : savedSearch || "";
   state.selectedTertiary = null;
@@ -537,7 +538,8 @@ async function readFields(request){
   const payload = await api(
     `/api/fields?section=${encodeURIComponent(state.selectedSection)}&q=${encodeURIComponent(requestQuery)}&offset=${state.offset}&limit=${state.limit}&raw=${state.selectedDomain === "advanced"}&domain=${encodeURIComponent(state.selectedDomain || "")}&choice=${encodeURIComponent(choice || "")}&subnav=${encodeURIComponent(subnav || "")}`+
     (subnav==="stunts" ? "&stuntFilter="+encodeURIComponent(state.stuntFilter||"all") : "")+
-    (subnav==="standouts" ? "&vehicleFamily="+encodeURIComponent(state.vehicleFamily||"") : "")
+    (subnav==="standouts" ? "&vehicleFamily="+encodeURIComponent(state.vehicleFamily||"") : "")+
+    (subnav==="variants" ? "&weaponShop="+encodeURIComponent(state.weaponShop||"") : "")
   );
   if (request !== fieldRequest) return;
   renderVehicleFamilies(payload.vehicleFamilies||[]);
@@ -594,6 +596,7 @@ async function readFields(request){
   state.resprays = payload.resprays;
   state.drivingStunts = payload.drivingStunts;
   state.shopCategories = payload.shopCategories;
+  state.weaponShops = payload.weaponShops||[];
   state.cheatExtras = payload.cheatExtras||[];
   state.cheatContext = payload.cheatContext;
   state.cheatDifferences = payload.cheatDifferences;
@@ -1108,8 +1111,10 @@ function editGroups(list, rows, menu) {
     if (tab === "sports" && menu?.length) add("Sports totals", null);
   }
   if (!groups.size) return rows;
+  if(state.selectedDomain==="weapons"&&tab==="variants"&&(state.weaponShop||query)&&groups.size>1)groups.set("All",rows);
   const requested=tab==="sports"?sportGroup(state.editGroup):state.editGroup;
-  const current = groups.has(requested) ? requested : groups.keys().next().value;
+  const current = groups.has(requested) ? requested : tab==="variants"&&groups.has("All")?"All":groups.keys().next().value;
+  if(state.selectedDomain==="weapons"&&tab==="variants")state.editGroup=current;
   if (groups.size > 1) {
     const nav = document.createElement("nav");
     nav.className = "edit-groups";
@@ -2747,6 +2752,7 @@ function renderFields() {
   }
   if(state.selectedDomain==="vehicles" && (vehicleBulkTabs.has(state.selectedSubnav)||state.selectedSubnav==="vinyls"))
     renderVehicleBulk(list);
+  if(state.selectedDomain==="weapons"&&state.selectedSubnav==="variants")renderWeaponShops(list);
   if(state.selectedDomain==="weapons" && weaponBulkTabs.has(state.selectedSubnav))
     renderWeaponBulk(list);
   if(state.selectedDomain==="animals" && state.selectedSubnav)renderAnimalBulk(list);
@@ -8141,8 +8147,63 @@ function renderVehicleBulk(list) {
 
 const weaponBulkTabs=new Set(["guns","melee","explosives","variants"]);
 
+function renderVariantAwardHistory(cell,row,owner){
+  const history=row.variantAwards[owner.toLowerCase()];
+  if(!history)return;
+  const panel=document.createElement("div");
+  panel.className="variant-award-history";
+  const status=document.createElement("small");
+  status.textContent=history.count==null?"Award history · Unknown":history.count?`Award history · Count ${history.count}`:"Award history · No entry";
+  if(history.count)status.className="good";
+  panel.append(status);
+  if(history.control){
+    const item={...history.control,recordName:`${row.label} · ${owner}`};
+    const label=document.createElement("label");
+    const input=inputFor(item);
+    input.setAttribute("aria-label",`${row.label} · ${owner} · Record award history`);
+    label.append(input,"Record history");
+    panel.append(label);
+    cell.append(panel);
+    bindPendingInput(input,item);
+    const owned=row.values.find(v=>v.label===owner&&v.mode==="variant_owner");
+    const sync=()=>{
+      const conflict=owned&&state.pending.has(pendingKey(owned));
+      input.disabled=Boolean(conflict&&!state.pending.has(pendingKey(item)));
+      label.title=conflict?"Apply or clear the pending ownership edit separately.":"Record the missing independent award history for this owned variant.";
+      if(conflict)status.textContent="Ownership edit pending";
+      else status.textContent=state.pending.has(pendingKey(item))?"Award history · Pending addition":"Award history · No entry";
+    };
+    input.addEventListener("change",sync);
+    cell.querySelector('input[data-mode="variant_owner"]')?.addEventListener("change",()=>queueMicrotask(sync));
+    sync();
+  }else{
+    if(!history.count&&history.reason){
+      const reason=document.createElement("small");
+      reason.className="muted";
+      reason.textContent=history.reason;
+      panel.append(reason);
+    }
+    cell.append(panel);
+  }
+}
+
+function renderWeaponShops(list){
+  if(!state.weaponShops?.length)return;
+  const label=document.createElement("label");
+  label.className="variant-shop-filter";
+  label.textContent="Variant shop";
+  const select=document.createElement("select");
+  select.id="weaponShopSelect";
+  select.setAttribute("aria-label","Variant shop");
+  select.append(new Option("All variants",""),new Option(`All shop variants · ${state.weaponShops.reduce((n,r)=>n+r.count,0)}`,"__shops__"));
+  for(const shop of state.weaponShops)select.append(new Option(`${shop.name} · ${shop.count}`,shop.name));
+  select.value=state.weaponShop||"";
+  select.onchange=()=>{state.weaponShop=select.value;state.editGroup=select.value?"All":null;state.offset=0;loadFields();};
+  label.append(select);list.append(label);
+}
+
 function weaponBulkApplies(operation,tabId) {
-  return operation==="base" ? tabId!=="variants" : !["variants","kit_collected"].includes(operation) || tabId==="variants";
+  return operation==="base" ? tabId!=="variants" : !["variants","kit_collected","variant_award_history"].includes(operation) || tabId==="variants";
 }
 
 function planWeaponBulk(rows, operation, owners, pending) {
@@ -8153,6 +8214,20 @@ function planWeaponBulk(rows, operation, owners, pending) {
     return (["discover","kit_collected"].includes(operation)?[""]:owners).map(owner=>{
       const result={name:row.label,tab,owner};
       const skip=reason=>({...result,reason:weaponReason(reason)});
+      if(operation==="variant_award_history"){
+        const history=row.variantAwards?.[owner.toLowerCase()];
+        const item=history?.control;
+        const owned=row.values.find(v=>v.label===owner&&v.mode==="variant_owner");
+        if(owned&&pending.has(pendingKey(owned)))return skip("Ownership edit pending");
+        if(!item)return skip(history?.count?`Already recorded · Count ${history.count}`:history?.reason||"Award history unavailable");
+        const key=pendingKey(item);
+        if(pending.has(key))return skip("Already has a pending change");
+        if(targets.has(key))return skip("Same saved record is already included");
+        targets.add(key);
+        const description="Record missing independent award history";
+        return {...result,key,description,change:{item:{...item,recordName:`${row.label} · ${owner}`},value:true,
+          expected:item.expected,description,origin:{area:"weapons",tab:tabId}}};
+      }
       if(operation==="kit_collected"){
         const item=row.values.find(v=>v.mode==="kit_collected"&&!v.readOnly);
         if(!item?.path||typeof item.value!=="boolean")return skip("No verified kit flag in this save");
@@ -8204,6 +8279,7 @@ function renderWeaponBulk(list) {
     if(!current) return;
     const group=state.editGroup;
     const query=state.query||"";
+    const shop=state.weaponShop||"";
     const matches=[...list.querySelectorAll(".checklist-tools")].find(el=>el.weaponMatches)?.weaponMatches||(()=>true);
     const abort=new AbortController();
     const reads=new Map();
@@ -8221,7 +8297,8 @@ function renderWeaponBulk(list) {
       return el;
     }
     const operation=select("Action",[["base","Give base weapons"],["variants","Give variants"],
-      ["give","Give weapons and variants"],["discover","Discover weapons"],["kit_collected","Mark kits collected"]],current.id==="variants"?"variants":"base");
+      ["give","Give weapons and variants"],["discover","Discover weapons"],["kit_collected","Mark kits collected"],
+      ["variant_award_history","Record missing award history"]],current.id==="variants"?"variants":"base");
     const owner=select("Character",[["Lucia","Lucia"],["Jason","Jason"],["both","Both characters"]],"both");
     const scope=select("Scope",[["current","Current category and filter"],["all","All Weapons tabs"],
       ["selected","Pick weapons"]],"current");
@@ -8236,7 +8313,7 @@ function renderWeaponBulk(list) {
     const missing=add(missingLabel,"input");
     missing.type="checkbox";
     missing.checked=true;
-    add(missingLabel,"span","Missing kits only");
+    const missingText=add(missingLabel,"span","Missing kits only");
     const selectedLabel=add(pickerTools,"label","","weapon-picker-missing");
     const showSelected=add(selectedLabel,"input");
     showSelected.type="checkbox";
@@ -8262,10 +8339,13 @@ function renderWeaponBulk(list) {
     }
     function draw(){
       const kits=operation.value==="kit_collected";
+      const history=operation.value==="variant_award_history";
       owner.parentElement.hidden=operation.value==="discover"||kits;
-      missingLabel.hidden=!kits;
-      scope.options[1].textContent=kits?"All variants":"All Weapons tabs";
+      missingLabel.hidden=!kits&&!history;
+      missingText.textContent=history?"Missing eligible history only":"Missing kits only";
+      scope.options[1].textContent=kits||history?"All variants":"All Weapons tabs";
       help.textContent=kits?"Marking kits collected changes only the saved kit flags. Weapon discovery, ownership and setups are unchanged.":
+        history?"Record independent award history only for an already-owned, verified base and variant pair. Existing award counts are kept.":
         "Giving weapons and adding discoveries are separate. Existing weapon setups are kept.";
       if(loading) return;
       const rows=plan();
@@ -8281,11 +8361,14 @@ function renderWeaponBulk(list) {
     }
     const candidates=()=>rows.filter(row=>weaponBulkApplies(operation.value,row.tabId));
     const kitFlag=row=>row.values.find(v=>v.mode==="kit_collected"&&!v.readOnly);
+    const eligibleHistory=row=>(owner.value==="both"?["lucia","jason"]:[owner.value.toLowerCase()])
+      .some(who=>row.variantAwards?.[who]?.control);
     function matching(){
       if(showSelected.checked)return candidates().filter(row=>state.weaponSelection.has(identity(row)));
       const term=search.value.trim().toLowerCase();
-      return candidates().filter(({row,tab})=>[row.label,row.description,tab].join(" ").toLowerCase().includes(term)&&
-        (operation.value!=="kit_collected"||!missing.checked||kitFlag(row)?.value===false));
+      return candidates().filter(({row,tab})=>[row.label,row.description,row.variantShop,row.variantPrice,tab].join(" ").toLowerCase().includes(term)&&
+        (operation.value!=="kit_collected"||!missing.checked||kitFlag(row)?.value===false)&&
+        (operation.value!=="variant_award_history"||!missing.checked||eligibleHistory(row)));
     }
     function pickerStatus(){
       const found=matching();
@@ -8303,7 +8386,8 @@ function renderWeaponBulk(list) {
         const id=identity(row);
         tick.checked=state.weaponSelection.has(id);
         const flag=kitFlag(row.row);
-        const status=operation.value==="kit_collected" ? (flag?.value===true?" · Collected":flag?.value===false?" · Missing kit":" · Unknown kit") : "";
+        const status=operation.value==="kit_collected" ? (flag?.value===true?" · Collected":flag?.value===false?" · Missing kit":" · Unknown kit") :
+          operation.value==="variant_award_history"?(eligibleHistory(row.row)?" · Missing eligible history":" · No eligible history"):"";
         add(choice,"span",row.row.label+" · "+row.tab+status);
         tick.onchange=()=>{
           if(tick.checked) state.weaponSelection.add(id);
@@ -8324,7 +8408,7 @@ function renderWeaponBulk(list) {
           let total=0;
           do {
             const args=new URLSearchParams({section:tab.section,domain:"weapons",subnav:tab.id,
-              q:filtered?query:"",offset:rows.length,limit:500});
+              q:filtered?query:"",weaponShop:filtered?shop:"",offset:rows.length,limit:500});
             const payload=await api("/api/fields?"+args,{signal:abort.signal});
             if(!Array.isArray(payload.fields) || payload.fields.some(row=>!Array.isArray(row.values)) ||
                 (!payload.fields.length && rows.length<payload.total)) throw Error("The weapon catalog could not be loaded.");
@@ -8362,7 +8446,7 @@ function renderWeaponBulk(list) {
       if(!manual.hidden) drawChoices();
       draw();
     };
-    owner.onchange=draw;
+    owner.onchange=()=>{if(!manual.hidden)drawChoices();draw();};
     search.oninput=drawChoices;
     missing.onchange=drawChoices;
     showSelected.onchange=()=>{search.disabled=missing.disabled=showSelected.checked;drawChoices();};
@@ -8733,6 +8817,12 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     const controls = [];
     const caption = document.createElement("div");
     caption.innerHTML = `<strong>${escapeHtml(field.label)}</strong><span>${escapeHtml(description || "")}</span>`;
+    if(field.variantShop){
+      const shop=document.createElement("small");
+      shop.className="variant-shop-price";
+      shop.textContent=field.variantShop+" · $"+Number(field.variantPrice).toLocaleString("en-US");
+      caption.append(shop);
+    }
     if(state.selectedDomain==="vehicles" && field.baseFamily){
       const family=document.createElement("small");
       family.className="vehicle-family-label";
@@ -9135,6 +9225,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
           cell.append(related.control);
         }
       }
+      if(field.variantAwards&&["Lucia","Jason"].includes(column))renderVariantAwardHistory(cell,field,column);
       row.append(cell);
     }
     const jump = controls.find(c => c.item.mode === "stunt_jump");

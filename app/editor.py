@@ -999,7 +999,9 @@ class SaveEditor:
             except (featurelib.FeatureError,gun_setups.gg.money.SaveError,ValueError,TypeError,KeyError,IndexError):
                 cache["setups"]=None
         if category == "variants" and "ownership" not in cache:
+            import variant_award_history
             cache["ownership"] = variant_fields.fields(self.working_path.read_bytes())
+            cache["variantHistory"] = variant_award_history.snapshot(self.working_path.read_bytes(),cache["ownership"])
         stats = category_views.StatFields(self)
         stat = stats.get
         repeated = category_views.duplicate_stat_keys(stats.stats)
@@ -1066,6 +1068,14 @@ class SaveEditor:
                                                          count if known else None)
                 record["values"].append(cell)
             if tab == "variants":
+                import variant_award_history
+                award=variant_award_history.catalog().get(f"{q:08x}")
+                if award:
+                    record["variantAwards"]=cache["variantHistory"].get(f"{q:08x}",{})
+                    if award["shop"]:
+                        record["variantShop"]=award["shop"]
+                        record["variantPrice"]=award["price"]
+                        record["searchAliases"]=f"{award['shop']} {award['price']} ${award['price']:,}"
                 state = cache["states"].get(q)
                 if state and state[2] in (14, 15) and q in weaponunlocks.VARIANT_KITS:
                     record["values"].append(dict(label="Marked new", mode="variant_new", type="boolean",
@@ -1795,6 +1805,7 @@ class SaveEditor:
         choice: str = "",
         stunt_filter: str = "",
         vehicle_family: str = "",
+        weapon_shop: str = "",
     ) -> dict[str, Any]:
         index = self._section_index(hash_value)
         definition = next((d for d in DOMAINS if d["id"] == domain), None)
@@ -2051,6 +2062,14 @@ class SaveEditor:
             vehicle_families = sorted(family_counts.values(), key=lambda family: family["name"].casefold())
             if vehicle_family:
                 rows = [r for r in rows if r.get("baseFamily", {}).get("key") == vehicle_family]
+        weapon_shops = None
+        if not raw and (domain,subnav)==("weapons","variants"):
+            shops=Counter(r["variantShop"] for r in rows if r.get("variantShop"))
+            weapon_shops=sorted((dict(name=shop,count=count) for shop,count in shops.items()),key=lambda r:r["name"].casefold())
+            if weapon_shop=="__shops__":
+                rows=[r for r in rows if r.get("variantShop")]
+            elif weapon_shop:
+                rows=[r for r in rows if r.get("variantShop")==weapon_shop]
         needle = query.strip().lower()
         if domain=="activities" and subnav=="stunts" and len(needle)>1 and needle[0]==needle[-1]=='"':
             rows = [r for r in rows if r["label"].lower()==needle[1:-1]]
@@ -2109,6 +2128,7 @@ class SaveEditor:
             "summary": summary,
             "menuCount": menu_count,
             **({"vehicleFamilies": vehicle_families} if vehicle_families is not None else {}),
+            **({"weaponShops": weapon_shops} if weapon_shops is not None else {}),
             **({"stuntTotals":stunt_totals,"stuntFilters":stunt_filters} if stunt_totals else {}),
             **({"medalTotals":medal_totals} if medal_totals else {}),
             **({"raceTotals":race_totals} if race_totals else {}),
