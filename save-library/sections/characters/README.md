@@ -1,5 +1,20 @@
 # Jason and Lucia
 
+## Body armour colours
+
+Four direct awards each pair a Lucia and a Jason vest. Award order differs between colours. Match the character stem and the wardrobe slot, never the numerical position within the award.
+
+| Colour | Award | Lucia | Jason | Base price |
+| --- | --- | --- | --- | ---: |
+| Black | d00a03dd | aa9decef | 63eebfa8 | $250 |
+| Earthy Green | fd4b5e5f | 39fc8baa | e11d3a03 | $250 |
+| Brown | b098c4fb | 4f08b5c2 | cf6b169f | $250 |
+| Brown Camo | de4aa05e | 5c535057 | 3cb0712c | $275 |
+
+The missing Earthy Green item for Lucia matches the other military colours in the catalogue, torso slot and character-specific award. Her item ID also matches the named kit. Adding a first vest and wearing it on the early save yields one active kit, an equipped wardrobe row and 150 torso points. Storing a first vest gives the same capacity without adding a worn kit. The two motocross guards share a slot but are outside these four award pairs.
+
+The reference save carries two Lucia torso rows and one Jason torso row plus three locker rows. Preserve row identity, stored spares and existing damage. To test game behaviour, change a single colour, save and reload, then check the locker, current outfit, armour points and an unchanged saved outfit.
+
 ## Lucia's story hair
 
 Read appearance section `9653b39d` across Lucia's look records. Style slot `68146fbf` and colour slot `c428c925` are separate. The 35 story options do not match the ordinary labelled shop item IDs in the current export. Do not equate ownership with a fitted appearance. Only four choices carry the engine's prior test marker. To check a new style, change one look on a copy, reload a manual save, inspect both gameplay and a cutscene, then save again.

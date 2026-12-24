@@ -11687,20 +11687,21 @@ $("#applyChanges").addEventListener("click", async () => {
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
+    const vestEdits=changes.some(c=>c.mode==="vest_colour");
     const salonEdits=changes.some(c=>c.mode==="salon_edit");
     const radioEdits=changes.some(c=>c.mode==="radio_unlock");
     const barberEdits=changes.some(c=>c.mode==="barber_edit");
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
@@ -15787,6 +15788,48 @@ function renderCharacter(list) {
     action(actions,p,"vest",2,"Remove vest",vest.canRemove);
     add(cell,"small","crew-warning","Wearing a vest is experimental.");
   });
+  row(profiles,"Vest colours","Give a first vest, or recolour an exact saved vest. Worn looks follow the associated wardrobe row.",(cell,p)=>{
+    const data=get(p,"vest")?.item.vestColours;
+    if(!data||data.problem)return add(cell,"small","crew-warning",data?.problem||"Vest colour records unavailable.");
+    const who=p.toLowerCase(),panel=add(cell,"div","vest-colours");
+    const swatches={"Black":"#26292c","Earthy Green":"#616743","Brown":"#795739","Brown Camo":"repeating-linear-gradient(45deg,#795739 0 7px,#393324 7px 12px,#ad9770 12px 19px)"};
+    const field=(path,label)=>({mode:"vest_colour",section:"9653b39d",path:`/vest_colour/${who}/${path}`,expected:data.expected,recordName:p,label});
+    function stage(item,val,description){
+      const key=pendingKey(item);
+      if(val===undefined)state.pending.delete(key);else state.pending.set(key,{item,value:val,expected:item.expected,description,origin:{area:"character",tab:state.selectedSubnav,page:"Profile & gear"}});
+      refreshApplyButton();
+    }
+    function picker(parent,item,options,first=false,current=null){
+      const draft=()=>state.pending.get(pendingKey(item))?.value;
+      const select=add(parent,"select");select.setAttribute("aria-label",p+" · "+item.label);select.dataset.mode=item.mode;select.dataset.path=item.path;
+      select.add(new Option(first?"Choose a vest colour":"Keep saved colour",""));
+      for(const opt of options)select.add(new Option(opt.name,opt.id));
+      const sample=add(parent,"span","vest-swatch");sample.setAttribute("aria-hidden","true");sample.title="Approximate colour swatch";
+      let wear;
+      if(first){const wrap=add(parent,"label","vest-wear");wear=add(wrap,"input");wear.type="checkbox";wear.setAttribute("aria-label",p+" · Wear first vest");wrap.append("Wear now (experimental)");}
+      const buttons=add(parent,"div","crew-line");
+      const give=button(buttons,first?"Stage first vest":"Stage colour",()=>{
+        const opt=options.find(o=>o.id===select.value);if(!opt)return;
+        stage(item,first?{colour:opt.id,wear:wear.checked}:opt.id,`${item.label} · ${opt.name}${first?` · ${wear.checked?"Wear":"Store"} with 150 armour`:""}`);sync();
+      },p+" · "+(first?"Stage first vest":`Stage ${item.label}`));
+      const clear=button(buttons,"Discard",()=>{stage(item,undefined);select.value="";if(wear)wear.checked=false;sync();},p+" · Discard "+item.label);
+      const status=add(parent,"small","muted");status.setAttribute("aria-live","polite");
+      const existing=draft();select.value=first?existing?.colour||"":existing||"";if(wear)wear.checked=!!existing?.wear;
+      function sync(){const opt=options.find(o=>o.id===select.value);const name=opt?.name||current;sample.hidden=!name;sample.style.background=swatches[name]||"transparent";give.disabled=!opt;clear.disabled=draft()===undefined;const saved=draft();status.textContent=saved?"Pending · "+(options.find(o=>o.id===(first?saved.colour:saved))?.name||""):"";}
+      select.onchange=sync;sync();
+    }
+    if(data.first){
+      const first=add(panel,"div","vest-colour-card");add(first,"strong","","First body armour · 150");
+      picker(first,field("first","First vest colour"),data.options,true);
+    }else if(!data.rows.length)add(panel,"small","muted","No verified first vest or stored vest record.");
+    for(const row of data.rows){
+      const card=add(panel,"div","vest-colour-card");
+      add(card,"strong","",row.location+" · "+row.name);
+      add(card,"small","muted",`${row.equipped?"Worn":"Stored"} · ${row.looks} linked looks`);
+      if(row.options.length)picker(card,field("recolour/"+row.index,row.location+" colour"),row.options,false,row.name);
+      else add(card,"small","crew-warning","No verified replacement for this row.");
+    }
+  });
   row(profiles,"Stored vest armour","Saved amount for each vest.",(cell,p)=>{
     if(!get(p,"vestArmour")){
       const saved=state.fields.find(r=>r.label==="Stored vest armour")?.values.find(v=>v.label===p);
@@ -15799,7 +15842,7 @@ function renderCharacter(list) {
   if (!query) {
     const target=state.reviewTarget;
     markPendingTabs();
-    const match=target?.mode==="character" && target.request===fieldRequest && target.session===state.session
+    const match=["character","vest_colour"].includes(target?.mode) && target.request===fieldRequest && target.session===state.session
       ? sections.find(s=>Array.from(s.body.querySelectorAll("[data-path],[data-review-path]"))
         .some(el=>el.dataset.path===target.path || el.dataset.reviewPath===target.path))
       : null;

@@ -476,11 +476,14 @@ def rows(data, *, include_wallet=True):
         for who in PEOPLE:
             skills = people[who]["skills"]
             cell(who, f"skill{i}", skills[i-1] if skills else None, 0, player.SKILL_MAX)
-    row("Vest", "Armour", "Wearing or removing a vest changes the saved outfit")
+    import vest_fields
+    colours=vest_fields.snapshot(data)
+    row("Vest", "Armour", "Body armour colours, wearing or removing a vest changes the saved outfit")
     for who in PEOPLE:
-        vest = people[who]["vest"]
+        vest = dict(people[who]["vest"],canWear=colours[who].get("canWear",False))
         cell(who, "vest", 0, 0, 3, vest)
         result[-1]["values"][-1]["vest"] = vest
+        result[-1]["values"][-1]["vestColours"]=colours[who]
     amounts = _vest_amount_records(data,profile)
     row("Stored vest armour", "Armour", "Saved amount for each vest. Changing it leaves the outfit and vest capacity unchanged.")
     for who in PEOPLE:

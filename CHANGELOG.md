@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Choose body armour for either character, wear a first vest or recolour an existing vest and its matching look entries. Spare locker vests stay independent.
+
 - Plan wardrobe grants within a budget using 4,625 listed garment prices. Review missing items and estimated cost without spending character funds.
 
 - Edit flamingo and playlist percentages independently. Playlist location changes target only the seven identified records.

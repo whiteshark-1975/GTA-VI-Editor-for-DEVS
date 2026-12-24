@@ -2936,3 +2936,10 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .wd-budget-plan p {grid-column:1/-1;margin:0!important;}
 .wd-budget-summary {font-weight:650;color:#9beede;}
 @media (max-width:480px){.wd-budget-plan {grid-template-columns:1fr;}.wd-budget-input {white-space:normal;}}
+.vest-colours {display:grid;gap:8px;}
+.vest-colour-card {background:#132638;border:1px solid #35516b;border-radius:7px;padding:10px;display:grid;grid-template-columns:1fr 30px;gap:6px;align-items:center;}
+.vest-colour-card > :is(strong,small,.crew-line,.vest-wear) {grid-column:1/-1;}
+.vest-colour-card select {width:100%;min-width:0;}
+.vest-swatch {width:28px;height:28px;border:1px solid #8494a3;border-radius:5px;display:inline-block;}
+.vest-wear {display:flex;gap:6px;align-items:center;font-size:12px;}
+.vest-wear input[type=checkbox] {width:16px;height:16px;flex:none;margin:0;}

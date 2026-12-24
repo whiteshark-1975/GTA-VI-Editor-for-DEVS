@@ -113,7 +113,7 @@ In **Weapons → Variants**, search for **Nightmare KZ-59**. Tick the photo to a
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-NotHGM does not make, check or support this unofficial build. The editor uses the [modified Python engine](save-library/engine/) included here. The editor loads it directly from source. Follow development in the [Whiteshark engine fork](https://github.com/whiteshark-1975/GTA-VI-Engine). The [pinned engine revision](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/1c6f28a96d294c8aaf870836f564c00cec866a3d/engine) matches the bundled files byte for byte. Keep the [license](save-library/engine/LICENSE) and [original notices](save-library/engine/NOTICE) with redistributed copies. [Support the original project](https://savegarage.dev/support).
+NotHGM does not make, check or support this unofficial build. The editor uses the [modified Python engine](save-library/engine/) included here. The editor loads it directly from source. Follow development in the [Whiteshark engine fork](https://github.com/whiteshark-1975/GTA-VI-Engine). The [pinned engine revision](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/4093eb209cf3249c3c70b76b1e754a50b7828ead/engine) matches the bundled files byte for byte. Keep the [license](save-library/engine/LICENSE) and [original notices](save-library/engine/NOTICE) with redistributed copies. [Support the original project](https://savegarage.dev/support).
 
 ## Run locally
 
