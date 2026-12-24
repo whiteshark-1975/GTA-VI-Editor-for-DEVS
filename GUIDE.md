@@ -46,6 +46,8 @@ Add stops from multiple categories, choose a card site and use Nearest first to 
 
 ## Stats
 
+The visit planner groups 651 shop locations, including 35 with counters under Robberies. Fill missing visits to set zeroes to one while preserving return visits. A visit alone does not clear a robbery or mark a map discovery.
+
 Cocaine flamingos and Unique playlists each have a separate saved percentage. Changing one percentage leaves the other and the world records alone. The checklist asks for 100 flamingos out of 125 world locations. Seven music locations belong to two sets.
 
 In **Progression counters**, search by activity or reward. A shared counter appears once with each target listed. Choose an individual value or review the filtered targets before applying. Changing a counter alone does not grant a reward or replay an activity.

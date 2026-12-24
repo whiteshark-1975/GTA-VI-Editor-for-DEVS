@@ -542,7 +542,9 @@ def fields(save, tab):
         values = [cell(f"{h:08x}/count", "Robberies", amount("robbed", h), ("robbed", h))]
         visits = amount("numvisits", h)
         if visits is not None:
-            values.append(cell(f"{h:08x}/visits", "Visits", visits, ("numvisits", h)))
+            visit=cell(f"{h:08x}/visits", "Visits", visits, ("numvisits", h))
+            visit["sourcePath"]=gang_fields.source_path(root,stats.row("numvisits",h))
+            values.append(visit)
         return values
 
     if tab == DETAIL_HOME:

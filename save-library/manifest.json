@@ -4084,8 +4084,8 @@
     "sha256": "185b6b7586ab5c86a30c14b5bbafb6f40c7fcd775d12b641a7532615cbe8f5af"
   },
   "sections/stats/README.md": {
-    "bytes": 5547,
-    "sha256": "2e273bfdf94b40a400deaf68ba2b9db47355bb51d355ccd1765dffe0331556a6"
+    "bytes": 6704,
+    "sha256": "26a0246b5f963aba07de0b53f92af6bb5d60ac9cce619d80d01379b2ac816ebc"
   },
   "sections/stats/additional_stats.py.txt": {
     "bytes": 14470,

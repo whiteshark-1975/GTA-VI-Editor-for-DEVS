@@ -1055,6 +1055,9 @@ def batch(editor, body, verify, preview=False):
                                  for part in change["path"].split("/"))
             if canonical in kit_paths:
                 raise EditorError("bad_request","Choose either the kit flag or its raw stat edit.")
+    import visit_fields
+    visit_plan=visit_fields.plan(editor,changes,EditorError)
+    visit_keys={key for key,_,_,_ in visit_plan}
     collection_times = progress_fields.plan_collection_times(editor._save, changes, EditorError)
     progress_fields.check_ocio_batch(editor._save, changes, EditorError)
     stats_paths = Counter(c["path"] for c in changes if c.get("section") == "0635cbd9")
@@ -1231,7 +1234,7 @@ def batch(editor, body, verify, preview=False):
         health_rewards=[]
         story_reoffers=[]
         fittings=[c for c in changes if c.get("mode")=="gun_setup"]
-        robbery_bulk=[c for c in changes if c.get("mode")=="robbery" and c.get("robberyBulk") is True]
+        robbery_bulk=[c for c in changes if c.get("mode")=="robbery" and c.get("robberyBulk") is True and (c["mode"],c["path"]) not in visit_keys]
         story_bulk=[c for c in changes if c.get("mode")=="game_stat" and c.get("storyBulk") is True]
         staged_ranges = not preset and range_counters.stage_results(stage, changes, EditorError)
         import collection_bulk
@@ -1251,8 +1254,10 @@ def batch(editor, body, verify, preview=False):
             staged_challenges = challenge_counters.stage_completions(stage,changes,EditorError)
         except challenge_counters.READ_ERRORS as exc:
             raise EditorError("not_editable", "The challenge completion records could not be verified.") from exc
+        effects.extend(visit_fields.stage(stage,visit_plan,EditorError))
         for change in ([] if staged_ranges else changes):
             mode = change.get('mode')
+            if (mode,change["path"]) in visit_keys:continue
             if mode in ("gun_setup", challenge_scores.MODE):
                 continue
             if mode=="robbery" and change.get("robberyBulk") is True:

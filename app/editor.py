@@ -96,6 +96,7 @@ import cheat_extras
 import additional_stats
 import favorite_records
 import shop_records
+import visit_fields
 import money_history
 import travel_history
 import region_visits
@@ -2173,6 +2174,7 @@ class SaveEditor:
             **({"gymActivity":gym_activity} if gym_activity else {}),
             **({"resprays":resprays} if resprays else {}),
             **({"drivingStunts":driving_stunts} if driving_stunts else {}),
+            **({"visitLocations":visit_fields.snapshot(self)} if (domain,subnav)==("stats","shops-venues") and not raw else {}),
             **({"shopCategories":shop_categories} if shop_categories is not None else {}),
             **({"studiedCounters": studied_counters} if studied_counters else {}),
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),

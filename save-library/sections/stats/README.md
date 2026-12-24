@@ -1,5 +1,13 @@
 # Stats and completion
 
+## Visits and group membership
+
+The stats catalogue defines 335 groups. Of these, 309 list 3,837 entries in order, 20 use a separate selection rule without direct entries and six have neither. In the member list, 3,415 names reproduce the stored ID. Keep 396 display labels, seven zero entries and 19 unresolved values separate from verified names.
+
+The shopstovisit group has 651 distinct qualifiers for numvisits under story000. The original Shops & venues index handles 616. Another 35 have a Robberies editor entry, including 16 drive-throughs, 13 pawn shops and six fast food locations. Eighteen additional venue records remain outside the group. A visit never implies a robbery or a map completion.
+
+Genesis has one food truck visit. The first new qualifiers in the controlled sequence appear after the rifle purchase at C01-009, car work at C01-011 and Pipework at C01-013. The respective records are ammunation_ky_34_sg11004, modshop_ky_24_sg23838 and bar_ky_51_sg12404. The last capture has four total visits. These are checkpoint observations. To distinguish an entrance from a transaction, save just outside, just inside and after one purchase.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Use the stat and qualifier together. Menu totals describe the interface. Read actual values from the save.

@@ -593,6 +593,7 @@ async function readFields(request){
   state.artStatus = payload.artStatus;
   state.ocioPickups = payload.ocioPickups || [];
   state.radioFlags = payload.radioFlags || null;
+  state.visitLocations = payload.visitLocations || null;
   if(payload.stuntFilters)state.offset=payload.offset;
   state.droneTotals = payload.droneTotals;
   state.playTotals = payload.playTotals;
@@ -2075,6 +2076,78 @@ function renderShopFilters(list) {
   list.append(filter);
 }
 
+function renderVisitPlanner(list){
+  const data=state.visitLocations;if(!data)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const bar=add(list,"section","","visit-plan-launch");
+  add(bar,"strong","Shop visit planner");
+  if(data.problem){add(bar,"small",data.problem,"muted");return;}
+  const rows=data.rows;
+  const visited=rows.filter(r=>r.value>0).length,unknown=rows.filter(r=>!r.control).length;
+  add(bar,"span",`${visited} / ${rows.length} locations visited${unknown?` · ${unknown} unknown`:""}`,"muted");
+  const launch=add(bar,"button","Plan visits","secondary");launch.type="button";
+  launch.onclick=()=>{
+    const revision=state.revision,selected=new Set();let offset=0;
+    const dialog=add(document.body,"dialog","","visit-plan-dialog");dialog.setAttribute("aria-label","Shop visit planner");
+    add(dialog,"h2","Shop visit planner");
+    add(dialog,"p",`${rows.length} shop visit locations include shops and robberies. Mark unvisited locations as visited once or edit individual counts. Visits are independent of robberies, map flags and purchases.`,"muted");
+    const filters=add(dialog,"div","","visit-plan-filters");
+    const search=add(filters,"input");search.type="search";search.placeholder="Find a location";search.setAttribute("aria-label","Find a visit location");
+    const category=add(filters,"select");category.setAttribute("aria-label","Visit category");category.add(new Option("All categories",""));
+    for(const name of [...new Set(rows.map(r=>r.category))].sort())category.add(new Option(name,name));
+    const status=add(filters,"select");status.setAttribute("aria-label","Visit status");
+    for(const [v,n] of [["all","All locations"],["unvisited","Saved unvisited"],["visited","Saved visited"],["pending","Pending visits"],["selected","Selected locations"]])status.add(new Option(n,v));
+    const tools=add(dialog,"div","","visit-plan-tools");
+    function button(parent,label,fn){const b=add(parent,"button",label,"secondary");b.type="button";b.onclick=fn;return b;}
+    const selectMatching=button(tools,"Select matching unvisited",()=>choose(matching()));
+    const selectAll=button(tools,"Select all unvisited",()=>choose(rows));
+    const clear=button(tools,"Clear selection",()=>{selected.clear();draw();});
+    const summary=add(dialog,"p","","visit-plan-summary");summary.setAttribute("aria-live","polite");
+    const table=add(add(dialog,"div","","visit-plan-scroll"),"table","","visit-plan-table");
+    const head=add(add(table,"thead"),"tr");for(const h of ["Select","Location","Saved visits","Visit count"])add(head,"th",h).scope="col";
+    const body=add(table,"tbody");const nav=add(dialog,"div","","visit-plan-tools");
+    const prev=button(nav,"Previous",()=>{offset-=25;draw();});const pageCount=add(nav,"span","","muted");const next=button(nav,"Next",()=>{offset+=25;draw();});
+    const actions=add(dialog,"div","","visit-plan-actions");
+    button(actions,"Close",()=>dialog.close());
+    const stage=button(actions,"Mark selected visited",()=>{
+      if(state.revision!==revision||state.applying||state.historyBusy){summary.textContent="The working save changed. Close the planner and reload.";return;}
+      for(const r of rows.filter(r=>selected.has(r.id)&&eligible(r))){
+        const item=r.control;state.pending.set(pendingKey(item),{item,value:1,expected:item.expected,description:"Mark visited once",origin:{area:"stats",tab:"shops-venues"}});
+      }
+      dialog.close();refreshApplyButton();
+    });
+    const eligible=r=>r.control&&r.value===0&&!state.pending.has(pendingKey(r.control));
+    const pending=r=>r.control&&state.pending.has(pendingKey(r.control));
+    const matching=()=>rows.filter(r=>(!category.value||r.category===category.value)&&[r.name,r.category,r.route].join(" ").toLowerCase().includes(search.value.trim().toLowerCase())&&
+      (status.value==="all"||status.value==="unvisited"&&r.value===0||status.value==="visited"&&r.value>0||status.value==="pending"&&pending(r)||status.value==="selected"&&selected.has(r.id)));
+    function choose(scope){for(const r of scope)if(eligible(r))selected.add(r.id);draw();}
+    function sync(){
+      const chosen=rows.filter(r=>selected.has(r.id)&&eligible(r)).length;
+      const drafts=rows.filter(pending).length;
+      summary.textContent=`${visited} visited in save · ${rows.filter(r=>r.value===0).length} unvisited${unknown?` · ${unknown} unknown`:""} · ${drafts} pending · ${chosen} selected to mark visited`;
+      selectMatching.disabled=!matching().some(r=>eligible(r)&&!selected.has(r.id));
+      selectAll.disabled=!rows.some(r=>eligible(r)&&!selected.has(r.id));clear.disabled=!selected.size;stage.disabled=!chosen;
+    }
+    function draw(){
+      const shown=matching();offset=Math.min(Math.max(0,offset),Math.max(0,Math.floor((shown.length-1)/25)*25));
+      body.replaceChildren();
+      for(const r of shown.slice(offset,offset+25)){
+        const tr=add(body,"tr"),pick=add(add(tr,"td"),"input");pick.type="checkbox";pick.checked=selected.has(r.id);pick.disabled=!eligible(r);pick.setAttribute("aria-label","Select "+r.name);pick.onchange=()=>{if(pick.checked)selected.add(r.id);else selected.delete(r.id);sync();};
+        const label=add(tr,"td");add(label,"strong",r.name);add(label,"small",r.category+" · "+r.route,"muted");
+        add(tr,"td",r.value==null?"Unknown":String(r.value),r.value>0?"good":"muted");
+        const cell=add(tr,"td");
+        if(r.control){const input=inputFor(r.control);input.setAttribute("aria-label",r.name+" · Visits");cell.append(input);bindPendingInput(input,r.control);input.addEventListener("input",()=>{if(pending(r))selected.delete(r.id);pick.checked=selected.has(r.id);pick.disabled=!eligible(r);sync();});}
+        else add(cell,"span","Unavailable","muted");
+      }
+      pageCount.textContent=shown.length?`${offset+1}–${Math.min(offset+25,shown.length)} of ${shown.length}`:"No matching locations";
+      prev.disabled=offset===0;next.disabled=offset+25>=shown.length;sync();
+    }
+    search.oninput=category.onchange=status.onchange=()=>{offset=0;draw();};
+    dialog.onclose=()=>{dialog.remove();renderFields();refreshApplyButton();};
+    dialog.showModal();draw();
+  };
+}
+
 function renderGymExercises(list) {
   if (state.gymActivity?.length) {
     const section = document.createElement("section");
@@ -2771,7 +2844,7 @@ function renderFields() {
     return;
   }
   const shops = state.selectedDomain === "stats" && state.selectedSubnav === "shops-venues";
-  if (shops) renderShopFilters(list);
+  if (shops) {renderShopFilters(list);renderVisitPlanner(list);}
   const moneyHistory = state.selectedDomain === "stats" && state.selectedSubnav === "money-history";
   if (moneyHistory) {
     const note = document.createElement("p");
@@ -11687,6 +11760,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
+    const visitEdits=changes.some(c=>c.mode==="shop_stat"&&c.expected?.[0]===0xd283bea7||c.mode==="robbery"&&c.path.endsWith("/visits"));
     const vestEdits=changes.some(c=>c.mode==="vest_colour");
     const salonEdits=changes.some(c=>c.mode==="salon_edit");
     const radioEdits=changes.some(c=>c.mode==="radio_unlock");
@@ -11694,14 +11768,14 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
