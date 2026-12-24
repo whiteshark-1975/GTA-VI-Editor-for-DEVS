@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Updated the developer lookup to 622,175 IDs. Preserved alternate names and excluded two time targets from hash indexing.
+
 - Fixed the missing Super Jump checkbox in Cheats → Review cheat requirements. It uses the same unlock flag as Additional switches.
 
 - Open Progression review from Challenges, Cheats, Collections or Story Recap. Filter saved records and review selections across tabs before applying.

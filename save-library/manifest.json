@@ -1016,12 +1016,12 @@
     "sha256": "0937de5cf1c9c39bbd78bb976908997b8a3468fd774dcc647a337dc7b366615d"
   },
   "generated/hashes-and-pairings-1.tsv": {
-    "bytes": 95999049,
-    "sha256": "fa093362c6033be389b8ff86dd50e31a625baf17fb61d0d2fd421dd5cdb2fd89"
+    "bytes": 101810985,
+    "sha256": "69b41705981abdea426c3ac69bf97931b3b46859be65c4ca1c178f8da20f6a75"
   },
   "generated/hashes-and-pairings-2.tsv": {
-    "bytes": 95989538,
-    "sha256": "f541f07ab9fd6e0481fc69a5cc5eff9dcd29710b4af96d78a2cef9df767b4ebd"
+    "bytes": 101810969,
+    "sha256": "9d4cd15bca2132bd695b5915e9f58c2dfe86a0c22d847416171f3bdb850ca6be"
   },
   "generated/hashmap-07bcec962e7d-additions.tsv": {
     "bytes": 1165690,
@@ -3469,7 +3469,7 @@
   },
   "join_hashes.py": {
     "bytes": 960,
-    "sha256": "ed883943ff3bc99a6b05678170647ff5c8fb7f327f9333822074c1d58ae582ba"
+    "sha256": "9c9050491023771519896e66b5d5b6fef634a64871a48d233dbcba1dbbe004b1"
   },
   "sample-save/SARC0001": {
     "bytes": 2570336,
@@ -3932,8 +3932,8 @@
     "sha256": "17e3d2033bfb7e7d4e9aa3413e1c21efbfa9aa31988d5b27281179ec94128c20"
   },
   "sections/hashes/README.md": {
-    "bytes": 4232,
-    "sha256": "e1af692d35bcd4d5ea3dd8cdd655ad47349865b96e7d48e87fac9504ff2de930"
+    "bytes": 4688,
+    "sha256": "f3ef73edb997f1aa0890150e45737aea32d138c2588d039fd620c387480bf572"
   },
   "sections/hashes/english-row965.md": {
     "bytes": 3457,
@@ -3944,8 +3944,8 @@
     "sha256": "1c824665ad9894ac286d56eea3bc698986fc4007f08b85782af2ebeb1897bfbc"
   },
   "sections/hashes/lookup.md": {
-    "bytes": 2970,
-    "sha256": "347fae1980f45dcd2b84ae6187d8d9da20fa11cb502263c4eebbe1fe9a5b941f"
+    "bytes": 3426,
+    "sha256": "1b57e3e5b852b6a7da0d8286b32380c6963c2f748689814d297cb495b04c817b"
   },
   "sections/hashes/triaged-names.tsv": {
     "bytes": 1245,

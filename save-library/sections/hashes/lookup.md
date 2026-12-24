@@ -26,3 +26,7 @@ Skiller’s second 23 December snapshot (673cae63fb06) brings the lookup to 613,
 ## 23 December 2026 · third import
 
 Skiller’s third 23 December snapshot (0b4304954f34) contains 618,841 IDs. It adds 8,228 IDs, bringing the shared lookup to 621,997. All 548 alternate names are preserved. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.
+
+## 24 December 2026 import
+
+Skiller's 24 December hashmap contains 619,014 IDs. It adds 168 new IDs, covers five existing wardrobe IDs and adds 49 task display names. Ten additional local catalogue references bring the combined lookup to 622,175 IDs. All 548 alternate names are preserved. In Lists, a source written as `@digest` expands to `Hashmap.txt@digest`. The two parts preserve the symbolic columns. The standalone library keeps the display text.

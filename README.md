@@ -14,7 +14,7 @@
 
 Read a decrypted GTA VI story save, explore its progress on the offline map and inspect individual records. Editing is optional. Review changes, apply them to a working copy, then export a separate file. Keep your original and check your results in game.
 
-The [developer lookup](save-library/sections/hashes/lookup.md) now covers 621,997 IDs in the working source. Use it to identify labels such as Off-Road Mod Shop. A label alone does not establish a writable field.
+The [developer lookup](save-library/sections/hashes/lookup.md) now covers 622,175 IDs in the working source. Use it to identify labels such as Off-Road Mod Shop. A label alone does not establish a writable field.
 
 ## Try Preview 11 locally
 
