@@ -16,6 +16,7 @@ import removeclothes
 import body_fields
 import wardrobe_npc_references
 import progression_catalog
+import garment_catalogue_states
 
 SECTION = "d3f59a5e"
 PEOPLE = ("lucia", "jason")
@@ -74,6 +75,16 @@ def _state_name(state, fallback):
             "hatcapbackwards": "Cap backwards", "gloves_alt": "Alternate gloves"}.get(word, word.replace("_", " ").capitalize())
 
 
+def _catalogue_state(ident,state):
+    row=garment_catalogue_states.STATES.get(int(ident,16),{}).get(int(state,16))
+    if row is None:
+        return None
+    name,ordinal,observed=row
+    fallback=name.replace("_"," ").capitalize() if name else f"Catalogue state {ordinal+1}"
+    provenance="Game catalogue · outfit observed" if observed else "Exact game catalogue"
+    return dict(value=state,label=_state_name(state,fallback),source=provenance)
+
+
 def _slot_details(data, who, source, protected, seen, story, owned):
     kits = source["kits"]
     details = [dict(id=piece["id"], name=_piece_name(piece), state=piece["state"],
@@ -87,7 +98,8 @@ def _slot_details(data, who, source, protected, seen, story, owned):
     slot = source["slot"]
     for index, detail in enumerate(details):
         ident = detail["id"]
-        exact = set(seen.get(ident, ())) | story.get(ident, set())
+        catalogue = {f"{state:08x}" for state in garment_catalogue_states.STATES.get(int(ident,16),{})} if ident in owned and kits[index]["catalog"]=="mine" else set()
+        exact = set(seen.get(ident, ())) | story.get(ident, set()) | catalogue
         verified = []
         for candidate in sorted(exact - {detail["state"]}):
             target = dict(kits=[*pairs[:index], [ident, candidate], *pairs[index + 1:]],
@@ -101,7 +113,7 @@ def _slot_details(data, who, source, protected, seen, story, owned):
         unnamed = [state for state in verified if int(state, 16) not in equip.STATES]
         for candidate in verified:
             fallback = f"Observed variant {unnamed.index(candidate) + 1}" if len(unnamed) > 1 and candidate in unnamed else "Observed variant"
-            detail["stateOptions"].append(dict(value=candidate, label=_state_name(candidate, fallback)))
+            detail["stateOptions"].append(_catalogue_state(ident,candidate) if candidate in catalogue else dict(value=candidate, label=_state_name(candidate, fallback),source="Observed outfit"))
     return details
 
 def snapshot(data, who):
@@ -145,6 +157,7 @@ def snapshot(data, who):
             for kit, state in record["kits"]:
                 story.setdefault(kit, set()).add(state)
         owned = set(outfit["owned"]) if outfit.get("owned") is not None else None
+        evidence=outfiteditor._Evidence(appearance,save.text(items.SEC),who)
         # A name reserves the slot even when the outfit contains no pieces.
         used = sum(not slot["empty"] or slot["label"] not in (None, "00000000")
                    for slot in saved["outfitSlots"])
@@ -237,6 +250,11 @@ def snapshot(data, who):
             unlockRow=None if unlocks is None else saved is not None,
             unlockState=saved[2] if saved is not None else None,
             awardItem=k in award_items)
+        if owned and state and "warning" not in result and int(k,16) in evidence.owned:
+            options=[_catalogue_state(k,f"{candidate:08x}") for candidate in evidence.catalogue_states(int(k,16))
+                     if not evidence.garment(int(k,16),candidate)]
+            if options:
+                result["clothes"][-1]["exactStates"]=options
         display=DISPLAY_NAMES.get(k)
         if display and (label==display["label"] or label.startswith(display["label"]+", ")):
             result["clothes"][-1].update(displayName=display["label"],styleFamily=display["family"])
@@ -452,6 +470,7 @@ def update(editor, section, path, value, expected, error):
             allowed.update((r["id"], r["state"]) for r in page["costumes"] if not r["blocked"])
             allowed.update(saved_states.items())
             allowed.update(alternates)
+            allowed.update((r["id"],option["value"]) for r in clothes.values() if r["id"] not in saved_states and r["owned"] for option in r.get("exactStates",[]))
             changed_state = {(piece, state) for piece, state in target if piece in saved_states and saved_states[piece] != state}
             needs_evidence = (set(map(tuple, target)) - allowed) | (changed_state - alternates)
             observed = {tuple(pair) for source in slots.values() if not source["empty"] and not source["protected"]

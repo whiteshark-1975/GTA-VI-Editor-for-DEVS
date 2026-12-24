@@ -199,6 +199,7 @@ import outfitdata as D
 import outfits as O
 import tryonpieces
 import wearstates
+import garment_catalogue_states
 
 FEATURE = 'outfit_editor'
 SEC = O.SEC
@@ -421,7 +422,7 @@ class _Evidence:
         a catalogue item never worn here becomes 'untested_state' when the state is its guess() or BASE."""
         if g in equip.HIDES.get(self.who, {}):          # never written (equip.HIDES)
             return ['hides_outfit']
-        if s not in self.known_states:
+        if s not in self.known_states and s not in self.catalogue_states(g):
             return ['bad_state']
         if (g, s) in PS5_SEEN[self.who]:
             return []
@@ -452,7 +453,7 @@ class _Evidence:
             if not allow:
                 return ['unowned_garment']
             out.append('unwritten_garment')
-        if s in story:                                  # a state the game's own look wears it in (STORY OUTFITS)
+        if s in story or s in self.catalogue_states(g):  # exact game outfit or exact kit catalogue state
             pass
         elif seen:
             if s not in seen and s not in self.kind_states(g):  # 1.53.0: a hoodie in BASE in this save may be put hood down
@@ -465,6 +466,9 @@ class _Evidence:
             if st != s and self.family_state(g) != s and s not in self.game_states(g) and s not in self.kind_states(g):
                 out.append('untested_state' if untested and cat == 'mine' and s in (self.guess(g), BASE) else 'unknown_state')
         return out
+
+    def catalogue_states(self,g):
+        return garment_catalogue_states.STATES.get(g,{}) if self.catalog(g)=='mine' else {}
 
     def game_states(self, g):
         """The StateNames the game's own outfit definitions give this garment (wearstates 'item': every state the game

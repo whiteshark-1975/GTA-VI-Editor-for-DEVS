@@ -1,5 +1,13 @@
 # Wardrobe, appearance and tattoos
 
+## Exact garment states
+
+The character kit metadata contains explicit state arrays for 726 catalogue garments. Of those, 561 have at least one state other than base. The 1,927 distinct pairs include 56 also present in bundled outfits and 1,871 additional pairs. All 52 overlapping exact-item wear pairs agreed. The 115 states include 80 with hash-matched names. An array proves the garment defines the state. Some states depend on another piece, pose or animation.
+
+For the retained character_kits_streamed payload, read block type `f795e8ba` in 88-byte records. The first word is the kit ID. Require matching nonzero count and capacity at offsets 8 and 12. The 64-bit reference at 16 uses the low 20 bits as the one-based block index. The remaining bits are a byte offset. Require target type `37e52277`, 184-byte alignment and enough room for every entry. Read state ID at entry offset 44. Reject inconsistent arrays for the same kit. Join the exact kit first and preserve any state saved by the game.
+
+The early and reference appearances matched seven and 14 known pairs respectively. A modded Chapter 4 checkpoint matched eight. For a persistence check, change one garment state in a spare outfit, equip it from the wardrobe, save and reload, then equip it from a vehicle. Test the same garment with overlapping outerwear separately.
+
 ## Complete a reward set
 
 Group the 95 single-player awards with multiple distinct direct garments by their exact piece IDs. Keep only unit grants and reject mixed rewards. This gives 89 different sets. The Wardrobe picker matches 85 sets to inventory, including 55 spanning both characters and 15 exclusive to each. Four military torso groups require separate vest evidence. Compare a save immediately before and after earning a vest to locate its storage before treating it as clothing.

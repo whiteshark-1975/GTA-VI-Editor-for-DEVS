@@ -1,6 +1,6 @@
 # GTA VI Editor for DEVS
 
-**New editing options** · [Mission loadouts](GUIDE.md#weapons) · [Mod shop tutorials](GUIDE.md#garage) · [Lucia’s story hair](GUIDE.md#wardrobe) · [Stacked checking](GUIDE.md#character) · [Phone contacts and news](GUIDE.md#contacts) · [Garage comparison](GUIDE.md#garage) · [Variant awards](GUIDE.md#weapons) · [Reward clothing sets](GUIDE.md#wardrobe) · [Named shop unlocks](GUIDE.md#progression-review) · [Pocket supplies](GUIDE.md#equipment) · [Animal variants and study details](GUIDE.md#animals)
+**New editing options** · [Garment states](GUIDE.md#wardrobe) · [Mission loadouts](GUIDE.md#weapons) · [Mod shop tutorials](GUIDE.md#garage) · [Lucia’s story hair](GUIDE.md#wardrobe) · [Stacked checking](GUIDE.md#character) · [Phone contacts and news](GUIDE.md#contacts) · [Garage comparison](GUIDE.md#garage) · [Variant awards](GUIDE.md#weapons) · [Reward clothing sets](GUIDE.md#wardrobe) · [Named shop unlocks](GUIDE.md#progression-review) · [Pocket supplies](GUIDE.md#equipment) · [Animal variants and study details](GUIDE.md#animals)
 
 **Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, 62 reversible cheat switches including Super Jump, local awards, individual and bulk collection review, 43 additional discoveries and mission branch comparisons.
 
@@ -104,7 +104,7 @@ In **Weapons → Variants**, search for **Nightmare KZ-59**. Tick the photo to a
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-NotHGM does not make, check or support this unofficial build. The editor uses the [modified Python engine](save-library/engine/) included here. The editor loads it directly from source. Follow development in the [Whiteshark engine fork](https://github.com/whiteshark-1975/GTA-VI-Engine). The [pinned engine revision](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/e1f0ca41f154f00d6a1c93226c72dcc6c43cc7fd/engine) matches the bundled files byte for byte. Keep the [license](save-library/engine/LICENSE) and [original notices](save-library/engine/NOTICE) with redistributed copies. [Support the original project](https://savegarage.dev/support).
+NotHGM does not make, check or support this unofficial build. The editor uses the [modified Python engine](save-library/engine/) included here. The editor loads it directly from source. Follow development in the [Whiteshark engine fork](https://github.com/whiteshark-1975/GTA-VI-Engine). The [pinned engine revision](https://github.com/whiteshark-1975/GTA-VI-Engine/tree/f4c4ea6e772d266f57624e73e49ed4631f9b338d/engine) matches the bundled files byte for byte. Keep the [license](save-library/engine/LICENSE) and [original notices](save-library/engine/NOTICE) with redistributed copies. [Support the original project](https://savegarage.dev/support).
 
 ## Run locally
 

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Saved outfits use exact state lists for 726 garments, including 561 with non-default states. Choices vary by item and wearer.
+
 - Animal bulk review explains when a sighting came through a variant without an editable parent flag. A recorded variant still uses its own examination control.
 
 - Weapons now offers 24 mission loadouts for Jason and Lucia. Inspect the scene’s gear and stage only missing base weapons for the intended character.

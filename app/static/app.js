@@ -12741,12 +12741,16 @@ function renderWardrobe(list) {
       const conflict=item?.layer && kits.some(([id],j)=>j!==i && garments.get(id)?.layer===item.layer);
       add(details,"small",conflict?"danger-text":"muted",[layer,conflict?"Shared layer":"",item?(item.owned?"Owned":"Missing"):"",s.kits.some(([id,state])=>id===p[0]&&state===p[1])?"":"Pending"].filter(Boolean).join(" · "));
       const meta=s.kitDetails?.find(k=>k.id===p[0]);
-      if(meta?.stateOptions?.length){
+      const stateOptions=meta?.stateOptions||item?.exactStates||[];
+      if(stateOptions.length){
         const statePick=add(details,"select");
         statePick.setAttribute("aria-label","Style for "+name);
-        add(statePick,"option","",meta.stateLabel+" · Saved").value=meta.state;
-        for(const option of meta.stateOptions)add(statePick,"option","",option.label).value=option.value;
+        const initial=meta?.state||item?.kitState;
+        if(initial&&!stateOptions.some(option=>option.value===initial))add(statePick,"option","",(meta?.stateLabel||"Initial style")+(meta?" · Saved":"")).value=initial;
+        for(const option of stateOptions)add(statePick,"option","",option.label+(option.source?" · "+option.source:"")).value=option.value;
         statePick.value=p[1];
+        const selectedState=stateOptions.find(option=>option.value===p[1]);
+        if(selectedState?.source)add(details,"small","muted",selectedState.label+" · "+selectedState.source);
         statePick.onchange=()=>{
           const next=kits.slice();
           next[i]=[p[0],statePick.value];

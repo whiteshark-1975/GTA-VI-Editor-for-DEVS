@@ -121,6 +121,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+In **Saved outfits**, choose a garment to inspect its available states. Catalogue choices belong to that exact item. Some depend on another piece, such as a hood or a shirt. Preview the outfit before applying and keep a copy for in-game checks.
+
 Choose Lucia and open **Story hair**. Compare the styles and colours on her saved looks. Choose one of 35 story styles and either preserve each colour or apply Story dark. Check the preview before replacing multiple styles. Where detected, piercing and hairstyle state repair has its own control. This edit does not buy or unlock clothing.
 
 Choose **Reward clothing sets** in the bulk picker and search by a garment name. Select Jason, Lucia or both. Review owned, missing and skipped pieces before staging the set and choosing **Apply changes**. This leaves your outfit and award history alone.
