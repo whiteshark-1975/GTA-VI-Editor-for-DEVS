@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Tattoo ownership and appearance
+
+The parlour catalogue and character pools expose 380 Lucia and 392 Jason entries. A finish counts separately. Exact English label joins confirmed all 687 previously named entries and supplied the remaining 85. Of the 772 items, 355 are listed and three are retired Wreath finishes. The rest are pool entries without a shelf listing. There are 289 body area hints from a hash-verified kit name. No placement is inferred from a design title.
+
+Check the wardrobe inventory row, base appearance, other appearance records and last-purchase flag separately. An alternate appearance alone cannot establish ownership. Use tattoos.apply for coordinated changes and retain the original inventory order. For an in-game check add one design, switch outfits, visit the parlour, reload and verify that the design can still be removed.
+
 ## Independent hair colour
 
 The strand preset database has 483 distinct named keys. Require the exact key and repeated UniqueName to agree, then match the lowercase suffix of a hash-verified groomcolor_s01_hair_ kit in the known hair colour family. This yields 37 exact matches. Counting component names instead would give 47 and mix ingredient shades into the picker. Story dark remains a separate choice. Lucia can also reuse her existing unambiguous colours.

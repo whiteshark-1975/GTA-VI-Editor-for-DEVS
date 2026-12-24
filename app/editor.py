@@ -1843,6 +1843,8 @@ class SaveEditor:
             current = self.working_path.read_bytes()
             page = wardrobe_fields.snapshot(current, subnav)
             page["body"] = wardrobe_fields.body_fields.snapshot(current, page["who"], self.original_path.read_bytes())
+            import tattoo_fields
+            page["tattoos"]=tattoo_fields.snapshot(current)[page["who"]]
             if page["who"]=="lucia":
                 import story_hair_fields
                 page["storyHair"]=story_hair_fields.snapshot(current)

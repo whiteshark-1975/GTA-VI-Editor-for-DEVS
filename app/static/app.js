@@ -11549,16 +11549,17 @@ $("#applyChanges").addEventListener("click", async () => {
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
+    const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
@@ -11935,6 +11936,7 @@ function renderWardrobe(list) {
   let evidence=view.evidence||"all";
   const target=state.reviewTarget;
   if(who==="lucia"&&target?.mode==="story_hair")group="Story hair";
+  if(target?.mode==="tattoo_edit")group="Tattoos";
   let clothingTarget;
   const itemPrefix=who+"/item/";
   if(target?.mode==="wardrobe" && target.session===state.session && target.request===fieldRequest && target.path.startsWith(itemPrefix)){
@@ -12259,6 +12261,97 @@ function renderWardrobe(list) {
     }
     refreshApplyButton();
     draw();
+  }
+  function tattooEditor(){
+    const data=page.tattoos;
+    const box=add(results,"section","tattoo-editor");
+    add(box,"h3","",who==="lucia"?"Lucia’s tattoos":"Jason’s tattoos");
+    if(!data||data.problem){add(box,"p","muted",data?.problem||"Tattoo records unavailable.");return;}
+    add(box,"p","muted","Adding or removing a tattoo updates its inventory and appearance together. Select one style per design and review the projected look size.");
+    const keyFor=row=>pendingKey({mode:"tattoo_edit",section:"d3f59a5e",path:"/tattoo_edit/"+who+"/"+row.id});
+    const draft=row=>state.pending.get(keyFor(row))?.value;
+    const saved=row=>row.owned&&row.worn?"Owned · Worn":row.owned?"Owned · Not worn":row.worn?"Worn · Inventory missing":row.present?"Other saved look only":"Not owned";
+    const facts=add(box,"div","tattoo-facts");
+    add(facts,"strong","",data.rows.length+" designs & styles");
+    add(facts,"span","",data.owned+" owned · "+data.worn+" worn on base look");
+    const projected=add(facts,"span");projected.setAttribute("aria-live","polite");
+    const filters=add(box,"div","tattoo-filters");
+    const search=add(filters,"input");search.type="search";search.placeholder="Find a tattoo";search.setAttribute("aria-label","Find a tattoo");
+    const owned=add(filters,"select");owned.setAttribute("aria-label","Tattoo ownership");
+    for(const [v,n] of [["all","All tattoos"],["owned","Owned"],["worn","Worn on base look"],["partial","Partially saved / other look"],["missing","Not owned"],["pending","Pending changes"]])owned.add(new Option(n,v));
+    const style=add(filters,"select");style.setAttribute("aria-label","Tattoo style");style.add(new Option("All styles",""));
+    for(const s of [...new Set(data.rows.map(r=>r.style||"Single style"))].sort())style.add(new Option(s,s));
+    const zone=add(filters,"select");zone.setAttribute("aria-label","Tattoo zone");zone.add(new Option("All zones",""));
+    for(const s of [...new Set(data.rows.map(r=>r.zone||"Unlabelled zone"))].sort())zone.add(new Option(s,s));
+    const retired=add(filters,"select");retired.setAttribute("aria-label","Tattoo availability");
+    for(const [v,n] of [["all","All offers"],["retired","Retired from shops"],["current","Current offers"]])retired.add(new Option(n,v));
+    const tools=add(box,"div","tattoo-tools");
+    const all=button(tools,"Select visible",()=>{for(const r of shown())selection.add(r.id);drawRows();});
+    const clear=button(tools,"Clear selection",()=>{selection.clear();drawRows();});
+    const give=button(tools,"Add selected",()=>bulk("add"));
+    const remove=button(tools,"Remove selected",()=>bulk("remove"));
+    const count=add(tools,"span","muted");count.setAttribute("aria-live","polite");
+    const notice=add(box,"p","tattoo-notice");notice.setAttribute("aria-live","polite");
+    const table=add(add(box,"div","tattoo-scroll"),"table","tattoo-table");
+    const head=add(add(table,"thead"),"tr");for(const title of ["Select","Tattoo","Style / zone","Saved state","Edit"])add(head,"th","",title).scope="col";
+    const rows=add(table,"tbody");
+    const pages=add(box,"div","tattoo-tools");const prev=button(pages,"Previous",()=>{offset-=20;drawRows();});const pageCount=add(pages,"span","muted");const next=button(pages,"Next",()=>{offset+=20;drawRows();});
+    let offset=0;
+    const selection=new Set();
+    const matching=()=>data.rows.filter(r=>[r.name,r.style,r.zone].join(" ").toLowerCase().includes(search.value.trim().toLowerCase())&&
+      (owned.value==="all"||owned.value==="owned"&&r.owned||owned.value==="worn"&&r.worn||owned.value==="partial"&&r.present&&!(r.owned&&r.worn)||owned.value==="missing"&&!r.owned||owned.value==="pending"&&draft(r))&&
+      (!style.value||style.value===(r.style||"Single style"))&&(!zone.value||zone.value===(r.zone||"Unlabelled zone"))&&
+      (retired.value==="all"||retired.value==="retired"&&r.retired||retired.value==="current"&&!r.retired));
+    const shown=()=>matching().slice(offset,offset+20);
+    const groupConflict=(row,adds=[])=>row.design&&data.rows.some(r=>r.id!==row.id&&r.design===row.design&&((r.present&&draft(r)!=="remove")||draft(r)==="add"||adds.includes(r.id)));
+    function set(row,value){
+      const key=keyFor(row);
+      if(!value)state.pending.delete(key);
+      else if(value==="add"&&groupConflict(row))return false;
+      else state.pending.set(key,{item:{mode:"tattoo_edit",section:"d3f59a5e",path:"/tattoo_edit/"+who+"/"+row.id,label:"Tattoo",recordName:row.name,expected:data.expected},value,expected:data.expected,description:(value==="add"?"Add or repair":"Remove")+" · "+(row.style||"Single style")});
+      return true;
+    }
+    function bulk(value){
+      const picked=data.rows.filter(r=>selection.has(r.id)&&r.actions.includes(value));
+      let blocked=0;
+      for(const row of picked){
+        if(value==="add"&&(groupConflict(row,picked.map(r=>r.id)))){blocked++;continue;}
+        if(!set(row,value))blocked++;
+      }
+      notice.textContent=blocked?blocked+" selections require choosing one style or removing its other style first.":"";
+      refreshApplyButton();drawRows();
+    }
+    function drawRows(){
+      const found=matching();offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/20)*20));rows.replaceChildren();
+      for(const row of shown()){
+        const tr=add(rows,"tr");tr.dataset.changed=String(!!draft(row));
+        const tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.checked=selection.has(row.id);tick.setAttribute("aria-label","Select "+row.name+(row.style?" · "+row.style:""));
+        tick.onchange=()=>{if(tick.checked)selection.add(row.id);else selection.delete(row.id);update();};
+        const name=add(tr,"th");name.scope="row";add(name,"strong","",row.name);if(row.retired)add(name,"small","muted","Retired from shops");if(row.other)add(name,"small","muted","Other saved tattoo · Removal only");
+        add(tr,"td","muted",[row.style||"Single style",row.zone||"Zone unlabelled"].join(" · "));
+        add(tr,"td",row.owned&&row.worn?"good":"muted",saved(row));
+        const edit=add(add(tr,"td"),"select");edit.setAttribute("aria-label","Edit "+row.name+(row.style?" · "+row.style:""));edit.add(new Option("Keep as saved",""));
+        if(row.actions.includes("add")){const op=new Option(row.present?"Repair / wear":"Add tattoo","add");op.disabled=!!groupConflict(row);edit.add(op);}
+        if(row.actions.includes("remove"))edit.add(new Option("Remove tattoo","remove"));
+        edit.value=draft(row)||"";edit.onchange=()=>{if(!set(row,edit.value))notice.textContent="Remove the other style of this design before adding this one.";else notice.textContent="";refreshApplyButton();drawRows();};
+      }
+      pageCount.textContent=found.length?(offset+1)+"–"+Math.min(offset+20,found.length)+" of "+found.length:"No matching tattoos";
+      prev.disabled=offset===0;next.disabled=offset+20>=found.length;update();
+    }
+    function update(){
+      const selected=data.rows.filter(r=>selection.has(r.id));
+      const pending=data.rows.filter(r=>draft(r));
+      const total=data.worn+pending.filter(r=>draft(r)==="add"&&!r.worn).length-pending.filter(r=>draft(r)==="remove"&&r.worn).length;
+      const kits=data.lookKits+total-data.worn;
+      projected.textContent="Projected "+total+" tattoos · "+kits+" total look kits · Observed up to "+data.seenMost+" / "+data.kitsMost;
+      projected.className=total>data.seenMost||kits>data.kitsMost?"crew-warning":"muted";
+      if(total>data.seenMost||kits>data.kitsMost)notice.textContent="Above observed look size. Additional tattoos may fail to render.";
+      count.textContent=selected.length+" selected · "+pending.length+" pending";
+      all.disabled=!shown().some(r=>!selection.has(r.id));clear.disabled=!selected.length;
+      give.disabled=!selected.some(r=>r.actions.includes("add"));remove.disabled=!selected.some(r=>r.actions.includes("remove"));
+    }
+    search.oninput=owned.onchange=style.onchange=zone.onchange=retired.onchange=()=>{offset=0;drawRows();};
+    drawRows();
   }
   function storyHairEditor(){
     const data=page.storyHair;
@@ -12994,7 +13087,7 @@ function renderWardrobe(list) {
     results.replaceChildren();
     const clothes=page.clothes.filter(r=>!r.extra || view.extra);
     const groups=[...new Set(clothes.map(r=>r.group))].sort();
-    const main=["Wearing now","Body",...(who==="lucia"?["Story hair"]:[]),"Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
+    const main=["Wearing now","Body",...(who==="lucia"?["Story hair"]:[]),"Tattoos","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
     if (!main.includes(group) && !groups.includes(group)) group="All";
     Object.assign(view,{group,filter,evidence});
     for (const name of [...main,...groups]) {
@@ -13004,6 +13097,7 @@ function renderWardrobe(list) {
     if (group==="XENO catalogue") return catalogue();
     if (group==="Body") return bodyEditor();
     if (group==="Story hair") return storyHairEditor();
+    if (group==="Tattoos") return tattooEditor();
     if (group==="Wearing now") return wearing();
     if (group==="Outfit library") return library();
     if (group==="NPC pieces") return npcPieces();
