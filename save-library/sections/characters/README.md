@@ -1,5 +1,11 @@
 # Jason and Lucia
 
+## Lucia's story hair
+
+Read appearance section `9653b39d` across Lucia's look records. Style slot `68146fbf` and colour slot `c428c925` are separate. The 35 story options do not match the ordinary labelled shop item IDs in the current export. Do not equate ownership with a fitted appearance. Only four choices carry the engine's prior test marker. To check a new style, change one look on a copy, reload a manual save, inspect both gameplay and a cutscene, then save again.
+
+Display the number of affected records, every distinct style and colour and any skipped records. Preserve each record's own colour unless the user chooses Story dark (`b9691420`). A single style can replace multiple distinct styles. The early save has one record. The reference save has four with two different styles and two colours. Neither exposed piercing repair candidates. A piercing repair is a separate choice requiring a detected entry. Compare the same affected manual save before and after repair to establish which accessories it removes.
+
 ## Training levels and appearance
 
 The character configuration has 17 visual states for Lucia and 16 for Jason. Every visual state matches the saved body formula `4 × stored strength + stored weight`. Displayed levels start at one. Character appearance slots 29 and 14 use the muscle and weight values respectively.

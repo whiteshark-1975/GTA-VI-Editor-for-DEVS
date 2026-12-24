@@ -2801,3 +2801,20 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .wallet-stack-preview,.wallet-stack-facts {display:block;line-height:1.4;color:#b9d1e4}
 .wallet-stack-actions {display:flex;gap:6px;justify-content:space-between;margin-top:6px}
 .account-grid:has(.wallet-stack-editor[open]) {align-items:start}
+.story-hair-editor {border:1px solid #2c4354;border-radius:8px;padding:12px;background:#111b29}
+.story-hair-editor h3 {margin:0 0 8px}
+.story-hair-editor p {font-size:13px;line-height:1.45}
+.story-hair-facts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px;margin:12px 0}
+.story-hair-facts>div {display:grid;gap:4px;padding:10px;background:#192a3b;border-radius:6px}
+.story-hair-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px}
+.story-hair-controls input,.story-hair-controls select {width:100%;min-width:0}
+.story-hair-status {color:#81e7d8;font-weight:650}
+.story-hair-table-wrap {overflow-x:auto;border:1px solid #263d50;border-radius:6px;max-width:100%}
+.story-hair-table {border-collapse:collapse;width:100%;font-size:12px}
+.story-hair-table th,.story-hair-table td {text-align:left;padding:9px;border-bottom:1px solid #263d50}
+.story-hair-table thead {background:#1b2c3e;color:#b9d1e4}
+.story-hair-table .hair-changed {color:#80eadc}
+.story-hair-repair {margin-top:12px;padding:9px;border:1px solid #2a4357;border-radius:6px}
+.story-hair-repair summary {cursor:pointer;color:#72e0d5;font-weight:650;font-size:13px}
+.story-hair-repair label {display:flex;align-items:center;gap:7px;font-size:13px}
+.story-hair-repair input[type=checkbox] {width:19px;height:19px;accent-color:#5ce1cb}

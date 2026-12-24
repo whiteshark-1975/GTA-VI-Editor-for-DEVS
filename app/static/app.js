@@ -11354,17 +11354,18 @@ $("#applyChanges").addEventListener("click", async () => {
     }
     const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
+    const hairEdits=changes.some(c=>c.mode==="story_hair");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
-        if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
+      if((hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+        if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
       if(removals.length){
@@ -11739,6 +11740,7 @@ function renderWardrobe(list) {
   let {group,filter}=view;
   let evidence=view.evidence||"all";
   const target=state.reviewTarget;
+  if(who==="lucia"&&target?.mode==="story_hair")group="Story hair";
   let clothingTarget;
   const itemPrefix=who+"/item/";
   if(target?.mode==="wardrobe" && target.session===state.session && target.request===fieldRequest && target.path.startsWith(itemPrefix)){
@@ -12063,6 +12065,99 @@ function renderWardrobe(list) {
     }
     refreshApplyButton();
     draw();
+  }
+  function storyHairEditor(){
+    const data=page.storyHair;
+    const box=add(results,"section","story-hair-editor");
+    add(box,"h3","","Lucia’s story hairstyles");
+    if(!data||data.problem){add(box,"p","muted",data?.problem||"Saved hair information is unavailable.");return;}
+    const current=data.current;
+    const styleItem={mode:"story_hair",section:"9653b39d",path:"/story_hair/lucia/style",label:"Story hairstyle",recordName:"Lucia",expected:data.expected};
+    const repairItem={mode:"story_hair",section:"9653b39d",path:"/story_hair/lucia/repair",label:"Repair saved look",recordName:"Lucia",expected:data.repairExpected};
+    const styleKey=pendingKey(styleItem),repairKey=pendingKey(repairItem);
+    const draft=state.pending.get(styleKey);
+    let repairTick=null;
+    add(box,"p","muted","Changes Lucia’s saved hairstyle kits. Existing clothing ownership and other characters’ looks are kept.");
+    const facts=add(box,"div","story-hair-facts");
+    for(const [caption,value] of [["Saved primary style",current.styleName||"Unknown"],["Saved primary colour",current.colourName||"Unknown"],
+      ["Eligible looks",String(current.records)],["Distinct saved styles / colours",current.styles.length+" / "+current.colours.length]]){
+      const cell=add(facts,"div");add(cell,"small","muted",caption);add(cell,"strong","",value);
+    }
+    if(current.problem)add(box,"p","danger-text","No verified hairstyle record can be edited in this save.");
+    else {
+      const controls=add(box,"div","story-hair-controls");
+      const search=add(controls,"input");search.type="search";search.placeholder="Find a hairstyle";search.setAttribute("aria-label","Find story hairstyle");
+      const style=add(controls,"select");style.setAttribute("aria-label","Story hairstyle");
+      const colour=add(controls,"select");colour.setAttribute("aria-label","Story hairstyle colour");
+      colour.add(new Option("Keep each saved colour","keep"));colour.add(new Option("Story dark colour","story"));
+      colour.value=draft?.value.colour||"keep";
+      function fill(selected){
+        style.replaceChildren();style.add(new Option("Choose a hairstyle…",""));
+        const term=search.value.trim().toLowerCase();
+        for(const row of data.styles.filter(row=>row.id===selected||row.name.toLowerCase().includes(term)))style.add(new Option(row.name+(row.tested?" · Console tested":""),row.id));
+        style.value=selected;
+      }
+      fill(draft?.value.style||"");
+      const indicator=add(box,"p","story-hair-status");indicator.setAttribute("aria-live","polite");
+      const wrap=add(box,"div","story-hair-table-wrap");
+      const table=add(wrap,"table","story-hair-table");
+      const head=add(add(table,"thead"),"tr");
+      for(const name of ["Look","Saved style","Saved colour","Preview"]){const th=add(head,"th","",name);th.scope="col";}
+      const rows=add(table,"tbody");
+      const buttons=add(box,"div","wd-bar");
+      const stage=button(buttons,"Add hairstyle change",()=>{
+        const pick=data.styles.find(r=>r.id===style.value);
+        if(!pick)return;
+        state.pending.set(styleKey,{item:styleItem,expected:styleItem.expected,value:{style:pick.id,colour:colour.value},
+          description:indicator.textContent});
+        refreshApplyButton();drawPreview();
+      });
+      const clear=button(buttons,"Discard hairstyle draft",()=>{state.pending.delete(styleKey);fill("");colour.value="keep";refreshApplyButton();drawPreview();});
+      function drawPreview(){
+        const pick=data.styles.find(r=>r.id===style.value);
+        let changedStyles=0,changedColours=0;
+        rows.replaceChildren();
+        for(const row of data.rows){
+          const tr=add(rows,"tr");
+          add(tr,"th","",row.name).scope="row";
+          add(tr,"td","",row.styleName);add(tr,"td","",row.colourName);
+          const changeStyle=pick&&row.style!==pick.id;
+          const changeColour=pick&&colour.value==="story"&&row.colour&&row.colour!==data.storyColour;
+          if(changeStyle)changedStyles++;
+          if(changeColour)changedColours++;
+          add(tr,"td",changeStyle||changeColour?"hair-changed":"muted",pick?[changeStyle?pick.name:"Style kept",changeColour?"Story dark":"Colour kept"].join(" · "):"Choose a style");
+        }
+        const pending=state.pending.get(styleKey);
+        const matches=pending?.value.style===style.value&&pending?.value.colour===colour.value;
+        const blocked=state.pending.has(repairKey)&&data.repair.some(row=>row.action==="base");
+        indicator.textContent=pick?`${pick.name} · ${changedStyles} style changes · ${changedColours} colour changes across ${data.rows.length} eligible looks`+(matches?" · Pending":"")+(blocked?" · Apply look repair first":""):"Choose one of "+data.styles.length+" story hairstyles.";
+        stage.disabled=!pick||(!changedStyles&&!changedColours)||matches||blocked;
+        clear.disabled=!pending;
+        if(repairTick)repairTick.disabled=!!pending&&data.repair.some(row=>row.action==="base");
+      }
+      search.oninput=()=>fill(style.value);style.onchange=colour.onchange=drawPreview;
+      drawPreview();
+      if(current.otherState.length||current.twoColours.length||current.skipped.length)
+        add(box,"p","crew-warning",`${current.skipped.length} looks skipped · ${current.otherState.length} special-state looks · ${current.twoColours.length} ambiguous colours. Preserved where their replacement cannot be verified.`);
+    }
+    const repair=add(box,"details","story-hair-repair");
+    add(repair,"summary","", "Optional look repair · "+data.repair.filter(row=>row.action==="removed").length+" stray piercing kits detected");
+    if(!data.repair.length)add(repair,"p","muted","No verified stray piercing repair is available in this save.");
+    else {
+      repair.open=true;
+      const count=data.repair.filter(row=>row.action==="removed").length;
+      const states=data.repair.length-count;
+      add(repair,"p","muted",count+" piercing kits in "+new Set(data.repair.filter(row=>row.action==="removed").map(row=>row.record)).size+" stored looks or outfits. "+states+" hairstyle states would also be restored.");
+      const changes=add(repair,"ul");for(const row of data.repair)add(changes,"li","",row.name+" · "+(row.action==="removed"?"Remove stray piercing from "+row.where:"Restore base hair state"));
+      const label=add(repair,"label");const tick=add(label,"input");tick.type="checkbox";tick.checked=state.pending.has(repairKey);tick.setAttribute("aria-label","Repair stray piercing kits");label.append("Stage look repair");
+      repairTick=tick;
+      tick.disabled=state.pending.has(styleKey)&&states>0;
+      tick.onchange=()=>{
+        if(tick.checked)state.pending.set(repairKey,{item:repairItem,expected:repairItem.expected,value:true,description:count+" stray piercing kits · "+states+" hair states restored"});
+        else state.pending.delete(repairKey);
+        refreshApplyButton();draw();
+      };
+    }
   }
   function bodyEditor() {
     const data=page.body;
@@ -12659,7 +12754,7 @@ function renderWardrobe(list) {
     results.replaceChildren();
     const clothes=page.clothes.filter(r=>!r.extra || view.extra);
     const groups=[...new Set(clothes.map(r=>r.group))].sort();
-    const main=["Wearing now","Body","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
+    const main=["Wearing now","Body",...(who==="lucia"?["Story hair"]:[]),"Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
     if (!main.includes(group) && !groups.includes(group)) group="All";
     Object.assign(view,{group,filter,evidence});
     for (const name of [...main,...groups]) {
@@ -12668,6 +12763,7 @@ function renderWardrobe(list) {
     if (group==="Saved outfits") return outfits();
     if (group==="XENO catalogue") return catalogue();
     if (group==="Body") return bodyEditor();
+    if (group==="Story hair") return storyHairEditor();
     if (group==="Wearing now") return wearing();
     if (group==="Outfit library") return library();
     if (group==="NPC pieces") return npcPieces();

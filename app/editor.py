@@ -1840,6 +1840,9 @@ class SaveEditor:
             current = self.working_path.read_bytes()
             page = wardrobe_fields.snapshot(current, subnav)
             page["body"] = wardrobe_fields.body_fields.snapshot(current, page["who"], self.original_path.read_bytes())
+            if page["who"]=="lucia":
+                import story_hair_fields
+                page["storyHair"]=story_hair_fields.snapshot(current)
             rows = [page]
         elif domain == "garage":
             rows = [garage_fields.snapshot(self.working_path.read_bytes())]

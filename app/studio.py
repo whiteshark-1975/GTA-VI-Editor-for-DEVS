@@ -1264,7 +1264,7 @@ def batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news',
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair',
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1485,6 +1485,10 @@ def batch(editor, body, verify, preview=False):
         if phone_changes:
             import phone_records
             phone_records.apply(stage,original,phone_changes,EditorError)
+        hair_changes=[c for c in changes if c.get("mode")=="story_hair"]
+        if hair_changes:
+            import story_hair_fields
+            effects.extend(story_hair_fields.apply(stage,original,hair_changes,EditorError))
         built = stage.working_path.read_bytes()
         if animal_picks:
             memory = compendium._lists(featurelib.Save(built).text(compendium.SEC))[compendium.T_ANIMALS]

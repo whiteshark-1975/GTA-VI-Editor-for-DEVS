@@ -119,6 +119,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Choose Lucia and open **Story hair**. Compare the styles and colours on her saved looks. Choose one of 35 story styles and either preserve each colour or apply Story dark. Check the preview before replacing multiple styles. Where detected, piercing and hairstyle state repair has its own control. This edit does not buy or unlock clothing.
+
 Choose **Reward clothing sets** in the bulk picker and search by a garment name. Select Jason, Lucia or both. Review owned, missing and skipped pieces before staging the set and choosing **Apply changes**. This leaves your outfit and award history alone.
 
 Choose **Award grants the item** to find garments listed as direct rewards. Pick **Owned with zero unlock state** to compare your inventory with the saved unlock records. A missing row differs from an existing zero. Neither proves that you lack the garment. Combine these filters with a category and search. In the bulk picker, **Select matching missing** adds the matching unowned pieces to your selection. Review the selection before **Apply changes**.

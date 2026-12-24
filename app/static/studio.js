@@ -2103,6 +2103,11 @@ function review(entries){
       });
     if(c.item.mode==="wardrobe" && /^(lucia|jason)\/item\//.test(c.item.path))
       button(line,"Go to clothing",()=>locate({area:"wardrobe",tab:c.item.path.split("/")[0],wardrobeGroup:c.origin?.wardrobe}));
+    if(c.item.mode==="story_hair")
+      button(line,"Go to story hair",()=>{
+        Object.assign(state.wardrobeView,{group:"Story hair"});
+        locate({area:"wardrobe",tab:"lucia"});
+      });
     if(c.item.mode==="card" && c.item.recordName){
       node(line.firstElementChild,"small",c.value.found?"Adds or checks this edition’s pickup record.":
         "Clears collection progress. Respawns are unverified.");

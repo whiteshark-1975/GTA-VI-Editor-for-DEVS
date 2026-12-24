@@ -1,6 +1,6 @@
 # GTA VI Editor for DEVS
 
-**New editing options** · [Stacked checking](GUIDE.md#character) · [Phone contacts and news](GUIDE.md#contacts) · [Garage comparison](GUIDE.md#garage) · [Variant awards](GUIDE.md#weapons) · [Reward clothing sets](GUIDE.md#wardrobe) · [Named shop unlocks](GUIDE.md#progression-review) · [Pocket supplies](GUIDE.md#equipment) · [Animal variants and study details](GUIDE.md#animals)
+**New editing options** · [Lucia’s story hair](GUIDE.md#wardrobe) · [Stacked checking](GUIDE.md#character) · [Phone contacts and news](GUIDE.md#contacts) · [Garage comparison](GUIDE.md#garage) · [Variant awards](GUIDE.md#weapons) · [Reward clothing sets](GUIDE.md#wardrobe) · [Named shop unlocks](GUIDE.md#progression-review) · [Pocket supplies](GUIDE.md#equipment) · [Animal variants and study details](GUIDE.md#animals)
 
 **Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, 62 reversible cheat switches including Super Jump, local awards, individual and bulk collection review, 43 additional discoveries and mission branch comparisons.
 
