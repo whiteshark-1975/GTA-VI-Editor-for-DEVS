@@ -17,6 +17,9 @@ ACTION = re.compile(r"/animals(-examined)?/([0-9a-f]{8})")
 STUDIED = (c.STUDIED, c.C_ANIMALS)
 TABS = (c.STUDIED, c.C_ANIMALS2)
 PROGRESS = (checklist.TP, "animalsdiscovered")
+# The female turkey's exact catalogue alias was contradicted by the earlier Progress screen matrix.
+# Its saved flag is editable, but its presence alone is insufficient to count or add the parent.
+UNCONFIRMED_COUNT = frozenset({0xe9712689})
 READ_ERRORS = (fl.money.SaveError, OSError, ValueError, TypeError, KeyError, IndexError, AttributeError)
 
 
@@ -58,6 +61,8 @@ def _catalogs():
 
 @lru_cache(maxsize=1)
 def _variant_parents():
+    import animal_study
+
     raw = json.loads(Path(__file__).with_name("animal-variants.json").read_text(encoding="utf8"),
                      object_pairs_hook=_unique_object)
     if not isinstance(raw, dict) or not raw or any(
@@ -66,6 +71,15 @@ def _variant_parents():
         raise fl.FeatureError("protected", "The animal variant catalog could not be verified.")
     menu, _ = _catalogs()
     relations = {int(child, 16): int(parent, 16) for child, parent in raw.items()}
+    for parent, refs in animal_study.catalog().items():
+        for ref in refs:
+            child=ref["id"]
+            if child==parent:
+                continue
+            child_key,parent_key=int(child,16),int(parent,16)
+            if child_key in relations and relations[child_key]!=parent_key:
+                raise fl.FeatureError("protected","The animal reference catalogue has conflicting aliases.")
+            relations[child_key]=parent_key
     if relations.keys() & menu or not set(relations.values()) <= menu:
         raise fl.FeatureError("protected", "The animal variant catalog does not match the compendium.")
     return relations
@@ -73,8 +87,16 @@ def _variant_parents():
 
 def _evidence(animals, menu):
     direct = animals & menu
-    alternates = {parent for child, parent in _variant_parents().items() if child in animals}
+    alternates = {parent for child, parent in _variant_parents().items() if child in animals and child not in UNCONFIRMED_COUNT}
     return direct | alternates, alternates - direct
+
+
+def unconfirmed_sightings(save):
+    """Recorded aliases with conflicting historical count evidence and no other sighting."""
+    menu,_ = _catalogs()
+    animals = _memory(save.text(c.SEC))
+    present,_ = _evidence(animals,menu)
+    return {parent for child,parent in _variant_parents().items() if child in UNCONFIRMED_COUNT and child in animals} - present
 
 
 def sightings(save):
@@ -171,7 +193,7 @@ def _state(raw):
             or abs(progress - fl.pct32(studied, c.FOR_100["animals"])) > .0001
             or abs(overall - checklist.overall_of(percentages)) > .0001):
         raise fl.FeatureError("protected", "Animal discovery counters do not agree with the recorded sightings.")
-    return save, stats, menu - present, studied, tabs, percentages
+    return save, stats, menu - present - unconfirmed_sightings(save), studied, tabs, percentages
 
 
 def discrepancy(save):
@@ -179,12 +201,16 @@ def discrepancy(save):
     try:
         _, other = _catalogs()
         present, variant_only = sightings(save)
+        unconfirmed=unconfirmed_sightings(save)
         stats = fl.Stats(save.text(fl.STATS))
         main, standard = stats.value(*STUDIED), stats.value(*TABS)
         if ((len(present), len(present - other)) != (main, standard)
                 and not _has_other_offset(present, variant_only, other, main, standard)):
             return (f"Discovery paused. {len(present)} menu animals recorded, counter {main}. "
-                    f"{len(present-other)} standard animals recorded, counter {standard}.")
+                    f"{len(present-other)} standard animals recorded, counter {standard}."+
+                    (" Female turkey alias has conflicting discovery evidence." if unconfirmed else ""))
+        if unconfirmed:
+            return "Female turkey alias is recorded; its discovery count is unconfirmed. Parent discovery is unavailable."
     except READ_ERRORS:
         return "Animal records could not be verified."
     return ""
@@ -197,7 +223,7 @@ def other_offset_note(save):
         menu, _ = _catalogs()
     except READ_ERRORS:
         return ""
-    recorded = len(menu) - len(missing)
+    recorded = len(sightings(save)[0])
     if recorded == studied + 1:
         return (f"The save records {recorded} animals and a counter of {studied}. "
                 "Adding Other animals preserves the one-sighting difference.")
@@ -303,7 +329,9 @@ def stage_examinations(editor, changes, error):
     save = editor._save
     memory = category_views.memory_flags(save, c.T_ANIMALS)
     menu, _ = _catalogs()
-    direct = {path:(ident,flag) for ident,(flag,path) in memory.items() if ident in menu}
+    parents=_variant_parents()
+    supported=menu|parents.keys()
+    direct = {path:(ident,flag) for ident,(flag,path) in memory.items() if ident in supported}
     selected, want = set(), set()
     for change in candidates:
         path = change["path"]
@@ -334,6 +362,15 @@ def stage_examinations(editor, changes, error):
     expected = {ident:(3 if ident in want else flag,path) for ident,(flag,path) in memory.items()}
     if verified.secs != candidate.secs or after != expected:
         raise error("write_failed", "The examined flags could not be verified.")
-    names = [entry["label"] for entry in c.CANDIDATES[c.T_ANIMALS] if entry["hash"] in want]
+    import animal_study
+    labels={entry["hash"]:entry["label"] for entry in c.CANDIDATES[c.T_ANIMALS]}
+    names=[]
+    for ident in sorted(want):
+        parent=parents.get(ident)
+        if parent is None:
+            names.append(labels.get(ident,"Animal"))
+        else:
+            ref=next((r for r in animal_study.catalog().get(fl.hexid(parent),[]) if r["id"]==fl.hexid(ident)),None)
+            names.append(labels.get(parent,"Animal")+" · "+(ref["label"] if ref else "Variant record"))
     editor._commit(built,fl.hexid(c.SEC),"/animals-examined","Animals examined",[],names)
     return selected

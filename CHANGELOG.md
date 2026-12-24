@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Animals now groups 29 variants under 17 species. Edit saved variant examination flags individually or in bulk. Search study details for 65 species by weapon or habitat.
+
 - Equipment now edits 14 pocket supplies per character. Preview refills for nine observed types. Five additional types are manual only. Higher stacks are preserved on refill.
 
 - Shop unlocks now supports up to 221 named cosmetics, grooming options and vehicle modifications. Unlock one, a filtered list or all available rows while preserving other flags.

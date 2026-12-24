@@ -5419,8 +5419,8 @@ function progressRow(row) {
       if (state.selectedDomain === "animals" && ["Seen", "Examined", "Undiscovered"].includes(item.value)) {
         return {...item, label:"Discovered", type:"boolean", value:item.value !== "Undiscovered"};
       }
-      if (state.selectedDomain === "animals" && item.value === "Seen via variant") {
-        return {...item, label:"Discovered"};
+      if (state.selectedDomain === "animals" && ["Seen via variant","Examined via variant"].includes(item.value)) {
+        return {...item,label:"Discovered",type:"boolean",value:true,hint:"Recorded through a verified variant"};
       }
     }
     if (switchCodes(item)) return {...item, label:item.mode === "collection" ? "Found" : "Unlocked"};
@@ -6972,6 +6972,43 @@ function renderAnimalStats(label, recordName, fields, index) {
   label.append(details);
 }
 
+function renderAnimalStudy(host,recordName,field){
+  const references=field.animalStudy||[];
+  const recorded=field.animalVariants||[];
+  if(!references.length&&!recorded.length)return;
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);node.textContent=text;node.className=className;parent.append(node);return node;
+  };
+  const details=add(host,"details","","animal-study-details");
+  const title=add(details,"summary",recorded.length?`Study & variants · ${recorded.length} recorded`:"Study details");
+  if(recorded.length){
+    add(details,"p","Variant switches edit only saved sightings.","muted");
+  }
+  const rows=new Map(references.map(ref=>[ref.id,ref]));
+  for(const record of recorded)if(!rows.has(record.id))rows.set(record.id,{id:record.id,label:record.label});
+  for(const ref of rows.values()){
+    const record=recorded.find(item=>item.id===ref.id);
+    const card=add(details,"section","","animal-study-record");
+    add(card,"strong",ref.label);
+    const facts=[ref.weapon?"Weapon · "+ref.weapon:"",ref.habitat?.length?"Habitat · "+ref.habitat.join(", "):"",
+      ref.valueTier?"Value tier · "+ref.valueTier: ""].filter(Boolean);
+    for(const fact of facts)add(card,"small",fact,"muted");
+    if(record){
+      if(record.main)add(card,"small","Recorded · Main Examined control","muted");
+      else{
+        const {control,input,item}=renderRecordControl(record.control,record.control.recordName||recordName+" · "+record.label);
+        if(input){
+          input.setAttribute("aria-label",`${recordName} · ${record.label} · Examined`);
+          bindPendingInput(input,item);
+          if(state.pending.has(pendingKey(item)))details.open=true;
+        }
+        card.append(control);
+      }
+    }else if(ref.id!==field.animalKey)add(card,"small","No saved variant record","muted");
+  }
+  if(state.query&&references.some(ref=>[ref.label,ref.weapon,...(ref.habitat||[]),ref.valueTier].join(" ").toLowerCase().includes(state.query.toLowerCase())))details.open=true;
+}
+
 function collectionClock(label,field){
   const item=field.collectionTime;
   const panel=document.createElement("details");
@@ -8354,17 +8391,29 @@ function renderWeaponBulk(list) {
 }
 
 function planAnimalBulk(entries, operation, pending) {
-  return entries.map(({row,tab,tabId})=>{
+  return entries.flatMap(({row,tab,tabId})=>{
     const result={name:row.label,tab};
     const sighting=row.values.find(v=>v.mode==="animal_discovery");
     const examined=row.values.find(v=>v.label==="Examined"&&v.mode==="memory_flag");
-    const source=operation==="discover"?sighting:operation==="examine"?examined:examined||sighting;
-    if([sighting,examined].some(field=>field&&pending.has(pendingKey(field))))
+    const records=[...new Map([examined,...(row.animalVariants||[]).map(r=>r.control)].filter(Boolean).map(v=>[v.path,v])).values()];
+    if(operation!=="discover"&&records.length){
+      return records.map(source=>{
+        const name=source.recordName||row.label;
+        const result={name,tab};
+        const key=pendingKey(source);
+        if(pending.has(key))return {...result,reason:"Already has a pending edit"};
+        if(source.value===true)return {...result,reason:"Already examined"};
+        if(source.readOnly)return {...result,reason:"No verified edit for this saved record"};
+        return {...result,key,change:{item:{...source,recordName:name,bulkAnimalExamined:true},value:true,
+          expected:source.expected,description:"Mark as examined",origin:{area:"animals",tab:tabId}}};
+      });
+    }
+    const source=operation==="examine"?null:sighting;
+    if(sighting&&pending.has(pendingKey(sighting)))
       return {...result,reason:"Already has a pending edit"};
-    if(row.animalStatus==="Seen via variant")return {...result,reason:"Seen through a variant · Parent flag unavailable"};
     if(operation==="examine"&&row.animalStatus==="Undiscovered")return {...result,reason:"Discover this animal first"};
-    if(operation==="discover"&&["Seen","Examined"].includes(row.animalStatus))return {...result,reason:"Already discovered"};
-    if(examined?.value===true)return {...result,reason:"Already examined"};
+    if(operation==="discover"&&row.animalAliasUnconfirmed)return {...result,reason:"Variant discovery count unconfirmed · Parent unavailable"};
+    if(operation==="discover"&&["Seen","Examined","Seen via variant","Examined via variant"].includes(row.animalStatus))return {...result,reason:"Already discovered"};
     if(!source || source.readOnly)return {...result,reason:"No verified edit for this saved record"};
     const together=source===sighting&&operation==="complete";
     if(together&&!row.discoverExamined?.path)return {...result,reason:"Combined discovery and examination unavailable"};
@@ -8427,13 +8476,14 @@ function renderAnimalBulk(list){
     const plan=()=>planAnimalBulk(scope.value==="selected"?rows.filter(({row})=>state.animalSelection.has(row.animalKey)):rows,
       operation.value,state.pending);
     function preview(){
-      help.textContent=operation.value==="examine"?"Marks existing sightings as examined. Discovery counters are kept.":
-        operation.value==="complete"?"Adds missing sightings and marks supported animals as examined. New sightings update the discovery counters.":
+      help.textContent=operation.value==="examine"?"Marks existing species and recorded variants as examined. Discovery counters are kept.":
+        operation.value==="complete"?"Adds missing species and examines their existing records, including recorded variants. New species update the discovery counters.":
           "Adds missing sightings and updates discovery counters. Examination stays as saved.";
       if(loading)return;
       const result=plan();
       const ready=result.filter(r=>r.change).length;
-      count.textContent=ready+" to change · "+(result.length-ready)+" skipped"+(scope.value==="selected"?" · "+result.length+" selected":"");
+      const selected=rows.filter(({row})=>state.animalSelection.has(row.animalKey)).length;
+      count.textContent=ready+" to change · "+(result.length-ready)+" skipped"+(scope.value==="selected"?" · "+selected+" selected":"");
       stage.disabled=!ready;
       lines.replaceChildren();
       if(detail.open)for(const {name,tab,reason,change} of result)add(lines,"li",name+" · "+tab+" — "+(reason||change.description),reason?"muted":"");
@@ -8775,7 +8825,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
       } else tile.append(bound.control);
     }
     if(animals&&tile){
-      const seen=main?.value===true||["Seen","Examined","Seen via variant"].includes(field.animalStatus);
+      const seen=main?.value===true||["Seen","Examined","Seen via variant","Examined via variant"].includes(field.animalStatus);
       const missing=main?.value===false||field.animalStatus==="Undiscovered";
       tile.dataset.saved=seen?"yes":missing?"no":"unknown";
       tile.dataset.flag=seen?"Seen":missing?"Not seen":"Unknown";
@@ -8871,6 +8921,7 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     if (animals) {
       for (const item of field.values) if (item.mode === "animal_stat" || item.mode === "animal_stat_create") item.recordName = recordName;
       renderAnimalStats(label, recordName, originals[index].values.filter(value=>value.animalExtra), index);
+      renderAnimalStudy(label,recordName,field);
     }
     if (field.lootTasks?.length) {
       const tasks = document.createElement("details");

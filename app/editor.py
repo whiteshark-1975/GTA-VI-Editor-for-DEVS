@@ -880,13 +880,18 @@ class SaveEditor:
 
     def _animal_fields(self, category: str) -> list[dict[str, Any]]:
         import animal_discovery
+        import animal_study
         raw = self.working_path.read_bytes()
         catalog = compendium.read(raw)
         memory = category_views.memory_flags(self._save, compendium.T_ANIMALS)
+        alias_parents = animal_discovery._variant_parents()
+        studies = animal_study.catalog()
         try:
             _, variants = animal_discovery.sightings(self._save)
+            unconfirmed = animal_discovery.unconfirmed_sightings(self._save)
         except animal_discovery.READ_ERRORS:
             variants = set()
+            unconfirmed = set()
         available = animal_discovery.eligible(raw) if any(
             int(k,16) not in memory and int(k,16) not in variants for k in ANIMAL_PAGES[category]) else set()
         animals = next(group for group in catalog["types"] if group["group"] == "animals")
@@ -902,12 +907,32 @@ class SaveEditor:
             flag = entry["flag"] if entry else None
             key = int(ident, 16)
             status = {1: "Seen", 3: "Examined"}.get(flag, "Unresolved" if entry and entry.get("discovered", True) else "Undiscovered")
+            study=studies.get(ident,[])
+            variant_records=[]
+            for child,parent in alias_parents.items():
+                if parent!=key or child not in memory or memory[child][0] not in (1,3):
+                    continue
+                child_id=f"{child:08x}"
+                reference=next((r for r in study if r["id"]==child_id),None)
+                variant_label=reference["label"] if reference else "Variant record"
+                control=category_views.memory_control(child,memory[child],"Examined")
+                control.update(recordName=f"{label or 'Animal'} · {variant_label}",hint=f"Edit this recorded {variant_label} variant only.")
+                variant_records.append(dict(id=child_id,label=variant_label,control=control))
             if key in variants:
-                status = "Seen via variant"
+                status = "Examined via variant" if any(r["control"]["value"] for r in variant_records) else "Seen via variant"
+            elif key in unconfirmed:
+                status = "Variant sighting unconfirmed"
             values = [self._actual_value(status, "")]
             discover_examined = None
             if label and key in memory and flag in (1, 3):
                 values.append(category_views.memory_control(key, memory[key], "Examined"))
+            elif label and (key in variants or key in unconfirmed) and variant_records:
+                if len(variant_records)==1:
+                    variant_records[0]["main"] = True
+                    values.append(dict(variant_records[0]["control"]))
+                else:
+                    examined=sum(r["control"]["value"] for r in variant_records)
+                    values.append(dict(label="Examined",type="string",value=f"{examined}/{len(variant_records)} variants",readOnly=True))
             elif label and ident in available and status == "Undiscovered":
                 values.append(dict(label="Discovered", type="boolean", value=False,
                                    section="dbf71c51", path=f"/animals/{ident}",
@@ -925,6 +950,17 @@ class SaveEditor:
                 "description": "",
                 "sectionName": "Animals", "kind": "Animal", "values": values,
             })
+            if variant_records:
+                rows[-1]["animalVariants"] = variant_records
+            if key in variants:
+                rows[-1]["animalViaVariant"] = True
+            if key in unconfirmed:
+                rows[-1]["animalAliasUnconfirmed"] = True
+                rows[-1]["description"] = "Saved variant; discovery count unconfirmed"
+            if study:
+                rows[-1]["animalStudy"] = study
+                rows[-1]["searchAliases"] = " ".join(" ".join([r.get("label",""),r.get("weapon",""),
+                    *r.get("habitat",[]),f"Value tier {r['valueTier']}" if "valueTier" in r else ""]) for r in study)
             if discover_examined:
                 rows[-1]["discoverExamined"] = discover_examined
         return rows
@@ -1906,12 +1942,14 @@ class SaveEditor:
             menu_count = len(rows)
         if domain == "animals" and not raw:
             states = [menu_counts.value(r) for r in rows]
-            variants = states.count("Seen via variant")
+            variants = states.count("Seen via variant") + states.count("Examined via variant")
             found = states.count("Seen") + states.count("Examined") + variants
-            examined = states.count("Examined")
+            examined = states.count("Examined") + states.count("Examined via variant")
             summary = f"Discovered · {found} of {menu_count} · Examined · {examined}"
             if variants:
-                summary += f" · Seen via variant · {variants}"
+                summary += f" · Recorded via variant · {variants}"
+            if "Variant sighting unconfirmed" in states:
+                summary += " · Female turkey alias discovery count unconfirmed"
             if "Undiscovered" in states and not any(
                     v.get("mode")=="animal_discovery" for r in rows for v in r["values"]):
                 import animal_discovery

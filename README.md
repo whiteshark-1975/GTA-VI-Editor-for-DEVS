@@ -1,10 +1,6 @@
 # GTA VI Editor for DEVS
 
-**Equipment** · [Edit pocket quantities](GUIDE.md#equipment) or refill supplies for Jason, Lucia or both.
-
-**Shop unlocks** · [Choose individual styles and vehicle mods](GUIDE.md#progression-review) or unlock the filtered list.
-
-**Wardrobe preview** · [Complete reward sets](GUIDE.md#wardrobe) by garment name for either character or both.
+**New editing options** · [Reward clothing sets](GUIDE.md#wardrobe) · [Named shop unlocks](GUIDE.md#progression-review) · [Pocket supplies](GUIDE.md#equipment) · [Animal variants and study details](GUIDE.md#animals)
 
 **Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, 62 reversible cheat switches including Super Jump, local awards, individual and bulk collection review, 43 additional discoveries and mission branch comparisons.
 

@@ -1,5 +1,17 @@
 # Animals and hunting
 
+## When XML and in-game observations disagree
+
+Keep the 13 mappings in `animal-variants.json` as the original three-screen evidence. The player discovery table contains 16 more associations. Female Leonida Wild Turkey (`e9712689`) links to the turkey entry (`2e92cfed`) in metadata, yet the 07:42 screen did not show that turkey. Recheck a save containing only the female, with the direct and male entries absent, before treating it as independent proof that the menu counter changed.
+
+## Study references and alternate records
+
+The player discovery metadata supplies 29 explicit aliases to 17 animal entries. These confirm the original 13 associations and add 16. The golf-course alligator maps to the rare albino entry. The two-headed alligator maps to the American crocodile. These are explicit progress links, even where the source name differs. Count the union of direct and alternate sightings once per menu entry. The Examined flag belongs to the individual stored record. An edit must not add another encounter, overwrite a sibling or change the totals for a sighting already credited.
+
+The dataset's Animal progress and study table covers 92 matches including 78 study entries for 65 progress animals. Fourteen study entries specify a weapon without a habitat or value. Preserve those blanks and never treat the value tier as a cash price.
+
+The ordered discoverable collection agrees with 254 of 255 menu positions. Other entry seven uses `csc_eco_finale` where the editor uses `discoverable_name_dodo`. Both appear in the reference memory. Neither is an explicit alias of the other. Compare before the encounter, after examining the Dodo and after completing Dodo, Rise! to isolate each effect.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Use the Progress page grouping. Check discovery and activity statistics separately.

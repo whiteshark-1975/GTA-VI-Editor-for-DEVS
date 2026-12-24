@@ -2660,6 +2660,14 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .pocket-experimental {margin-top:12px;padding:8px;border:1px solid #625037;border-radius:7px}
 .pocket-experimental summary {cursor:pointer;color:#f6cb95;font-size:12px;font-weight:650}
 .pocket-refill-preview {max-height:40dvh;overflow:auto}
+.animal-study-details {margin-top:7px;min-width:0;font-size:12px;line-height:1.45}
+.animal-study-details summary {cursor:pointer;color:#86e5d9;font-weight:600}
+.animal-study-details>p {font-size:11px;margin:6px 0}
+.animal-study-record {display:grid;gap:4px;padding:7px 8px;margin-top:5px;border:1px solid #2d4357;border-radius:6px;background:#0d1a29;overflow-wrap:anywhere;min-width:0}
+.animal-study-record strong {font-size:12px}
+.animal-study-record small {font-size:11px;line-height:1.35}
+.animal-study-record .record-control {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#fieldList.gallery-mode .animal-stat-table.visual-records .animal-study-details {order:2;padding:6px 0;margin:0 10px;border-top:1px solid var(--border)}
 @media(max-width:600px){.pocket-table th:first-child{width:34%}.pocket-table th,.pocket-table td{padding:5px 3px}.pocket-table input{max-width:100%}.pocket-refill-open{font-size:12px}}
 .equipment-lure-link {font:inherit;text-align:left;background:none;border:0;padding:0;color:#83dff5;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 .equipment-lure-link:hover {text-decoration:underline}

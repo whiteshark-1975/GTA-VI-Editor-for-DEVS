@@ -40,8 +40,8 @@
     "sha256": "4015e51b5cc152c42cf37f8a535c6ff82a9669cd6c1877e1ddba55598d705a93"
   },
   "12-animals.md": {
-    "bytes": 13820,
-    "sha256": "67794ba3d3a39aab604be24d109e4975bf445ea3d98e04d2659d1cb71ff3d7f3"
+    "bytes": 14104,
+    "sha256": "e9599fec074d35d10ab0c5f038263f23f7453ca7d88a37196b4ccda953294b16"
   },
   "13-weapons-discovery.md": {
     "bytes": 5386,
@@ -3540,8 +3540,8 @@
     "sha256": "07cd5b23a4ad6593666d6bbcf798b5a28a48a2a5d9bed13ea5ed9f5e7da32520"
   },
   "sections/animals/README.md": {
-    "bytes": 2865,
-    "sha256": "8fab17fbaec435eca8e06d225c62b4fdf2594907120679ec2b6c9f7a8cdbaead"
+    "bytes": 4571,
+    "sha256": "8a18041781226a1e592a84794c99936c6112965d5fa86033916f8267e731569e"
   },
   "sections/animals/animal-matrix.tsv": {
     "bytes": 1366,

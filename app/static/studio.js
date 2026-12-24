@@ -4776,15 +4776,16 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
       update();
       bar.append(toggle);
     }
-    const states=fields.map(f=>{
-      if(f.values.some(v=>v.label==="Discovered" && v.value==="Seen via variant"))return "Via variant";
-      const examined=f.values.find(v=>v.label==="Examined");
-      if(examined?.type==="boolean")return examined.value?"Examined":"Seen only";
-      return null;
-    });
-    for(const label of ["Seen only","Examined","Via variant"]){
-      const count=states.filter(x=>x===label).length;
-      if(count)option(label+" · "+count,(_,i)=>states[i]===label);
+    const filters=[
+      ["Seen only",f=>["Seen","Seen via variant"].includes(f.animalStatus)],
+      ["Examined",f=>["Examined","Examined via variant"].includes(f.animalStatus)],
+      ["Via variant",f=>f.animalViaVariant===true],
+      ["Variants to examine",f=>f.animalVariants?.some(v=>v.control.value===false)],
+      ["Study details",f=>f.animalStudy?.some(v=>v.weapon||v.habitat||v.valueTier)],
+    ];
+    for(const [label,match] of filters){
+      const count=fields.filter(match).length;
+      if(count)option(label+" · "+count,(_,i)=>match(fields[i]));
     }
   }
   if(state.selectedDomain==="vehicles" && flag==="Discovered"){

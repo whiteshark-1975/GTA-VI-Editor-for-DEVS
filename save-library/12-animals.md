@@ -1,5 +1,9 @@
 # 12 — Animals (DiscoverableMemory)
 
+## Confirmed progress associations
+
+[Animal study and variant evidence](sections/animals/README.md) supersedes the older grouping hypotheses below. The game metadata now confirms 29 animal aliases. Each saved variant has its own Examined flag. Neither a parent flag nor an alias flag establishes a photograph.
+
 ## Individual sightings and examination
 
 An empty species row offers two choices. The portrait adds a sighting (flag 1). Examined stages a single combined addition (flag 3). Clearing Examined keeps the pending sighting. Clearing the sighting cancels both. Existing direct sightings can switch between 1 and 3. Variant evidence alone never supplies a writable parent flag. A Seen record alone cannot prove a particular age or sex.
@@ -12,7 +16,7 @@ The eight pages show 255 species. Two reviewed saves each exposed 1,461 matching
 ## How to
 
 - Section: DiscoverableMemory, **type = 1**
-- Flag **`3`** = examined / photographed (common); **`1`** = seen
+- Flag **`3`** = examined; **`1`** = seen
 - Checklist: `totalprogressmade.animalsdiscovered` / `studied.animals` → **100**
 - Seven main tabs contain 232 distinct keys. Other adds 23 for **255** in Progress.
   The reference memory contains 277 records. Preserve the 22 additional records
@@ -60,7 +64,7 @@ The Run 13 SARC0013 baseline had 20 visible matches. The Run 14 test added 20 ty
 | Aquatic | 1 | 1 | |
 | Other | 1 | 1 | Patriot Cat only, unchanged |
 
-Six species have matching age or sex names below. This group test cannot establish which individual variants suffice, whether a combination is needed or what counters the game writes after loading. The golf-course alligator is a candidate for the albino entry only. Do not assign it by elimination. The imported name csc_eco_finale reproduces the numeric ID but does not establish an animal identity. A fresh save after loading and isolated tests should precede changes to automatic counting. Keep variant records separate from the 255 visible slots.
+Six species have matching age or sex names below. This group test cannot establish which individual variants suffice, whether a combination is needed or what counters the game writes after loading. The later player discovery metadata explicitly links the golf-course variant to the albino entry. The imported name csc_eco_finale reproduces the numeric ID but does not establish an animal identity. A fresh save after loading and isolated tests should precede changes to automatic counting. Keep variant records separate from the 255 visible slots.
 
 | Added ID | Imported name checked against hash | Flag |
 | --- | --- | ---: |
