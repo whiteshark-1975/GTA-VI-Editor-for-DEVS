@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Animal bulk review explains when a sighting came through a variant without an editable parent flag. A recorded variant still uses its own examination control.
+
 - Weapons now offers 24 mission loadouts for Jason and Lucia. Inspect the scene’s gear and stage only missing base weapons for the intended character.
 
 - Garage now lets you mark or clear first-visit tutorial records at 13 mod shops, individually or by search results.

@@ -8690,6 +8690,7 @@ function planAnimalBulk(entries, operation, pending) {
     if(operation==="examine"&&row.animalStatus==="Undiscovered")return {...result,reason:"Discover this animal first"};
     if(operation==="discover"&&row.animalAliasUnconfirmed)return {...result,reason:"Variant discovery count unconfirmed · Parent unavailable"};
     if(operation==="discover"&&["Seen","Examined","Seen via variant","Examined via variant"].includes(row.animalStatus))return {...result,reason:"Already discovered"};
+    if(!source&&row.animalStatus==="Seen via variant")return {...result,reason:"Seen through a variant · Parent flag unavailable"};
     if(!source || source.readOnly)return {...result,reason:"No verified edit for this saved record"};
     const together=source===sighting&&operation==="complete";
     if(together&&!row.discoverExamined?.path)return {...result,reason:"Combined discovery and examination unavailable"};
