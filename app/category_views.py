@@ -976,6 +976,10 @@ def game_control(editor, path):
     fields = StatFields(editor)
     duplicates = duplicate_stat_keys(fields.stats)
     if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
+        import stats_progression
+        for control in stats_progression.standalone_controls(fields, duplicates):
+            if control["path"] == path:
+                return control
         for field in _race_history(fields, duplicates):
             if field["path"] == path:
                 return field

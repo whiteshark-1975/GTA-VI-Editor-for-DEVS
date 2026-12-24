@@ -2514,6 +2514,171 @@ function renderDeathShortcut(list){
   list.append(link);
 }
 
+function renderProgressionStats(list){
+  const rows=state.fields.filter(r=>r.progressionTarget!=null);
+  $(".pagination").hidden=true;
+  $("#fieldTotal").textContent=rows.length+(state.query?" matching counters":" counters");
+  $("#pageInfo").textContent=rows.length?rows.length+" counters":"0 results";
+  const add=(parent,tag,text="",className="")=>{
+    const node=document.createElement(tag);node.textContent=text;node.className=className;parent.append(node);return node;
+  };
+  const canonical=path=>String(path||"").replace(/\/(\d+)(?=\/|$)/g,(_,n)=>"/"+String(BigInt(n)));
+  const physical=item=>canonical(item.sourcePath||item.path);
+  const otherPending=item=>[...state.pending].some(([key,edit])=>
+    key!==pendingKey(item)&&physical(item)===physical(edit.item));
+  const pending=item=>state.pending.has(pendingKey(item))||otherPending(item);
+  const display=(item,value)=>item.unit==="money"&&/^\d+$/.test(String(value))?"$"+formattedStat(item.unit,value):formattedStat(item.unit,value);
+  const suggestion=(row,item)=>String(BigInt(item.value)>BigInt(row.progressionTarget)?item.value:row.progressionTarget);
+  const eligible=row=>{
+    const item=row.values[0];
+    return item.path&&!item.readOnly&&!pending(item)&&/^\d+$/.test(String(item.value));
+  };
+  const panel=add(list,"section","","progression-stats-panel");
+  const bar=add(panel,"header");
+  add(bar,"h2","Progression counters");
+  const auto=add(bar,"button","Auto-set visible","secondary");
+  auto.setAttribute("aria-haspopup","dialog");
+  const restore=add(bar,"button","Restore visible drafts","secondary");
+  add(panel,"p","Saved gameplay totals and their requirement targets. Challenge totals also update matching tracker scores. Individual results stay separate. Fenced proceeds leave your sales history and cash balance unchanged.","muted");
+  const summary=add(panel,"strong","","progression-stats-summary");
+  summary.setAttribute("aria-live","polite");
+  const scroll=add(panel,"div","","progression-stats-table");
+  const table=add(scroll,"table","","editor-table");
+  const head=add(add(table,"thead"),"tr");
+  for(const label of ["Counter","Saved value","Target","New value","Requirement"])add(head,"th",label);
+  const body=add(table,"tbody");
+  const inputs=[];
+  function refresh(){
+    const available=rows.filter(r=>r.values[0].path&&!r.values[0].readOnly);
+    const reached=available.filter(r=>BigInt(r.values[0].value)>=BigInt(r.progressionTarget)).length;
+    const drafts=available.filter(r=>state.pending.has(pendingKey(r.values[0]))).length;
+    summary.textContent=rows.length+" records · "+available.length+" editable · "+reached+" targets reached"+(drafts?" · "+drafts+" pending":"");
+    auto.disabled=!rows.some(eligible);
+    restore.disabled=!drafts;
+    for(const entry of inputs){
+      entry.button.disabled=otherPending(entry.item)||BigInt(entry.item.value)>=BigInt(entry.row.progressionTarget)&&
+        !state.pending.has(pendingKey(entry.item));
+    }
+  }
+  for(const row of rows){
+    const item=row.values[0],tr=add(body,"tr"),label=add(tr,"td",row.label);
+    add(label,"small",row.description,"muted");
+    add(tr,"td",display(item,item.value));
+    add(tr,"td",display(item,row.progressionTarget));
+    const edit=add(tr,"td");
+    if(item.readOnly||!item.path){
+      add(edit,"small",item.hint||"Record unavailable","muted");
+    }else{
+      if(item.unit==="ms")item.trialTime=true;
+      const input=inputFor(item);
+      input.setAttribute("aria-label",row.label+" · Counter");
+      edit.append(input);
+      bindPendingInput(input,item);
+      const button=add(edit,"button","Use target","secondary");
+      button.setAttribute("aria-label","Use target for "+row.label);
+      button.onclick=()=>{
+        input.value=formattedStat(item.unit,suggestion(row,item));
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+      };
+      if(otherPending(item)){
+        input.disabled=true;
+        add(edit,"small","This saved field has a pending edit on another screen.","muted");
+      }
+      inputs.push({item,input,row,button});
+      input.addEventListener("input",refresh);
+      input.addEventListener("change",refresh);
+    }
+    const goals=add(tr,"td");
+    for(const [amount,name] of row.progressionGoals)add(goals,"small",name+" · "+display(item,amount));
+  }
+  if(!rows.length)add(panel,"p","No matching progression counters.","muted");
+  restore.onclick=()=>{
+    for(const {item} of inputs)state.pending.delete(pendingKey(item));
+    renderFields();refreshApplyButton();
+  };
+  auto.onclick=()=>openProgressionStatsPreview(rows,auto,{add,display,suggestion,eligible,pending});
+  refresh();
+}
+
+function openProgressionStatsPreview(rows,opener,{add,display,suggestion,eligible,pending}){
+  const revision=state.revision,session=state.session;
+  const dialog=add(document.body,"dialog","","progression progression-stats-preview");
+  dialog.setAttribute("aria-label","Auto-set progression counters");
+  add(dialog,"h2","Auto-set visible counters");
+  add(dialog,"p","Suggestions preserve higher saved values. Edit any proposed value or deselect a record before adding the changes.","muted");
+  const status=add(dialog,"strong");status.setAttribute("aria-live","polite");
+  const area=add(dialog,"div","","pg-rows"),preview=add(area,"table");
+  const heading=add(add(preview,"thead"),"tr");
+  for(const label of ["Select","Counter","Saved value","Proposed value"])add(heading,"th",label);
+  const content=add(preview,"tbody");
+  const footer=add(dialog,"footer");
+  const cancel=add(footer,"button","Cancel","secondary");
+  const stage=add(footer,"button","Add to changes (0)","primary");
+  const proposed=[];
+  function parse(entry){
+    const value=parseInput(entry.input);
+    const max={int32:2147483647n,u32:4294967295n,int64:9223372036854775807n}[entry.item.gameType];
+    if(!/^\d+$/.test(String(value))||!max||BigInt(value)>max)
+      throw Error("Enter a nonnegative whole number within the saved field range.");
+    return String(BigInt(value));
+  }
+  function update(){
+    let n=0,invalid=0;
+    for(const entry of proposed){
+      let value=null;
+      try{value=parse(entry);entry.input.setCustomValidity("");entry.input.removeAttribute("aria-invalid");}
+      catch(error){entry.input.setCustomValidity(error.message);entry.input.setAttribute("aria-invalid","true");}
+      if(value!==null&&value===String(entry.item.value))entry.check.checked=false;
+      entry.check.disabled=value===String(entry.item.value);
+      if(entry.check.checked){if(value===null)invalid++;else n++;}
+    }
+    status.textContent=n+" changes · "+(rows.length-proposed.length)+" unavailable or pending"+(invalid?" · "+invalid+" invalid":"");
+    stage.textContent="Add to changes ("+n+")";
+    stage.disabled=!n||!!invalid;
+  }
+  for(const row of rows){
+    const item=row.values[0],tr=add(content,"tr"),select=add(tr,"td");
+    add(tr,"td",row.label);
+    add(tr,"td",display(item,item.value));
+    const cell=add(tr,"td");
+    if(!eligible(row)){
+      select.textContent="—";
+      cell.textContent=pending(item)?"Pending edit":item.hint||"Unavailable";
+      continue;
+    }
+    const check=add(select,"input");check.type="checkbox";
+    check.setAttribute("aria-label","Select "+row.label);
+    const input=inputFor(item);
+    input.setAttribute("aria-label","Target for "+row.label);
+    input.value=formattedStat(item.unit,suggestion(row,item));
+    check.checked=suggestion(row,item)!==String(item.value);
+    cell.append(input);
+    const entry={row,item,input,check};proposed.push(entry);
+    check.onchange=update;
+    input.oninput=()=>{check.checked=true;update();};
+  }
+  cancel.onclick=()=>dialog.close();
+  dialog.onclose=()=>{dialog.remove();opener.focus();};
+  stage.onclick=()=>{
+    if(state.session!==session||state.revision!==revision||state.applying||state.historyBusy){
+      status.textContent="Save changed. Reopen this preview.";return;
+    }
+    try{
+      const changes=proposed.filter(entry=>entry.check.checked).map(entry=>{
+        if(pending(entry.item))throw Error("A selected field has a pending edit. Reopen the preview.");
+        const value=parse(entry);
+        return {key:pendingKey(entry.item),item:entry.item,value,
+          expected:entry.item.expected??entry.item.value,
+          description:entry.row.label+" · "+display(entry.item,entry.item.value)+" → "+display(entry.item,value),
+          origin:{area:"stats",tab:"progression-counters"}};
+      });
+      for(const {key,...change} of changes)state.pending.set(key,change);
+      dialog.close();renderFields();refreshApplyButton();
+    }catch(error){status.textContent=error.message;}
+  };
+  update();dialog.showModal();
+}
+
 function renderFields() {
   const list = $("#fieldList");
   if(state.fieldRead){
@@ -2521,6 +2686,10 @@ function renderFields() {
     return;
   }
   list.replaceChildren();
+  if(state.selectedDomain==="stats"&&state.selectedSubnav==="progression-counters"){
+    renderProgressionStats(list);
+    return;
+  }
   renderStudiedCounters(list);
   if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
   if(state.selectedDomain==="story-recap")renderStoryEvidence(list);

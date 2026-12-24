@@ -1129,6 +1129,20 @@ dialog.progression[open]{display:flex;flex-direction:column;gap:12px}
 .progression .pg-review li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px;border-top:1px solid var(--border)}
 .progression .pg-review button{padding:4px 8px;font-size:12px}
 .progression .pg-cheat-pending{min-width:0;color:var(--muted);font-size:11px}
+.progression-stats-panel{display:grid;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px}
+.progression-stats-panel header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:static;background:none;padding:0}
+.progression-stats-panel h2{margin:0 auto 0 0;font-size:19px}
+.progression-stats-panel p{margin:0;font-size:13px;line-height:1.55}
+.progression-stats-summary{color:var(--accent);font-size:13px}
+.progression-stats-table{overflow:auto;min-width:0;border:1px solid var(--border);border-radius:8px}
+.progression-stats-table table{width:100%;min-width:680px;table-layout:auto;font-variant-numeric:tabular-nums}
+.progression-stats-table td{vertical-align:middle}
+.progression-stats-table td:first-child{min-width:160px;font-weight:600}
+.progression-stats-table small{display:block;font-weight:400;font-size:12px;line-height:1.5;margin:2px 0}
+.progression-stats-table td:nth-child(4) input{width:132px;margin-right:6px}
+.progression-stats-table td:nth-child(4) button{font-size:11px;padding:4px 8px;margin-top:3px}
+.progression-stats-preview td:nth-child(4) input{max-width:160px}
+.progression-stats-preview input[aria-invalid=true]{outline:1px solid #ff7070}
 .pg-collection-records td:first-child{width:64px;text-align:center}
 .pg-collection-records th:first-child{text-align:center}
 .pg-collection-records td:nth-child(2){font-weight:600}

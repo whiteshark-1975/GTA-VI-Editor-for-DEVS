@@ -138,6 +138,7 @@ DOMAINS = (
         "sections": ("0635cbd9",),
         "subnav": (
             {"id": "all-stats", "title": "All Stats", "section": "0635cbd9"},
+            {"id": "progression-counters", "title": "Progression counters", "section": "0635cbd9"},
             {"id": "completion", "title": "Completion", "section": "0635cbd9"},
             {"id": "consumption", "title": "Consumption", "section": "0635cbd9"},
             {"id": "shops-venues", "title": "Shops & venues", "section": "0635cbd9"},
@@ -1812,6 +1813,9 @@ class SaveEditor:
             rows, robbery_menu, robbery_summary, _ = robbery_fields.fields(self._save, subnav)
         elif domain=="stats" and subnav=="consumption":
             rows=consumption_records.rows(self)
+        elif domain=="stats" and subnav=="progression-counters":
+            import stats_progression
+            rows=stats_progression.rows(self)
         elif domain=="stats" and subnav=="shops-venues":
             rows=shop_records.rows(self)
             shop_categories=sorted({row["shopCategory"] for row in rows})

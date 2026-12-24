@@ -46,6 +46,8 @@ Add stops from multiple categories, choose a card site and use Nearest first to 
 
 ## Stats
 
+In **Progression counters**, search by activity or reward. A shared counter appears once with each target listed. Choose an individual value or review the filtered targets before applying. Changing a counter alone does not grant a reward or replay an activity.
+
 Find 31 newly named fields in Stats and Driving History. Review lethal and nonlethal gradings in Combat, water timers in Travel, and golf and pool records in All Stats. Restore a single edited value without clearing the rest of the draft.
 
 Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths**. Search for **Deaths by combat** to go straight to that row. Total deaths, causes and character values are independent. Changing a cause leaves every other count as saved. Mission deaths and suicides share their edits with All Stats.

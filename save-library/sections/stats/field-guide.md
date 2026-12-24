@@ -1,5 +1,11 @@
 # Finding a saved field
 
+## Progression counters
+
+The 42 simple catalogue conditions with an explicit stat reference share 32 gameplay counters. The separate drawbridge requirement adds one more. The editor groups the 43 requirements by base, qualifier and scope. Check the stored integer type and reject repeated identities. Keep 64-bit values as decimal strings.
+
+Each row represents one saved counter. Ten counters each serve two requirements. For example, evading three-star wanted levels has targets of 25 and 50. Show both goals but offer the higher value only once. Keep higher saved values. A saved counter can differ from a challenge tracker and from its reward flag. Use the existing specialised edit paths for range medals, challenge totals and partner records so a second page cannot bypass their consistency checks.
+
 ## All Stats
 
 Choose **Edit in place** for direct controls or **Compact view** for readable durations and totals. Select a summary card to jump to its exact value. Use the group shortcuts to jump within the page. A dash means the save has no corresponding value for that owner. Shared values are under All. Apply changes commits the draft to the working copy.
