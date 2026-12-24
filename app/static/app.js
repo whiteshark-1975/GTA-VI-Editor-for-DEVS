@@ -7279,7 +7279,7 @@ function renderHuntingSales(list){
     const conflict=()=>[...state.pending.values()].some(c=>{if(c.item.mode==="hunting_sale"||c.item.section!=="0635cbd9")return false;const path=c.item.sourcePath||c.item.path;return targets.has(path)||data.sourcePaths.some(p=>p.startsWith(path+"/"));});
     const dialog=add(document.body,"dialog","","hunting-sales-dialog");dialog.setAttribute("aria-label","Hunting sale history planner");
     add(dialog,"h2","Hunting sale history planner");
-    add(dialog,"p","Record sale history at known commodity prices. Adds the corresponding species and Bret counters while preserving their existing differences. Inventory, cash balances, discoveries, kills and target decks are separate.","muted");
+    add(dialog,"p","Record sale history at known commodity prices. Bulk uses the lowest-priced Good offer, preferring the species’ ordinary name. Review exact choices below. Inventory, balances, discoveries, kills and target decks are separate.","muted");
     const facts=add(dialog,"div","","hunting-sales-facts");
     add(facts,"span",`Animals · ${totals.sold} · ${money(totals.cash)}`);add(facts,"span",`Bret · ${totals.bretSold} · ${money(totals.bretCash)}`);
     add(facts,"span",`${totals.unique} unique · ${totals.legendary} legendary`);
