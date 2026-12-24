@@ -1850,6 +1850,9 @@ class SaveEditor:
             import barber_fields
             page["barber"]=barber_fields.snapshot(current)[page["who"]]
             if page["who"]=="lucia":
+                import salon_fields
+                page["salon"]=salon_fields.snapshot(current)
+            if page["who"]=="lucia":
                 import story_hair_fields
                 page["storyHair"]=story_hair_fields.snapshot(current)
             rows = [page]

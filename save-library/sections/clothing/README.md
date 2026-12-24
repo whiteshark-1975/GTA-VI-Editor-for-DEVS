@@ -1,5 +1,13 @@
 # Wardrobe, appearance and tattoos
 
+## Nail salon
+
+The inventory catalogue contains 111 Lucia manicure and five pedicure entries. Their kit names match all 116 IDs. The English table names 108. For the other eight, show the model design number without inferring the colour.
+
+On the reference save the equipped e73f6963 manicure has a quantity-one wardrobe row and four matching appearance kits. Switching must preserve the row identity, parent, quantity, equipped flag and layout of each matching look. Natural toenails 70dae552 have four appearances and no corresponding purchased row. The early save has no purchased polish or matching manicure kit. A plain inventory grant produced an unequipped item and cannot serve as a salon purchase.
+
+Compare a first manicure and first pedicure on separate branches from the same natural save, then remove each through the salon and reload. Record the inventory parent, equipped flag and exact kit substitutions before adding first-purchase support.
+
 ## Barber services
 
 The engine offers 197 choices for Lucia and 216 for Jason. The 413 character and service combinations include shared colours and story looks. The item table provides 348 direct text joins and 46 offers also match the independent strand preset table. Separate catalogue choice, row item, model and worn appearance. For example, Jason’s Heavy Stubble uses shop item 43987b75 and appearance 6ce0ddaa. Light Brown beard colour 0a583c2e maps to 7e926c2d and four supporting shade kits.

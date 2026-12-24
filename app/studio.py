@@ -1267,7 +1267,7 @@ def batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock',
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit',
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1516,6 +1516,10 @@ def batch(editor, body, verify, preview=False):
         if radio_changes:
             import radio_fields
             effects.extend(radio_fields.apply(stage,original,radio_changes,EditorError))
+        salon_changes=[c for c in changes if c.get("mode")=="salon_edit"]
+        if salon_changes:
+            import salon_fields
+            effects.extend(salon_fields.apply(stage,original,salon_changes,EditorError))
         barber_changes=[c for c in changes if c.get("mode")=="barber_edit"]
         if barber_changes:
             import barber_fields

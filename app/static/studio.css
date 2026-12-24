@@ -2921,3 +2921,11 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .radio-station summary {cursor:pointer;font-weight:600;}
 .radio-records {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px;}
 .radio-record {display:flex;gap:12px;justify-content:space-between;padding:6px 10px;background:#182939;border-radius:4px;}
+.radio-record {align-items:center;justify-content:space-between;min-width:0;}
+.radio-record > span {width:auto;min-width:0;white-space:nowrap;}
+.radio-flags input[type=checkbox] {width:18px!important;height:18px!important;flex:0 0 18px;margin:0;}
+.radio-vault label {white-space:nowrap;width:auto;}
+.radio-tools input[type=search] {flex:1;min-width:180px;width:auto;}
+.radio-tools select {width:auto;min-width:180px;}
+.salon-editor {margin-top:16px;}
+.salon-editor .barber-card {min-height:245px;}
