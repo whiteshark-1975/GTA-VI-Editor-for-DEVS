@@ -14091,11 +14091,11 @@ async function openProgression(opener,mission=""){
       action:["Edit stored progress where the save contains a single numeric score. Completion, linked rewards and gameplay counters stay unchanged.",
         ["Action","Saved status","Stored progress","New value","Reward link"],report.awards.filter(r=>r.kind==="action").map(r=>({
           cells:[r.name,mark(r.done),r.scores.join(" · ")||"—",r.field?"":"—",r.rewardLinked?"Linked":"—"],state:mark(r.done),item:r.field,proposed:r.field?.value}))],
-      cheats:["Compare the saved tracker with the live counter. Select a locked menu entry to unlock it without changing your stats. Multi-part conditions have no single target.",
+      cheats:["Compare the saved tracker with the live counter. Select a locked cheat to unlock its saved flag. Multi-part conditions have no single target.",
         ["Cheat and requirement","Target","Score","Counter","Tracker","Menu"],report.cheats.map(r=>({
           cells:[r.name,fmt(r.threshold),fmt(r.savedScore),fmt(r.counter),mark(r.trackerDone),r.unlocked?"Unlocked":"Locked"],
           note:r.condition,state:r.unlocked?"Unlocked":r.trackerDone?"Completed but locked":r.eligible?"Target met":"Locked",
-          item:r.controlPath&&r.unlocked===false?{section:"3000010d",mode:"cheat",path:r.controlPath,value:false}:null}))],
+          item:r.unlocked===false?(r.extraControl||(r.controlPath?{section:"3000010d",mode:"cheat",path:r.controlPath,value:false}:null)):null}))],
       counters:["Select gameplay counters to set. Adjust the suggestions before applying. Stored tracker scores stay separate. Shared counters use the highest target. Times use milliseconds. Only directly linked counters are listed.",
         ["Requirement","Saved","Target","New value"],[...counters.values()].map(r=>({
           cells:[r.names.join(" / "),fmt(r.counter),r.targets.map(fmt).join(" / "),""],note:r.conditions.join(" · "),state:BigInt(r.counter)<BigInt(r.threshold)?"Below target":"Target reached",
@@ -14119,10 +14119,10 @@ async function openProgression(opener,mission=""){
     function selectedChanges(){
       const chosen=new Map(picks);
       if(linkCheck.checked)for(const cheat of report.cheats){
-        if(!cheat.counterField||!cheat.controlPath||cheat.unlocked!==false)continue;
+        if(!cheat.counterField||!(cheat.controlPath||cheat.extraControl)||cheat.unlocked!==false)continue;
         const row=picks.get(pendingKey(cheat.counterField));
         if(!row||!/^[0-9]{1,19}$/.test(row.proposed)||BigInt(row.proposed)<BigInt(cheat.threshold))continue;
-        const item={mode:"cheat",section:"3000010d",path:cheat.controlPath};
+        const item=cheat.extraControl||{mode:"cheat",section:"3000010d",path:cheat.controlPath};
         const key=pendingKey(item);
         if(!state.pending.has(key)&&!chosen.has(key))chosen.set(key,{item,linked:cheat.name});
       }
@@ -14275,6 +14275,11 @@ async function openProgression(opener,mission=""){
           const cats=state.domains.find(d=>d.id==="cheats").subnav;
           const rows=(await Promise.all(cats.map(c=>api("/api/fields?section=3000010d&domain=cheats&subnav="+encodeURIComponent(c.id)+"&limit=100")))).flatMap(p=>p.fields);
           for(const plan of planCheatBulk(rows,state.pending))if(plan.change&&chosen.has(plan.key))changes.push(plan);
+        }
+        for(const [key,r] of chosen)if(r.item.mode==="cheat_extra"){
+          const item=r.item;
+          changes.push({key,change:{item,expected:item.expected,value:true,
+            description:item.label+" · Unlock flag",origin:{area:"cheats",tab:"player"}}});
         }
         for(const [key,r] of chosen)if(r.item.mode==="profile_award"){
           const item={...r.item,label:r.cells[0],recordName:r.cells[0]};

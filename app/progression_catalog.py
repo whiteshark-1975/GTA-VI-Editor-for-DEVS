@@ -202,11 +202,19 @@ def read(data, stat_path=None):
     counts = _counter_keys(stats)
     cheats = []
     actual = {r["tracker"]: r for r in ch.read_cheats(data)["cheats"]}
+    import cheat_extras
+    extra_controls = {f["cheatExtra"]: f for f in cheat_extras.controls(save)} if actual else {}
     for tracker, unlock, threshold, base, qualifier, scope in meta["cheats"]:
         row = actual.get(tracker)
         if not row or row["id"] != unlock:
             continue
         limit = int(threshold) if threshold else None
+        is_jump = int(unlock, 16) == cheat_extras.SUPER_JUMP
+        if is_jump:
+            # The drawbridge requirement and this stat triple were verified
+            # independently in the extra-cheat view.
+            limit = 50
+            base, qualifier, scope = (fl.hexid(fl.h(k)) for k in ("drawbridgejump", 0, fl.STORY))
         score, counter, field = None, None, None
         saved = records.get((ch.CHEAT_SET, int(tracker, 16)), [])
         if limit is not None and base and qualifier and scope and len(saved) == 1:
@@ -231,7 +239,8 @@ def read(data, stat_path=None):
         cheats.append(dict(name=row["name"], id=unlock, threshold=limit, counterField=field,
                            savedScore=_browser_integer(score), counter=_browser_integer(counter), trackerDone=row["trackerDone"],
                            unlocked=row["unlocked"], eligible=eligible,
-                           controlPath="/cheat/" + unlock if row["name"] != "Super Jump" else None,
+                           controlPath="/cheat/" + unlock if not is_jump else None,
+                           extraControl=extra_controls.get("super-jump") if is_jump else None,
                            condition=row["condition"]))
     action_controls = dict(action_fields(text))
     awards = []

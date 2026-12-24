@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Fixed the missing Super Jump checkbox in Cheats → Review cheat requirements. It uses the same unlock flag as Additional switches.
+
 - Open Progression review from Challenges, Cheats, Collections or Story Recap. Filter saved records and review selections across tabs before applying.
 - Complete selected local profile awards. Edit existing numeric action scores independently of rewards.
 - Auto-set gameplay counters with editable targets and optional linked cheat unlocks. Shared counters appear once. Exact 64-bit values survive export.

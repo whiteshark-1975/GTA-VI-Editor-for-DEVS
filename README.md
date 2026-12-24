@@ -1,6 +1,6 @@
 # GTA VI Editor for DEVS
 
-**Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, local awards, 43 additional discoveries and mission branch comparisons.
+**Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, a Super Jump checkbox, local awards, 43 additional discoveries and mission branch comparisons.
 
 **New in Preview 11** · [Grant one card, a selection or all 480](GUIDE.md#cards) with linked pickup records. Repair older collections without changing inventory.
 

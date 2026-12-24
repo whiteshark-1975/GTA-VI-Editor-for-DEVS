@@ -372,7 +372,7 @@ Open **Challenges → Profile & action awards**, **Cheats → Review cheat requi
 
 - **Profile awards** shows 54 local records grouped by their internal achievement categories. Select an incomplete entry or select all visible entries. The editor cannot award PSN trophies.
 - **Action awards** shows 16 records. When an incomplete record contains one recognised score, type a new value. The editor preserves the completion flag and linked rewards. A dash means the save has no supported score there.
-- **Cheats** separates the target, tracker score, gameplay counter and menu flag. Super Jump retains its separate control under Player. Use the status filter to find completed trackers with locked flags.
+- **Cheats** separates the target, tracker score, gameplay counter and menu flag. Select Super Jump here or use Player → Additional switches. Both edit the same saved flag without changing the drawbridge jump count. Use the status filter to find completed trackers with locked flags.
 - **Auto-set counters** offers a suggested value that preserves higher progress. Change it before staging. For a shared 25 and 50 target, 25 qualifies for the first flag and 50 qualifies for both. Select **Include linked menu unlocks** to preview eligible flags. Stored tracker scores remain separate. Time counters use milliseconds.
 
 ### Collections and unlocks
