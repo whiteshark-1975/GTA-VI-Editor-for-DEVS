@@ -4811,6 +4811,11 @@ globalThis.recordChecklist=(parent,table,body,fields,primary)=>{
     addFilter("Multiple entries",items=>items.some(v=>v.inventoryCount>1));
     addFilter("Inventory unknown",items=>items.some(v=>v.inventoryCount==null));
   }
+  if(state.selectedDomain==="weapons"&&state.selectedSubnav==="variants"){
+    const missing=row=>row.values.some(v=>v.mode==="kit_collected"&&v.value===false);
+    const count=fields.filter(missing).length;
+    if(count)option("Missing kit · "+count,(_,i)=>missing(fields[i]),missing);
+  }
   parent.append(bar);
 
 };

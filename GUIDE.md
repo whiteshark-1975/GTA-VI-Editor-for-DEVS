@@ -149,6 +149,8 @@ In **Standouts**, choose **Mark kits collected** to edit the separate kit flags.
 
 ## Weapons
 
+To update only variant collection, open **Variants → Bulk weapon progress → Mark kits collected**. Use current results, all variants or a hand-picked group. Select matching missing kits and check the preview before applying. This flag is shared. Giving a weapon, fitting a kit and discovering it remain separate actions.
+
 Give the Arras Flasher or Machete to Jason, Lucia or both. In Bulk weapon progress, expand a skip reason to see the affected weapons and characters. Discovery stays separate. The Pipe Wrench and Candy Suxxx Bat use labelled illustrations alongside 209 verified images.
 
 Choose **Bulk weapon progress**. Pick a character or both, then give base weapons, variants or both. Use the current filter, pick individual weapons or review all four lists. Expand the preview to see what the editor can add and what it skips. Use **Discover weapons** separately to update the compendium.

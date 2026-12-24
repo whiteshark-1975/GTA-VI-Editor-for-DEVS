@@ -1,5 +1,11 @@
 # Weapons, variants and ammo
 
+## Variant collection
+
+All 130 variant identities occur in both direct award item entries and unlock rules. These are configuration links. The saved **Kit collected** field is an independent shared boolean, separate from a character’s physical kit, fitted parts, award handling and compendium discovery.
+
+Use the existing checked `kit_collected` writer for each distinct path. When combining edits, leave an already staged value alone. Never infer the collection state from a grant or manufacture a stat from the item catalogue.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Read menu.tsv for the Progress list. Variant rows include the parent and slot. The discovery flag, shared unlock, character inventory and equipped kit are four separate checks. Check duplicate parent rows and preserve the active kit. The 228 discovery records include additional entries outside the 196 menu rows.

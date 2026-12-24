@@ -1866,6 +1866,10 @@ dialog:is(.vehicle-bulk-dialog,.weapon-bulk-dialog,.equipment-bulk-dialog) {widt
 :is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick) input {flex:none;accent-color:#66e8d6;width:17px;height:17px}
 :is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick):hover,:is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick):focus-within {border-color:#5bb7bd}
 :is(.vehicle-bulk-pick,.weapon-bulk-pick,.equipment-bulk-pick):has(:checked) {background:#123a3d;color:#adfff1}
+.weapon-picker-tools {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.weapon-picker-missing {display:flex;align-items:center;gap:5px;cursor:pointer}
+.weapon-picker-missing[hidden] {display:none}
+.weapon-picker-missing input {margin:0;width:17px;height:17px;accent-color:#66e8d6}
 :is(.vehicle-bulk-count,.weapon-bulk-count,.equipment-bulk-count) {background:#102e35;color:#9cf4e6;padding:12px;border-radius:8px;line-height:1.5;font-size:14px;font-weight:600}
 :is(.vehicle-bulk-details,.weapon-bulk-details,.equipment-bulk-details) summary {cursor:pointer;color:#abdbff;font-size:14px;padding:5px 0}
 :is(.vehicle-bulk-details,.weapon-bulk-details,.equipment-bulk-details) li {list-style:none;padding:6px 0;font-size:13px;border-bottom:1px solid #243649}

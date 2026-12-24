@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Mark weapon kits collected independently of ownership and discovery. Choose individual variants, filtered results or all 130 and review the selection before applying.
+
 - Garage search recognizes property areas as well as display names. Hand-pick garages to unlock in one batch and review which locations require individual confirmation.
 
 - Find all 281 standouts across 143 model families. Jump from a base vehicle to its variants, then edit individual results or the filtered group.

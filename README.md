@@ -52,7 +52,7 @@ Extract the whole ZIP before starting **Whiteshark GTA VI Editor.exe**.
 | [Garage](GUIDE.md#garage) | Find garages by name or area, select several to unlock, inspect stored vehicles or use **Add vehicle** in an eligible space. |
 | [Wardrobe](GUIDE.md#wardrobe) | Find reward garments, compare unlock records with ownership, edit saved outfits piece by piece, [give clothing in bulk](docs/wardrobe-bulk.png) and try body or face presets. |
 | [Vehicles](GUIDE.md#vehicles) | Check discovery and driven status separately. Open matching standouts from a base vehicle and edit a filtered model family. |
-| [Weapons](GUIDE.md#weapons) | Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
+| [Weapons](GUIDE.md#weapons) | Mark selected kits collected without changing loadouts. Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
 | [Animals](GUIDE.md#animals) | [Discover or examine](docs/animal-progress.png) by category, filter, selection or all 255 entries. |
 | [Equipment](GUIDE.md#equipment) | [Review 12 tools](docs/equipment.png), compare character inventories and edit usage independently. |
 | [Collections](GUIDE.md#collections) | [Give unheld cards](docs/collection-review.png) and compare ownership with pickup evidence. Explore street art, murals and underwater discoveries. |

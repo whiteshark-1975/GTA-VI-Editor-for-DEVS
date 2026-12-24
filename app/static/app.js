@@ -7950,7 +7950,7 @@ function renderVehicleBulk(list) {
 const weaponBulkTabs=new Set(["guns","melee","explosives","variants"]);
 
 function weaponBulkApplies(operation,tabId) {
-  return operation==="base" ? tabId!=="variants" : operation!=="variants" || tabId==="variants";
+  return operation==="base" ? tabId!=="variants" : !["variants","kit_collected"].includes(operation) || tabId==="variants";
 }
 
 function planWeaponBulk(rows, operation, owners, pending) {
@@ -7958,9 +7958,21 @@ function planWeaponBulk(rows, operation, owners, pending) {
   return rows.flatMap(({row,tab,tabId})=>{
     const variants=tabId==="variants";
     if(!weaponBulkApplies(operation,tabId)) return [];
-    return (operation==="discover"?[""]:owners).map(owner=>{
+    return (["discover","kit_collected"].includes(operation)?[""]:owners).map(owner=>{
       const result={name:row.label,tab,owner};
       const skip=reason=>({...result,reason:weaponReason(reason)});
+      if(operation==="kit_collected"){
+        const item=row.values.find(v=>v.mode==="kit_collected"&&!v.readOnly);
+        if(!item?.path||typeof item.value!=="boolean")return skip("No verified kit flag in this save");
+        const key=pendingKey(item);
+        if(pending.has(key))return skip("Already has a pending change");
+        if(item.value)return skip("Already collected");
+        if(targets.has(key))return skip("Same saved record is already included");
+        targets.add(key);
+        const description="Mark kit collected";
+        return {...result,key,description,change:{item:{...item,recordName:row.label},value:true,
+          expected:item.expected??item.value,description,origin:{area:"weapons",tab:tabId}}};
+      }
       const field=row.values.find(v=>v.label===(owner||"Discovered"));
       if(!field) return skip("No verified record in this save");
       const item=!owner||variants?field:field.grant;
@@ -8007,7 +8019,7 @@ function renderWeaponBulk(list) {
     const dialog=add(document.body,"dialog","","weapon-bulk-dialog");
     dialog.setAttribute("aria-label","Bulk weapon progress");
     add(dialog,"h2","Bulk weapon progress");
-    add(dialog,"p","Giving weapons and adding discoveries are separate. Existing weapon setups are kept.","muted");
+    const help=add(dialog,"p","Giving weapons and adding discoveries are separate. Existing weapon setups are kept.","muted");
     const controls=add(dialog,"div","","weapon-bulk-controls");
     function select(label, options, value){
       const wrap=add(controls,"label",label+" ");
@@ -8017,13 +8029,26 @@ function renderWeaponBulk(list) {
       return el;
     }
     const operation=select("Action",[["base","Give base weapons"],["variants","Give variants"],
-      ["give","Give weapons and variants"],["discover","Discover weapons"]],current.id==="variants"?"variants":"base");
+      ["give","Give weapons and variants"],["discover","Discover weapons"],["kit_collected","Mark kits collected"]],current.id==="variants"?"variants":"base");
     const owner=select("Character",[["Lucia","Lucia"],["Jason","Jason"],["both","Both characters"]],"both");
     const scope=select("Scope",[["current","Current category and filter"],["all","All Weapons tabs"],
       ["selected","Pick weapons"]],"current");
     const manual=add(dialog,"section","","weapon-bulk-selection");
     const search=add(add(manual,"label","Find weapons to select "),"input");
     search.type="search";
+    const pickerTools=add(manual,"div","","weapon-picker-tools");
+    const selectMatching=add(pickerTools,"button","Select matching","secondary");
+    const clearMatching=add(pickerTools,"button","Clear matching","secondary");
+    selectMatching.type=clearMatching.type="button";
+    const missingLabel=add(pickerTools,"label","","weapon-picker-missing");
+    const missing=add(missingLabel,"input");
+    missing.type="checkbox";
+    missing.checked=true;
+    add(missingLabel,"span","Missing kits only");
+    const selectedLabel=add(pickerTools,"label","","weapon-picker-missing");
+    const showSelected=add(selectedLabel,"input");
+    showSelected.type="checkbox";
+    add(selectedLabel,"span","Show selected");
     const choices=add(manual,"div","","weapon-bulk-choices");
     const count=add(dialog,"p","","weapon-bulk-count");
     count.setAttribute("aria-live","polite");
@@ -8044,7 +8069,12 @@ function renderWeaponBulk(list) {
         operation.value,owner.value==="both"?["Lucia","Jason"]:[owner.value],state.pending);
     }
     function draw(){
-      owner.parentElement.hidden=operation.value==="discover";
+      const kits=operation.value==="kit_collected";
+      owner.parentElement.hidden=operation.value==="discover"||kits;
+      missingLabel.hidden=!kits;
+      scope.options[1].textContent=kits?"All variants":"All Weapons tabs";
+      help.textContent=kits?"Marking kits collected changes only the saved kit flags. Weapon discovery, ownership and setups are unchanged.":
+        "Giving weapons and adding discoveries are separate. Existing weapon setups are kept.";
       if(loading) return;
       const rows=plan();
       const ready=rows.filter(row=>row.change).length;
@@ -8058,25 +8088,41 @@ function renderWeaponBulk(list) {
           row.reason?"muted":"");
     }
     const candidates=()=>rows.filter(row=>weaponBulkApplies(operation.value,row.tabId));
+    const kitFlag=row=>row.values.find(v=>v.mode==="kit_collected"&&!v.readOnly);
+    function matching(){
+      if(showSelected.checked)return candidates().filter(row=>state.weaponSelection.has(identity(row)));
+      const term=search.value.trim().toLowerCase();
+      return candidates().filter(({row,tab})=>[row.label,row.description,tab].join(" ").toLowerCase().includes(term)&&
+        (operation.value!=="kit_collected"||!missing.checked||kitFlag(row)?.value===false));
+    }
+    function pickerStatus(){
+      const found=matching();
+      selectMatching.disabled=!found.some(row=>!state.weaponSelection.has(identity(row)));
+      clearMatching.disabled=!found.some(row=>state.weaponSelection.has(identity(row)));
+    }
     function drawChoices(){
       choices.replaceChildren();
       if(loading) return;
-      const term=search.value.trim().toLowerCase();
-      const found=candidates().filter(({row,tab})=>[row.label,row.description,tab].join(" ").toLowerCase().includes(term));
+      const found=matching();
       for(const row of found){
         const choice=add(choices,"label","","weapon-bulk-pick");
         const tick=add(choice,"input");
         tick.type="checkbox";
         const id=identity(row);
         tick.checked=state.weaponSelection.has(id);
-        add(choice,"span",row.row.label+" · "+row.tab);
+        const flag=kitFlag(row.row);
+        const status=operation.value==="kit_collected" ? (flag?.value===true?" · Collected":flag?.value===false?" · Missing kit":" · Unknown kit") : "";
+        add(choice,"span",row.row.label+" · "+row.tab+status);
         tick.onchange=()=>{
           if(tick.checked) state.weaponSelection.add(id);
           else state.weaponSelection.delete(id);
-          draw();
+          if(showSelected.checked)drawChoices();
+          else{pickerStatus();draw();}
         };
       }
       if(!found.length) add(choices,"p","No weapons match this search.","muted");
+      pickerStatus();
+      draw();
     }
     function read(tab, filtered=false){
       const id=tab.id+(filtered?"/filtered":"");
@@ -8126,6 +8172,16 @@ function renderWeaponBulk(list) {
     };
     owner.onchange=draw;
     search.oninput=drawChoices;
+    missing.onchange=drawChoices;
+    showSelected.onchange=()=>{search.disabled=missing.disabled=showSelected.checked;drawChoices();};
+    selectMatching.onclick=()=>{
+      for(const row of matching())state.weaponSelection.add(identity(row));
+      drawChoices();
+    };
+    clearMatching.onclick=()=>{
+      for(const row of matching())state.weaponSelection.delete(identity(row));
+      drawChoices();
+    };
     stage.onclick=()=>{
       if(loading||state.revision!==revision||state.applying||state.historyBusy){
         count.textContent="The working save changed. Close this review and open it again.";
