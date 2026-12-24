@@ -72,7 +72,7 @@ async function api(path, options = {}) {
       const message=stalePlan?"The save or preview changed. Reload and preview again before applying.":payload.detail;
       notice.textContent=message+(state.pending.size?" Your pending edits are still here. Reloading discards them.":"");
     }
-    throw Object.assign(new Error(payload.detail || payload.error || "Request failed"),{code:payload.error});
+    throw Object.assign(new Error(payload.detail || payload.error || "Request failed"),{code:payload.error,inventoryCapacity:payload.inventoryCapacity});
   }
   return payload;
 }
@@ -11600,6 +11600,38 @@ function matchesRewardPreview(result,offers,choices){
       typeof choices[o.mode]==="boolean" && echoed[o.mode]===choices[o.mode]);
 }
 
+function inventoryCapacityLines(data){
+  if(!data)return [];
+  const lines=["Inventory entries · shared capacity"];
+  for(const row of data.owners){
+    const n=x=>x.toLocaleString();
+    if(row.before&&row.after)lines.push(`${row.who}: ${n(row.before.items)} → ${n(row.after.items)} (${row.delta>=0?"+":""}${n(row.delta)}) · ${n(row.room)} room · ${n(row.after.cap)} allowance`);
+    else if(row.before)lines.push(`${row.who}: ${n(row.before.items)} currently used · ${n(row.before.cap)} allowance`);
+    else lines.push(row.who+": inventory count unavailable");
+    if(row.aboveVerified)lines.push(`${row.who}: ${n(row.aboveVerified)} above the verified console size. Extra capacity is experimental.`);
+  }
+  if(data.failure)lines.push(`${data.failure.who}: remove at least ${data.failure.short.toLocaleString()} proposed entries and preview again.`);
+  lines.push(`Both characters’ vehicles use Lucia’s inventory. Verified console size: ${data.verified.toLocaleString()}. Normal editor allowance: ${data.standardAllowance.toLocaleString()}. Larger existing inventories retain their size.`);
+  return lines;
+}
+function renderInventoryCapacity(parent,data){
+  if(!data)return;
+  const add=(parent,tag,text)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;parent.append(el);return el;};
+  const panel=add(parent,"section");panel.className="inventory-capacity-review";
+  const lines=inventoryCapacityLines(data);
+  add(panel,"h3",lines.shift());
+  for(const line of lines)add(panel,"p",line);
+  for(const row of data.owners){
+    if(!row.before||!row.after)continue;
+    const changed=Object.keys(row.after.groups).filter(k=>row.before.groups[k]!==row.after.groups[k]);
+    if(!changed.length)continue;
+    const details=add(panel,"details");details.open=true;
+    add(details,"summary",row.who+" · changed inventory groups");
+    for(const key of changed)add(details,"p",key[0].toUpperCase()+key.slice(1)+": "+row.before.groups[key].toLocaleString()+" → "+row.after.groups[key].toLocaleString());
+  }
+  if(data.blocked)add(panel,"p","Back to pending changes. Discard individual additions or revise bulk selections, then preview again.");
+}
+
 function confirmLinkedRewards(offers, summary, preferences={}, previewChoices){
   return new Promise(resolve=>{
     const dlg=document.createElement("dialog");
@@ -11745,6 +11777,7 @@ function confirmLinkedRewards(offers, summary, preferences={}, previewChoices){
           const details=make(report,"details");
           make(details,"summary","Download SHA-256");
           make(details,"code",reviewedHash);
+          renderInventoryCapacity(report,result.inventoryCapacity);
           confirmButton.disabled=false;
           if(dlg.scrollHeight>dlg.clientHeight)footer.scrollIntoView({block:"nearest"});
         }catch(error){
@@ -11776,7 +11809,7 @@ function restoreHistoryFocus(preferred){
 
 $("#applyChanges").addEventListener("click", async () => {
   if ($("#applyChanges").disabled) return;
-  let canceled=false,committed=false,attemptedRewards=[];
+  let canceled=false,committed=false,attemptedRewards=[],capacityIssue;
   const pending = [...state.pending.values()];
   const before=state.revision;
   const reviewTitle=draftReviewTitle(pending);
@@ -11851,14 +11884,15 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
+    if (inventoryEdits || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
-      const summary=[...(check.effects||[])];
+      const summary=[...(check.effects||[]),...inventoryCapacityLines(check.inventoryCapacity)];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((check.inventoryCapacity || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
@@ -11891,7 +11925,7 @@ $("#applyChanges").addEventListener("click", async () => {
         payload.rewardChoices=decision.choices;
         if(decision.reviewedHash)payload.previewSha256=decision.reviewedHash;
         attemptedRewards=rewardDecisions(check.rewardOffers,payload.rewardChoices);
-        if(preset&&check.rewardOffers.some(o=>payload.rewardChoices[o.mode]!==preset.rewardPreferences?.[o.mode])){
+        if((preset&&check.rewardOffers.some(o=>payload.rewardChoices[o.mode]!==preset.rewardPreferences?.[o.mode]))||(!preset&&!decision.reviewedHash&&(inventoryEdits||check.inventoryCapacity||check.rewardOffers.some(o=>payload.rewardChoices[o.mode] && /^(kit_|watch_)/.test(o.mode))))){
           const updated=await api("/api/studio/preview",{
             method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
           });
@@ -11899,7 +11933,7 @@ $("#applyChanges").addEventListener("click", async () => {
             throw Error("Could not verify the revised reward preview. Your original selection is still pending.");
           }
           const decisions=rewardDecisions(updated.rewardOffers,payload.rewardChoices);
-          if(!confirm(["Updated reward preview",...decisions,"Keep the staged activity edits and apply these reward choices?","Cancel keeps your original selection pending."].join("\n"))){
+          if(!confirm(["Updated reward preview",...decisions,...inventoryCapacityLines(updated.inventoryCapacity),"Keep the staged activity edits and apply these reward choices?","Cancel keeps your original selection pending."].join("\n"))){
             canceled=true;return;
           }
           payload.previewSha256=updated.download.sha256;
@@ -11915,6 +11949,7 @@ $("#applyChanges").addEventListener("click", async () => {
     state.pending.clear();
     toast(pending.length + (pending.length === 1 ? " change applied" : " changes applied"));
   } catch (error) {
+    capacityIssue=error.inventoryCapacity;
     if(attemptedRewards.length && ["stale_field","session_changed"].includes(error.code))
       $("#sessionWarning").textContent+=" Reward confirmation expired. Choose again after reload. Last choices · "+attemptedRewards.join(" · ");
     if(["stale_field","session_changed"].includes(error.code)){
@@ -11942,6 +11977,7 @@ $("#applyChanges").addEventListener("click", async () => {
     state.applying = false;
     $("#editorPanel").inert = false;
     refreshApplyButton();
+    if(capacityIssue)globalThis.openInventoryCapacityReview?.(capacityIssue);
     if(canceled)$("#applyChanges").focus({preventScroll:true});
     if(committed && pending.length===1 && pending[0].item.mode==="variant_owner"){
       const controls=[...document.querySelectorAll('#fieldList input[data-mode="variant_owner"]')]

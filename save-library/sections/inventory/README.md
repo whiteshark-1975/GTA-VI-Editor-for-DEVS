@@ -1,5 +1,13 @@
 # Equipment, items and slots
 
+## Inventory space in Review changes
+
+Count Items rows per owner with invslots.status before and after staging the whole selection. Clothing, looks, weapons, vehicles, money and other rows sum to the owner's total. Both characters’ vehicles use Lucia’s inventory. A new vehicle may consume several entries. Raising the quantity on one existing row can cost zero.
+
+The largest observed loading inventory used 5,492 entries. The editor allows 300 additional entries and retains a larger starting allowance when present. Neither number establishes a console limit. On failure use the writer's owner, current usage, requested additions and allowance to calculate the shortfall. Removing one pending edit does not necessarily free one entry. Recalculate after revising the selection.
+
+The early save uses 162 entries for Lucia and 123 for Jason. The modified Company Cars example uses 2,022 and 746. Its 693 money rows for Lucia include 666 extra bank rows. Retain them. Never run cleanup as a side effect of preview or export.
+
 ## Pocket quantities
 
 Use the main inventory list under the character root. A pocket row has slot `dfb35a06`. Validate item, parent, row identity and current quantity together. Missing means zero for display. A new row needs a positive quantity and a fresh inventory identity. Leave cards, unrelated loot, usage history and storage untouched.

@@ -375,7 +375,7 @@ class Handler(BaseHTTPRequestHandler):
                       if str(exc) == "not_jsav" else "The save layout is incomplete or unsupported. Check the original file.")
             json_response(self, 400, {"error": "invalid_save", "detail": detail})
         except EditorError as exc:
-            json_response(self, 400, {"error": exc.code, "detail": exc.detail})
+            json_response(self, 400, {"error": exc.code, "detail": exc.detail, **({"inventoryCapacity":exc.inventory_capacity} if hasattr(exc,"inventory_capacity") else {})})
         except (ValueError, KeyError, OSError, TypeError, IndexError, studio.featurelib.FeatureError) as exc:
             json_response(self, 400, {"error": "bad_request", "detail": str(exc)})
 
@@ -486,7 +486,7 @@ class Handler(BaseHTTPRequestHandler):
                       if str(exc) == "not_jsav" else "The save layout is incomplete or unsupported. Check the original file.")
             json_response(self, 400, {"error": "invalid_save", "detail": detail})
         except EditorError as exc:
-            json_response(self, 400, {"error": exc.code, "detail": exc.detail})
+            json_response(self, 400, {"error": exc.code, "detail": exc.detail, **({"inventoryCapacity":exc.inventory_capacity} if hasattr(exc,"inventory_capacity") else {})})
         except (ValueError, KeyError, OSError, TypeError, IndexError, studio.featurelib.FeatureError) as exc:
             json_response(self, 400, {"error": "bad_request", "detail": str(exc)})
 

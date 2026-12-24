@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Part name table
+
+The dataset’s vehicle-part-names table pairs eight internal strings at offset 816 with eight 40-byte records at offset 960 in 2e730c8ac8406f39.zdatb. Each record starts with a little-endian 32-bit ID and 16-bit display length. All eight lowercase names reproduce the stored ID. This supplies bumper_front (43e2e4c9) and unknownmod (17c256d9) and confirms the existing candidate spellings wing and suspension. Keep unknownmod as a generic label.
+
+The garage options table has 181 chassis entries and 69 boot entries labelled Trunk. No other ID in this table identifies an existing fitment there. Compare a stored car before and after a single front bumper swap to find its specific attachment and parent. Do not write a part name as a vehicle recipe.
+
 ## Mod shop tutorials
 
 Read section `7459c1a4`, list `0328bf05`, shop ID `94c33bd6` and seen count `36671760`. All 13 known workshop names match their IDs. Preserve retained rows in their original order. Seen rows use count one. When the last row is cleared, restore the single zero ID and zero count placeholder. Never combine this placeholder with real rows. Reject duplicate IDs or unsupported counts.

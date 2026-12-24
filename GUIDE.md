@@ -129,6 +129,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Check Review changes before applying a large selection. Inventory space shows the cost for each character. Both characters’ vehicles use Lucia’s entries. If a selection exceeds the editor allowance, remove some pending additions and preview again. The allowance is an editing safeguard. It does not establish a console limit.
+
 Use a budget to pick missing garments by base price. Review selected items, exclusions and the total before applying. Prices can vary in shops. The editor leaves cash and bank balances untouched. Clear the budget to include items without known prices.
 
 In the nail salon, change a polish when its equipped row matches the saved appearances. Review the affected looks before applying. You can clear a linked manicure or keep the equipped choice when extra rows exist. A first salon purchase needs a matching saved look before it can be switched here.

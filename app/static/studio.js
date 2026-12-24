@@ -1894,7 +1894,9 @@ async function exportReview(panel,entries){
     });
   }catch(error){if(seq===generation)panel.textContent=error.message;}
 }
-function review(entries){
+globalThis.openInventoryCapacityReview=capacityIssue=>open("history",{capacityIssue});
+function review(entries,tool,options={}){
+  renderInventoryCapacity(body,options.capacityIssue);
   if(!state.pending.size)exportReview(node(body,"section","","export-review"),entries);
   const lock=node(body,"label","","s-row");
   const box=node(lock,"input");box.type="checkbox";box.checked=!!state.protectOutfits;
@@ -1916,7 +1918,9 @@ function review(entries){
   if(invalid||mixed)node(body,"p",mixed?"Apply is paused. Discard 999% Me to keep your manual edits, or discard each manual edit to keep the preset. Nothing has been applied.":"Correct or discard invalid entries before previewing.","error");
   if(pending.length&&!invalid&&!mixed)button(body,"Preview effects before Apply",async()=>{
     const seq=generation;
-    const data=await post("preview",{working:state.working,revision:state.revision,rewardChoices:[...state.pending.values()][0]?.rewardPreferences,changes:buildChanges([...state.pending.values()])});
+    let data;
+    try{data=await post("preview",{working:state.working,revision:state.revision,rewardChoices:[...state.pending.values()][0]?.rewardPreferences,changes:buildChanges([...state.pending.values()])});}
+    catch(error){if(error.inventoryCapacity){await open("history",{capacityIssue:error.inventoryCapacity});return;}throw error;}
     if(seq!==generation)return;
     $("#toolTitle").textContent="Preview · nothing saved";
     body.replaceChildren();button(body,"Back to pending changes",()=>open("history"));
@@ -2448,6 +2452,7 @@ function progressComparison(data,options){
   draw();
 }
 function compare(data,tool,options={}){
+  renderInventoryCapacity(body,data.inventoryCapacity);
   nextRangeOptions(body,data.nextRangeOptions);
   const undecided=(data.rewardOffers||[]).filter(o=>typeof data.rewardChoices?.[o.mode]!=="boolean");
   if(undecided.length){

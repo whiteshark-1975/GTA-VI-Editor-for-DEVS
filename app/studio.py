@@ -41,6 +41,7 @@ import gang_fields
 import gamenames
 import guns
 import invrepair
+import money
 import story_events
 import itemnames
 import savekeys
@@ -1015,6 +1016,18 @@ def apply_kit_flags(stage, changes):
 
 
 def batch(editor, body, verify, preview=False):
+    try:
+        return _batch(editor,body,verify,preview)
+    except (EditorError,featurelib.FeatureError,money.SaveError) as exc:
+        import inventory_capacity
+        capacity=inventory_capacity.failed(editor.working_path.read_bytes,exc)
+        if capacity is None:raise
+        failure=EditorError('item_limit',inventory_capacity.failure_message(capacity))
+        failure.inventory_capacity=capacity
+        raise failure from exc
+
+
+def _batch(editor, body, verify, preview=False):
     original = editor.working_path.read_bytes()
     revision = digest(original)
     if body.get('working') != str(editor.working_path) or body.get('revision') != revision:
@@ -1749,7 +1762,10 @@ def compare(editor, before, after):
         walk(json.loads(a.get(key,b'null')),json.loads(b.get(key,b'null')),[])
         changes.append(dict(section=editor.section_names.get(key,key),hash=key,count=count,rows=rows))
     items=[]
+    capacity=None
     if a.get('d3f59a5e')!=b.get('d3f59a5e'):
+        import inventory_capacity
+        capacity=inventory_capacity.compare(before,after)
         def index(data):
             rows=inventory(data)
             result={(r['owner'],r['guid']):r for r in rows}
@@ -1769,7 +1785,7 @@ def compare(editor, before, after):
     except (ValueError,TypeError,KeyError,IndexError,featurelib.FeatureError):
         outfits=None
     awards = award_differences(a.get("d3f59a5e"), b.get("d3f59a5e")) if a.get("d3f59a5e") != b.get("d3f59a5e") else []
-    return dict(before=digest(before),after=digest(after),outfits=outfits,sections=len(a.keys()|b.keys()),changes=changes,items=items,awards=awards)
+    return dict(before=digest(before),after=digest(after),outfits=outfits,sections=len(a.keys()|b.keys()),changes=changes,items=items,awards=awards,**({"inventoryCapacity":capacity} if capacity is not None else {}))
 
 
 def fields(e,area,tab=''):
