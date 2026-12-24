@@ -8427,6 +8427,7 @@ function renderWeaponBulk(list) {
       stage.disabled=true;
       manual.hidden=scope.value!=="selected";
       count.textContent="Loading weapon records…";
+      selectMatching.disabled=clearMatching.disabled=true;
       reasons.replaceChildren();
       preview.replaceChildren();
       choices.replaceChildren();
