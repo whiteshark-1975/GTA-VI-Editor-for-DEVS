@@ -1,5 +1,26 @@
 # Equipment, items and slots
 
+## Pocket quantities
+
+Use the main inventory list under the character root. A pocket row has slot `dfb35a06`. Validate item, parent, row identity and current quantity together. Missing means zero for display. A new row needs a positive quantity and a fresh inventory identity. Leave cards, unrelated loot, usage history and storage untouched.
+
+In the main item table match the key against `e9806307`, then read `bb4d7354` by slot `ac2f285c` and quantity `9ea8b8f4`. The dataset lists 76 positive pocket values and 30 bag loot values for `e2f17c38`. These are different slots. A bag or pocket limit does not give a trunk limit. Only the 14 supplies with existing pocket recipes are offered here.
+
+| Supply | Conservative refill | Catalogue quantity |
+|---|---:|---:|
+| Adrenaline | 3 | 3 |
+| Zombix | 5 | 5 |
+| Cigarettes | 40 | 40 |
+| Macizo Cigar | 3 | 3 |
+| Driip Vape | 2 | 3 |
+| Joint | 1 | 3 |
+| Vitality and Pure Manifesticks, each | 5 | 10 |
+| Coke Baggie | 1 | 5 |
+| Trauma Kit, First Aid Kit, Energy Bar and Pet Snack, each | Manual only | 10 |
+| Veterinary Pills | Manual only | 2 |
+
+In the controlled Pipework and cigar saves Jason kept two Zombix and gained three Macizo Cigars. The reference save has two Joints and two Coke Baggies for Lucia. A refill must never lower either count. The five manual-only items lack game-written examples here. To verify retention, add one on a copy, save and reload in game and compare the same character's pocket with the export before trying a full stack.
+
 ## Shop unlock flags
 
 Read single-player awards by award ID. Require every entry to be an unlock rule with Unlocked, Visible and Purchasable all on, no extra flag and no direct grants. Across the four supported families 224 distinct targets qualify. Two lack a plain English item label and one tattoo remained zero in both comparison saves. The 221 supported targets comprise 129 cosmetics, 71 vehicle modifications, 13 grooming items and eight grooming sets. The editor uses the display label from the item text table. It never substitutes the label for the internal ID.

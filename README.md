@@ -1,5 +1,7 @@
 # GTA VI Editor for DEVS
 
+**Equipment** · [Edit pocket quantities](GUIDE.md#equipment) or refill supplies for Jason, Lucia or both.
+
 **Shop unlocks** · [Choose individual styles and vehicle mods](GUIDE.md#progression-review) or unlock the filtered list.
 
 **Wardrobe preview** · [Complete reward sets](GUIDE.md#wardrobe) by garment name for either character or both.

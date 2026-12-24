@@ -70,16 +70,16 @@
     "research_inputs": {
       "library": {
         "version": "1.0.0",
-        "manifest_sha256": "ef48f0e48ae8ed8b584ad4b3f75bafacd2fb21227e8a56ad0f0899cc5eb60fc4",
-        "commit": "2ff094c397458a6ccbb270d432792b2a06e2bc0a"
+        "manifest_sha256": "78099df7528c9990174d6e9e169e4d09628c887a44bf965ad1127342603a188d",
+        "commit": "ce52aded4cfdfeee00d68c37fd72408e00784f67"
       },
       "dataset": {
         "version": "1.0.0",
-        "manifest_sha256": "01b81eafc2850bf5d75eb9bbf57661ade3ba112bba3b2a7fe58091dc8e2398b6",
-        "commit": "cfdc3182181d14ce06f08d4a8ceb68dfe9f26770"
+        "manifest_sha256": "9304635c676af45cf087c30bbe531a9755863d2f2089656f5cc8b394dc7b203d",
+        "commit": "90d054986d89b7d4ad97589e73f8b48b74c381a6"
       }
     },
-    "bundled_library_manifest_sha256": "cd314e170da9bea3bd4dd5b04cb0e8e638e2b0c3a024580056da75a810b2d1e8",
+    "bundled_library_manifest_sha256": "3df24932466269bed35e5dac7181d00cbd9bd7dc49b7ac39344add27f9b667e1",
     "progression_catalog_sha256": "cf709c516b1c74c7f01b80561cfbae4a450713c11d53c48b3342a2b3d735a6d0",
     "joined_lookup_sha256": "11f57adf31758a79acc0e9e63b950ad839fa32ae4d985adf863bfd36d2f88669"
   }

@@ -777,6 +777,7 @@ function inputFor(field) {
   if (field.gameType) input.dataset.gameType=field.gameType;
   if (field.lootKey) input.dataset.lootKey="1";
   if(field.mode==="arcade_script")input.dataset.arcadeMin=String(field.minimum);
+  if(field.mode==="pocket_supply")input.dataset.pocketCap=String(field.cap);
   if (field.trialTime) input.dataset.trialTime = "1";
   if (field.unit) input.dataset.unit = field.unit;
   if (field.scale) input.dataset.scale = String(field.scale);
@@ -844,6 +845,13 @@ function parseInput(input) {
     return input.checked;
   }
   const raw = input.value.trim();
+  if(input.dataset.mode==="pocket_supply"){
+    if(!/^\d{1,10}$/.test(raw))throw Error("Enter a whole quantity from 1 to "+input.dataset.pocketCap+".");
+    const quantity=Number(raw);
+    if(String(quantity)===input.dataset.expectedDisplay)return String(quantity);
+    if(quantity<1||quantity>Number(input.dataset.pocketCap))throw Error("Enter a whole quantity from 1 to "+input.dataset.pocketCap+".");
+    return String(quantity);
+  }
   if (input.dataset.mode === "character") {
     if (input.dataset.unit === "money") {
       const dollars=raw.replace(/^\$\s*/,"");
@@ -2866,12 +2874,14 @@ function renderFields() {
   const equipmentExtras=equipment?(menu||[]).filter(r=>r.values?.some(v=>v.equipmentUsage) &&
     [r.label,...r.values.map(v=>v.label),"Other equipment usage"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
   const extraInventory=equipment&&menu?.find(row=>row.extraInventory)?.extraInventory;
+  const pocketSupplies=equipment&&menu?.find(row=>row.pocketSupplies)?.pocketSupplies;
   const inventoryQuery=(state.query||"").trim().toLowerCase();
+  const pocketMatches=pocketSupplies?.items?.filter(row=>[row.label,"Pocket supplies",row.experimental?"Experimental":""].join(" ").toLowerCase().includes(inventoryQuery))||[];
   const showExtraInventory=extraInventory&&(!inventoryQuery||Object.values(extraInventory).some(({tools,carried})=>
     ["Extra tools","Carried bag",...Object.keys(tools),carried.status,...(carried.contents||[]).map(item=>item.name)]
       .some(label=>label.toLowerCase().includes(inventoryQuery))));
   const hasMenu = !equipment && !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
-  const matchCount = state.total + historyMatches + equipmentExtras.length + Number(!!showExtraInventory) + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
+  const matchCount = state.total + historyMatches + equipmentExtras.length + Number(!!showExtraInventory) + pocketMatches.length + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
     (droneSearch && state.droneTotals && droneMatches(state.droneTotals,droneSearch)?1:0);
   $("#fieldTotal").textContent = !state.selectedSection ? "" : state.query || (state.stuntFilters && state.stuntFilter!=="all")
     ? `${matchCount.toLocaleString()} matching ${matchCount === 1 ? "record" : "records"}`
@@ -3147,7 +3157,7 @@ function renderFields() {
     $(".pagination").hidden = true;
     return;
   }
-  if (!state.fields.length && !historyMatches && !equipmentExtras.length && !showExtraInventory && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
+  if (!state.fields.length && !historyMatches && !equipmentExtras.length && !showExtraInventory && !pocketMatches.length && !extraHits && !showBonus && !(rewardSearch && hasMenu) && !(robbery && state.selectedSubnav === "atm")) {
     const empty=document.createElement("p");
     empty.className="muted";
     empty.textContent="No fields match this filter. ";
@@ -3193,6 +3203,7 @@ function renderFields() {
   } else if (grouped.length) renderGroupedTable(records, grouped, equipment ? "Equipment" : robbery ? "Location" : shops ? "Shop or venue"
     : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : deathHistory ? "Death record" : travel ? "Record" : undefined);
   if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
+  if(pocketMatches.length)renderPocketSupplies(records,pocketSupplies,pocketMatches,!!inventoryQuery);
   if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
@@ -4301,7 +4312,7 @@ function bindPendingInput(input, field) {
   if(state.selectedDomain==="cheats" && state.selectedSubnav)
     field.cheatTab=state.selectedSubnav;
   function showIssue(message){
-    if (!field.gameType && !field.raceUnsigned && !field.trialTime && field.mode!=="character" && field.mode!=="arcade_script") return;
+    if (!field.gameType && !field.raceUnsigned && !field.trialTime && field.mode!=="character" && field.mode!=="arcade_script" && field.mode!=="pocket_supply") return;
     let issue=input.parentElement?.querySelector(".race-input-error");
     if (message) {
       if(!issue){
@@ -4336,7 +4347,7 @@ function bindPendingInput(input, field) {
       if(input.dataset.hint)input.setAttribute("aria-describedby",input.dataset.hint);
     }
   }
-  if(field.gameType || field.raceUnsigned || field.trialTime || field.mode==="character" || field.mode==="arcade_script"){
+  if(field.gameType || field.raceUnsigned || field.trialTime || field.mode==="character" || field.mode==="arcade_script" || field.mode==="pocket_supply"){
     const error=state.pending.get(pendingKey(field))?.error;
     if(input.parentElement)showIssue(error);
     else if(error)queueMicrotask(()=>{if(input.isConnected)showIssue(state.pending.get(pendingKey(field))?.error);});
@@ -7598,6 +7609,117 @@ function renderEquipmentBulk(list, filter, visibleFields, countInput, stageCount
 
 function inventoryPresence(count){
   return count==null?"Unknown":count===0?"No entry":count===1?"Present":count+" entries";
+}
+
+function planPocketRefill(supplies,owners,pending){
+  const result=[];
+  for(const who of owners){
+    const pendingAdds=[...pending.values()].filter(c=>c.item.mode==="pocket_supply"&&
+      c.item.path.startsWith(`/pocket_supply/${who}/`)&&c.item.expected[0]===0&&!c.error).length;
+    let remaining=(supplies.owners[who].free??0)-pendingAdds;
+    for(const row of supplies.items.filter(r=>!r.experimental)){
+      const item=row.owners[who];
+      const owner=who[0].toUpperCase()+who.slice(1);
+      const entry={name:`${owner} · ${row.label}`};
+      const key=item&&pendingKey(item);
+      if(!item)result.push({...entry,reason:"Pocket inventory unavailable"});
+      else if(pending.has(key))result.push({...entry,reason:"Already has a pending edit"});
+      else if(item.value>=row.refill)result.push({...entry,reason:`Keep ${item.value} · At or above refill target`});
+      else if(item.value===0&&remaining<=0)result.push({...entry,reason:"Inventory capacity reached"});
+      else{
+        if(item.value===0)remaining--;
+        const description=`${item.value} → ${row.refill}`+(item.value===0?" · Add pocket row":"");
+        result.push({...entry,key,change:{item,expected:item.expected,value:String(row.refill),description,
+          origin:{area:"equipment"}}});
+      }
+    }
+  }
+  return result;
+}
+
+function renderPocketSupplies(parent,supplies,fields,searching){
+  const add=(host,tag,label="",className="")=>{
+    const node=document.createElement(tag);node.textContent=label;node.className=className;host.append(node);return node;
+  };
+  const panel=add(parent,"section","","pocket-supplies");
+  const heading=add(panel,"div","","pocket-heading");
+  add(heading,"h3","Pocket supplies");
+  const refill=add(heading,"button","Refill pocket supplies","secondary pocket-refill-open");
+  refill.type="button";
+  refill.setAttribute("aria-haspopup","dialog");
+  add(panel,"p","Enter 1 to the catalogue cap to add or change a supply. A saved 0 means no pocket row. Refill uses quantities observed in game and keeps higher amounts.","muted");
+  const people=[["lucia","Lucia"],["jason","Jason"]];
+  function table(container,rows,experimental){
+    if(!rows.length)return;
+    const table=add(container,"table","","pocket-table");
+    const header=add(add(table,"thead"),"tr");
+    for(const label of ["Supply","Lucia","Jason","Refill","Cap"]){
+      const cell=add(header,"th",label);cell.scope="col";
+    }
+    const body=add(table,"tbody");
+    for(const row of rows){
+      const line=add(body,"tr");
+      add(line,"th",row.label).scope="row";
+      for(const [who,title] of people){
+        const cell=add(line,"td");
+        const item=row.owners[who];
+        if(!item){add(cell,"span","Unknown","muted");continue;}
+        const input=inputFor(item);
+        input.setAttribute("aria-label",`Quantity · ${title} · ${row.label}`);
+        cell.append(input);
+        bindPendingInput(input,item);
+        const sync=()=>{cell.dataset.changed=String(state.pending.has(pendingKey(item)));};
+        input.addEventListener("input",sync);
+        input.addEventListener("change",sync);
+        sync();
+      }
+      add(line,"td",experimental?"Manual":String(row.refill),"muted");
+      add(line,"td",String(row.cap),"muted");
+    }
+  }
+  table(panel,fields.filter(row=>!row.experimental),false);
+  if(fields.some(row=>row.experimental)){
+    const extras=add(panel,"details","","pocket-experimental");
+    extras.open=searching||fields.some(row=>row.experimental&&Object.values(row.owners).some(item=>item&&state.pending.has(pendingKey(item))));
+    add(extras,"summary","Experimental pocket items · 5");
+    add(extras,"p","These five item definitions have a verified catalogue cap. Their pocket use has limited in-game evidence. Edit each quantity individually.","muted");
+    table(extras,fields.filter(row=>row.experimental),true);
+  }
+  refill.onclick=()=>{
+    const revision=state.revision;
+    const dialog=add(document.body,"dialog","","equipment-bulk-dialog pocket-refill-dialog");
+    dialog.setAttribute("aria-label","Refill pocket supplies");
+    add(dialog,"h2","Refill pocket supplies");
+    add(dialog,"p","Refill the nine observed supply types to their observed quantities. Higher saved quantities and pending edits are kept.","muted");
+    const owner=add(add(dialog,"label","Character "),"select");
+    for(const [who,title] of [...people,["both","Both characters"]])add(owner,"option",title).value=who;
+    owner.value="both";
+    const count=add(dialog,"p","","equipment-bulk-count");
+    count.setAttribute("aria-live","polite");
+    const list=add(dialog,"ul","","pocket-refill-preview garage-maintenance-preview");
+    const actions=add(dialog,"div","","equipment-bulk-actions");
+    const cancel=add(actions,"button","Cancel","secondary");
+    const stage=add(actions,"button","Add to changes");
+    cancel.type=stage.type="button";
+    cancel.onclick=()=>dialog.close();
+    const plan=()=>planPocketRefill(supplies,owner.value==="both"?people.map(([who])=>who):[owner.value],state.pending);
+    function preview(){
+      const rows=plan();
+      const ready=rows.filter(row=>row.change).length;
+      count.textContent=`${ready} to refill · ${rows.length-ready} kept or skipped`;
+      stage.disabled=!ready;
+      renderBatchPreview(list,rows,row=>row.reason||row.change.description);
+    }
+    owner.onchange=preview;
+    stage.onclick=()=>{
+      if(state.revision!==revision||state.applying||state.historyBusy){count.textContent="The working save changed. Reopen this preview.";return;}
+      for(const {key,change} of plan().filter(row=>row.change))state.pending.set(key,change);
+      dialog.close();renderFields();refreshApplyButton();
+      $(".pocket-refill-open")?.focus();
+    };
+    dialog.onclose=()=>{dialog.remove();if(refill.isConnected)refill.focus();};
+    preview();dialog.showModal();
+  };
 }
 
 function renderExtraEquipmentInventory(parent,inventory,open){

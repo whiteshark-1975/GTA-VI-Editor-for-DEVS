@@ -1855,6 +1855,7 @@ def equipment_rows(editor):
 
 def equipment_usage_rows(editor):
     import equipment_inventory
+    import pocket_supplies
 
     rows = []
     if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
@@ -1871,6 +1872,7 @@ def equipment_usage_rows(editor):
     if not rows:
         rows.append(dict(label="Saved inventory outside the checklist", sectionName="Equipment", values=[]))
     rows[0]["extraInventory"] = equipment_inventory.extra_inventory(editor._save)
+    rows[0]["pocketSupplies"] = pocket_supplies.snapshot(editor._save)
     return rows
 
 

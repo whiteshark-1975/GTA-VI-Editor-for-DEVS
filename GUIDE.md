@@ -208,6 +208,8 @@ Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amph
 
 ## Equipment
 
+In **Pocket supplies**, enter a quantity from 1 to the listed cap for Lucia or Jason. Zero means the item has no pocket row. **Refill pocket supplies** previews nine supplies for one or both characters and keeps existing higher amounts. Expand the experimental group to enter five additional types manually. Review the changes before applying. Pocket edits leave history and trunk items alone.
+
 Check the extra tools for the Relay Box, Parachute Backpack and fishing lures. Follow the link to Fishing to edit saved catches by lure.
 
 Physical possession is checked separately from acquisition. Extra tools and carried items are shown outside the 12 objectives. An empty holder does not count as a bag.

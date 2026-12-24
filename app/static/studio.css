@@ -2643,6 +2643,24 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .equipment-extra-inventory dl {display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0}
 .equipment-extra-inventory dd {margin:0;overflow-wrap:anywhere}
 .equipment-extra-inventory dd p,.equipment-extra-inventory dd ul {margin:3px 0}
+.pocket-supplies {margin:14px 0;padding:12px;border:1px solid #2d485e;border-radius:9px;background:#101b2a;min-width:0}
+.pocket-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pocket-heading h3 {margin:0;font-size:16px}
+.pocket-refill-open {border-color:#378883;background:#143537;color:#90f4e3}
+.pocket-supplies p {font-size:12px;margin:9px 0;line-height:1.5}
+.pocket-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.pocket-table th,.pocket-table td {padding:6px;border-bottom:1px solid #293d51;overflow-wrap:anywhere;text-align:center}
+.pocket-table th:first-child {text-align:left;width:39%}
+.pocket-table thead th {color:#b4cbe0;font-size:11px}
+.pocket-table tbody th {font-weight:550}
+.pocket-table input {width:100%;min-width:0;max-width:90px;padding:7px 4px;margin:0;text-align:center;font-variant-numeric:tabular-nums}
+.pocket-table td[data-changed="true"] input {border-color:#65dccc;background:#112f36}
+.pocket-table td input[aria-invalid="true"] {border-color:#f28e8e}
+.pocket-table .race-input-error {display:block;font-size:11px;overflow-wrap:anywhere}
+.pocket-experimental {margin-top:12px;padding:8px;border:1px solid #625037;border-radius:7px}
+.pocket-experimental summary {cursor:pointer;color:#f6cb95;font-size:12px;font-weight:650}
+.pocket-refill-preview {max-height:40dvh;overflow:auto}
+@media(max-width:600px){.pocket-table th:first-child{width:34%}.pocket-table th,.pocket-table td{padding:5px 3px}.pocket-table input{max-width:100%}.pocket-refill-open{font-size:12px}}
 .equipment-lure-link {font:inherit;text-align:left;background:none;border:0;padding:0;color:#83dff5;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 .equipment-lure-link:hover {text-decoration:underline}
 .wd-reward-picker {display:grid;gap:8px;min-width:0}
