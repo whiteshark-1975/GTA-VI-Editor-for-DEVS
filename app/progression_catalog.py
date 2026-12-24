@@ -14,7 +14,7 @@ import tasks
 CATALOG = Path(__file__).with_name("progression_catalog.json")
 
 
-def generate(research):
+def generate(research, named_research=None):
     """Produce the compact runtime catalogue from reviewed research tables."""
     def rows(name):
         with (research / (name + ".tsv")).open(encoding="utf-8-sig", newline="") as src:
@@ -42,7 +42,65 @@ def generate(research):
         "branches": [[r[k] for k in ("Chapter", "Title", "Owner", "Member", "Member lookup", "Evidence")]
                      for r in branches],
         "replayDescriptions": replay_descriptions(rows("mission-replay"), {r["Member"] for r in branches}),
+        "namedUnlocks": named_unlock_catalog(named_research or research),
     }
+
+
+def named_unlock_detail(family, lookup):
+    if family == "cosmetic":
+        return "Tattoo" if "_tattoo_" in lookup else "Face makeup" if "_facefull_" in lookup else "Cosmetic"
+    if family in ("groom", "groomset"):
+        kind = "Facial hair" if "_face_" in lookup else "Hairstyle"
+        owner = "Male style" if "_mr1_" in lookup else "Female style" if "_fr1_" in lookup else ""
+        return " · ".join(filter(None,(kind,owner)))
+    if "_neonlights_front_" in lookup:
+        return "Front neon"
+    if "_neonlights_back_" in lookup:
+        return "Rear neon"
+    if "_lplate_motorbike_" in lookup:
+        return "Motorcycle plate"
+    if "_front_rear_lplate_" in lookup:
+        return "Front and rear plates"
+    for token,label in (("_livery", "Livery"),("_rim_", "Rims"),("_tyre_", "Tires"),
+                        ("_stickers_", "Decal"),("_headlights_", "Headlights"),("_exhaust_", "Exhaust")):
+        if token in lookup:
+            return label
+    return "Vehicle modification"
+
+
+def named_unlock_catalog(research):
+    """Use only named exact targets in unlock-only three-flag award definitions."""
+    def rows(name):
+        with (research/(name+".tsv")).open(encoding="utf-8-sig",newline="") as handle:
+            return list(csv.DictReader(handle,delimiter="\t"))
+    labels = defaultdict(set)
+    for row in rows("item-labels"):
+        if row["Display text"]:
+            labels[(row["Item ID"],row["Lookup"])].add(row["Display text"])
+    awards = defaultdict(list)
+    for row in rows("award-targets"):
+        awards[row["Award ID"]].append(row)
+    selected = {}
+    for targets in awards.values():
+        if not all(row["Relation"] == "Unlock rule" and not row["Other b9549da8"] and
+                   all(row[flag] == "On" for flag in ("Unlocked","Visible","Purchasable")) for row in targets):
+            continue
+        for row in targets:
+            ident,lookup = row["Target ID"],row["Target lookup"]
+            family = lookup.split("_")[0]
+            if ident == "85b1037c" or family not in ("cosmetic","vehiclemod","groom","groomset") or fl.h(lookup)!=int(ident,16):
+                continue
+            names=labels[(ident,lookup)]
+            if len(names)==1:
+                selected[ident] = [family,next(iter(names)),named_unlock_detail(family,lookup)]
+    groups=defaultdict(list)
+    for ident,(family,label,detail) in selected.items():
+        groups[(family,label,detail)].append(ident)
+    for ids in groups.values():
+        if len(ids)>1:
+            for index,ident in enumerate(sorted(ids),1):
+                selected[ident][2]+=f" · Record {index} of {len(ids)}"
+    return dict(sorted(selected.items()))
 
 
 def replay_descriptions(rows, members):
@@ -124,6 +182,66 @@ def _unlock_states(save, paths=None):
                 found[int(key) & fl.M32].append(None)
     return {f"{key:08x}": values[0] for key, values in found.items()
             if len(values) == 1 and values[0] is not None}
+
+
+def named_unlock_fields(save,states=None,paths=None):
+    import rangerewards
+
+    if states is None or paths is None:
+        paths = {}
+        states = _unlock_states(save,paths)
+    return [dict(key=key,family=family,label=label,detail=detail,section=paths[key][0],path=paths[key][1],
+                 value=states[key],target=states[key]|rangerewards.FLAGS)
+            for key,(family,label,detail) in catalog().get("namedUnlocks",{}).items()
+            if key in states and key in paths]
+
+
+def apply_named_unlocks(stage, original, changes, error):
+    """Validate requested saved records, then set only the three known availability bits."""
+    if not changes:
+        return
+    before = named_unlock_fields(fl.Save(original))
+    offered = {(row["section"],row["path"]):row for row in before}
+    save = fl.Save(stage.working_path.read_bytes())
+    current = {row["key"]:row for row in named_unlock_fields(save)}
+    requested = {}
+    by_section = defaultdict(list)
+    for change in changes:
+        row = offered.get((change["section"],change["path"]))
+        if row is None or type(change["expected"]) is not int or row["value"]!=change["expected"]:
+            raise error("stale_field","Review this saved shop unlock again.")
+        if type(change["value"]) is not int or change["value"]!=row["target"] or row["target"]==row["value"]:
+            raise error("bad_value","Select a missing shop unlock to set its availability flags.")
+        key = row["key"]
+        if key in requested:
+            raise error("bad_request","Select each shop unlock only once.")
+        now = current.get(key)
+        if not now or now["value"]!=row["value"]:
+            raise error("bad_request","Another edit changed this saved shop unlock. Review the selection separately.")
+        requested[key] = row["target"]
+        by_section[now["section"]].append(now)
+    expected = _unlock_states(save)|requested
+    for section, rows in by_section.items():
+        index=save.index(int(section,16))
+        text=save.secs[index]
+        members=rows[0]["path"].split("/")[1:-1]
+        start,_=fl.walk(text,*members)
+        spans=fl.elements(text,start)
+        replacements=[]
+        for row in rows:
+            left,right=spans[int(row["path"].rsplit("/",1)[-1])]
+            if int(text[left:right])!=row["value"]:
+                raise error("stale_field","The saved shop unlock could not be verified.")
+            replacements.append((left,right,str(requested[row["key"]]).encode("ascii")))
+        for left,right,value in sorted(replacements,reverse=True):
+            text=fl.splice(text,left,right,value)
+        save.set_text(int(section,16),text)
+    built=save.build()
+    parsed=fl.Save(built)
+    if parsed.secs!=save.secs or _unlock_states(parsed)!=expected:
+        raise error("write_failed","The saved shop unlocks could not be verified.")
+    stage._commit(built,"catalog_unlock","/named-unlocks","Shop availability unlocks",
+                  {key:current[key]["value"] for key in requested},requested)
 
 
 def _counter_keys(stats):
@@ -468,6 +586,7 @@ def read(data, stat_path=None):
                      replayDescription=meta.get("replayDescriptions", {}).get(member))
                 for chapter, title, owner, member, lookup, evidence in meta["branches"]]
     return dict(cheats=cheats, awards=awards, savedUnlocks=saved_unlocks,
+                namedUnlocks=named_unlock_fields(save,states,paths),
                 unlockGroups=sorted(unlock_groups.values(), key=lambda r: (-r["total"], r["name"])),
                 collectionGroups=collection_groups(save, meta["collections"]),
                 branches=branches,
@@ -477,5 +596,6 @@ def read(data, stat_path=None):
 
 
 if __name__ == "__main__":
-    CATALOG.write_text(json.dumps(generate(CATALOG.parent.parent / "opensix" / "research"),
+    CATALOG.write_text(json.dumps(generate(CATALOG.parent.parent / "opensix" / "research",
+                                           CATALOG.parent/"work/github-dataset/research"),
                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

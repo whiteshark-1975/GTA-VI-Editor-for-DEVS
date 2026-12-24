@@ -1,5 +1,13 @@
 # Equipment, items and slots
 
+## Shop unlock flags
+
+Read single-player awards by award ID. Require every entry to be an unlock rule with Unlocked, Visible and Purchasable all on, no extra flag and no direct grants. Across the four supported families 224 distinct targets qualify. Two lack a plain English item label and one tattoo remained zero in both comparison saves. The 221 supported targets comprise 129 cosmetics, 71 vehicle modifications, 13 grooming items and eight grooming sets. The editor uses the display label from the item text table. It never substitutes the label for the internal ID.
+
+Use the current save's unique paired unlock arrays. Apply the mask `old | 14` only to a selected target. Preserve the low bit and every higher bit. On SARC0003 the vehicle changes are 58 from 9 to 15, 12 from 13 to 15 and one from 0 to 14. The other 150 start at zero. All 221 already have the three bits in the reference save. These flags neither grant inventory nor fit modifications. Shop and story restrictions can still apply.
+
+The rank table's first level links to 25,015 unlock rules. Of the 24,106 rules enabling exactly these three flags, none have unique editable rows on the early save. An absent row cannot safely be treated as locked. For a missing record, capture before and after the item becomes available in the shop, then after purchasing it, to distinguish a default from a new saved override.
+
 ## Extra tools and fishing gear
 
 The Relay Box, Parachute Backpack and fishing lures use the same list 1 root tool slot as the Screwdriver and Police Scanner. Match the exact catalogue ID and require the expected parent and slot. Treat an unreadable inventory or misplaced item as unknown. These records sit outside the twelve equipment objectives. They do not establish which tool is currently equipped.

@@ -1,5 +1,7 @@
 # GTA VI Editor for DEVS
 
+**Shop unlocks** · [Choose individual styles and vehicle mods](GUIDE.md#progression-review) or unlock the filtered list.
+
 **Wardrobe preview** · [Complete reward sets](GUIDE.md#wardrobe) by garment name for either character or both.
 
 **Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, 62 reversible cheat switches including Super Jump, local awards, individual and bulk collection review, 43 additional discoveries and mission branch comparisons.

@@ -14591,7 +14591,7 @@ function progressionButton(list){
 
 async function openProgression(opener,mission=""){
   const revision=state.revision,session=state.session,domain=state.selectedDomain;
-  const tabs={profile:"Profile awards",action:"Action awards",cheats:"Cheats",counters:"Auto-set counters",collections:"Collections",unlocks:"Unlocks",saved:"Advanced states",story:"Story"};
+  const tabs={profile:"Profile awards",action:"Action awards",cheats:"Cheats",counters:"Auto-set counters",collections:"Collections",named:"Shop unlocks",unlocks:"Unlocks",saved:"Advanced states",story:"Story"};
   let active=({challenges:"profile",cheats:"cheats",collections:"collections","story-recap":"story"})[domain];
   const add=(parent,tag,text="",cls="")=>{
     const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
@@ -14649,6 +14649,7 @@ async function openProgression(opener,mission=""){
       photoopsexconslandmarks:"WAiNK · Landmarks",photoopsexconssculptures:"WAiNK · Sculptures",
       photoopspuzzumpsu:"No Flusher tags",photoopspuzzbp:"Peewees billboards",photoopspuzzsap:"1010 murals",
       garment:"Clothing",uniquelooksjason:"Jason · Unique looks",
+      cosmetic:"Cosmetics",groom:"Hair styles",groomset:"Hair and beard sets",
       uniquelookslucia:"Lucia · Unique looks",librarybooks:"Library books",ambientreadables:"World reading material"};
     const title=r=>mappings[r.name]||pretty(r.name.replace(/^shipwreck00/,"Shipwreck ").replace(/^photoopspuzz/,"Photo puzzle · "));
     const branchLabels={
@@ -14689,6 +14690,12 @@ async function openProgression(opener,mission=""){
         ["Collection","Found","Matched","Definitions"],report.collectionGroups.map(r=>({cells:[title(r),r.present?r.found:"—",r.present,r.total],cards:r.cards,records:r.records,state:r.cards.length?"Card teams":"Other collections"}))],
       unlocks:["Grouped by item family. A saved record can still be locked. Award and price links describe the game catalogue.",
         ["Family","Saved records","Definitions","Award links","Price links"],report.unlockGroups.map(r=>({cells:[title(r),r.present,r.total,r.awardCount,r.priceCount]}))],
+      named:["Make the selected catalogue entries visible, unlocked and purchasable. This changes their saved shop availability flags. Inventory, fitted parts, appearance and award history stay separate.",
+        ["Item","Category","Saved availability","State preview"],(report.namedUnlocks||[]).map(r=>({
+          cells:[r.label,title({name:r.family}),r.value===r.target?"Available":(r.value&14)?"Partial":"Locked",
+            r.value===r.target?"Kept":`${r.value} → ${r.target}`],note:r.detail,state:r.family,
+          item:r.value===r.target?null:{section:r.section,path:r.path,label:r.label+" · "+r.detail,type:"integer",value:r.value,mode:"catalog_unlock"},
+          proposed:r.value===r.target?null:String(r.target)}))],
       saved:["Advanced · These numbers combine several flags. Use a known state for the same item. A value of 1 does not mean unlocked for every family. Edit these separately from other changes.",
         ["Saved item","Family","State","New state","Catalogue links"],report.savedUnlocks.map(r=>({
           cells:[pretty(r.name),title({name:r.family}),r.value,"",[r.award?"Award":"",r.price?"Price":""].filter(Boolean).join(" · ")||"—"],
@@ -14835,6 +14842,10 @@ async function openProgression(opener,mission=""){
       return chosen;
     }
     linkCheck.onchange=draw;
+    function pendingItem(item){
+      return state.pending.has(pendingKey(item))||item.mode==="catalog_unlock"&&[...state.pending.values()].some(c=>
+        c.item.section===item.section&&c.item.path===item.path);
+    }
     function update(){
       const selected=selectedChanges();
       const grants=[...selected.values()].filter(r=>r.linked).map(r=>r.linked);
@@ -14846,7 +14857,7 @@ async function openProgression(opener,mission=""){
       breakdown.replaceChildren();
       for(const row of changed){
         const li=add(breakdown,"li");
-        const label=row.linked||row.cells[0];
+        const label=row.linked||(row.item.mode==="catalog_unlock"?row.item.label:row.cells[0]);
         add(li,"span",row.linked?"Linked unlock · "+label:label+" · "+
           (row.cheat?(row.wanted?"Unlock":"Lock"):row.proposed!=null?row.item.value+" → "+row.proposed:row.item.mode==="profile_award"?"Complete":"Unlock"));
         const remove=add(li,"button","Remove","secondary");
@@ -14860,16 +14871,16 @@ async function openProgression(opener,mission=""){
       stage.textContent="Add to changes ("+changed.length+")";stage.disabled=busy||!changed.length;
       const editableCheats=visible.filter(r=>r.cheat&&r.item&&!state.pending.has(pendingKey(r.item)));
       select.disabled=active==="cheats"?!editableCheats.some(r=>!cheatDesired(r,selected)):
-        !visible.some(r=>r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item))&&!picks.has(pendingKey(r.item)));
+        !visible.some(r=>r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!pendingItem(r.item)&&!picks.has(pendingKey(r.item)));
       lockVisible.disabled=!editableCheats.some(r=>cheatDesired(r,selected));
       clear.disabled=!picks.size;
     }
     function draw(){
       const [description,columns,rows]=sections[active];
       help.textContent=description;
-      const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved";
+      const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved"||active==="named";
       select.hidden=!editable||active==="saved"||active==="action";footer.hidden=!editable&&!picks.size;
-      select.textContent=active==="cheats"?"Unlock visible":"Select visible";
+      select.textContent=active==="cheats"||active==="named"?"Unlock visible":"Select visible";
       lockVisible.hidden=active!=="cheats";
       visible=rows.filter(r=>(!status.value||r.state===status.value)&&(!mission||active!=="story"||r.cells[0]===mission)&&[...r.cells,r.note,r.replayDescription].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
       count.textContent=visible.length+" / "+rows.length;
@@ -14898,10 +14909,10 @@ async function openProgression(opener,mission=""){
               };
               showChoice();
               check.onchange=()=>{setCheatDesired(row,check.checked);showChoice();update();};
-            }else if(state.pending.has(key))box.textContent="Pending";
+            }else if(pendingItem(row.item))box.textContent="Pending";
             else{
               const check=add(box,"input");check.type="checkbox";check.checked=picks.has(key);
-              check.setAttribute("aria-label",row.cells[0]);if(row.item.maximum||row.item.mode==="action_score")check.disabled=row.proposed===String(row.item.value);
+              check.setAttribute("aria-label",row.item.mode==="catalog_unlock"?"Unlock "+row.item.label:row.cells[0]);if(row.item.maximum||row.item.mode==="action_score")check.disabled=row.proposed===String(row.item.value);
               check.onchange=()=>{if(check.checked)picks.set(key,row);else picks.delete(key);update();};
             }
           }else box.textContent="—";
@@ -14975,7 +14986,7 @@ async function openProgression(opener,mission=""){
             add(details,"summary","Replay description · Spoilers");
             add(details,"p",row.replayDescription);
           }
-          if(["Complete","Present","Unlocked"].includes(v))cell.className="pg-good";
+          if(["Complete","Present","Unlocked","Available"].includes(v))cell.className="pg-good";
         });
       }
       if(start+100<visible.length){
@@ -14991,7 +15002,7 @@ async function openProgression(opener,mission=""){
       if(key!==active)mission=""; active=key;search.value="";area.scrollTop=0;
       for(const b of nav.children)b.setAttribute("aria-pressed",String(b.dataset.key===key));
       status.replaceChildren();add(status,"option","All records").value="";
-      for(const v of new Set(sections[key][2].map(r=>r.state).filter(Boolean)))add(status,"option",active==="saved"?title({name:v}):v).value=v;
+      for(const v of new Set(sections[key][2].map(r=>r.state).filter(Boolean)))add(status,"option",["saved","named"].includes(active)?title({name:v}):v).value=v;
       status.hidden=status.options.length<2;draw();
     }
     for(const [key,name] of Object.entries(tabs)){
@@ -15001,7 +15012,7 @@ async function openProgression(opener,mission=""){
     select.onclick=()=>{
       if(active==="cheats"){
         for(const row of visible)if(row.item)setCheatDesired(row,true);
-      }else for(const r of visible)if(r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!state.pending.has(pendingKey(r.item)))picks.set(pendingKey(r.item),r);
+      }else for(const r of visible)if(r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!pendingItem(r.item))picks.set(pendingKey(r.item),r);
       draw();
     };
     lockVisible.onclick=()=>{for(const row of visible)if(row.item)setCheatDesired(row,false);draw();};
@@ -15029,6 +15040,13 @@ async function openProgression(opener,mission=""){
           if(!pattern.test(r.proposed))throw Error("Check the score for "+r.cells[0]+".");
           changes.push({key,change:{item,expected:item.expected,value:r.proposed,
             description:item.label+" · "+item.value+" → "+r.proposed,origin:{area:"challenges",tab:"combat"}}});
+        }
+        for(const [key,r] of chosen)if(r.item.mode==="catalog_unlock"){
+          if(pendingItem(r.item))throw Error("Another edit already targets "+r.item.label+".");
+          const item={...r.item,recordName:r.cells[0]},value=item.value|14;
+          changes.push({key,change:{item,expected:item.value,value,
+            description:item.label+" · Make visible, unlocked and purchasable · "+item.value+" → "+value,
+            origin:{area:domain,tab:state.selectedSubnav}}});
         }
         for(const [key,r] of chosen)if(r.item.maximum){
           if(!/^(0|[1-9][0-9]{0,18})$/.test(r.proposed)||BigInt(r.proposed)>BigInt(r.item.maximum))

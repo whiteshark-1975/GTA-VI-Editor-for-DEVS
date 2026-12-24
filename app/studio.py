@@ -1264,7 +1264,7 @@ def batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected',
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock',
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1469,6 +1469,10 @@ def batch(editor, body, verify, preview=False):
                 f"{summary['world_repaired']} repaired · {summary['world_present']} world records already present · "
                 f"{summary['counts_raised'] + summary['counts_present']} pickup counts verified"
             )
+        named_unlocks=[c for c in changes if c.get("mode")=="catalog_unlock"]
+        if named_unlocks:
+            import progression_catalog
+            progression_catalog.apply_named_unlocks(stage,original,named_unlocks,EditorError)
         built = stage.working_path.read_bytes()
         if animal_picks:
             memory = compendium._lists(featurelib.Save(built).text(compendium.SEC))[compendium.T_ANIMALS]

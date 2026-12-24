@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Shop unlocks now supports up to 221 named cosmetics, grooming options and vehicle modifications. Unlock one, a filtered list or all available rows while preserving other flags.
+
 - Complete any of 85 reward clothing sets for one or both characters. Only eligible missing pieces are added.
 
 - Search Story Recap by replay description and open the text on demand. Branch details use exact mission IDs, including alternatives with a shared title.
