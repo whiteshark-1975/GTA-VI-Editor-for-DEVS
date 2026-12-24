@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Find all 281 standouts across 143 model families. Jump from a base vehicle to its variants, then edit individual results or the filtered group.
+
 - Wardrobe now filters by direct award items, saved unlock rows and ownership. Search and select missing pieces together, or clear just the matching selection.
 
 - Edit training points independently for Jason and Lucia. See requirements for the selected level and preview how strength and weight affect appearance.

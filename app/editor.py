@@ -1758,6 +1758,7 @@ class SaveEditor:
         subnav: str = "",
         choice: str = "",
         stunt_filter: str = "",
+        vehicle_family: str = "",
     ) -> dict[str, Any]:
         index = self._section_index(hash_value)
         definition = next((d for d in DOMAINS if d["id"] == domain), None)
@@ -1999,6 +2000,19 @@ class SaveEditor:
             summary = f"{'Completed' if domain == 'challenges' else 'Unlocked'} · {sum(menu_counts.value(r) == 'Yes' for r in rows)} of {len(rows)}"
             if not rows and domain=="cheats":
                 summary = "Cheat flags unavailable"
+        vehicle_families = None
+        if not raw and (domain, subnav) == ("vehicles", "standouts") and choice not in category_views.EXTRA_KIT_CHOICES:
+            family_counts = {}
+            for record in rows:
+                family = record.get("baseFamily")
+                if family:
+                    key = family["key"]
+                    if key not in family_counts:
+                        family_counts[key] = dict(family, count=0)
+                    family_counts[key]["count"] += 1
+            vehicle_families = sorted(family_counts.values(), key=lambda family: family["name"].casefold())
+            if vehicle_family:
+                rows = [r for r in rows if r.get("baseFamily", {}).get("key") == vehicle_family]
         needle = query.strip().lower()
         if domain=="activities" and subnav=="stunts" and len(needle)>1 and needle[0]==needle[-1]=='"':
             rows = [r for r in rows if r["label"].lower()==needle[1:-1]]
@@ -2056,6 +2070,7 @@ class SaveEditor:
             "total": total,
             "summary": summary,
             "menuCount": menu_count,
+            **({"vehicleFamilies": vehicle_families} if vehicle_families is not None else {}),
             **({"stuntTotals":stunt_totals,"stuntFilters":stunt_filters} if stunt_totals else {}),
             **({"medalTotals":medal_totals} if medal_totals else {}),
             **({"raceTotals":race_totals} if race_totals else {}),

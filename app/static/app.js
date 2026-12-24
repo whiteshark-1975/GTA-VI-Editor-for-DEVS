@@ -301,8 +301,9 @@ function renderSubnav(domain) {
   markPendingTabs();
 }
 
-function selectSubnav(item, initialQuery) {
+function selectSubnav(item, initialQuery, vehicleFamily="") {
   state.selectedSubnav = item.id;
+  state.vehicleFamily = item.id==="standouts" ? vehicleFamily : "";
   const savedSearch = state.selectedDomain === "wardrobe" ? state.wardrobeView?.pages?.[item.id]?.search : "";
   $("#fieldSearch").value = typeof initialQuery === "string" ? initialQuery : savedSearch || "";
   state.selectedTertiary = null;
@@ -358,6 +359,7 @@ function renderTertiary(item) {
   }
   const list = $("#tertiaryList");
   const select = $("#tertiarySelect");
+  renderVehicleFamilies([]);
   select.replaceChildren();
   list.hidden = !(state.selectedDomain === "vehicles" && state.selectedSubnav === "standouts"
     && item?.id === "standouts" && item.children?.length);
@@ -382,9 +384,28 @@ function renderTertiary(item) {
 $("#tertiarySelect").addEventListener("change", () => {
   if (state.selectedDomain !== "vehicles" || state.selectedSubnav !== "standouts") return;
   state.selectedTertiary = $("#tertiarySelect").value;
+  state.vehicleFamily = "";
   state.offset = 0;
   $("#fieldSearch").value = "";
   loadFields().catch(error => {if(error.name!=="AbortError")toast(error.message,true);});
+});
+
+function renderVehicleFamilies(families) {
+  const select=$("#vehicleFamilySelect");
+  const label=document.querySelector('label[for="vehicleFamilySelect"]');
+  const visible=state.selectedDomain==="vehicles"&&state.selectedSubnav==="standouts"&&families.length>0;
+  select.hidden=label.hidden=!visible;
+  select.replaceChildren(new Option("All base models", ""));
+  if(visible){
+    for(const family of families)select.append(new Option(`${family.name} · ${family.count}`,family.key));
+    select.value=state.vehicleFamily||"";
+  }
+}
+
+$("#vehicleFamilySelect").addEventListener("change",()=>{
+  state.vehicleFamily=$("#vehicleFamilySelect").value;
+  state.offset=0;
+  loadFields();
 });
 
 $("#advancedButton").addEventListener("click", () => {
@@ -515,9 +536,11 @@ async function readFields(request){
   $("#fieldList").replaceChildren();
   const payload = await api(
     `/api/fields?section=${encodeURIComponent(state.selectedSection)}&q=${encodeURIComponent(requestQuery)}&offset=${state.offset}&limit=${state.limit}&raw=${state.selectedDomain === "advanced"}&domain=${encodeURIComponent(state.selectedDomain || "")}&choice=${encodeURIComponent(choice || "")}&subnav=${encodeURIComponent(subnav || "")}`+
-    (subnav==="stunts" ? "&stuntFilter="+encodeURIComponent(state.stuntFilter||"all") : "")
+    (subnav==="stunts" ? "&stuntFilter="+encodeURIComponent(state.stuntFilter||"all") : "")+
+    (subnav==="standouts" ? "&vehicleFamily="+encodeURIComponent(state.vehicleFamily||"") : "")
   );
   if (request !== fieldRequest) return;
+  renderVehicleFamilies(payload.vehicleFamilies||[]);
   if(specific||allHoops){
     state.editGroup="Basketball";
     payload.fields=payload.fields.filter(row=>specific?row.label===specific.label:sportGroup(row.editGroup)==="Basketball");
@@ -7763,6 +7786,7 @@ function renderVehicleBulk(list) {
     const matches=[...list.querySelectorAll(".checklist-tools")].find(b=>b.vehicleMatches)?.vehicleMatches;
     const choice=state.selectedTertiary||"";
     const query=state.query||"";
+    const family=state.vehicleFamily||"";
     const revision=state.revision;
     const tabs=(state.domains.find(d=>d.id==="vehicles")?.subnav||[]).filter(tab=>vinyl||extras?tab.id===current.id:vehicleBulkTabs.has(tab.id));
     const allReads=new Map();
@@ -7812,12 +7836,12 @@ function renderVehicleBulk(list) {
     dialog.onclose=()=>{controller.abort();dialog.remove();if(button.isConnected)button.focus();};
     let rows=[], generation=0, planning=false;
     const identity=({row,tabId})=>tabId+"/"+row.vehicleKey;
-    async function read(tab, filter="", category=""){
+    async function read(tab, filter="", category="", family=""){
       const fields=[];
       let total;
       do {
         const args=new URLSearchParams({section:tab.section, domain:"vehicles", subnav:tab.id,
-          q:filter, choice:category, offset:fields.length, limit:500});
+          q:filter, choice:category, vehicleFamily:family, offset:fields.length, limit:500});
         const payload=await api("/api/fields?"+args,{signal:controller.signal});
         if(!Array.isArray(payload.fields) || payload.fields.some(row=>!Array.isArray(row.values)) ||
             (!payload.fields.length && fields.length<payload.total))
@@ -7859,14 +7883,14 @@ function renderVehicleBulk(list) {
     function showChoices(){
       const q=search.value.trim().toLowerCase();
       choices.replaceChildren();
-      const found=rows.filter(({row,tab})=>[row.label,row.description,tab].join(" ").toLowerCase().includes(q));
+      const found=rows.filter(({row,tab})=>[row.label,row.description,row.baseFamily?.name,tab].join(" ").toLowerCase().includes(q));
       for(const row of found){
         const label=add(choices,"label","","vehicle-bulk-pick");
         const tick=add(label,"input");
         tick.type="checkbox";
         const id=identity(row);
         tick.checked=state.vehicleSelection.has(id);
-        add(label,"span",row.row.label+" · "+row.tab);
+        add(label,"span",row.row.label+" · "+row.tab+(row.row.baseFamily?" · "+row.row.baseFamily.name:""));
         tick.onchange=()=>{
           if(tick.checked) state.vehicleSelection.add(id);
           else state.vehicleSelection.delete(id);
@@ -7892,7 +7916,7 @@ function renderVehicleBulk(list) {
       choices.replaceChildren();
       try{
         const data=scope.value==="current"
-          ? await (currentRead ??= read(tabs.find(tab=>tab.id===current.id)||current,query,choice)
+          ? await (currentRead ??= read(tabs.find(tab=>tab.id===current.id)||current,query,choice,family)
               .catch(error=>{currentRead=null;throw error;}))
           : await readAll();
         if(controller.signal.aborted || request!==generation) return;
@@ -8448,6 +8472,24 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     const controls = [];
     const caption = document.createElement("div");
     caption.innerHTML = `<strong>${escapeHtml(field.label)}</strong><span>${escapeHtml(description || "")}</span>`;
+    if(state.selectedDomain==="vehicles" && field.baseFamily){
+      const family=document.createElement("small");
+      family.className="vehicle-family-label";
+      family.textContent="Base family · "+field.baseFamily.name;
+      caption.append(family);
+    }
+    if(state.selectedDomain==="vehicles" && field.standoutCount){
+      const tab=state.domains.find(d=>d.id==="vehicles")?.subnav.find(t=>t.id==="standouts");
+      if(tab){
+        const action=document.createElement("button");
+        action.type="button";
+        action.className="drive-link standout-family-link";
+        action.textContent=`${field.standoutCount} standout${field.standoutCount===1?"":"s"}`;
+        action.setAttribute("aria-label",field.label+" · "+action.textContent);
+        action.onclick=()=>selectSubnav(tab,"",field.vehicleKey);
+        caption.append(action);
+      }
+    }
     if(state.selectedDomain==="vehicles" && field.garageModel){
       const history=state.domains.find(d=>d.id==="vehicles")?.subnav.find(t=>t.id==="driving-history");
       if(history){

@@ -346,6 +346,7 @@ class Handler(BaseHTTPRequestHandler):
                     query.get("subnav", [""])[0],
                     query.get("choice", [""])[0],
                     query.get("stuntFilter", [""])[0],
+                    query.get("vehicleFamily", [""])[0],
                 )
                 json_response(self, 200, fields)
                 return

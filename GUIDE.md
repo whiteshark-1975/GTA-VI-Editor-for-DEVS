@@ -131,6 +131,8 @@ Give or remove individual styles. Back to results returns to the list you were b
 
 ## Vehicles
 
+Choose the standout count beside a base vehicle, or open **Standouts → Base model family**. Combine the family with a category and search. In **Bulk vehicle progress**, use the current filters to limit edits to those results. Changing a standout leaves the base vehicle and garage untouched.
+
 If Sedans shows 29 but a verified entry is missing, choose Discover or Driven on that row to restore it. The preview identifies repairs that leave totals unchanged.
 
 Open **Bulk vehicle progress** to discover vehicles or mark them driven. Choose the current category and filters, all six lists, or a hand-picked set. Review skipped entries and add your choices to the global **Apply changes** list. Marking an undiscovered vehicle driven records discovery too. A base discovery updates linked counters. Standout discovery adds only the compendium entry.

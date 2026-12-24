@@ -1,5 +1,11 @@
 # Vehicles and Standouts
 
+## Standout families
+
+The 281 compendium presets map to 143 model families. Match the complete model token after `vehiclepreset_` against the base catalogue and require a matching `vehiclespec_<model>_base_spec` or `vehiclespec_<model>_base_spec_item` definition. Verify the catalogue hashes before joining. The Police Maverick has a family label but no row in the 277 base entries.
+
+Use this relationship for filtering only. The garage can use a different model identifier, including for the Boomazoom and SuperVolito. Never copy a compendium ID into a garage record. Keep discovery, driving, kit collection and physical storage independent.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 Use the compendium key for discovery and the model hash for the vehicle. Check Driven independently. Keep Standout preset evidence with each name. Driving history includes paynsprayed u32 counters by category and owner. Total, Jason and Lucia are separate. Zero denotes all resprays. Keep fa9776a4 unidentified until verified.

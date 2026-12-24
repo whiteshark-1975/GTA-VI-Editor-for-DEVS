@@ -419,6 +419,32 @@ def base_catalog():
     return records, unnamed, standout_names
 
 
+def standout_families(models, presets):
+    """Use matching preset and base-spec names for display families only."""
+    import progression_catalog
+
+    names = progression_catalog.catalog()["unlockNames"]
+    specs = set()
+    for ident, name in names.items():
+        match = re.fullmatch(r"vehiclespec_(.+)_base_spec(?:_item)?", name)
+        if match and featurelib.h(name) == int(ident, 16):
+            specs.add(match.group(1))
+    eligible = [(key, record) for key, record in models.items() if record["model"] in specs]
+    families = {}
+    for preset in presets:
+        ident = preset["hash"]
+        name = names.get(ident, "")
+        reference = preset["internal"] or (
+            "vehiclepreset_emerus_cmp_cartheftring_preset1" if ident == "6ee4bce0" else "")
+        if name != reference or not name.startswith("vehiclepreset_") or featurelib.h(name) != int(ident, 16):
+            continue
+        matches = [(key, model) for key, model in eligible if name.startswith(f"vehiclepreset_{model['model']}_")]
+        if len(matches) == 1:
+            key, model = matches[0]
+            families[ident] = {"key": f"{key:08x}", "name": model["name"]}
+    return families
+
+
 def memory_flags(save, kind):
     data = save.text(compendium.SEC)
     memory = featurelib.payload(data, compendium.SEC)[compendium.K_LIST]
@@ -491,6 +517,9 @@ def vehicle_rows(editor, tab, choice):
     seen = memory_flags(editor._save, compendium.T_VEHICLES)
     listed = vehicles._listed(editor._save.text(vehicles.SEC))
     models, _, standout_names = base_catalog()
+    presets = catalog("ref-unique-vehicles")["items"]
+    families = standout_families(models, presets)
+    family_counts = Counter(family["key"] for family in families.values())
     result = []
     counters = None
     transport_valid = False
@@ -572,7 +601,7 @@ def vehicle_rows(editor, tab, choice):
         result.append(record)
 
     if tab == "standouts":
-        presets = sorted(catalog("ref-unique-vehicles")["items"],
+        presets = sorted(presets,
                          key=lambda item: STANDOUT_RANK.get(item["hash"], len(STANDOUT_RANK)))
         qualifiers = standout_kit_qualifiers(presets)
         stats = None
@@ -591,6 +620,9 @@ def vehicle_rows(editor, tab, choice):
             label = match["name"] if match else f"Unresolved standout {n}"
             group = match["group"].replace("-and-", " & ").replace("-", " ").title() if match else "Unclassified"
             add(key, standout_names.get(key, label), group)
+            if ident in families:
+                result[-1]["baseFamily"] = families[ident]
+                result[-1]["searchAliases"] = families[ident]["name"]
             source = standout_source(preset, result[-1]["label"])
             if source == "Wyman restoration reward":
                 result[-1]["description"] += " · Wyman’s Classic Car Collection"
@@ -625,6 +657,9 @@ def vehicle_rows(editor, tab, choice):
         add(key, model["name"], " · ".join([page, *model["aliases"]]))
         if model["model"]:
             result[-1]["garageModel"] = f'{vehicles.key_of(model["model"]):08x}'
+        family_key = f"{key:08x}"
+        if family_key in family_counts:
+            result[-1]["standoutCount"] = family_counts[family_key]
     return result
 
 
