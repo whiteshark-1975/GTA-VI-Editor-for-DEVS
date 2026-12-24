@@ -11,8 +11,8 @@ stats/completion		Challenges Completed	Percentage	0x5b5eeffe	Total	0xd3526971	to
 stats/completion		Collectible Card Sets Found	Counter	0x5b5eeffe	Total	0x845acae3	numcollected	0x3207163f	sportcardsetscompleted	u32	sets	direct	Control
 stats/completion		Collectible Card Sets Found	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x09055145	soldsportscards	float	percent	direct	Control
 stats/completion		Drone Time Trials Completed	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0xed95c41d	droneracesroutescompleted	float	percent	direct	Control
-stats/completion		Flamingos or Playlists (unresolved 1)	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x66d7b9dd	destructiblepinkflamingos	float	percent	direct	Control
-stats/completion		Flamingos or Playlists (unresolved 2)	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x69ed6abb	musicmixsets	float	percent	direct	Control
+stats/completion		Cocaine flamingos	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x66d7b9dd	destructiblepinkflamingos	float	percent	direct	Control
+stats/completion		Unique playlists	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x69ed6abb	musicmixsets	float	percent	direct	Control
 stats/completion		Gang Operations Cleared	Linked counter	0x5b5eeffe	Total	0x66c83505	ganglocationscleared	0x336165a1	allgangs	int32	count	direct	Control
 stats/completion		Gang Operations Cleared	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x336165a1	allgangs	float	percent	direct	Control
 stats/completion		Jewelry Fenced	Percentage	0x5b5eeffe	Total	0xd3526971	totalprogressmade	0x830d57d1	soldjewelry	float	percent	direct	Control

@@ -20,8 +20,8 @@
     "sha256": "c69e018aa42e343143252a5860be3f3b704ebe7cb4ffc6e5e86ac06de28fbfcb"
   },
   "07-completion-lines.md": {
-    "bytes": 3715,
-    "sha256": "645045dbef5b5c22b8a87f6be432bb1552e00f0e04108fa2ebe7fd8755cd0cd3"
+    "bytes": 3751,
+    "sha256": "b74fa970e3e86e61e683c752fcc6261774e30795d5cf88e36bcb0da7b25b9cf8"
   },
   "08-poi-discovery.md": {
     "bytes": 4026,
@@ -216,12 +216,12 @@
     "sha256": "b2eb05c293d1b6bfe6f0b1b725e608ecfffcbefe6d28f07930a98f4ac11cc512"
   },
   "engine/checklist.py": {
-    "bytes": 23421,
-    "sha256": "c70278f9b62a4b26a6dfb23cb8c8c313ff3007759cd6cb5621747b823c821e8b"
+    "bytes": 23832,
+    "sha256": "d345f7188c97954a917109137c8086b5001a46eeeaa36740fb2bfbb22451a4e1"
   },
   "engine/collectibles2.py": {
-    "bytes": 109932,
-    "sha256": "ce6fc2d57cf948442660bb99d5931ce9d7748164cd19a42cf038a75f56c2973f"
+    "bytes": 109839,
+    "sha256": "6a45ac47b9c730a585939ebfdcc3df774ee968c082cfba9d45ce1fa03c5600b4"
   },
   "engine/compendium.py": {
     "bytes": 26331,
@@ -468,8 +468,8 @@
     "sha256": "382872b892766852cc9e038286e68a84332e7411120600d568c6f68cfe21330e"
   },
   "engine/meanings.py": {
-    "bytes": 4596,
-    "sha256": "e7ec1d5bedfb64037f1bc98c4ee751a6e5f616c91c5ad6785c4873fec98e2dd5"
+    "bytes": 4575,
+    "sha256": "db28a2a1e5dff92ec6f1bd2c68ed6f39f86764cc57e23edd3d8aa52168f5ebba"
   },
   "engine/mm_gmods154.py": {
     "bytes": 299491,
@@ -1016,8 +1016,8 @@
     "sha256": "0937de5cf1c9c39bbd78bb976908997b8a3468fd774dcc647a337dc7b366615d"
   },
   "generated/hashes-and-pairings-1.tsv": {
-    "bytes": 101810985,
-    "sha256": "69b41705981abdea426c3ac69bf97931b3b46859be65c4ca1c178f8da20f6a75"
+    "bytes": 101810944,
+    "sha256": "26de3034f287880e216bfd6a7703d383c9e527547643ca25050743c91b1fba16"
   },
   "generated/hashes-and-pairings-2.tsv": {
     "bytes": 101810969,
@@ -2484,8 +2484,8 @@
     "sha256": "53e5c213da1619cc0ad95ed8a37ef54ab3119d699454d9a4ac86e438bd2642a4"
   },
   "generated/named/full/meanings__QUALIFIER.json": {
-    "bytes": 2956,
-    "sha256": "1a778ad8e166311a17fc482637e609bde1397bce7bd9e1668cd828d176f02784"
+    "bytes": 2915,
+    "sha256": "71f7dacea59c178061094723686ecfeb212126310bc1046a121473ed132432cb"
   },
   "generated/named/full/mm_gmods154__LOOSE.json": {
     "bytes": 12194,
@@ -3797,7 +3797,7 @@
   },
   "sections/format/packaged-engine.tsv": {
     "bytes": 13821,
-    "sha256": "8b8c3b6c358fadcadb492fbb368c059cb17ce82f42dcbacc8a9d035b3c37a43c"
+    "sha256": "4ff76d79766acd5f262f092439a968ef1672db92896e2a2195732a469956e3a8"
   },
   "sections/format/progress_compare.py.txt": {
     "bytes": 83021,
@@ -4140,8 +4140,8 @@
     "sha256": "bdddc61916734713163037afe6e4cb52c68ef5e1e9936234453e56bf0b7c2156"
   },
   "sections/stats/stats-fields.tsv": {
-    "bytes": 249698,
-    "sha256": "84df491c85918b6fa5bb6070a243894b734f747d3469b0e9b6f0520d5607ad5f"
+    "bytes": 249657,
+    "sha256": "6d19d754ec4fac28724ac47a81537e03de5baf265e1828f4400e334302c92c06"
   },
   "sections/stats/stats_records.py.txt": {
     "bytes": 7500,
@@ -4294,5 +4294,9 @@
   "engine/garment_catalogue_states.py": {
     "bytes": 108893,
     "sha256": "7f583b565b687269dd3520e74565f421105cb067f206d62086dc798c069e8ba8"
+  },
+  "generated/hashes-and-pairings.tsv": {
+    "bytes": 203621683,
+    "sha256": "d8182bc4cc6879e7d3550c385ee0bef5a3be013194657a260c99ca9c46f3035f"
   }
 }

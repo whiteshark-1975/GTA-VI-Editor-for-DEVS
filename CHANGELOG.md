@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit flamingo and playlist percentages independently. Playlist location changes target only the seven identified records.
+
 - Switch linked nail polish, clear a supported manicure or keep the equipped polish when removing duplicate choices. Preserve unrelated looks.
 
 - Unlock listed radio entries and The Vault separately. See the four Haitian and three Vault mix location records alongside station progress.

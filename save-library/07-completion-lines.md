@@ -22,8 +22,8 @@ Overall % ≈ weighted sum of each line’s percentage (float32). **Story alone 
 | `underwater` | UNDERWATER DISCOVERIES FOUND | 33 | 1 | `0x3c1ff692` |
 | `magazines` | MAGAZINES, BOOKS & COMICS FOUND | 30 | 1 | booksandmagazines |
 | `meditation` | MEDITATION SPOTS COMPLETED | 15 | 1 | uniquemeditations |
-| `flamingos_or_playlists_1` | FLAMINGOS or PLAYLISTS | — | 1 | `0x66d7b9dd` |
-| `flamingos_or_playlists_2` | FLAMINGOS or PLAYLISTS | — | 1 | `0x69ed6abb` |
+| `flamingos_or_playlists_1` | COCAINE FLAMINGOS | 100 | 1 | `0x66d7b9dd` · `destructiblepinkflamingos` |
+| `flamingos_or_playlists_2` | UNIQUE PLAYLISTS | 2 | 1 | `0x69ed6abb` · `musicmixsets` |
 | `styles` | DISCOVERED STYLES | 70 | 1 | styles |
 | `races` | UNIQUE RACES WON | 30 | 1 | uniqueraceswon |
 | `racechallenges` | RACE CHALLENGE GOLD MEDALS | 10 | 1 | numgoldmedals / racechallenges |

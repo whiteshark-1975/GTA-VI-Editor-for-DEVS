@@ -3370,7 +3370,7 @@ function completion(parent,records){
     const groupConflict=(r.challengeGroups||r.stuntGroups)?.some(g=>g.records==null||g.counter!=null&&g.counter!==g.records);
     const mismatch=groupConflict||!r.cardAudit&&!r.bonusStore&&!r.bounded&&actual&&counter&&String(actual.value)!==String(counter.value);
     const unavailable=!!r.partialResults||(["races","stunts","shootingranges"].includes(r.track)&&!actual);
-    const unknown=r.track.startsWith("flamingos_or_playlists")||unavailable;
+    const unknown=unavailable||!!r.collectionCredit&&!numeric;
     const stuntTotal=r.stuntGroups?.reduce((n,g)=>n+g.total,0);
     const remainingStunts=stuntTotal&&actual?stuntTotal-actual.value:null;
     const separate=r.track==="standouts";
@@ -3393,6 +3393,7 @@ function completion(parent,records){
       partial?"Partial mapping · "+(actual?actual.value+" identified":"count unknown"):
       r.track==="optionaltasks"&&exact?"Menu "+count+" / "+goal+" · Full credit at "+limit:
       exact?(actual?"Saved records":"Counter")+" · "+format(count)+" / "+format(limit):
+      r.collectionCredit&&numeric?"Checklist target "+goal+" · Saved percentage":
       r.track==="story"?"Story progress only":limit?"Target "+format(limit)+" · count unknown":"Count unknown";
     const partialNote=r.partialResults&&r.partialResults.verified+" verified of "+r.partialResults.total+" · "+r.partialResults.unknown+" unknown";
     node(label,"small",partialNote||(unavailable?"Records not available in this save":note),mismatch||unknown?"caution":"muted");
@@ -3415,6 +3416,12 @@ function completion(parent,records){
     if(unavailable)remainingLabel.textContent=r.partialResults?"Partial":"Unavailable";
     if(remainingStunts)remainingLabel.textContent=remainingStunts+" remaining";
     for(const v of r.values)editStat(fields,r,v);
+    if(r.collectionCredit){
+      const {caption,found,total}=r.collectionCredit;
+      const section=node(fields,"section","","challenge-audit");
+      node(section,"strong",`${caption} · ${found??"Unknown"} / ${total}`);
+      node(section,"p",`Checklist target ${goal}. The editable cached percentage is independent of these saved records and radio flags.`);
+    }
     if(disagrees)node(fields,"small","The saved percentage and count disagree on completion.","caution");
     if(mismatch)node(fields,"small","Records and counters disagree. No correction has been applied.","caution");
     if(r.saleEarnings){

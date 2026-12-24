@@ -585,6 +585,10 @@ def progress(editor, domain, tab, choice, rows):
         wyman = collectibles2._found(tables, "U", collectibles2.WYMAN.values())
         stats = featurelib.Stats(editor._save.text(featurelib.STATS))
         underwater = stats.value("totalprogressmade", "photoopsexconsunderwaterdiscoveries")
+        repeated = cv.duplicate_stat_keys(stats)
+        def credit(qualifier):
+            return stats.value("totalprogressmade", qualifier) if range_access.unique(stats,repeated,"totalprogressmade",qualifier,"story000","float") else None
+        mixes = collectibles2._found(tables,"U",collectibles2.MUSIC_MIX_LOCATIONS.values())
         return [
             row("Underwater Discoveries", "Checklist complete" if underwater == 100 else "Partial mapping",
                 33 if underwater == 100 else None, Total=33),
@@ -592,8 +596,9 @@ def progress(editor, domain, tab, choice, rows):
             row("Book Swaps", "Found", counts["Book Swaps"], Total=7),
             row("Meditation Spots", "Completed", sum(value(r) == "Yes" for r in rows
                 if r["description"] == "Meditation completed"), Total=18),
-            row("Cocaine Flamingos", "Destroyed", counts["Cocaine Flamingos"], Total=125),
-            row("Unique Playlists", "Individual progress unresolved", None, Total=2),
+            row("Cocaine Flamingos", "World records destroyed", counts["Cocaine Flamingos"], Total=125, **{"Checklist target":100,"Saved checklist %":credit("destructiblepinkflamingos")}),
+            row("Music mix locations", "Location discoveries", mixes[0] if not any(mixes[1:]) else None, Total=7),
+            row("Unique Playlists", "Saved checklist percentage", None if credit("musicmixsets") is None else f"{credit('musicmixsets'):g}%", **{"Checklist target":2}),
             row("Styles", "Identified only", counts["Luxury Watches"] + counts["Magazine Styles"], Total=79),
             row("Wyman's Cars", "Found", wyman[0] if not any(wyman[1:]) else None, Total=5),
         ]

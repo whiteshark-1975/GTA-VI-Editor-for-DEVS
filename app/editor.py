@@ -733,6 +733,9 @@ class SaveEditor:
             self._track_notes["kenton"] = {"kentonAudit": category_views.kenton_audit(self)}
             for key in ("magazines", "styles"):
                 actuals[key] = collectible["lines"][key]["identifiedFound"]
+            for key,cat_key,caption in (("flamingos_or_playlists_1","flamingos","World flamingo records"),("flamingos_or_playlists_2","playlists","Music mix locations")):
+                cat = next(r for r in collectible["categories"] if r["key"]==cat_key)
+                self._track_notes[key] = {"collectionCredit": {"caption":caption,"found":cat["found"] if not (cat["otherState"] or cat["missing"]) else None,"total":cat["entries"]}}
         except (KeyError, TypeError, featurelib.FeatureError, StopIteration):
             pass
         try:
@@ -1368,20 +1371,26 @@ class SaveEditor:
                 )
             percent = resolve("totalprogressmade", line["qual"], "story000")
             if percent:
-                values.append(self._completion_value("Percentage", percent, "percent"))
+                if line["key"] in ("flamingos_or_playlists_1", "flamingos_or_playlists_2"):
+                    stat = featurelib.Stats(self._save.secs[index])
+                    import range_access
+                    if not range_access.unique(stat, category_views.duplicate_stat_keys(stat), "totalprogressmade", line["qual"], "story000", "float"):
+                        percent = None
+                if percent:
+                    values.append(self._completion_value("Percentage", percent, "percent"))
             if line["counter"]:
                 base, qualifier, owner = line["counter"]
                 counter = resolve(base, qualifier, owner)
                 if counter:
                     values.append(self._completion_value("Linked counter", counter, line["unit"]))
-            if values or line["key"] in ("races","stunts"):
+            if values or line["key"] in ("races","stunts","flamingos_or_playlists_1","flamingos_or_playlists_2"):
                 rows.append({
                     "label": {
                         "story": "Story Completion",
                         "magazines": "Magazines, Books & Comics Found (identified records)",
                         "styles": "Discovered Styles (identified records)",
-                        "flamingos_or_playlists_1": "Flamingos or Playlists (unresolved 1)",
-                        "flamingos_or_playlists_2": "Flamingos or Playlists (unresolved 2)",
+                        "flamingos_or_playlists_1": "Cocaine Flamingos Destroyed",
+                        "flamingos_or_playlists_2": "Unique Playlists Completed",
                     }.get(line["key"], line["label"].title()),
                     "track": line["key"], "target": line["of"], "measure": line["unit"],
                     **getattr(self, "_track_notes", {}).get(line["key"], {}),
