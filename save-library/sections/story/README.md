@@ -1,5 +1,13 @@
 # Story, missions and heists
 
+## Story-linked Help records
+
+In uiHelpDataset, field 11 is UnlockId. All 30 populated references lead to distinct English label keys and 11 unique saved IDs. Match each ID in the paired unlock arrays in 6df5d2cf and 7f587594 and require a unique occurrence. The dataset Help unlocks table gives the source offsets, labels and observed values.
+
+All 11 were zero through C01-011. Selling goods to fences became 6 between the 02h05 car repair and 02h18 Lab Fees checkpoints and stayed 6 through Pipework. Separate the lockbox, Brian call and acid deposit in a repeat playthrough to identify the trigger. Pay ’n’ Spray remained zero after the repair despite mod shops becoming available. Treat these as distinct systems.
+
+The 999% save uses 6 on eight records, 2 on Hunting, 15 on Treasure hunting and 0 on Meditation. The modded Chapter 4 checkpoint differs on Meditation only. These are stored byte patterns, with no universal enabled value. Copying an observed state may affect gameplay outside Help. For a console check change one entry in a spare slot, compare Help before and after reload, then test the linked activity independently.
+
 ## Replay text and branch identity
 
 The replay table contains 145 distinct mission IDs. All 115 distinct aliases in the Story Recap catalogue have an exact replay text match. Branch review covers 143 rows with 142 distinct members. Of those members, 124 have an exact description, including nine outside the recap aliases. The same member occurs twice in the branch matrix, so 125 rows can have text.

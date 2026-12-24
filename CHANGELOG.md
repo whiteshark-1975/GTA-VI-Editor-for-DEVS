@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit 11 story-linked Help records individually or copy selected values from the early or 999% save. Review the affected topics first.
+
 - Recolour one or all of Lucia’s eligible looks while preserving each haircut. Includes 37 matched presets, story dark and colours from your save.
 
 - Saved outfits use exact state lists for 726 garments, including 561 with non-default states. Choices vary by item and wearer.

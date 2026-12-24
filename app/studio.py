@@ -1038,6 +1038,9 @@ def batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    gate_targets={(c["section"].lower().removeprefix("0x"),c["path"]) for c in changes if c["mode"]=="help_gate"}
+    if any(c["mode"]!="help_gate" and (str(c.get("section","")).lower().removeprefix("0x"),c["path"]) in gate_targets for c in changes):
+        raise EditorError("bad_request","Choose one edit for each story-linked Help gate.")
     card_pickups = set()
     transfers=[c for c in changes if c["mode"]=="studio" and c["path"]==card_world_transfer.PATH]
     if len(transfers)>1:
@@ -1264,7 +1267,7 @@ def batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro',
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate',
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1493,6 +1496,10 @@ def batch(editor, body, verify, preview=False):
         if tutorial_changes:
             import shop_intro_fields
             effects.extend(shop_intro_fields.apply(stage,original,tutorial_changes,EditorError))
+        gate_changes=[c for c in changes if c.get("mode")=="help_gate"]
+        if gate_changes:
+            import help_gates
+            effects.extend(help_gates.apply(stage,original,gate_changes,EditorError))
         built = stage.working_path.read_bytes()
         if animal_picks:
             memory = compendium._lists(featurelib.Save(built).text(compendium.SEC))[compendium.T_ANIMALS]

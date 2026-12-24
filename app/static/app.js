@@ -583,6 +583,7 @@ async function readFields(request){
   state.missionTotals = payload.missionTotals || [];
   state.lastMission = payload.lastMission || null;
   state.storyEvidence = payload.storyEvidence || null;
+  state.helpGates = payload.helpGates || [];
   state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
   state.raceTotals = payload.raceTotals;
@@ -2738,7 +2739,7 @@ function renderFields() {
   }
   renderStudiedCounters(list);
   if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
-  if(state.selectedDomain==="story-recap")renderStoryEvidence(list);
+  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHelpGates(list);}
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
@@ -5526,6 +5527,60 @@ function progressRow(row) {
     return item;
   });
   return {...row, values};
+}
+
+function renderHelpGates(parent){
+  const rows=state.helpGates||[];
+  if(!rows.length)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(parent,"details","","help-gates");
+  add(panel,"summary","Story-linked Help gates · "+rows.filter(r=>r.control).length+" / "+rows.length+" available");
+  panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  add(panel,"p","Saved gate bytes are shared with story systems and may affect gameplay outside Help. A gate value does not establish mission completion. Choose exact values or copy an observed reference profile.","muted");
+  const tools=add(panel,"div","","help-gate-tools");
+  const profile=add(tools,"select");profile.setAttribute("aria-label","Observed Help gate profile");
+  profile.add(new Option("Early story save","early"));profile.add(new Option("999% reference save","reference"));
+  const all=add(tools,"button","Select all gates","secondary");all.type="button";
+  const none=add(tools,"button","Clear selection","secondary");none.type="button";
+  const stage=add(tools,"button","Copy selected profile","secondary");stage.type="button";
+  const count=add(tools,"span","","muted");count.setAttribute("aria-live","polite");
+  const wrap=add(panel,"div","","help-gate-scroll");
+  const table=add(wrap,"table","","help-gate-table");
+  const head=add(add(table,"thead"),"tr");for(const name of ["Select","Help gate / related topics","Saved","Early","999%","Edit byte","Profile target"])add(head,"th",name).scope="col";
+  const body=add(table,"tbody"),controls=[];
+  function set(item,input,raw){
+    const key=pendingKey(item);
+    const valid=/^\d{1,3}$/.test(raw)&&Number(raw)<=255;
+    input.setCustomValidity(valid?"":"Enter a byte from 0 to 255.");
+    if(valid&&Number(raw)===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,input,value:valid?Number(raw):raw,error:valid?"":"Enter a byte from 0 to 255.",expected:item.expected});
+    refreshApplyButton();
+  }
+  for(const row of rows){
+    const tr=add(body,"tr");
+    const tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.disabled=!row.control;tick.checked=!!row.control;tick.setAttribute("aria-label","Select "+row.title);
+    const title=add(tr,"th");title.scope="row";add(title,"strong",row.title);add(title,"small",row.topics.join(" · "),"muted");
+    add(tr,"td",String(row.value??"Unavailable"));add(tr,"td",String(row.early));add(tr,"td",String(row.reference));
+    const cell=add(tr,"td");let input;
+    if(row.control){
+      input=inputFor(row.control);cell.append(input);input.inputMode="numeric";input.setAttribute("aria-label",row.title+" gate byte");
+      input.oninput=()=>{set(row.control,input,input.value.trim());update();};
+    }else add(cell,"span","Unverified","muted");
+    const target=add(tr,"td");controls.push({row,tick,input,target});tick.onchange=update;
+  }
+  function update(){
+    let selected=0,changed=0;
+    for(const {row,tick,input,target} of controls){
+      target.textContent=tick.checked?String(row[profile.value]):"—";
+      if(tick.checked){selected++;if(Number(input?.value)!==row[profile.value])changed++;}
+    }
+    count.textContent=selected+" selected · "+changed+" values to change";
+    stage.disabled=!changed;none.disabled=!selected;
+  }
+  profile.onchange=update;all.onclick=()=>{for(const r of controls)r.tick.checked=!r.tick.disabled;update();};
+  none.onclick=()=>{for(const r of controls)r.tick.checked=false;update();};
+  stage.onclick=()=>{for(const {row,tick,input} of controls)if(tick.checked&&input){input.value=String(row[profile.value]);set(row.control,input,input.value);}update();};
+  update();
 }
 
 function renderStoryEvidence(parent){
@@ -11457,16 +11512,17 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
+    const gateEdits=changes.some(c=>c.mode==="help_gate");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
