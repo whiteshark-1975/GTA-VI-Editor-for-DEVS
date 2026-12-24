@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Barber services
+
+The engine offers 197 choices for Lucia and 216 for Jason. The 413 character and service combinations include shared colours and story looks. The item table provides 348 direct text joins and 46 offers also match the independent strand preset table. Separate catalogue choice, row item, model and worn appearance. For example, Jason’s Heavy Stubble uses shop item 43987b75 and appearance 6ce0ddaa. Light Brown beard colour 0a583c2e maps to 7e926c2d and four supporting shade kits.
+
+Use the barber writer to update linked inventory and appearance. Use the independent colour control to preserve different story hairstyles. Verify a salon change after switching characters and reloading. Check beard and hair colour separately, especially when another saved look has different facial hair.
+
 ## Tattoo ownership and appearance
 
 The parlour catalogue and character pools expose 380 Lucia and 392 Jason entries. A finish counts separately. Exact English label joins confirmed all 687 previously named entries and supplied the remaining 85. Of the 772 items, 355 are listed and three are retired Wreath finishes. The rest are pool entries without a shelf listing. There are 289 body area hints from a hash-verified kit name. No placement is inferred from a design title.

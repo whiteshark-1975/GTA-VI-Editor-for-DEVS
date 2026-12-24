@@ -11628,17 +11628,18 @@ $("#applyChanges").addEventListener("click", async () => {
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
+    const barberEdits=changes.some(c=>c.mode==="barber_edit");
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }
@@ -12016,6 +12017,7 @@ function renderWardrobe(list) {
   const target=state.reviewTarget;
   if(who==="lucia"&&target?.mode==="story_hair")group="Story hair";
   if(target?.mode==="tattoo_edit")group="Tattoos";
+  if(target?.mode==="barber_edit")group="Barber";
   let clothingTarget;
   const itemPrefix=who+"/item/";
   if(target?.mode==="wardrobe" && target.session===state.session && target.request===fieldRequest && target.path.startsWith(itemPrefix)){
@@ -12340,6 +12342,73 @@ function renderWardrobe(list) {
     }
     refreshApplyButton();
     draw();
+  }
+  function barberEditor(){
+    const data=page.barber, box=add(results,"section","barber-editor");
+    const owner=who==="lucia"?"Lucia":"Jason";
+    add(box,"h3","",owner+"’s barber");
+    if(!data||data.problem){add(box,"p","muted","Saved barber records unavailable.");return;}
+    add(box,"p","muted",`${data.records} eligible saved looks. Barber purchases replace or add the associated inventory item. Story and other character styles change appearance only. Colour samples are approximate. Review exact changes before applying.`);
+    if(data.skipped.length) add(box,"p","muted",`${data.skipped.length} unusual saved looks will be skipped.`);
+    if(data.doubled.length) add(box,"p","muted","Selecting a corresponding style, colour or beard can merge duplicate kits in a saved look.");
+    if(data.rowsProblem) add(box,"p","muted","Some saved inventory rows could not be verified. Purchase options are unavailable.");
+    const labels={style:"Hairstyle",colour:"Hair colour",brows:"Eyebrows",lashes:"Eyelashes",beard:"Beard",beardColour:"Beard colour"};
+    const sources={barber:"Barber purchases",story:"Story styles",npc:"Other character styles"};
+    const field=kind=>({mode:"barber_edit",section:"9653b39d",path:`/barber_edit/${who}/${kind}`,expected:data.expected,recordName:owner,label:labels[kind]||"Repair beard"});
+    const draft=kind=>state.pending.get(pendingKey(field(kind)))?.value;
+    function stage(kind,value,description){
+      const item=field(kind),key=pendingKey(item);
+      if(value===undefined)state.pending.delete(key);
+      else state.pending.set(key,{item,value,expected:item.expected,description});
+      refreshApplyButton();
+    }
+    if(who==="jason"){
+      add(box,"p","muted",`${data.beardsOffered} of ${data.beardsSold} shop beard styles have verified appearance mappings. Other supported story beards are available below.`);
+      if(data.beardStuck){
+        const repair=add(box,"label","barber-repair");
+        const cb=add(repair,"input");cb.type="checkbox";cb.checked=!!draft("beardReset");
+        add(repair,"span","","Repair duplicate saved beard kits and inventory rows");
+        cb.onchange=()=>{stage("beardReset",cb.checked?true:undefined,"Repair duplicate beard records");draw();};
+      }
+    }
+    const grid=add(box,"div","barber-grid");
+    for(const [kind,offers] of Object.entries(data.offers)){
+      const label=labels[kind],card=add(grid,"article","barber-card");
+      add(card,"h4","",label+" · "+offers.length);
+      add(card,"p","barber-current","Saved appearance: "+(data.current[kind]?.name|| (data.current[kind]?"Unlabelled kit":"No recorded kit")));
+      const inventory=data.inventoryNames[kind];
+      if(inventory) add(card,"p","muted","Saved inventory: "+(inventory.join(", ")||"No item"));
+      const controls=add(card,"div","barber-controls");
+      const search=add(controls,"input");search.type="search";search.placeholder="Find "+label.toLowerCase();search.setAttribute("aria-label","Find "+label);
+      const source=add(controls,"select");source.setAttribute("aria-label",label+" source");source.add(new Option("All sources",""));
+      for(const key of Object.keys(sources))if(offers.some(r=>r.source===key))source.add(new Option(sources[key],key));
+      const select=add(card,"select");select.setAttribute("aria-label","Choose "+label);select.dataset.mode="barber_edit";select.dataset.path=field(kind).path;
+      const summary=add(card,"p","barber-selection");summary.setAttribute("aria-live","polite");
+      const swatches=add(card,"div","barber-swatches");
+      const tools=add(card,"div","barber-actions");
+      const apply=button(tools,"Stage "+label,()=>{const r=offers.find(r=>r.id===select.value);if(!r||blocked(r))return;stage(kind,r.id,`${owner} · ${label} · ${r.name} · ${r.row?"Inventory and appearance":"Appearance only"}`);render();});
+      const clear=button(tools,"Discard choice",()=>{stage(kind,undefined);render();});
+      const count=add(tools,"span","muted");
+      const blocked=r=>r.row&&(data.rowsProblem||((inventory?.length||0)>1&&!(draft("beardReset")&&["beard","beardColour"].includes(kind))));
+      let chosen=draft(kind)||offers.find(r=>r.primary)?.id||"";
+      function render(){
+        const shown=offers.filter(r=>(!source.value||r.source===source.value)&&[r.name,...(Array.isArray(r.worn)?r.worn:[])].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
+        select.replaceChildren(new Option("Choose a style or shade",""));
+        for(const r of shown){const opt=new Option(r.name+(r.primary?" · Saved appearance":"")+(r.owned?" · Saved item":"")+" · "+sources[r.source],r.id);opt.disabled=!!blocked(r);select.add(opt);}
+        select.value=chosen;const selected=shown.find(r=>r.id===select.value);
+        swatches.replaceChildren();
+        for(const r of shown.filter(r=>r.swatch).slice(0,20)){
+          const sw=button(swatches,"",()=>{chosen=r.id;render();},r.id===chosen);sw.title=r.name;sw.setAttribute("aria-label","Preview "+r.name);sw.disabled=!!blocked(r);
+          const [a,b]=r.swatch;sw.style.background=b?`linear-gradient(90deg,${a} 50%,${b} 50%)`:a;
+        }
+        summary.textContent=selected?`${selected.name} · ${selected.row?"Inventory and appearance":"Appearance only"}${selected.source==="npc"?" · Experimental style":""}`:"Choose an option to preview its scope.";
+        apply.disabled=!selected||!!blocked(selected);clear.disabled=draft(kind)===undefined;
+        count.textContent=
+          `${shown.length} matching${draft(kind)?" · Pending: "+offers.find(r=>r.id===draft(kind))?.name:""}`;
+      }
+      search.oninput=source.onchange=render;
+      select.onchange=()=>{chosen=select.value;render();};render();
+    }
   }
   function tattooEditor(){
     const data=page.tattoos;
@@ -13166,7 +13235,7 @@ function renderWardrobe(list) {
     results.replaceChildren();
     const clothes=page.clothes.filter(r=>!r.extra || view.extra);
     const groups=[...new Set(clothes.map(r=>r.group))].sort();
-    const main=["Wearing now","Body",...(who==="lucia"?["Story hair"]:[]),"Tattoos","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
+    const main=["Wearing now","Body",...(who==="lucia"?["Story hair"]:[]),"Barber","Tattoos","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
     if (!main.includes(group) && !groups.includes(group)) group="All";
     Object.assign(view,{group,filter,evidence});
     for (const name of [...main,...groups]) {
@@ -13177,6 +13246,7 @@ function renderWardrobe(list) {
     if (group==="Body") return bodyEditor();
     if (group==="Story hair") return storyHairEditor();
     if (group==="Tattoos") return tattooEditor();
+    if (group==="Barber") return barberEditor();
     if (group==="Wearing now") return wearing();
     if (group==="Outfit library") return library();
     if (group==="NPC pieces") return npcPieces();

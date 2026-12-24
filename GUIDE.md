@@ -121,6 +121,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Open Barber for a character to change hair and colour together. Lucia also has brow and lash choices. Jason has beard styles and beard colours. Check the source of each choice and review the preview before applying. Use the separate story colour controls when you want to keep different hairstyles across Lucia’s looks.
+
 Choose a character and open Tattoos. Search by design and filter by finish or known body area. Preview additions and removals before applying. An alternate look may reference a tattoo that is absent from the base appearance and inventory. Test new combinations in a spare slot.
 
 In Lucia’s story hair controls, select one saved look or all eligible looks and choose a shade. The colour-only edit preserves each hairstyle. Reuse an existing shade, choose story dark or try one of 37 matched presets. Apply style or repair edits separately.
