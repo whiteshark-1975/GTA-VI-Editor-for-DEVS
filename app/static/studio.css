@@ -2830,3 +2830,24 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .shop-intro-row small {font-size:12px}
 .shop-intro-row[data-changed=true] {border-color:#57dcd0;background:#17323a}
 #fieldList .shop-intro-row input[type=checkbox] {width:20px;min-width:20px;height:20px;flex:0 0 20px;accent-color:#5ce1cb;margin:0}
+.mission-loadout-open {margin:0 6px 8px}
+.mission-loadout-dialog {width:min(1100px,95vw);max-height:90vh;padding:16px;border:1px solid #2d4559;border-radius:12px;background:#111b29;color:#e3effd}
+.mission-loadout-dialog>h2 {margin-top:0}
+.mission-loadout-dialog>p {font-size:13px;line-height:1.45}
+.mission-loadout-layout {display:grid;grid-template-columns:minmax(230px,2fr) minmax(0,3fr);gap:10px}
+.mission-loadout-pane {min-width:0;background:#0e1723;border:1px solid #263d50;border-radius:7px;padding:8px;display:grid;align-content:start;gap:7px}
+.mission-loadout-filters,.mission-loadout-tools {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mission-loadout-filters input {flex:1;min-width:140px}
+.mission-loadout-selected {display:flex;align-items:center;gap:6px;font-size:12px;flex-basis:100%}
+.mission-loadout-selected input[type=checkbox] {width:17px;height:17px;min-width:17px;flex:0 0 17px;accent-color:#5ce1cb}
+.mission-loadout-tools span {font-size:12px}
+.mission-loadout-choices,.mission-loadout-records {max-height:54vh;overflow-y:auto;display:grid;align-content:start;gap:5px;scrollbar-color:#45617b #0c1521}
+.mission-loadout-choice,.mission-gear-row {background:#162535;border:1px solid #293d51;border-radius:6px;padding:8px}
+.mission-loadout-choice,.mission-gear-row>label {display:flex;align-items:center;justify-content:flex-start;gap:8px;cursor:pointer;font-size:13px}
+.mission-loadout-choice:has(input:checked) {border-color:#57dcd0;background:#17323a}
+.mission-loadout-choice span,.mission-gear-row {display:grid;gap:5px;min-width:0}
+.mission-loadout-choice input,.mission-gear-row input {width:19px;height:19px;min-width:19px;flex:0 0 19px;accent-color:#5ce1cb;margin:0}
+.mission-gear-row small {display:block;font-size:12px;line-height:1.4}
+.mission-gear-row summary {font-size:12px;color:#72e0d5;cursor:pointer}
+.mission-loadout-dialog>footer {justify-content:flex-end;margin-top:12px}
+@media(max-width:700px){.mission-loadout-layout{grid-template-columns:1fr}.mission-loadout-choices,.mission-loadout-records{max-height:32vh}}

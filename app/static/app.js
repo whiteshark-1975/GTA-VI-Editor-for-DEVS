@@ -574,6 +574,7 @@ async function readFields(request){
   state.consumptionHistory = payload.consumptionHistory || [];
   state.weaponExtras = payload.weaponExtras || [];
   state.weaponCosmetics = payload.weaponCosmetics || [];
+  state.missionLoadouts = payload.missionLoadouts || [];
   state.animalHistory = payload.animalHistory || [];
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
@@ -2755,7 +2756,7 @@ function renderFields() {
     renderVehicleBulk(list);
   if(state.selectedDomain==="weapons"&&state.selectedSubnav==="variants")renderWeaponShops(list);
   if(state.selectedDomain==="weapons" && weaponBulkTabs.has(state.selectedSubnav))
-    renderWeaponBulk(list);
+    {renderWeaponBulk(list);renderMissionLoadouts(list);}
   if(state.selectedDomain==="animals" && state.selectedSubnav)renderAnimalBulk(list);
   if(state.selectedDomain==="stats" && state.selectedSubnav==="favorites"){
     renderFavorites(list);
@@ -8351,6 +8352,104 @@ function planWeaponBulk(rows, operation, owners, pending) {
         expected:item.expected,description,origin:{area:"weapons",tab:tabId}}};
     });
   });
+}
+
+function renderMissionLoadouts(list){
+  const loadouts=state.missionLoadouts||[];
+  if(!loadouts.length)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const open=add(list,"button","Mission loadouts","secondary mission-loadout-open");open.type="button";open.setAttribute("aria-haspopup","dialog");
+  open.onclick=()=>{
+    const revision=state.revision;
+    const dialog=add(document.body,"dialog","","mission-loadout-dialog");dialog.setAttribute("aria-label","Mission loadouts");
+    add(dialog,"h2","Mission loadouts");
+    add(dialog,"p","Choose mission equipment references, then the missing base weapons to give to the named character. Mission ammo, special configurations and temporary flags are reference information.","muted");
+    const layout=add(dialog,"div","","mission-loadout-layout");
+    const picker=add(layout,"section","","mission-loadout-pane");
+    const filter=add(picker,"div","","mission-loadout-filters");
+    const search=add(filter,"input");search.type="search";search.setAttribute("aria-label","Find mission loadout");search.placeholder="Find mission, equipment, or preset";
+    const owner=add(filter,"select");owner.setAttribute("aria-label","Loadout character");
+    for(const text of ["Both characters","Lucia","Jason"])owner.add(new Option(text,text));
+    const showLabel=add(filter,"label","","mission-loadout-selected");
+    const showSelected=add(showLabel,"input");showSelected.type="checkbox";showLabel.append("Show selected loadouts");
+    const selection=add(picker,"div","","mission-loadout-choices");
+    const chosen=new Set(),picked=new Set();
+    const right=add(layout,"section","","mission-loadout-pane mission-loadout-gear");
+    const tools=add(right,"div","","mission-loadout-tools");
+    const all=add(tools,"button","Select eligible missing","secondary");all.type="button";
+    const clear=add(tools,"button","Clear weapon selection","secondary");clear.type="button";
+    const status=add(tools,"span","","muted");status.setAttribute("aria-live","polite");
+    const gear=add(right,"div","","mission-loadout-records");
+    const foot=add(dialog,"footer","","mission-loadout-tools");
+    const close=add(foot,"button","Cancel","secondary");close.type="button";close.onclick=()=>dialog.close();
+    const stage=add(foot,"button","Add to changes");stage.type="button";
+    dialog.addEventListener("close",()=>{dialog.remove();open.focus();});
+    function selectedGear(){
+      const unique=new Map();
+      for(const row of loadouts.filter(row=>chosen.has(row.id))){
+        for(const item of row.gear){
+          const key=row.owner+"/"+item.id;
+          const merged=unique.get(key)||{...item,key,owner:row.owner,sources:[]};
+          merged.sources.push({mission:row.mission,name:row.name,ammo:item.ammo,flags:item.flags});
+          unique.set(key,merged);
+        }
+      }
+      return [...unique.values()];
+    }
+    const eligible=row=>row.control?.path&&!state.pending.has(pendingKey(row.control));
+    function drawSelection(){
+      selection.replaceChildren();
+      const words=search.value.trim().toLowerCase().split(/\s+/);
+      for(const row of loadouts.filter(r=>showSelected.checked?chosen.has(r.id):(owner.value==="Both characters"||r.owner===owner.value)&&words.every(w=>[r.mission,r.name,r.owner,...r.gear.map(g=>g.name)].join(" ").toLowerCase().includes(w)))){
+        const label=add(selection,"label","","mission-loadout-choice");
+        const tick=add(label,"input");tick.type="checkbox";tick.checked=chosen.has(row.id);
+        tick.setAttribute("aria-label",[row.mission,row.owner,row.name].join(" · "));
+        const details=add(label,"span");add(details,"strong",row.mission);add(details,"small",row.owner+" · "+row.name+" · "+row.gear.length+" items","muted");
+        tick.onchange=()=>{if(tick.checked)chosen.add(row.id);else chosen.delete(row.id);drawGear();if(showSelected.checked)drawSelection();};
+      }
+      if(!selection.childElementCount)add(selection,"p","No matching loadouts.","muted");
+    }
+    function updateStatus(){
+      const rows=selectedGear(),ready=rows.filter(eligible);
+      const count=ready.filter(r=>picked.has(r.key)).length;
+      status.textContent=chosen.size+" loadouts · "+count+" weapons selected · "+(rows.length-ready.length)+" unavailable or already owned/pending";
+      stage.disabled=!count;all.disabled=!ready.some(r=>!picked.has(r.key));clear.disabled=!count;
+      stage.textContent="Add "+count+" to changes";
+    }
+    function drawGear(){
+      const rows=selectedGear(),available=new Set(rows.filter(eligible).map(r=>r.key));
+      for(const id of picked)if(!available.has(id))picked.delete(id);
+      gear.replaceChildren();
+      if(!rows.length)add(gear,"p","Choose one or more mission loadouts to review their equipment.","muted");
+      for(const row of rows){
+        const line=add(gear,"div","","mission-gear-row");
+        const title=add(line,"label");
+        const tick=add(title,"input");tick.type="checkbox";tick.disabled=!eligible(row);tick.checked=picked.has(row.key);
+        tick.setAttribute("aria-label","Give "+row.name+" to "+row.owner);
+        tick.onchange=()=>{if(tick.checked)picked.add(row.key);else picked.delete(row.key);updateStatus();};
+        add(title,"strong",row.owner+" · "+row.name);
+        const reason=row.control?.path&&state.pending.has(pendingKey(row.control))?"Already pending":row.reason||"Missing · Base weapon available";
+        add(line,"small",reason+(!row.recipe?" · No verified grant recipe":""),eligible(row)?"good":"muted");
+        const source=add(line,"details");source.open=row.sources.length===1;
+        add(source,"summary",row.sources.length+" mission reference"+(row.sources.length===1?"":"s"));
+        for(const ref of row.sources)add(source,"small",[ref.mission+" · "+ref.name,ref.ammo===null?"Ammo unspecified":"Mission ammo "+ref.ammo,...ref.flags].join(" · "),"muted");
+      }
+      updateStatus();
+    }
+    search.oninput=owner.onchange=drawSelection;
+    showSelected.onchange=()=>{search.disabled=owner.disabled=showSelected.checked;drawSelection();};
+    all.onclick=()=>{for(const r of selectedGear().filter(eligible))picked.add(r.key);drawGear();};
+    clear.onclick=()=>{picked.clear();drawGear();};
+    stage.onclick=()=>{
+      if(state.revision!==revision||state.applying||state.historyBusy){status.textContent="The working save changed. Close this review and open it again.";return;}
+      for(const r of selectedGear().filter(r=>eligible(r)&&picked.has(r.key))){
+        const item={...r.control,recordName:r.name};
+        state.pending.set(pendingKey(item),{item,value:true,expected:item.expected,description:"Give base weapon · Mission equipment reference",origin:{area:"weapons",tab:r.tab}});
+      }
+      dialog.close();renderFields();refreshApplyButton();
+    };
+    dialog.showModal();drawSelection();drawGear();
+  };
 }
 
 function renderWeaponBulk(list) {

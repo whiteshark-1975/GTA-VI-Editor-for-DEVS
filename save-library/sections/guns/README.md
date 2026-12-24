@@ -1,5 +1,13 @@
 # Weapons, variants and ammo
 
+## Mission weapon loadouts
+
+The inventory loadout XML contains 569 named sets. Normalize whitespace and case before resolving its 288 distinct weapon references. The weapon-reference table retains 268 preset or recipe pairs and 14 direct specifications covering 84 distinct weapons. The six other entries have no exact resolution. Inspect the missing club, double-barrel, putter and two modded recipes in a matching build's weapon definitions. One apparent weapon field names another loadout. Do not silently substitute a similar item.
+
+To reproduce a pair, read two successive little-endian 32-bit values at the listed offset in the weapon metadata payload. The first is the preset or recipe ID. The second matches one known weapon specification. Require a single matching file and specification. Do not assume a default model from the filename. The bat in Cooties resolves to the metal bat and the pistol to the automatic model.
+
+The 24 explicitly named Jason and Lucia sets contain 80 entries. All 28 distinct references resolve to 18 base specifications. Thirteen sets have mission code prefixes matching eight indexed titles. Keep raid and finale labels separate where the exact title is missing. Multiple entries can use one base. A scene's ammunition, selected hand, infinite ammo and attachment choices do not establish persistent inventory state. Compare before entering the scene, during a saveable checkpoint and after leaving to prove which changes persist.
+
 ## Variant awards and shop sources
 
 For each of 130 kit IDs there is exactly one single-player award whose distinct direct items are the kit and its correct base weapon. Repeated entries in a definition do not prescribe how many times the award was earned. Validate both item IDs before using a recipe. The 66 engine-linked recipes agree with the catalogue. The other 64 have separate history. Of those, 28 have no unlock entries in that particular award, 29 reference ammunition as well as the base and kit, five reference only the base and kit and two include edition progression. Neither an award ID nor an ammunition rule proves which mission was played.

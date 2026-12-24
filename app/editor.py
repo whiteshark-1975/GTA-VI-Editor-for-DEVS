@@ -76,6 +76,7 @@ import guns  # noqa: E402
 import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
 import phone_records  # noqa: E402
+import mission_loadouts  # noqa: E402
 import race_results
 import animal_history
 import animal_stat_creation
@@ -2133,6 +2134,7 @@ class SaveEditor:
             "menuCount": menu_count,
             **({"vehicleFamilies": vehicle_families} if vehicle_families is not None else {}),
             **({"weaponShops": weapon_shops} if weapon_shops is not None else {}),
+            **({"missionLoadouts": mission_loadouts.snapshot(self._save)} if domain=="weapons" and not raw else {}),
             **({"stuntTotals":stunt_totals,"stuntFilters":stunt_filters} if stunt_totals else {}),
             **({"medalTotals":medal_totals} if medal_totals else {}),
             **({"raceTotals":race_totals} if race_totals else {}),

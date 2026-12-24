@@ -159,6 +159,8 @@ In **Standouts**, choose **Mark kits collected** to edit the separate kit flags.
 
 ## Weapons
 
+Choose a mission loadout to compare its equipment with the specified character’s inventory. Select missing base weapons individually or together. Mission ammunition and temporary effects describe the original scene. Applying the weapons leaves story progress, temporary effects and equipped hand unchanged.
+
 Filter variants by store and compare prices. Check each character separately. For an owned kit with an independent award, you can record missing award history without buying another copy. Existing history is preserved, including repeated grants. Linked awards follow the ownership controls.
 
 To update only variant collection, open **Variants → Bulk weapon progress → Mark kits collected**. Use current results, all variants or a hand-picked group. Select matching missing kits and check the preview before applying. This flag is shared. Giving a weapon, fitting a kit and discovering it remain separate actions.
