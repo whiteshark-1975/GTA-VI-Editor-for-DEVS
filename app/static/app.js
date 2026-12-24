@@ -11135,6 +11135,28 @@ function discardScope(mode,title){
   renderFields();
 }
 
+const wardrobeEvidenceOptions=[
+  ["all","All catalogue records"],
+  ["saved-row","Saved unlock row"],
+  ["zero-state","Saved unlock state is zero"],
+  ["no-row","No saved unlock row"],
+  ["award-item","Award grants the item"],
+  ["owned-zero","Owned with zero unlock state"],
+  ["unavailable","Unlock data unavailable"],
+];
+function wardrobeEvidenceMatch(row,filter){
+  return filter==="all"||filter==="saved-row"&&row.unlockRow===true||
+    filter==="zero-state"&&row.unlockRow===true&&row.unlockState===0||
+    filter==="no-row"&&row.unlockRow===false||filter==="award-item"&&row.awardItem===true||
+    filter==="owned-zero"&&row.owned&&row.unlockRow===true&&row.unlockState===0||
+    filter==="unavailable"&&row.unlockRow==null;
+}
+function wardrobeEvidenceLabel(row){
+  if(row.unlockRow==null)return "Unlock data unavailable";
+  if(!row.unlockRow)return "No saved unlock row";
+  return row.unlockState===0?"Unlock row · Zero state":"Unlock row · Nonzero state";
+}
+
 function planWardrobeBulk(pages, filter, options, pending) {
   const wardrobeDrafts=[...pending.values()].filter(change=>change.item.mode==="wardrobe");
   const bodyPending=wardrobeDrafts.some(change=>change.item.path.includes("/body/"));
@@ -11226,6 +11248,7 @@ function renderWardrobe(list) {
   const results=add(root,"div");
   const pages = view.pages ||= {};
   let {group,filter}=view;
+  let evidence=view.evidence||"all";
   const target=state.reviewTarget;
   let clothingTarget;
   const itemPrefix=who+"/item/";
@@ -11235,6 +11258,7 @@ function renderWardrobe(list) {
       [clothingTarget]=matches;
       group=target.wardrobeGroup==="All"?"All":clothingTarget.group;
       filter="All";
+      evidence="all";
       if(clothingTarget.extra)view.extra=true;
       $("#fieldSearch").value="";
     }
@@ -11283,7 +11307,8 @@ function renderWardrobe(list) {
       if(row.extra&&!view.extra) return false;
       if(styleView ? (!row.styleFamily||JSON.stringify([row.layer,row.styleFamily])!==styleView.key)
         : !match(row.name,row.group,...row.aliases)) return false;
-      return filter==="All"||(filter==="Owned"?row.owned:filter==="Missing"?!row.owned:row.reason==="Wearing");
+      return wardrobeEvidenceMatch(row,evidence)&&
+        (filter==="All"||(filter==="Owned"?row.owned:filter==="Missing"?!row.owned:row.reason==="Wearing"));
     };
     const abort=new AbortController();
     const loaded=new Map([[who,Promise.resolve(page)]]);
@@ -11317,6 +11342,19 @@ function renderWardrobe(list) {
     const manual=add(dialog,"section","wd-bulk-selection");
     const search=add(add(manual,"label","","Find clothing to select "),"input");
     search.type="search";
+    search.value=query;
+    const selectEvidence=add(add(manual,"label","wd-evidence-filter","Catalogue evidence "),"select");
+    selectEvidence.setAttribute("aria-label","Catalogue evidence for selection");
+    for(const [key,label] of wardrobeEvidenceOptions)add(selectEvidence,"option","",label).value=key;
+    selectEvidence.value=evidence;
+    const selectionTools=add(manual,"div","wd-selection-tools");
+    const selectMatching=button(selectionTools,"Select matching missing",()=>setMatching(true));
+    const clearMatching=button(selectionTools,"Clear matching",()=>setMatching(false));
+    const clearAll=button(selectionTools,"Clear all picks",()=>{
+      for(const {who,clothes} of activePages)for(const row of clothes)
+        state.wardrobeSelection.delete(selectionKey(who,row.id));
+      drawChoices();preview();
+    });
     const choices=add(manual,"div","wd-bulk-choices");
     const pageTools=add(manual,"div","wd-bulk-picker-pages");
     const back=button(pageTools,"Previous",()=>{pickerPage--;drawChoices();back.focus();});
@@ -11344,6 +11382,20 @@ function renderWardrobe(list) {
     let loading=true, revisionRequest=0, activePages=[], pickerPage=0;
     const selectionKey=(owner,id)=>owner+"/item/"+id;
     const selectionFilter=(row,owner)=>state.wardrobeSelection.has(selectionKey(owner,row.id));
+    const pickerMatches=row=>wardrobeEvidenceMatch(row,selectEvidence.value)&&
+      [row.name,row.group,...row.aliases].join(" ").toLowerCase().includes(search.value.trim().toLowerCase());
+    function setMatching(on){
+      if(on){
+        const candidates=planWardrobeBulk(activePages,pickerMatches,
+          {scope:"selected",story:story.checked,watches:watches.checked,extra:extra.checked},state.pending);
+        for(const candidate of candidates)if(candidate.change)
+          state.wardrobeSelection.add(candidate.change.item.path);
+      }else{
+        for(const {who,clothes} of activePages)for(const row of clothes)
+          if(pickerMatches(row))state.wardrobeSelection.delete(selectionKey(who,row.id));
+      }
+      drawChoices();preview();
+    }
     const plan=()=>planWardrobeBulk(activePages,scope.value==="all"?()=>true:scope.value==="current"?localFilter:selectionFilter,
       {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked},state.pending);
     function preview(){
@@ -11362,25 +11414,29 @@ function renderWardrobe(list) {
     }
     function drawChoices(){
       choices.replaceChildren();
-      const text=search.value.trim().toLowerCase();
-      const found=activePages.flatMap(({who,clothes})=>clothes.filter(row=>
-        [row.name,row.group,...row.aliases].join(" ").toLowerCase().includes(text)).map(row=>({row,who})));
+      const found=activePages.flatMap(({who,clothes})=>clothes.filter(pickerMatches).map(row=>({row,who})));
       const size=60;
       pickerPage=Math.max(0,Math.min(pickerPage,Math.ceil(found.length/size)-1));
       const offset=pickerPage*size;
       back.disabled=offset===0;
       next.disabled=offset+size>=found.length;
       pageCount.textContent=found.length?(offset+1)+"–"+Math.min(offset+size,found.length)+" of "+found.length:"No matching clothing";
+      selectMatching.disabled=!found.some(({row})=>!row.owned);
+      clearMatching.disabled=!found.some(({row,who})=>state.wardrobeSelection.has(selectionKey(who,row.id)));
+      clearAll.disabled=!activePages.some(({who,clothes})=>clothes.some(row=>state.wardrobeSelection.has(selectionKey(who,row.id))));
       for(const {row,who} of found.slice(offset,offset+size)){
         const line=add(choices,"label","wd-bulk-pick");
         const tick=add(line,"input");
         tick.type="checkbox";
         const key=selectionKey(who,row.id);
         tick.checked=state.wardrobeSelection.has(key);
-        add(line,"span","",ownerLabel(who)+" · "+row.name);
+        const text=add(line,"span","",ownerLabel(who)+" · "+row.name);
+        add(text,"small","muted",[row.owned?"Owned":"Missing",wardrobeEvidenceLabel(row),row.awardItem?"Item grant in award catalogue":""].filter(Boolean).join(" · "));
         tick.onchange=()=>{
           if(tick.checked) state.wardrobeSelection.add(key);
           else state.wardrobeSelection.delete(key);
+          clearMatching.disabled=!found.some(({row,who})=>state.wardrobeSelection.has(selectionKey(who,row.id)));
+          clearAll.disabled=!activePages.some(({who,clothes})=>clothes.some(row=>state.wardrobeSelection.has(selectionKey(who,row.id))));
           preview();
         };
       }
@@ -11417,7 +11473,7 @@ function renderWardrobe(list) {
     }
     owner.onchange=scope.onchange=load;
     story.onchange=watches.onchange=extra.onchange=preview;
-    search.oninput=()=>{pickerPage=0;drawChoices();};
+    search.oninput=selectEvidence.onchange=()=>{pickerPage=0;drawChoices();};
     detail.ontoggle=preview;
     dialog.showModal();
     load();
@@ -12058,7 +12114,7 @@ function renderWardrobe(list) {
     const groups=[...new Set(clothes.map(r=>r.group))].sort();
     const main=["Wearing now","Body","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
     if (!main.includes(group) && !groups.includes(group)) group="All";
-    Object.assign(view,{group,filter});
+    Object.assign(view,{group,filter,evidence});
     for (const name of [...main,...groups]) {
       button(main.includes(name)?tabs:categories,name,()=>{styleView=null;group=name;draw();refreshApplyLabel();},group===name);
     }
@@ -12083,6 +12139,7 @@ function renderWardrobe(list) {
     if(styleView){
       button(filters,"‹ Back to results",()=>{
         filter=styleView.returnFilter;
+        evidence=styleView.returnEvidence;
         pages[who]=styleView.page;
         styleView=null;
         draw();
@@ -12090,13 +12147,21 @@ function renderWardrobe(list) {
       add(filters,"strong","wd-count",styleView.name+" · All styles");
     }
     const set=category.filter(r=>styleView?familyKey(r)===styleView.key:match(r.name,r.group,...r.aliases));
-    const data={"All":set,"Owned":set.filter(r=>r.owned),"Missing":set.filter(r=>!r.owned),
-      "Wearing":set.filter(r=>r.reason==="Wearing")};
+    const evidenceRows=set.filter(r=>wardrobeEvidenceMatch(r,evidence));
+    const data={"All":evidenceRows,"Owned":evidenceRows.filter(r=>r.owned),"Missing":evidenceRows.filter(r=>!r.owned),
+      "Wearing":evidenceRows.filter(r=>r.reason==="Wearing")};
     for (const [name,rows] of Object.entries(data))
       button(filters,name+" · "+rows.length,()=>{filter=name;draw();},filter===name);
+    const evidenceControl=add(add(filters,"label","wd-evidence-filter","Catalogue evidence "),"select");
+    evidenceControl.setAttribute("aria-label","Catalogue evidence");
+    const ownershipRows=set.filter(r=>filter==="All"||(filter==="Owned"?r.owned:filter==="Missing"?!r.owned:r.reason==="Wearing"));
+    for(const [key,label] of wardrobeEvidenceOptions)
+      add(evidenceControl,"option","",label+" · "+ownershipRows.filter(r=>wardrobeEvidenceMatch(r,key)).length).value=key;
+    evidenceControl.value=evidence;
+    evidenceControl.onchange=()=>{evidence=evidenceControl.value;draw();filters.querySelector('[aria-label="Catalogue evidence"]')?.focus();};
     const rows=data[filter];
     const size=60;
-    const context=JSON.stringify([group,filter,view.extra,query,styleView?.key]);
+    const context=JSON.stringify([group,filter,evidence,view.extra,query,styleView?.key]);
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     const previous=pages[who];
     let number=previous?.context===context?Math.min(previous.number,last):0;
@@ -12133,7 +12198,7 @@ function renderWardrobe(list) {
       next.className="wd-page-next";
       next.disabled=number>=last;
     }
-    add(results,"p","muted","Tick to give, untick to remove. Worn items come off first. Changes to story items can block missions. Saved outfits may still reference removed pieces. Adding clothing can repair existing clothing and weapon unlock flags.");
+    add(results,"p","muted","Tick to give, untick to remove. Worn items come off first. Story items can affect missions, and saved outfits may still reference removed pieces. Individual grants can also repair existing clothing and weapon unlock flags. Catalogue award links and saved unlock rows are separate from actual ownership.");
     if (view.extra) add(results,"p","muted","The list includes experimental catalogue items. The game may drop them after loading.");
     const body=table(["Clothing","Category","Actual in save","Own"]);
     for (const r of rows.slice(offset,offset+size)) {
@@ -12144,8 +12209,9 @@ function renderWardrobe(list) {
       const family=familyKey(r);
       if(!styleView && families.get(family)>1){
         const related=button(name,"Compare styles · "+families.get(family),()=>{
-          styleView={key:family,name:r.styleFamily,returnFilter:filter,page:pages[who]};
+          styleView={key:family,name:r.styleFamily,returnFilter:filter,returnEvidence:evidence,page:pages[who]};
           filter="All";
+          evidence="all";
           draw();
           filters.scrollIntoView({block:"nearest"});
         });
@@ -12159,6 +12225,8 @@ function renderWardrobe(list) {
       add(row,"td","muted",r.group);
       const status=add(row,"td",r.owned?"wd-count":"",r.owned?"Owned":"Missing");
       if (r.reason) add(status,"small","muted",r.reason);
+      add(status,"small",r.owned&&r.unlockRow===true&&r.unlockState===0?"wd-evidence-warning":"wd-evidence",wardrobeEvidenceLabel(r));
+      if(r.awardItem)add(status,"small","wd-award-link","Item grant in award catalogue");
       const tick=add(add(row,"td"),"input");
       tick.type="checkbox";
       tick.disabled=r.reason==="Unverified";
@@ -13992,7 +14060,7 @@ function renderCharacter(list) {
       action(cell,p,"repair",1,"Repair body",true);
       if(f.item.hint)add(cell,"small","crew-warning",f.item.hint);
     }
-    else add(cell,"small","",f?.item.known?"Body values agree":"Body check unavailable");
+    else add(cell,"small","",f?.item.known?"Saved body values agree":"Body check unavailable");
     const strength=get(p,"muscle"),weight=get(p,"weight"),appearance=weight?.item.appearancePreview;
     if(!strength||!weight||!appearance)return;
     const preview=add(cell,"div","appearance-preview");

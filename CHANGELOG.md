@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Wardrobe now filters by direct award items, saved unlock rows and ownership. Search and select missing pieces together, or clear just the matching selection.
+
 - Edit training points independently for Jason and Lucia. See requirements for the selected level and preview how strength and weight affect appearance.
 
 - Added Stats → Progression counters with search, individual edits and filtered targets. Requirements that share a counter appear together.

@@ -735,6 +735,13 @@ input:invalid {
 .wd-table tr:hover { background:#151f30; }
 .wd-table tr.changed { background:#253347; box-shadow:inset 3px 0 var(--wd); }
 .wd-table small { display:block; font-size:11px; margin-top:3px; }
+.wd-evidence-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#b6c8de}
+.wd-evidence-filter select{max-width:100%;padding:6px 9px;font-size:12px}
+.wd-table .wd-evidence{color:#91a9c2;font-weight:400}
+.wd-table .wd-evidence-warning{color:#ffcb83;font-weight:500}
+.wd-table .wd-award-link{color:#72ddcc;font-weight:400}
+.wd-selection-tools{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.wd-bulk-pick small{display:block;font-size:11px;line-height:1.4;margin-top:3px}
 .wd-table input[type=checkbox] { width:18px; height:18px; accent-color:var(--wd); }
 .wd-table input:disabled { opacity:.5; }
 .wd-table select { width:min(270px,28vw); padding:7px; font-size:13px; }

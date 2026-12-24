@@ -1,5 +1,13 @@
 # Wardrobe, appearance and tattoos
 
+## Award items and saved rows
+
+Of 4,996 garment definitions, 439 occur as direct award items and 4,941 occur in unlock rules. These sets overlap. Check the character inventory for ownership and the outfit for what is worn.
+
+In the single-player award table, read the target ID at `e9806307` inside each direct `c53812ff` item or `d7010b19` unlock entry under `Item.f64f10f4`. Nested items can represent fitted parts. The outer award ID identifies the award itself. In the dataset, search **Award targets** by target ID to find all occurrences.
+
+The unlock flags identify Unlocked (`02589ef2`), Visible (`d86924b3`) and Purchasable (`74e82225`). The fourth flag (`b9549da8`) remains unnamed. These IDs do not establish bit positions in a saved byte. In the early save, 279 of 471 unique garment rows were zero. In the reference save, 9 of 472 were zero. Preserve the difference between absent, zero and nonzero records.
+
 [Style group evidence](../challenges/progression-evidence.md#collectibles) includes six facial-hair definitions beyond watches and magazine styles.
 
 [All topics](../README.md) · [AI file list](index.json)

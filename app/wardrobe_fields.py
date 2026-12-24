@@ -15,6 +15,7 @@ import outfits
 import removeclothes
 import body_fields
 import wardrobe_npc_references
+import progression_catalog
 
 SECTION = "d3f59a5e"
 PEOPLE = ("lucia", "jason")
@@ -114,6 +115,12 @@ def snapshot(data, who):
     if inv["problem"]:
         result.update(problem="Inventory unavailable", values=[dict(label="Inventory", value="Unknown")])
         return result
+    save = featurelib.Save(data)
+    try:
+        unlocks, _ = weaponunlocks._lists(save)
+    except (featurelib.FeatureError, featurelib.money.SaveError):
+        unlocks = None
+    award_items = progression_catalog.catalog().get("garmentAwards", {})
     result["bulkRoom"] = items.money.item_cap(inv["items"],items.ITEM_MAX,items.ITEM_HEADROOM,who)-inv["items"]
     result["bulkVerifiedRoom"] = max(0,items.ITEM_MAX-inv["items"])
     have = set(inv["have"])
@@ -130,7 +137,6 @@ def snapshot(data, who):
         result["warning"] = "Outfit data unavailable. Clothing edits are disabled."
     else:
         records = {slot["slot"]: slot for slot in outfit["slots"]}
-        save = featurelib.Save(data)
         appearance = save.text(equip.LOOKS)
         rowmap = equip._row_slots(equip._wardrobes(save.text(items.SEC))[who][1])
         story = {}
@@ -227,6 +233,11 @@ def snapshot(data, who):
             aliases=garmentnames.ALSO.get(k, []), luxury="watch" in tags,
             story="story" in tags, missionSensitive="story" in tags or removeclothes.story_kept(int(k,16)),
             extra="itemdb" in tags, experimental=bool({"gamedata","edited","itemdb"}.intersection(tags))))
+        saved = unlocks.get(int(k, 16)) if unlocks is not None else None
+        result["clothes"][-1].update(
+            unlockRow=None if unlocks is None else saved is not None,
+            unlockState=saved[2] if saved is not None else None,
+            awardItem=k in award_items)
         display=DISPLAY_NAMES.get(k)
         if display and (label==display["label"] or label.startswith(display["label"]+", ")):
             result["clothes"][-1].update(displayName=display["label"],styleFamily=display["family"])

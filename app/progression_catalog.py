@@ -19,6 +19,9 @@ def generate(research):
     def rows(name):
         with (research / (name + ".tsv")).open(encoding="utf-8-sig", newline="") as src:
             return list(csv.DictReader(src, delimiter="\t"))
+    unlock_rows = rows("unlock-membership")
+    garment_ids = {int(r["Unlock ID"], 16) for r in unlock_rows
+                   if r["Existing lookup"].startswith("garment_")}
     return {
         "cheats": [[r[k] for k in ("Tracker ID", "Unlock ID", "Simple threshold",
                                     "Stat base", "Stat qualifier", "Stat scope")]
@@ -26,16 +29,41 @@ def generate(research):
         "definitions": [[r[k] for k in ("Group", "Position", "Definition", "Definition lookup",
                                           "Individual award")]
                         for r in rows("challenge-groups")],
-        "unlockNames": {r["Unlock ID"]: r["Existing lookup"] for r in rows("unlock-membership")},
+        "unlockNames": {r["Unlock ID"]: r["Existing lookup"] for r in unlock_rows},
         "unlocks": [[r["Unlock ID"], r["Existing lookup"].split("_")[0],
                      bool(r["Main item table"]), bool(r["SP award"]), bool(r["Price table keys"])]
-                    for r in rows("unlock-membership")],
+                    for r in unlock_rows],
+        "garmentAwards": garment_awards(research, garment_ids),
         "collections": [[r[k] for k in ("Definition", "Lookup", "Category", "Category lookup",
                                          "Group IDs", "Card inventory ID")]
                         for r in rows("collection-membership")],
         "branches": [[r[k] for k in ("Chapter", "Title", "Owner", "Member", "Member lookup", "Evidence")]
                      for r in rows("branch-matrix")],
     }
+
+
+def garment_awards(research, garment_ids):
+    """Direct item grants in SP awards, distinguished from unlock-only grants."""
+    import sqlite3
+    grants = defaultdict(set)
+    db = (research / "metadata/research.sqlite").resolve().as_uri() + "?mode=ro"
+    with sqlite3.connect(db, uri=True) as conn:
+        rows = conn.execute("select body from records where source like 'catalog_awards_sp-%' "
+                            "and section='/94f14fc3/awards'")
+        for body, in rows:
+            row = json.loads(body)
+            award, item = row["Key"], row["Item"]
+            if item["e9806307"] != award:
+                raise ValueError("Award ID mismatch")
+            for grant in item["f64f10f4"].get("c53812ff", []):
+                ident = grant.get("e9806307")
+                if ident in garment_ids:
+                    if grant["_struct"] != "f1e8ea76" or grant["bf743bf6"] != 1:
+                        raise ValueError("Unexpected garment grant layout")
+                    grants[fl.hexid(ident)].add(fl.hexid(award))
+    if not grants:
+        raise ValueError("No direct garment award grants were found")
+    return {ident: sorted(awards) for ident, awards in sorted(grants.items())}
 
 
 @lru_cache(maxsize=1)

@@ -113,6 +113,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Choose **Award grants the item** to find garments listed as direct rewards. Pick **Owned with zero unlock state** to compare your inventory with the saved unlock records. A missing row differs from an existing zero. Neither proves that you lack the garment. Combine these filters with a category and search. In the bulk picker, **Select matching missing** adds the matching unowned pieces to your selection. Review the selection before **Apply changes**.
+
 A named slot with no clothing pieces can still be occupied. Wardrobe checks untouched saved outfits for both characters before committing changes, including the hidden position. Restoring a whole appearance explicitly restores the chosen character’s look.
 
 In Saved outfits, open the destination menu and choose Copy from another slot for the same character. Check the name and piece count before Apply changes. Discard copy cancels just that edit. On phones, outfit actions and worn layer choices now have their own rows.
