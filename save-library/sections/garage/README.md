@@ -208,3 +208,7 @@ In 999% v1.0.3 one linked Thrax (3e3d1f59) carries inventory child e76c57be unde
 ## Individual parking records
 
 A locked location can accept a parking record independently of story access. The editor offers those actions individually with confirmation and omits them from bulk unlocks. On a 999% v1.0.3 copy, Big Pine, Ocean Beach and Jason's parking records survived Apply and export together. The Key Lento estate flag stayed off and Undo restored the original bytes. Ocean Beach has no verified in-game parking access. Do not count this as restoring a building or unlocking story facilities.
+
+## Non-vanilla unlock switches
+
+Ocean Beach garage (1d285cdb) is explicitly classified as non-vanilla alongside Big Pine and Salton. Its individual Unlock switch requests the saved property record with a warning. In-game access remains unverified, so bulk unlocks skip it. Big Pine and Salton retain individual and non-vanilla bulk support. Switching off a staged unlock cancels that change.

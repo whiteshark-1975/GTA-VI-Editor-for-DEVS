@@ -74,6 +74,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+**Ocean Beach garage** and **Big Pine** both have a non-vanilla **Unlock** switch. Turn it off before Apply to cancel. Ocean Beach requires individual confirmation because in-game access remains unverified.
+
 Use **Add parking record** on a locked safehouse or special location and confirm before applying. These individual actions leave story access and building appearance unchanged. Ocean Beach may remain inaccessible in game.
 
 Under **Locked locations → Unlock all garages**, choose standard garages, standard and non-vanilla together, or non-vanilla only. Big Pine and Salton can also be unlocked individually. Review the locations, choose **Add to changes**, then **Apply changes**. Parking counts describe saved spaces. Jason’s house shows the estate flag independently of ownership.

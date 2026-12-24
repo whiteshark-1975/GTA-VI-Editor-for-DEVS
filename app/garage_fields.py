@@ -23,8 +23,8 @@ AREAS = {"72254fb4": "Ocean Beach · Interior", "4b6dc92f": "Ambrosia",
 SECTION = "d3f59a5e"
 # Confirmed in-game by the Survivor Riata and KD's SFB 1000 in slots 1 and 2.
 GARAGE_NAMES = {"bb1c2bf6": "NE 15th Street Garage"}
-# The player confirmed these two reference layouts work in game outside normal progression.
-NON_VANILLA_GARAGES = {"242f09fb", "3bb3ec12"}
+# Classification is independent of access. Ocean Beach still needs an individual warning.
+NON_VANILLA_GARAGES = {"242f09fb", "3bb3ec12", "1d285cdb"}
 KEY_LENTO_PROPERTY = "85e736e9"
 ESTATE_SECTION = 0xe576e2f2
 
@@ -136,7 +136,7 @@ def snapshot(data):
         if pid == KEY_LENTO_PROPERTY:
             place["estate"] = key_lento_estate(save)
         if not p["owned"] and p["kind"] in ("garage", "safehouse", "edition", "unavailable"):
-            place["unlock"] = control("give/"+pid, "Add parking record" if warning else "Unlock", False,
+            place["unlock"] = control("give/"+pid, "Add parking record" if warning and not non_vanilla else "Unlock", False,
                                       warning=warning, propertyLabel=label)
         if place.get("unlock") and not warning:
             for loc in garage._garages(view, [int(pid, 16)]):
