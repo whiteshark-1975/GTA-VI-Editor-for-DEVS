@@ -592,6 +592,7 @@ async function readFields(request){
   state.stuntFilters = payload.stuntFilters;
   state.artStatus = payload.artStatus;
   state.ocioPickups = payload.ocioPickups || [];
+  state.radioFlags = payload.radioFlags || null;
   if(payload.stuntFilters)state.offset=payload.offset;
   state.droneTotals = payload.droneTotals;
   state.playTotals = payload.playTotals;
@@ -2949,6 +2950,7 @@ function renderFields() {
     grouped=filterStreetArt(list,grouped,state.artStatus);
   if(state.selectedDomain==="collections"){
     if(state.selectedSubnav==="kenton-treasures")renderOcioPickups(list);
+    if(state.selectedSubnav==="exploration" && grouped.some(r=>r?.editGroup==="Music mix locations"))renderRadioFlags(list);
     renderCollectionBulk(list,grouped);
   }
   if(state.selectedDomain==="activities"&&["racing-challenges","top-fun-drones","stunts","shooting-ranges"].includes(state.selectedSubnav)&&
@@ -5530,6 +5532,63 @@ function progressRow(row) {
     return item;
   });
   return {...row, values};
+}
+
+function renderRadioFlags(parent){
+  const data=state.radioFlags;if(!data)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const box=add(parent,"section","","radio-flags");
+  add(box,"h3","Radio and music mix discoveries");
+  const facts=add(box,"div","","radio-facts");
+  for(const g of data.locations||[])add(facts,"span",`${g.name} locations · ${g.found}/${g.total}${g.unknown?` · ${g.unknown} unknown`:""}`);
+  add(box,"p","These location discoveries can be edited in the table below. Saved radio unlock flags are independent of location completion. Only records listed by the save can be unlocked; changes are experimental. The game may lock VCRR talk episodes again after broadcast.","muted");
+  if(data.problem){add(box,"p",data.problem,"muted");return;}
+  const controls=[];
+  function tickFor(parent,row,name){
+    const tick=inputFor(row.control);tick.setAttribute("aria-label",name);bindPendingInput(tick,row.control);parent.append(tick);return tick;
+  }
+  const vault=add(box,"div","","radio-vault");
+  add(vault,"strong","The Vault Radio");
+  add(vault,"span",data.vault.problem?"Unknown state":data.vault.unlocked?"Station unlocked":"Station locked",data.vault.unlocked?"good":"muted");
+  if(data.vault.control){const l=add(vault,"label");tickFor(l,data.vault,"Unlock The Vault Radio");l.append("Unlock station");}
+  const header=add(box,"div","","radio-tools");
+  function button(parent,label,fn){const b=add(parent,"button",label,"secondary");b.type="button";b.onclick=fn;return b;}
+  const music=button(header,"Unlock listed music",()=>bulk(r=>!r.talk,true));
+  const all=button(header,"Unlock all listed records",()=>bulk(()=>true,true));
+  const clear=button(header,"Clear track drafts",()=>bulk(()=>true,false));
+  const status=add(header,"span","","muted");status.setAttribute("aria-live","polite");
+  const filters=add(box,"div","","radio-tools");
+  const search=add(filters,"input");search.type="search";search.placeholder="Find a station";search.setAttribute("aria-label","Find a station");
+  const scope=add(filters,"select");scope.setAttribute("aria-label","Radio flag filter");
+  for(const [v,n] of [["all","All listed stations"],["locked","With locked records"],["hidden","Hidden stations"],["talk","VCRR talk episodes"]])scope.add(new Option(n,v));
+  const list=add(box,"div","","radio-list");
+  const groups=[];
+  for(const group of data.groups){
+    const details=add(list,"details","","radio-station");
+    add(details,"summary",`${group.name} · ${group.rows.filter(r=>r.unlocked).length}/${group.rows.length} unlocked`);
+    const local=add(details,"div","","radio-tools");
+    const own=[];
+    const grant=button(local,"Unlock station’s listed records",()=>{for(const r of own)mark(r,true);sync();});
+    const rows=add(details,"div","","radio-records");
+    for(const row of group.rows){
+      const line=add(rows,"label","","radio-record");
+      add(line,"span",row.name);
+      if(row.control){const tick=tickFor(line,row,`Unlock ${group.name} · ${row.name}`);const r={row,tick,talk:group.talk};controls.push(r);own.push(r);tick.addEventListener("change",sync);}
+      else add(line,"span","Unlocked","good");
+    }
+    groups.push({group,details,own,grant});
+    if(group.rows.some(r=>!r.unlocked))details.open=true;
+  }
+  function mark(r,value){r.tick.checked=value;r.tick.dispatchEvent(new Event("input"));}
+  function bulk(filter,value){for(const r of controls.filter(filter))mark(r,value);sync();}
+  function sync(){
+    const pending=r=>state.pending.has(pendingKey(r.row.control));
+    music.disabled=!controls.some(r=>!r.talk&&!pending(r));all.disabled=!controls.some(r=>!pending(r));clear.disabled=!controls.some(pending);
+    for(const {own,grant} of groups)grant.disabled=!own.some(r=>!pending(r));
+    status.textContent=`${data.rows} saved · ${data.lockedMusic} music/hidden locked · ${data.lockedTalk} talk locked · ${controls.filter(pending).length} pending`;
+  }
+  function filter(){for(const {group,details} of groups)details.hidden=!group.name.toLowerCase().includes(search.value.trim().toLowerCase())||!(scope.value==="all"||scope.value==="locked"&&group.rows.some(r=>!r.unlocked)||scope.value==="hidden"&&group.hidden||scope.value==="talk"&&group.talk);}
+  search.oninput=scope.onchange=filter;sync();
 }
 
 function renderRangeWaivers(parent){
@@ -11628,18 +11687,19 @@ $("#applyChanges").addEventListener("click", async () => {
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
+    const radioEdits=changes.some(c=>c.mode==="radio_unlock");
     const barberEdits=changes.some(c=>c.mode==="barber_edit");
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    if (barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[])];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }

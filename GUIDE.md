@@ -246,6 +246,8 @@ Inspect the **Acquired** flag for each tool, including binoculars, flashlight, d
 
 ## Collections
 
+Review radio records independently of the music mix locations. The Vault has its own station unlock. The editor uses track flags already present in the save. Changing those flags leaves collectible progress alone.
+
 Open **Collections → Kenton Treasures → N.S. del Ocio** to inspect four pickups, see their UTC times and preview a change to the doubloon total. Pick a recorded amount and use the global **Apply changes**. Zero clears that pickup and its time. New pickups use the save time. In Exploration the bulk dialog now starts on the action for the group you opened.
 
 Choose a team or category and open its bulk review. Use the current filters, the whole group, the entire tab or hand-picked records. Cards can be marked found or given to Jason or Lucia. Existing holders, stacks and sold cards are preserved. Review any linked rewards on Apply.

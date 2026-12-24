@@ -80,6 +80,7 @@ import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
 import range_waivers  # noqa: E402
 import encounter_fields  # noqa: E402
+import radio_fields  # noqa: E402
 import race_results
 import animal_history
 import animal_stat_creation
@@ -2165,6 +2166,7 @@ class SaveEditor:
             **({"weaponExtras": weapon_extras} if weapon_extras else {}),
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
+            **({"radioFlags": radio_fields.snapshot(self.working_path.read_bytes())} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"ocioPickups": category_views.ocio_rows(self)}
                if (domain, subnav) == ("collections", "kenton-treasures") and not raw else {}),
             **({"consumptionHistory": consumption_history} if consumption_history else {}),
