@@ -2,6 +2,8 @@
 
 ## Award targets compared with actual saves
 
+Seven two-entry grants pair the same tool ID with a shared state and a physical item. The three tools with 0 and 6 states are the Slim Jim, Snap Gun and Cut-Off Tool. Key Cloner uses 2. The Dye Pack Jammer uses the existing shop offer with mask 14 and preserves the low bit. All five tools were present once for each character in four snapshots and absent in the other 15.
+
 The 1,480 varying targets break down into 585 availability records, 511 Chapter 3 records, 146 single-bit rules, two chapter starts with additional instructions and 236 other targets. The latter consist of 145 transitions between 14 and 15 and one between 30 and 31 where only the low bit varies, 62 offer targets with conditional or partial rules, 24 records changing between 0 and 6, two chapter bank add-ons, an Elegy visibility record and a food fee. Preserve unrelated low bits. The two bank add-on awards include distinct savings items. Compare fresh chapter boundary saves before creating either account on an existing ledger.
 
 All 14 named Top Fun offers were clear even in three snapshots with every venue marked paid. Their enable rules each include the same payee. Use the existing payment table for the exact IDs and separate numbered rule. An offer before and after paying at the same venue is still needed for console confirmation.

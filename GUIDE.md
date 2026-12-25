@@ -270,6 +270,8 @@ Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amph
 
 ## Equipment
 
+Open **Extra tools and carried bags → Tools and shared access**. Choose Lucia, Jason or both. Select a Slim Jim, Snap Gun, Cut-Off Tool or Dye Pack Jammer, or choose **Select missing tools**. Leave **Include missing shared access** checked to include the saved access records. Clear it for inventory only. **Add selected tools** stages the selection for review. The jammer uses its existing shop offer. Individual access switches on the other three leave carried tools in place.
+
 In **Extra tools**, use **Unlock shared access** to change the Key Cloner flag alone. **Give Lucia**, **Give Jason** and **Give both** stage shared access and only the missing tools for those characters. Use the individual tool controls for a physical copy alone. Turning access off leaves the tools in place. Review pending changes before applying.
 
 Choose a character to add missing physical tools or fishing lures. New items are unequipped. A tool you already have stays as it is. Catch totals and discovery remain independent. The optional Candy Cane Lure follows the catalogue template and still needs in-game confirmation. Bulk actions leave it out.

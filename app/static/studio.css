@@ -3130,3 +3130,9 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .top-fun-payments h4{margin:0 0 6px}
 .top-fun-numbered{margin:10px 0;padding:10px;border:1px solid #35516a;border-radius:6px;display:grid;gap:7px}
 .top-fun-numbered label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.equipment-extra-inventory .shared-tool-sets{margin:8px 0 12px;display:grid;gap:7px}
+.shared-tool-sets p{margin:0;color:#b1c6dc}
+.shared-tool-sets input[type=checkbox]{width:18px;height:18px;accent-color:#58dcca}
+.shared-tool-sets label{display:inline-flex;align-items:center;gap:5px}
+.shared-tool-sets td small,.shared-tool-sets th small{display:block;font-size:11px}

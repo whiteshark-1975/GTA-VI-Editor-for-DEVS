@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Choose missing equipment for one character or both. Include shared access for the Slim Jim, Snap Gun and Cut-Off Tool and the existing Dye Pack Jammer shop offer, or add physical tools alone.
+
 - Manage Top Fun offers across 14 drone venues. Stage missing offers for unpaid venues and optionally add the shared recipient. The separate numbered payment stays outside bulk changes.
 
 - Edit 20 race access flags independently of race results. Bulk actions cover 14 standard flags. Six possible story links remain individual choices.

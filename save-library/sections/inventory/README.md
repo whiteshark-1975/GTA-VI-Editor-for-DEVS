@@ -1,5 +1,19 @@
 # Equipment, items and slots
 
+## Five linked equipment grants
+
+Seven two-entry awards each specify an unlock and a physical item with the same ID. The following masks describe the bits requested by the award. They do not replace the entire byte.
+
+| Tool | Item and access ID | Award IDs | Mask | Observed when carried |
+| --- | --- | --- | ---: | ---: |
+| Slim Jim | b1a3c751 | c904a78e | 6 | 6 |
+| Snap Gun | ee916660 | 38da323f | 6 | 6 |
+| Cut-Off Tool | 4585125a | 069b6cdc, c4d40232 | 6 | 6 |
+| Key Cloner | 80718941 | 21f8ed6f, fd519322 | 2 | 2 |
+| Dye Pack Jammer | 8642d967 | ce885c01 | 14 | 15 |
+
+All five were absent with zero access in 15 snapshots. Four had one copy per character and the values above. These related checkpoints and edited examples do not prove that the game always grants both characters a copy. Apply shared access once and only add absent items for the requested characters. The jammer uses the existing shop offer entry. Preserve its low bit. A zero value becomes 14, even though the reference has 15. To distinguish an acquisition indicator from a later status change, save before purchase, immediately after purchase and after using the tool once. Check the other character separately.
+
 ## Key Cloner access and possession
 
 Award `fd519322` sets the shared unlock mask `0x02` for `80718941` and supplies the physical item with the same ID. Award `d066f6c4` supplies the item alone. An existing item does not justify adding a duplicate. Select the recipient explicitly when supplying the tool. A shared unlock has no individual recipient.

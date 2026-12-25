@@ -3027,6 +3027,7 @@ function renderFields() {
   const extraInventory=equipment&&menu?.find(row=>row.extraInventory)?.extraInventory;
   const extraToolGrants=equipment&&menu?.find(row=>row.extraToolGrants)?.extraToolGrants;
   const keyClonerAccess=equipment&&menu?.find(row=>Object.hasOwn(row,"keyClonerAccess"))?.keyClonerAccess;
+  const toolAccess=equipment&&menu?.find(row=>row.toolAccess)?.toolAccess;
   const physicalToolInventory=equipment&&menu?.find(row=>row.physicalToolInventory)?.physicalToolInventory;
   const pocketSupplies=equipment&&menu?.find(row=>row.pocketSupplies)?.pocketSupplies;
   const inventoryQuery=(state.query||"").trim().toLowerCase();
@@ -3363,7 +3364,7 @@ function renderFields() {
   if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
   if(pocketMatches.length)renderPocketSupplies(records,pocketSupplies,pocketMatches,!!inventoryQuery);
   if(collectiblePocketMatches.length)renderCollectiblePockets(records,collectiblePocketMatches);
-  if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery,extraToolGrants,physicalToolInventory,keyClonerAccess);
+  if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery,extraToolGrants,physicalToolInventory,keyClonerAccess,toolAccess);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
   if (showBonus) {
@@ -8771,7 +8772,7 @@ function renderPocketSupplies(parent,supplies,fields,searching){
   };
 }
 
-function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical={},keyClonerAccess){
+function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical={},keyClonerAccess,toolAccess){
   const add=(host,tag,label="")=>{
     const node=document.createElement(tag);
     node.textContent=label;
@@ -8780,7 +8781,7 @@ function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical=
   };
   const panel=add(parent,"details");
   panel.className="equipment-extra-inventory";
-  panel.open=open||Boolean(keyClonerAccess&&state.pending.has(pendingKey(keyClonerAccess)))||Object.values(grants).some(rows=>Object.values(rows).some(item=>state.pending.has(pendingKey(item))));
+  panel.open=open||Boolean(keyClonerAccess&&state.pending.has(pendingKey(keyClonerAccess)))||(toolAccess||[]).some(row=>row.control&&state.pending.has(pendingKey(row.control)))||Object.values(grants).some(rows=>Object.values(rows).some(item=>state.pending.has(pendingKey(item))));
   add(panel,"summary","Extra tools and carried bags");
   add(panel,"p","Missing verified tools can be added to each character’s saved inventory. New tools are unequipped. Fishing counters, equipment objectives and story unlocks are independent.");
   const access=add(panel,"section");access.className="key-cloner-access";
@@ -8819,6 +8820,75 @@ function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical=
     }
     panel.addEventListener("change",refresh);refresh();
   }else add(access,"p","Shared access record unavailable. Physical tools remain independently editable.");
+  if(toolAccess?.length){
+    const box=add(panel,"section");box.className="shared-tool-sets";
+    add(box,"h4","Tools and shared access");
+    add(box,"p","Give missing physical tools to selected characters and optionally unlock shared access. Existing equipment usage, acquisition objectives and award history are independent. The Dye Pack Jammer uses its shop availability offer.");
+    const settings=add(box,"div");settings.className="extra-tool-actions";
+    const target=add(add(settings,"label","Character "),"select");target.setAttribute("aria-label","Tool grant character");
+    for(const [key,title] of [["lucia","Lucia"],["jason","Jason"],["both","Both characters"]])target.append(new Option(title,key));
+    const preferences=state.toolSetPreferences??={owner:"both",includeAccess:true,selected:new Set()};target.value=preferences.owner;
+    const option=add(settings,"label"),include=add(option,"input");include.type="checkbox";include.checked=preferences.includeAccess;include.setAttribute("aria-label","Include missing shared access");option.append(" Include missing shared access");
+    const select=add(settings,"button","Select missing tools");select.type="button";select.className="secondary";
+    const clear=add(settings,"button","Clear tool selection");clear.type="button";clear.className="secondary";
+    const stage=add(settings,"button","Add selected tools");stage.type="button";stage.className="secondary";
+    const status=add(box,"small");status.className="muted";status.setAttribute("aria-live","polite");
+    const table=add(add(box,"div"),"table");table.className="phone-table";table.parentElement.className="phone-table-wrap";
+    const header=add(add(table,"thead"),"tr");for(const title of ["Tool","Lucia","Jason","Shared access","Select"])add(header,"th",title).scope="col";
+    const body=add(table,"tbody"),bindings=[];
+    const owners=()=>target.value==="both"?["lucia","jason"]:[target.value];
+    const pending=item=>state.pending.get(pendingKey(item));
+    const current=item=>pending(item)?.value??item.value;
+    const conflict=item=>[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+    function stageAccess(row,on){
+      const item=row.control;if(!item||conflict(item))return;
+      const value=row.shopOffer?(on?item.target:item.value):on,key=pendingKey(item);
+      if(value===item.value)state.pending.delete(key);
+      else state.pending.set(key,{item,expected:item.expected??item.value,value,origin:{area:"equipment"}});
+    }
+    function missing(row){
+      const tools=owners().map(who=>grants[who]?.[row.name]).filter(item=>item&&!pending(item)&&!conflict(item));
+      const item=row.control,access=include.checked&&item&&!conflict(item)&&!pending(item)&&(row.shopOffer?item.value!==item.target:item.value===false);
+      return {tools,access};
+    }
+    for(const row of toolAccess){
+      const tr=add(body,"tr"),label=add(tr,"th",row.name);label.scope="row";
+      if(row.shopOffer){const hint=add(label,"small","Shop availability");hint.className="muted";}
+      const cells=Object.fromEntries(["lucia","jason"].map(who=>[who,add(tr,"td")]));
+      const shared=add(tr,"td"),item=row.control;
+      let accessTick,sharedLabel;
+      if(item){accessTick=add(shared,"input");accessTick.type="checkbox";accessTick.setAttribute("aria-label","Shared access · "+row.name);accessTick.onchange=()=>{stageAccess(row,accessTick.checked);refresh();refreshApplyButton();};}
+      sharedLabel=add(shared,"small");sharedLabel.className="muted";
+      const pick=add(add(tr,"td"),"input");pick.type="checkbox";pick.setAttribute("aria-label","Select tool · "+row.name);
+      pick.onchange=()=>{if(pick.checked)preferences.selected.add(row.name);else preferences.selected.delete(row.name);refresh();};
+      bindings.push({row,cells,pick,accessTick,sharedLabel});
+    }
+    function refresh(){
+      let count=0,accessCount=0,selected=0;
+      for(const binding of bindings){
+        const {row,cells,pick,accessTick,sharedLabel}=binding,item=row.control;
+        for(const who of ["lucia","jason"]){const grant=grants[who]?.[row.name];cells[who].textContent=grant&&pending(grant)?"Pending add":inventoryPresence(physical[who]?.[row.name]);}
+        if(accessTick){accessTick.checked=row.shopOffer?current(item)===item.target:current(item);accessTick.disabled=conflict(item);}
+        sharedLabel.textContent=item&&pending(item)?"Pending":row.state;
+        const available=missing(row);pick.checked=preferences.selected.has(row.name);
+        if(pick.checked){selected++;count+=available.tools.length;accessCount+=Number(!!available.access);}
+      }
+      status.textContent=`${selected} selected · ${count} physical tools missing · ${accessCount} access changes`;
+      stage.disabled=!count&&!accessCount;select.disabled=!bindings.some(({row})=>{const m=missing(row);return (m.tools.length||m.access)&&!preferences.selected.has(row.name);});clear.disabled=!selected;
+    }
+    target.onchange=()=>{preferences.owner=target.value;refresh();};include.onchange=()=>{preferences.includeAccess=include.checked;refresh();};
+    select.onclick=()=>{for(const {row} of bindings){const m=missing(row);if(m.tools.length||m.access)preferences.selected.add(row.name);}refresh();};
+    clear.onclick=()=>{preferences.selected.clear();refresh();};
+    stage.onclick=()=>{
+      if(state.applying||state.historyBusy)return;
+      for(const {row} of bindings)if(preferences.selected.has(row.name)){
+        const available=missing(row);for(const item of available.tools)state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"equipment"}});
+        if(available.access)stageAccess(row,true);
+      }
+      renderFields();refreshApplyButton();const fresh=document.querySelector(".equipment-extra-inventory");if(fresh)fresh.open=true;
+    };
+    panel.addEventListener("change",refresh);panel.addEventListener("toolsetchange",refresh);refresh();
+  }
   const grid=add(panel,"div");
   for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
     const card=add(grid,"section");
@@ -8841,7 +8911,7 @@ function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical=
     }
     function stage(group){
       for(const item of missing(group))state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"equipment"}});
-      sync.forEach(fn=>fn());update();refreshApplyButton();
+      sync.forEach(fn=>fn());update();panel.dispatchEvent(new Event("toolsetchange"));refreshApplyButton();
     }
     refill.onclick=()=>stage("lures");other.onclick=()=>stage("other");
     function renderTool(entries,name,count){
@@ -12134,6 +12204,7 @@ function pendingDetails(c) {
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
   if(item.mode==="race_access")return {title:item.recordName+" · Race access",change:value?"Locked → Unlocked":"Unlocked → Locked"};
+  if(item.mode==="equipment_tool_access")return {title:item.recordName+" · Shared access",change:value?"Locked → Unlocked":"Unlocked → Locked"};
   if(item.mode==="key_cloner_access")return {title:item.recordName,change:value?"Locked → Shared access unlocked":"Unlocked → Shared access locked"};
   if(item.mode==="equipment_tool_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped tool"+(item.catalogueOnly?" · Catalogue-based, in-game unverified":"")};
   if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};
@@ -12606,7 +12677,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="key_cloner_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");
