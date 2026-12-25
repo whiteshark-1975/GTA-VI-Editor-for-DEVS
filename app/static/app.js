@@ -582,6 +582,7 @@ async function readFields(request){
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
   state.phoneSettings = payload.phoneSettings || null;
+  state.dacityCoin = payload.dacityCoin || null;
   state.bankPayees = payload.bankPayees || null;
   state.socialFeed = payload.socialFeed || null;
   state.phoneCases = payload.phoneCases || null;
@@ -12324,6 +12325,7 @@ function pendingDetails(c) {
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="property_reward")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]+" · Reward availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
+  if(item.mode==="dacity_coin")return {title:"DacityCoin · Shared inventory",change:item.value+" → "+value+" coins"+(item.value==="0"?" · Add shared entry":"")};
   if(item.mode==="phone_settings")return {title:item.recordName,change:item.setting==="ringtone"?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
@@ -12802,7 +12804,7 @@ $("#applyChanges").addEventListener("click", async () => {
       payload.previewSha256=preset.previewSha256;
     }
     const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
-    const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
+    const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
     const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="story_unlock"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
@@ -16800,6 +16802,43 @@ function renderCharacter(list) {
       }
     }
   }
+  if(state.dacityCoin){
+    const data=state.dacityCoin,box=add(wallet,"section","crew-stat dacity-coin");
+    add(box,"h3","","DacityCoin · Shared inventory");
+    add(box,"p","muted","Inventory currency observed in an additional save which may be modified. In-game use after editing is unverified. Cash, checking, savings and award history remain independent.");
+    if(data.problem)add(box,"p","caution",data.problem);
+    else{
+      const item=data.control,key=pendingKey(item),missing=data.state==="Missing";
+      add(box,"strong","",`In save · ${item.value} DacityCoin`);
+      let opt;
+      if(missing){const label=add(box,"label","dacity-create");opt=add(label,"input");opt.type="checkbox";opt.checked=state.pending.has(key);opt.setAttribute("aria-label","Create DacityCoin balance");add(label,"span","","Create missing shared inventory balance");}
+      const line=add(box,"div","dacity-amount"),input=inputFor(item);input.setAttribute("aria-label","DacityCoin balance");input.inputMode="numeric";line.append(input);add(line,"span","","coins");
+      const status=add(box,"small","muted");status.setAttribute("aria-live","polite");
+      const actions=add(box,"div","wallet-stack-actions");const shortcuts=[];
+      for(const amount of [200,800,1500])shortcuts.push(button(actions,String(amount),()=>{input.value=String(amount);stage();},"Set DacityCoin to "+amount));
+      const reset=button(actions,"Reset",()=>{state.pending.delete(key);input.value=item.value;input.setCustomValidity("");if(opt)opt.checked=false;refresh();refreshApplyButton();},"Reset DacityCoin draft");
+      add(box,"small","muted","Individual catalogue grant amounts: 200, 800 and 1500 coins. Enter any supported positive whole quantity. No award records are granted.");
+      const blocked=()=>[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+      function refresh(){
+        const draft=state.pending.get(key),disabled=blocked()||missing&&!opt.checked;
+        input.disabled=disabled;for(const b of shortcuts)b.disabled=disabled;reset.disabled=!draft&&(!opt||!opt.checked);
+        status.textContent=blocked()?"Other pending edit":draft?.error|| (draft?`Pending · ${draft.value} coins`:missing&&opt.checked?"Choose a positive amount to create the entry.":missing?"No saved coin entry":"Saved quantity");
+      }
+      function stage(){
+        if(input.disabled)return;
+        const raw=input.value.trim(),valid=/^\d{1,19}$/.test(raw)&&BigInt(raw)>=1n&&BigInt(raw)<=BigInt(item.maximum);
+        const untouched=raw===item.value||valid&&String(BigInt(raw))===item.value||missing&&/^0+$/.test(raw);
+        const error=untouched||valid?"":"Enter a positive whole quantity within the saved integer range.";
+        input.setCustomValidity(error);
+        if(untouched)state.pending.delete(key);
+        else state.pending.set(key,{item,input,value:valid?String(BigInt(raw)):raw,error:error||undefined,expected:item.expected,origin:{area:"character",page:"Wallet"}});
+        refresh();refreshApplyButton();
+      }
+      input.oninput=stage;
+      if(opt)opt.onchange=()=>{if(!opt.checked){state.pending.delete(key);input.value="0";input.setCustomValidity("");}refresh();if(opt.checked)input.focus();refreshApplyButton();};
+      refresh();
+    }
+  }
   add(wallet,"p","muted","Edit balances independently. Apply changes saves all pending amounts together.");
   const counters=state.fields.filter(r=>r.values.some(v=>v.walletCounter));
   if(counters.length){
@@ -17331,7 +17370,7 @@ function renderCharacter(list) {
   if (!query) {
     const target=state.reviewTarget;
     markPendingTabs();
-    const match=["character","vest_colour"].includes(target?.mode) && target.request===fieldRequest && target.session===state.session
+    const match=["character","vest_colour","dacity_coin"].includes(target?.mode) && target.request===fieldRequest && target.session===state.session
       ? sections.find(s=>Array.from(s.body.querySelectorAll("[data-path],[data-review-path]"))
         .some(el=>el.dataset.path===target.path || el.dataset.reviewPath===target.path))
       : null;

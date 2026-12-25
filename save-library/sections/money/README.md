@@ -1,5 +1,19 @@
 # Cash and ledger
 
+## DacityCoin
+
+The catalogue maps currency_crypto_coin_01 (0662f5f3) to DacityCoin and slot ce548cf5. Across 25 distinct saves, one additional example contains 2,700 units in a single list 1 leaf below the shared sp_player root in Lucia’s inventory. It is unequipped. This file may be modified. The quantity column is a signed 64-bit integer. Its storage width does not establish a gameplay limit.
+
+| Award quantity | Direct awards |
+| ---: | --- |
+| 200 | 1ce1aa4f, e4803905 |
+| 800 | 1c6391da, d0d47ac5 |
+| 1,500 | 3bf04f19, ee20ea90 |
+
+The four recorded grants in the example sum to 2,700. Six other files including the 999% reference record all six awards but contain no matching item. Never reconstruct the balance from history. Display zero when absent and write a new row only for an explicit positive quantity. Preserve personal cash, stacked wallets, bank balances and award history.
+
+To establish normal in-game behavior, save before a coin reward, after claiming it and after spending or selling some. Compare the shared row, inventory quantity, award counts and displayed value after reload.
+
 ## Top Fun offers and payments
 
 The 14 named venues have distinct enabled and paid records. Each enable award sets mask 2 on the venue’s offer and adds the shared Top Fun recipient `d16bd277`. Each paid award sets mask 2 on its payment alone. The offer rule does not clear a payment. Adding a recipient once is sufficient for multiple offers. Neither rule provides a cash debit amount.

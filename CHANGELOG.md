@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit the shared DacityCoin balance independently of personal cash, bank accounts and past awards. Use individual reward amounts as optional starting values.
+
 - Add the one-space apartment parking record independently of Bayside and garage purchases.
 
 - Add seven optional tools individually or as a missing-only group for either character. Regular tool selections and the 12 equipment objectives stay separate.

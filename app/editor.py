@@ -59,6 +59,7 @@ import activities2  # noqa: E402
 import challenges  # noqa: E402
 import gang_fields
 import character_fields
+import dacity_coin
 import garage_fields
 import wardrobe_fields
 import robbery_fields
@@ -2160,6 +2161,7 @@ class SaveEditor:
             "summary": summary,
             "menuCount": menu_count,
             **({"vehicleFamilies": vehicle_families} if vehicle_families is not None else {}),
+            **({"dacityCoin":dacity_coin.snapshot(self._save)} if domain=="character" and not raw else {}),
             **({"weaponShops": weapon_shops} if weapon_shops is not None else {}),
             **({"missionLoadouts": mission_loadouts.snapshot(self._save)} if domain=="weapons" and not raw else {}),
             **({"weaponCoupons": weapon_coupons.snapshot(self._save),"weaponShopOffers":weapon_shop_offers.snapshot(self._save)} if (domain,subnav)==("weapons","guns") and not raw else {}),
