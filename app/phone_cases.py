@@ -7,6 +7,7 @@ from pathlib import Path
 import featurelib as fl
 import guns
 import items
+import item_swatches
 import money
 import root_inventory
 import weaponunlocks
@@ -64,7 +65,7 @@ def snapshot(save):
     try:unlocks=weaponunlocks._lists(save)[0]
     except READ_ERRORS:unlocks=None
     for ident,r in sorted(catalogue().items(),key=lambda x:(x[1]['owner'],x[1]['kind'],x[1]['label'])):
-        who=r['owner'];row={k:r[k] for k in ('owner','label','kind','price','observed')};row['default']=ident in DEFAULTS;row['state']='Unknown'
+        who=r['owner'];row={k:r[k] for k in ('owner','label','kind','price','observed')};row['default']=ident in DEFAULTS;row['state']='Unknown';row['shopSwatch']=item_swatches.get(fl.hexid(ident))
         if invs is None or who not in parents:
             row['reason']='Saved phone container could not be verified.'
         else:

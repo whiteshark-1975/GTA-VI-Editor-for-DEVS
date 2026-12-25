@@ -1,5 +1,9 @@
 # OpenSix source review · 25 December 2026
 
+## Shop colours and clothing combinations
+
+In Wardrobe, filter by the game's primary shop colour. The catalogue has 5,252 usable chips and 384 transparent entries. Chips also appear on matching barber, manicure, tattoo, gun and phone case choices. A chip represents a colour, not the finished texture. Choose a clothing combination to stage its pieces on an eligible look. Unlisted layers and existing outfit names stay in place. The 25 groups include four variations of named packs. A group can be a partial outfit.
+
 ## Persistent character death records
 
 Story Recap shows the 18 people identified in persistent death records. Search or filter, mark or clear matching records, then use Apply changes. The early test save had none and the 999% reference had 17. These records are independent of mission flags. Clearing an entry has no verified effect on character revival or quest availability.

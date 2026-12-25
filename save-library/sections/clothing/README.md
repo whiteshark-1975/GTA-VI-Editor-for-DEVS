@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Native shop colours and encoded clothing groups
+
+The shop swatch definitions match 5,636 existing editor items. 5,252 have a nontransparent primary value. Read packed colour from the low bytes in red, green, blue order. Red ff1b3dc2 yields #c23d1b and Blue Glossy ffcc9769 yields #6997cc. Never turn a transparent primary into a black chip. Textures and material tints can change the rendered result.
+
+The typed garment definitions corroborate all 1,927 prior clothing states on 726 kits. Out of 1,425 composites, 57 pass the initial piece and state checks. Removing 31 existing base packs and one saved outfit leaves 25 more combinations. Four are named sets with different states and 21 have no native display name. Preserve unlisted slots and present partial combinations as pieces rather than complete costumes.
+
 ## Player body shapes from kit settings
 
 The game defines 486 shape kits in 38 groups. This includes nine Jason RPG choices, eleven Lucia RPG choices and 466 generic entries in 36 groups. 432 of 438 IDs from the earlier external table match. Keep distinct choices with the same weight. Avoid interpreting the suffix on a kit name as a percentage.

@@ -16,6 +16,7 @@ LEGACY_CHOICES=OBSERVED|gun_reward_fits.SUPPRESSORS|SHOP_BUILD_CHOICES
 PART_CHOICES=LEGACY_CHOICES|SOURCE_CHOICES
 import variant_fields
 import k17_appearance
+import item_swatches
 from gun_labels import NAMES
 
 try:
@@ -196,7 +197,7 @@ def shop_fields(gun,owner,prefix,quantities):
         full=len(parts)>=gg.items.GAME_MAX_PARTS or len(choices)>=gg.items.GAME_MAX_PER_SLOT
         expected=[str(gun.row["guid"]),str(gun.std["guid"]),
                   [[str(p["guid"]),fl.hexid(p["item"]),gun.st.eq[p["guid"]]] for p in choices]]
-        fields.append(dict(label=verified_slot(slot)+" · "+display_name(item),type="boolean",shop=True,
+        fields.append(dict(label=verified_slot(slot)+" · "+display_name(item),type="boolean",shop=True,shopSwatch=item_swatches.get(fl.hexid(item)),
                            mode="gun_setup",section=SECTION,path=prefix+"/shop/"+fl.hexid(item),
                            expected=expected,value=owned,readOnly=(owned or full) and not removable,
                            removable=removable,conditionalSpace=False,firstFit=equipped==0,
@@ -316,7 +317,7 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                     expected=[str(row["guid"]),str(kit["guid"]) if kit else "",current,
                               [[str(r["guid"]),key] for r,key in zip(choices,ids)]]
                     field=dict(label=label,section=SECTION,mode="gun_setup",path=path,type="string",
-                               options=editable,value=current,expected=expected)
+                               options=editable,value=current,expected=expected,shopSwatches={key:swatch for key in editable if (swatch:=item_swatches.get(key)) is not None})
                     targets[path]=(owner,choices,field,caption)
                     return field
                 location={gg.items.OWNED:"Owned weapon",

@@ -3,6 +3,7 @@
 import hashlib
 
 import barber
+import item_swatches
 import featurelib as fl
 import money
 
@@ -30,7 +31,7 @@ def snapshot(data):
                 inventory=character["rows"].get(kind,[])
                 for row in rows:
                     opt=dict(row,primary=worn.get("id")==row["wears"],
-                        owned=row.get("rowItem",row["id"]) in inventory,swatch=read["swatches"].get(row["id"]))
+                        owned=row.get("rowItem",row["id"]) in inventory,swatch=read["swatches"].get(row["id"]),shopSwatch=item_swatches.get(row["id"]))
                     options.append(opt)
                 offers[kind]=options
             names={kind:[barber.name(ident) or "Unlabelled saved item" for ident in ids] for kind,ids in character["rows"].items()}

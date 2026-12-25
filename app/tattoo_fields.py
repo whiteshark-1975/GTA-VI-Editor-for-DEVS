@@ -8,6 +8,7 @@ from pathlib import Path
 import featurelib as fl
 import money
 import tattoos
+import item_swatches
 
 
 MODE="tattoo_edit"
@@ -46,11 +47,11 @@ def snapshot(data):
                 actions=[]
                 if not (owned and worn):actions.append("add")
                 if saved is not None:actions.append("remove")
-                details["rows"].append(dict(id=ident,name=name,zone=zone,style=o["style"],retired=o["retired"],seen=o["seen"],
+                details["rows"].append(dict(id=ident,name=name,zone=zone,shopSwatch=item_swatches.get(ident),style=o["style"],retired=o["retired"],seen=o["seen"],
                     design=o["group"]+"/"+name if o["style"] else None,owned=owned,worn=worn,present=saved is not None,actions=actions))
             for i,(ident,saved) in enumerate(c["otherHave"].items(),1):
                 name,zone=labels().get(ident,(saved.get("name") or f"Unlabelled saved tattoo {i}",""))
-                details["rows"].append(dict(id=ident,name=name,zone=zone,style=None,retired=False,seen=False,design=None,
+                details["rows"].append(dict(id=ident,name=name,zone=zone,shopSwatch=item_swatches.get(ident),style=None,retired=False,seen=False,design=None,
                     owned=saved["owned"],worn=saved["worn"],present=True,actions=["remove"],other=True))
             details["rows"].sort(key=lambda row:(row["name"].casefold(),row["style"] or "",row["id"]))
             details["owned"]=sum(r["owned"] for r in details["rows"])

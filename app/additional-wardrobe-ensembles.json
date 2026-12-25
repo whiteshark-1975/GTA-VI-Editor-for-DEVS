@@ -1,0 +1,557 @@
+[
+  {
+    "id": "c4b3035e",
+    "name": "costume_mannequin_sg900_launch_f_00",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "54f84586",
+        "state": "44e21c90",
+        "label": "Slim Fit Tank (Black)"
+      },
+      {
+        "id": "045cc76a",
+        "state": "0ca9532a",
+        "label": "Short Cutoffs (Medium Faded Indigo)"
+      },
+      {
+        "id": "063cb46b",
+        "state": "44e21c90",
+        "label": "Stitch Detail Cowboy Boots (Faded Beige)"
+      }
+    ],
+    "existingCostumePack": true
+  },
+  {
+    "id": "a2868dcc",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "ba7d5449",
+        "state": "44e21c90",
+        "label": "Second-Hand T-Shirt (Stained White)"
+      },
+      {
+        "id": "019aa11b",
+        "state": "d859b1dc",
+        "label": "Basic Zipped Hoodie (Stained Burgundy)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "106ce98b",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "019aa11b",
+        "state": "d859b1dc",
+        "label": "Basic Zipped Hoodie (Stained Burgundy)"
+      },
+      {
+        "id": "fab32f2d",
+        "state": "44e21c90",
+        "label": "Basic Crew Neck (Stained White)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "675d977b",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "ba7d5449",
+        "state": "44e21c90",
+        "label": "Second-Hand T-Shirt (Stained White)"
+      },
+      {
+        "id": "315c9c28",
+        "state": "44e21c90",
+        "label": "Andy's Biker Jacket (Black Distressed Leather)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "d3aef01c",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "9c3f71ec",
+        "state": "44e21c90",
+        "label": "Classic Biker Jacket (Black Distressed Leather)"
+      },
+      {
+        "id": "f31f7a17",
+        "state": "44e21c90",
+        "label": "Tiger Eyes T-Shirt (Faded Raspberry)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "eae71fa0",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "580978f9",
+        "state": "44e21c90",
+        "label": "Euphoric Graphic T-Shirt (Stained White)"
+      },
+      {
+        "id": "315c9c28",
+        "state": "44e21c90",
+        "label": "Andy's Biker Jacket (Black Distressed Leather)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "1328f023",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "5a98b754",
+        "state": "44e21c90",
+        "label": "Paneled Bustier (Lilac)"
+      },
+      {
+        "id": "ecac0e87",
+        "state": "44e21c90",
+        "label": "Single Breasted Blazer (Lilac)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "aa544d28",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "2662c789",
+        "state": "44e21c90",
+        "label": "Vava Voom Jacket (Medium Bleach Wash)"
+      },
+      {
+        "id": "e6ac4964",
+        "state": "d0e9dcbf",
+        "label": "Hawaiian Shirt (Jazzy Block Print)"
+      },
+      {
+        "id": "d2240e19",
+        "state": "44e21c90",
+        "label": "Backlot City Cropped Tank (Black)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "4de01401",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "ac4ae783",
+        "state": "44e21c90",
+        "label": "Skull Patches Jacket (Medium Sand Wash)"
+      },
+      {
+        "id": "0300020b",
+        "state": "d0e9dcbf",
+        "label": "Hawaiian Shirt (Blue Painted Landscape)"
+      },
+      {
+        "id": "ebbac146",
+        "state": "44e21c90",
+        "label": "Kerosene Tuesday Cropped Tank (Honey)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "43bcc884",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "0fc8e536",
+        "state": "44e21c90",
+        "label": "Mesh Long Sleeve Top (Black)"
+      },
+      {
+        "id": "28d00594",
+        "state": "44e21c90",
+        "label": "Stretch Bandeau (Black)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "56076d19",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "93dded5e",
+        "state": "44e21c90",
+        "label": "Mesh Long Sleeve Top (Sandstone)"
+      },
+      {
+        "id": "1e997123",
+        "state": "44e21c90",
+        "label": "Stretch Bandeau (Sandstone)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "e87091ed",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "821f49e1",
+        "state": "44e21c90",
+        "label": "Mesh Long Sleeve Top (Bright Teal)"
+      },
+      {
+        "id": "0c774cdf",
+        "state": "44e21c90",
+        "label": "Stretch Bandeau (Bright Teal)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "faa23650",
+    "name": "",
+    "owner": "lucia",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "32682a74",
+        "state": "44e21c90",
+        "label": "Mesh Long Sleeve Top (Pastel Pink)"
+      },
+      {
+        "id": "244dfc90",
+        "state": "44e21c90",
+        "label": "Stretch Bandeau (Lavender)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "8d855306",
+    "name": "costume_m_ch4_clubpromoter_mr1_001",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "48fc8111",
+        "state": "cb0c56d7",
+        "label": "Slim Fit Long Sleeve Shirt (New Navy Satin)"
+      },
+      {
+        "id": "08fe0fb2",
+        "state": "44e21c90",
+        "label": "Eris Rise Low (Sandstone Suede)"
+      },
+      {
+        "id": "7e50cbdd",
+        "state": "44e21c90",
+        "label": "garment_s01_pantsdress_mr1_009_009"
+      }
+    ],
+    "existingCostumePack": true
+  },
+  {
+    "id": "f1a9f6b2",
+    "name": "costume_s01_bonus_se_wardrobe_mr1_000",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "31747345",
+        "state": "44e21c90",
+        "label": "Regular Ringer Tank (White)"
+      },
+      {
+        "id": "3b8e026d",
+        "state": "d0e9dcbf",
+        "label": "Cuban Shirt (Satin Nola Speedboat Print)"
+      },
+      {
+        "id": "3266b406",
+        "state": "44e21c90",
+        "label": "garment_s01_pantsdress_mr1_009_005"
+      },
+      {
+        "id": "60c5bbf0",
+        "state": "44e21c90",
+        "label": "Eris Rise Low (Dusty Blue & White)"
+      }
+    ],
+    "existingCostumePack": true
+  },
+  {
+    "id": "b6d6e4f8",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "6a658c14",
+        "state": "44e21c90",
+        "label": "Thick Strap Sandals (Olive & Black)"
+      },
+      {
+        "id": "8459f6c8",
+        "state": "44e21c90",
+        "label": "Takio Digital Sports Watch (Silver & Black)"
+      },
+      {
+        "id": "f454bfe1",
+        "state": "44e21c90",
+        "label": "Classic Curb Chain (Dull Silver)"
+      },
+      {
+        "id": "d8f19181",
+        "state": "44e21c90",
+        "label": "Flannel Shirt (Gray Plaid)"
+      },
+      {
+        "id": "620c3dec",
+        "state": "44e21c90",
+        "label": "Baggy Cargo Shorts (Taupe)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "c638fc08",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "6a658c14",
+        "state": "44e21c90",
+        "label": "Thick Strap Sandals (Olive & Black)"
+      },
+      {
+        "id": "0211d64c",
+        "state": "44e21c90",
+        "label": "Gill Joy Baggy Board Shorts (Red)"
+      },
+      {
+        "id": "eb51a0a5",
+        "state": "f656c40f",
+        "label": "Hawaiian Shirt (Yellow Tropical Huts)"
+      },
+      {
+        "id": "8459f6c8",
+        "state": "44e21c90",
+        "label": "Takio Digital Sports Watch (Silver & Black)"
+      },
+      {
+        "id": "f454bfe1",
+        "state": "44e21c90",
+        "label": "Classic Curb Chain (Dull Silver)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "c7a31091",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "c609ab01",
+        "state": "44e21c90",
+        "label": "Classic Swim Shorts (Cinnamon Paisley Print)"
+      },
+      {
+        "id": "3616c698",
+        "state": "44e21c90",
+        "label": "Eris Basics Slides (Black & White)"
+      },
+      {
+        "id": "b5eedcd7",
+        "state": "44e21c90",
+        "label": "Eris Sports Tank (White)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "d6fdb0b1",
+    "name": "costume_sh_ch4_wardrobe_mr1_011",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "7260c7bb",
+        "state": "44e21c90",
+        "label": "Classic Low Tops (White & Almond)"
+      },
+      {
+        "id": "f1c72ab8",
+        "state": "44e21c90",
+        "label": "garment_s01_pantsdress_mr1_009_016"
+      },
+      {
+        "id": "735ad275",
+        "state": "cb0c56d7",
+        "label": "Slim Fit Long Sleeve Shirt (Icy Blue)"
+      }
+    ],
+    "existingCostumePack": true
+  },
+  {
+    "id": "9acedce2",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "54ddb8be",
+        "state": "f656c40f",
+        "label": "Hawaiian Shirt (Teal Palms)"
+      },
+      {
+        "id": "bc71ad83",
+        "state": "44e21c90",
+        "label": "Straight Jeans (Medium Sand Wash)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "f0a3fc39",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "defffb2e",
+        "state": "44e21c90",
+        "label": "Cheap Crew Neck T-Shirt (Stained Ivory)"
+      },
+      {
+        "id": "a43baefc",
+        "state": "44e21c90",
+        "label": "Stained Army Sweatshirt (Olive Small Text)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "c6f05513",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "eb882888",
+        "state": "44e21c90",
+        "label": "Jungle Jacket (Earthy Green)"
+      },
+      {
+        "id": "e6ea0b02",
+        "state": "44e21c90",
+        "label": "Cheap Crew Neck T-Shirt (Stained Faded Black)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "9ce69ac0",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "5af1f65f",
+        "state": "44e21c90",
+        "label": "Vapid Dominator T-Shirt (Stained White)"
+      },
+      {
+        "id": "eb51a0a5",
+        "state": "d0e9dcbf",
+        "label": "Hawaiian Shirt (Yellow Tropical Huts)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "87fab8fb",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "99874f5f",
+        "state": "44e21c90",
+        "label": "Racing Patches Jacket (Black Overdye)"
+      },
+      {
+        "id": "f64f7c7b",
+        "state": "d0e9dcbf",
+        "label": "Hawaiian Shirt (Brown Floral Block Print)"
+      },
+      {
+        "id": "8ae42321",
+        "state": "44e21c90",
+        "label": "Retro BJ Smith T-Shirt (Stained Gray Heather Melange)"
+      }
+    ],
+    "existingCostumePack": false
+  },
+  {
+    "id": "b394916a",
+    "name": "",
+    "owner": "jason",
+    "template": "00000000",
+    "kits": [
+      {
+        "id": "b54b30f4",
+        "state": "44e21c90",
+        "label": "Jungle Jacket (Stained Moss Green Camo)"
+      },
+      {
+        "id": "7fd2ca35",
+        "state": "d0e9dcbf",
+        "label": "Hawaiian Shirt (Yellow Greco Floral)"
+      },
+      {
+        "id": "2c7b6d38",
+        "state": "44e21c90",
+        "label": "Sundown Beach Tank (Faded Gray Heather Melange)"
+      }
+    ],
+    "existingCostumePack": false
+  }
+]

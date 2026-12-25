@@ -5123,6 +5123,7 @@ function renderPhoneCases(list,data,query=""){
     const found=matching();offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/size)*size));body.replaceChildren();
     for(const row of found.slice(offset,offset+size)){
       const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";
+      shopSwatchChip(label,row.shopSwatch);
       add(label,"small",row.default?"Observed default":row.observed?"Seen in one save":"Catalogue-based design","muted coupon-note");
       add(tr,"td",ownerName(row.owner));add(tr,"td",row.price==null?"—":"$"+row.price.toLocaleString());
       add(tr,"td",row.state,row.state==="Owned"?"good":"muted");const cell=add(tr,"td");
@@ -7622,6 +7623,11 @@ function gunSetup(row,caption,record,width,index){
         input.setAttribute("aria-label",name);
         wrap.append(input);
         bindPendingInput(input,item);
+        if(v.shopSwatches&&Object.keys(v.shopSwatches).length){
+          const chip=add(wrap,"span","gun-shop-colour");
+          const refresh=()=>{chip.replaceChildren();shopSwatchChip(chip,v.shopSwatches[input.value]);};
+          input.addEventListener("change",refresh);refresh();
+        }
         if((v.slotKey||v.recipe)&&input.tagName==="SELECT")fitBindings.set(v.path,{select:input});
         return input;
       }
@@ -7647,7 +7653,7 @@ function gunSetup(row,caption,record,width,index){
         for(const v of [...removable,...setup.shop.filter(v=>!removable.includes(v))]){
           const item={...v,recordName:record.label+" · "+setup.owner+" · Weapon Shop"};
           const line=add(shop,v.readOnly?"div":"label","shop-part");
-          const caption=add(line,"span","",v.label);
+          const caption=add(line,"span","",v.label);shopSwatchChip(caption,v.shopSwatch);
           if(v.readOnly){
             line.dataset.path=v.path;
             line.dataset.mode=v.mode;
@@ -13607,6 +13613,37 @@ function planWardrobeBulk(pages, filter, options, pending) {
   return output;
 }
 
+function sourceColourFamily(swatch){
+  if(!swatch?.rgb)return "No primary colour";
+  const [r,g,b]=swatch.rgb.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255);
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+  if(max<.16)return "Black";
+  if(d<.09)return max>.86?"White":"Grey";
+  let h=max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d;
+  h=(h*60+360)%360;
+  if(h<48&&max<.65)return "Brown";
+  if(h<18||h>=345)return "Red";
+  if(h<48)return "Orange";
+  if(h<75)return "Yellow";
+  if(h<165)return "Green";
+  if(h<195)return "Teal";
+  if(h<255)return "Blue";
+  if(h<300)return "Purple";
+  return "Pink";
+}
+function shopSwatchChip(parent,swatch){
+  if(!swatch)return;
+  const chip=document.createElement("span");chip.className="native-shop-swatch";
+  const colour=swatch.rgb;
+  if(colour){chip.style.backgroundColor=colour;chip.title="Shop primary colour "+colour+(swatch.alpha<255?" (alpha "+swatch.alpha+")":"");}
+  else{chip.classList.add("no-primary");chip.title="No opaque primary shop colour";}
+  chip.setAttribute("role","img");chip.setAttribute("aria-label",chip.title);parent.prepend(chip);
+}
+function shopColourOptions(select,rows){
+  select.append(new Option("All shop colours",""));
+  for(const name of [...new Set(rows.map(r=>sourceColourFamily(r.shopSwatch)))].sort())select.append(new Option(name,name));
+}
+
 function renderWardrobe(list) {
   const page=state.fields[0];
   $("#fieldTotal").textContent="";
@@ -13652,7 +13689,7 @@ function renderWardrobe(list) {
   const results=add(root,"div");
   const pages = view.pages ||= {};
   let {group,filter}=view;
-  let evidence=view.evidence||"all";
+  let evidence=view.evidence||"all",colour=view.colour||"";
   const target=state.reviewTarget;
   if(who==="lucia"&&target?.mode==="story_hair")group="Story hair";
   if(target?.mode==="tattoo_edit"||target?.mode==="catalog_unlock"&&page.tattooRewardSets?.some(g=>g.targets.some(t=>t.control?.path===target.path)))group="Tattoos";
@@ -13667,7 +13704,7 @@ function renderWardrobe(list) {
       [clothingTarget]=matches;
       group=target.wardrobeGroup==="All"?"All":clothingTarget.group;
       filter="All";
-      evidence="all";
+      evidence="all";colour="";
       if(clothingTarget.extra)view.extra=true;
       $("#fieldSearch").value="";
     }
@@ -13716,7 +13753,7 @@ function renderWardrobe(list) {
       if(row.extra&&!view.extra) return false;
       if(styleView ? (!row.styleFamily||JSON.stringify([row.layer,row.styleFamily])!==styleView.key)
         : !match(row.name,row.group,...row.aliases)) return false;
-      return wardrobeEvidenceMatch(row,evidence)&&
+      return (!colour||sourceColourFamily(row.shopSwatch)===colour)&&wardrobeEvidenceMatch(row,evidence)&&
         (filter==="All"||(filter==="Owned"?row.owned:filter==="Missing"?!row.owned:row.reason==="Wearing"));
     };
     const abort=new AbortController();
@@ -14102,6 +14139,7 @@ function renderWardrobe(list) {
       const search=add(filters,"input");search.type="search";search.placeholder="Find "+label.toLowerCase();search.setAttribute("aria-label","Find "+label);
       const size=add(filters,"select");size.setAttribute("aria-label",label+" nail length");size.add(new Option("All lengths",""));
       for(const s of [...new Set(g.options.map(r=>r.size))].sort())size.add(new Option(s[0].toUpperCase()+s.slice(1),s));
+      const colourFilter=add(filters,"select");colourFilter.setAttribute("aria-label",label+" shop colour");shopColourOptions(colourFilter,g.options);
       const select=add(card,"select");select.setAttribute("aria-label","Choose "+label);select.dataset.mode="salon_edit";select.dataset.path=field.path;
       const preview=add(card,"p","barber-selection");const tools=add(card,"div","barber-actions");
       const sw=button(tools,"Stage "+label,()=>{const r=g.options.find(r=>r.id===select.value);if(r&&g.switch&&!r.owned&&r.available)stage(r.id,`${label} · ${r.name} · Replace equipped item and matching look kits`);});
@@ -14111,16 +14149,17 @@ function renderWardrobe(list) {
       const pending=add(card,"p","muted");pending.setAttribute("aria-live","polite");
       let chosen=draft()||g.options.find(r=>r.applied)?.id||"";
       function render(){
-        const shown=g.options.filter(r=>(!size.value||r.size===size.value)&&[r.name,r.size,r.design,r.variant].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
+        const shown=g.options.filter(r=>(!colourFilter.value||sourceColourFamily(r.shopSwatch)===colourFilter.value)&&(!size.value||r.size===size.value)&&[r.name,r.size,r.design,r.variant].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
         select.replaceChildren(new Option("Browse salon designs",""));
         for(const r of shown)select.add(new Option(`${r.name} · ${r.size}${r.variant?" · Variant "+r.variant:""}${r.applied?" · Equipped":r.owned?" · Owned":""}`,r.id));
         select.value=chosen;const selected=shown.find(r=>r.id===select.value);
         preview.textContent=selected?`${selected.name} · ${selected.size} nails${selected.applied?" · Equipped":selected.owned?" · Owned":selected.available?"":" · Already recorded elsewhere"}`:`${shown.length} matching designs`;
+        if(selected)shopSwatchChip(preview,selected.shopSwatch);
         sw.disabled=!selected||!g.switch||selected.owned||!selected.available;discard.disabled=draft()===undefined;
         if(repair)repair.disabled=draft()==="keep";if(clear)clear.disabled=draft()==="clear";
         pending.textContent=draft()?"Pending: "+(draft()==="keep"?"Keep equipped polish":draft()==="clear"?"Remove polish":g.options.find(r=>r.id===draft())?.name):"No pending choice";
       }
-      search.oninput=size.onchange=render;select.onchange=()=>{chosen=select.value;render();};render();
+      search.oninput=size.onchange=colourFilter.onchange=render;select.onchange=()=>{chosen=select.value;render();};render();
     }
   }
   function barberEditor(){
@@ -14182,6 +14221,7 @@ function renderWardrobe(list) {
           const [a,b]=r.swatch;sw.style.background=b?`linear-gradient(90deg,${a} 50%,${b} 50%)`:a;
         }
         summary.textContent=selected?`${selected.name} · ${selected.row?"Inventory and appearance":"Appearance only"}${selected.source==="npc"?" · Experimental style":selected.source==="catalogue"?" · Catalogue-based, in-game effect unverified"+(selected.id==="7605d5ae"?" · Descriptive style name":""):""}`:"Choose an option to preview its scope.";
+        if(selected)shopSwatchChip(summary,selected.shopSwatch);
         apply.disabled=!selected||!!blocked(selected);clear.disabled=draft(kind)===undefined;
         count.textContent=
           `${shown.length} matching${draft(kind)?" · Pending: "+offers.find(r=>r.id===draft(kind))?.name:""}`;
@@ -14200,6 +14240,7 @@ function renderWardrobe(list) {
     const search=add(filters,"input");search.type="search";search.placeholder="Find clothing offer";search.setAttribute("aria-label","Find clothing offer");
     const category=add(filters,"select");category.setAttribute("aria-label","Clothing shop category");category.add(new Option("All categories",""));
     for(const name of [...new Set(data.map(r=>r.category))].sort())category.add(new Option(name,name));
+    const colourFilter=add(filters,"select");colourFilter.setAttribute("aria-label","Clothing shop colour");shopColourOptions(colourFilter,data);
     const filter=add(filters,"select");filter.setAttribute("aria-label","Clothing shop status");
     for(const [v,n] of [["all","All offers"],["locked","Locked"],["available","Available"],["owned","Owned"],["unowned","Not owned"]])filter.add(new Option(n,v));
     const tools=add(box,"div","listing-tools");const bulk=add(tools,"button","secondary","Unlock matching offers");bulk.type="button";
@@ -14214,7 +14255,7 @@ function renderWardrobe(list) {
       return [...state.pending.values()].some(c=>c.item.section===r.control.section&&c.item.path===r.control.path||c.item.mode==="wardrobe"&&(c.item.path.endsWith("/"+r.id)||c.value===r.id||Array.isArray(c.value)&&JSON.stringify(c.value).includes(r.id))||c.item.mode==="salon_edit"&&c.value===r.id);
     }
     const canUnlock=r=>r.control&&!conflict(r);
-    const matches=()=>data.filter(r=>r.label.toLowerCase().includes(search.value.trim().toLowerCase())&&(!category.value||r.category===category.value)&&
+    const matches=()=>data.filter(r=>r.label.toLowerCase().includes(search.value.trim().toLowerCase())&&(!category.value||r.category===category.value)&&(!colourFilter.value||sourceColourFamily(r.shopSwatch)===colourFilter.value)&&
       (filter.value==="all"||filter.value===r.state.toLowerCase()||filter.value==="owned"&&r.owned||filter.value==="unowned"&&!r.owned));
     function queue(chosen){
       for(const row of chosen.filter(canUnlock)){
@@ -14228,6 +14269,7 @@ function renderWardrobe(list) {
       status.textContent=found.length+" / "+data.length+" offers · "+count+" available to unlock";bulk.disabled=!count;
       for(const row of found){
         const tr=add(rows,"tr"),label=add(tr,"th","",row.label);label.scope="row";
+        shopSwatchChip(label,row.shopSwatch);
         if(row.detail)add(label,"small","muted document-note",row.detail);
         add(tr,"td","muted",row.category);add(tr,"td",row.state==="Available"?"good":"muted",row.state);
         add(tr,"td",row.owned?"good":"muted",row.owned?"Owned":"Not owned");
@@ -14239,7 +14281,7 @@ function renderWardrobe(list) {
       }
     }
     if(state.reviewTarget?.mode==="catalog_unlock")search.value=data.find(r=>r.control?.path===state.reviewTarget.path)?.label||"";
-    search.oninput=category.onchange=filter.onchange=draw;bulk.onclick=()=>queue(matches());draw();
+    search.oninput=category.onchange=filter.onchange=colourFilter.onchange=draw;bulk.onclick=()=>queue(matches());draw();
   }
   function tattooEditor(){
     const data=page.tattoos;
@@ -14349,7 +14391,7 @@ function renderWardrobe(list) {
         const tr=add(rows,"tr");tr.dataset.changed=String(!!draft(row));
         const tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.checked=selection.has(row.id);tick.setAttribute("aria-label","Select "+row.name+(row.style?" · "+row.style:""));
         tick.onchange=()=>{if(tick.checked)selection.add(row.id);else selection.delete(row.id);update();};
-        const name=add(tr,"th");name.scope="row";add(name,"strong","",row.name);if(row.retired)add(name,"small","muted","Retired from shops");if(row.other)add(name,"small","muted","Other saved tattoo · Removal only");
+        const name=add(tr,"th");name.scope="row";add(name,"strong","",row.name);shopSwatchChip(name,row.shopSwatch);if(row.retired)add(name,"small","muted","Retired from shops");if(row.other)add(name,"small","muted","Other saved tattoo · Removal only");
         add(tr,"td","muted",[row.style||"Single style",row.zone||"Zone unlabelled"].join(" · "));
         add(tr,"td",row.owned&&row.worn?"good":"muted",saved(row));
         const edit=add(add(tr,"td"),"select");edit.setAttribute("aria-label","Edit "+row.name+(row.style?" · "+row.style:""));edit.add(new Option("Keep as saved",""));
@@ -14927,6 +14969,31 @@ function renderWardrobe(list) {
     button(bar,"Reset pieces",()=>change("pieces",s.id,s.kits,s.kits)).disabled=!pending("pieces",s.id);
     button(bar,"Close",()=>{view.edit=null;draw();results.querySelector('[data-path="'+field("pieces",s.id).path+'"]')?.focus();});
     add(box,"p","muted","Missing clothes can be added when you apply. NPC pieces are experimental and may disappear in game.");
+    if(page.ensembles?.length){
+      const panel=add(box,"details","wd-encoded-combinations");
+      add(panel,"summary","",`Encoded clothing combinations (${page.ensembles.length})`);
+      add(panel,"p","muted","These partial groups specify exact garment states. Loading a group replaces its listed layers and preserves other saved pieces. Fit after reload is unverified.");
+      const select=add(panel,"select");select.setAttribute("aria-label","Encoded clothing combination");
+      select.append(new Option("Choose a combination", ""));
+      for(const row of page.ensembles){
+        const label=row.kits.map(k=>pieceName(s,k.id)).join(" / ");
+        select.append(new Option(label,row.id));
+      }
+      const detail=add(panel,"ul");const load=button(panel,"Load combination into draft",()=>{
+        const chosen=page.ensembles.find(r=>r.id===select.value);
+        if(chosen?.drafts[s.id]&&!pending("pieces",s.id))change("pieces",s.id,chosen.drafts[s.id],s.kits);
+      });
+      const note=add(panel,"p","muted");
+      function update(){
+        detail.replaceChildren();const row=page.ensembles.find(r=>r.id===select.value);
+        load.disabled=!row?.drafts[s.id]||Boolean(pending("pieces",s.id));
+        note.textContent=pending("pieces",s.id)?"Reset pending pieces before loading another combination.":row&&!row.drafts[s.id]?"This combination has no verified changed draft for this slot.":"";
+        for(const kit of row?.kits||[]){
+          const li=add(detail,"li","",pieceName(s,kit.id));shopSwatchChip(li,garments.get(kit.id)?.shopSwatch);
+        }
+      }
+      select.onchange=update;update();
+    }
     const controls=add(box,"div","wd-compose-controls");
     function control(text,tag="select"){
       const label=add(controls,"label");
@@ -15150,7 +15217,7 @@ function renderWardrobe(list) {
     const groups=[...new Set(clothes.map(r=>r.group))].sort();
     const main=["Wearing now","Body",...(who==="lucia"?["Story hair","Salon"]:[]),"Barber","Tattoos","Shop availability","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
     if (!main.includes(group) && !groups.includes(group)) group="All";
-    Object.assign(view,{group,filter,evidence});
+    Object.assign(view,{group,filter,evidence,colour});
     for (const name of [...main,...groups]) {
       button(main.includes(name)?tabs:categories,name,()=>{styleView=null;group=name;draw();refreshApplyLabel();},group===name);
     }
@@ -15187,7 +15254,12 @@ function renderWardrobe(list) {
       });
       add(filters,"strong","wd-count",styleView.name+" · All styles");
     }
-    const set=category.filter(r=>styleView?familyKey(r)===styleView.key:match(r.name,r.group,...r.aliases));
+    const colourControl=add(add(filters,"label","wd-evidence-filter","Shop primary colour "),"select");
+    colourControl.setAttribute("aria-label","Wardrobe shop colour");shopColourOptions(colourControl,category);
+    if(![...colourControl.options].some(o=>o.value===colour))colour="";
+    colourControl.value=colour;
+    colourControl.onchange=()=>{colour=colourControl.value;draw();filters.querySelector('[aria-label="Wardrobe shop colour"]')?.focus();};
+    const set=category.filter(r=>(!colour||sourceColourFamily(r.shopSwatch)===colour)&&(styleView?familyKey(r)===styleView.key:match(r.name,r.group,...r.aliases)));
     const evidenceRows=set.filter(r=>wardrobeEvidenceMatch(r,evidence));
     const data={"All":evidenceRows,"Owned":evidenceRows.filter(r=>r.owned),"Missing":evidenceRows.filter(r=>!r.owned),
       "Wearing":evidenceRows.filter(r=>r.reason==="Wearing")};
@@ -15202,7 +15274,7 @@ function renderWardrobe(list) {
     evidenceControl.onchange=()=>{evidence=evidenceControl.value;draw();filters.querySelector('[aria-label="Catalogue evidence"]')?.focus();};
     const rows=data[filter];
     const size=60;
-    const context=JSON.stringify([group,filter,evidence,view.extra,query,styleView?.key]);
+    const context=JSON.stringify([group,filter,evidence,colour,view.extra,query,styleView?.key]);
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     const previous=pages[who];
     let number=previous?.context===context?Math.min(previous.number,last):0;
@@ -15245,6 +15317,7 @@ function renderWardrobe(list) {
     for (const r of rows.slice(offset,offset+size)) {
       const row=add(body,"tr");
       const name=add(row,"td",r.luxury?"wd-gold":"",r.displayName||r.name);
+      shopSwatchChip(name,r.shopSwatch);
       if(r.displayName&&r.displayName!==r.name)
         add(name,"small","muted",r.name.slice(r.displayName.length+2));
       const family=familyKey(r);

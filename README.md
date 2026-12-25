@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Filter by native shop colours and add 25 encoded clothing combinations while retaining unrelated outfit layers.
+
 Review and edit 18 named character death records individually or by filtered group.
 
 Compare four handling parameters before choosing a vehicle and identify two additional Comet S2 race builds.

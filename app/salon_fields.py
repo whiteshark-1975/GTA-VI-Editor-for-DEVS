@@ -11,6 +11,7 @@ import guns
 import items
 import money
 import nails
+import item_swatches
 
 MODE="salon_edit"
 SECTION=f"{barber.LOOKS:08x}"
@@ -70,7 +71,7 @@ def snapshot(raw):
         output={}
         for kind,g in data.items():
             pool=g['pool'];rowids={r['item'] for r in g['rows']};worn={kit[0] for _,_,kit in g['references']};applied={r['item'] for r in g['equipped']}
-            options=[dict(v,owned=k in rowids,worn=k in worn,applied=k in applied,available=k not in g['other_owned']) for k,v in pool.items()]
+            options=[dict(v,shopSwatch=item_swatches.get(v["id"]),owned=k in rowids,worn=k in worn,applied=k in applied,available=k not in g['other_owned']) for k,v in pool.items()]
             output[kind]=dict(options=options,rows=len(g['rows']),looks=len(g['references']),switch=g['switch'],keep=g['keep'],clear=g['clear'],
                 current=[pool[i]['name'] for i in sorted(worn)],equipped=[pool[i]['name'] for i in sorted(applied) if i in pool])
         return dict(kinds=output,expected=expected)

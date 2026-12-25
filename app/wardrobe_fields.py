@@ -18,6 +18,8 @@ import body_fields
 import wardrobe_npc_references
 import progression_catalog
 import garment_catalogue_states
+import item_swatches
+import wardrobe_ensembles
 
 SECTION = "d3f59a5e"
 PEOPLE = ("lucia", "jason")
@@ -263,7 +265,7 @@ def snapshot(data, who):
             unlockRow=None if unlocks is None else saved is not None,
             unlockState=saved[2] if saved is not None else None,
             awardItem=k in award_items, cataloguePrice=GARMENT_PRICES.get(k),
-            gtaPlusEligible=k in GTA_PLUS_PRICES)
+            gtaPlusEligible=k in GTA_PLUS_PRICES,shopSwatch=item_swatches.get(k))
         if owned and state and "warning" not in result and int(k,16) in evidence.owned:
             options=[_catalogue_state(k,f"{candidate:08x}") for candidate in evidence.catalogue_states(int(k,16))
                      if not evidence.garment(int(k,16),candidate)]
@@ -273,6 +275,7 @@ def snapshot(data, who):
         if display and (label==display["label"] or label.startswith(display["label"]+", ")):
             result["clothes"][-1].update(displayName=display["label"],styleFamily=display["family"])
     result["clothes"].sort(key=lambda row: row["name"].casefold())
+    result["ensembles"] = wardrobe_ensembles.snapshot(data,who,result["slots"],evidence,result.get("free",0)) if not result.get("warning") else []
     result["costumePacks"] = costume_packs(who)
     empty = next((slot for slot in result["slots"] if slot["empty"] and not slot["protected"]), None)
     if empty and result.get("free") and "warning" not in result:
@@ -458,7 +461,7 @@ def update(editor, section, path, value, expected, error):
     additions, removals, plans, before, take_off = [], {}, {}, {}, {}
     bulk = []
     extras = 0
-    pages, wear, custom, state_only, reorders, strict = {}, {}, {}, {}, {}, {}
+    pages, wear, custom, state_only, reorders, strict, encoded = {}, {}, {}, {}, {}, {}, {}
     targets = {}
     slot_kinds = ("slot", "catalogue", "pieces", "copy")
     for field, target in value.items():
@@ -520,6 +523,15 @@ def update(editor, section, path, value, expected, error):
             if any(not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(part, str) for part in pair)
                    for pair in target) or len({piece for piece, _ in target}) != len(target):
                 raise error("bad_value", "Choose compatible pieces for this character.")
+            exact_group = next((g for g in page.get("ensembles",[]) if g["drafts"].get(key)==target),None)
+            if exact_group:
+                if any(value.get(f"{who}/item/{piece}") is False for piece,_ in target):
+                    raise error("bad_value","A selected piece is marked for removal.")
+                record=outfiteditor.export(data,who,key)
+                before[field]=record["kits"]
+                encoded.setdefault(who,dict(slots={},acknowledgeUnverified=True))["slots"][key]=dict(kits=target,
+                    label=record["label"] if not slot["empty"] else f"{outfiteditor.GENERIC:08x}",flag=record["flag"] if not slot["empty"] else 0)
+                continue
             saved_states = dict(slot["kits"])
             alternates = {(detail["id"], choice["value"]) for detail in slot["kitDetails"] for choice in detail["stateOptions"]}
             allowed = {(r["id"], r["kitState"]) for r in clothes.values() if r["kitState"]}
@@ -611,6 +623,10 @@ def update(editor, section, path, value, expected, error):
         if any(a != b for entry, a, b in zip(original.ents, original.secs, verified.secs, strict=True)
                if entry[0] != outfiteditor.SEC):
             raise error("write_failed", "The saved outfit edit affected another save section. No edits saved.")
+    if encoded:
+        if any(set(problems)-{"unknown_state"} for slots in outfiteditor.check(built,encoded).values() for problems in slots.values()):
+            raise error("not_editable","The encoded clothing combination no longer verifies.")
+        built, _ = outfiteditor.apply(built, encoded)
     if reorders:
         built = _reorder_saved_kits(built, reorders, error)
     _verify_untouched_outfits(data, built, targets, set(wear) | set(take_off), error)
@@ -631,7 +647,7 @@ def update(editor, section, path, value, expected, error):
             continue
         if kind in ("pieces", "copy"):
             record = outfiteditor.export(built, who, key)
-            planned = next(plan[who]["slots"][key] for plan in (reorders, state_only, custom, strict)
+            planned = next(plan[who]["slots"][key] for plan in (reorders, state_only, custom, strict, encoded)
                            if key in plan.get(who, {}).get("slots", {}))
             if any(record[k] != planned[k] for k in ("kits", "label", "flag")):
                 raise error("write_failed", "Outfit did not verify. No edits saved.")

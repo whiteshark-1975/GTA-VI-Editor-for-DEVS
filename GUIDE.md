@@ -159,6 +159,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+In Wardrobe, filter by the game's primary shop colour. The catalogue has 5,252 usable chips and 384 transparent entries. Chips also appear on matching barber, manicure, tattoo, gun and phone case choices. A chip represents a colour, not the finished texture. Choose a clothing combination to stage its pieces on an eligible look. Unlisted layers and existing outfit names stay in place. The 25 groups include four variations of named packs. A group can be a partial outfit.
+
 Open Wardrobe → Body and select the look you want to change. Recorded RPG shapes have nine Jason and eleven Lucia options. Seven additional Lucia adjustments use a layout observed in a modified save. They are unverified in-game. Changing one look leaves training stats and other looks untouched.
 
 Use Estimate with GTA+ in the wardrobe bulk planner to compare your budget under a 10% reduction on eligible items. The estimate rounds each charge up to the nearest dollar. The planner uses catalogue prices by default and keeps full price for unmatched pieces. No subscription check or wallet edit is performed.

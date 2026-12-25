@@ -1164,3 +1164,9 @@ dialog.progression[open]{display:flex;flex-direction:column;gap:12px}
 .pg-collection-records th:first-child{text-align:center}
 .pg-collection-records td:nth-child(2){font-weight:600}
 .pg-collection-records td:nth-child(3){white-space:nowrap}
+
+.native-shop-swatch { display:inline-block; width:1.05rem; height:1.05rem; border:1px solid #878a90; border-radius:3px; margin-right:.45rem; vertical-align:middle; flex-shrink:0; }
+.native-shop-swatch.no-primary { background: repeating-conic-gradient(#767676 0% 25%, #bdbdbd 0% 50%) 0 0 / 8px 8px; }
+.wd-encoded-combinations { margin:.6rem 0; padding:.5rem; border:1px solid var(--border,#777); border-radius:5px; }
+.wd-encoded-combinations select { max-width:100%; width:100%; }
+.wd-encoded-combinations ul { margin:.5rem 0; padding-left:1.4rem; }
