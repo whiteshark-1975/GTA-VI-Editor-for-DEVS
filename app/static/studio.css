@@ -3086,3 +3086,7 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .clothshop-wrap th:first-child{width:36%}
 .clothshop-wrap thead{position:sticky;top:0;z-index:1;background:var(--panel,#142235)}
 .clothshop-wrap th small{display:block;font-weight:400;margin-top:3px}
+.treasure-unlocks{margin:10px 0;padding:12px;border:1px solid var(--border,#344456);border-radius:8px}
+.treasure-unlocks>summary{cursor:pointer;font-weight:600}
+.treasure-unlocks .listing-tools{margin:8px 0}
+.treasure-detector-note{display:block;font-weight:400;margin-top:3px}

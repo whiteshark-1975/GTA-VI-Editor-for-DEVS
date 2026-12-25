@@ -596,6 +596,7 @@ async function readFields(request){
   state.stuntFilters = payload.stuntFilters;
   state.artStatus = payload.artStatus;
   state.ocioPickups = payload.ocioPickups || [];
+  state.treasureUnlocks = payload.treasureUnlocks || [];
   state.radioFlags = payload.radioFlags || null;
   state.rewardDocuments = payload.rewardDocuments || null;
   state.visitLocations = payload.visitLocations || null;
@@ -3053,7 +3054,7 @@ function renderFields() {
   if(state.artStatus && state.selectedSubnav==="ahol-street-art")
     grouped=filterStreetArt(list,grouped,state.artStatus);
   if(state.selectedDomain==="collections"){
-    if(state.selectedSubnav==="kenton-treasures")renderOcioPickups(list);
+    if(state.selectedSubnav==="kenton-treasures"){renderTreasureUnlocks(list);renderOcioPickups(list);}
     if(state.selectedSubnav==="exploration" && grouped.some(r=>r?.editGroup==="Music mix locations"))renderRadioFlags(list);
     renderCollectionBulk(list,grouped);
   }
@@ -8003,6 +8004,39 @@ function renderCardWorldTransfer(list,add){
   };
 }
 
+function renderTreasureUnlocks(list){
+  const rows=state.treasureUnlocks||[];if(!rows.length)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(list,"details","","treasure-unlocks");
+  const heading=add(panel,"summary","Treasure site availability · "+rows.filter(r=>!r.detector&&r.state==="Unlocked").length+" / 7 unlocked");
+  panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  add(panel,"p","Edit saved availability flags for the seven treasure sites and metal detector range upgrade. Treasure pickups, charter progress, cash and award history remain separate. Mission progression and actual site access after editing are unverified.","muted");
+  const tools=add(panel,"div","","listing-tools");const unlock=add(tools,"button","Unlock all sites","secondary"),lock=add(tools,"button","Lock all sites","secondary");unlock.type=lock.type="button";
+  const count=add(tools,"span","","muted");count.setAttribute("aria-live","polite");
+  const entries=[];
+  function update(){
+    const sites=entries.filter(e=>!e.row.detector&&!e.input.disabled);
+    unlock.disabled=!sites.some(e=>!e.input.checked);lock.disabled=!sites.some(e=>e.input.checked);
+    count.textContent=entries.filter(e=>state.pending.has(pendingKey(e.row.control))).length+" pending changes";
+  }
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");for(const text of ["Treasure site / upgrade","Saved availability","Unlocked"])add(head,"th",text).scope="col";
+  const body=add(table,"tbody");
+  for(const row of rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";
+    if(row.detector)add(label,"small","Separate detector upgrade","muted treasure-detector-note");
+    add(tr,"td",row.state,row.state==="Unlocked"?"good":"muted");const cell=add(tr,"td");
+    if(!row.control){add(cell,"span","Unverified","muted");continue;}
+    const item=row.control,input=inputFor(item);input.setAttribute("aria-label","Unlocked · "+row.label);cell.append(input);bindPendingInput(input,item);
+    input.disabled=[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+    const status=add(cell,"span","","muted");
+    const refresh=()=>{status.textContent=state.pending.has(pendingKey(item))?(input.checked?" Unlock pending":" Lock pending"):input.disabled?" Other pending edit":" Saved";update();};
+    input.addEventListener("change",refresh);entries.push({row,input});refresh();
+  }
+  const setSites=value=>{for(const {row,input} of entries)if(!row.detector&&!input.disabled&&input.checked!==value){input.checked=value;input.dispatchEvent(new Event("change",{bubbles:true}));}update();};
+  unlock.onclick=()=>setSites(true);lock.onclick=()=>setSites(false);update();
+}
+
 function renderOcioPickups(list){
   const rows=state.ocioPickups||[];
   if(!rows.length)return;
@@ -11754,6 +11788,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
@@ -12230,7 +12265,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="treasure_unlock");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

@@ -79,6 +79,7 @@ import phone_records  # noqa: E402
 import social_feed  # noqa: E402
 import weapon_coupons  # noqa: E402
 import phone_cases  # noqa: E402
+import treasure_unlocks  # noqa: E402
 import reward_documents  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
@@ -2183,7 +2184,7 @@ class SaveEditor:
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
             **({"rewardDocuments": reward_documents.snapshot(self._save)} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"radioFlags": radio_fields.snapshot(self.working_path.read_bytes())} if (domain, subnav)==("collections", "exploration") and not raw else {}),
-            **({"ocioPickups": category_views.ocio_rows(self)}
+            **({"ocioPickups": category_views.ocio_rows(self), "treasureUnlocks": treasure_unlocks.snapshot(self._save)}
                if (domain, subnav) == ("collections", "kenton-treasures") and not raw else {}),
             **({"consumptionHistory": consumption_history} if consumption_history else {}),
             **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save),

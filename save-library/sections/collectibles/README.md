@@ -1,5 +1,11 @@
 # Collections and Kenton
 
+## Kenton site access and detector range
+
+Shipwrecks 1 through 5 use 5e972853, 50c48cae, cb3a81a4, fd016531 and 377fda29 respectively. The north dive site uses 04424a90 and the west site uses 14aef3b6. In 19 distinct snapshots, 15 had all seven at zero and four had all seven at 2. Detector range extension 3698eb9f was at 2 in only three. All eight targets have individual single-flag unlock rules.
+
+Keep detector range independent from site access. Do not infer completion of the charter, pickup, treasure return or award history. To verify the game display, compare the dive map with only one site changed, then compare detector activation distance at the same uncollected object with just the extension changed.
+
 ## Reward documents and ownership
 
 Compare the physical record separately from 767f4a33 / 1234eb01 award history. Among 19 distinct saves, 15 had neither document nor award. Four contained both documents, with one Wyman award for each protagonist and one Old Dossier award for Lucia. All 19 retained zero for the Wyman service flag 7441f71a. The catalogue rule on b8a755da explicitly sets uf_unlocked false.
