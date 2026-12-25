@@ -1109,6 +1109,8 @@ def _batch(editor, body, verify, preview=False):
     heist_edits=[c for c in changes if c["mode"]==heist_fields.MODE]
     if heist_edits and any(c["mode"]!=heist_fields.MODE and str(c.get("section", "")).lower().removeprefix("0x")==heist_fields.SECTION for c in changes):
         raise EditorError("bad_request","Apply the bank preparation separately from raw heist board changes.")
+    import story_unlocks
+    if any(c["mode"]==story_unlocks.MODE for c in changes):story_unlocks.check_conflicts(changes,EditorError)
     gate_targets={(c["section"].lower().removeprefix("0x"),c["path"]) for c in changes if c["mode"]=="help_gate"}
     if any(c["mode"]!="help_gate" and (str(c.get("section","")).lower().removeprefix("0x"),c["path"]) in gate_targets for c in changes):
         raise EditorError("bad_request","Choose one edit for each story-linked Help gate.")
@@ -1356,7 +1358,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, key_cloner_access.MODE, tool_access.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', story_unlocks.MODE, 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, key_cloner_access.MODE, tool_access.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1594,6 +1596,8 @@ def _batch(editor, body, verify, preview=False):
         if gate_changes:
             import help_gates
             effects.extend(help_gates.apply(stage,original,gate_changes,EditorError))
+        story_unlock_edits=[c for c in changes if c["mode"]==story_unlocks.MODE]
+        if story_unlock_edits:effects.extend(story_unlocks.apply(stage,original,story_unlock_edits,EditorError))
         waiver_changes=[c for c in changes if c.get("mode")=="range_waiver"]
         if waiver_changes:
             import range_waivers

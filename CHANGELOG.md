@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit eight individual story unlocks with observed values for guidance. Change one tier without changing the rest of the story.
+
 - Restore Rosebud’s Crystal and motel painkillers to the observed character’s pocket independently of story progress.
 
 - Edit Pay ’n’ Spray vehicle sales availability independently. Review the story triggers behind all 11 Help records before changing them.

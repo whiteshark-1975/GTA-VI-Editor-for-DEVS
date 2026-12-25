@@ -1,5 +1,22 @@
 # Story, missions and heists
 
+## Individual story unlocks
+
+The following eight rules each switch on Unlocked and Visible. The table counts distinct save files, including related checkpoints and modified saves. It does not measure typical player progress.
+
+| Lookup | Target | Award | Byte 0 | Byte 6 |
+| --- | --- | --- | ---: | ---: |
+| unlock_mo_tier_2 | d961c9c9 | 1fc6280d | 15 | 4 |
+| unlock_mo_tier_3 | 84a9205d | 9c422107 | 15 | 4 |
+| unlock_randy_tier_2 | 6f01e888 | 9c2a6ea2 | 15 | 4 |
+| unlock_randy_tier_4 | 20804b92 | 80a8b79f | 16 | 3 |
+| unlock_dealer_higher | 1d68e3ef | 44d663d6 | 16 | 3 |
+| unlock_addict_higher | 1e568b38 | a8d3a266 | 15 | 4 |
+| unlock_keys_boss_lower | f1438300 | c865a942 | 15 | 4 |
+| unlock_flow_drive_to_town | 5760e7f4 | 9d90fe0e | 15 | 4 |
+
+Mo tier 1 and Randy tier 3 already have Help controls. These are shared save records. A byte change alone cannot establish mission completion, reward delivery or the next available conversation. To verify the effect of a tier, capture the same unmodified playthrough immediately before and after the associated interaction, compare all tier bytes and the related award, then reload to check the available dialogue. Do not copy a later chapter’s flags as a group.
+
 ## Help topics share story records
 
 These are the same saved bytes used by the Help references and the named reward targets. A topic title alone does not describe the consequences of changing one. A matching title does not prove a mission has completed. For example, the Vehicle key cloner topic uses Randy tier 3. The actual Key Cloner access flag is a different record, 80718941.

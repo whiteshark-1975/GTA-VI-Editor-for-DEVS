@@ -85,6 +85,7 @@ import weapon_shop_offers  # noqa: E402
 import reward_documents  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
+import story_unlocks  # noqa: E402
 import range_waivers  # noqa: E402
 import race_access  # noqa: E402
 import encounter_fields  # noqa: E402
@@ -2195,6 +2196,7 @@ class SaveEditor:
             **({"consumptionHistory": consumption_history} if consumption_history else {}),
             **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save),
                 "storyEvidence": story_events.evidence(self._save),"helpGates":help_gates.snapshot(self._save),
+                "storyUnlocks":story_unlocks.snapshot(self._save),
                 "encounterCooldowns":encounter_fields.snapshot(self._save)}
                if domain == "story-recap" and not raw else {}),
             **({"contactTotals": category_views.contact_totals(self),

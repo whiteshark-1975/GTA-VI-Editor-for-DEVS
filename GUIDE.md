@@ -436,6 +436,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Review Mo and Randy tiers and individual story unlocks separately. The observed values are 0 and 6. Changing one record leaves the other tiers, award history and mission results alone. Keep a backup before trying a different story state.
+
 Review the story trigger beside each Help topic before changing its saved value. For example, Vehicle management shares a record with Mo tier 1, and the Key Cloner Help topic shares a record with Randy tier 3. Use Equipment to give someone a Key Cloner. A Help change can affect progression.
 
 Expand **Heist preparation** while the bank board is active. After Hidden Charges, increase one or two recorded towers up to three. Add missing intel from Monty when The Missing Link is recorded and the board permits it. Preview either change or both before applying. This leaves mission completion and the airport board untouched. The eligible case was tested on a simulated active board and still needs in-game confirmation.

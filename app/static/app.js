@@ -591,6 +591,7 @@ async function readFields(request){
   state.lastMission = payload.lastMission || null;
   state.storyEvidence = payload.storyEvidence || null;
   state.helpGates = payload.helpGates || [];
+  state.storyUnlocks = payload.storyUnlocks || [];
   state.encounterCooldowns = payload.encounterCooldowns || null;
   state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
@@ -2879,7 +2880,7 @@ function renderFields() {
   }
   renderStudiedCounters(list);
   if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
-  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHelpGates(list);renderEncounterCooldowns(list);}
+  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHelpGates(list);renderStoryUnlocks(list);renderEncounterCooldowns(list);}
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
@@ -6238,6 +6239,40 @@ function renderHelpGates(parent){
   none.onclick=()=>{for(const r of controls)r.tick.checked=false;update();};
   stage.onclick=()=>{for(const {row,tick,input} of controls)if(tick.checked&&input){input.value=String(row[profile.value]);set(row.control,input,input.value);}update();};
   update();
+}
+
+function renderStoryUnlocks(parent){
+  const rows=state.storyUnlocks||[];if(!rows.length)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(parent,"details","","story-unlocks");
+  add(panel,"summary",`${rows.length} individual story unlocks · ${rows.filter(r=>r.control).length} available`);
+  panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  add(panel,"p","These exact unlock bytes have been observed at 0 (clear) and 6 (set). Other byte values are advanced and unverified. Edit each independently; changes may affect story progression and do not establish mission completion.","muted");
+  const links=add(panel,"div","","listing-tools");
+  for(const [trigger,title] of [["Mo tier 1","Vehicle management"],["Randy tier 3","Vehicle key cloner"]]){
+    const gate=(state.helpGates||[]).find(r=>r.title===title);if(!gate)continue;
+    const go=add(links,"button",`${trigger} · ${title} in Help`,"secondary");go.type="button";
+    go.onclick=()=>{const help=parent.querySelector(".help-gates");if(!help)return;help.open=true;const input=[...help.querySelectorAll("input")].find(x=>x.getAttribute("aria-label")===title+" gate byte");(input||help).scrollIntoView({block:"center"});input?.focus({preventScroll:true});};
+  }
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");for(const title of ["Story unlock","Saved byte","Edit byte","Status"])add(head,"th",title).scope="col";
+  const body=add(table,"tbody");
+  for(const row of rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.title);label.scope="row";label.title=row.lookup||"";
+    add(tr,"td",String(row.value??"Unknown"));const cell=add(tr,"td"),status=add(tr,"td","","muted");
+    if(!row.control){status.textContent="Unverified";continue;}
+    const item=row.control,key=pendingKey(item),input=inputFor(item);input.inputMode="numeric";input.setAttribute("aria-label",row.title+" story unlock byte");cell.append(input);
+    input.disabled=[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+    const refresh=()=>{const draft=state.pending.get(key);status.textContent=input.disabled?"Other pending edit":draft?.error?draft.error:draft?"Pending · "+draft.value:"Saved";};
+    input.oninput=()=>{
+      if(input.disabled)return;
+      const raw=input.value.trim(),valid=/^\d{1,3}$/.test(raw)&&Number(raw)<=255;
+      input.setCustomValidity(valid?"":"Enter a byte from 0 to 255.");
+      if(valid&&Number(raw)===item.value)state.pending.delete(key);
+      else state.pending.set(key,{item,input,value:valid?Number(raw):raw,error:valid?"":"Enter a byte from 0 to 255.",expected:item.expected});
+      refresh();refreshApplyButton();
+    };refresh();
+  }
 }
 
 function renderStoryEvidence(parent){
@@ -12222,6 +12257,7 @@ function pendingDetails(c) {
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="property_reward")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]+" · Reward availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
+  if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical "+(item.recordKind||"document")};
@@ -12701,7 +12737,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="story_unlock"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

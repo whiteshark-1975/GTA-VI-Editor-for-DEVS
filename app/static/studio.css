@@ -3141,3 +3141,7 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 
 .collection-valuables{margin-top:14px;padding-top:12px;border-top:1px solid #2d485e}
 .collection-valuables h4{margin:0 0 6px}
+
+.story-unlocks{margin:12px 0;padding:12px;border:1px solid #2d485e;border-radius:8px;background:#102234}
+.story-unlocks summary{cursor:pointer;font-weight:650}
+.story-unlocks input:not([type=checkbox]){width:72px;min-width:0;text-align:center}
