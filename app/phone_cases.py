@@ -16,6 +16,11 @@ SECTION=fl.hexid(guns.SEC)
 PREFIX='/phone_case_grant/'
 SLOT=0x851847c4
 DEFAULTS={0x075e9cd4,0x840502d0}
+# All 21 additional designs co-occurred in one file. This is inventory evidence only.
+EXTRA_CASES=frozenset(int(x,16) for x in (
+ '129d682d 8ee560b3 64270b37 bd913e1a 7fc1c26c 27cb9281 3999361c '
+ '95a3d1ee 8ba43def e16b697c d38ecdc3 6aef3b55 5d409ff8 867bf26e '
+ '78865683 a1c6a903 7e1ee04e 53a18b54 ab91bb3b fd1ade4c c76472e0').split())
 CATALOG=Path(__file__).with_name('phone-cases.json')
 READ_ERRORS=(fl.FeatureError,fl.money.SaveError,ValueError,TypeError,KeyError,IndexError)
 
@@ -30,7 +35,7 @@ def catalogue():
             raise ValueError('Invalid phone case catalogue')
         if r['price'] is not None and (type(r['price']) is not int or r['price']<0):raise ValueError('Invalid case price')
         kind=r['internal'].split('_')[4]
-        result[ident]=dict(r,kind={'default':'Plain Color','color':'Plain Color','camo':'Camo','pattern':'Patterned','branded':'Branded'}[kind],observed=ident in DEFAULTS)
+        result[ident]=dict(r,kind={'default':'Plain Color','color':'Plain Color','camo':'Camo','pattern':'Patterned','branded':'Branded'}[kind],observed=ident in DEFAULTS or ident in EXTRA_CASES)
     if len(result)!=44 or any(sum(r['owner']==who for r in result.values())!=22 for who in guns.NTH):raise ValueError('Incomplete phone case catalogue')
     return result
 
@@ -59,7 +64,7 @@ def snapshot(save):
     try:unlocks=weaponunlocks._lists(save)[0]
     except READ_ERRORS:unlocks=None
     for ident,r in sorted(catalogue().items(),key=lambda x:(x[1]['owner'],x[1]['kind'],x[1]['label'])):
-        who=r['owner'];row={k:r[k] for k in ('owner','label','kind','price','observed')};row['state']='Unknown'
+        who=r['owner'];row={k:r[k] for k in ('owner','label','kind','price','observed')};row['default']=ident in DEFAULTS;row['state']='Unknown'
         if invs is None or who not in parents:
             row['reason']='Saved phone container could not be verified.'
         else:

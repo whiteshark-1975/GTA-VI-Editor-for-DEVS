@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Distinguish phone cases seen in one save from defaults and catalogue-only designs.
+
 - Recover the Wasteland Off-Road Voucher for Lucia separately from document grants. Check its recorded award count alongside the physical item.
 
 - Add seven optional melee items individually or by group for either character. Separate owned and unowned inventory records, and keep the two golf clubs distinct.

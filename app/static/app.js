@@ -4977,7 +4977,7 @@ function renderPhoneCases(list,data,query=""){
   const panel=add(list,"details",null,"phone-panel phone-cases");
   add(panel,"summary",`Phone cases · ${data.rows.filter(r=>r.state==="Owned").length} / ${data.rows.length} owned`);
   panel.open=!!query||records.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
-  add(panel,"p","Adds missing case inventory only. Extra designs are catalogue-based and their in-game visibility is unverified. The current case, wallpaper, tints, and balances remain separate. Listed prices are informational.","muted");
+  add(panel,"p","Adds missing case inventory only. One save contains all 22 Lucia designs. Only Jason’s default was observed. Extra designs still need in-game verification. The current case, wallpaper, tints, and balances remain separate. Listed prices are informational.","muted");
   const tools=add(panel,"div",null,"phone-filters");
   const search=add(tools,"input");search.type="search";search.placeholder="Find a phone case";search.setAttribute("aria-label",search.placeholder);
   const owner=add(tools,"select");owner.setAttribute("aria-label","Phone case owner");
@@ -5017,7 +5017,7 @@ function renderPhoneCases(list,data,query=""){
     const found=matching();offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/size)*size));body.replaceChildren();
     for(const row of found.slice(offset,offset+size)){
       const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";
-      add(label,"small",row.observed?"Observed default":"Catalogue-based design","muted coupon-note");
+      add(label,"small",row.default?"Observed default":row.observed?"Seen in one save":"Catalogue-based design","muted coupon-note");
       add(tr,"td",ownerName(row.owner));add(tr,"td",row.price==null?"—":"$"+row.price.toLocaleString());
       add(tr,"td",row.state,row.state==="Owned"?"good":"muted");const cell=add(tr,"td");
       if(row.control){

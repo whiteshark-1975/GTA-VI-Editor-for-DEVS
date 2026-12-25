@@ -16,6 +16,8 @@ Between C01-011 and C01-012 (Lab Fees) Jason’s app mask changes from 0 to 512 
 
 ## Phone case inventory
 
+The expanded 25-file sample contains 55 rows. All 22 Lucia designs occur together in one file, including 21 additional designs absent from the initial 19. Jason has only his default in the sample. All rows use list 1 under phone_mod_container (a211d786), quantity one, flag false. This establishes the inventory layout only. The additional file may have been modified.
+
 The phone-cases table links 44 items to slot 851847c4 using /0622eda3/c53812ff. All carry b5044a89. Tag 207ec4af and the female case names match Lucia’s default 075e9cd4. Tag ba83522e and the male names match Jason’s default 840502d0. Each set has one default, seven plain colours, five patterns, five branded designs and four camouflage designs. The numbers distinguish catalogue variants. Prices of 30 to 120 describe base offers only.
 
 Across 19 distinct saves Jason’s default was present 19 times and Lucia’s four times. Each was an unequipped list 1 child of that character’s phone_mod_container with quantity one. Preserve the parent, tints, home backgrounds, ringtone and every existing case. No case ID occurred in the saved unlock lists on the early, Company Cars and reference saves. No evidence connects a new inventory row to the active design.
