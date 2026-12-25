@@ -3120,3 +3120,8 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .key-cloner-access p{margin:0;color:#b1c6dc}
 .key-cloner-option{display:flex;align-items:center;gap:8px}
 .key-cloner-option input{width:18px;height:18px;accent-color:#58dcca}
+
+.race-access{margin:12px 0;padding:12px;border:1px solid #2d485e;border-radius:8px;background:#102234}
+.race-access summary{cursor:pointer;font-weight:650}
+.race-access-note{display:block;font-weight:400;font-size:11px}
+.race-access input[type=checkbox]{width:18px;height:18px;accent-color:#58dcca}

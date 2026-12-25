@@ -596,6 +596,7 @@ async function readFields(request){
   state.medalTotals = payload.medalTotals;
   state.rangeWaivers = payload.rangeWaivers || null;
   state.raceTotals = payload.raceTotals;
+  state.raceAccess = payload.raceAccess || null;
   state.stuntFilters = payload.stuntFilters;
   state.artStatus = payload.artStatus;
   state.ocioPickups = payload.ocioPickups || [];
@@ -1263,6 +1264,38 @@ function editGroups(list, rows, menu) {
   }
   if (!selected[0]) return current === "Overview" && tab === "collectible-cards" ? rows : menu;
   return selected;
+}
+
+function renderRaceAccess(list){
+  const rows=state.raceAccess||[];if(!rows.length)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(list,"details","","race-access");
+  add(panel,"summary",`Race access · ${rows.filter(r=>r.state==="Unlocked").length} / ${rows.length} unlocked`);
+  panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path))||!!state.query;
+  add(panel,"p","Edit the shared saved access flags. Results, scores, medals and rewards are separate. Actual event access after editing is unverified. Additional story-linked entries require individual selection.","muted");
+  const tools=add(panel,"div","","listing-tools");const unlock=add(tools,"button","Unlock missing standard access","secondary");unlock.type="button";
+  const status=add(tools,"span","","muted");status.setAttribute("aria-live","polite");
+  const entries=[];
+  const missing=()=>entries.filter(e=>e.row.bulk&&e.row.state==="Locked"&&!e.input.disabled&&!e.input.checked&&!state.pending.has(pendingKey(e.row.control)));
+  function update(){
+    unlock.disabled=!missing().length;
+    status.textContent=`${missing().length} standard access flags missing · ${entries.filter(e=>state.pending.has(pendingKey(e.row.control))).length} pending`;
+  }
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");for(const text of ["Venue or challenge","Saved access","Unlocked"])add(head,"th",text).scope="col";
+  const body=add(table,"tbody");
+  for(const row of rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";
+    if(!row.bulk)add(label,"small","Individual only · May be story-linked","muted race-access-note");
+    add(tr,"td",row.state,row.state==="Unlocked"?"good":"muted");const cell=add(tr,"td");
+    if(!row.control){add(cell,"span","Unverified","muted");continue;}
+    const item=row.control,input=inputFor(item);input.setAttribute("aria-label","Unlocked · "+row.label);cell.append(input);bindPendingInput(input,item);
+    input.disabled=[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+    const labelStatus=add(cell,"small","","muted race-access-note");
+    const refresh=()=>{labelStatus.textContent=state.pending.has(pendingKey(item))?(input.checked?"Unlock pending":"Lock pending"):input.disabled?"Other pending edit":"Saved";update();};
+    input.addEventListener("change",refresh);entries.push({row,input});refresh();
+  }
+  unlock.onclick=()=>{for(const {input} of missing()){input.checked=true;input.dispatchEvent(new Event("change",{bubbles:true}));}update();};update();
 }
 
 function renderRacing(list) {
@@ -2921,6 +2954,7 @@ function renderFields() {
     $(".pagination").hidden = true;
     return;
   }
+  if(state.selectedDomain==="activities"&&["racing","racing-challenges"].includes(state.selectedSubnav))renderRaceAccess(list);
   if (state.selectedDomain === "activities" && state.selectedSubnav === "racing" && state.menu?.length) {
     renderRacing(list);
     return;
@@ -12047,6 +12081,7 @@ function pendingDetails(c) {
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
+  if(item.mode==="race_access")return {title:item.recordName+" · Race access",change:value?"Locked → Unlocked":"Unlocked → Locked"};
   if(item.mode==="key_cloner_access")return {title:item.recordName,change:value?"Locked → Shared access unlocked":"Unlocked → Shared access locked"};
   if(item.mode==="equipment_tool_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped tool"+(item.catalogueOnly?" · Catalogue-based, in-game unverified":"")};
   if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};
@@ -12519,7 +12554,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="key_cloner_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="key_cloner_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

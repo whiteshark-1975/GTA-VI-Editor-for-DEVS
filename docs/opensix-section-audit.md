@@ -1,5 +1,13 @@
 # OpenSix editor coverage
 
+## Award targets compared with actual saves
+
+Of 26,770 distinct unlock targets, 24,820 had no row in the unlock lists from 19 saves. Of 1,950 represented targets, 470 never varied and 1,480 varied. Related checkpoints and modified saves are part of the sample. Absence from these lists does not rule out a record in another section.
+
+Award `a4cf342d` covers the Chapter 3 start marker and 510 card entries. All 511 states agreed in each snapshot, with 15 snapshots at zero and four at 18. Only 477 entries match playable card inventory IDs. The other 33 are Reparator entries, while the three Feminem editions have separate IDs outside the award. Do not write the chapter marker or this award when granting cards. To isolate the story effect, compare the last Chapter 2 save to the first Chapter 3 save before collecting a card, then collect one and compare again.
+
+Racing accounts for 20 separate single-target On rules. Each corresponds to an existing saved record, independent of recorded results. The engine allows 14 in its usual group. The six remaining flags require individual selection because their only positive examples came from late saves.
+
 ## Single-bit reward rules
 
 Across 19 distinct saves, 146 targets with an On-only first flag varied and included state 2. They comprise 62 cheats, 20 payment flags, 20 racing entries, 14 drone fees, 12 bonus content markers, eight treasure and detector records, four arcade games, the Key Cloner and five other flow markers. The five are Wyman’s cars, hunting, both street art series and the hotel gym. The gym also has a separate Off rule. Two chapter starts have multi-bit instructions and fall outside this count.

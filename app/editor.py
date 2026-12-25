@@ -86,6 +86,7 @@ import reward_documents  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
 import range_waivers  # noqa: E402
+import race_access  # noqa: E402
 import encounter_fields  # noqa: E402
 import radio_fields  # noqa: E402
 import race_results
@@ -2165,6 +2166,7 @@ class SaveEditor:
             **({"medalTotals":medal_totals} if medal_totals else {}),
             **({"rangeWaivers":range_waivers.snapshot(self._save)} if domain=="activities" and subnav=="shooting-ranges" and not raw else {}),
             **({"raceTotals":race_totals} if race_totals else {}),
+            **({"raceAccess":race_access.snapshot(self._save,subnav)} if domain=="activities" and subnav in race_access.GROUPS and not raw else {}),
             **({"artStatus":art_status} if art_status else {}),
             **({"droneTotals":drone_totals} if drone_totals else {}),
             **({"cheatDifferences":category_views.cheat_differences(self._save)}

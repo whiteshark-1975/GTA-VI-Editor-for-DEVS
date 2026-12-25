@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit 20 race access flags independently of race results. Bulk actions cover 14 standard flags. Six possible story links remain individual choices.
+
 - Set shared Key Cloner access independently or give the tool and access to Jason, Lucia or both. Existing tools stay in place and usage counts remain unchanged.
 
 - Restore standard components on 46 gun models. Paired finishes bring 11 additional shop builds within reach on the reference save, up from one.

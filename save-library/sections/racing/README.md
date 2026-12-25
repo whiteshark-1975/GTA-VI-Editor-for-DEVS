@@ -1,5 +1,22 @@
 # Racing and race challenges
 
+## Access flags and saved results
+
+Twenty distinct single-target award rules each set mask 2 on a saved race access entry. All 20 are zero on the early reference and 2 on the 999% reference. Across 19 distinct snapshots only 0 and 2 were observed. Access is independent of medal, time, score, payout, map result and completion.
+
+The engine groups five series and nine challenges for bulk access. The six other records below appeared enabled only on three late snapshots. They may affect story progression and require deliberate individual edits. Keep the unassigned `unlock_racing_others` entry out of the list. It remained zero throughout.
+
+| Individual record | Saved ID | Award |
+| --- | --- | --- |
+| Ambrosia | 3af74d50 | 237fe830 |
+| Ambrosia trial | f08b6a38 | 73b21b27 |
+| Boone Speedway trial | b8b3354e | 16836bfe |
+| Hamlet BMX stunt run | 13663ca8 | a8c073b4 |
+| Waning Sands challenge | 9f5af4b9 | 0eead2d9 |
+| GIR challenge | d79a15e1 | b48e6f91 |
+
+For each individual record, take a save just before the invitation and another after accepting it, before racing. Compare the flag, then reload an access-only edit and check both the map and whether the invitation still arrives. A saved flag alone cannot establish that an event is playable.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 The six Racing groups have 40 unique events. The 13 medal challenges are separate. Use race-rewards.tsv for the independent reward states.
