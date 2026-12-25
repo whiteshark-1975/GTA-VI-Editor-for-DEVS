@@ -184,7 +184,7 @@ def _unlock_states(save, paths=None):
             if len(values) == 1 and values[0] is not None}
 
 
-def named_unlock_fields(save,states=None,paths=None,include_clothing=False,include_weapons=False,include_linked=False):
+def named_unlock_fields(save,states=None,paths=None,include_clothing=False,include_weapons=False,include_linked=False,include_advanced=False):
     import rangerewards
 
     if states is None or paths is None:
@@ -202,6 +202,10 @@ def named_unlock_fields(save,states=None,paths=None,include_clothing=False,inclu
         import linked_shop_offers
         names=names|linked_shop_offers.NEW
         masks=linked_shop_offers.MASKS
+    if include_advanced:
+        import advanced_reward_flags
+        names=names|advanced_reward_flags.NEW
+        masks=masks|advanced_reward_flags.MASKS
     return [dict(key=key,family=family,label=label,detail=detail,section=paths[key][0],path=paths[key][1],
                  value=states[key],target=states[key]|masks.get(key,rangerewards.FLAGS))
             for key,(family,label,detail) in names.items()
@@ -212,10 +216,10 @@ def apply_named_unlocks(stage, original, changes, error):
     """Validate requested saved records, then set only the three known availability bits."""
     if not changes:
         return
-    before = named_unlock_fields(fl.Save(original),include_clothing=True,include_weapons=True,include_linked=True)
+    before = named_unlock_fields(fl.Save(original),include_clothing=True,include_weapons=True,include_linked=True,include_advanced=True)
     offered = {(row["section"],row["path"]):row for row in before}
     save = fl.Save(stage.working_path.read_bytes())
-    current = {row["key"]:row for row in named_unlock_fields(save,include_clothing=True,include_weapons=True,include_linked=True)}
+    current = {row["key"]:row for row in named_unlock_fields(save,include_clothing=True,include_weapons=True,include_linked=True,include_advanced=True)}
     requested = {}
     by_section = defaultdict(list)
     for change in changes:
@@ -598,8 +602,10 @@ def read(data, stat_path=None):
                      replayDescription=meta.get("replayDescriptions", {}).get(member))
                 for chapter, title, owner, member, lookup, evidence in meta["branches"]]
     import linked_shop_offers
+    import advanced_reward_flags
     return dict(cheats=cheats, awards=awards, savedUnlocks=saved_unlocks,
                 linkedShopOffers=linked_shop_offers.snapshot(save),
+                advancedRewardFlags=advanced_reward_flags.snapshot(save),
                 namedUnlocks=named_unlock_fields(save,states,paths),
                 unlockGroups=sorted(unlock_groups.values(), key=lambda r: (-r["total"], r["name"])),
                 collectionGroups=collection_groups(save, meta["collections"]),

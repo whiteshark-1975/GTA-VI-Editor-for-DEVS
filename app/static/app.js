@@ -6092,7 +6092,9 @@ function renderHelpGates(parent){
   const table=add(wrap,"table","","help-gate-table");
   const head=add(add(table,"thead"),"tr");for(const name of ["Select","Help gate / related topics","Saved","Early","999%","Edit byte","Profile target"])add(head,"th",name).scope="col";
   const body=add(table,"tbody"),controls=[];
+  const blocked=item=>item&&[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
   function set(item,input,raw){
+    if(blocked(item))return;
     const key=pendingKey(item);
     const valid=/^\d{1,3}$/.test(raw)&&Number(raw)<=255;
     input.setCustomValidity(valid?"":"Enter a byte from 0 to 255.");
@@ -6102,12 +6104,13 @@ function renderHelpGates(parent){
   }
   for(const row of rows){
     const tr=add(body,"tr");
-    const tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.disabled=!row.control;tick.checked=!!row.control;tick.setAttribute("aria-label","Select "+row.title);
+    const tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.disabled=!row.control||blocked(row.control);tick.checked=!tick.disabled;tick.setAttribute("aria-label","Select "+row.title);
     const title=add(tr,"th");title.scope="row";add(title,"strong",row.title);add(title,"small",row.topics.join(" · "),"muted");
     add(tr,"td",String(row.value??"Unavailable"));add(tr,"td",String(row.early));add(tr,"td",String(row.reference));
     const cell=add(tr,"td");let input;
     if(row.control){
       input=inputFor(row.control);cell.append(input);input.inputMode="numeric";input.setAttribute("aria-label",row.title+" gate byte");
+      input.disabled=blocked(row.control);if(input.disabled)add(cell,"small","Other pending edit","muted");
       input.oninput=()=>{set(row.control,input,input.value.trim());update();};
     }else add(cell,"span","Unverified","muted");
     const target=add(tr,"td");controls.push({row,tick,input,target});tick.onchange=update;
@@ -16946,7 +16949,7 @@ function progressionButton(list){
 
 async function openProgression(opener,mission=""){
   const revision=state.revision,session=state.session,domain=state.selectedDomain;
-  const tabs={profile:"Profile awards",action:"Action awards",cheats:"Cheats",counters:"Auto-set counters",collections:"Collections",named:"Shop unlocks",linkedShop:"Linked shop offers",unlocks:"Unlocks",saved:"Advanced states",story:"Story"};
+  const tabs={profile:"Profile awards",action:"Action awards",cheats:"Cheats",counters:"Auto-set counters",collections:"Collections",named:"Shop unlocks",linkedShop:"Linked shop offers",advancedReward:"Advanced reward flags",unlocks:"Unlocks",saved:"Advanced states",story:"Story"};
   let active=({challenges:"profile",cheats:"cheats",collections:"collections","story-recap":"story"})[domain];
   const add=(parent,tag,text="",cls="")=>{
     const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
@@ -17055,6 +17058,10 @@ async function openProgression(opener,mission=""){
         ["Offer","Reward group","Saved availability","State preview"],(report.linkedShopOffers||[]).map(r=>({
           cells:[r.label,r.group,r.state,r.value==null?"—":r.value===r.target?"Kept":`${r.value} → ${r.target}`],note:r.detail,state:r.group,
           item:r.control?{...r.control,label:r.group+" · "+r.label+" · "+r.detail,type:"integer",mode:"catalog_unlock",visibilityOnly:r.visibilityOnly}:null,proposed:r.control?String(r.target):null}))],
+      advancedReward:["Change the saved reward flags only. In-game consequences are unverified. Select the Kenton charter separately; bulk selection excludes this story flow flag.",
+        ["Reward flag","Saved availability","State preview"],(report.advancedRewardFlags||[]).map(r=>({
+          cells:[r.label,r.state,r.value==null?"—":r.value===r.target?"Kept":`${r.value} → ${r.target}`],note:r.detail,state:r.state,individualOnly:r.individualOnly,
+          item:r.control?{...r.control,label:r.label,type:"integer",mode:"catalog_unlock",visibilityOnly:r.visibilityOnly,advancedReward:true}:null,proposed:r.control?String(r.target):null}))],
       saved:["Advanced · These numbers combine several flags. Use a known state for the same item. A value of 1 does not mean unlocked for every family. Edit these separately from other changes.",
         ["Saved item","Family","State","New state","Catalogue links"],report.savedUnlocks.map(r=>({
           cells:[pretty(r.name),title({name:r.family}),r.value,"",[r.award?"Award":"",r.price?"Price":""].filter(Boolean).join(" · ")||"—"],
@@ -17230,16 +17237,16 @@ async function openProgression(opener,mission=""){
       stage.textContent="Add to changes ("+changed.length+")";stage.disabled=busy||!changed.length;
       const editableCheats=visible.filter(r=>r.cheat&&r.item&&!state.pending.has(pendingKey(r.item)));
       select.disabled=active==="cheats"?!editableCheats.some(r=>!cheatDesired(r,selected)):
-        !visible.some(r=>r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!pendingItem(r.item)&&!picks.has(pendingKey(r.item)));
+        !visible.some(r=>r.item&&!r.individualOnly&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!pendingItem(r.item)&&!picks.has(pendingKey(r.item)));
       lockVisible.disabled=!editableCheats.some(r=>cheatDesired(r,selected));
       clear.disabled=!picks.size;
     }
     function draw(){
       const [description,columns,rows]=sections[active];
       help.textContent=description;
-      const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved"||active==="named"||active==="linkedShop";
+      const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved"||active==="named"||active==="linkedShop"||active==="advancedReward";
       select.hidden=!editable||active==="saved"||active==="action";footer.hidden=!editable&&!picks.size;
-      select.textContent=active==="cheats"||active==="named"||active==="linkedShop"?"Unlock visible":"Select visible";
+      select.textContent=active==="advancedReward"?"Unlock visible except charter":active==="cheats"||active==="named"||active==="linkedShop"?"Unlock visible":"Select visible";
       lockVisible.hidden=active!=="cheats";
       visible=rows.filter(r=>(!status.value||r.state===status.value)&&(!mission||active!=="story"||r.cells[0]===mission)&&[...r.cells,r.note,r.replayDescription].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
       count.textContent=visible.length+" / "+rows.length;
@@ -17371,7 +17378,7 @@ async function openProgression(opener,mission=""){
     select.onclick=()=>{
       if(active==="cheats"){
         for(const row of visible)if(row.item)setCheatDesired(row,true);
-      }else for(const r of visible)if(r.item&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!pendingItem(r.item))picks.set(pendingKey(r.item),r);
+      }else for(const r of visible)if(r.item&&!r.individualOnly&&(!r.item.maximum||String(r.item.value)!==r.proposed)&&!pendingItem(r.item))picks.set(pendingKey(r.item),r);
       draw();
     };
     lockVisible.onclick=()=>{for(const row of visible)if(row.item)setCheatDesired(row,false);draw();};

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Stage four reward settings together or individually. Kenton charter access has its own choice and checks for conflicting edits to Treasure hunting Help.
+
 - Edit six garage rewards and the big house stash. Salton keeps its garage and container in sync. Compare availability with ownership before applying a change.
 
 - Review 36 linked shop entries, including 16 new controls. Choose hunting offers by wearer, reveal the Elegy preset independently and unlock selected appearance offers without equipping them.

@@ -1,5 +1,25 @@
 # OpenSix editor coverage
 
+## Availability audit by editor area
+
+The comparison covers 585 varying targets from three-flag award rules across 19 snapshots. Each row has one primary route in the dataset. This table counts distinct target IDs. It includes existing controls, grouped operations and inventory-dependent entries.
+
+| Primary route | Targets |
+|---|---:|
+| Named shop offers | 221 |
+| Wardrobe offers | 208 |
+| Variant ownership including Candy Suxxx Bat | 100 |
+| Additional linked offers inside this comparison | 15 |
+| Garage listings | 13 |
+| Weapon shop offers inside this comparison | 10 |
+| Property rewards including the Salton container | 8 |
+| Individual reward flags including the shared Help record | 4 |
+| Garage service records | 3 |
+| Sanchez liveries | 2 |
+| Shared cheat access marker | 1 |
+
+A kit in the ownership catalogue still requires a valid inventory layout. The cheat control changes the access bit only. The Elegy and Daisy Stanier visibility rules have single-bit targets outside this comparison. For the six property rewards and separate stash selector, both the early and reference copies passed exact section comparison, export, reopen and Undo. Unverified in-game effects include the partial stash state and access to parking at Scuttlebutt Drive and McClane. Check the entrance and parking prompt after loading a copy with only one property reward changed.
+
 ## Reward parts and linked offers
 
 The nested award table adds 689 entries beyond 3,962 direct items. Among those entries, 101 weapon parts form 15 installations and seven distinct configurations across four standard kits. All seven passed preview, export, reopen and byte-exact Undo on eligible 999% copies. A separate partial test staged five parts on Lucia’s first Duke while preserving the second. Jason’s early K17 has four unmatched parts. The editor keeps these visible.

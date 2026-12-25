@@ -1,5 +1,18 @@
 # Equipment, items and slots
 
+## Individual reward flags
+
+These actions request only the bits specified by the source rule. A zero value becomes 14 for the three availability bits. Reference copies frequently show 15, which includes a separate low bit. Keep that bit as found.
+
+| Record | Evidence | What remains independent |
+| --- | --- | --- |
+| Hawk & Little Morgan standard kit 0c7ed785 | fb6b7132 enables all three bits. 370622cb clears them and three other grants use conditions. | Neither the base gun nor fitted parts change. Compare the shop before and after the story grant to identify repeat resets. |
+| Advanced tracker removal fee 74113c00 | a54e82b7 sets three bits. Three snapshots showed 15, sixteen showed zero. | The full mission also touches contacts and other flags. Check service access before and after the mission on the same car. |
+| ’55 Stanier 381809f8 and Daisy Stanier 58aa0cbe | 4fb82a98 sets the base availability and only visibility on the preset. 0ac23631 sets the remaining preset bits separately. | Leave the preorder flow marker 554f73c6, Shore Court and vehicle storage untouched. Check the listing and the actual garage separately. |
+| Kenton charter e0a9593a | b1610384 enables all three bits on the same record as the Treasure hunting Help topic. Four snapshots showed 15. One of those had no detector upgrade. | Never infer a payout from the raw award quantity 400. Compare the charter, Help topic, sites and pending payments on both sides of the charter event. |
+
+The editor area and scope columns in the availability table identify a primary route for all 585 varying targets. A route is a lookup aid. Availability depends on each save’s actual rows and eligible owners.
+
 ## Linked shop availability
 
 The day-one offer ef8feb56 includes nine garment entries, both outfits, two hairstyles, The OG weapon decoration and one face cosmetic. Its two flow markers 688d55f4 and 83a6f855 use separate single-bit rules. Leave them alone when editing shop availability. The engine’s English catalogue identifies the day-one cosmetic as 80s Soft Smoky Glam (747a2e80). Two separate awards enable 80s Pop Shimmer (1727eef9 → d7286217) and Lilac-Brown 90s Beachy Waves (6b066c06 → cdb118a2).
