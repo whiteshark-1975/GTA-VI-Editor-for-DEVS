@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Apartment parking
+
+The 25-file comparison includes one example of property_apartment_key (16aaabe0), distinct from property_apartment_bayside. Under property_storage (bad2e902), the property uses slot e99f1e83. Its ambient container 29a5f3a0 uses bbaa729f and contains garage_01 (b614395b) at 48c26615. All three are quantity-one, unequipped list 1 records. The extracted item template confirms the child IDs and slots.
+
+The editor adds this single parking space only by explicit choice. Keep the purchase counter, real estate history and story state untouched. The location name in the UI is descriptive. To identify the address, park a recognisable vehicle there, save and reload, then check its exact parent and whether the space remains accessible.
+
 ## Pay ’n’ Spray vehicle sales
 
 Award 9081d91e sets the first two availability flags on 9dea54fb. Fifteen snapshots had zero and four had 6. This is separate from ce0da2ba for the Pay ’n’ Spray Help topic and e698e437 for Vehicle management. The record carries no sale price, vehicle identity or wallet adjustment. Compare the Sell option on the same eligible vehicle before and after the service becomes available, without selling the vehicle.
@@ -54,7 +60,7 @@ Keep road and off-road overall, speed, handling, acceleration and brakes separat
 
 ## Finding a property
 
-All 27 editor locations have a matching property definition in the extracted catalogue. Use the locality to find a property even when its displayed garage name differs. For example, Stockyard identifies NE 15th Street and Starlet identifies Mitchel Auto Center. Salton occurs on several properties, so use the individual property ID when staging a change.
+All 28 editor locations have a matching property definition in the extracted catalogue. Use the locality to find a property even when its displayed garage name differs. For example, Stockyard identifies NE 15th Street and Starlet identifies Mitchel Auto Center. Salton occurs on several properties, so use the individual property ID when staging a change.
 
 A matching definition does not show that the location is active. Read the actual property and parking records. A garage edit at a former safehouse does not restore that chapter’s story state.
 

@@ -94,6 +94,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Choose **Apartment parking** to add one saved parking space. It is separate from Bayside Apartment. The edit leaves property purchases and story access alone. The address and in-game access remain unverified.
+
 In **Mod shop services**, use the Pay ’n’ Spray vehicle sales checkbox to edit the saved service flag. This leaves parked vehicles, registration, cash, award history and Help records intact. In-game availability may still depend on the vehicle and story.
 
 Open **Property reward availability** to compare six garage rewards with saved ownership. Select an individual reward or filter the list before staging a group. Salton changes its property and container together. Tick **Include non-vanilla Salton in bulk** to include it in a group. Choose the big house stash separately. Its partial state occurs in real saves, including the reference save. These switches leave cars, parking ownership, chapter progress and house condition untouched.

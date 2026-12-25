@@ -300,8 +300,8 @@
     "sha256": "0cde312214233f9fc918a1e4a7f323255587d4274d34e512be51fead24205c6e"
   },
   "engine/garagedata.py": {
-    "bytes": 172448,
-    "sha256": "ae9923d091916e3a46451ad94b678ac7a1955a1fc48c8018ee98842fd1737ede"
+    "bytes": 172626,
+    "sha256": "107cae1e1bf26fe95c416f4cea854976244956f0944af9b93fd71f9eea7263a0"
   },
   "engine/garagelooks.py": {
     "bytes": 6815,
@@ -3797,7 +3797,7 @@
   },
   "sections/format/packaged-engine.tsv": {
     "bytes": 13821,
-    "sha256": "64eedc735ae953716bb185f262d5a166ea3ef5830f6cefe5cc985e44550f198a"
+    "sha256": "dd8ce33f635fd7db186a0e1e28c4c330dcc9ae1709f00555c821df0471b6599a"
   },
   "sections/format/progress_compare.py.txt": {
     "bytes": 83021,
@@ -3840,8 +3840,8 @@
     "sha256": "bcf184963e3188873fb1712eafbad76a08f978fee43e66bf50b7287b3b1e8ab5"
   },
   "sections/garage/README.md": {
-    "bytes": 25620,
-    "sha256": "e637be4dd66ca7cfd8c3e9205408021e4005750beba9b5d5e1b006590904fd23"
+    "bytes": 26377,
+    "sha256": "8a2b8bf8b44f4111825a85e3babd333c672c139d4c5cc52185d6d08aa73fdca2"
   },
   "sections/garage/garage-livery-references.json": {
     "bytes": 561195,
