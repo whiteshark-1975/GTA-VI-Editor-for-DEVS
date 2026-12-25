@@ -2,6 +2,14 @@
 
 ## Latest verified changes
 
+Local verification through editor revision f3bc9e3 covered 644 Python regression tests in 2,211.575 seconds. All passed. Four additional tests added after discovery passed separately for standard-kit fittings, garage discovery, hairstyles and phone items. The final gallery contains 82 section anchors and 89 distinct screenshots. Browser checks decoded each image, checked every navigation target and opened the release notes at widths of 390 and 1,400 pixels.
+
+The 25-file audit includes related checkpoints and modified saves. It cannot establish normal caps from extreme examples. In particular, keep the ordinary cash and bank guidance at 20,000 and 2,000,000. Extra wallet rows require explicit selection. The reference save changes since 76d9c42 are documentation only.
+
+Of 181 newly variable unlock targets, 178 have only states 14 and 15. Both retain mask 14. Do not treat the low bit alone as evidence of new shop access. The remaining three are a subscription marker, the Lowline cheat and an existing range-linked rifle kit. Six vehicle targets with additional states already use shop availability rules. Ten first-seen rows have no before-and-after transition. Capture a purchase and the preceding unlock separately before assigning the low bit.
+
+The retained English export contains 579,495 rows. The metadata inventory covers source families, including empty loot_itemgroups and loot_passthrough. The 795 archive and media entries are inventory references. Where the required data is absent or not decoded, the experiments below identify what would support further edits.
+
 Against 5d29192 the main editor batch handler now calls 54 distinct apply functions, up from 17. There are 38 additions and one relocated fog call. Several controls reuse a single writer. These figures measure implementation changes, not separate gameplay features.
 
 | Area | Evidence and result |
