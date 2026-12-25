@@ -394,6 +394,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+Choose Jason or Lucia to change the active ringtone, theme or individual app flags. The flag numbers identify saved bits. Their app names are still unknown. Review the proposed changes before applying a preset. Changing a phone setting leaves owned items and Nate’s phone alone.
+
 Open **Bank payees and payment flags** to add missing recipients or edit individual offers. **Enabled** and **Paid** are independent. Enabling an offer also selects its missing recipients unless you clear the linked-payees option. Review the selected names before applying. A payment flag changes neither your balance nor your bank ledger.
 
 Use **Phone cases** to add missing designs to each character’s inventory. Prices are for reference and no money is spent. The default cases were observed in saves. The other designs follow the catalogue and still need in-game verification. Adding one does not select it as the active design.

@@ -1,5 +1,19 @@
 # Contacts and social events
 
+## Active phone settings
+
+Read ScriptCellphoneSim 96f1a1c3, member 45a134ec, array 30aa3b16 by SimId dba48883. Jason is 87435872, Lucia 1786051b and Nate 26a2b782. Keep Nate unchanged. The phone-settings table aggregates 75 SIM rows across 25 byte-distinct files including modified saves and related story checkpoints.
+
+| Member | Jason | Lucia |
+| --- | --- | --- |
+| DynamicUnlockedApps 13964c2c | 0, 512, 3631, 7791, 8111 | 0, 3631, 7727, 7791 |
+| RingtoneId dc742dba | 02 in 18, 10 in six, zero in one | 02 in 24, zero in one |
+| ThemeId 056fb7e4 | 1 in 23, 25 in two | 1 in 23, 25 in two |
+
+The two named active IDs are cellphone_ringtone_02 (1aac98d3) and cellphone_ringtone_10 (21752790). A zero ID has no established meaning. Preserve unknown values. In the 999% reference Jason owns ringtone item 02 while his active setting is 10. Lucia owns item 03 and uses 02. Avoid changing inventory when updating a SIM. Theme 25 and app mask 7791 appear outside the core 19 files. Their presence does not establish normal progression.
+
+Between C01-011 and C01-012 (Lab Fees) Jason’s app mask changes from 0 to 512 and stays there through C01-014. To identify bit 9, compare the phone grid and app availability immediately before and after the triggering call and deposit separately. No app name is established. Bit 4 never appeared and only Jason had bits 7 and 8. Keep unobserved bits intact. Check a theme by switching it in Settings and saving without changing a case or wallpaper.
+
 ## Phone case inventory
 
 The phone-cases table links 44 items to slot 851847c4 using /0622eda3/c53812ff. All carry b5044a89. Tag 207ec4af and the female case names match Lucia’s default 075e9cd4. Tag ba83522e and the male names match Jason’s default 840502d0. Each set has one default, seven plain colours, five patterns, five branded designs and four camouflage designs. The numbers distinguish catalogue variants. Prices of 30 to 120 describe base offers only.

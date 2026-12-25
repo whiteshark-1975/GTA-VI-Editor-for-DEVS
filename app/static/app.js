@@ -581,6 +581,7 @@ async function readFields(request){
   state.huntingSales = payload.huntingSales || null;
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
+  state.phoneSettings = payload.phoneSettings || null;
   state.bankPayees = payload.bankPayees || null;
   state.socialFeed = payload.socialFeed || null;
   state.phoneCases = payload.phoneCases || null;
@@ -3307,7 +3308,7 @@ function renderFields() {
       list.append(section);
       if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
     }
-    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneCases(list,state.phoneCases,query)+renderBankPayees(list,state.bankPayees,query);
+    const phoneMatches=renderPhoneSettings(list,state.phoneSettings,query)+renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneCases(list,state.phoneCases,query)+renderBankPayees(list,state.bankPayees,query);
     if(state.fields.length)renderContacts(list,state.fields);
     else if(!totals.length&&!phoneMatches){
       const reset=document.createElement("button");
@@ -4714,6 +4715,63 @@ function sharedSpeciesLink(parent,field,fromContact){
     state.reviewTarget={session:state.session,request:fieldRequest,path:field.path,mode:field.mode};
   };
   parent.append(link);
+}
+
+function renderPhoneSettings(list,data,query=""){
+  if(!data)return 0;
+  if(query&&!"phone settings sim ringtone theme app bits jason lucia".includes(query))return 0;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(list,"details","","phone-panel phone-settings");add(panel,"summary","Phone settings · Jason and Lucia");
+  if(data.problem){add(panel,"p",data.problem,"muted");return 0;}
+  panel.open=!!query||data.owners.some(row=>Object.values(row.controls).some(c=>state.pending.has(pendingKey(c))||state.reviewTarget?.path===c.path));
+  add(panel,"p","Edit the saved ringtone, theme ID and observed app bits per character. App identities and theme effects are unverified. These settings are independent of inventory and story progress.","muted");
+  const cards=add(panel,"div","","phone-settings-grid");
+  const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+  const blocked=item=>[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+  function stage(item,value,input,error=""){
+    if(blocked(item))return;
+    if(input)input.setCustomValidity(error);
+    const key=pendingKey(item);
+    if(!error&&value===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,value,input,error:error||undefined,expected:item.expected,origin:{area:"contacts"}});
+    refreshApplyButton();
+  }
+  for(const row of data.owners){
+    const who=row.owner[0].toUpperCase()+row.owner.slice(1),fields=row.controls,card=add(cards,"section","","phone-settings-card");
+    add(card,"h4",who);
+    const ringtone=fields.ringtone,ring=add(card,"label","Ringtone ");const ringInput=inputFor(ringtone);ringInput.setAttribute("aria-label",who+" ringtone");ringInput.disabled=blocked(ringtone);ring.append(ringInput);
+    ringInput.onchange=()=>stage(ringtone,Number(ringInput.value),ringInput);
+    const theme=fields.theme,themeLabel=add(card,"label","Theme ID ");const themeInput=inputFor(theme);themeInput.setAttribute("aria-label",who+" theme ID");themeInput.disabled=blocked(theme);themeLabel.append(themeInput);
+    add(card,"small","Observed IDs 1 and 25 (additional saves); appearance effects unverified.","muted");
+    themeInput.oninput=()=>{
+      const raw=themeInput.value.trim(),n=Number(raw),valid=/^-?\d+$/.test(raw)&&Number.isSafeInteger(n)&&n>=theme.minimum&&n<=theme.maximum;
+      stage(theme,valid?n:raw,themeInput,valid?"":"Enter a signed 32-bit integer.");
+    };
+    const app=fields.apps;add(card,"h4","Observed app bits");
+    const maskStatus=add(card,"p","","muted");maskStatus.setAttribute("aria-live","polite");
+    const presets=add(card,"div","","listing-tools");const preset=add(add(presets,"label","Observed mask "),"select");preset.setAttribute("aria-label",who+" observed app mask");
+    preset.append(new Option("Choose a saved mask",""));
+    for(const choice of row.presets)preset.append(new Option(choice.value+" · "+choice.source,String(choice.value)));
+    const copy=add(presets,"button","Use observed bits","secondary");copy.type="button";
+    const bits=add(card,"div","","phone-app-bits"),checks=[];
+    const mask=row.bits.reduce((n,bit)=>n+(1<<bit),0);
+    for(const bit of row.bits){
+      const label=add(bits,"label"),tick=add(label,"input");tick.type="checkbox";tick.setAttribute("aria-label",who+" app bit "+bit);add(label,"span","Bit "+bit);
+      tick.onchange=()=>{const value=Number(current(app)),next=tick.checked?value|(1<<bit):value&~(1<<bit);stage(app,next);refresh();};
+      checks.push({tick,bit});
+    }
+    function refresh(){
+      const value=Number(current(app)),disabled=blocked(app);
+      for(const {tick,bit} of checks){tick.checked=!!(value&(1<<bit));tick.disabled=disabled;}
+      const full=(BigInt(row.savedMask)&~BigInt(mask))|BigInt(value);
+      maskStatus.textContent=`Saved mask ${row.savedMask} · Draft mask ${full} · Unobserved bits preserved`;
+      preset.disabled=disabled;copy.disabled=disabled||!preset.value||Number(preset.value)===value;
+    }
+    preset.onchange=refresh;copy.onclick=()=>{if(preset.value&&!blocked(app)){stage(app,Number(preset.value));refresh();}};
+    if(row.owner==="jason")add(card,"small","Bit 9 first appears in the Lab Fees checkpoint. The app name is unknown.","muted");
+    refresh();
+  }
+  return data.owners.length;
 }
 
 function renderPhoneRecords(list, data, query=""){
@@ -12257,6 +12315,7 @@ function pendingDetails(c) {
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="property_reward")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]+" · Reward availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
+  if(item.mode==="phone_settings")return {title:item.recordName,change:item.setting==="ringtone"?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
@@ -12737,7 +12796,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="story_unlock"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="story_unlock"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");
