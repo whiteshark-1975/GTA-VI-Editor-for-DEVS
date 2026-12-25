@@ -1,5 +1,11 @@
 # Equipment, items and slots
 
+## Key Cloner access and possession
+
+Award `fd519322` sets the shared unlock mask `0x02` for `80718941` and supplies the physical item with the same ID. Award `d066f6c4` supplies the item alone. An existing item does not justify adding a duplicate. Select the recipient explicitly when supplying the tool. A shared unlock has no individual recipient.
+
+Across 19 distinct snapshots, 15 had the flag clear and neither character carrying the item. Four had it set and one tool each. These include related checkpoints and edited saves. The Help topic, discovery and usage counter are separate. To test the in-game effect, compare a tool-only copy against a tool plus access copy at the same vehicle, with the same character and story progress.
+
 ## Individual reward flags
 
 These actions request only the bits specified by the source rule. A zero value becomes 14 for the three availability bits. Reference copies frequently show 15, which includes a separate low bit. Keep that bit as found.

@@ -3115,3 +3115,8 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .wd-pack-row {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px;padding:8px;border:1px solid #283b4e;border-radius:6px;overflow-wrap:anywhere}
 .wd-pack-row summary {cursor:pointer;font-size:12px;line-height:1.45}
 .wd-pack-row ul {margin:8px 0;padding-left:1.25rem;font-size:12px}
+
+.equipment-extra-inventory .key-cloner-access{margin:8px 0 12px;display:grid;gap:7px}
+.key-cloner-access p{margin:0;color:#b1c6dc}
+.key-cloner-option{display:flex;align-items:center;gap:8px}
+.key-cloner-option input{width:18px;height:18px;accent-color:#58dcca}

@@ -270,6 +270,8 @@ Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amph
 
 ## Equipment
 
+In **Extra tools**, use **Unlock shared access** to change the Key Cloner flag alone. **Give Lucia**, **Give Jason** and **Give both** stage shared access and only the missing tools for those characters. Use the individual tool controls for a physical copy alone. Turning access off leaves the tools in place. Review pending changes before applying.
+
 Choose a character to add missing physical tools or fishing lures. New items are unequipped. A tool you already have stays as it is. Catch totals and discovery remain independent. The optional Candy Cane Lure follows the catalogue template and still needs in-game confirmation. Bulk actions leave it out.
 
 Use the pocket controls for Gold Doubloon and Meteorite to set a positive quantity for Jason, Lucia or both. An empty pocket displays zero. Adding a first piece creates an inventory entry. The game’s maximum is unknown. A pocket edit leaves discovery, sale and award history unchanged. Use Collections for actual pickup locations.

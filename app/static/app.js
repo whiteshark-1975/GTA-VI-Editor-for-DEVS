@@ -2992,6 +2992,7 @@ function renderFields() {
     [r.label,...r.values.map(v=>v.label),"Other equipment usage"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
   const extraInventory=equipment&&menu?.find(row=>row.extraInventory)?.extraInventory;
   const extraToolGrants=equipment&&menu?.find(row=>row.extraToolGrants)?.extraToolGrants;
+  const keyClonerAccess=equipment&&menu?.find(row=>Object.hasOwn(row,"keyClonerAccess"))?.keyClonerAccess;
   const physicalToolInventory=equipment&&menu?.find(row=>row.physicalToolInventory)?.physicalToolInventory;
   const pocketSupplies=equipment&&menu?.find(row=>row.pocketSupplies)?.pocketSupplies;
   const inventoryQuery=(state.query||"").trim().toLowerCase();
@@ -3328,7 +3329,7 @@ function renderFields() {
   if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
   if(pocketMatches.length)renderPocketSupplies(records,pocketSupplies,pocketMatches,!!inventoryQuery);
   if(collectiblePocketMatches.length)renderCollectiblePockets(records,collectiblePocketMatches);
-  if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery,extraToolGrants,physicalToolInventory);
+  if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery,extraToolGrants,physicalToolInventory,keyClonerAccess);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
   if (showBonus) {
@@ -8685,7 +8686,7 @@ function renderPocketSupplies(parent,supplies,fields,searching){
   };
 }
 
-function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical={}){
+function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical={},keyClonerAccess){
   const add=(host,tag,label="")=>{
     const node=document.createElement(tag);
     node.textContent=label;
@@ -8694,9 +8695,45 @@ function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical=
   };
   const panel=add(parent,"details");
   panel.className="equipment-extra-inventory";
-  panel.open=open||Object.values(grants).some(rows=>Object.values(rows).some(item=>state.pending.has(pendingKey(item))));
+  panel.open=open||Boolean(keyClonerAccess&&state.pending.has(pendingKey(keyClonerAccess)))||Object.values(grants).some(rows=>Object.values(rows).some(item=>state.pending.has(pendingKey(item))));
   add(panel,"summary","Extra tools and carried bags");
   add(panel,"p","Missing verified tools can be added to each character’s saved inventory. New tools are unequipped. Fishing counters, equipment objectives and story unlocks are independent.");
+  const access=add(panel,"section");access.className="key-cloner-access";
+  add(access,"h4","Key Cloner access");
+  add(access,"p","Shared availability and the two physical tools are independent. Changing access leaves story, Help topics and equipment records as saved.");
+  if(keyClonerAccess){
+    const item=keyClonerAccess,key=pendingKey(item);
+    const line=add(access,"label");line.className="key-cloner-option";
+    const tick=inputFor(item);tick.setAttribute("aria-label","Shared Key Cloner access");line.append(tick);add(line,"span","Unlock shared access");bindPendingInput(tick,item);
+    const status=add(access,"small");status.className="muted";
+    const controls=add(access,"div");controls.className="extra-tool-actions";
+    const buttons=[];
+    function missing(owners){return owners.map(who=>grants[who]?.["Key Cloner"]).filter(item=>item&&!state.pending.has(pendingKey(item)));}
+    function refresh(){
+      const unlocked=state.pending.get(key)?.value??item.value;
+      status.textContent=(unlocked?"Access unlocked":"Access locked")+(state.pending.has(key)?" · Pending":"");
+      for(const {owners,button,title} of buttons){
+        const n=missing(owners).length;
+        button.textContent=`${title} · ${n} missing${unlocked?"":" + access"}`;
+        const unknown=owners.some(who=>physical[who]?.["Key Cloner"]==null&&!grants[who]?.["Key Cloner"]);
+        if(unknown)button.textContent=title+" · Inventory unverified";
+        button.disabled=unknown||unlocked&&!n||state.applying||state.historyBusy;
+      }
+    }
+    for(const [owners,title] of [[["lucia"],"Give Lucia"],[["jason"],"Give Jason"],[["lucia","jason"],"Give both"]]){
+      const button=add(controls,"button");button.type="button";button.className="secondary";
+      button.onclick=()=>{
+        if(state.applying||state.historyBusy)return;
+        for(const grant of missing(owners))state.pending.set(pendingKey(grant),{item:grant,expected:grant.expected,value:true,origin:{area:"equipment"}});
+        if(item.value)state.pending.delete(key);
+        else state.pending.set(key,{item,expected:item.expected,value:true,origin:{area:"equipment"}});
+        renderFields();refreshApplyButton();
+        const fresh=document.querySelector(".equipment-extra-inventory");if(fresh)fresh.open=true;
+      };
+      buttons.push({owners,button,title});
+    }
+    panel.addEventListener("change",refresh);refresh();
+  }else add(access,"p","Shared access record unavailable. Physical tools remain independently editable.");
   const grid=add(panel,"div");
   for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
     const card=add(grid,"section");
@@ -12010,6 +12047,7 @@ function pendingDetails(c) {
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
+  if(item.mode==="key_cloner_access")return {title:item.recordName,change:value?"Locked → Shared access unlocked":"Unlocked → Shared access locked"};
   if(item.mode==="equipment_tool_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped tool"+(item.catalogueOnly?" · Catalogue-based, in-game unverified":"")};
   if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};
   if(item.mode==="ambient_interaction")return {title:item.recordName+" · "+item.label,change:value?"Not recorded → Recorded":"Recorded → Not recorded"};
@@ -12481,7 +12519,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="key_cloner_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

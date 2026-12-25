@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Set shared Key Cloner access independently or give the tool and access to Jason, Lucia or both. Existing tools stay in place and usage counts remain unchanged.
+
 - Restore standard components on 46 gun models. Paired finishes bring 11 additional shop builds within reach on the reference save, up from one.
 
 - Choose 103 additional wardrobe combinations, including 101 complete looks and two clothing-only motocross sets. Stage missing garments once, or load a compatible owned look into a free outfit slot for review.

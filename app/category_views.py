@@ -1857,6 +1857,7 @@ def equipment_usage_rows(editor):
     import equipment_inventory
     import pocket_supplies
     import tackle_fields
+    import key_cloner_access
 
     rows = []
     if sum(entry[0] == featurelib.STATS for entry in editor._save.ents) == 1:
@@ -1874,6 +1875,7 @@ def equipment_usage_rows(editor):
         rows.append(dict(label="Saved inventory outside the checklist", sectionName="Equipment", values=[]))
     rows[0]["extraInventory"] = equipment_inventory.extra_inventory(editor._save)
     rows[0]["extraToolGrants"] = tackle_fields.snapshot(editor._save)
+    rows[0]["keyClonerAccess"] = key_cloner_access.snapshot(editor._save)
     rows[0]["physicalToolInventory"] = tackle_fields.physical_counts(editor._save)
     rows[0]["pocketSupplies"] = pocket_supplies.snapshot(editor._save)
     return rows

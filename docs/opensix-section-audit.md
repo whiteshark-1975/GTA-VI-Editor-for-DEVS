@@ -1,5 +1,11 @@
 # OpenSix editor coverage
 
+## Single-bit reward rules
+
+Across 19 distinct saves, 146 targets with an On-only first flag varied and included state 2. They comprise 62 cheats, 20 payment flags, 20 racing entries, 14 drone fees, 12 bonus content markers, eight treasure and detector records, four arcade games, the Key Cloner and five other flow markers. The five are Wyman’s cars, hunting, both street art series and the hotel gym. The gym also has a separate Off rule. Two chapter starts have multi-bit instructions and fall outside this count.
+
+Keep bonus post flags separate from granted items. To establish a safe story change, compare before and after the triggering post or call, then verify the next objective appears on reload. A previous 1010 mural report suggests that enabling the flag too early can prevent the initial task. The Chapter 4 gym needs a before, active and expired sequence. No chapter skip follows from a single flag.
+
 ## Composite item templates
 
 The item contents section has 26,696 records. Of these, 26,429 have just one direct reference to themselves. The remaining 267 contain 1,811 components across 107 costumes, five garment sets, 73 bundles, 54 weapon definitions and 28 properties. The separate default-slot array has 29,082 entries. Exactly 969 specify an item. The dataset indexes both branches and preserves all 2,780 populated rows under 493 template IDs.
