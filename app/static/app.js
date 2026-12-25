@@ -15243,8 +15243,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     const actions=add(panel,"div","listing-tools");
     const mark=add(actions,"button","secondary","List matching"),clear=add(actions,"button","secondary","Clear matching listings");mark.type=clear.type="button";
     const count=add(actions,"span","muted");count.setAttribute("aria-live","polite");
+    add(panel,"p","muted","Catalogue prices include a possible 20% reduction linked to the Chapter 3 bank add-on. Actual eligibility and purchase prices still need in-game confirmation.");
+    const priceTotal=add(panel,"p","good listing-price-total");priceTotal.setAttribute("aria-live","polite");
+    const dollars=value=>"$"+value.toLocaleString("en-US");
     const table=add(add(panel,"div","phone-table-wrap"),"table","phone-table");
-    const head=add(add(table,"thead"),"tr");for(const label of ["Garage listing","Saved availability","Parking ownership","Listed"])add(head,"th","",label).scope="col";
+    const head=add(add(table,"thead"),"tr");for(const label of ["Garage listing","Saved availability","Parking ownership","Base price","With reduction","Listed"])add(head,"th","",label).scope="col";
     const rows=add(table,"tbody");
     const conflict=item=>[...state.pending.values()].some(p=>{
       if(p.item.mode!=="garage"||!p.value)return false;
@@ -15258,6 +15261,13 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     function update(){
       const available=scoped();mark.disabled=!available.some(r=>!current(r.control));clear.disabled=!available.some(r=>current(r.control));
       count.textContent=`${available.length} editable in bulk · ${match().filter(r=>r.control&&state.pending.has(pendingKey(r.control))).length} pending in matching rows`;
+      const unowned=match().filter(r=>r.owned===false);
+      const priced=unowned.filter(r=>r.cataloguePrice);
+      const base=priced.reduce((sum,r)=>sum+r.cataloguePrice.base,0);
+      const reduced=priced.reduce((sum,r)=>sum+r.cataloguePrice.conditional,0);
+      priceTotal.textContent=priced.length
+        ? `${priced.length} of ${unowned.length} matching unowned garages priced · ${dollars(base)} base · ${dollars(reduced)} conditional estimate`
+        : `No known prices for ${unowned.length} matching unowned garages`;
     }
     function draw(){
       rows.replaceChildren();
@@ -15266,6 +15276,8 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         if(row.nonVanilla)add(label,"small","listing-nonvanilla","Non-vanilla");else if(row.story)add(label,"small","muted document-note","Story-associated location");
         add(tr,"td",row.state==="Listed"?"good":"muted",row.state);
         add(tr,"td",row.owned?"good":"muted",row.owned==null?"Unknown":row.owned?"Owned":"Not owned");
+        add(tr,"td",row.cataloguePrice?"":"muted",row.cataloguePrice?dollars(row.cataloguePrice.base):"—");
+        add(tr,"td",row.cataloguePrice?"good":"muted",row.cataloguePrice?dollars(row.cataloguePrice.conditional):"—");
         const cell=add(tr,"td");
         if(row.control){
           const item=row.control,wrap=add(cell,"label"),input=inputFor(item);

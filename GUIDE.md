@@ -96,6 +96,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Garage catalogue listings show base and conditional prices for eight matched properties. Filter to see totals for unowned matches. Five unpriced listings stay out of the arithmetic. The Chapter 3 bank add-on is referenced by the price rule. Actual eligibility needs an in-game check. No balance is deducted.
+
 Check **Standout discovery** to compare linked vehicle records with the compendium. Filter the list, then mark one or all matching missing designs discovered. A linked vehicle can be away from its parking spot. This action leaves driving history, garage inventory, kits and world pickups unchanged.
 
 Choose **Apartment parking** to add one saved parking space. It is separate from Bayside Apartment. The edit leaves property purchases and story access alone. The address and in-game access remain unverified.

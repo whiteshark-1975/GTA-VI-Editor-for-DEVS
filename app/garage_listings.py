@@ -14,6 +14,13 @@ LABELS={
     'ba1ca319':'Balsero garage','d11302f8':'7th Ave Garage','4b6dc92f':"Store n’ Bolt",'3ce76600':'Mitchel Auto Center',
 }
 NON_VANILLA={'1d285cdb','3bb3ec12'}
+# Catalogue modifier 2591437d links these eight garage items to a factor of
+# 0.8, conditional on the chapter 3 bank add-on (condition 4bb51682).
+BASE_PRICES={
+    '1d2920c4':42500, '25797657':50000, '3ce76600':5000,
+    '4035403b':30000, '4b6dc92f':21000, '7223969a':27000,
+    '846ae545':9500, 'd11302f8':15000,
+}
 READ_ERRORS=garage_shop_services.READ_ERRORS
 
 
@@ -29,6 +36,9 @@ def snapshot(save,properties=None):
         meta=garage.PROPERTIES[int(key,16)];section=fl.hexid(meta['section'])
         owned=by_id.get(key,{}).get('owned');value=states.get(key) if paths.get(key,('',))[0]==section else None
         row=dict(label=label,owned=owned,nonVanilla=key in NON_VANILLA,story=meta['storyGiven'],state='Listed' if value==15 else 'Unlisted' if value==0 else 'Unknown')
+        if key in BASE_PRICES:
+            base=BASE_PRICES[key]
+            row['cataloguePrice']=dict(base=base,conditional=base*4//5)
         if value in (0,15) and type(owned) is bool:
             row['control']=dict(mode=MODE,section=section,path=PREFIX+key,type='boolean',value=value==15,
                                 expected=[value,owned],label='Catalogue listed',recordName=label,nonVanilla=row['nonVanilla'])
