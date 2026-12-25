@@ -95,6 +95,50 @@ def readable(name, fallback):
     return fallback if not name or re.search(r"\b(?:0x)?[0-9a-f]{8}\b", name, re.I) else name
 
 
+def standout_links():
+    """Exact preset/model joins to verified compendium keys."""
+    models,_,names=category_views.base_catalog()
+    offers=garage.standout.offered()
+    links=defaultdict(set)
+    for preset in category_views.catalog('ref-unique-vehicles')['items']:
+        ident=int(preset['hash'],16)
+        name=names.get(ident) or category_views.STANDOUTS.get(preset['hash'],{}).get('name')
+        if not name or ident in models or not category_views.verified_standout_key(preset,name):continue
+        internal=(preset['internal'] or ('vehiclepreset_emerus_cmp_cartheftring_preset1' if ident==0x6ee4bce0 else '')).removeprefix('vehiclepreset_')
+        key=garage.J(internal)
+        for (model,saved),offer in offers:
+            if key==saved==offer['saved_preset'] and internal.startswith(garage.MODELS[model]['name']+'_') and garage.J('vehiclepreset_'+internal)==ident:
+                links[(model,saved)].add((ident,name))
+    return {key:next(iter(values)) for key,values in links.items() if len(values)==1}
+
+
+def standout_discoveries(save,identities):
+    links=standout_links();matches=defaultdict(list)
+    for car in identities.values():
+        signature=(car['model'],car['preset'])
+        if car['linked'] and car['unique'] and signature in links:
+            matches[links[signature]].append(car)
+    try:
+        records=category_views.vehicle_memory_lists(save)[category_views.compendium.T_VEHICLES]
+        listed=category_views.vehicles._listed(save.text(category_views.vehicles.SEC))
+        states=defaultdict(list)
+        for key,flag in records:states[key].append(flag)
+    except (garage.fl.FeatureError,garage.money.SaveError,ValueError,TypeError,KeyError,IndexError):
+        states=listed=None
+    rows=[]
+    for (ident,name),cars in sorted(matches.items(),key=lambda item:item[0][1].casefold()):
+        flags=states.get(ident,[]) if states is not None else None
+        row=dict(label=name,count=len(cars),parked=sum(c['parked'] for c in cars),state='Unknown')
+        if flags is not None:
+            if flags in ([1],[3]):row['state']='Discovered'
+            elif not flags and ident not in listed:
+                row['state']='Missing'
+                row['control']=dict(section='dbf71c51',mode='standout_discovery',type='boolean',value=False,expected=False,
+                    path=f'/discover-standout/{ident:08x}',label='Discovered',recordName=name)
+        rows.append(row)
+    return rows
+
+
 def snapshot(data):
     info = garage.read(data)
     result = dict(label="Garage", sectionName="Garage", values=[], expected=hashlib.sha256(data).hexdigest(),
@@ -113,6 +157,7 @@ def snapshot(data):
     wyman = restorations()
     variants.update(wyman)
     identities, _ = garage_records.inspect(data)
+    result["standoutDiscoveries"] = standout_discoveries(save,identities)
     dubsta_spots = garage_dubsta.available(save, view, identities)
     clashes = {m["guid"]: m["renumber"] for group in info["numberClashes"]["groups"]
                for m in group["members"] if m["guid"]}
@@ -576,3 +621,4 @@ def update(editor, section, path, value, expected, error):
                 raise error("write_failed","The selected part did not survive the save rebuild.")
     editor._commit(built, section, path, "Garage", before, value)
     return {"changed": True, "value": value, "history": editor._history[-1]}
+

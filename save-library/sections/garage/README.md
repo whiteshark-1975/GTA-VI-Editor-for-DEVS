@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Link a vehicle record to Standouts
+
+The Standout garage links table matches 233 verified discovery IDs to a model and saved preset. Confirm the full vehiclepreset_ name against the compendium key, remove the prefix to match the saved preset, then require an exact model match and a recipe that retains that same preset. The one blank Emerus reference uses the hash-verified vehiclepreset_emerus_cmp_cartheftring_preset1. Keep names and photos out of the matching logic.
+
+Across 25 files, 102 rows match 26 distinct designs. The Gold Rush Tempesta in the Chapter 4 Company Cars checkpoint has a linked vehicle record with the parked flag off and no corresponding discovery entry. This is a legitimate difference. An explicit discovery action may add only the compendium entry. Leave vehicle configuration, parking, driving history, acquisition flags, kit progress and world pickups alone.
+
 ## Apartment parking
 
 The 25-file comparison includes one example of property_apartment_key (16aaabe0), distinct from property_apartment_bayside. Under property_storage (bad2e902), the property uses slot e99f1e83. Its ambient container 29a5f3a0 uses bbaa729f and contains garage_01 (b614395b) at 48c26615. All three are quantity-one, unequipped list 1 records. The extracted item template confirms the child IDs and slots.

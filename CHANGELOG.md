@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Compare Garage records with 233 verified Standout preset links. Mark missing discoveries individually or by filter without moving vehicles.
+
 - Expand standard-kit fitting choices for the Klose K17, Vom Feuer VF-G1 and AdB FRA. Only the K17 suppressor adds a new shop choice.
 
 - Distinguish phone cases seen in one save from defaults and catalogue-only designs.

@@ -15127,6 +15127,33 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   const free = spaces.filter(s=>s.free).length;
   const usable=spaces.filter(s=>s.add).length;
   add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor parking records occupied or reserved · ${usable} available to add${free>usable?" · "+(free-usable)+" empty but unsupported":""}. Outdoor parking is listed separately.`);
+  const standoutRows=(page.standoutDiscoveries||[]).filter(row=>matches(row.label,"Saved Standout discoveries"));
+  if(standoutRows.length){
+    const panel=add(body,"details","garage-catalogue-listings garage-standout-discoveries");
+    panel.open=!!query||standoutRows.some(row=>row.control&&(state.pending.has(pendingKey(row.control))||state.reviewTarget?.path===row.control.path));
+    add(panel,"summary","",`Saved Standout discoveries · ${standoutRows.filter(row=>row.state==="Discovered").length} / ${standoutRows.length} discovered`);
+    add(panel,"p","muted","Exact linked vehicle and preset records, including vehicles outside parking. Discovery adds a compendium flag only. Vehicle ownership, parking, driving history and Standout counters remain independent.");
+    const tools=add(panel,"div","listing-tools");const filter=add(add(tools,"label","","Discovery "),"select");filter.setAttribute("aria-label","Saved Standout discovery filter");
+    for(const text of ["All","Missing","Discovered","Unknown"])filter.append(new Option(text,text));filter.value=state.garageStandoutFilter||"All";
+    const bulk=add(tools,"button","secondary","Discover missing matching Standouts");bulk.type="button";
+    const status=add(panel,"small","muted");status.setAttribute("aria-live","polite");
+    const table=add(add(panel,"div","phone-table-wrap"),"table","phone-table"),head=add(add(table,"thead"),"tr");
+    for(const title of ["Standout","Saved vehicles","Discovery","Mark discovered"])add(head,"th","",title).scope="col";
+    const tbody=add(table,"tbody"),entries=[];
+    for(const row of standoutRows){
+      const tr=add(tbody,"tr"),label=add(tr,"th","",row.label);label.scope="row";
+      add(tr,"td","",row.count+" linked · "+row.parked+" parked");add(tr,"td",row.state==="Discovered"?"good":"muted",row.state);
+      const cell=add(tr,"td");let input;
+      if(row.control){input=inputFor(row.control);input.setAttribute("aria-label","Discover "+row.label);cell.append(input);bindPendingInput(input,row.control);input.addEventListener("change",update);}
+      else add(cell,"small","muted",row.state==="Unknown"?"Record unavailable":"Saved");
+      entries.push({row,tr,input});
+    }
+    const visible=row=>filter.value==="All"||filter.value===row.state;
+    const missing=()=>entries.filter(e=>visible(e.row)&&e.input&&!state.pending.has(pendingKey(e.row.control)));
+    function update(){for(const e of entries)e.tr.hidden=!visible(e.row);bulk.textContent=`Discover missing matching Standouts · ${missing().length}`;bulk.disabled=!missing().length;
+      status.textContent=entries.filter(e=>e.input&&state.pending.has(pendingKey(e.row.control))).length+" pending discoveries";}
+    filter.onchange=()=>{state.garageStandoutFilter=filter.value;update();};bulk.onclick=()=>{for(const e of missing()){e.input.checked=true;e.input.dispatchEvent(new Event("change",{bubbles:true}));}update();};update();
+  }
   if(page.catalogueListings&&(!query||"garage catalogue availability listings".includes(query)||page.catalogueListings.rows.some(r=>r.label.toLowerCase().includes(query)))){
     const data=page.catalogueListings;
     const panel=add(body,"details","garage-catalogue-listings");

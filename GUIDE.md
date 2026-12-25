@@ -96,6 +96,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Check **Standout discovery** to compare linked vehicle records with the compendium. Filter the list, then mark one or all matching missing designs discovered. A linked vehicle can be away from its parking spot. This action leaves driving history, garage inventory, kits and world pickups unchanged.
+
 Choose **Apartment parking** to add one saved parking space. It is separate from Bayside Apartment. The edit leaves property purchases and story access alone. The address and in-game access remain unverified.
 
 In **Mod shop services**, use the Pay ’n’ Spray vehicle sales checkbox to edit the saved service flag. This leaves parked vehicles, registration, cash, award history and Help records intact. In-game availability may still depend on the vehicle and story.
