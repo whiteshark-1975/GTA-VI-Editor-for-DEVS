@@ -1,5 +1,20 @@
 # OpenSix editor coverage
 
+## Latest verified changes
+
+Against 5d29192 the main editor batch handler now calls 54 distinct apply functions, up from 17. There are 38 additions and one relocated fog call. Several controls reuse a single writer. These figures measure implementation changes, not separate gameplay features.
+
+| Area | Evidence and result |
+| --- | --- |
+| Equipment | 67 shared supplies, with 28 ordinary missing-only defaults. Eleven item IDs overlap personal pockets. Confirm a kitchen withdrawal separately from a pocket purchase. |
+| Weapons | Seven extra melee grants with separate unowned status. Six additional fitting fields worked on an existing inventory. The K17 MCD suppressor gained a shop action on both characters in the reference save. Check the equipped weapon after a switch and reload. |
+| Collections | Single voucher recovery for Lucia keeps the award ledger unchanged. Redemption remains untested. |
+| Garage | 233 exact model and preset links. Across 25 files, 102 rows matched before the unique identity check. The panel found 95 discovered designs and one missing across those files. In Company Cars only the missing Tempesta discovery record was added. |
+| Wardrobe | All 39 additional cosmetics are in the tattoo catalogue. All 48 garment IDs have engine entries. Six extra hairstyles bring Lucia to 143 style options. Jason retains 135. A single beard item corresponded to different worn kits. Verify by changing the beard alone. |
+| Contacts | 21 extra cases seen together in one file. Recovery of nine original phone items uses owner-specific parent records. Active SIM values remain independent. Check the wallpaper picker before and after restoring only a background. |
+
+The editor passed 60 JavaScript tests and both 90-view audits, preserving input bytes on unchanged export. The packaged source also passed the 90-view sample smoke test. These are local results. No console acceptance is implied.
+
 ## Award targets compared with actual saves
 
 The expanded comparison adds six files to the original 19. Of 26,770 target IDs, 1,960 have at least one saved row, 299 are constant where present, 1,661 vary and 24,810 remain absent. The unlock-observations table records all 1,960 with counts by sample. Ten targets first appeared, 181 first showed variation and 98 gained another value. The original 19-file results below remain the baseline.

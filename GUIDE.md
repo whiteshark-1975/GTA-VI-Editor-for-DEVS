@@ -414,6 +414,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+Restore missing phone items for the chosen character. Lucia’s home background can be absent early in the story. Restoring a ringtone or background does not select it or change the SIM.
+
 Choose Jason or Lucia to change the active ringtone, theme or individual app flags. The flag numbers identify saved bits. Their app names are still unknown. Review the proposed changes before applying a preset. Changing a phone setting leaves owned items and Nate’s phone alone.
 
 Open **Bank payees and payment flags** to add missing recipients or edit individual offers. **Enabled** and **Paid** are independent. Enabling an offer also selects its missing recipients unless you clear the linked-payees option. Review the selected names before applying. A payment flag changes neither your balance nor your bank ledger.

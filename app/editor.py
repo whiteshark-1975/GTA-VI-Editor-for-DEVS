@@ -81,6 +81,7 @@ import phone_settings  # noqa: E402
 import social_feed  # noqa: E402
 import weapon_coupons  # noqa: E402
 import phone_cases  # noqa: E402
+import phone_items  # noqa: E402
 import treasure_unlocks  # noqa: E402
 import bank_payees  # noqa: E402
 import weapon_shop_offers  # noqa: E402
@@ -2213,7 +2214,7 @@ class SaveEditor:
                 "phoneRecords": phone_records.snapshot(self.working_path.read_bytes()),
                 "phoneSettings":phone_settings.snapshot(self._save),
                 "socialFeed": social_feed.snapshot(self._save),
-                "phoneCases": phone_cases.snapshot(self._save),"bankPayees":bank_payees.snapshot(self._save)} if domain == "contacts" and not raw else {}),
+                "phoneCases": phone_cases.snapshot(self._save),"phoneItems":phone_items.snapshot(self._save),"bankPayees":bank_payees.snapshot(self._save)} if domain == "contacts" and not raw else {}),
             **({"additionalStats": additional_stats.rows(self._save, domain, subnav)} if not raw else {}),
             "menu": menu,
             "offset": offset,

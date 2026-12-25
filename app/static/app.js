@@ -586,6 +586,7 @@ async function readFields(request){
   state.dacityCoin = payload.dacityCoin || null;
   state.bankPayees = payload.bankPayees || null;
   state.socialFeed = payload.socialFeed || null;
+  state.phoneItems = payload.phoneItems || [];
   state.phoneCases = payload.phoneCases || null;
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
@@ -3335,7 +3336,7 @@ function renderFields() {
       list.append(section);
       if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
     }
-    const phoneMatches=renderPhoneSettings(list,state.phoneSettings,query)+renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneCases(list,state.phoneCases,query)+renderBankPayees(list,state.bankPayees,query);
+    const phoneMatches=renderPhoneSettings(list,state.phoneSettings,query)+renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneItems(list,state.phoneItems,query)+renderPhoneCases(list,state.phoneCases,query)+renderBankPayees(list,state.bankPayees,query);
     if(state.fields.length)renderContacts(list,state.fields);
     else if(!totals.length&&!phoneMatches){
       const reset=document.createElement("button");
@@ -4965,6 +4966,34 @@ function renderSocialFeed(list,data,query=""){
   const review=records.findIndex(r=>Object.values(r.owners).some(c=>c?.path===state.reviewTarget?.path&&c));
   if(review>=0)offset=Math.floor(review/size)*size;
   draw();return records.length;
+}
+
+function renderPhoneItems(list,data,query=""){
+  const rows=(data||[]).filter(row=>(row.owner+" "+row.label+" original phone inventory").toLowerCase().includes(query));
+  if(!rows.length)return 0;
+  const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;};
+  const panel=add(list,"details",null,"phone-panel phone-original-items");
+  panel.open=!!query||rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  add(panel,"summary",`Original phone inventory · ${rows.filter(r=>r.state==="Present").length} / ${rows.length} present`);
+  add(panel,"p","Recover missing original ringtone, background, wallpaper and tint items for each character. Inventory recovery leaves the active SIM settings and current appearance selection independent. In-game effects are unverified.","muted");
+  const tools=add(panel,"div",null,"phone-bulk"),entries=[],buttons=[];
+  for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
+    const button=add(tools,"button","Recover missing · "+title,"secondary");button.type="button";
+    button.onclick=()=>{for(const e of missing(who)){e.input.checked=true;e.input.dispatchEvent(new Event("change",{bubbles:true}));}update();};buttons.push({who,title,button});
+  }
+  const status=add(panel,"small",null,"muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div",null,"phone-table-wrap"),"table",null,"phone-table");
+  const head=add(add(table,"thead"),"tr");for(const title of ["Item","Character","Saved inventory","Recover"])add(head,"th",title).scope="col";
+  const body=add(table,"tbody");
+  for(const row of rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";const owner=row.owner[0].toUpperCase()+row.owner.slice(1);
+    add(tr,"td",owner);add(tr,"td",row.state,row.state==="Present"?"good":"muted");const cell=add(tr,"td");
+    if(row.control){const input=inputFor(row.control);input.setAttribute("aria-label","Recover "+row.label+" · "+owner);cell.append(input);bindPendingInput(input,row.control);input.addEventListener("change",update);entries.push({row,input});}
+    else add(cell,"small",row.reason||"Saved","muted");
+  }
+  const missing=who=>entries.filter(e=>e.row.owner===who&&!state.pending.has(pendingKey(e.row.control)));
+  function update(){for(const {who,title,button} of buttons){const n=missing(who).length;button.textContent=`Recover missing · ${title} · ${n}`;button.disabled=!n;}status.textContent=entries.filter(e=>state.pending.has(pendingKey(e.row.control))).length+" pending recovery";}
+  update();return rows.length;
 }
 
 function renderPhoneCases(list,data,query=""){
@@ -12489,6 +12518,7 @@ function pendingDetails(c) {
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical "+(item.recordKind||"document")};
+  if(item.mode==="phone_item_recovery")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Recover unequipped phone item"};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
   if(item.mode==="optional_cheat")return {title:item.recordName+" · Optional saved cheat",change:value?"Off → On · In-game effect unverified":"On → Off · In-game effect unverified"};

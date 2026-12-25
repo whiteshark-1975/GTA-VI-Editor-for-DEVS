@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Restore individual phone items or fill missing items for one character while preserving active settings and phone cases.
+
 - Choose six additional Lucia hairstyles separately from the barber purchase list. The saved wardrobe item follows the selected appearance.
 
 - Compare Garage records with 233 verified Standout preset links. Mark missing discoveries individually or by filter without moving vehicles.

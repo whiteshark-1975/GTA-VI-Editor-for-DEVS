@@ -16,6 +16,10 @@ Between C01-011 and C01-012 (Lab Fees) Jason’s app mask changes from 0 to 512 
 
 ## Phone case inventory
 
+The phone-items table separately covers nine owner and item combinations across 25 saves. All 209 rows are unequipped list 1 leaves, quantity one, under the specific owner's phone_mod_container (a211d786). Ringtone items use 02ce3956. Wallpaper and home backgrounds share 848f6ebb. Tints use d22a3d23. Tint 009 is present for both people. Lucia's home background occurs in nine files and the other eight entries in all 25. A missing item can be normal for that chapter.
+
+The remaining eight ringtone items and three wallpapers only have a generic catalogue slot. Compare before and after purchasing one for each owner, then separately activate it. Do not copy the SIM ringtone ID into the inventory.
+
 The expanded 25-file sample contains 55 rows. All 22 Lucia designs occur together in one file, including 21 additional designs absent from the initial 19. Jason has only his default in the sample. All rows use list 1 under phone_mod_container (a211d786), quantity one, flag false. This establishes the inventory layout only. The additional file may have been modified.
 
 The phone-cases table links 44 items to slot 851847c4 using /0622eda3/c53812ff. All carry b5044a89. Tag 207ec4af and the female case names match Lucia’s default 075e9cd4. Tag ba83522e and the male names match Jason’s default 840502d0. Each set has one default, seven plain colours, five patterns, five branded designs and four camouflage designs. The numbers distinguish catalogue variants. Prices of 30 to 120 describe base offers only.
