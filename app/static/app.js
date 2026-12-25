@@ -11441,6 +11441,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="studio"&&item.path==="fog")return {title:"Map discovery",change:item.label};
   if(item.mode==="studio"&&item.path==="card-world-transfer")return {title:item.label,change:c.description};
   if(item.mode==="studio"&&item.path.startsWith("/card-pickup/"))return {title:item.recordName,change:c.description};
   if(item.countyCapacity && !c.error && BigInt(value)>BigInt(item.countyCapacity))
@@ -11920,15 +11921,16 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
+    const mapEdits=changes.some(c=>c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
     const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
-    if (inventoryEdits || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (mapEdits || inventoryEdits || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[]),...inventoryCapacityLines(check.inventoryCapacity)];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((check.inventoryCapacity || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((mapEdits || check.inventoryCapacity || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }

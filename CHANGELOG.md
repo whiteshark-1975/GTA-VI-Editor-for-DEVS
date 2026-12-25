@@ -6,6 +6,9 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Leave one hidden region for a final trip, or mark filtered regions visited without revealing more of the map.
+- Restore individual Revert for standalone robbery-location visit edits and distinguish out-of-range counts from invalid input.
+
 - Set carried gold doubloons and meteorites independently for either character. Preview new stacks alongside other inventory changes.
 
 - See inventory use by character before applying changes. A selection that exceeds the allowance shows how much room is needed when the writer supplies a count.

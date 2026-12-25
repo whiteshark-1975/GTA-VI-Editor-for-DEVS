@@ -75,7 +75,9 @@ def plan(editor,changes,error):
         if c.get('section')!=f['section'] or c['expected']!=f['expected'] or type(c['value']) not in (int,str):
             raise error('stale_field','Review the saved visit counter again.')
         value=editor._coerce(c['value'],f['value'])
-        if not 0<=value<=fl.M32 or c.get('robberyBulk') is True and value<f['value']:
+        if not 0<=value<=fl.M32:
+            raise error('out_of_range','Enter a visit count between 0 and 4,294,967,295.')
+        if c.get('robberyBulk') is True and value<f['value']:
             raise error('bad_value','Enter a visit count within the saved unsigned range.')
         if raw_path in canonical:raise error('bad_request','Choose one edit for each saved visit counter.')
         canonical.add(raw_path);selected.append((key,ident,f,value))
@@ -114,7 +116,12 @@ def stage(editor,selected,error):
                     wanted[i]=writes.get(stats.tables['qual'][qual],wanted[i])
             if new_group!=dict(old_group,value=wanted):raise fl.FeatureError('verify_failed')
         if any(new_stats.value('numvisits',ident)!=value for ident,value in writes.items()):raise fl.FeatureError('verify_failed')
-        editor._commit(built,STATS,'/visit_locations','Saved shop visits',len(before),len(after))
+        # Preserve the exact source path and values for Compare's single-edit replay check.
+        if len(selected)==1 and selected[0][0][0]=='robbery':
+            (_,path),ident,_,_=selected[0]
+            editor._commit(built,'940e954d',path,'Visits',before[ident],after[ident])
+        else:
+            editor._commit(built,STATS,'/visit_locations','Saved shop visits',len(before),len(after))
         newly=sum(before[ident]==0 and value>0 for ident,value in after.items())
         return [f'Shop visits · {len(writes)} exact counters edited · {newly} previously unvisited locations credited.']
     except READ_ERRORS as exc:

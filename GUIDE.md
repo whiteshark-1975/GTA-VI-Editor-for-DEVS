@@ -23,6 +23,8 @@ Check the filename and 12-character Source ID before editing. The ID comes from 
 
 ## Tools and map
 
+In **World**, pick a hidden, unvisited region to leave for a final trip. Check how much fog will remain before applying. Some surrounding cells can stay covered too. To change only the visit flags, filter the region list and stage the matching visits separately. Revealed regions cannot be hidden again by this tool.
+
 Open **Save health** to compare range access and awards, earned challenge rewards and found or sold cards. World pickups and pickup counts have separate results. Review a finding in its editor section before choosing changes.
 
 Choose options in **999% Me** and select **Export preset**. Open a different save, choose **Import preset** and select the JSON file. Review eligible options, unavailable choices and linked rewards. **Use eligible choices** replaces the form selection. Check the recipient for shooting range awards. Preview changes, stage the preset and use Apply changes. Undo restores the previous working copy.

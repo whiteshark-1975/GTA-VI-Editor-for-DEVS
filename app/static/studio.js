@@ -1420,20 +1420,68 @@ function world(data,tool,options={}){
     });
     node(fog,"p","Activity results stay unchanged.");
   }
+  const eligible=f.problem?[]:f.namedRegions.filter(r=>!r.revealed&&visits[r.key]?.value===false&&r.keptCovered!=null);
+  let leaveSelect,leaveButton,leavePreview;
+  if(eligible.length){
+    const trip=node(fog,"section","","map-final-trip");
+    node(trip,"h4","Leave one region for a final trip");
+    node(trip,"p","Choose a hidden, unvisited region. Other known regions and confirmed visits are completed. Some surrounding cells may remain covered; this is experimental.","muted");
+    leaveSelect=select(trip,"Region to leave hidden",eligible.map(r=>[r.key,r.name]),updateTrip);
+    if(eligible.some(r=>r.key===f.leaveDefault))leaveSelect.value=f.leaveDefault;
+    leavePreview=node(trip,"p","","map-trip-preview");
+    leaveButton=button(trip,"Stage final trip",()=>{
+      const target=eligible.find(r=>r.key===leaveSelect.value);
+      if(target&&!pendingVisits()&&!pendingBulk())stageTool("fog",{leave:target.key},"Leave "+target.name+" hidden and unvisited · "+target.keptCovered+" cells covered");
+    });
+    updateTrip();
+  }
+  function updateTrip(){
+    const target=eligible.find(r=>r.key===leaveSelect.value);
+    if(!target)return;
+    leavePreview.textContent=`${f.knownNamed-1} / ${f.knownNamed} named regions revealed · ${f.knownCells-target.keptCovered} / ${f.knownCells} cells revealed · ${recorded.length-1} / ${recorded.length} recorded visits · ${target.keptCovered} cells remain covered`;
+  }
   const conflict=node(fog,"p","","caution");
   conflict.setAttribute("role","status");
-  node(body,"p","Visited edits change the saved visit flag for the selected region. Map visibility stays as saved.","muted");
-  const filter=search(body,"Search regions",draw),list=node(body,"div","","s-grid");
+  node(body,"h3","Recorded region visits");
+  node(body,"p","Visit edits change only the saved visit flags. Existing map visibility is preserved. Choose unvisited regions using the filter or change an individual checkbox.","muted");
+  const controls=row(body);
+  const filter=search(controls,"Search regions",draw);
+  const visitFilter=select(controls,"Region visit filter",[["all","All regions"],["unvisited","Unvisited"],["visible","Revealed and unvisited"],["hidden","Hidden and unvisited"],["visited","Visited"]],draw);
+  const bulkVisits=button(controls,"Mark matching unvisited visited",()=>{
+    const chosen=matching().map(r=>visits[r.key]).filter(v=>v?.value===false&&!state.pending.has(pendingKey(v)));
+    if(!chosen.length||pendingBulk())return;
+    for(const item of chosen)state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,description:"Unvisited → Visited · map visibility preserved",origin:{area:"world"}});
+    refreshApplyButton();draw();
+  });
+  const matchReport=node(body,"p","","muted");
+  const list=node(body,"div","","s-grid");
+  function matching(){
+    return f.namedRegions.filter(r=>{
+      const value=visits[r.key]?.value;
+      if(!r.name.toLowerCase().includes(filter.value.toLowerCase()))return false;
+      switch(visitFilter.value){
+        case "unvisited":return value===false;
+        case "visible":return !f.problem&&r.revealed&&value===false;
+        case "hidden":return !f.problem&&!r.revealed&&value===false;
+        case "visited":return value===true;
+        default:return true;
+      }
+    });
+  }
   function refresh(){
     const bulkStaged=pendingBulk(), visitsStaged=pendingVisits();
     if(bulk)bulk.disabled=visitsStaged||bulkStaged;
+    if(leaveButton){leaveButton.disabled=visitsStaged||bulkStaged;leaveSelect.disabled=visitsStaged||bulkStaged;}
     conflict.hidden=!bulkStaged&&!visitsStaged;
     conflict.textContent=bulkStaged?"Bulk map discovery is pending. Apply or discard it before editing individual visits.":
       visitsStaged?"Individual visits are pending. Apply or discard them before staging bulk map discovery.":"";
+    const matches=matching(),available=matches.filter(r=>visits[r.key]?.value===false&&!state.pending.has(pendingKey(visits[r.key]))).length;
+    bulkVisits.disabled=bulkStaged||!available;
+    matchReport.textContent=`${matches.length} matching regions · ${available} unvisited available to mark`;
   }
   function draw(){
     list.replaceChildren();
-    for(const r of f.namedRegions.filter(r=>r.name.toLowerCase().includes(filter.value.toLowerCase()))){
+    for(const r of matching()){
       const item=visits[r.key];
       const reveal=f.problem?"Map state unknown":r.revealed?"Revealed":"Hidden";
       const line=result(list,r.name,reveal+" · "+(item?(item.value?"Visited in save":"Unvisited in save"):"Visit unknown"));
@@ -1451,6 +1499,7 @@ function world(data,tool,options={}){
       source.addEventListener("change",()=>{showPending();refresh();});
       showPending();
     }
+    refresh();
   }
   if(options.region && visits[options.region])filter.value=visits[options.region].recordName;
   draw();

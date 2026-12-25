@@ -1111,9 +1111,18 @@ def _batch(editor, body, verify, preview=False):
     if any(c["mode"] == "gang" and c["path"].endswith(("/hideout", "/clear"))
            and c["path"].rsplit("/", 1)[0] in edited_discovery for c in changes):
         raise EditorError("bad_request", "Apply the saved discovery flag separately from linked changes to this hideout.")
-    if any(c["mode"]==region_visits.MODE for c in changes) and any(
-            c["mode"]=="studio" and c["path"]=="fog" for c in changes):
+    fog_edits=[c for c in changes if c['mode']=='studio' and c['path']=='fog']
+    if len(fog_edits)>1:
+        raise EditorError('bad_request','Choose one map discovery operation.')
+    if fog_edits and any(c['mode']==region_visits.MODE for c in changes):
         raise EditorError("bad_request", "Apply individual region visits separately from bulk map discovery.")
+    region_edits=[c for c in changes if c['mode']==region_visits.MODE]
+    if fog_edits or region_edits:
+        visit_paths=[r['sourcePath'] for r in region_visits.fields(featurelib.Save(original),editor._stat_value_path).values()]
+        if any(c['mode'] is None and str(c.get('section','')).lower().removeprefix('0x')==region_visits.SECTION and
+               any(p==c['path'] or p.startswith(c['path'].rstrip('/')+'/') or c['path'].startswith(p+'/') for p in visit_paths)
+               for c in changes):
+            raise EditorError('bad_request','Apply raw visit changes separately from this map operation.')
     preset = any(c.get("mode")=="studio" and c.get("path")=="preset" for c in changes)
     if preset:
         if len(changes)!=1 or changes[0].get("expected")!=revision:
@@ -1271,6 +1280,7 @@ def _batch(editor, body, verify, preview=False):
         except challenge_counters.READ_ERRORS as exc:
             raise EditorError("not_editable", "The challenge completion records could not be verified.") from exc
         effects.extend(visit_fields.stage(stage,visit_plan,EditorError))
+        effects.extend(region_visits.stage(stage,original,region_edits,EditorError))
         for change in ([] if staged_ranges else changes):
             mode = change.get('mode')
             if (mode,change["path"]) in visit_keys:continue
@@ -1288,7 +1298,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale',
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1333,9 +1343,9 @@ def _batch(editor, body, verify, preview=False):
                     import style_rewards
                     built,log=style_rewards.apply(data,EditorError)
                     effects.extend(log)
-                elif path=='fog' and value=='known':
-                    built,log=fog.apply(data,value)
-                    if fog.read(built)['missing']: raise EditorError('write_failed')
+                elif path=='fog':
+                    built,log,summary=region_visits.map_discovery(stage,original,data,value,EditorError)
+                    effects.extend(summary)
                 elif path==card_world_transfer.PATH:
                     continue
                 elif re.fullmatch(r"/card-pickup/[0-9a-f]{8}", path) and value is True:
