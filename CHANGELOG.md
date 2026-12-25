@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Add missing fishing tackle and tools by character while preserving equipped items. The optional Candy Cane Lure is separate from bulk actions and unverified in game.
+
 - Search delivered social posts and mark them read or unread per character, individually or by filter. Added 60 missing captions.
 
 - Edit 20 world interaction records individually or record missing matches by group. House tasks, property prompts and ownership remain independent.

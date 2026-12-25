@@ -68,7 +68,7 @@ Extract the whole ZIP before starting **Whiteshark GTA VI Editor.exe**.
 | [Vehicles](GUIDE.md#vehicles) | Check discovery and driven status separately. Open matching standouts from a base vehicle and edit a filtered model family. |
 | [Weapons](GUIDE.md#weapons) | Mark selected kits collected without changing loadouts. Compare Lucia and Jason’s inventories with discovery and range awards. See the variant example below. |
 | [Animals](GUIDE.md#animals) | [Discover or examine](docs/animal-progress.png) by category, filter, selection or all 255 entries. |
-| [Equipment](GUIDE.md#equipment) | [Review 12 tools](docs/equipment.png), compare character inventories and jump to catch counts by lure. |
+| [Equipment](GUIDE.md#equipment) | [Review 12 tools](docs/equipment.png), add missing tools and lures by character and jump to catch counts by lure. |
 | [Collections](GUIDE.md#collections) | [Give unheld cards](docs/collection-review.png) and compare ownership with pickup evidence. Explore street art, murals and underwater discoveries. |
 | [Activities](GUIDE.md#activities) | Inspect sports, racing, race challenges, shooting ranges, games, stunts and drone runs. [Preview results](docs/activity-auto.png) for ranges, race challenges, stunts and drone routes. |
 | [Contacts](GUIDE.md#contacts) | [Check contact progress](docs/contacts-progress.png), review Raul’s sales and set minimum targets. |

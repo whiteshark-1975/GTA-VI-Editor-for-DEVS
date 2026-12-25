@@ -1,5 +1,13 @@
 # Equipment, items and slots
 
+## Physical tools and fishing tackle
+
+The tool-slots dataset covers all 24 slotid_tool (c4de1c03) catalogue definitions. In 19 distinct saves, 232 rows representing 15 items use list 1 directly under the recipient’s root. Every quantity was one. One small saltwater lure was equipped. The other 231 were unequipped. A missing grant adds one unequipped row without changing current equipment, usage, catch history, unlocks or discovery. Check every inventory list for an existing copy first.
+
+For the Candy Cane Lure (4ffa2a05) all six lure templates under /77378909 match after replacing item IDs. In /0622eda3/c53812ff all use the same tool slot and quantity one. Award bc41916e has two quantity-one entries with distinct ad8a7ab5 values 7249abf4 and 807f485f. They do not prove that one character gets two copies. No positive inventory example exists in this comparison. Offer the catalogue-based grant separately. Verify with a before and after of the actual reward, then compare both characters’ inventory and fishing selection after reload.
+
+The eight other absent tools have no demonstrated save layout in these samples. For each, save before obtaining it, after receiving it and after using it to distinguish temporary mission items from persistent equipment. A catalogue quantity of three on the parachute does not justify adding three copies.
+
 ## Inventory space in Review changes
 
 Count Items rows per owner with invslots.status before and after staging the whole selection. Clothing, looks, weapons, vehicles, money and other rows sum to the owner's total. Both characters’ vehicles use Lucia’s inventory. A new vehicle may consume several entries. Raising the quantity on one existing row can cost zero.

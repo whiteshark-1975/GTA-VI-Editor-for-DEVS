@@ -2969,12 +2969,14 @@ function renderFields() {
   const equipmentExtras=equipment?(menu||[]).filter(r=>r.values?.some(v=>v.equipmentUsage) &&
     [r.label,...r.values.map(v=>v.label),"Other equipment usage"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
   const extraInventory=equipment&&menu?.find(row=>row.extraInventory)?.extraInventory;
+  const extraToolGrants=equipment&&menu?.find(row=>row.extraToolGrants)?.extraToolGrants;
+  const physicalToolInventory=equipment&&menu?.find(row=>row.physicalToolInventory)?.physicalToolInventory;
   const pocketSupplies=equipment&&menu?.find(row=>row.pocketSupplies)?.pocketSupplies;
   const inventoryQuery=(state.query||"").trim().toLowerCase();
   const pocketMatches=pocketSupplies?.items?.filter(row=>[row.label,"Pocket supplies",row.experimental?"Experimental":""].join(" ").toLowerCase().includes(inventoryQuery))||[];
   const collectiblePocketMatches=pocketSupplies?.collectibles?.filter(row=>[row.label,"Pocket collectibles"].join(" ").toLowerCase().includes(inventoryQuery))||[];
-  const showExtraInventory=extraInventory&&(!inventoryQuery||Object.values(extraInventory).some(({tools,carried})=>
-    ["Extra tools","Carried bag",...Object.keys(tools),carried.status,...(carried.contents||[]).map(item=>item.name)]
+  const showExtraInventory=extraInventory&&(!inventoryQuery||Object.entries(extraInventory).some(([who,{tools,carried}])=>
+    ["Extra tools","Carried bag","Candy Cane Lure",...Object.keys(tools),...Object.keys(physicalToolInventory?.[who]||{}),carried.status,...(carried.contents||[]).map(item=>item.name)]
       .some(label=>label.toLowerCase().includes(inventoryQuery))));
   const hasMenu = !equipment && !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
   const matchCount = state.total + historyMatches + equipmentExtras.length + Number(!!showExtraInventory) + pocketMatches.length + collectiblePocketMatches.length + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
@@ -3304,7 +3306,7 @@ function renderFields() {
   if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
   if(pocketMatches.length)renderPocketSupplies(records,pocketSupplies,pocketMatches,!!inventoryQuery);
   if(collectiblePocketMatches.length)renderCollectiblePockets(records,collectiblePocketMatches);
-  if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery);
+  if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery,extraToolGrants,physicalToolInventory);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
   if (showBonus) {
@@ -8371,7 +8373,7 @@ function renderPocketSupplies(parent,supplies,fields,searching){
   };
 }
 
-function renderExtraEquipmentInventory(parent,inventory,open){
+function renderExtraEquipmentInventory(parent,inventory,open,grants={},physical={}){
   const add=(host,tag,label="")=>{
     const node=document.createElement(tag);
     node.textContent=label;
@@ -8380,16 +8382,35 @@ function renderExtraEquipmentInventory(parent,inventory,open){
   };
   const panel=add(parent,"details");
   panel.className="equipment-extra-inventory";
-  panel.open=open;
+  panel.open=open||Object.values(grants).some(rows=>Object.values(rows).some(item=>state.pending.has(pendingKey(item))));
   add(panel,"summary","Extra tools and carried bags");
-  add(panel,"p","Saved inventory outside the 12 equipment objectives. Read only.");
+  add(panel,"p","Missing verified tools can be added to each character’s saved inventory. New tools are unequipped. Fishing counters, equipment objectives and story unlocks are independent.");
   const grid=add(panel,"div");
   for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
     const card=add(grid,"section");
     add(card,"h4",title);
+    const controls=grants[who]||{};
+    const actions=add(card,"div");actions.className="extra-tool-actions";
+    const refill=add(actions,"button","Add missing lures");refill.type="button";refill.className="secondary";
+    const other=add(actions,"button","Add other missing tools");other.type="button";other.className="secondary";
     const entries=add(card,"dl");
     const {tools,carried}=inventory[who];
-    for(const [name,count] of Object.entries(tools)){
+    const sync=[];
+    const groupOf=item=>item.objectiveTool?"objective":item.recordName.endsWith(" lure")?"lures":"other";
+    const missing=group=>Object.values(controls).filter(item=>!item.catalogueOnly&&groupOf(item)===group&&!state.pending.has(pendingKey(item)));
+    let objectiveButton,objectiveSummary;
+    function update(){
+      const a=missing("lures").length,b=missing("other").length,c=missing("objective").length;
+      refill.textContent="Add missing lures · "+a;other.textContent="Add other missing tools · "+b;
+      refill.disabled=!a;other.disabled=!b;
+      if(objectiveButton){objectiveButton.textContent="Add missing objective tools · "+c;objectiveButton.disabled=!c;objectiveSummary.textContent="Objective tools · "+c+" missing to add";}
+    }
+    function stage(group){
+      for(const item of missing(group))state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"equipment"}});
+      sync.forEach(fn=>fn());update();refreshApplyButton();
+    }
+    refill.onclick=()=>stage("lures");other.onclick=()=>stage("other");
+    function renderTool(entries,name,count){
       const label=add(entries,"dt");
       const animals=state.domains.find(domain=>domain.id==="animals");
       if(name.endsWith(" lure")&&animals?.subnav?.some(tab=>tab.id==="fishing")){
@@ -8400,8 +8421,30 @@ function renderExtraEquipmentInventory(parent,inventory,open){
         action.setAttribute("aria-label",`Edit catches with ${name} · ${title} inventory`);
         action.onclick=()=>selectDomain(animals,"fishing",name);
       }else label.textContent=name;
-      add(entries,"dd",inventoryPresence(count));
+      const status=add(entries,"dd",inventoryPresence(count));status.className="extra-tool-status";
+      if(name==="Special freshwater lure"){
+        add(status,"small","Candy Cane Lure · catalogue-based; unverified in-game");
+      }
+      const item=controls[name];
+      if(item){
+        const line=add(status,"label");line.className="extra-tool-control";
+        const input=inputFor(item);input.setAttribute("aria-label",`Add ${name} · ${title}`);
+        line.append(input);const text=add(line,"span","Add");bindPendingInput(input,item);
+        const refresh=()=>{const pending=state.pending.has(pendingKey(item));input.checked=pending;text.textContent=pending?"Pending add":"Add";update();};
+        sync.push(refresh);input.addEventListener("change",refresh);refresh();
+      }
+      if(grants[who]&&count==null)add(status,"small","Inventory layout unverified");
     }
+    for(const [name,count] of Object.entries(tools))renderTool(entries,name,count);
+    if(physical[who]){
+      const objectives=add(card,"details");objectives.className="extra-objective-tools";
+      objectiveSummary=add(objectives,"summary","Objective tools");
+      objectives.open=open||Object.values(controls).some(item=>item.objectiveTool&&state.pending.has(pendingKey(item)));
+      objectiveButton=add(objectives,"button","Add missing objective tools");objectiveButton.type="button";objectiveButton.className="secondary";objectiveButton.onclick=()=>stage("objective");
+      const objectiveRows=add(objectives,"dl");
+      for(const [name,count] of Object.entries(physical[who]))renderTool(objectiveRows,name,count);
+    }
+    update();
     add(entries,"dt","Carried bag");
     const bag=add(entries,"dd",carried.status);
     if(carried.contents===null)add(bag,"p","Contents could not be verified");
@@ -11538,6 +11581,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="equipment_tool_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped tool"+(item.catalogueOnly?" · Catalogue-based, in-game unverified":"")};
   if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};
   if(item.mode==="ambient_interaction")return {title:item.recordName+" · "+item.label,change:value?"Not recorded → Recorded":"Recorded → Not recorded"};
   if(item.mode==="heist_prep")return {title:item.label,change:item.path.endsWith("/towers")?item.value+" → "+value+" towers · paired records":"Missing → Recorded · Monty’s intel"};

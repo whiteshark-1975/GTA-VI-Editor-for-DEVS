@@ -250,6 +250,8 @@ Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amph
 
 ## Equipment
 
+Choose a character to add missing physical tools or fishing lures. New items are unequipped. A tool you already have stays as it is. Catch totals and discovery remain independent. The optional Candy Cane Lure follows the catalogue template and still needs in-game confirmation. Bulk actions leave it out.
+
 Use the pocket controls for Gold Doubloon and Meteorite to set a positive quantity for Jason, Lucia or both. An empty pocket displays zero. Adding a first piece creates an inventory entry. The game’s maximum is unknown. A pocket edit leaves discovery, sale and award history unchanged. Use Collections for actual pickup locations.
 
 In **Pocket supplies**, enter a quantity from 1 to the listed cap for Lucia or Jason. Zero means the item has no pocket row. **Refill pocket supplies** previews nine supplies for one or both characters and keeps existing higher amounts. Expand the experimental group to enter five additional types manually. Review the changes before applying. Pocket edits leave history and trunk items alone.
