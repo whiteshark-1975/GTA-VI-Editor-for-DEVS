@@ -586,6 +586,7 @@ async function readFields(request){
   state.phoneCases = payload.phoneCases || null;
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
+  state.stuntLiveries = payload.stuntLiveries || [];
   state.missionTotals = payload.missionTotals || [];
   state.lastMission = payload.lastMission || null;
   state.storyEvidence = payload.storyEvidence || null;
@@ -3027,7 +3028,7 @@ function renderFields() {
     }
   }
   if (state.selectedDomain === "activities" && state.selectedSubnav === "stunts" && state.stuntTotals)
-    renderStuntTotals(list, state.stuntTotals);
+    {renderStuntLiveries(list);renderStuntTotals(list, state.stuntTotals);}
   if(state.selectedDomain==="activities" && state.selectedSubnav==="shooting-ranges"){
     renderRangeWaivers(list);
     const venue=state.menu.find(row=>row.rangeCounters?.length);
@@ -10481,6 +10482,25 @@ function filterStreetArt(list,rows,info){
   return visible;
 }
 
+function renderStuntLiveries(list){
+  const rows=state.stuntLiveries||[];if(!rows.length)return;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(list,"details","","phone-panel stunt-liveries");
+  add(panel,"summary","Sanchez livery rewards · "+rows.filter(r=>r.state===15).length+" / 2 available");
+  panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  add(panel,"p","Both Berserker Rush liveries are rewards for completing 130 stunt jumps. Unlock individually here or review optional rewards when completing the jumps. Bike ownership, installed liveries, cash and award history are independent.","muted");
+  const bulk=add(panel,"button","Unlock both missing liveries","secondary");bulk.type="button";
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");const head=add(add(table,"thead"),"tr");for(const text of ["Livery","Saved availability","Unlock"])add(head,"th",text).scope="col";
+  const body=add(table,"tbody"),controls=[];
+  for(const row of rows){
+    const tr=add(body,"tr");add(tr,"th",row.label).scope="row";add(tr,"td",row.state===15?"Available":row.state===13?"Locked":"Unverified",row.state===15?"good":"muted");const cell=add(tr,"td");
+    if(row.control){const item=row.control,input=inputFor(item);input.setAttribute("aria-label","Unlock · "+row.label);cell.append(input);bindPendingInput(input,item);const status=add(cell,"span","","muted");controls.push({item,input,status});input.addEventListener("change",update);}
+    else add(cell,"span",row.state===15?"Saved":"Unverified","muted");
+  }
+  function update(){for(const {item,input,status} of controls){input.checked=state.pending.has(pendingKey(item));input.disabled=[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);status.textContent=input.checked?" Unlock pending":input.disabled?" Other pending edit":" Locked";}bulk.disabled=!controls.some(e=>!e.input.checked&&!e.input.disabled);}
+  bulk.onclick=()=>{for(const {input} of controls)if(!input.checked&&!input.disabled){input.checked=true;input.dispatchEvent(new Event("change",{bubbles:true}));}update();};update();
+}
+
 function renderStuntTotals(list, totals) {
   if(state.stuntFilters){
     const nav=document.createElement("nav");
@@ -11912,6 +11932,7 @@ function pendingDetails(c) {
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
   if(item.mode==="bank_payee")return {title:item.recordName,change:"Missing → Add shared bank payee"};
   if(item.mode==="bank_payment_flag")return {title:item.recordName+" · "+item.label,change:value?"No → Yes":"Yes → No"};
+  if(item.mode==="stunt_livery")return {title:item.recordName,change:"Locked → Available livery"};
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
@@ -12389,7 +12410,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

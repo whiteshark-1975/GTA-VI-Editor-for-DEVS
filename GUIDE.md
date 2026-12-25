@@ -318,6 +318,8 @@ World pickups have separate evidence. A card can be held while a location is sti
 
 ## Activities
 
+In **Stunts → Stunt jumps**, unlock either Sanchez Berserker Rush livery or both. Completing the last of 130 jumps also offers the missing liveries in the preview. Choose which colours to include before applying. This changes availability only. It leaves cash, motorcycles and award history untouched.
+
 In Shooting Ranges, add a missing Griffin or Rodgers Ranch waiver, or both missing documents at once. These actions leave your times, medals, scores and gym membership count alone. Reload in game to check the desk prompt.
 
 Go to **Activities → Games** and choose a cabinet to jump straight to its controls. **Unlock all games** stages access to all four cabinets. With a search active, **Unlock visible games** targets the matching games. Existing access and pending changes are skipped. Apply once to write the changes. Scores, completion, play time and checklist credit stay independent.

@@ -26,6 +26,7 @@ import additional_stats
 import animal_history
 import animal_stat_creation
 import preset_stunts
+import stunt_liveries
 import preset_medals
 import range_access
 import range_awards
@@ -234,6 +235,9 @@ def decide_rewards(stage,offers,decisions):
             import watch_rewards
             if decisions[mode]:
                 watch_rewards.grant(stage,offer,EditorError)
+            continue
+        if mode.startswith(stunt_liveries.OFFER_PREFIX):
+            stunt_liveries.decide(stage,offer,decisions[mode],EditorError)
             continue
         if mode=="nitrous":
             grant=offer["action"]=="Grant"
@@ -610,6 +614,11 @@ def preset_plan(e, raw):
     progress=f'{jumps["saved"]} confirmed jumps · {uncertain} unknown' if uncertain else f'{jumps["saved"]} jumps'
     jumps["rewards"]=[dict(mode="nitrous",name="Unlimited Nitrous",due=due,reason=reason,
                            detail=progress+" · requires 50 · menu flag only")]
+    for row in stunt_liveries.snapshot(f):
+        due=row["state"]==13 and not uncertain and not jumps["reason"] and jumps["saved"]<130==jumps["total"]
+        livery_reason="Already unlocked" if row["state"]==15 else "Saved livery flag unverified" if row["state"] is None else "Review in Stunt Jumps" if jumps["saved"]==130 else "Requires 130 completed jumps"
+        jumps["rewards"].append(dict(mode=stunt_liveries.OFFER_PREFIX+row["key"],name=row["label"],due=due,reason=livery_reason,
+            detail=f'{jumps["saved"]} jumps · requires 130 · livery availability only'))
     if not reason:
         choices["Unlimited Nitrous"]=[dict(mode="cheat",section="3000010d",path="/cheat/fde0f9ee",expected=False,value=True)]
     activities=preset_medals.inspect(f.text(featurelib.STATS))
@@ -800,6 +809,10 @@ def preset_verify(original, built, changes):
                 raise EditorError("protected","Unexpected nitrous flag.")
             expected=featurelib.Save(progress_fields.set_unlock(expected.build(),0xfde0f9ee,True))
             effects.append("Unlock Unlimited Nitrous")
+        if mode.startswith(stunt_liveries.OFFER_PREFIX):
+            key=mode.removeprefix(stunt_liveries.OFFER_PREFIX)
+            expected=featurelib.Save(stunt_liveries.patch(expected.build(),key,13,15,EditorError))
+            effects.append("Unlock "+stunt_liveries.LABELS[key]+" availability")
         if mode in progress_fields.RACE_REWARDS:
             key,section,name,_,_,options = progress_fields.RACE_REWARDS[mode]
             found,lists = progress_fields.weaponunlocks._lists(expected)
@@ -1057,6 +1070,7 @@ def _batch(editor, body, verify, preview=False):
     import reward_documents
     import garage_shop_services
     import garage_listings
+    if any(c["mode"]==stunt_liveries.MODE for c in changes):stunt_liveries.check_conflicts(featurelib.Save(original),changes,EditorError)
     import treasure_unlocks
     import bank_payees
     if any(c["mode"]==bank_payees.FLAG_MODE for c in changes):bank_payees.check_conflicts(changes,EditorError)
@@ -1329,7 +1343,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, stunt_liveries.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1461,6 +1475,8 @@ def _batch(editor, body, verify, preview=False):
                 if (grant or remove) and nitrous_status(stage.working_path.read_bytes()) is old:
                     offers.append(dict(mode="nitrous",action="Grant" if grant else "Remove",name="Unlimited Nitrous",
                                        group="Stunt jumps",before=before,after=after,needed=50))
+        if ((preset and "stuntjumps" in kinds) or any(c.get("mode") in ("stunt_jump","stunt_challenge") for c in changes)):
+            offers.extend(stunt_liveries.offers(editor,stage,changes,session_grant))
         if any(c.get("mode")=="challenge" for c in changes):
             import challenge_rewards
             offers.extend(challenge_rewards.offers(original,stage.working_path.read_bytes(),changes))
@@ -1612,6 +1628,8 @@ def _batch(editor, body, verify, preview=False):
         if treasure_edits:effects.extend(treasure_unlocks.apply(stage,original,treasure_edits,EditorError))
         bank_edits=[c for c in changes if c["mode"] in (bank_payees.PAYEE_MODE,bank_payees.FLAG_MODE)]
         if bank_edits:effects.extend(bank_payees.apply(stage,original,bank_edits,EditorError))
+        livery_edits=[c for c in changes if c["mode"]==stunt_liveries.MODE]
+        if livery_edits:effects.extend(stunt_liveries.apply(stage,original,livery_edits,EditorError))
         built = stage.working_path.read_bytes()
         robbery_fields.verify_completion_sums(featurelib.Save(built),robbery_sums,EditorError)
         for key,signature in robbery_sums.items():

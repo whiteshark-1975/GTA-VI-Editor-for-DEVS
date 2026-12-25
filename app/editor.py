@@ -2119,6 +2119,7 @@ class SaveEditor:
             ]
 
         limit = max(1, min(limit, 500))
+        from stunt_liveries import snapshot as livery_snapshot
         stunt_filters = None
         if stunt_totals:
             flag = menu_counts.STUNTS[choice][1]
@@ -2160,6 +2161,7 @@ class SaveEditor:
             **({"missionLoadouts": mission_loadouts.snapshot(self._save)} if domain=="weapons" and not raw else {}),
             **({"weaponCoupons": weapon_coupons.snapshot(self._save),"weaponShopOffers":weapon_shop_offers.snapshot(self._save)} if (domain,subnav)==("weapons","guns") and not raw else {}),
             **({"stuntTotals":stunt_totals,"stuntFilters":stunt_filters} if stunt_totals else {}),
+            **({"stuntLiveries":livery_snapshot(self._save)} if domain=="activities" and subnav=="stunts" and choice=="jumps" and not raw else {}),
             **({"medalTotals":medal_totals} if medal_totals else {}),
             **({"rangeWaivers":range_waivers.snapshot(self._save)} if domain=="activities" and subnav=="shooting-ranges" and not raw else {}),
             **({"raceTotals":race_totals} if race_totals else {}),
