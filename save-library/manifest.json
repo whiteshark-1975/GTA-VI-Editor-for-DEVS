@@ -3724,8 +3724,8 @@
     "sha256": "ee2daceb85708dc794f0e06a90125cf1c4b1b06f4f203ef07d73467cc2733e1d"
   },
   "sections/collectibles/README.md": {
-    "bytes": 6548,
-    "sha256": "82e0a6567fb17b24b3ae57edd2a468bcdde9ce9171c4b84395d8dc8b07e31dd1"
+    "bytes": 7663,
+    "sha256": "7be96711d9cca62c04481107770c727f29f606d30694c0f8968acecafaaceeab"
   },
   "sections/collectibles/bottles-fields.tsv": {
     "bytes": 989,
@@ -3840,8 +3840,8 @@
     "sha256": "bcf184963e3188873fb1712eafbad76a08f978fee43e66bf50b7287b3b1e8ab5"
   },
   "sections/garage/README.md": {
-    "bytes": 21888,
-    "sha256": "4ae53ef24113b0b0dd8c004c9e4bd51ddb6b466d5cb5bf4c6ac9f7cb7623c51d"
+    "bytes": 21919,
+    "sha256": "678179289d279ed5d5b671b1765589632519427a3cf3107a3b967f2b65050800"
   },
   "sections/garage/garage-livery-references.json": {
     "bytes": 561195,

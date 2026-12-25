@@ -7,7 +7,7 @@
 | [Stats](GUIDE.md#stats) and [Character](GUIDE.md#character) | Set flamingo and playlist progress independently. Review stacked checking before changing it. |
 | [Wardrobe](GUIDE.md#wardrobe) | Preview inventory space, grant reward sets, change garment states, switch hair styles and colours, edit tattoos and replace linked nail polish. |
 | [Garage](GUIDE.md#garage) and [shop unlocks](GUIDE.md#progression-review) | Compare stock ratings, choose a vehicle, unlock shop items and manage workshop tutorials. |
-| [Weapons](GUIDE.md#weapons), [Equipment](GUIDE.md#equipment) and [Activities](GUIDE.md#activities) | Grant variant awards, equip supplies, copy mission weapon selections and add range waivers. |
+| [Weapons](GUIDE.md#weapons), [Equipment](GUIDE.md#equipment) and [Activities](GUIDE.md#activities) | Grant variant awards, set pocket treasures and supplies, copy mission weapon selections and add range waivers. |
 | [Animals](GUIDE.md#animals) and [Collections](GUIDE.md#collections) | Record hunting sales, review variant studies, manage radio mixes and check playlist locations. |
 | [Contacts](GUIDE.md#contacts) and [Story recap](GUIDE.md#story-recap) | Edit contacts and news history, adjust Help records and reset encounter cooldowns. |
 

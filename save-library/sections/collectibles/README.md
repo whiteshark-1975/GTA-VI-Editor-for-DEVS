@@ -1,5 +1,13 @@
 # Collections and Kenton
 
+## Pocket treasures
+
+Use the main inventory list, the character root as parent and Pocket (dfb35a06). Gold Doubloon fceaca6e and Meteorite 11fc3a9d are physical items. Do not select c20b6692 by its matching display label. A change to quantity alone preserves the row GUID. Individual collectible records, Kenton sales, wallet balances and acquisition history are independent.
+
+The 999% reference has one meteorite in Jason’s pocket. Its acquisition award da447903 shows count 2 for Jason and 1 for Lucia. Neither character carries a gold doubloon or has award ffeb61ae. Never derive possession from these awards. The catalogue reports -1 under another slot for both items. This supplies no usable pocket cap. The engine's pickup comparison observed a stack of three doubloons increasing by one and four meteorites increasing by one.
+
+To check retention, put one piece in a previously empty pocket, reload, sell it to Kenton and save again. Compare inventory quantity, award counts and fence counters separately. For high quantities compare before and after the next pickup with space remaining in the inventory.
+
 [Read the metadata evidence](group-evidence.md) · [collection-groups](collection-groups.tsv) · [collection-membership](collection-membership.tsv)
 
 [All topics](../README.md) · [AI file list](index.json)

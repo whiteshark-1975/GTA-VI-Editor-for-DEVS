@@ -221,7 +221,7 @@ For vehicle modifications, check whether a customization word also has an invent
 
 ## Non-vanilla garages
 
-Big Pine (3bb3ec12) and Salton (242f09fb) are working locations reported by the player outside normal progression. Non-vanilla describes access through modification. The layout source alone does not determine whether a garage works. Do not extend the classification to Ocean Beach or unnamed properties based on the same layout tag.
+Big Pine (3bb3ec12) and Salton (242f09fb) are working locations reported by the player outside normal progression. Non-vanilla describes access through modification. The layout source alone does not determine whether a garage works. Ocean Beach has a separate individual override described below. A matching layout tag alone does not classify an unnamed property.
 
 The current inventory reader exposes one planned indoor position per location on Genesis. That measures addressable records in this reader, not the size of the building. A normal completion action must not change property ownership. Keep intentional garage unlocks available and review their scope before applying.
 

@@ -788,7 +788,7 @@ function inputFor(field) {
   if (field.gameType) input.dataset.gameType=field.gameType;
   if (field.lootKey) input.dataset.lootKey="1";
   if(field.mode==="arcade_script")input.dataset.arcadeMin=String(field.minimum);
-  if(field.mode==="pocket_supply")input.dataset.pocketCap=String(field.cap);
+  if(field.mode==="pocket_supply"){input.dataset.pocketCap=String(field.cap);if(field.collectiblePocket)input.dataset.collectiblePocket="1";}
   if (field.trialTime) input.dataset.trialTime = "1";
   if (field.unit) input.dataset.unit = field.unit;
   if (field.scale) input.dataset.scale = String(field.scale);
@@ -857,6 +857,13 @@ function parseInput(input) {
   }
   const raw = input.value.trim();
   if(input.dataset.mode==="pocket_supply"){
+    if(input.dataset.collectiblePocket){
+      if(!/^\d{1,19}$/.test(raw))throw Error("Enter a positive whole quantity.");
+      const quantity=BigInt(raw);
+      if(String(quantity)===input.dataset.expectedDisplay)return String(quantity);
+      if(quantity<1n||quantity>BigInt(input.dataset.pocketCap))throw Error("Enter a positive whole quantity within the saved integer range.");
+      return String(quantity);
+    }
     if(!/^\d{1,10}$/.test(raw))throw Error("Enter a whole quantity from 1 to "+input.dataset.pocketCap+".");
     const quantity=Number(raw);
     if(String(quantity)===input.dataset.expectedDisplay)return String(quantity);
@@ -2964,11 +2971,12 @@ function renderFields() {
   const pocketSupplies=equipment&&menu?.find(row=>row.pocketSupplies)?.pocketSupplies;
   const inventoryQuery=(state.query||"").trim().toLowerCase();
   const pocketMatches=pocketSupplies?.items?.filter(row=>[row.label,"Pocket supplies",row.experimental?"Experimental":""].join(" ").toLowerCase().includes(inventoryQuery))||[];
+  const collectiblePocketMatches=pocketSupplies?.collectibles?.filter(row=>[row.label,"Pocket collectibles"].join(" ").toLowerCase().includes(inventoryQuery))||[];
   const showExtraInventory=extraInventory&&(!inventoryQuery||Object.values(extraInventory).some(({tools,carried})=>
     ["Extra tools","Carried bag",...Object.keys(tools),carried.status,...(carried.contents||[]).map(item=>item.name)]
       .some(label=>label.toLowerCase().includes(inventoryQuery))));
   const hasMenu = !equipment && !robbery && state.selectedDomain !== "gangs" && state.selectedSection && menu?.length && (!state.query || rangeSearch || rewardSearch || droneSearch);
-  const matchCount = state.total + historyMatches + equipmentExtras.length + Number(!!showExtraInventory) + pocketMatches.length + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
+  const matchCount = state.total + historyMatches + equipmentExtras.length + Number(!!showExtraInventory) + pocketMatches.length + collectiblePocketMatches.length + extraHits + (rewardSearch || droneSearch ? menu.length : 0)+
     (droneSearch && state.droneTotals && droneMatches(state.droneTotals,droneSearch)?1:0);
   $("#fieldTotal").textContent = !state.selectedSection ? "" : state.query || (state.stuntFilters && state.stuntFilter!=="all")
     ? `${matchCount.toLocaleString()} matching ${matchCount === 1 ? "record" : "records"}`
@@ -3294,6 +3302,7 @@ function renderFields() {
     : moneyHistory ? (grouped[0].editGroup === "Contact sales" ? "Contact" : "Category") : deathHistory ? "Death record" : travel ? "Record" : undefined);
   if(travel && grouped.some(r=>r.values?.some(v=>v.theftTime)))bindTheftTimes(records,grouped);
   if(pocketMatches.length)renderPocketSupplies(records,pocketSupplies,pocketMatches,!!inventoryQuery);
+  if(collectiblePocketMatches.length)renderCollectiblePockets(records,collectiblePocketMatches);
   if(showExtraInventory)renderExtraEquipmentInventory(records,extraInventory,!!inventoryQuery);
   if(equipmentExtras.length)renderGroupedTable(records,equipmentExtras,"Other equipment usage");
   if (state.selectedSubnav === "sports" && grouped[0]?.editGroup === "Gyms") renderGymExercises(records);
@@ -8131,7 +8140,7 @@ function planPocketRefill(supplies,owners,pending){
   const result=[];
   for(const who of owners){
     const pendingAdds=[...pending.values()].filter(c=>c.item.mode==="pocket_supply"&&
-      c.item.path.startsWith(`/pocket_supply/${who}/`)&&c.item.expected[0]===0&&!c.error).length;
+      c.item.path.startsWith(`/pocket_supply/${who}/`)&&String(c.item.expected[0])==="0"&&!c.error).length;
     let remaining=(supplies.owners[who].free??0)-pendingAdds;
     for(const row of supplies.items.filter(r=>!r.experimental)){
       const item=row.owners[who];
@@ -8151,6 +8160,33 @@ function planPocketRefill(supplies,owners,pending){
     }
   }
   return result;
+}
+
+function renderCollectiblePockets(parent,rows){
+  const add=(host,tag,label="",className="")=>{
+    const node=document.createElement(tag);node.textContent=label;node.className=className;host.append(node);return node;
+  };
+  const panel=add(parent,"section","","pocket-supplies collectible-pockets");
+  add(panel,"h3","Pocket collectibles");
+  add(panel,"p","Edit the quantities carried by each character. Found locations, sold totals and awards remain independent. Enter a positive whole amount; 0 means no saved pocket row.","muted");
+  add(panel,"p","Larger quantities are experimental. The maximum in game is unknown; the right column shows captures from actual play.","muted");
+  const table=add(panel,"table","","pocket-table");
+  const head=add(add(table,"thead"),"tr");
+  for(const name of ["Collectible","Lucia","Jason","Observed"]){add(head,"th",name).scope="col";}
+  const body=add(table,"tbody");
+  for(const row of rows){
+    const tr=add(body,"tr");
+    add(tr,"th",row.label).scope="row";
+    for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
+      const cell=add(tr,"td");const item=row.owners[who];
+      if(!item){add(cell,"span","Unknown","muted");continue;}
+      const input=inputFor(item);input.setAttribute("aria-label",`Quantity · ${title} · ${row.label}`);
+      cell.append(input);bindPendingInput(input,item);
+      const sync=()=>{cell.dataset.changed=String(state.pending.has(pendingKey(item)));};
+      input.addEventListener("input",sync);input.addEventListener("change",sync);sync();
+    }
+    add(tr,"td",String(row.observed),"muted");
+  }
 }
 
 function renderPocketSupplies(parent,supplies,fields,searching){
