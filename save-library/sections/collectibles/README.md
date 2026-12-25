@@ -1,5 +1,16 @@
 # Collections and Kenton
 
+## Personal story items
+
+| Reward | Direct award | Item | Observed pocket | Snapshots |
+| --- | --- | --- | --- | ---: |
+| Rosebud’s Crystal | 6ab09730 | 0dbbeca3 | Jason | 3 of 19 |
+| Motel Painkillers | 4587b532 | 3adcab33 | Lucia | 4 of 19 |
+
+Each award contains just one direct item. Every observed item was a single unequipped row without children, in list 1 under its character’s root at slot dfb35a06. Each observed owner had a single matching award in history. The three crystal sightings share an item GUID, so they represent one known acquisition across related saves.
+
+Keep the physical object independent of the history, story triggers and world clear data. Always check both characters before adding. To determine whether a missing item can be restored during its mission, save before receiving it, after receiving it and after the next related interaction. Check the pocket, objective and award history independently on reload.
+
 ## Kenton site access and detector range
 
 Shipwrecks 1 through 5 use 5e972853, 50c48cae, cb3a81a4, fd016531 and 377fda29 respectively. The north dive site uses 04424a90 and the west site uses 14aef3b6. In 19 distinct snapshots, 15 had all seven at zero and four had all seven at 2. Detector range extension 3698eb9f was at 2 in only three. All eight targets have individual single-flag unlock rules.

@@ -5955,11 +5955,12 @@ function renderBankPayees(parent,data,query=""){
 function renderRewardDocuments(parent){
   if(state.selectedDomain!=="collections"||state.selectedSubnav!=="exploration"||!state.rewardDocuments)return 0;
   const data=state.rewardDocuments,query=(state.query||"").trim().toLowerCase();
-  if(query&&!data.rows.some(r=>("Collection reward documents "+r.name+" "+r.location).toLowerCase().includes(query)))return 0;
+  const valuables=data.valuables||[],storyItems=data.storyItems||[],pocketItems=[...valuables,...storyItems];
+  if(query&&!data.rows.some(r=>("Collection reward documents "+r.name+" "+r.location).toLowerCase().includes(query))&&!pocketItems.some(r=>("Collection valuables story items "+r.name+" "+r.location).toLowerCase().includes(query)))return 0;
   const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;};
   const panel=add(parent,"details",null,"phone-panel reward-documents");
-  panel.open=!!query||data.rows.some(r=>r.control&&state.pending.has(pendingKey(r.control)));
-  add(panel,"summary",`Collection reward documents · ${data.rows.filter(r=>r.state==="Present").length} / 2 present`);
+  panel.open=!!query||[...data.rows,...pocketItems].some(r=>r.control&&state.pending.has(pendingKey(r.control)));
+  add(panel,"summary",`Collection rewards · Documents ${data.rows.filter(r=>r.state==="Present").length} / 2 present`);
   add(panel,"p","Adds missing physical documents to the recorded inventory location. Award history and collection progress remain independent. Adding the service card does not provide verified towing access, vehicles or story completion.","muted");
   const bulk=add(panel,"button","Add missing documents","secondary");bulk.type="button";
   const table=add(add(panel,"div",null,"phone-table-wrap"),"table",null,"phone-table");
@@ -5981,6 +5982,27 @@ function renderRewardDocuments(parent){
       controls.push({item,input,status});input.addEventListener("change",update);
     }else if(row.reason)add(action,"small",row.reason,"muted");
   }
+  for(const [rows,title,hint,column] of [[valuables,"Collectible valuables","Adds the missing physical collectible to Jason’s pocket. Saved award history and world pickup progress stay independent.","Valuable"],
+      [storyItems,"Story pocket items","Individual optional addition of the mission item to Lucia’s pocket. Story completion, consumables and award history stay independent.","Story item"]]){
+    if(!rows.length)continue;
+    const section=add(panel,"section",null,"collection-valuables");
+    add(section,"h4",title);
+    add(section,"p",hint,"muted");
+    const t=add(add(section,"div",null,"phone-table-wrap"),"table",null,"phone-table");
+    const head=add(add(t,"thead"),"tr");for(const label of [column,"Saved inventory","Award history","Add"])add(head,"th",label).scope="col";
+    const body=add(t,"tbody");
+    for(const row of rows){
+      const tr=add(body,"tr"),label=add(tr,"th",row.name);label.scope="row";
+      add(label,"small",row.location,"muted document-note");
+      add(tr,"td",row.state,row.state==="Present"?"good":"muted");
+      add(tr,"td",row.owner[0].toUpperCase()+row.owner.slice(1)+" · "+(row.history[row.owner]??"Unknown"));
+      const cell=add(tr,"td");
+      if(row.control){const item=row.control,wrap=add(cell,"label"),input=inputFor(item);input.setAttribute("aria-label",item.label);wrap.append(input);
+        const status=add(wrap,"span","Add");bindPendingInput(input,item);
+        const refresh=()=>{input.checked=state.pending.has(pendingKey(item));status.textContent=input.checked?"Pending add":"Add";};input.addEventListener("change",refresh);refresh();
+      }else if(row.reason)add(cell,"small",row.reason,"muted");else add(cell,"small","Saved","muted");
+    }
+  }
   function update(){
     for(const {item,input,status} of controls){input.checked=state.pending.has(pendingKey(item));status.textContent=input.checked?"Pending add":"Add";}
     const available=controls.filter(c=>!c.input.checked).length;
@@ -5990,7 +6012,7 @@ function renderRewardDocuments(parent){
     for(const {item} of controls)if(!state.pending.has(pendingKey(item)))state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"collections",tab:"exploration"}});
     update();refreshApplyButton();
   };
-  update();return data.rows.length;
+  update();return data.rows.length+pocketItems.length;
 }
 
 function renderRadioFlags(parent){
@@ -12202,7 +12224,7 @@ function pendingDetails(c) {
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
-  if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
+  if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical "+(item.recordKind||"document")};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
   if(item.mode==="race_access")return {title:item.recordName+" · Race access",change:value?"Locked → Unlocked":"Unlocked → Locked"};

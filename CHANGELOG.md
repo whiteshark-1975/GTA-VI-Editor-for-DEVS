@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Restore Rosebud’s Crystal and motel painkillers to the observed character’s pocket independently of story progress.
+
 - Edit Pay ’n’ Spray vehicle sales availability independently. Review the story triggers behind all 11 Help records before changing them.
 
 - Choose missing equipment for one character or both. Include shared access for the Slim Jim, Snap Gun and Cut-Off Tool and the existing Dye Pack Jammer shop offer, or add physical tools alone.

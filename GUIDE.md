@@ -296,6 +296,8 @@ Inspect the **Acquired** flag for each tool, including binoculars, flashlight, d
 
 ## Collections
 
+Restore **Rosebud’s Crystal** to Jason or **Motel Painkillers** to Lucia as individual pocket items. Check the owner and existing award history before applying. Adding an item leaves the related mission and its world pickup unchanged.
+
 Open **Treasure site availability** under Kenton’s treasures. Change one location or all five shipwrecks and both dive sites. The metal detector range upgrade has its own checkbox. Your pickup records, charter progress and cash remain unchanged.
 
 Restore the Wyman Tow Service Card in shared documents or the Old Dossier in Lucia’s pocket. You can add both missing items together. The editor keeps award history separate and leaves the towing service, vehicle restorations and story progress unchanged.

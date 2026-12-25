@@ -3138,3 +3138,6 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .shared-tool-sets td small,.shared-tool-sets th small{display:block;font-size:11px}
 
 .help-gate-table .help-story-trigger{color:#8ed8cc;font-weight:600}
+
+.collection-valuables{margin-top:14px;padding-top:12px;border-top:1px solid #2d485e}
+.collection-valuables h4{margin:0 0 6px}
