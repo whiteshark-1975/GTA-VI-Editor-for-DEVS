@@ -5,7 +5,7 @@ import equipment_inventory as equipment
 import featurelib as fl
 import guns
 import items
-import heistprep
+import root_inventory
 
 MODE='equipment_tool_grant'
 SECTION=fl.hexid(guns.SEC)
@@ -43,38 +43,8 @@ def snapshot(save):
     return result
 
 
-class ToolRows:
-    def __init__(self,view,ids):
-        self.rows=[dict(list=1,item=ident,slot=equipment.TOOL_SLOT,parent=('old',view['root']),qty=1,eq=False,extra={}) for ident in ids]
-
-
 def add(raw,who,ids):
-    """Append exact verified root tools with existing GUID allocation and column verification."""
-    save=fl.Save(raw)
-    if sum(e[0]==guns.SEC for e in save.ents)!=1:raise fl.FeatureError('items_layout')
-    text=save.text(guns.SEC);top,invs=guns._inventories(text);nth=guns.NTH[who];view=guns._view(invs[nth],who)
-    if not ids or len(ids)!=len(set(ids)) or not set(ids)<=set(keys().values()) or any(r['item'] in ids for r in view['rows']):
-        raise fl.FeatureError('not_offered')
-    if items.item_over(len(view['items']),len(ids),who):raise items.item_limit(who,len(view['items']),len(ids))
-    high,used,low=items._console(invs)
-    def next_guid():
-        nonlocal low
-        while True:
-            low+=1
-            if low>fl.M32:raise fl.FeatureError('guid_overflow')
-            guid=(high<<32)|low
-            if guid not in used:used.add(guid);return items._signed(guid)
-    values,parents,entries,_=items._layout(ToolRows(view,ids),invs[nth],next_guid)
-    updated=items._edit(text,nth,invs[nth],values,parents,entries,[])
-    after_top,after_invs=guns._inventories(updated)
-    if len(invs)!=len(after_invs) or {k:v for k,v in top.items() if k!=guns.K_INVS}!={k:v for k,v in after_top.items() if k!=guns.K_INVS}:
-        raise fl.FeatureError('verify_failed')
-    for index,(old,new) in enumerate(zip(invs,after_invs,strict=True)):
-        if index==nth:items._verify(old,new,who,values,parents,entries,[],None)
-        elif old!=new:raise fl.FeatureError('verify_failed')
-    save.set_text(guns.SEC,updated);built=save.build()
-    heistprep._others_unchanged(raw,built,guns.SEC,updated)
-    return built
+    return root_inventory.append(raw,who,ids,equipment.TOOL_SLOT,keys().values())
 
 
 def apply(stage,original,changes,error):

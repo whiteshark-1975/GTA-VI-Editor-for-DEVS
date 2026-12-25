@@ -185,6 +185,8 @@ In **Standouts**, choose **Mark kits collected** to edit the separate kit flags.
 
 ## Weapons
 
+Restore Jason’s missing gun shop coupons individually or together. Existing coupons stay in place. The modification coupon was observed in saves. The weapon coupon uses the matching catalogue template and needs an in-game check. This leaves the tutorial, purchases and award history untouched. The shop decides whether to apply a discount.
+
 Choose a mission loadout to compare its equipment with the specified character’s inventory. Select missing base weapons individually or together. Mission ammunition and temporary effects describe the original scene. Applying the weapons leaves story progress, temporary effects and equipped hand unchanged.
 
 Filter variants by store and compare prices. Check each character separately. For an owned kit with an independent award, you can record missing award history without buying another copy. Existing history is preserved, including repeated grants. Linked awards follow the ownership controls.

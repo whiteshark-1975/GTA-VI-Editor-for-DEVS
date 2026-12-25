@@ -573,6 +573,7 @@ async function readFields(request){
   state.menu = payload.menu || [];
   state.consumptionHistory = payload.consumptionHistory || [];
   state.weaponExtras = payload.weaponExtras || [];
+  state.weaponCoupons = payload.weaponCoupons || null;
   state.weaponCosmetics = payload.weaponCosmetics || [];
   state.missionLoadouts = payload.missionLoadouts || [];
   state.animalHistory = payload.animalHistory || [];
@@ -2833,7 +2834,7 @@ function renderFields() {
   const extraCount=renderAdditionalStats(statsExtras);
   if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
   const games=state.selectedDomain==="activities"&&state.selectedSubnav==="games";
-  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list);
+  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -8836,6 +8837,45 @@ function renderVariantAwardHistory(cell,row,owner){
   }
 }
 
+function renderWeaponCoupons(parent){
+  if(state.selectedDomain!=="weapons"||state.selectedSubnav!=="guns"||!state.weaponCoupons)return 0;
+  const data=state.weaponCoupons;
+  const query=(state.query||"").trim().toLowerCase();
+  if(query&&!data.rows.some(r=>("Jason gun shop tutorial coupons "+r.name).toLowerCase().includes(query)))return 0;
+  const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;};
+  const panel=add(parent,"details",null,"phone-panel weapon-coupons");
+  panel.open=!!query||data.rows.some(r=>r.control&&state.pending.has(pendingKey(r.control)));
+  add(panel,"summary",`Jason · Gun shop tutorial coupons · ${data.rows.filter(r=>r.state==="Present").length} / 2 present`);
+  add(panel,"p","Adds missing physical coupon rows only. Award history, weapon ownership, statistics and tutorial progress remain separate. Discount redemption and tutorial replay are unverified.","muted");
+  const bulk=add(panel,"button","Restore missing pair","secondary");bulk.type="button";
+  const table=add(add(panel,"div",null,"phone-table-wrap"),"table",null,"phone-table");
+  const head=add(add(table,"thead"),"tr");for(const name of ["Coupon","Saved inventory","Action"])add(head,"th",name).scope="col";
+  const body=add(table,"tbody"),controls=[];
+  for(const row of data.rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.name);label.scope="row";
+    if(row.inferred)add(label,"small","Catalogue-based layout · unverified in-game","muted coupon-note");
+    add(tr,"td",row.state,row.state==="Present"?"good":"muted");
+    const action=add(tr,"td");
+    if(row.control){
+      const item=row.control,wrap=add(action,"label"),input=inputFor(item);
+      input.setAttribute("aria-label",item.label+" · Jason");wrap.append(input);
+      const status=add(wrap,"span","Add");bindPendingInput(input,item);
+      controls.push({item,input,status});input.addEventListener("change",update);
+    }else if(row.reason)add(action,"small",row.reason,"muted");
+  }
+  function update(){
+    for(const {item,input,status} of controls){input.checked=state.pending.has(pendingKey(item));status.textContent=input.checked?"Pending add":"Add";}
+    const available=controls.filter(c=>!c.input.checked).length;
+    bulk.textContent="Restore missing pair · "+available;
+    bulk.disabled=!available||data.rows.some(r=>r.state==="Unknown");
+  }
+  bulk.onclick=()=>{
+    for(const {item} of controls)if(!state.pending.has(pendingKey(item)))state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"weapons",tab:"guns"}});
+    update();refreshApplyButton();
+  };
+  update();return data.rows.length;
+}
+
 function renderWeaponShops(list){
   if(!state.weaponShops?.length)return;
   const label=document.createElement("label");
@@ -11581,6 +11621,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
   if(item.mode==="equipment_tool_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped tool"+(item.catalogueOnly?" · Catalogue-based, in-game unverified":"")};
   if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};
   if(item.mode==="ambient_interaction")return {title:item.recordName+" · "+item.label,change:value?"Not recorded → Recorded":"Recorded → Not recorded"};

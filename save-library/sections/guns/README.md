@@ -1,5 +1,13 @@
 # Weapons, variants and ammo
 
+## Jason’s gun shop coupons
+
+The OpenSix gun shop tutorial award 3242b90b grants one weapon coupon 5c299a4b and one modification coupon ac012f8a with the same recipient selector 5ba5bba2. Award 345b383b targets just the modification coupon. The item templates under /77378909 and /0622eda3/c53812ff match after substituting their item IDs. The generic catalogue slot d7e2d44a means slotid_any. Use the actual observed slotid_coupon 8966f3aa.
+
+Across 19 distinct saves Jason has ten instances of tutorial history in 767f4a33. Nine retain the modification coupon and one has neither coupon. Lucia has neither the tutorial history nor either coupon. C01-008 has no coupon before the shop. C01-009 through C01-014 retain one unequipped modification coupon in Jason’s first list under the character root after the rifle purchase. Preserve the recorded history independently of current possession.
+
+The weapon coupon uses the same layout by inference. To verify, capture the tutorial after the clerk grants the pair and before selecting a weapon if saving is possible. Otherwise inspect prices on a fresh copy with a restored coupon and compare inventory immediately after purchase. Check whether each coupon disappears separately. No price reduction is established by the internal name alone.
+
 ## Mission weapon loadouts
 
 The inventory loadout XML contains 569 named sets. Normalize whitespace and case before resolving its 288 distinct weapon references. The weapon-reference table retains 268 preset or recipe pairs and 14 direct specifications covering 84 distinct weapons. The six other entries have no exact resolution. Inspect the missing club, double-barrel, putter and two modded recipes in a matching build's weapon definitions. One apparent weapon field names another loadout. Do not silently substitute a similar item.
