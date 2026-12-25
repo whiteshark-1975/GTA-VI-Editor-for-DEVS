@@ -1,0 +1,317 @@
+{
+  "2eed1c67": {
+    "lookup": "garment_s01_shadessquare_fr1_004_010",
+    "label": "247 Gas Station",
+    "observations": 1
+  },
+  "7ca3bc3f": {
+    "lookup": "garment_s01_shadessquare_mr1_004_018",
+    "label": "247 Gas Station",
+    "observations": 1
+  },
+  "640dad7a": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_033_015",
+    "label": "247 Gas Station",
+    "observations": 1
+  },
+  "2788db88": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_024_019",
+    "label": "247 Gas Station",
+    "observations": 1
+  },
+  "c2896a70": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_033_017",
+    "label": "247",
+    "observations": 1
+  },
+  "c04c0dec": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_024_020",
+    "label": "247",
+    "observations": 1
+  },
+  "9d75c1c1": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_019_003",
+    "label": "Ajax Gym",
+    "observations": 2
+  },
+  "cc4c41a7": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_001_003",
+    "label": "Ajax Gym",
+    "observations": 2
+  },
+  "65b0dae8": {
+    "lookup": "garment_s01_tanktopcasual_fr1_001_015",
+    "label": "247",
+    "observations": 1
+  },
+  "73a4f82a": {
+    "lookup": "garment_s01_tanktopcasual_mr1_011_005",
+    "label": "247",
+    "observations": 1
+  },
+  "4b2a4865": {
+    "lookup": "garment_s01_shadessquare_fr1_004_009",
+    "label": "247",
+    "observations": 1
+  },
+  "6b0218fc": {
+    "lookup": "garment_s01_shadessquare_mr1_004_017",
+    "label": "247",
+    "observations": 1
+  },
+  "0dd22c86": {
+    "lookup": "garment_s01_tanktopcasual_mr1_011_003",
+    "label": "247",
+    "observations": 1
+  },
+  "46b43f79": {
+    "lookup": "garment_s01_shadessquare_fr1_004_007",
+    "label": "247",
+    "observations": 1
+  },
+  "d402ead0": {
+    "lookup": "garment_s01_shadessquare_mr1_004_015",
+    "label": "247",
+    "observations": 1
+  },
+  "f44ef832": {
+    "lookup": "garment_s01_tanktopcasual_fr1_001_013",
+    "label": "247",
+    "observations": 1
+  },
+  "e52f08ec": {
+    "lookup": "garment_s01_shadessquare_fr1_004_011",
+    "label": "247",
+    "observations": 1
+  },
+  "8779d1eb": {
+    "lookup": "garment_s01_shadessquare_mr1_004_019",
+    "label": "247",
+    "observations": 1
+  },
+  "a8d13700": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_033_016",
+    "label": "247",
+    "observations": 1
+  },
+  "5f8c4952": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_024_037",
+    "label": "247",
+    "observations": 1
+  },
+  "b6f9fd15": {
+    "lookup": "garment_s01_hatcapcasual_mr1_006_010",
+    "label": "Xero Gas Station",
+    "observations": 1
+  },
+  "5dc922d9": {
+    "lookup": "garment_s01_hatcapcasual_fr1_006_006",
+    "label": "Xero Gas Station",
+    "observations": 1
+  },
+  "5a0ad580": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_031_005",
+    "label": "Xero Gas Station",
+    "observations": 1
+  },
+  "84a12db3": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_012_043",
+    "label": "Xero Gas Station",
+    "observations": 1
+  },
+  "14ed5bec": {
+    "lookup": "garment_s01_shadessquare_fr1_004_008",
+    "label": "247",
+    "observations": 1
+  },
+  "a5ce0e67": {
+    "lookup": "garment_s01_shadessquare_mr1_004_016",
+    "label": "247",
+    "observations": 1
+  },
+  "0ab324fe": {
+    "lookup": "garment_s01_tanktopcasual_fr1_001_014",
+    "label": "247",
+    "observations": 1
+  },
+  "1ba1c825": {
+    "lookup": "garment_s01_tanktopcasual_mr1_011_004",
+    "label": "247",
+    "observations": 1
+  },
+  "7166c9d2": {
+    "lookup": "garment_s01_hatcapcasual_mr1_006_005_033",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "72d70cbf": {
+    "lookup": "garment_s01_hatcapcasual_fr1_006_002_033",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "c62b1d1b": {
+    "lookup": "garment_s01_hatcapcasual_fr1_006_001_607",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "db310577": {
+    "lookup": "garment_s01_hatcapcasual_mr1_006_004_607",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "4d3b8346": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_033_007_701",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "8043ca76": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_024_015_701",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "dd566590": {
+    "lookup": "garment_s01_tanktopcasual_mr1_001_004_033",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "1502a7a3": {
+    "lookup": "garment_s01_tanktopcasual_fr1_001_002_033",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "6bca4653": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_033_008_001",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "62e73075": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_024_016_001",
+    "label": "Dirt Merchants",
+    "observations": 1
+  },
+  "7008e58c": {
+    "lookup": "garment_s01_tanktopcasual_fr1_000_018",
+    "label": "Coastal Auto Care",
+    "observations": 2
+  },
+  "df8449ca": {
+    "lookup": "garment_s01_tanktopcasual_mr1_001_074",
+    "label": "Coastal Auto Care",
+    "observations": 2
+  },
+  "fbf8dd4a": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_033_013",
+    "label": "Coastal Auto Care",
+    "observations": 2
+  },
+  "fe0d83d7": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_035_008",
+    "label": "Coastal Auto Care",
+    "observations": 2
+  },
+  "2a7de5dd": {
+    "lookup": "garment_s01_tanktopcasual_mr1_011_001",
+    "label": "247",
+    "observations": 1
+  },
+  "3e570229": {
+    "lookup": "garment_s01_tanktopcasual_fr1_000_017",
+    "label": "247",
+    "observations": 1
+  },
+  "22ce77ae": {
+    "lookup": "garment_s01_shadessquare_fr1_004_005",
+    "label": "247",
+    "observations": 1
+  },
+  "b561ad8e": {
+    "lookup": "garment_s01_shadessquare_mr1_004_013",
+    "label": "247",
+    "observations": 1
+  },
+  "c8a9cfe2": {
+    "lookup": "garment_s01_shadessquare_fr1_004_013",
+    "label": "Xero Gas + 247",
+    "observations": 1
+  },
+  "83054a36": {
+    "lookup": "garment_s01_shadessquare_mr1_004_021",
+    "label": "Xero Gas + 247",
+    "observations": 1
+  },
+  "7b585c0f": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_033_018",
+    "label": "Xero Gas + 247",
+    "observations": 1
+  },
+  "cf26aba1": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_024_021",
+    "label": "Xero Gas + 247",
+    "observations": 1
+  },
+  "3499e239": {
+    "lookup": "garment_s01_shoessneakers_mr1_050_013",
+    "label": "Eris",
+    "observations": 1
+  },
+  "b3ee0945": {
+    "lookup": "garment_s01_tshirtcrewneck_fr1_031_007",
+    "label": "Trotman's",
+    "observations": 1
+  },
+  "2e6e0a66": {
+    "lookup": "garment_s01_tshirtcrewneck_mr1_012_045",
+    "label": "Trotman's",
+    "observations": 1
+  },
+  "d3f68f2e": {
+    "lookup": "garment_s01_hatcapcasual_fr1_006_008",
+    "label": "Trotman's",
+    "observations": 1
+  },
+  "8985222c": {
+    "lookup": "garment_s01_hatcapcasual_mr1_006_012",
+    "label": "Trotman's",
+    "observations": 1
+  },
+  "f004921b": {
+    "lookup": "garment_s01_shadessquare_fr1_004_006",
+    "label": "247",
+    "observations": 1
+  },
+  "971f710a": {
+    "lookup": "garment_s01_shadessquare_mr1_004_014",
+    "label": "247",
+    "observations": 1
+  },
+  "3844816a": {
+    "lookup": "garment_s01_tanktopcasual_mr1_011_002",
+    "label": "247",
+    "observations": 1
+  },
+  "1a2fc3f7": {
+    "lookup": "garment_s01_tanktopcasual_fr1_001_011",
+    "label": "247",
+    "observations": 1
+  },
+  "51a165ae": {
+    "lookup": "garment_s01_shadessquare_mr1_004_005_001",
+    "label": "247",
+    "observations": 1
+  },
+  "9607bcbb": {
+    "lookup": "garment_s01_shadessquare_fr1_004_001_001",
+    "label": "247",
+    "observations": 1
+  },
+  "edb94a31": {
+    "lookup": "garment_s01_tanktopcasual_fr1_001_001_211",
+    "label": "247",
+    "observations": 1
+  },
+  "cc803476": {
+    "lookup": "garment_s01_tanktopcasual_mr1_001_064",
+    "label": "247",
+    "observations": 1
+  }
+}

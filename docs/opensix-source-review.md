@@ -1,5 +1,9 @@
 # OpenSix source review · 25 December 2026
 
+## Wardrobe shop references
+
+Use Shop reference in Wardrobe to narrow the garment list, select individual items or grant the filtered group. The catalogue links 31 Lucia garments and 32 Jason garments to nine shop labels. Changing stores excludes previous selections from other stores. The reference does not guarantee current stock. Saved availability is separate from inventory.
+
 ## Vehicle builds and compatible parts
 
 In Garage choose a destination and search source configurations by model and preset. Of 3,514 structurally verified builds, 2,094 pass the ordinary garage picker checks. Comparison entries explain what is missing. Choosing a preset applies the source build, not later changes made to a donor car. Official standout discovery remains independent. Parts are scoped to model, base specification and slot. The combined catalogue contains 468 additional mods on 267 models, including 237 stitching colours. Source conditions and in-game appearance still require console testing.

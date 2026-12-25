@@ -10,6 +10,7 @@ import items
 import progression_catalog as pc
 import wardrobe_fields as wardrobe
 import item_swatches
+import garment_shop_links
 import garage_shop_services
 
 
@@ -44,7 +45,7 @@ def snapshot(raw,who):
         for key,row in catalogue().items():
             if row['owner']!=who:continue
             field=fields.get(key)
-            result.append(dict(**row,id=key,shopSwatch=item_swatches.get(key),owned=int(key,16) in owned,
+            result.append(dict(**row,id=key,shopSwatch=item_swatches.get(key),shopLabel=garment_shop_links.label(key),owned=int(key,16) in owned,
                                state='Unknown' if field is None else 'Available' if field['value']==field['target'] else 'Locked',
                                control=field if field and field['value']!=field['target'] else None))
         return sorted(result,key=lambda r:(r['label'].casefold(),r['detail']))

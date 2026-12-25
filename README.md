@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Wardrobe can filter 63 garments by nine shop labels and scope bulk grants to matching items.
+
 Browse 3,514 source builds, select eligible configurations and customize vehicles with 468 additional distinct mods.
 
 Search and change 437 named active content flags with independent saved-state indicators.

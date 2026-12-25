@@ -13748,6 +13748,14 @@ function shopColourOptions(select,rows){
   for(const name of [...new Set(rows.map(r=>sourceColourFamily(r.shopSwatch)))].sort())select.append(new Option(name,name));
 }
 
+function wardrobeShopMatches(row,shop){
+  return !shop||shop==="@known"&&Boolean(row.shopLabel)||shop==="@unknown"&&!row.shopLabel||row.shopLabel===shop;
+}
+function wardrobeShopOptions(select,labels){
+  select.append(new Option("All shop references",""),new Option("Any named shop","@known"),new Option("No named shop","@unknown"));
+  for(const name of labels||[])select.append(new Option(name,name));
+}
+
 function renderWardrobe(list) {
   const page=state.fields[0];
   $("#fieldTotal").textContent="";
@@ -13793,7 +13801,7 @@ function renderWardrobe(list) {
   const results=add(root,"div");
   const pages = view.pages ||= {};
   let {group,filter}=view;
-  let evidence=view.evidence||"all",colour=view.colour||"";
+  let evidence=view.evidence||"all",colour=view.colour||"",shop=view.shop||"";
   const target=state.reviewTarget;
   if(who==="lucia"&&target?.mode==="story_hair")group="Story hair";
   if(target?.mode==="tattoo_edit"||target?.mode==="catalog_unlock"&&page.tattooRewardSets?.some(g=>g.targets.some(t=>t.control?.path===target.path)))group="Tattoos";
@@ -13808,7 +13816,7 @@ function renderWardrobe(list) {
       [clothingTarget]=matches;
       group=target.wardrobeGroup==="All"?"All":clothingTarget.group;
       filter="All";
-      evidence="all";colour="";
+      evidence="all";colour="";shop="";
       if(clothingTarget.extra)view.extra=true;
       $("#fieldSearch").value="";
     }
@@ -13856,8 +13864,8 @@ function renderWardrobe(list) {
       if(group!=="All"&&row.group!==group) return false;
       if(row.extra&&!view.extra) return false;
       if(styleView ? (!row.styleFamily||JSON.stringify([row.layer,row.styleFamily])!==styleView.key)
-        : !match(row.name,row.group,...row.aliases)) return false;
-      return (!colour||sourceColourFamily(row.shopSwatch)===colour)&&wardrobeEvidenceMatch(row,evidence)&&
+        : !match(row.name,row.group,row.shopLabel,...row.aliases)) return false;
+      return wardrobeShopMatches(row,shop)&&(!colour||sourceColourFamily(row.shopSwatch)===colour)&&wardrobeEvidenceMatch(row,evidence)&&
         (filter==="All"||(filter==="Owned"?row.owned:filter==="Missing"?!row.owned:row.reason==="Wearing"));
     };
     const abort=new AbortController();
@@ -13908,6 +13916,8 @@ function renderWardrobe(list) {
     selectEvidence.setAttribute("aria-label","Catalogue evidence for selection");
     for(const [key,label] of wardrobeEvidenceOptions)add(selectEvidence,"option","",label).value=key;
     selectEvidence.value=evidence;
+    const selectShop=add(add(manual,"label","wd-evidence-filter","Shop reference "),"select");
+    selectShop.setAttribute("aria-label","Shop reference for selection");wardrobeShopOptions(selectShop,page.shopLabels);selectShop.value=shop;
     const selectionTools=add(manual,"div","wd-selection-tools");
     const selectMatching=button(selectionTools,"Select matching missing",()=>setMatching(true));
     const clearMatching=button(selectionTools,"Clear matching",()=>setMatching(false));
@@ -14017,9 +14027,9 @@ function renderWardrobe(list) {
       add(packDraft,"small","muted","Uses verified saved garment states. Review the draft before applying.");
     }
     const selectionKey=(owner,id)=>owner+"/item/"+id;
-    const selectionFilter=(row,owner)=>state.wardrobeSelection.has(selectionKey(owner,row.id));
-    const pickerMatches=row=>wardrobeEvidenceMatch(row,selectEvidence.value)&&
-      [row.name,row.group,...row.aliases].join(" ").toLowerCase().includes(search.value.trim().toLowerCase());
+    const selectionFilter=(row,owner)=>wardrobeShopMatches(row,selectShop.value)&&state.wardrobeSelection.has(selectionKey(owner,row.id));
+    const pickerMatches=row=>wardrobeShopMatches(row,selectShop.value)&&wardrobeEvidenceMatch(row,selectEvidence.value)&&
+      [row.name,row.group,row.shopLabel,...row.aliases].join(" ").toLowerCase().includes(search.value.trim().toLowerCase());
     function setMatching(on){
       if(on){
         const candidates=planWardrobeBulk(activePages,pickerMatches,
@@ -14125,7 +14135,7 @@ function renderWardrobe(list) {
         const key=selectionKey(who,row.id);
         tick.checked=state.wardrobeSelection.has(key);
         const text=add(line,"span","",ownerLabel(who)+" · "+row.name);
-        add(text,"small","muted",[row.owned?"Owned":"Missing",wardrobePriceLabel(row,estimateToggle.checked),wardrobeEvidenceLabel(row),row.awardItem?"Item grant in award catalogue":""].filter(Boolean).join(" · "));
+        add(text,"small","muted",[row.owned?"Owned":"Missing",wardrobePriceLabel(row,estimateToggle.checked),wardrobeEvidenceLabel(row),row.shopLabel?"Shop reference: "+row.shopLabel:"",row.awardItem?"Item grant in award catalogue":""].filter(Boolean).join(" · "));
         tick.onchange=()=>{
           if(tick.checked) state.wardrobeSelection.add(key);
           else state.wardrobeSelection.delete(key);
@@ -14175,6 +14185,7 @@ function renderWardrobe(list) {
     estimateToggle.onchange=()=>{drawChoices();preview();};
     budgetInput.oninput=preview;
     search.oninput=selectEvidence.onchange=()=>{pickerPage=0;drawChoices();};
+    selectShop.onchange=()=>{pickerPage=0;drawChoices();preview();};
     packSearch.oninput=()=>{drawPacks();preview();};
     rewardSearch.oninput=drawRewardChoices;
     rewardSelect.onchange=()=>{rewardChoice=activeRewards.find(set=>set.key===rewardSelect.value)||null;preview();};
@@ -14345,6 +14356,7 @@ function renderWardrobe(list) {
     const category=add(filters,"select");category.setAttribute("aria-label","Clothing shop category");category.add(new Option("All categories",""));
     for(const name of [...new Set(data.map(r=>r.category))].sort())category.add(new Option(name,name));
     const colourFilter=add(filters,"select");colourFilter.setAttribute("aria-label","Clothing shop colour");shopColourOptions(colourFilter,data);
+    const shopFilter=add(filters,"select");shopFilter.setAttribute("aria-label","Clothing offer shop reference");wardrobeShopOptions(shopFilter,page.shopLabels);
     const filter=add(filters,"select");filter.setAttribute("aria-label","Clothing shop status");
     for(const [v,n] of [["all","All offers"],["locked","Locked"],["available","Available"],["owned","Owned"],["unowned","Not owned"]])filter.add(new Option(n,v));
     const tools=add(box,"div","listing-tools");const bulk=add(tools,"button","secondary","Unlock matching offers");bulk.type="button";
@@ -14359,7 +14371,7 @@ function renderWardrobe(list) {
       return [...state.pending.values()].some(c=>c.item.section===r.control.section&&c.item.path===r.control.path||c.item.mode==="wardrobe"&&(c.item.path.endsWith("/"+r.id)||c.value===r.id||Array.isArray(c.value)&&JSON.stringify(c.value).includes(r.id))||c.item.mode==="salon_edit"&&c.value===r.id);
     }
     const canUnlock=r=>r.control&&!conflict(r);
-    const matches=()=>data.filter(r=>r.label.toLowerCase().includes(search.value.trim().toLowerCase())&&(!category.value||r.category===category.value)&&(!colourFilter.value||sourceColourFamily(r.shopSwatch)===colourFilter.value)&&
+    const matches=()=>data.filter(r=>[r.label,r.shopLabel].join(" ").toLowerCase().includes(search.value.trim().toLowerCase())&&wardrobeShopMatches(r,shopFilter.value)&&(!category.value||r.category===category.value)&&(!colourFilter.value||sourceColourFamily(r.shopSwatch)===colourFilter.value)&&
       (filter.value==="all"||filter.value===r.state.toLowerCase()||filter.value==="owned"&&r.owned||filter.value==="unowned"&&!r.owned));
     function queue(chosen){
       for(const row of chosen.filter(canUnlock)){
@@ -14375,6 +14387,7 @@ function renderWardrobe(list) {
         const tr=add(rows,"tr"),label=add(tr,"th","",row.label);label.scope="row";
         shopSwatchChip(label,row.shopSwatch);
         if(row.detail)add(label,"small","muted document-note",row.detail);
+        if(row.shopLabel)add(label,"small","muted document-note","Shop reference: "+row.shopLabel);
         add(tr,"td","muted",row.category);add(tr,"td",row.state==="Available"?"good":"muted",row.state);
         add(tr,"td",row.owned?"good":"muted",row.owned?"Owned":"Not owned");
         const cell=add(tr,"td");
@@ -14385,7 +14398,7 @@ function renderWardrobe(list) {
       }
     }
     if(state.reviewTarget?.mode==="catalog_unlock")search.value=data.find(r=>r.control?.path===state.reviewTarget.path)?.label||"";
-    search.oninput=category.onchange=filter.onchange=colourFilter.onchange=draw;bulk.onclick=()=>queue(matches());draw();
+    search.oninput=category.onchange=filter.onchange=colourFilter.onchange=shopFilter.onchange=draw;bulk.onclick=()=>queue(matches());draw();
   }
   function tattooEditor(){
     const data=page.tattoos;
@@ -15321,7 +15334,7 @@ function renderWardrobe(list) {
     const groups=[...new Set(clothes.map(r=>r.group))].sort();
     const main=["Wearing now","Body",...(who==="lucia"?["Story hair","Salon"]:[]),"Barber","Tattoos","Shop availability","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
     if (!main.includes(group) && !groups.includes(group)) group="All";
-    Object.assign(view,{group,filter,evidence,colour});
+    Object.assign(view,{group,filter,evidence,colour,shop});
     for (const name of [...main,...groups]) {
       button(main.includes(name)?tabs:categories,name,()=>{styleView=null;group=name;draw();refreshApplyLabel();},group===name);
     }
@@ -15363,7 +15376,11 @@ function renderWardrobe(list) {
     if(![...colourControl.options].some(o=>o.value===colour))colour="";
     colourControl.value=colour;
     colourControl.onchange=()=>{colour=colourControl.value;draw();filters.querySelector('[aria-label="Wardrobe shop colour"]')?.focus();};
-    const set=category.filter(r=>(!colour||sourceColourFamily(r.shopSwatch)===colour)&&(styleView?familyKey(r)===styleView.key:match(r.name,r.group,...r.aliases)));
+    const shopControl=add(add(filters,"label","wd-evidence-filter","Shop reference "),"select");
+    shopControl.setAttribute("aria-label","Wardrobe shop reference");wardrobeShopOptions(shopControl,page.shopLabels);
+    shopControl.value=shop;
+    shopControl.onchange=()=>{shop=shopControl.value;draw();filters.querySelector('[aria-label="Wardrobe shop reference"]')?.focus();};
+    const set=category.filter(r=>wardrobeShopMatches(r,shop)&&(!colour||sourceColourFamily(r.shopSwatch)===colour)&&(styleView?familyKey(r)===styleView.key:match(r.name,r.group,r.shopLabel,...r.aliases)));
     const evidenceRows=set.filter(r=>wardrobeEvidenceMatch(r,evidence));
     const data={"All":evidenceRows,"Owned":evidenceRows.filter(r=>r.owned),"Missing":evidenceRows.filter(r=>!r.owned),
       "Wearing":evidenceRows.filter(r=>r.reason==="Wearing")};
@@ -15378,7 +15395,7 @@ function renderWardrobe(list) {
     evidenceControl.onchange=()=>{evidence=evidenceControl.value;draw();filters.querySelector('[aria-label="Catalogue evidence"]')?.focus();};
     const rows=data[filter];
     const size=60;
-    const context=JSON.stringify([group,filter,evidence,colour,view.extra,query,styleView?.key]);
+    const context=JSON.stringify([group,filter,evidence,colour,shop,view.extra,query,styleView?.key]);
     const last=Math.max(0,Math.ceil(rows.length/size)-1);
     const previous=pages[who];
     let number=previous?.context===context?Math.min(previous.number,last):0;
@@ -15416,12 +15433,14 @@ function renderWardrobe(list) {
       next.disabled=number>=last;
     }
     add(results,"p","muted","Tick to give, untick to remove. Worn items come off first. Story items can affect missions, and saved outfits may still reference removed pieces. Individual grants can also repair existing clothing and weapon unlock flags. Catalogue award links and saved unlock rows are separate from actual ownership.");
+    if(shop)add(results,"p","muted","Shop references are exact catalogue links. Store location, availability and price are unverified by these links.");
     if (view.extra) add(results,"p","muted","The list includes experimental catalogue items. The game may drop them after loading.");
     const body=table(["Clothing","Category","Actual in save","Own"]);
     for (const r of rows.slice(offset,offset+size)) {
       const row=add(body,"tr");
       const name=add(row,"td",r.luxury?"wd-gold":"",r.displayName||r.name);
       shopSwatchChip(name,r.shopSwatch);
+      if(r.shopLabel)add(name,"small","muted wd-shop-reference","Shop reference: "+r.shopLabel);
       if(r.displayName&&r.displayName!==r.name)
         add(name,"small","muted",r.name.slice(r.displayName.length+2));
       const family=familyKey(r);
