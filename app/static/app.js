@@ -18446,11 +18446,11 @@ async function openProgression(opener,mission=""){
         ["Reward flag","Saved availability","State preview"],(report.advancedRewardFlags||[]).map(r=>({
           cells:[r.label,r.state,r.value==null?"—":r.value===r.target?"Kept":`${r.value} → ${r.target}`],note:r.detail,state:r.state,individualOnly:r.individualOnly,
           item:r.control?{...r.control,label:r.label,type:"integer",mode:"catalog_unlock",visibilityOnly:r.visibilityOnly,advancedReward:true}:null,proposed:r.control?String(r.target):null}))],
-      saved:["Advanced · These numbers combine several flags. Use a known state for the same item. A value of 1 does not mean unlocked for every family. Edit these separately from other changes.",
+      saved:["Advanced · These numbers combine several flags. Edit separately from other changes. Optional observed values show counts across 43 sampled saves, including modified saves. Their effects are unverified.",
         ["Saved item","Family","State","New state","Catalogue links"],report.savedUnlocks.map(r=>({
           cells:[pretty(r.name),title({name:r.family}),r.value,"",[r.award?"Award":"",r.price?"Price":""].filter(Boolean).join(" · ")||"—"],
           state:r.family,item:{section:r.section,path:r.path,label:pretty(r.name),type:"integer",value:r.value,maximum:255,packed:true,mode:"catalog_state"},
-          proposed:String(r.value)}))],
+          proposed:String(r.value),observations:r.observations||[]}))],
       story:["A completion record belongs to the individual entry. Shared statistics can link related events without establishing a choice or prerequisite.",
         ["Mission","Chapter","Evidence","Completion record","Type"],report.branches.map(r=>({
           cells:[r.title,pretty(r.chapter.replace(/-/g," ")),pretty(r.evidence),r.completed==null?"Unknown":r.completed?"Present":"Absent",r.kind?pretty(r.kind):"—"],
@@ -18593,7 +18593,7 @@ async function openProgression(opener,mission=""){
     }
     linkCheck.onchange=draw;
     function pendingItem(item){
-      return state.pending.has(pendingKey(item))||item.mode==="catalog_unlock"&&[...state.pending.values()].some(c=>
+      return state.pending.has(pendingKey(item))||["catalog_unlock","catalog_state"].includes(item.mode)&&[...state.pending.values()].some(c=>
         c.item.section===item.section&&c.item.path===item.path);
     }
     function update(){
@@ -18674,7 +18674,7 @@ async function openProgression(opener,mission=""){
             const input=add(cell,"input");
             input.type="text";input.inputMode=row.item.gameType==="float"?"decimal":"numeric";input.style.width="115px";
             input.setAttribute("aria-label",(active==="saved"?"New state for ":active==="action"?"Score for ":"New counter for ")+row.cells[0]);
-            input.value=row.proposed;input.disabled=state.pending.has(key);
+            input.value=row.proposed;input.disabled=pendingItem(row.item);
             input.oninput=()=>{
               row.proposed=input.value.trim();
               const check=tr.querySelector("input[type=checkbox]");
@@ -18683,6 +18683,20 @@ async function openProgression(opener,mission=""){
               if(check.checked)picks.set(key,row);else picks.delete(key);
               update();
             };
+            if(active==="saved"&&row.observations.length){
+              const details=add(cell,"details","","pg-observed-states");
+              add(details,"summary","Observed values ("+row.observations.length+")");
+              for(const [value,frequency] of row.observations){
+                const button=add(details,"button",`${value} · ${frequency}/43`,"secondary");
+                button.type="button";
+                button.setAttribute("aria-label",`Use observed state ${value} for ${row.cells[0]} (${frequency} of 43 saves)`);
+                button.disabled=input.disabled;
+                button.onclick=()=>{
+                  input.value=String(value);
+                  input.dispatchEvent(new Event("input",{bubbles:true}));
+                };
+              }
+            }
           }
           if(active==="collections"&&i===0&&row.cards.length===row.cells[3]){
             const review=add(cell,"button","Review team","secondary");

@@ -1137,6 +1137,9 @@ dialog.progression[open]{display:flex;flex-direction:column;gap:12px}
 .progression .pg-linked small{max-height:58px;overflow:auto;flex:1 1 260px}
 .progression .pg-linked[hidden]{display:none}
 .progression td button{margin-left:10px;font-size:12px;padding:5px 10px}
+.progression .pg-observed-states{margin-top:5px;font-weight:400;min-width:132px}
+.progression .pg-observed-states summary{cursor:pointer;color:var(--accent);font-size:12px}
+.progression .pg-observed-states button{margin:4px 4px 0 0;padding:4px 7px}
 .progression button{transition:background-color .15s ease,box-shadow .15s ease}
 @media(prefers-reduced-motion:reduce){.progression button{transition:none}}
 

@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Compare advanced unlock values with recorded examples for 2,045 exact IDs before applying a change.
+
 Wardrobe can filter 63 garments by nine shop labels and scope bulk grants to matching items.
 
 Browse 3,514 source builds, select eligible configurations and customize vehicles with 468 additional distinct mods.

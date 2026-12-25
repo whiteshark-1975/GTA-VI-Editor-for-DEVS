@@ -566,6 +566,8 @@ Discover Airport Bus, Bus, Dashound, Rental Bus, Seacab and Stanley Furrow indiv
 
 ## Progression review
 
+In Progression review, open the advanced saved unlock list. For 2,045 exact catalogue identities, observed values and counts show how that item appeared across 43 snapshots, including modified saves. A click fills the input. You can still type a different byte. Missing entries are excluded. Observed values do not guarantee an effect.
+
 Open **Advanced reward flags** for the Morgan standard kit, advanced tracker removal fee, ’55 Stanier availability and Daisy Stanier visibility. The Kenton charter shares a saved value with Treasure hunting Help and requires separate selection. Avoid staging both edits together. None of these controls adds a car, fits a weapon part, pays out cash or completes a mission.
 
 Under **Progression review → Linked shop offers**, choose a group to review the individual items it affects. You can select one wearer’s hunting outfit and its five garments, day-one appearance offers, the signature haircut, the Dye Pack Jammer, the Bathrobe, Lucia’s chapter 3 wardrobe entry or the Venturas BLVD Pro Racer livery and Elegy visibility. The Elegy change only reveals its preset. It leaves garage ownership and vehicle discovery untouched.

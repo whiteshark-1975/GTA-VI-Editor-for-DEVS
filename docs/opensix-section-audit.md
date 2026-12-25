@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Observed unlock states
+
+In Progression review, open the advanced saved unlock list. For 2,045 exact catalogue identities, observed values and counts show how that item appeared across 43 snapshots, including modified saves. A click fills the input. You can still type a different byte. Missing entries are excluded. Observed values do not guarantee an effect.
+
 ## Wardrobe shop references
 
 Use Shop reference in Wardrobe to narrow the garment list, select individual items or grant the filtered group. The catalogue links 31 Lucia garments and 32 Jason garments to nine shop labels. Changing stores excludes previous selections from other stores. The reference does not guarantee current stock. Saved availability is separate from inventory.

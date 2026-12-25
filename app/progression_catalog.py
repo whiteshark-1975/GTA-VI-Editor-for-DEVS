@@ -158,6 +158,52 @@ def catalog():
     return json.loads(CATALOG.read_text(encoding="utf-8"))
 
 
+def build_observed_unlock_states(rows, names):
+    """Keep exact item observations, rejecting inconsistent repeated IDs."""
+    result = {}
+    rejected = set()
+    for row in rows:
+        observations = row.get("Unlock state observations", "")
+        if not observations:
+            continue
+        key = row["ID"].lower()
+        name = row["Lookup"].casefold()
+        counts = {}
+        for token in observations.split(" | "):
+            match = re.fullmatch(r"(absent|[0-9]+) \(([1-9][0-9]*)\)", token)
+            if not match:
+                break
+            value, count = match.groups()
+            if value != "absent":
+                value = int(value)
+                if not 0 <= value <= 255:
+                    break
+            if value in counts:
+                break
+            counts[value] = int(count)
+        else:
+            if (names.get(key, "").casefold() == name and name and
+                    fl.hexid(fl.h(name)) == key and sum(counts.values()) == 43):
+                entry = dict(lookup=name, absent=counts.pop("absent", 0), values=sorted([v, n] for v, n in counts.items()))
+                if key not in result or result[key] == entry:
+                    result[key] = entry
+                    continue
+        rejected.add(key)
+    return {key: entry for key, entry in result.items() if key not in rejected and entry["values"]}
+
+
+@lru_cache(maxsize=1)
+def observed_unlock_states():
+    """Recheck exact catalogue labels before exposing optional suggestions."""
+    source = Path(__file__).with_name("observed-unlock-states.json")
+    if not source.is_file():
+        return {}
+    rows = json.loads(source.read_text(encoding="utf-8"))
+    names = catalog()["unlockNames"]
+    return {key: row["values"] for key, row in rows.items()
+            if names.get(key, "").casefold() == row["lookup"] and fl.hexid(fl.h(row["lookup"])) == key}
+
+
 @lru_cache(maxsize=1)
 def story_counts():
     return Counter(row[1] for row in catalog()["branches"])
@@ -580,6 +626,8 @@ def read(data, stat_path=None):
                 section, path = paths[key]
                 saved_unlocks.append(dict(name=meta["unlockNames"][key], family=group, section=section,
                                           path=path, value=states[key], award=award, price=price))
+                if key in observed_unlock_states():
+                    saved_unlocks[-1]["observations"] = observed_unlock_states()[key]
             info["bit2"] += bool(states[key] & ch.UNLOCKED)
     completion_counts = None
     kinds = {}

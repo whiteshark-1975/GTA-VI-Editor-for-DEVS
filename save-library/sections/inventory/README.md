@@ -1,5 +1,11 @@
 # Equipment, items and slots
 
+## Typed inventory and saved unlock evidence
+
+The 4,076 LSCH documents contain 2,837,534 parsed structure records. Of 3,801,737 hash fields compared with inventory and saved unlock IDs, 20,702 occurrences matched. Grouping by document, structure, field and ID yields 12,600 relationships for 8,258 distinct IDs across 183 documents. This scan overlaps the earlier four-family comparison.
+
+All 2,045 saved unlock identities agree with the progression catalogue by ID and internal name. Across 43 distinct snapshots, 657 had one observed byte, 1,200 had two and 188 had three. Missing records are counted separately from zero. These snapshots include edited saves and related checkpoints. A byte is evidence for its own record only. Neither frequency nor a nonzero byte proves ownership or an effect. All 18 physique gain and loss award entries remained zero across this sample, even with differing training levels. Retain the independently editable training fields.
+
 ## Pocket catalogue cross-check
 
 The 76 distinct Pocket IDs in slot-quantities divide into 14 standard supplies, 45 previously supported optional items, 12 special valuables, three document additions and two independently managed rewards (Rosebud’s Crystal and Old Dossier). Gold Doubloon and Meteorite are separate observed stacks outside these 76.
