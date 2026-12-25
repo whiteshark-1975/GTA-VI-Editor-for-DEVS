@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Expand standard-kit fitting choices for the Klose K17, Vom Feuer VF-G1 and AdB FRA. Only the K17 suppressor adds a new shop choice.
+
 - Distinguish phone cases seen in one save from defaults and catalogue-only designs.
 
 - Recover the Wasteland Off-Road Voucher for Lucia separately from document grants. Check its recorded award count alongside the physical item.

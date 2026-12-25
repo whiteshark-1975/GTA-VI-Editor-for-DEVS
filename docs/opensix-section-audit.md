@@ -115,6 +115,21 @@ The browser checks used working copies and compared exported records with the re
 
 ### Additional inventory evidence from six more saves
 
+The 21 additional base vehicle specs already map to garage models. The four additional preset item IDs have existing builds when matched through their separate saved preset values. Matching the item ID directly to the saved preset misses all four.
+
+Vehicle modifications have 664 distinct parent, slot and item combinations in the core files and 1,684 in the extra files. Of the 1,119 additional combinations, 525 are shop options, 42 are tyres or glass, 23 are upgrades, 101 wear records and six trackers. Another 313 lack a single matched record word and 109 are paired with a word across 102 model slots. Seven slots have two observed alternatives each.
+
+| Model | Change to isolate | Alternative words or items |
+| --- | --- | --- |
+| Alvinov1 | Rim size | 633f15f7 / e37716cd |
+| Carbonizzare and Schutzen | Front light tint, one model per test | 23ec9125 / 094b7189 |
+| Comet7 | Brake discs | 183e3cff / 752077dc |
+| Dubsta | Brake discs | abafccff / 752077dc |
+| Dubsta | Headlights | 330f127e / 54132d00 |
+| Thrax | Side neon | 7f011fa7 / 924557af |
+
+For each model save a parked example, change only that option, park again and compare both the vehicle record and the inventory children. Check rear discs and companion lighting changes. A modified example alone cannot establish compatible parts or factory defaults.
+
 The 25-save comparison found 934 additional distinct inventory IDs beyond the initial 19 saves. A modified example shows many extra items together, so its counts are unsuitable as ordinary defaults.
 
 - Five additional bag contents already exist in the trunk editor under the stash contents slot. Their parent bags differ. Keep existing parent bags on quantity edits. The two personal goods use a separate pocket slot.

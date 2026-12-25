@@ -1,5 +1,22 @@
 # Weapons, variants and ammo
 
+## Additional standard-kit fitting evidence
+
+Compared 19 original files with six additional distinct saves. Of 329 extra modification combinations, seven were absent from the fitting catalogue. Six make a difference to the editor. Each line identifies the weapon, kit, slot and item in order.
+
+```text
+58a6daa2/c8a93ddc/548c62f1/a789560f
+b371b958/5c7b1989/eb26e538/e6f7af55
+b371b958/5c7b1989/f208c2f0/0b99700f
+b371b958/5c7b1989/f208c2f0/d4bd8258
+b371b958/5c7b1989/f208c2f0/f019b910
+d20c3144/6b9f99fb/2dfe0234/57890374
+```
+
+Only the Klose K17 MCD Deever Tech Suppressor also has independent game-tagged shop evidence. The VF-G1 Aftermath Suppressor and three optics and the AdB FRA Brighthour Tactical remain existing-inventory options. Do not copy entire modified builds as factory settings.
+
+The Duke 556 accessory 298d4e30/ca5732be/908fd4ae/77d431b1 produces no additional selectable field in these files. Of 149 new decoration combinations, 68 additional standard single-slot examples do not add a complete finish choice. Compare the same kit before and after a single attachment or finish change, preserving other fitted parts.
+
 ## Extra melee inventory
 
 A scan of 25 distinct saves found 17 weapon rows outside the ordinary catalogue across two files. All 17 belong to the relevant character's weapon container in list 3. Count them separately from compendium discovery and variants.
