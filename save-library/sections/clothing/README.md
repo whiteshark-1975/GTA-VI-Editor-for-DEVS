@@ -1,5 +1,9 @@
 # Wardrobe, appearance and tattoos
 
+## Wardrobe shop references
+
+69 item nodes reference 63 distinct garments at nine named shops. Require a unique clothing shop label in the document and an exact catalogue ID. Forty references use the item attribute and 29 use attribute 45194460. They describe location associations only. Two additional garment state IDs and five tattoo state IDs are separate from shop items. Ownership is determined by the inventory of the loaded save.
+
 ## Native shop colours and encoded clothing groups
 
 The shop swatch definitions match 5,636 existing editor items. 5,252 have a nontransparent primary value. Read packed colour from the low bytes in red, green, blue order. Red ff1b3dc2 yields #c23d1b and Blue Glossy ffcc9769 yields #6997cc. Never turn a transparent primary into a black chip. Textures and material tints can change the rendered result.

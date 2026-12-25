@@ -1,5 +1,11 @@
 # Weapons, variants and ammo
 
+## Weapon locations and component evidence
+
+30 item nodes reference 28 actual gun specifications across 24 named shop labels. These associations appear with scene position records. They do not prove that the weapon is for sale, fitted or unlocked. The other 85 weapon references are state identifiers.
+
+The additional 45 components comprise 41 decorations, three mods and one kit. Across 43 distinct snapshots, 33 only appear as zero-valued unlock records and twelve have no unlock record. None was found fitted. Preserve the underlying byte until an active value establishes its mask. Do not copy the mask of a different part. The dataset includes group and slot comparisons for follow-up.
+
 ## Weapon slot evidence and outstanding part IDs
 
 All 619 observed pairs of specification and runtime slot map to one inventory slot each. The same mapping gives 45 catalogue items a candidate destination. These 45 have no item representation in the current engine. A slot alone does not establish an ownership record, capacity, part dependencies or a valid equip operation. Capture an acquired and fitted example before adding writes.
