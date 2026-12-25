@@ -98,10 +98,12 @@ def armor(words):
 
 def preset_info(option):
     model,preset = (int(k,16) for k in option.split(":"))
-    recipe=g.standout.recipe(model,preset)
+    recipe=g.standout.recipe(model,preset) or g.garage_source_builds.recipe(model,preset)
     words=recipe["parts"]
     groups=describe(tires(words))
     result={"Build":recipe["name"],**armor(words),**groups}
+    if g.garage_source_builds.recipe(model,preset):
+        result.update({"Source":"Explicit configuration · stock child layout", "Parts":len(words),"Registration item":"Present" if any(child[0]==g.REGISTRATION_ITEM for child in recipe["children"]) else "Absent","Tracker":"None"})
     if option==DEVILS_ROPE:
         result.update({"Plate":"FCMC","Vinyl":"Muscle Tattoo","Registration item":"Present"})
     return result

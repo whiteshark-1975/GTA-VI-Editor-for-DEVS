@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Vehicle builds and compatible parts
+
+In Garage choose a destination and search source configurations by model and preset. Of 3,514 structurally verified builds, 2,094 pass the ordinary garage picker checks. Comparison entries explain what is missing. Choosing a preset applies the source build, not later changes made to a donor car. Official standout discovery remains independent. Parts are scoped to model, base specification and slot. The combined catalogue contains 468 additional mods on 267 models, including 237 stitching colours. Source conditions and in-game appearance still require console testing.
+
 ## Active content flags
 
 In Story Recap open Active content flags to review or edit one tag at a time. The 437 named flags come from saved membership and verified name lookups. Of these, 21 also have direct TagId references in the typed game resources. A chapter or safehouse flag alone does not reconstruct the associated missions, move the player or restore dependent records.
@@ -18,7 +22,7 @@ Story Recap shows the 18 people identified in persistent death records. Search o
 
 ## Garage handling comparison
 
-Garage model comparison adds handling values for 281 of the 285 performance entries. Sort to compare stock parameters. Zero is recorded, a dash means no value was established. These are source parameters, not measurements of installed modifications. Two Comet S2 builds can be identified from their saved preset. Their full replacement recipes remain unverified.
+Garage model comparison adds handling values for 281 of the 285 performance entries. Sort to compare stock parameters. Zero is recorded, a dash means no value was established. These are source parameters, not measurements of installed modifications. Two Comet S2 builds can be identified from their saved preset. Source builds are available separately. The saved race examples contain modifications beyond the default recipe.
 
 ## Body shape by saved look
 

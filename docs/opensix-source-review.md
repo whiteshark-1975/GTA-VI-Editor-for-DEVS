@@ -1,5 +1,17 @@
 # OpenSix source review · 25 December 2026
 
+## Vehicle builds and compatible parts
+
+In Garage choose a destination and search source configurations by model and preset. Of 3,514 structurally verified builds, 2,094 pass the ordinary garage picker checks. Comparison entries explain what is missing. Choosing a preset applies the source build, not later changes made to a donor car. Official standout discovery remains independent. Parts are scoped to model, base specification and slot. The combined catalogue contains 468 additional mods on 267 models, including 237 stitching colours. Source conditions and in-game appearance still require console testing.
+
+## Vehicle source reconciliation
+
+All 1,941 resources passed the typed vehicle extraction. The repeated definitions collapse to 367 specs and 3,879 explicit presets. 17,946 of 61,439 mod IDs have multiple source definitions. Independent catalogue evidence confirms 13,826 mod-item relationships. Preserve variant and condition information for the remainder. Procedural recipe variants are separate from explicit builds.
+
+The earlier 816 model-set references resolve to 802 matching models, three conflicting models and eleven missing presets. The two Coquette2 links reference Coquette4 specs and one V-STR link references Phoenix. All 25 procedural recipe links now resolve. The Comet samples share the source spec but contain different installed parts. The editor uses the ordered source builds and preserves the distinction between an identified saved preset and its actual current equipment.
+
+Across 4,076 LSCH files the targeted comparison checked 4,168,523 field values, including repeated occurrences. All 9,936 prior matches now have dispositions. Among 45 candidate weapon items, 33 occur only as zero-valued unlocks and 12 are absent across 43 snapshots. No item was present as a fitted inventory record. A valid equipped example would establish the missing data.
+
 ## Active content flags
 
 In Story Recap open Active content flags to review or edit one tag at a time. The 437 named flags come from saved membership and verified name lookups. Of these, 21 also have direct TagId references in the typed game resources. A chapter or safehouse flag alone does not reconstruct the associated missions, move the player or restore dependent records.
@@ -10,16 +22,16 @@ In Collections → Exploration → Luxury Watches, open Watch world records. The
 
 ## Coverage and remaining evidence
 
-The local source ledger has 10,654 rows. Of those, 571 paths join directly to a dataset table by content digest. Some inputs contribute through names or earlier aggregates. The digest count is a lower bound on provenance, not a percent decoded. The 21-family review covers 22 additional payloads and distinguishes 9,936 typed ID overlaps from confirmed save relationships. See the dataset tables remaining-family-disposition and typed-family-identity-joins.
+The local source ledger has 10,654 rows. All 6,766 metadata paths join to at least one table by digest, including structural inventories. The English sources supplied 579,495 rows from 2,347 files. The 746 script indexes include 176,019 references, with 31,262 matches to the four targeted lists. The remaining 795 archive or media entries have no retained payload. Some inputs contribute through names or earlier aggregates. The digest count is a lower bound on provenance, not a percent decoded. The 21-family review covers 22 additional payloads and distinguishes 9,936 typed ID overlaps from confirmed save relationships. See the dataset tables remaining-family-disposition and typed-family-identity-joins.
 
 | Area | What still needs evidence |
 | --- | --- |
-| Missions, contacts and schedules | The retained script names lack branch logic. Capture adjacent saves for both choices, including follow-up calls, rewards, safehouses and chapter transitions. A death record alone does not establish a branch. |
+| Missions, contacts and schedules | The retained script indexes expose names and offsets without branch logic. Capture adjacent saves for both choices, including follow-up calls, rewards, safehouses and chapter transitions. A death record alone does not establish a branch. |
 | Kit definitions, stickers, skin and decals | Match a change to an individual saved slot and owner. Runtime layouts and texture coordinates alone do not identify a write target. |
 | Item interactions, gang layouts, ATMs, door and drop definitions | Compare arrival, opening and pickup separately. No new persistent object write follows from the template IDs alone. |
 | Watch locations | Record a pickup and return visit to establish respawn behaviour. Confirm the associated inventory item separately. |
 | Garage recipes and weapons | Obtain installed parts for unmatched builds and acquired examples for missing items. Compatibility of a model or slot does not imply a complete saved item. |
-| Source formats | PMAP and 0DRP need typed record interpretation. RBF0 includes user interface and motion resources. None has a demonstrated additional editable target from the current joins. |
+| Source formats | The 0DRP reader now covers all 1,941 resources. The 59 PMAP resources have indexed descriptors. The RBF0 help dataset confirms all 11 existing unlock IDs. Its other UI and motion resources have no additional verified saved relationship. |
 | Rendering and AI | Dispatch, behaviour graphs, animation, lighting and materials supply runtime references. No additional persistent field is verified. |
 
 ### Regression scope
@@ -77,7 +89,7 @@ Bedroom paint choices and the repair sequence came from the player's Chapter 1 c
 
 ## Inventory and limits
 
-Of the 1,942 unique zero-prefix payloads, 1,941 share the 0DRP marker at offset 16, the value 122 at offset 20 and a valid internal reference at offset 8 relative to 0x50000000. One lacks that layout. These structural checks establish a family of records. A link to a saved field still requires typed identifiers.
+Of the 1,942 unique zero-prefix payloads, 1,941 share the 0DRP marker at offset 16, the value 122 at offset 20 and a valid internal reference at offset 8 relative to 0x50000000. One lacks that layout. Vehicle definitions from this family reconstruct all 184 existing engine standout builds. The remaining ZASD file contains 30,683 indexed records. One layout supplies 279 vehicle model matches. Another supplies moving-part names. No independent save edit follows from ZASD.
 
 The source inventory includes 10,654 paths. They comprise 6,766 metadata files, 2,347 English resources, 746 scripts and 795 archive or media entries retained as inventory only. Repeated metadata accounts for the difference between 6,766 paths and 6,577 unique payloads.
 

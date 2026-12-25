@@ -13,6 +13,7 @@ import garage_direct
 import garage_trunks
 import vehicle_ratings
 import vehicle_performance
+import garage_source_builds
 from garage_part_names import PART_NAMES, catalog_label, PART_IDENTIFIERS
 import vehicleshare
 import wyman_cars
@@ -179,6 +180,10 @@ def snapshot(data):
               if m["tag"] == "garage_seen" and not m["crashWarn"] and not m["editionMissing"]
               and not m["noRecord"] and m["name"] and m["trunk"] is not None}
     result["models"] = dict(sorted(models.items(), key=lambda pair: pair[1].casefold()))
+    result["sourceBuilds"] = garage_source_builds.index(models,{r["model"]:r for r in info["catalogue"]},{m+":"+p for m,p in wyman})
+    source_by_model=defaultdict(list)
+    for row in result["sourceBuilds"]:
+        if row["available"]:source_by_model[row["model"]].append(row)
     import shop_intro_fields
     import garage_shop_services
     import garage_listings
@@ -242,7 +247,7 @@ def snapshot(data):
                 continue
             space = dict(id=s["id"], number=s["index"]+1, outdoor=s["ambient"], free=s["free"])
             if s["free"] and s["id"] not in conflicts and not s["experimental"] and p["owned"]:
-                space["add"] = control("add/"+s["id"], "Add vehicle", "", "models")
+                space["add"] = control("add/"+s["id"], "Add vehicle", "", "models",sourceBuild=p["kind"]=="garage" and not s["ambient"])
                 if s["id"] in dubsta_spots:
                     space["dubsta"] = True
                     result["dubsta"]["available"] = True
@@ -339,6 +344,10 @@ def snapshot(data):
                  {x["item"]: x["name"] for x in info["paintFinishes"]["items"] if x["name"]})
         if v["specEdit"]:
             edit("police", "Police specification (experimental)", v["policeSpec"])
+        spec_word=int.from_bytes(identity["raw"][16:20],"little") if identity["linked"] else None
+        def allowed_source_part(slot,part):
+            reference=garage_source_builds.part_options(v["model"],slot).get(part)
+            return not reference or reference["spec"]==spec_word
         if v["modEdit"]:
             for spec in info["mods"]["models"].get(v["model"], []):
                 key = spec["slot"]
@@ -350,6 +359,7 @@ def snapshot(data):
                     special_vinyls = vehicle_parts.recipes().get(v["model"], ({},{}))[0]
                     choices.update(special_vinyls)
                 for i, part in enumerate(spec["options"], 1):
+                    if not allowed_source_part(key,part):continue
                     label = (info["mods"]["names"].get(part) or PART_NAMES.get(part)
                              or catalog_label(v["model"],key,part)
                              or vehicle_parts.pretty(vehicle_parts.NAMES.get(int(part,16),"")))
@@ -367,7 +377,10 @@ def snapshot(data):
                     installed[key] = choices[current]
                 if choices.keys() - {current}:
                     edit("mod/"+key, {"livery":"Vinyl / livery","tyres_sidewall_sticker":"Tire lettering"}.get(key,spec["label"]), current, choices)
-        garage_direct.describe(car,identity,inventory[guid],children.get(guid,[]),view,edit,info["mods"])
+        direct_mods=info["mods"]
+        if v["model"] in direct_mods["models"]:
+            direct_mods={**direct_mods,"models":{v["model"]:[{**spec,"options":[part for part in spec["options"] if allowed_source_part(spec["slot"],part)]} for spec in direct_mods["models"][v["model"]]]}}
+        garage_direct.describe(car,identity,inventory[guid],children.get(guid,[]),view,edit,direct_mods)
         garage_trunks.describe(car,v,view,edit)
         # Annotate existing choices only. Never infer which variants accept a new part.
         for path in car["edits"]:
@@ -381,6 +394,10 @@ def snapshot(data):
                      and catalog_label(car["model"], slot, word)}
             if named:
                 spec["catalogItems"] = named
+            new_parts={word:garage_source_builds.part_note(row) for word,row in garage_source_builds.part_options(car["model"],slot).items() if word in spec["options"] and row["spec"]==spec_word}
+            if new_parts:
+                spec["sourcePartNotes"]=new_parts
+                spec.setdefault("catalogItems",{}).update({word:True for word in new_parts})
         if (v["spotId"] not in conflicts and v["moveEdit"] and identity["linked"] and identity["parked"] and not v["tracked"]
                 and (not v["moveStandard"] or v["property"] in standard)):
             targets = {}
@@ -403,12 +420,13 @@ def snapshot(data):
                 options = {s["model"]+":"+s["preset"]:s["name"] for s in info["standouts"]
                            if s["model"]==v["model"] and not any(s[k] for k in ("called","look","crashWarn","oversized"))
                            and garage.standout.recipe(int(s["model"],16),int(s["preset"],16))["saved_preset"]==int(s["preset"],16)}
-                if options:
-                    car["builds"] = {key:vehicle_parts.preset_info(key) for key in options}
-                    edit("preset","Rebuild as full preset","",dict(sorted(options.items(), key=lambda p:p[1])))
+                source_options={r["value"]:r["name"] for r in source_by_model.get(v["model"],[]) if garage_source_builds.recipe(*(int(k,16) for k in r["value"].split(":")))["spec"]==spec_word}
+                if options or source_options:
+                    car["builds"] = {key:vehicle_parts.preset_info(key) for key in options|source_options}
+                    edit("preset","Rebuild as full preset","",dict(sorted((options|source_options).items(),key=lambda p:p[1])),sourceOptions=list(source_options))
                     if vehicle_parts.DEVILS_ROPE in options:
                         edit("extraArmor","Add body armor and run-flat tires to Devil’s Rope")
-            edit("replace", "Replace vehicle", "", "models")
+            edit("replace", "Replace vehicle", "", "models",sourceBuild=v["property"] in standard)
             edit("remove", "Remove vehicle")
     result["values"] = [
         dict(label="Owned vehicles", value=len(result["cars"]), readOnly=True),
@@ -435,7 +453,10 @@ def update(editor, section, path, value, expected, error):
 
     def install(spot, target, ref=None):
         model, _, preset = target.partition(":")
-        if preset:
+        if preset and any(r["value"]==target and r["available"] for r in page["sourceBuilds"]):
+            if ref:request["replace"].append(dict(key=ref,model=model,standout=preset))
+            else:request["add"].append(dict(model=model,spot=spot,standout=preset))
+        elif preset:
             dest = next((p for p in page["locations"] if any(s["id"] == spot for s in p["spaces"])), None)
             if not any(s["add"] == "add/"+spot for s in page["planned"]) and (not dest or dest["kind"] != "garage"):
                 raise error("bad_value", "Wyman cars require a standard indoor garage.")
@@ -454,6 +475,7 @@ def update(editor, section, path, value, expected, error):
             opts = set(page["models"]) | {r["value"] for r in page["wyman"] if r["available"]}
             if field in dubsta_controls:
                 opts.add(garage_dubsta.VALUE)
+            if cell.get("sourceBuild"):opts.update(r["value"] for r in page["sourceBuilds"] if r["available"])
         if opts is not None and target not in opts:
             raise error("bad_value", "Unavailable garage option")
         before[field] = cell["value"]

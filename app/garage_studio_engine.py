@@ -1252,6 +1252,7 @@ import garagearmed as garm
 import money
 import savedit
 import standout
+import garage_source_builds
 import vehiclenames as vn
 import vehstats as vst
 
@@ -4672,7 +4673,7 @@ def _choice(choice):
             if spot[1]:
                 raise fl.FeatureError('bad_spot', _standout_spot_why(spot[0], ambient=True))
             preset = _hexid(a['standout'], 'bad_request')
-            recipe = standout.recipe(mh, preset)
+            recipe = standout.recipe(mh, preset) or garage_source_builds.recipe(mh,preset)
             if recipe is None:
                 raise fl.FeatureError('unknown_standout')
             pick.update(standout=_standout_build(mh, preset, recipe), record='donor')
@@ -4725,7 +4726,7 @@ def _choice(choice):
             if not exp:
                 raise fl.FeatureError('experimental_only')
             preset = _hexid(x['standout'], 'bad_request')
-            recipe = standout.recipe(mh, preset)
+            recipe = standout.recipe(mh, preset) or garage_source_builds.recipe(mh,preset)
             if recipe is None:
                 raise fl.FeatureError('unknown_standout')
             if standout.called(mh, preset):

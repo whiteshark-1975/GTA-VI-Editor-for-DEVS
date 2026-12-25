@@ -1178,3 +1178,7 @@ dialog.progression[open]{display:flex;flex-direction:column;gap:12px}
 .active-content-tags .document-note { display:block; margin-top:.2rem; }
 .active-content-tags td.good { color:#8ee9dc; }
 .active-content-tags .listing-tools { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.4rem 0; }
+
+.garage-source-builds { grid-column:1/-1; min-width:0; border:1px solid var(--border,#475365); border-radius:6px; padding:.5rem; }
+.garage-source-builds summary { cursor:pointer; font-weight:600; }
+.garage-source-builds .garage-rating-scroll { max-width:100%; overflow-x:auto; }

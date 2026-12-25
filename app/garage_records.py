@@ -77,6 +77,13 @@ def verify(data, built, changes, error):
                     "The new car's model, parking or record identity could not be verified.")
             if preset:
                 require(car["preset"] == int(preset, 16), "The saved restoration preset differs.")
+                source=g.garage_source_builds.recipe(int(model,16),int(preset,16))
+                if source:
+                    import garage_fields
+                    if (model,preset) in garage_fields.restorations():source=None
+                if source:
+                    require(g.record_words(car["raw"])==source["parts"] and int.from_bytes(car["raw"][16:20],"little")==source["spec"],
+                            "The selected source configuration parts or spec did not verify.")
             if guid != "add":
                 require(car["owner"] == old[guid]["owner"], "Owner changed on replacement.")
         elif action == "remove":

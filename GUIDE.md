@@ -102,7 +102,9 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
-Garage model comparison adds handling values for 281 of the 285 performance entries. Sort to compare stock parameters. Zero is recorded, a dash means no value was established. These are source parameters, not measurements of installed modifications. Two Comet S2 builds can be identified from their saved preset. Their full replacement recipes remain unverified.
+In Garage choose a destination and search source configurations by model and preset. Of 3,514 structurally verified builds, 2,094 pass the ordinary garage picker checks. Comparison entries explain what is missing. Choosing a preset applies the source build, not later changes made to a donor car. Official standout discovery remains independent. Parts are scoped to model, base specification and slot. The combined catalogue contains 468 additional mods on 267 models, including 237 stitching colours. Source conditions and in-game appearance still require console testing.
+
+Garage model comparison adds handling values for 281 of the 285 performance entries. Sort to compare stock parameters. Zero is recorded, a dash means no value was established. These are source parameters, not measurements of installed modifications. Two Comet S2 builds can be identified from their saved preset. Source builds are available separately. The saved race examples contain modifications beyond the default recipe.
 
 In Garage → Vinyls & paint, look for a brand or styling reference on a supported installed part. A reference describes a decal rule and can depend on other parts. Use the existing matching slot to choose an alternative. Changing one part does not apply the whole style or change the paint palette.
 

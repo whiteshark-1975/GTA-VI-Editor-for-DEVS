@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Browse 3,514 source builds, select eligible configurations and customize vehicles with 468 additional distinct mods.
+
 Search and change 437 named active content flags with independent saved-state indicators.
 
 Edit 13 watch pickup locations independently of watch inventory and rewards.

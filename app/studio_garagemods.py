@@ -10420,3 +10420,27 @@ def slots(mh):
     a model without mod slots."""
     m = MODS.get(mh) or {}
     return {s: {"options": words(m[s][0]), "stock": words(m[s][1]), "nullable": m[s][2]} for s, _ in SLOTS if s in m}
+
+
+def _add_direct_source_options():
+    """Merge independently named direct and stable base modset choices into local engine data."""
+    import featurelib as fl
+    import garage_source_builds
+    for (model_hex,slot),rows in garage_source_builds.part_index().items():
+        model=int(model_hex,16)
+        if slot not in MODS.get(model,{}):raise ValueError("Unknown model slot")
+        options,stock,nullable=MODS[model][slot]
+        existing=set(words(options));new=[]
+        for row in rows.values():
+            part,item=row["mod"],row["item"]
+            if (fl.h(slot)!=row["slot"] or fl.h(row["modName"])!=part or fl.h(row["itemName"])!=item
+                    or ITEM.get(part,item)!=item or part in existing):
+                raise ValueError("Invalid source vehicle part identity")
+            new.append(f"{part:08x}")
+            ITEM[part]=item
+            model_prefix=row["modName"].split("_",1)[0]+"_"
+            NAME.setdefault(part,row["modName"].removeprefix(model_prefix).replace("_"," ").title())
+        MODS[model][slot]=("".join(new)+options,stock,nullable)
+
+
+_add_direct_source_options()

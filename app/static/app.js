@@ -16035,6 +16035,49 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     input.addEventListener("input",draw);
     box.addEventListener("toggle",()=>{if(box.open)draw();});
   }
+  function sourcePresetPicker(parent,input,spec){
+    const records=page.sourceBuilds||[];
+    if(!records.length||(!spec.sourceBuild&&!spec.sourceOptions?.length))return;
+    const scoped=spec.sourceOptions?records.filter(r=>spec.sourceOptions.includes(r.value)):records;
+    const eligible=row=>spec.sourceOptions?spec.sourceOptions.includes(row.value):row.available;
+    const box=add(parent,"details","garage-source-builds");
+    add(box,"summary","",`Explicit source configurations (${scoped.length})`);
+    add(box,"p","muted","Exact source component words with stock child layouts. Game behaviour and purchased mod state are unverified. These configurations have no assigned Standout award.");
+    const filters=add(box,"div","garage-rating-filters");
+    const search=add(filters,"input");search.type="search";search.placeholder="Find model or configuration";search.setAttribute("aria-label","Find source configuration");
+    const support=add(filters,"select");support.setAttribute("aria-label","Source configuration availability");support.append(new Option("Available in this garage","yes"),new Option("All source configurations",""),new Option("Compare only","no"));
+    const layout=add(filters,"select");layout.setAttribute("aria-label","Source child layout");layout.append(new Option("All source layouts",""),new Option("Matching existing build template","matched"),new Option("Stock child layout","stock"));
+    const table=add(add(box,"div","garage-rating-scroll"),"table","garage-rating-table");
+    const head=add(add(table,"thead"),"tr");for(const name of ["Model & configuration","Source layout","Parts","Choose"])add(head,"th","",name).scope="col";
+    const body=add(table,"tbody"),pages=add(box,"div","garage-rating-pages");
+    const prev=add(pages,"button","secondary","Previous"),count=add(pages,"span","muted"),next=add(pages,"button","secondary","Next");prev.type=next.type="button";
+    let offset=0;const size=8;
+    function draw(){
+      if(!box.open)return;
+      const terms=search.value.toLowerCase().trim().split(/\s+/);
+      const found=scoped.filter(r=>(!support.value||(support.value==="yes")===eligible(r))&&(!layout.value||(layout.value==="stock")===r.stockLayout)&&terms.every(t=>(r.modelName+" "+r.name).toLowerCase().includes(t)));
+      offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/size)*size));body.replaceChildren();
+      for(const row of found.slice(offset,offset+size)){
+        const tr=add(body,"tr",row.value===input.value?"chosen":"");const name=add(tr,"th","",row.modelName+" / "+row.name);name.scope="row";
+        if(row.observed)add(name,"small","muted document-note","Seen in a saved vehicle");else if(row.modelSet)add(name,"small","muted document-note","Exact model-set reference");
+        add(tr,"td","",row.stockLayout?"Stock child layout":"Matching build template");add(tr,"td","",String(row.parts));
+        const cell=add(tr,"td");if(!eligible(row)){add(cell,"span","muted",row.reason||"Compare only");continue;}
+        const button=add(cell,"button","secondary",row.value===input.value?"Selected":"Choose");button.type="button";button.disabled=row.value===input.value;button.setAttribute("aria-label","Choose source configuration "+row.modelName+" / "+row.name);
+        button.onclick=()=>{
+          if(![...input.options].some(o=>o.value===row.value)){
+            let group=input.querySelector('optgroup[data-source-build]');
+            if(!group){group=add(input,"optgroup");group.label="Selected source configuration";group.dataset.sourceBuild="1";}
+            group.replaceChildren(new Option(row.modelName+" / "+row.name,row.value));
+          }
+          input.value=row.value;input.dispatchEvent(new Event("input",{bubbles:true}));draw();
+        };
+      }
+      count.textContent=found.length?`${offset+1}–${Math.min(offset+size,found.length)} of ${found.length} configurations`:"No matching configurations";
+      prev.disabled=offset===0;next.disabled=offset+size>=found.length;
+    }
+    const reset=()=>{offset=0;draw();};search.oninput=support.onchange=layout.onchange=reset;
+    prev.onclick=()=>{offset-=size;draw();};next.onclick=()=>{offset+=size;draw();};box.addEventListener("toggle",draw);input.addEventListener("input",draw);
+  }
   function field(parent,path,standard=false) {
     const spec = page.controls[path];
     const item = {mode:"garage",section:"d3f59a5e",path,expected:page.expected,label:spec.label,value:spec.value};
@@ -16076,7 +16119,12 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         group.label="Wyman’s restoration rewards";
         for (const r of page.wyman.filter(r=>r.available)) add(group,"option","",r.name).value=r.value;
       }
-      if (path.endsWith("/mod/livery")) {
+      if(spec.sourceOptions?.length){
+        const old=add(input,"optgroup");old.label="Existing verified presets";
+        const source=add(input,"optgroup");source.label="Explicit source configurations (experimental)";
+        for(const [id,name] of Object.entries(options))add(spec.sourceOptions.includes(id)?source:old,"option","",name).value=id;
+        if(!old.children.length)old.remove();
+      } else if (path.endsWith("/mod/livery")) {
         const model=page.cars.find(c=>c.guid===path.split("/")[0]).modelVinyls;
         const own=add(input,"optgroup");
         own.label="Model and standout designs";
@@ -16104,6 +16152,10 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         updateSource();
       } else {
         for (const [id,name] of Object.entries(options)) add(input,"option","",name).value=id;
+      }
+      if(spec.sourceBuild&&current){
+        const source=(page.sourceBuilds||[]).find(r=>r.value===current&&r.available);
+        if(source){const group=add(input,"optgroup");group.label="Selected source configuration";group.dataset.sourceBuild="1";group.append(new Option(source.modelName+" / "+source.name,source.value));}
       }
       input.value=current;
     } else if (tick) {
@@ -16249,6 +16301,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       refreshApplyButton();
     };
     if(spec.options==="models"){ratingPicker(parent,input,vehicle);performancePicker(parent,input,vehicle);}
+    sourcePresetPicker(parent,input,spec);
     return input;
   }
   function addPanel() {
@@ -16372,7 +16425,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
               const effect=k.includes("/component/") ? "Direct edit changes only the vehicle record." :
                 linked[el.value] ? "Workshop edit also updates the attached shop item." :
                 "No matching shop item. Applying this part removes the previous item from this slot.";
-              note.textContent=effect+" Catalog name only. Fit on this variant is unconfirmed.";
+              note.textContent=page.controls[k].sourcePartNotes?.[el.value]?effect+" "+page.controls[k].sourcePartNotes[el.value]:effect+" Catalog name only. Fit on this variant is unconfirmed.";
             };
             el.addEventListener("input",explain);
             explain();
