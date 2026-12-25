@@ -16,8 +16,13 @@ CRYSTAL_LABEL='Rosebud\u2019s Crystal'
 assert fl.h('valuable_rosebud_crystal_001')==CRYSTAL
 PAINKILLERS=0x3adcab33
 assert fl.h('mission_motel_painkillers_001')==PAINKILLERS
-POCKET_REWARDS={CRYSTAL:(CRYSTAL_LABEL,'jason',CRYSTAL_AWARD,'valuable'),
-                PAINKILLERS:('Motel Painkillers','lucia',0x4587b532,'story item')}
+VOUCHER=0xdecf76cb
+VOUCHER_SLOT=0xdf364e47
+VOUCHER_AWARD=0x11eed6a4
+assert fl.h('voucher_ie_broken_vehicle_mod_shop_gift_001')==VOUCHER
+PERSONAL_REWARDS={CRYSTAL:(CRYSTAL_LABEL,'jason',CRYSTAL_AWARD,'valuable',0xdfb35a06),
+                  PAINKILLERS:('Motel Painkillers','lucia',0x4587b532,'story item',0xdfb35a06),
+                  VOUCHER:('Wasteland Off-Road Voucher','lucia',VOUCHER_AWARD,'voucher',VOUCHER_SLOT)}
 DOCUMENTS={
     0x137c39e6:('Wyman Tow Service Card',0xb8a755da,gyms.SLOT_DOCUMENT,'shared'),
     0xd4a62854:('Old Dossier',0x153b31cb,0xdfb35a06,'personal'),
@@ -47,9 +52,10 @@ def award_count(inv,ident):
     except READ_ERRORS:return None
 
 
-def pocket_reward_snapshot(invs,views,ident):
-    label,owner,award,kind=POCKET_REWARDS[ident]
-    row=dict(name=label,location=owner.title()+'’s pocket',owner=owner,state='Unknown',
+def personal_reward_snapshot(invs,views,ident):
+    label,owner,award,kind,slot=PERSONAL_REWARDS[ident]
+    location=owner.title()+('’s voucher inventory' if kind=='voucher' else '’s pocket')
+    row=dict(name=label,location=location,owner=owner,state='Unknown',
              history={who:award_count(invs[n],award) if invs is not None else None for who,n in guns.NTH.items()})
     try:
         view=views[owner];parent=view['root'];inv=invs[guns.NTH[owner]]
@@ -57,19 +63,19 @@ def pocket_reward_snapshot(invs,views,ident):
         matches=[(who,r) for who,v in views.items() for r in v['rows'] if r['item']==ident]
         if matches:
             who,r=matches[0];guid=r['guid'];pos=r['pos']
-            valid=(len(matches)==1 and who==owner and r['list']==1 and r['slot']==0xdfb35a06 and r['parent_guid']==parent
+            valid=(len(matches)==1 and who==owner and r['list']==1 and r['slot']==slot and r['parent_guid']==parent
                    and guns._column(inv[money.K_MAIN][money.K_QTY],False)[pos]==1
                    and guns._column(inv[money.K_MAIN][money.K_FLAG],True)[pos] is False
                    and not any(x['parent_guid']==guid for x in view['rows'])
                    and sum(g==guid for other in invs for key in guns.LISTS for g in guns._column(other[key][money.K_GUID],False))==1)
             if valid:row['state']='Present'
-            else:row['reason']='Existing item has an unexpected owner or pocket layout.'
+            else:row['reason']='Existing item has an unexpected owner or inventory layout.'
         else:
             row['state']='Missing'
             row['control']=dict(mode=MODE,section=SECTION,path=PREFIX+fl.hexid(ident),type='boolean',value=False,
                 expected=[0,f'{parent & 0xffffffffffffffff:016x}',row['history']['lucia'],row['history']['jason']],
                 label='Add '+label,recordName=label,recordKind=kind)
-    except READ_ERRORS:row['reason']=owner.title()+'’s pocket container could not be verified.'
+    except READ_ERRORS:row['reason']=owner.title()+'’s inventory container could not be verified.'
     return row
 
 
@@ -105,33 +111,34 @@ def snapshot(save):
                     label='Add '+label,recordName=label)
         if location=='shared':row['serviceFlag']=service
         rows.append(row)
-    return dict(rows=rows,valuables=[pocket_reward_snapshot(invs,views,CRYSTAL)],
-                storyItems=[pocket_reward_snapshot(invs,views,PAINKILLERS)])
+    return dict(rows=rows,valuables=[personal_reward_snapshot(invs,views,CRYSTAL)],
+                storyItems=[personal_reward_snapshot(invs,views,PAINKILLERS)],
+                vouchers=[personal_reward_snapshot(invs,views,VOUCHER)])
 
 
 def apply(stage,original,changes,error):
     try:
         raw=stage.working_path.read_bytes();old=snapshot(fl.Save(original));current=snapshot(fl.Save(raw))
-        offered={r['control']['path']:r['control'] for r in old['rows']+old['valuables']+old['storyItems'] if 'control' in r}
-        ready={r['control']['path']:r['control'] for r in current['rows']+current['valuables']+current['storyItems'] if 'control' in r}
+        offered={r['control']['path']:r['control'] for r in old['rows']+old['valuables']+old['storyItems']+old['vouchers'] if 'control' in r}
+        ready={r['control']['path']:r['control'] for r in current['rows']+current['valuables']+current['storyItems']+current['vouchers'] if 'control' in r}
         _,_,parents=inspect(fl.Save(raw));chosen=[];names=[]
         for c in changes:
             path=c['path'];control=offered.get(path)
             if not control or c['section']!=SECTION or c['expected']!=control['expected'] or any(type(a) is not type(b) for a,b in zip(c['expected'],control['expected'],strict=True)) or control!=ready.get(path):
                 raise error('stale_field','Review the missing collection reward again. Another edit may have changed its saved records.')
             ident=int(path.removeprefix(PREFIX),16)
-            if c['value'] is not True or ident in chosen:raise error('bad_value','Choose each missing document once.')
-            chosen.append(ident);names.append(control['recordName']+' · Add physical '+(POCKET_REWARDS[ident][3] if ident in POCKET_REWARDS else 'document'))
+            if c['value'] is not True or ident in chosen:raise error('bad_value','Choose each missing reward item once.')
+            chosen.append(ident);names.append(control['recordName']+' · Add physical '+(PERSONAL_REWARDS[ident][3] if ident in PERSONAL_REWARDS else 'document'))
         if not chosen:return []
         built=raw
         for ident in chosen:
-            if ident in POCKET_REWARDS:
-                built=root_inventory.append(built,POCKET_REWARDS[ident][1],[ident],0xdfb35a06,[ident])
+            if ident in PERSONAL_REWARDS:
+                built=root_inventory.append(built,PERSONAL_REWARDS[ident][1],[ident],PERSONAL_REWARDS[ident][4],[ident])
             else:
                 _,_,slot,location=DOCUMENTS[ident]
                 built=root_inventory.append(built,'lucia',[ident],slot,[ident],parent=parents[location])
-        after=snapshot(fl.Save(built));wanted={POCKET_REWARDS[ident][0] if ident in POCKET_REWARDS else DOCUMENTS[ident][0] for ident in chosen}
-        for before,new in zip(current['rows']+current['valuables']+current['storyItems'],after['rows']+after['valuables']+after['storyItems'],strict=True):
+        after=snapshot(fl.Save(built));wanted={PERSONAL_REWARDS[ident][0] if ident in PERSONAL_REWARDS else DOCUMENTS[ident][0] for ident in chosen}
+        for before,new in zip(current['rows']+current['valuables']+current['storyItems']+current['vouchers'],after['rows']+after['valuables']+after['storyItems']+after['vouchers'],strict=True):
             if before['history']!=new['history'] or before.get('serviceFlag')!=new.get('serviceFlag') or new['state']!=('Present' if before['name'] in wanted else before['state']):
                 raise fl.FeatureError('verify_failed')
         stage._commit(built,SECTION,PREFIX,'Collection reward items',None,names)

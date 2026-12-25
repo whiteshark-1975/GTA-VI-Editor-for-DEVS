@@ -306,6 +306,8 @@ Inspect the **Acquired** flag for each tool, including binoculars, flashlight, d
 
 ## Collections
 
+Under **Exploration → Collection rewards**, add a missing Wasteland Off-Road Voucher to Lucia independently of the document selection. This restores the physical item only. It leaves balances and award history unchanged. Shop redemption still needs in-game confirmation.
+
 In **Exploration → Optional pocket collection**, filter 45 items by group and choose Lucia, Jason or both for missing items. Add one of each missing item or adjust individual quantities up to the displayed limit. Story items require individual selection. Adding a pocket copy leaves objectives, map pickups and reward history unchanged. The example may have been modified.
 
 Restore **Rosebud’s Crystal** to Jason or **Motel Painkillers** to Lucia as individual pocket items. Check the owner and existing award history before applying. Adding an item leaves the related mission and its world pickup unchanged.

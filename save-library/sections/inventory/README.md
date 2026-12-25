@@ -1,5 +1,11 @@
 # Equipment, items and slots
 
+## Wasteland Off-Road Voucher
+
+Award 11eed6a4 specifies one decf76cb (voucher_ie_broken_vehicle_mod_shop_gift_001). One of 25 saves has both the award count of one and one physical voucher for Lucia. All 24 other files have neither. Jason has neither record in the sample. The observed inventory is list 1 directly under Lucia's root at df364e47, quantity one, unequipped, without children. Use the actual saved slot rather than the generic catalogue slot.
+
+Keep this recovery independent of award history and money. The item could already have been spent. Compare a save immediately before and after redeeming it at the shop to identify any separate redemption state.
+
 ## Shared safehouse stock
 
 All 25 byte-distinct files contain character_safehouse (7b3e590a) under sp_player in Lucia’s inventory. The container uses slot 28e5e6dc. Its 343 observed stock rows are unequipped list 1 leaves at d140c7b7. Keep the parent in the item identity. Eleven IDs may also occur in personal pockets. A matching pocket item is no reason to skip a missing safehouse row or to change its quantity.

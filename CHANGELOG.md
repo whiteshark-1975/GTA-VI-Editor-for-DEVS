@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Recover the Wasteland Off-Road Voucher for Lucia separately from document grants. Check its recorded award count alongside the physical item.
+
 - Add seven optional melee items individually or by group for either character. Separate owned and unowned inventory records, and keep the two golf clubs distinct.
 
 - Edit 67 shared safehouse items. Fill missing stock by filter without changing personal pockets or copying inflated quantities from modified saves.

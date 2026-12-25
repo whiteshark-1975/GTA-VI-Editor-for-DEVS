@@ -6128,8 +6128,8 @@ function renderOptionalPockets(parent){
 function renderRewardDocuments(parent){
   if(state.selectedDomain!=="collections"||state.selectedSubnav!=="exploration"||!state.rewardDocuments)return 0;
   const data=state.rewardDocuments,query=(state.query||"").trim().toLowerCase();
-  const valuables=data.valuables||[],storyItems=data.storyItems||[],pocketItems=[...valuables,...storyItems];
-  if(query&&!data.rows.some(r=>("Collection reward documents "+r.name+" "+r.location).toLowerCase().includes(query))&&!pocketItems.some(r=>("Collection valuables story items "+r.name+" "+r.location).toLowerCase().includes(query)))return 0;
+  const valuables=data.valuables||[],storyItems=data.storyItems||[],vouchers=data.vouchers||[],pocketItems=[...valuables,...storyItems,...vouchers];
+  if(query&&!data.rows.some(r=>("Collection reward documents "+r.name+" "+r.location).toLowerCase().includes(query))&&!pocketItems.some(r=>("Collection valuables story items vouchers "+r.name+" "+r.location).toLowerCase().includes(query)))return 0;
   const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;};
   const panel=add(parent,"details",null,"phone-panel reward-documents");
   panel.open=!!query||[...data.rows,...pocketItems].some(r=>r.control&&state.pending.has(pendingKey(r.control)));
@@ -6155,10 +6155,11 @@ function renderRewardDocuments(parent){
       controls.push({item,input,status});input.addEventListener("change",update);
     }else if(row.reason)add(action,"small",row.reason,"muted");
   }
-  for(const [rows,title,hint,column] of [[valuables,"Collectible valuables","Adds the missing physical collectible to Jason’s pocket. Saved award history and world pickup progress stay independent.","Valuable"],
-      [storyItems,"Story pocket items","Individual optional addition of the mission item to Lucia’s pocket. Story completion, consumables and award history stay independent.","Story item"]]){
+  for(const [rows,title,hint,column,css] of [[valuables,"Collectible valuables","Adds the missing physical collectible to Jason’s pocket. Saved award history and world pickup progress stay independent.","Valuable"],
+      [storyItems,"Story pocket items","Individual optional addition of the mission item to Lucia’s pocket. Story completion, consumables and award history stay independent.","Story item"],
+      [vouchers,"Vehicle shop vouchers","Individual optional recovery of the physical voucher in Lucia’s inventory. Award history and shop access remain independent. Redemption after editing is unverified.","Voucher","collection-vouchers"]]){
     if(!rows.length)continue;
-    const section=add(panel,"section",null,"collection-valuables");
+    const section=add(panel,"section",null,css||"collection-valuables");
     add(section,"h4",title);
     add(section,"p",hint,"muted");
     const t=add(add(section,"div",null,"phone-table-wrap"),"table",null,"phone-table");
