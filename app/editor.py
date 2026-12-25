@@ -106,6 +106,7 @@ import story_events
 import socialposts
 import cheat_extras
 import optional_cheats
+import pocket_supplies
 import additional_stats
 import favorite_records
 import shop_records
@@ -2194,6 +2195,7 @@ class SaveEditor:
             **({"weaponCosmetics": weapon_cosmetics} if weapon_cosmetics else {}),
             **({"huntingSales": hunting_sales.snapshot(self._save)} if (domain,subnav)==("animals","hunting") and not raw else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
+            **({"optionalPockets":pocket_supplies.optional_snapshot(self._save)} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"rewardDocuments": reward_documents.snapshot(self._save)} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"radioFlags": radio_fields.snapshot(self.working_path.read_bytes())} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"ocioPickups": category_views.ocio_rows(self), "treasureUnlocks": treasure_unlocks.snapshot(self._save)}

@@ -605,6 +605,7 @@ async function readFields(request){
   state.ocioPickups = payload.ocioPickups || [];
   state.treasureUnlocks = payload.treasureUnlocks || [];
   state.radioFlags = payload.radioFlags || null;
+  state.optionalPockets = payload.optionalPockets || [];
   state.rewardDocuments = payload.rewardDocuments || null;
   state.visitLocations = payload.visitLocations || null;
   if(payload.stuntFilters)state.offset=payload.offset;
@@ -2912,7 +2913,7 @@ function renderFields() {
   const extraCount=renderAdditionalStats(statsExtras);
   if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
   const games=state.selectedDomain==="activities"&&state.selectedSubnav==="games";
-  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderWeaponShopOffers(list)+renderRewardDocuments(list);
+  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderWeaponShopOffers(list)+renderRewardDocuments(list)+renderOptionalPockets(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -6033,6 +6034,51 @@ function renderBankPayees(parent,data,query=""){
     count.textContent=([...payeeInputs,...flagInputs,...topInputs].filter(e=>state.pending.has(pendingKey(e.item))).length+Number(!!numberedInput&&state.pending.has(pendingKey(topFun.numbered.control))))+" pending shown";refreshApplyButton();
   }
   addAll.onclick=()=>{for(const e of payeeInputs)if(!e.input.disabled&&!e.input.checked)stage(e.item,true);update();};update();return payees.length+payments.length+topVenues.length+Number(showNumbered);
+}
+
+function renderOptionalPockets(parent){
+  if(state.selectedDomain!=="collections"||state.selectedSubnav!=="exploration")return 0;
+  const query=(state.query||"").trim().toLowerCase();
+  const rows=(state.optionalPockets||[]).filter(row=>(row.label+" "+row.group+" Optional pocket collection").toLowerCase().includes(query));
+  if(!rows.length)return 0;
+  const add=(host,tag,label="",className="")=>{const el=document.createElement(tag);el.textContent=label;el.className=className;host.append(el);return el;};
+  const panel=add(parent,"details","","pocket-supplies optional-pockets");
+  panel.open=!!query||rows.some(row=>Object.values(row.owners).some(item=>item&&(state.pending.has(pendingKey(item))||state.reviewTarget?.path===item.path)));
+  add(panel,"summary",`Optional pocket collection · ${rows.length} items`);
+  add(panel,"p","These catalogue items appear in an additional save that may have been modified. Their in-game effects are unverified. Enter 1 to the listed cap; 0 means no saved pocket entry. Ownership here leaves story, awards and world pickup progress independent.","muted");
+  const tools=add(panel,"div","","listing-tools");
+  const group=add(add(tools,"label","Group "),"select");group.setAttribute("aria-label","Optional pocket group");
+  const groups=["All",...new Set(rows.map(r=>r.group))];for(const title of groups)group.append(new Option(title,title));
+  if(groups.includes(state.optionalPocketGroup))group.value=state.optionalPocketGroup;
+  const reviewRow=rows.find(row=>Object.values(row.owners).some(item=>item&&state.reviewTarget?.path===item.path));if(reviewRow)group.value=reviewRow.group;
+  const owner=add(add(tools,"label","Bulk character "),"select");owner.setAttribute("aria-label","Optional pocket bulk character");
+  for(const [key,title] of [["lucia","Lucia"],["jason","Jason"],["both","Both characters"]])owner.append(new Option(title,key));
+  owner.value=state.optionalPocketOwner||"both";
+  const bulk=add(tools,"button","Add one of missing items","secondary");bulk.type="button";
+  const status=add(panel,"small","","muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","pocket-table");
+  const header=add(add(table,"thead"),"tr");for(const title of ["Item","Lucia","Jason","Cap"])add(header,"th",title).scope="col";
+  const body=add(table,"tbody"),controls=[],lines=[];
+  for(const row of rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";add(label,"small",row.group,"muted document-note");lines.push({row,tr});
+    for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
+      const cell=add(tr,"td"),item=row.owners[who];if(!item){add(cell,"span","Unknown","muted");continue;}
+      const input=inputFor(item);input.setAttribute("aria-label",`Quantity · ${title} · ${row.label}`);cell.append(input);bindPendingInput(input,item);
+      controls.push({row,who,item,input,cell});input.addEventListener("input",update);input.addEventListener("change",update);
+    }
+    add(tr,"td",String(row.cap),"muted");
+  }
+  const visible=row=>group.value==="All"||row.group===group.value;
+  const missing=()=>controls.filter(e=>visible(e.row)&&e.row.group!=="Story items"&&(owner.value==="both"||e.who===owner.value)&&String(e.item.value)==="0"&&!state.pending.has(pendingKey(e.item)));
+  function update(){
+    for(const {row,tr} of lines)tr.hidden=!visible(row);
+    for(const e of controls)e.cell.dataset.changed=String(state.pending.has(pendingKey(e.item)));
+    const n=missing().length;bulk.textContent=`Add one of missing items · ${n}`;bulk.disabled=!n;
+    status.textContent=`${controls.filter(e=>state.pending.has(pendingKey(e.item))).length} pending · Bulk excludes story items and keeps existing quantities. Review quantities before Apply.`;
+  }
+  group.onchange=()=>{state.optionalPocketGroup=group.value;update();};owner.onchange=()=>{state.optionalPocketOwner=owner.value;update();};
+  bulk.onclick=()=>{for(const e of missing()){e.input.value="1";e.input.dispatchEvent(new Event("change",{bubbles:true}));}update();};update();
+  return rows.length;
 }
 
 function renderRewardDocuments(parent){
@@ -12347,6 +12393,7 @@ function pendingDetails(c) {
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="property_reward")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]+" · Reward availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
+  if(item.optionalPocket)return {title:item.recordName,change:item.value+" → "+value+(item.value==="0"?" · Add pocket entry":"")};
   if(item.mode==="dacity_coin")return {title:"DacityCoin · Shared inventory",change:item.value+" → "+value+" coins"+(item.value==="0"?" · Add shared entry":"")};
   if(item.mode==="phone_settings")return {title:item.recordName,change:item.setting==="ringtone"?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};

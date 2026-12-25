@@ -19,6 +19,54 @@ CAPS = {0x11b52f05:3, 0x2d06662e:5, 0x3c9c3511:40, 0x2c9435b6:3,
         0xa6d437af:2, 0x98c9086d:10}
 assert set(CAPS)==set(cs.MOST)
 COLLECTIBLES={0xfceaca6e:("Gold Doubloon",4),0x11fc3a9d:("Meteorite",5)}
+OPTIONAL={
+    0xafe9dbaa:('Acid Baggie','Goods',10),
+    0xf60e30db:('Rare Cuban Champagne','Goods',1),
+    0x61e925fc:('Club VIP Pass','Documents',2),
+    0x0216c468:('ScaredShit! Show Card','Documents',1),
+    0x93006584:('La Costa Hotel Card','Documents',1),
+    0x57bfc3ae:("The Wizard's Ruin",'Documents',1),
+    0x7433d770:('Killer Prom','Documents',1),
+    0xdd2402eb:('Highlanded','Documents',1),
+    0xebc6ed63:('Outback Gas Junkie','Documents',1),
+    0xf4cb69f2:('Humanity vs Space','Documents',1),
+    0x756ec16a:('Goodnight, Dollface, Goodnight','Documents',1),
+    0x27859bb9:('Badlands Revenge','Documents',1),
+    0x30671095:('Business Card','Documents',1),
+    0x3e383b8c:('Old Photo · Discovery','Documents',1),
+    0xfc26258e:('Old Dossier · Puzzle','Documents',1),
+    0xc9e2410b:('Old Photo · Puzzle','Documents',1),
+    0xef431f14:('Old Note','Documents',1),
+    0xb7aecf48:("No Flusher's Note",'Documents',1),
+    0xf80db9e1:('The Steel Drop Card','Documents',1),
+    0xb1e79a9e:('Old Photo · Secret','Documents',1),
+    0xf729d944:('Drawing by Tomás','Documents',1),
+    0x6dcfb5ca:('Bottled Note 2','Documents',1),
+    0x51c0bd1a:('Bottled Note 3','Documents',1),
+    0x65b2166b:('Bottled Note 4','Documents',1),
+    0xa615fa32:('Bottled Note 5','Documents',1),
+    0x9537a293:('Bottled Note 1','Documents',1),
+    0x8eaf02e9:('Old Scrapbook','Documents',1),
+    0x89772893:('Photo 2','Documents',1),
+    0xc2dcc479:('Photo 3','Documents',1),
+    0x81a2c746:('Photo 4','Documents',1),
+    0x335fdd2b:('Watch Guard Logbook 2','Documents',1),
+    0x900e3256:('Watch Guard Logbook 3','Documents',1),
+    0xae625b4b:('Watch Guard Logbook 1','Documents',1),
+    0x5f1f5ae2:('Old Band T-Shirt for Jason','Story items',1),
+    0xbd6e8542:('Bracelet for Lucia','Story items',1),
+    0x2f8097e5:('Blackmail Data','Valuables',10),
+    0x6fd2d455:('Cell Phone','Valuables',10),
+    0x8db5310b:('Credit Card','Valuables',10),
+    0x7572a56f:('Data','Valuables',10),
+    0x42356b56:('Diamond Chain','Valuables',1),
+    0x84443a8f:('Financial Data','Valuables',10),
+    0xb705af17:('Gems','Valuables',5),
+    0x11b6ea1e:('Personal Data','Valuables',10),
+    0x84648fa4:('Smart Phone','Valuables',99),
+    0x8c3a2101:('VIP Data','Valuables',10),
+}
+assert len(OPTIONAL)==45 and not OPTIONAL.keys() & (CAPS.keys()|COLLECTIBLES.keys())
 STORAGE_MAX=(1<<63)-1
 
 
@@ -48,7 +96,7 @@ def _collectible_expected(row):
 
 
 def _label(item):
-    return COLLECTIBLES[item][0] if item in COLLECTIBLES else cs.LABEL[item]
+    return OPTIONAL[item][0] if item in OPTIONAL else COLLECTIBLES[item][0] if item in COLLECTIBLES else cs.LABEL[item]
 READ_ERRORS = (fl.FeatureError, fl.money.SaveError, ValueError, KeyError, TypeError, IndexError)
 
 
@@ -105,6 +153,30 @@ def snapshot(save):
     return result
 
 
+def optional_snapshot(save):
+    """The catalogue items are separate from regular supplies and pickups."""
+    try:
+        _,inventories=_inventories(save)
+    except READ_ERRORS:inventories=None
+    views={}
+    for who,n in guns.NTH.items():
+        try:views[who]=guns._view(inventories[n],who)
+        except READ_ERRORS:views[who]=None
+    rows=[]
+    for item,(label,group,cap) in OPTIONAL.items():
+        row=dict(label=label,group=group,cap=cap,owners={})
+        for who,view in views.items():
+            try:
+                if view is None:raise fl.FeatureError('collectible_pocket_layout')
+                expected=_collectible_expected(_collectible(inventories,who,item,view))
+                row['owners'][who]=dict(section=SECTION,path=PREFIX+who+'/'+fl.hexid(item),mode=MODE,
+                    type='integer',value=expected[0],expected=expected,cap=cap,optionalPocket=True,
+                    label=label+' · '+who.title(),recordName=label+' · '+who.title())
+            except READ_ERRORS:row['owners'][who]=None
+        rows.append(row)
+    return rows
+
+
 def apply(stage, original, changes, error):
     """Append only requested absent rows, then set exact quantities in place."""
     if not changes:
@@ -133,11 +205,11 @@ def _apply(stage,original,changes,error):
             raise error("not_editable","Choose a verified pocket item.")
         who,key=path.groups()
         item=int(key,16)
-        if (item not in CAPS and item not in COLLECTIBLES) or (who,item) in seen:
+        if (item not in CAPS and item not in COLLECTIBLES and item not in OPTIONAL) or (who,item) in seen:
             raise error("bad_request","Choose each verified pocket item once.")
         seen.add((who,item))
         expected=change["expected"]
-        collectible=item in COLLECTIBLES
+        collectible=item in COLLECTIBLES or item in OPTIONAL
         if collectible:
             before=_collectible_expected(_collectible(old_invs,who,item))
             current=_collectible_expected(_collectible(current_invs,who,item))
@@ -151,9 +223,9 @@ def _apply(stage,original,changes,error):
         if expected!=current:
             raise error("bad_request","Another edit changed this pocket item. Review the selection separately.")
         value=change["value"]
-        limit=STORAGE_MAX if collectible else CAPS[item]
+        limit=OPTIONAL[item][2] if item in OPTIONAL else STORAGE_MAX if collectible else CAPS[item]
         if type(value) not in (int,str) or not re.fullmatch(r"[0-9]{1,19}",str(value)) or not 1<=int(value)<=limit:
-            raise error("bad_value","Enter a positive whole quantity within the saved integer range." if collectible else f"Enter a whole quantity from 1 to {limit}.")
+            raise error("bad_value","Enter a positive whole quantity within the saved integer range." if item in COLLECTIBLES else f"Enter a whole quantity from 1 to {limit}.")
         count=int(value)
         old_count=int(expected[0])
         if count==old_count:
@@ -180,7 +252,7 @@ def _apply(stage,original,changes,error):
         state=cs._State(invs[nth],who) if any(item in CAPS for item in requested) else None
         edits={}
         for item,count in requested.items():
-            row=_collectible(invs,who,item) if item in COLLECTIBLES else state.rows[item]
+            row=_collectible(invs,who,item) if item in COLLECTIBLES or item in OPTIONAL else state.rows[item]
             if row is None:raise fl.FeatureError('verify_failed')
             if row['qty']!=count:edits[row['pos']]=(row['qty'],count)
         quantities[nth]=edits
@@ -202,7 +274,7 @@ def _apply(stage,original,changes,error):
             if any(after.value(item)!=wanted.get(item,before.value(item)) for item in CAPS):
                 raise fl.FeatureError("verify_failed")
         for item,count in wanted.items():
-            if item not in COLLECTIBLES:continue
+            if item not in COLLECTIBLES and item not in OPTIONAL:continue
             before=_collectible(current_invs,who,item)
             after=_collectible(final_invs,who,item)
             if not after or after['qty']!=count or before and before['guid']!=after['guid']:

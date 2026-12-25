@@ -1,5 +1,13 @@
 # Collections and Kenton
 
+## Optional pocket collection
+
+The pocket-collection table matches 31 documents, ten valuables, two goods and two story items by ID. Across 25 files, one potentially modified save contains all 45 for both people at the catalogue limit. All 90 are single unequipped list 1 leaves in slot dfb35a06 directly under the respective character. The other 24 files have none. This is strong layout evidence and weak evidence for normal story availability.
+
+34 definitions allow one, eight allow ten, the Club VIP Pass allows two, Gems five and Smart Phone 99. Use explicit positive quantities up to the catalogue limit. Bulk additions create one missing copy per selected owner and leave existing amounts alone. Treat the two story items individually. The puzzle dossier fc26258e differs from d4a62854. Repeated photo and note labels use distinguishing descriptions or numbers, not a verified pickup order.
+
+To establish consequences, acquire a single item in a normal playthrough, save, then check the other character, pickup prompt and related objective after reload. Never mark a world pickup cleared or a story step complete based on these rows alone.
+
 ## Personal story items
 
 | Reward | Direct award | Item | Observed pocket | Snapshots |
