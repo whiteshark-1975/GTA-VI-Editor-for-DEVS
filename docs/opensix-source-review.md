@@ -20,6 +20,8 @@ The local source ledger has 10,654 rows. Of those, 571 paths join directly to a 
 
 ### Regression scope
 
+The later full run passed 669 tests. The three modules added after discovery (persistent characters, shop colours and watch records) passed six further tests together on the final editor. The packaged smoke test read 90 views and exported its sample byte-for-byte. The preview passed search and anchor checks across 100 sections with 107 valid images. The 999% reference and original library sample retained their baseline checksums.
+
 Focused tests supplement the full suite. Body, gun, handling, named death records and outfit groups passed export and Undo checks on working copies. The shop regression group passed 33 tests and the 25 encoded clothing groups each rebuilt and parsed on the reference copy. Console behaviour remains a separate check.
 
 ## Shop colours and clothing combinations
