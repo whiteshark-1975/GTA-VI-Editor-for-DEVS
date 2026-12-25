@@ -94,6 +94,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Open **Property reward availability** to compare six garage rewards with saved ownership. Select an individual reward or filter the list before staging a group. Salton changes its property and container together. Tick **Include non-vanilla Salton in bulk** to include it in a group. Choose the big house stash separately. Its partial state occurs in real saves, including the reference save. These switches leave cars, parking ownership, chapter progress and house condition untouched.
+
 Open **Mod shop tutorials**. Search by shop name and mark one or the matching set as seen. Clearing a seen record lets the game decide whether to offer the introduction again. Shop access and vehicle storage are independent.
 
 Compare stock models when adding or replacing a vehicle. Use road or off-road ratings to narrow the list, then explicitly pick your model. Ratings are game points. Speed does not represent mph or km/h. Installed upgrades can change performance.

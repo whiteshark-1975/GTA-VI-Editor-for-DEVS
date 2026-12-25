@@ -11987,6 +11987,7 @@ function pendingDetails(c) {
   if(item.mode==="bank_payment_flag")return {title:item.recordName+" · "+item.label,change:value?"No → Yes":"Yes → No"};
   if(item.mode==="stunt_livery")return {title:item.recordName,change:"Locked → Available livery"};
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
+  if(item.mode==="property_reward")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]+" · Reward availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
@@ -12476,7 +12477,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    const serviceEdits=changes.some(c=>c.mode==="garage_service"||c.mode==="garage_listing");
+    const serviceEdits=changes.some(c=>c.mode==="garage_service"||c.mode==="garage_listing"||c.mode==="property_reward");
     const heistEdits=changes.some(c=>c.mode==="heist_prep");
     const mapEdits=changes.some(c=>c.mode==="social_feed"||c.mode==="ambient_interaction"||c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
     const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
@@ -14614,6 +14615,49 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     }
     search.oninput=filter.onchange=draw;tick.onchange=update;
     mark.onclick=()=>setMatching(true);clear.onclick=()=>setMatching(false);draw();
+  }
+  if(page.propertyRewards?.length&&(!query||"property reward availability".includes(query)||page.propertyRewards.some(r=>r.label.toLowerCase().includes(query)))){
+    const data=page.propertyRewards;
+    const panel=add(body,"details","garage-catalogue-listings property-rewards");
+    add(panel,"summary","",`Property reward availability · ${data.filter(r=>!r.stash&&r.state==="Available").length} / 6 garage rewards available`);
+    panel.open=!!query||data.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+    add(panel,"p","muted","Change the observed property reward flags, including the linked Salton container. Parking ownership, vehicles, story access, safehouse condition and chapter progress are separate. Changing these flags alone does not grant parking or story access.");
+    const tools=add(panel,"div","listing-tools");const search=add(tools,"input");search.type="search";search.placeholder="Find property reward";search.setAttribute("aria-label","Find property reward");
+    const filter=add(tools,"select");filter.setAttribute("aria-label","Property reward filter");
+    for(const [key,label] of [["all","All property rewards"],["garages","Garage rewards"],["stash","Stash reward"],["missing","Missing garage rewards"]])filter.add(new Option(label,key));
+    const include=add(tools,"label","listing-opt");const tick=add(include,"input");tick.type="checkbox";tick.setAttribute("aria-label","Include non-vanilla Salton in bulk");include.append("Include non-vanilla Salton in bulk");
+    const bulk=add(tools,"button","secondary","Unlock matching garage rewards");bulk.type="button";
+    const count=add(panel,"p","muted");count.setAttribute("aria-live","polite");
+    const table=add(add(panel,"div","phone-table-wrap"),"table","phone-table");const head=add(add(table,"thead"),"tr");for(const label of ["Property reward","Saved availability","Saved ownership","New state"])add(head,"th","",label).scope="col";
+    const rows=add(table,"tbody");
+    const conflict=item=>[...state.pending.values()].some(p=>{
+      if(p.item.mode!=="garage"||!p.value)return false;
+      const key=item.path.split("/").at(-1),path=p.item.path;
+      return path===`give/${key}`||path===`unown/${key}`||path===`remove/${key}`||path.startsWith(`add/${key}:`);
+    });
+    const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+    const matches=()=>data.filter(r=>(!query||"property reward availability".includes(query)||r.label.toLowerCase().includes(query))&&r.label.toLowerCase().includes(search.value.trim().toLowerCase())&&
+      (filter.value==="all"||filter.value==="garages"&&!r.stash||filter.value==="stash"&&r.stash||filter.value==="missing"&&!r.stash&&r.state==="Off"));
+    const eligible=()=>matches().filter(r=>r.control&&!r.stash&&(!r.nonVanilla||tick.checked)&&!conflict(r.control)&&!state.pending.has(pendingKey(r.control))&&r.control.value!==r.availableState);
+    function stage(item,value){
+      const key=pendingKey(item);if(value===item.value)state.pending.delete(key);else state.pending.set(key,{item,expected:item.expected,value,origin:{area:"garage"}});
+    }
+    function update(){const ready=eligible();bulk.disabled=!ready.length;count.textContent=matches().length+" matching rewards · "+ready.length+" garage rewards to unlock · "+matches().filter(r=>r.control&&state.pending.has(pendingKey(r.control))).length+" pending shown";}
+    function draw(){
+      rows.replaceChildren();for(const row of matches()){
+        const tr=add(rows,"tr"),label=add(tr,"th","",row.label);label.scope="row";add(label,"small","muted document-note",row.note);
+        add(tr,"td",row.state==="Available"?"good":"muted",row.state+(row.control?" · "+row.control.value:""));
+        add(tr,"td",row.owned?"good":"muted",row.owned==null?"Unknown":row.owned?"Owned":"Not owned");
+        const cell=add(tr,"td");if(row.control){
+          const item=row.control,select=add(cell,"select");select.setAttribute("aria-label","Reward state · "+row.label);
+          for(const [key,name] of Object.entries(item.options))select.add(new Option(name+" · "+key,key));
+          select.value=String(current(item));select.disabled=conflict(item);
+          const status=add(cell,"small","muted document-note",select.disabled?"Other pending ownership or parking edit":state.pending.has(pendingKey(item))?"Pending":"Saved");
+          select.onchange=()=>{stage(item,Number(select.value));status.textContent=state.pending.has(pendingKey(item))?"Pending":"Saved";update();refreshApplyButton();};
+        }else add(cell,"small","muted",row.reason);
+      }update();
+    }
+    search.oninput=filter.onchange=draw;tick.onchange=update;bulk.onclick=()=>{for(const row of eligible())stage(row.control,row.availableState);draw();refreshApplyButton();};draw();
   }
   if(page.shopServices&&(!query||"garage shop services vehicle registration tracker removal".includes(query)||page.shopServices.rows.some(r=>r.title.toLowerCase().includes(query)))){
     const data=page.shopServices;

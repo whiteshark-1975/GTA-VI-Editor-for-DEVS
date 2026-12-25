@@ -1,5 +1,21 @@
 # Garage, parts and paint
 
+## Property reward flags
+
+These records describe catalogue or storage availability. Count ownership from the inventory. Activating a property record alone does not establish a parking space, an accessible interior or a change of chapter. All counts below cover the same 19 snapshots, including modified saves.
+
+| Property | Record | Award | Observed states |
+| --- | --- | --- | --- |
+| Salton | 242f09fb and container f8639559 | 7b074d46 | Both zero in 16, both 15 in three |
+| Scuttlebutt Drive | 5f5294a6 | 1c785ee2 | Zero in 16, 15 in three |
+| McClane | 54b80379 | f6ddebf4 | Zero in 16, 15 in three |
+| Shore Court | 82398b06 | 9d9482eb | Zero in 15, 15 in four |
+| Thompson Court | 72254fb4 | b6a273e0 | Zero in 15, 15 in four |
+| NE 15th Street | bb1c2bf6 | b8197af2 | Zero in 16, 14 in three |
+| Big house stash | 398a64a7 | b46f2f67 and 466f53d9 | Zero in 15, one in three, 15 in one |
+
+Salton is a descriptive name from the property and container lookups. Keep the two records paired. McClane’s award also references Blazin’ Phoenix 2ef0fa20, absent from the unlock lists in all 19 snapshots. Shore Court has separate conditional and removal rules. Keep the story flow and vehicles unchanged. To test the partial stash state, compare the storage prompt and contents on the same chapter with state one and state 15, then save after using it.
+
 ## Garage catalogue flags
 
 The 13 shared property records are 03a8c82a, 1d285cdb, 1d2920c4, 25797657, 3bb3ec12, 4035403b, 6a1e2fa5, 7223969a, 846ae545, ba1ca319, d11302f8, 4b6dc92f and 3ce76600. Fifteen of 19 distinct snapshots had zero on all 13. Four had 15 on all 13, with 11, 11, 11 and 9 owned respectively. These include related checkpoints and modified saves.

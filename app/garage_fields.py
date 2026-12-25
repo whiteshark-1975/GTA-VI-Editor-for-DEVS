@@ -139,6 +139,8 @@ def snapshot(data):
     result["shopIntros"]=shop_intro_fields.snapshot(data)
     result["shopServices"]=garage_shop_services.snapshot(garage.fl.Save(data))
     result["catalogueListings"]=garage_listings.snapshot(save,info["properties"])
+    import property_rewards
+    result["propertyRewards"]=property_rewards.snapshot(save,info["properties"])
     relevant = set(models) | {v["model"] for v in info["vehicles"]}
     result["modelRatings"] = {key: value for key, value in vehicle_ratings.catalog().items() if key in relevant}
 
