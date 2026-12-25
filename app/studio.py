@@ -1064,6 +1064,8 @@ def _batch(editor, body, verify, preview=False):
     if any(c["mode"]=="catalog_unlock" for c in changes):
         import clothing_shop
         clothing_shop.check_conflicts(featurelib.Save(original),changes,EditorError)
+        import weapon_shop_offers
+        weapon_shop_offers.check_conflicts(featurelib.Save(original),changes,EditorError)
     if any(c["mode"]==garage_listings.MODE for c in changes):
         garage_listings.check_conflicts(featurelib.Save(original),changes,EditorError)
     if any(c["mode"]==garage_shop_services.MODE for c in changes):

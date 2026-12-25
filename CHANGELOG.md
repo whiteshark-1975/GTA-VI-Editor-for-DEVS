@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Unlock saved weapon, base kit and ammunition offers for three weapons and the two bat bases. The preview skips absent records and preserves weapon inventory.
+
 - Add six shared bank recipients and edit ten payment offers in Contacts. Enable an offer with its related recipients, or change paid status separately without debiting your account.
 
 - Edit seven Kenton treasure-site flags individually or together. Change detector range independently of the site selection.

@@ -1,5 +1,17 @@
 # Weapons, variants and ammo
 
+## Weapon shop availability
+
+| Award | Weapon | Base kit | Ammo |
+|---|---|---|---|
+| 7d650c8c | Hauners H-AT 1fef3cbd | ba673de7 | 96a68870 |
+| ce1670ce | Deever Tech GLR40 7115d13a | 8a61ac9b | 57bd498f |
+| b41de164 | Goodwin LMG 6 f2fb85f4 | a1bf5c2b | 6aa1343f |
+
+Each rule sets the three availability bits. In 19 snapshots the H-AT trio was off in 16 and enabled in three. The other weapons each had an ammo-only example. Machine gun ammunition was absent from 15 unlock lists. Keep an absent row absent. The broader award 08f523cb also sets a story completion flag and has no place in a shop-only edit.
+
+Baseball Bat 29e48687 and Aluminum Bat a856495a have distinct variant rewards. The three reference copies with base flags at 14 had both linked kits at 15. Use the inventory grant separately. To check the shop in game, compare an untouched shop with the weapon, kit and ammo flags enabled on a copy, then purchase the weapon and compare inventory and money.
+
 ## Jason’s gun shop coupons
 
 The OpenSix gun shop tutorial award 3242b90b grants one weapon coupon 5c299a4b and one modification coupon ac012f8a with the same recipient selector 5ba5bba2. Award 345b383b targets just the modification coupon. The item templates under /77378909 and /0622eda3/c53812ff match after substituting their item IDs. The generic catalogue slot d7e2d44a means slotid_any. Use the actual observed slotid_coupon 8966f3aa.

@@ -81,6 +81,7 @@ import weapon_coupons  # noqa: E402
 import phone_cases  # noqa: E402
 import treasure_unlocks  # noqa: E402
 import bank_payees  # noqa: E402
+import weapon_shop_offers  # noqa: E402
 import reward_documents  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
@@ -2157,7 +2158,7 @@ class SaveEditor:
             **({"vehicleFamilies": vehicle_families} if vehicle_families is not None else {}),
             **({"weaponShops": weapon_shops} if weapon_shops is not None else {}),
             **({"missionLoadouts": mission_loadouts.snapshot(self._save)} if domain=="weapons" and not raw else {}),
-            **({"weaponCoupons": weapon_coupons.snapshot(self._save)} if (domain,subnav)==("weapons","guns") and not raw else {}),
+            **({"weaponCoupons": weapon_coupons.snapshot(self._save),"weaponShopOffers":weapon_shop_offers.snapshot(self._save)} if (domain,subnav)==("weapons","guns") and not raw else {}),
             **({"stuntTotals":stunt_totals,"stuntFilters":stunt_filters} if stunt_totals else {}),
             **({"medalTotals":medal_totals} if medal_totals else {}),
             **({"rangeWaivers":range_waivers.snapshot(self._save)} if domain=="activities" and subnav=="shooting-ranges" and not raw else {}),

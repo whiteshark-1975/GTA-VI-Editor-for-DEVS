@@ -574,6 +574,7 @@ async function readFields(request){
   state.consumptionHistory = payload.consumptionHistory || [];
   state.weaponExtras = payload.weaponExtras || [];
   state.weaponCoupons = payload.weaponCoupons || null;
+  state.weaponShopOffers = payload.weaponShopOffers || [];
   state.weaponCosmetics = payload.weaponCosmetics || [];
   state.missionLoadouts = payload.missionLoadouts || [];
   state.animalHistory = payload.animalHistory || [];
@@ -2853,7 +2854,7 @@ function renderFields() {
   const extraCount=renderAdditionalStats(statsExtras);
   if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
   const games=state.selectedDomain==="activities"&&state.selectedSubnav==="games";
-  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderRewardDocuments(list);
+  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderWeaponShopOffers(list)+renderRewardDocuments(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -9074,6 +9075,55 @@ function renderVariantAwardHistory(cell,row,owner){
     }
     cell.append(panel);
   }
+}
+
+function renderWeaponShopOffers(parent){
+  if(state.selectedDomain!=="weapons"||state.selectedSubnav!=="guns"||!state.weaponShopOffers?.length)return 0;
+  const query=(state.query||"").trim().toLowerCase();
+  const data=state.weaponShopOffers.filter(r=>!query||("weapon shop offers "+r.label+" "+r.targets.map(t=>t.kind).join(" ")).toLowerCase().includes(query));
+  if(!data.length)return 0;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(parent,"details","","phone-panel weapon-shop-offers");
+  add(panel,"summary","Weapon shop availability · "+data.length+" weapon offers");
+  panel.open=!!query||data.some(r=>r.targets.some(t=>t.control&&(state.pending.has(pendingKey({...t.control,mode:"catalog_unlock"}))||state.reviewTarget?.path===t.control.path)));
+  add(panel,"p","Unlock saved base weapons, standard kits and ammunition offers. Absent records are skipped. Ownership, ammunition quantities, fitted parts, award history and story progression are separate.","muted");
+  const bulk=add(panel,"button","Unlock all shown offers","secondary");bulk.type="button";
+  const count=add(panel,"span","","muted offer-count");count.setAttribute("aria-live","polite");
+  const body=add(panel,"div","","weapon-offer-grid"),entries=[];
+  function stage(item,on){
+    const key=pendingKey(item);
+    if(on)state.pending.set(key,{item,expected:item.value,value:item.target,description:"Unlock weapon shop offer · "+item.label,origin:{area:"weapons",tab:"guns"}});
+    else state.pending.delete(key);
+  }
+  const blocked=item=>[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+  function update(){
+    let pending=0,remaining=0;
+    for(const entry of entries){
+      let missing=0;
+      for(const {item,input,status} of entry.controls){
+        input.checked=state.pending.has(pendingKey(item));input.disabled=blocked(item);
+        status.textContent=input.checked?" Unlock pending":input.disabled?" Other pending edit":" Locked";
+        if(input.checked)pending++;else if(!input.disabled){remaining++;missing++;}
+      }
+      entry.button.disabled=!missing;entry.button.textContent="Unlock saved offers · "+missing;
+    }
+    count.textContent=" "+remaining+" missing saved offers · "+pending+" pending";bulk.disabled=!remaining;refreshApplyButton();
+  }
+  function stageMissing(entries){for(const entry of entries)for(const {item,input} of entry.controls)if(!input.checked&&!input.disabled)stage(item,true);update();}
+  for(const row of data){
+    const section=add(body,"section","","weapon-offer-card");add(section,"h4",row.label);
+    const controls=[];
+    for(const target of row.targets){
+      const line=add(section,"div","","weapon-offer-line");add(line,"span",target.kind);
+      if(target.control){
+        const item={...target.control,mode:"catalog_unlock",type:"integer",label:row.label+" · "+target.kind,recordName:row.label};
+        const label=add(line,"label"),input=add(label,"input");input.type="checkbox";input.setAttribute("aria-label","Unlock offer · "+item.label);
+        const status=add(label,"span","","muted");controls.push({item,input,status});input.onchange=()=>{stage(item,input.checked);update();};
+      }else add(line,"span",target.state==="Absent"?"Absent in this save":target.state,target.state==="Available"?"good":"muted");
+    }
+    const button=add(section,"button","Unlock saved offers","secondary");button.type="button";const entry={controls,button};entries.push(entry);button.setAttribute("aria-label","Unlock saved offers · "+row.label);button.onclick=()=>stageMissing([entry]);
+  }
+  bulk.onclick=()=>stageMissing(entries);update();return data.length;
 }
 
 function renderWeaponCoupons(parent){
