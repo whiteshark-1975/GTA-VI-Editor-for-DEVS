@@ -1,5 +1,9 @@
 # Wardrobe, appearance and tattoos
 
+## Ownership comparison · 43 snapshots
+
+Across 458 varying garment unlock IDs, 123 have at least one identical flag value (14 or 15) both with and without the matching item in either playable inventory. There are 6,365 observations of 15 without the item and 2,743 with it. These include related and modified files. Retain the independent ownership check. No shop access rule follows from bit 0.
+
 ## Outfit templates and garment sets
 
 The item template catalogue contains 107 costumes and five garment sets with 380 garment references. Compare exact item IDs against the wardrobe menu for each wearer. Sixty complete sets belong to Jason and 50 to Lucia. Nine duplicate existing reward combinations by exact item membership. The 101 other complete combinations add 53 for Jason and 48 for Lucia.

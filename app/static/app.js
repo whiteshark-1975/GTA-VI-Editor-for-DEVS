@@ -4748,12 +4748,12 @@ function sharedSpeciesLink(parent,field,fromContact){
 
 function renderPhoneSettings(list,data,query=""){
   if(!data)return 0;
-  if(query&&!"phone settings sim ringtone theme app bits jason lucia".includes(query))return 0;
+  if(query&&!"phone settings sim ringtone most recent chat theme app bits jason lucia".includes(query)&&!data.owners?.some(row=>Object.values(row.controls.recentChat?.options||{}).some(name=>name.toLowerCase().includes(query))))return 0;
   const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
   const panel=add(list,"details","","phone-panel phone-settings");add(panel,"summary","Phone settings · Jason and Lucia");
   if(data.problem){add(panel,"p",data.problem,"muted");return 0;}
   panel.open=!!query||data.owners.some(row=>Object.values(row.controls).some(c=>state.pending.has(pendingKey(c))||state.reviewTarget?.path===c.path));
-  add(panel,"p","Edit the saved ringtone, theme ID and observed app bits per character. App identities and theme effects are unverified. These settings are independent of inventory and story progress.","muted");
+  add(panel,"p","Edit the saved ringtone, most recent chat, theme ID and observed app bits per character. Chat choices use existing conversations. App identities and theme effects are unverified.","muted");
   const cards=add(panel,"div","","phone-settings-grid");
   const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
   const blocked=item=>[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
@@ -4770,6 +4770,12 @@ function renderPhoneSettings(list,data,query=""){
     add(card,"h4",who);
     const ringtone=fields.ringtone,ring=add(card,"label","Ringtone ");const ringInput=inputFor(ringtone);ringInput.setAttribute("aria-label",who+" ringtone");ringInput.disabled=blocked(ringtone);ring.append(ringInput);
     ringInput.onchange=()=>stage(ringtone,Number(ringInput.value),ringInput);
+    if(fields.recentChat){
+      const recent=fields.recentChat,label=add(card,"label","Most recent chat ");
+      const input=inputFor(recent);input.setAttribute("aria-label",who+" most recent chat");
+      input.disabled=blocked(recent)||Object.keys(recent.options).length<2;label.append(input);
+      input.onchange=()=>stage(recent,Number(input.value),input);
+    }
     const theme=fields.theme,themeLabel=add(card,"label","Theme ID ");const themeInput=inputFor(theme);themeInput.setAttribute("aria-label",who+" theme ID");themeInput.disabled=blocked(theme);themeLabel.append(themeInput);
     add(card,"small","Observed IDs 1 and 25 (additional saves); appearance effects unverified.","muted");
     themeInput.oninput=()=>{
@@ -4782,6 +4788,8 @@ function renderPhoneSettings(list,data,query=""){
     preset.append(new Option("Choose a saved mask",""));
     for(const choice of row.presets)preset.append(new Option(choice.value+" · "+choice.source,String(choice.value)));
     const copy=add(presets,"button","Use observed bits","secondary");copy.type="button";
+    const presetDiff=add(card,"small","","muted phone-preset-diff");
+    presetDiff.setAttribute("aria-live","polite");
     const bits=add(card,"div","","phone-app-bits"),checks=[];
     const mask=row.bits.reduce((n,bit)=>n+(1<<bit),0);
     for(const bit of row.bits){
@@ -4794,7 +4802,12 @@ function renderPhoneSettings(list,data,query=""){
       for(const {tick,bit} of checks){tick.checked=!!(value&(1<<bit));tick.disabled=disabled;}
       const full=(BigInt(row.savedMask)&~BigInt(mask))|BigInt(value);
       maskStatus.textContent=`Saved mask ${row.savedMask} · Draft mask ${full} · Unobserved bits preserved`;
-      preset.disabled=disabled;copy.disabled=disabled||!preset.value||Number(preset.value)===value;
+      const selected=Number(preset.value);
+      const changed=row.bits.filter(bit=>(selected^value)&(1<<bit));
+      const enabled=changed.filter(bit=>selected&(1<<bit)).length;
+      presetDiff.hidden=!preset.value;
+      presetDiff.textContent=!preset.value?"":changed.length?`Compared with draft · ${enabled} on · ${changed.length-enabled} off`:"Matches current draft";
+      preset.disabled=disabled;copy.disabled=disabled||!preset.value||selected===value;
     }
     preset.onchange=refresh;copy.onclick=()=>{if(preset.value&&!blocked(app)){stage(app,Number(preset.value));refresh();}};
     if(row.owner==="jason")add(card,"small","Bit 9 first appears in the Lab Fees checkpoint. The app name is unknown.","muted");
@@ -12557,7 +12570,7 @@ function pendingDetails(c) {
   if(item.mode==="safehouse_stock")return {title:item.recordName+" · Safehouse stock",change:item.value+" → "+value+(item.value==="0"?" · Add shared stock entry":"")};
   if(item.optionalPocket)return {title:item.recordName,change:item.value+" → "+value+(item.value==="0"?" · Add pocket entry":"")};
   if(item.mode==="dacity_coin")return {title:"DacityCoin · Shared inventory",change:item.value+" → "+value+" coins"+(item.value==="0"?" · Add shared entry":"")};
-  if(item.mode==="phone_settings")return {title:item.recordName,change:item.setting==="ringtone"?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
+  if(item.mode==="phone_settings")return {title:item.recordName,change:item.options?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
   if(item.mode==="house_paint")return {title:"Bedroom paint",change:state.housePaint.paints[item.value]+" → "+state.housePaint.paints[value]};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};

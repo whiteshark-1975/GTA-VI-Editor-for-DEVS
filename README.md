@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Set the most recent chat for each character and preview a saved app layout before changing any flags.
+
 Filter garage listings to budget for unowned properties at base prices or compare the conditional bank discount.
 
 In **Story recap → Chapter 1**, check Jason’s house repairs and switch an existing bedroom colour between Tropical Green, Stormy Blue and Pastel Peach.

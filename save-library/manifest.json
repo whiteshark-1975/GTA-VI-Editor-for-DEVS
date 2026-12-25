@@ -3684,8 +3684,8 @@
     "sha256": "8e1ce792c8ac4a95da88ebccf58a090323d36e2b7b9baea8427f36de5dc27450"
   },
   "sections/clothing/README.md": {
-    "bytes": 22400,
-    "sha256": "786158e52b0b2f0db6fadbb472e060aeb0ed897182a90408ca99c7e8f8616adf"
+    "bytes": 22798,
+    "sha256": "f3c726fdea213d90a4f77f46c46bc238d78af2a476d4bdcdda680481011b2845"
   },
   "sections/clothing/clothing-display-names.json": {
     "bytes": 461428,
@@ -3760,8 +3760,8 @@
     "sha256": "5c7809d6d585acc43b01467e041495919168ca0bf8e7280a97f568e4097a1da4"
   },
   "sections/contacts/README.md": {
-    "bytes": 9995,
-    "sha256": "5c4ae232a90d3cb61856a411d5cb728e0f87d09ef34490e87744bbec194d0c3a"
+    "bytes": 11249,
+    "sha256": "2fe39f3a5d78d84b9fdb848e226e662f89d39bbae3e129ea81680a17463503df"
   },
   "sections/contacts/contact_progress.py.txt": {
     "bytes": 4441,
@@ -4064,8 +4064,8 @@
     "sha256": "57732f8e74987290b26fdf557725e690aca1b9bc07495a73039714a4ba3c41c3"
   },
   "sections/robberies/README.md": {
-    "bytes": 5431,
-    "sha256": "0be2907ae2813292330d2abad19c2482d56b64bb4f32dfd8952550e78764dac4"
+    "bytes": 5806,
+    "sha256": "3f9b3dc15a381b234a315f3de5832a905fcb7282792a3a3a2006406ecdf6439b"
   },
   "sections/robberies/index.json": {
     "bytes": 795,

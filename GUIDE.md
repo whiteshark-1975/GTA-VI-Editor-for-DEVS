@@ -416,6 +416,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+Open phone settings to choose a recent chat for Jason or Lucia. The list includes conversations found on that save and previously observed for that character. Switching the pointer leaves message history alone. Preview how many flags a layout will turn on or off before using it.
+
 Restore missing phone items for the chosen character. Lucia’s home background can be absent early in the story. Restoring a ringtone or background does not select it or change the SIM.
 
 Choose Jason or Lucia to change the active ringtone, theme or individual app flags. The flag numbers identify saved bits. Their app names are still unknown. Review the proposed changes before applying a preset. Changing a phone setting leaves owned items and Nate’s phone alone.

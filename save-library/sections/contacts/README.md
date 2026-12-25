@@ -1,5 +1,13 @@
 # Contacts and social events
 
+## Recent chat and shared phone layout · 43 snapshots
+
+The expanded phone-settings table covers 129 SIM rows in 43 byte-distinct files, including related checkpoints and modified saves. The earlier 25-file breakdown below remains historical. In 16 files both Jason and Lucia use mask 2573 (bits 0, 2, 3, 9 and 11). This is a layout preset, with no claim about the identity of individual apps.
+
+SIM member 553929af stores a hex thread ID. Compare it to ScriptTextMessage d78473bf → 45a134ec → 9f05e695 → 9525e813 as a signed integer normalized to unsigned 32 bits. All 97 nonzero pointers resolved exactly once in the same file. The 32 zero pointers belonged to Nate. Only use threads observed for that owner and present once in the current array. Eight Jason and five Lucia targets were observed. Never add conversations or edit Nate through this selector.
+
+The separate 2c453141 array stores message ID 9525e813 and status 943db143. Across 33,120 populated rows, 2,383 of 2,456 distinct IDs have English labels. The OpenSix tables match 2,095 of these, including 24 also indexed as scoped message names. A total of 220 IDs vary in status. Verify a single incoming message before opening, after opening and after a reply before naming any state.
+
 ## Active phone settings
 
 Read ScriptCellphoneSim 96f1a1c3, member 45a134ec, array 30aa3b16 by SimId dba48883. Jason is 87435872, Lucia 1786051b and Nate 26a2b782. Keep Nate unchanged. The phone-settings table aggregates 75 SIM rows across 25 byte-distinct files including modified saves and related story checkpoints.

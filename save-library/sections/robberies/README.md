@@ -1,5 +1,9 @@
 # Robberies and stores
 
+## Door search · 43 snapshots
+
+Checked all 5,336 distinct nonzero 64-bit GUIDs in 5,672 door-group rows against 82 parsed sections per file. No exact hexadecimal, signed decimal or unsigned decimal token matched. This does not exclude other encodings. Retain separate job counters. Capture before and after a specific door interaction to identify its saved representation.
+
 ## Checklist totals
 
 The four job groups in the stats definitions match all 68 saved totals across 17 snapshots, including many zeroes. Resolve each fully hit sum separately.

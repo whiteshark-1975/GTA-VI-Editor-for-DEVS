@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Choose an existing recent chat per phone and preview app flag differences, including a shared five-flag layout.
+
 - Compare eight garage prices and see totals for unowned properties as you filter listings.
 
 - Review Jason’s house repairs and change a recorded bedroom paint choice without advancing Chapter 1.
