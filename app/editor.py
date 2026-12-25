@@ -92,6 +92,7 @@ import help_gates  # noqa: E402
 import story_unlocks  # noqa: E402
 import persistent_character_deaths
 import house_paint  # noqa: E402
+import watch_world_records
 import character_schedules  # noqa: E402
 import range_waivers  # noqa: E402
 import race_access  # noqa: E402
@@ -2205,6 +2206,7 @@ class SaveEditor:
             **({"huntingSales": hunting_sales.snapshot(self._save)} if (domain,subnav)==("animals","hunting") and not raw else {}),
             **({"animalHistory": animal_history.rows(self)} if (domain, subnav) == ("animals", "other") and not raw else {}),
             **({"safehouseStock":safehouse_stock.snapshot(self._save)} if domain=="equipment" and not raw else {}),
+            **({"watchWorldRecords":watch_world_records.snapshot(self._save)} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"optionalPockets":pocket_supplies.optional_snapshot(self._save)} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"rewardDocuments": reward_documents.snapshot(self._save)} if (domain, subnav)==("collections", "exploration") and not raw else {}),
             **({"radioFlags": radio_fields.snapshot(self.working_path.read_bytes())} if (domain, subnav)==("collections", "exploration") and not raw else {}),

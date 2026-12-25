@@ -1,5 +1,13 @@
 # Collections and Kenton
 
+## World prop and watch pickup evidence
+
+The prop definitions match 535 saved models. Following GuidData.ClearIndex yields 682 world GUIDs with 724 model and position combinations. 25 GUIDs have multiple combinations. Never infer a unique template from one observation of those GUIDs.
+
+The watch subset contains 13 stable locations in 38 observations across 11 snapshots. Every example had expiration data and bone and container indices of 65535. Keep indexed records consistent. A brand identifies the prop family and does not award a wearable or prove permanent removal.
+
+All 467 mapped card GUIDs agree on model ID with these saved records. The extra d2c8e7da35c2b2cb record shares the exact prop and XYZ of edff1cbe9140e237 in the modified reference only. This provides no independent evidence for another card edition or for changing the current count fallback.
+
 ## Optional pocket collection
 
 The pocket-collection table matches 31 documents, ten valuables, two goods and two story items by ID. Across 25 files, one potentially modified save contains all 45 for both people at the catalogue limit. All 90 are single unequipped list 1 leaves in slot dfb35a06 directly under the respective character. The other 24 files have none. This is strong layout evidence and weak evidence for normal story availability.

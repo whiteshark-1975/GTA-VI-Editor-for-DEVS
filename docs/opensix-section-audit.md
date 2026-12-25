@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Watch world records
+
+In Collections → Exploration → Luxury Watches, open Watch world records. The 13 sites come from 38 saved observations. Use a nearby landmark and coordinates to identify the site. Recording a site copies its observed expiration data. Clearing a site removes the associated record. Neither action changes inventory. Respawn timing and in-game effects remain unverified.
+
 ## Shop colours and clothing combinations
 
 In Wardrobe, filter by the game's primary shop colour. The catalogue has 5,252 usable chips and 384 transparent entries. Chips also appear on matching barber, manicure, tattoo, gun and phone case choices. A chip represents a colour, not the finished texture. Choose a clothing combination to stage its pieces on an eligible look. Unlisted layers and existing outfit names stay in place. The 25 groups include four variations of named packs. A group can be a partial outfit.

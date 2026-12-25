@@ -336,6 +336,8 @@ Inspect the **Acquired** flag for each tool, including binoculars, flashlight, d
 
 ## Collections
 
+In Collections → Exploration → Luxury Watches, open Watch world records. The 13 sites come from 38 saved observations. Use a nearby landmark and coordinates to identify the site. Recording a site copies its observed expiration data. Clearing a site removes the associated record. Neither action changes inventory. Respawn timing and in-game effects remain unverified.
+
 Under **Exploration → Collection rewards**, add a missing Wasteland Off-Road Voucher to Lucia independently of the document selection. This restores the physical item only. It leaves balances and award history unchanged. Shop redemption still needs in-game confirmation.
 
 In **Exploration → Optional pocket collection**, filter 45 items by group and choose Lucia, Jason or both for missing items. Add one of each missing item or adjust individual quantities up to the displayed limit. Story items require individual selection. Adding a pocket copy leaves objectives, map pickups and reward history unchanged. The example may have been modified.

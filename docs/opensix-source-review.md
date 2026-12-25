@@ -1,5 +1,27 @@
 # OpenSix source review · 25 December 2026
 
+## Watch world records
+
+In Collections → Exploration → Luxury Watches, open Watch world records. The 13 sites come from 38 saved observations. Use a nearby landmark and coordinates to identify the site. Recording a site copies its observed expiration data. Clearing a site removes the associated record. Neither action changes inventory. Respawn timing and in-game effects remain unverified.
+
+## Coverage and remaining evidence
+
+The local source ledger has 10,654 rows. Of those, 571 paths join directly to a dataset table by content digest. Some inputs contribute through names or earlier aggregates. The digest count is a lower bound on provenance, not a percent decoded. The 21-family review covers 22 additional payloads and distinguishes 9,936 typed ID overlaps from confirmed save relationships. See the dataset tables remaining-family-disposition and typed-family-identity-joins.
+
+| Area | What still needs evidence |
+| --- | --- |
+| Missions, contacts and schedules | The retained script names lack branch logic. Capture adjacent saves for both choices, including follow-up calls, rewards, safehouses and chapter transitions. A death record alone does not establish a branch. |
+| Kit definitions, stickers, skin and decals | Match a change to an individual saved slot and owner. Runtime layouts and texture coordinates alone do not identify a write target. |
+| Item interactions, gang layouts, ATMs, door and drop definitions | Compare arrival, opening and pickup separately. No new persistent object write follows from the template IDs alone. |
+| Watch locations | Record a pickup and return visit to establish respawn behaviour. Confirm the associated inventory item separately. |
+| Garage recipes and weapons | Obtain installed parts for unmatched builds and acquired examples for missing items. Compatibility of a model or slot does not imply a complete saved item. |
+| Source formats | PMAP and 0DRP need typed record interpretation. RBF0 includes user interface and motion resources. None has a demonstrated additional editable target from the current joins. |
+| Rendering and AI | Dispatch, behaviour graphs, animation, lighting and materials supply runtime references. No additional persistent field is verified. |
+
+### Regression scope
+
+Focused tests supplement the full suite. Body, gun, handling, named death records and outfit groups passed export and Undo checks on working copies. The shop regression group passed 33 tests and the 25 encoded clothing groups each rebuilt and parsed on the reference copy. Console behaviour remains a separate check.
+
 ## Shop colours and clothing combinations
 
 In Wardrobe, filter by the game's primary shop colour. The catalogue has 5,252 usable chips and 384 transparent entries. Chips also appear on matching barber, manicure, tattoo, gun and phone case choices. A chip represents a colour, not the finished texture. Choose a clothing combination to stage its pieces on an eligible look. Unlisted layers and existing outfit names stay in place. The 25 groups include four variations of named packs. A group can be a partial outfit.

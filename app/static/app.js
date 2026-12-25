@@ -613,6 +613,7 @@ async function readFields(request){
   state.radioFlags = payload.radioFlags || null;
   state.safehouseStock = payload.safehouseStock || [];
   state.optionalPockets = payload.optionalPockets || [];
+  state.watchWorldRecords = payload.watchWorldRecords || null;
   state.rewardDocuments = payload.rewardDocuments || null;
   state.visitLocations = payload.visitLocations || null;
   if(payload.stuntFilters)state.offset=payload.offset;
@@ -3128,6 +3129,7 @@ function renderFields() {
   if(state.selectedDomain==="collections"){
     if(state.selectedSubnav==="kenton-treasures"){renderTreasureUnlocks(list);renderOcioPickups(list);}
     if(state.selectedSubnav==="exploration" && grouped.some(r=>r?.editGroup==="Music mix locations"))renderRadioFlags(list);
+    if(state.selectedSubnav==="exploration" && grouped.some(r=>r?.editGroup==="Luxury Watches"))renderWatchWorldRecords(list);
     renderCollectionBulk(list,grouped);
   }
   if(state.selectedDomain==="activities"&&["racing-challenges","top-fun-drones","stunts","shooting-ranges"].includes(state.selectedSubnav)&&
@@ -6230,6 +6232,53 @@ function renderOptionalPockets(parent){
   group.onchange=()=>{state.optionalPocketGroup=group.value;update();};owner.onchange=()=>{state.optionalPocketOwner=owner.value;update();};
   bulk.onclick=()=>{for(const e of missing()){e.input.value="1";e.input.dispatchEvent(new Event("change",{bubbles:true}));}update();};update();
   return rows.length;
+}
+
+function renderWatchWorldRecords(parent){
+  const data=state.watchWorldRecords;if(!data)return;
+  const add=(target,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;target.append(el);return el;};
+  const rows=data.rows||[];
+  const panel=add(parent,"details","","phone-panel watch-world-records");
+  add(panel,"summary",`Watch world records (${rows.filter(r=>r.recorded===true).length}/${rows.length} recorded)`);
+  panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  if(data.problem){add(panel,"p",data.problem,"caution");return;}
+  add(panel,"p","Recorded world prop positions are independent of watch collection history, wardrobe ownership and rewards. Reload behaviour and expiration effects are unverified.","muted");
+  const filters=add(panel,"div","","listing-tools");
+  const search=add(filters,"input");search.type="search";search.placeholder="Find nearby location";search.setAttribute("aria-label","Find watch location");
+  const brand=add(filters,"select");brand.setAttribute("aria-label","Watch world brand");brand.append(new Option("All brands",""));
+  for(const name of [...new Set(rows.map(r=>r.brand))].sort())brand.append(new Option(name,name));
+  const scope=add(filters,"select");scope.setAttribute("aria-label","Watch world saved state");
+  scope.append(new Option("All sites",""),new Option("Recorded","yes"),new Option("Absent","no"),new Option("Unverified","unknown"));
+  const tools=add(panel,"div","","listing-tools");
+  const mark=add(tools,"button","Add matching records","secondary"),clear=add(tools,"button","Clear matching records","secondary");mark.type=clear.type="button";
+  const status=add(tools,"span","","muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");for(const label of ["Watch brand","Nearby reference & position","Saved world record","Record"])add(head,"th",label).scope="col";
+  const body=add(table,"tbody");
+  const matching=()=>rows.filter(r=>(!brand.value||r.brand===brand.value)&&(!scope.value||(r.recorded===null?"unknown":r.recorded?"yes":"no")===scope.value)&&[r.brand,r.nearby,...r.position].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
+  const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+  function stage(item,value){
+    const key=pendingKey(item);
+    if(value===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,value,expected:item.expected,origin:{area:"collections",tab:"exploration"}});
+  }
+  function draw(){
+    const found=matching(),editable=found.filter(r=>r.control);
+    body.replaceChildren();mark.disabled=!editable.some(r=>!current(r.control));clear.disabled=!editable.some(r=>current(r.control));
+    status.textContent=`${found.length} matching / ${rows.filter(r=>r.control&&state.pending.has(pendingKey(r.control))).length} pending`;
+    for(const row of found){
+      const tr=add(body,"tr");add(tr,"th",row.brand).scope="row";
+      const location=add(tr,"td",row.nearby);add(location,"small",`X ${row.position[0].toFixed(2)}, Y ${row.position[1].toFixed(2)}, Z ${row.position[2].toFixed(2)}`,"muted document-note");
+      add(tr,"td",row.recorded===null?"Unverified":row.recorded?"Recorded":"Absent",row.recorded?"good":"muted");
+      const cell=add(tr,"td");if(!row.control){add(cell,"small","Preserved","muted");continue;}
+      const item=row.control,input=inputFor(item);input.setAttribute("aria-label",row.brand+" / "+row.nearby+" world record");cell.append(input);
+      input.onchange=()=>{stage(item,input.checked);draw();refreshApplyButton();};
+      if(state.pending.has(pendingKey(item)))add(cell,"small"," Pending","muted");
+    }
+  }
+  function bulk(value){for(const r of matching())if(r.control)stage(r.control,value);draw();refreshApplyButton();}
+  mark.onclick=()=>bulk(true);clear.onclick=()=>bulk(false);search.oninput=brand.onchange=scope.onchange=draw;
+  draw();
 }
 
 function renderRewardDocuments(parent){
@@ -12754,6 +12803,7 @@ function pendingDetails(c) {
   if(item.mode==="house_paint")return {title:"Bedroom paint",change:state.housePaint.paints[item.value]+" → "+state.housePaint.paints[value]};
   if(item.mode==="character_schedule")return {title:item.recordName,change:item.options[item.value]+" → "+item.options[value]};
   if(item.mode==="body_shape")return {title:item.recordName,change:item.options[item.value]+" → "+item.options[value]};
+  if(item.mode==="watch_world_record")return {title:item.recordName+" / Watch world record",change:value?"Absent to recorded":"Recorded to absent"};
   if(item.mode==="character_death_record")return {title:item.recordName+" / Persistent character death record",change:value?"Absent to recorded":"Recorded to absent"};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
@@ -13254,7 +13304,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
     const serviceEdits=changes.some(c=>c.mode==="garage_service"||c.mode==="garage_sales"||c.mode==="garage_listing"||c.mode==="property_reward");
     const heistEdits=changes.some(c=>c.mode==="heist_prep");
-    const mapEdits=changes.some(c=>c.mode==="social_feed"||c.mode==="ambient_interaction"||c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
+    const mapEdits=changes.some(c=>c.mode==="watch_world_record"||c.mode==="social_feed"||c.mode==="ambient_interaction"||c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
     const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
     if (serviceEdits || heistEdits || mapEdits || inventoryEdits || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
