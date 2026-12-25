@@ -1,5 +1,11 @@
 # Racing and race challenges
 
+## Street racing result aliases
+
+The 27 ten-result groups resolve to 18 distinct UUID and offset pairs. All 355 numeric operands match the signed or unsigned decimal text hash. Each block uses one additive offset across ten tokens. The tenth token e7ff26da is unnamed. These groups describe runtime results. Do not equate group count with races.
+
+Across 43 snapshots, generic result names appeared in ContentPools and ScriptContentPersistent. UUIDs, their halves and the associated operands did not identify specific saved courses. Changing a shared result token could affect unrelated activities. The two shooting range waiver records are already covered. The retained shooting range script index has no executable body.
+
 ## Access flags and saved results
 
 Twenty distinct single-target award rules each set mask 2 on a saved race access entry. All 20 are zero on the early reference and 2 on the 999% reference. Across 19 distinct snapshots only 0 and 2 were observed. Access is independent of medal, time, score, payout, map result and completion.
