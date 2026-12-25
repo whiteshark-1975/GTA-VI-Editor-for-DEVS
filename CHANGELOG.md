@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Add seven optional melee items individually or by group for either character. Separate owned and unowned inventory records, and keep the two golf clubs distinct.
+
 - Edit 67 shared safehouse items. Fill missing stock by filter without changing personal pockets or copying inflated quantities from modified saves.
 
 - Edit 45 optional pocket items for either character. Filter documents, valuables and goods for missing-only additions. Story items stay individual.

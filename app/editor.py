@@ -2166,6 +2166,7 @@ class SaveEditor:
             **({"vehicleFamilies": vehicle_families} if vehicle_families is not None else {}),
             **({"dacityCoin":dacity_coin.snapshot(self._save)} if domain=="character" and not raw else {}),
             **({"weaponShops": weapon_shops} if weapon_shops is not None else {}),
+            **({"optionalMelee":base_weapon_grants.optional_snapshot(self._save)} if (domain,subnav)==("weapons","melee") and not raw else {}),
             **({"missionLoadouts": mission_loadouts.snapshot(self._save)} if domain=="weapons" and not raw else {}),
             **({"weaponCoupons": weapon_coupons.snapshot(self._save),"weaponShopOffers":weapon_shop_offers.snapshot(self._save)} if (domain,subnav)==("weapons","guns") and not raw else {}),
             **({"stuntTotals":stunt_totals,"stuntFilters":stunt_filters} if stunt_totals else {}),

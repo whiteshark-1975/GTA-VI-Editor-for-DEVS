@@ -107,11 +107,20 @@ The table distinguishes catalogue definitions from saved records. A matching unl
 
 The full Python suite through standard component sets completed 613 tests successfully in 2,330.674 seconds. Later additions have separate checks. The Key Cloner, race access, Top Fun and equipment set browser checks ran on early and reference copies with export, reopen and Undo. The early equipment set staged eight missing tools and four shared flags. Clearing the three reversible flags on the reference copy preserved both inventories. A mixed race test combined a Waning Sands score edit with access flags. Both payment views reference the same paid records for all 14 venues.
 
-Against revision `5d29192`, `app/studio.py` at `dccd875` calls 50 distinct qualified functions whose names start with apply, up from 17. Thirty-four calls were added. The earlier direct fog call moved into the region visit code. This comparison counts distinct function names in the change handler. Several actions can share a single function.
+Against revision `5d29192`, `app/studio.py` at `c926848` calls 53 distinct qualified functions whose names start with apply, up from 17. Thirty-seven calls were added. The earlier direct fog call moved into the region visit code. This comparison counts distinct function names in the change handler. Several actions can share a single function.
 
 The browser checks used working copies and compared exported records with the requested edits. Undo restored the original bytes. Tests covered filtered counter targets, training points, selected garment grants, five standout discoveries, two selected garage unlocks, weapon kit collection, lure catch counts and a mission result. These are editor checks. In-game behavior requires separate observation.
 
 ## What would resolve the remaining questions
+
+### Additional inventory evidence from six more saves
+
+The 25-save comparison found 934 additional distinct inventory IDs beyond the initial 19 saves. A modified example shows many extra items together, so its counts are unsuitable as ordinary defaults.
+
+- Five additional bag contents already exist in the trunk editor under the stash contents slot. Their parent bags differ. Keep existing parent bags on quantity edits. The two personal goods use a separate pocket slot.
+- Seven extra melee specs have inventory recipes. The two golf clubs have different awards and item IDs despite sharing a display name. Of 17 physical rows across two saves, eight are in the unowned slot. Existing rows alone cannot confirm ownership.
+- Five further sports props, a fuel can and a detector occur in a modified example without matching engine recipes. The detector repeats twice per character. Save immediately before obtaining each and again after storing it and reloading. Compare parent, slot, source and location before offering a grant. The flying disc award identifies the item, without proving a persistent owned layout.
+- A Wasteland Off-Road Voucher and its award occur together once for Lucia. Capture a shop redemption to identify any separate discount or redemption flag.
 
 - Save immediately before and after a strength workout at maximum strength and high weight. Keep the character and outfit unchanged.
 - Compare a former safehouse or special garage before and after entering, parking and reloading. Check indoor storage and story access separately.

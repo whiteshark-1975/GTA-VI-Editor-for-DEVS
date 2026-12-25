@@ -576,6 +576,7 @@ async function readFields(request){
   state.weaponCoupons = payload.weaponCoupons || null;
   state.weaponShopOffers = payload.weaponShopOffers || [];
   state.weaponCosmetics = payload.weaponCosmetics || [];
+  state.optionalMelee = payload.optionalMelee || [];
   state.missionLoadouts = payload.missionLoadouts || [];
   state.animalHistory = payload.animalHistory || [];
   state.huntingSales = payload.huntingSales || null;
@@ -2914,7 +2915,7 @@ function renderFields() {
   const extraCount=renderAdditionalStats(statsExtras);
   if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
   const games=state.selectedDomain==="activities"&&state.selectedSubnav==="games";
-  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderWeaponShopOffers(list)+renderRewardDocuments(list)+renderOptionalPockets(list)+renderSafehouseStock(list);
+  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderWeaponShopOffers(list)+renderRewardDocuments(list)+renderOptionalPockets(list)+renderSafehouseStock(list)+renderOptionalMelee(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -9737,6 +9738,49 @@ function planWeaponBulk(rows, operation, owners, pending) {
         expected:item.expected,description,origin:{area:"weapons",tab:tabId}}};
     });
   });
+}
+
+function renderOptionalMelee(list){
+  if(state.selectedDomain!=="weapons"||state.selectedSubnav!=="melee")return 0;
+  const query=(state.query||"").trim().toLowerCase();
+  const rows=(state.optionalMelee||[]).filter(row=>(row.label+" "+row.group+" Optional melee").toLowerCase().includes(query));
+  if(!rows.length)return 0;
+  const add=(host,tag,label="",className="")=>{const el=document.createElement(tag);el.textContent=label;el.className=className;host.append(el);return el;};
+  const panel=add(list,"details","","phone-panel optional-melee");
+  const reviewRow=rows.find(row=>Object.values(row.owners).some(r=>r.control?.path===state.reviewTarget?.path&&state.reviewTarget));
+  panel.open=!!query||!!reviewRow||rows.some(row=>Object.values(row.owners).some(r=>r.control&&state.pending.has(pendingKey(r.control))));
+  add(panel,"summary",`Optional melee weapons · ${rows.length} items`);
+  add(panel,"p","Separate physical weapon grants using the saved inventory format. These items appear in additional saves that may have been modified. In-game availability after granting them is unverified. Compendium and statistics remain independent.","muted");
+  const tools=add(panel,"div","","listing-tools");const group=add(add(tools,"label","Group "),"select");group.setAttribute("aria-label","Optional melee group");
+  for(const name of ["All","Golf clubs","Knives","Tools"])group.append(new Option(name,name));group.value=reviewRow?.group||state.optionalMeleeGroup||"All";
+  const who=add(add(tools,"label","Bulk character "),"select");who.setAttribute("aria-label","Optional melee bulk character");
+  for(const [key,name] of [["lucia","Lucia"],["jason","Jason"],["both","Both characters"]])who.append(new Option(name,key));who.value=state.optionalMeleeOwner||"both";
+  const bulk=add(tools,"button","Give missing","secondary");bulk.type="button";
+  const status=add(panel,"small","","muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table"),head=add(add(table,"thead"),"tr");
+  for(const title of ["Weapon","Lucia","Jason"])add(head,"th",title).scope="col";
+  const body=add(table,"tbody"),controls=[],lines=[];
+  for(const row of rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";lines.push({row,tr});
+    for(const [owner,title] of [["lucia","Lucia"],["jason","Jason"]]){
+      const cell=add(tr,"td"),data=row.owners[owner];
+      if(!data.control){
+        if(data.count)add(cell,"span",`Owned · ${data.count}`,"good");
+        if(data.unowned)add(cell,"small",`Unowned · ${data.unowned}`+(data.count?"":" · Ownership conversion unavailable"),"muted document-note");
+        if(!data.count&&!data.unowned)add(cell,"span",data.reason||"Unknown","muted");
+        continue;
+      }
+      const item={...data.control,recordName:row.label,optionalMelee:true};const tick=inputFor(item);tick.setAttribute("aria-label","Give "+row.label+" to "+title);
+      cell.append(tick);bindPendingInput(tick,item);const text=add(cell,"small","","muted document-note");controls.push({row,owner,item,tick,text});tick.addEventListener("change",update);
+    }
+  }
+  const visible=row=>group.value==="All"||row.group===group.value;
+  const missing=()=>controls.filter(e=>visible(e.row)&&(who.value==="both"||who.value===e.owner)&&!state.pending.has(pendingKey(e.item)));
+  function update(){for(const e of lines)e.tr.hidden=!visible(e.row);for(const e of controls)e.text.textContent=state.pending.has(pendingKey(e.item))?"Pending grant":"Missing";
+    const n=missing().length;bulk.textContent=`Give missing · ${n}`;bulk.disabled=!n;status.textContent=controls.filter(e=>state.pending.has(pendingKey(e.item))).length+" pending · Existing weapons are kept.";}
+  group.onchange=()=>{state.optionalMeleeGroup=group.value;update();};who.onchange=()=>{state.optionalMeleeOwner=who.value;update();};
+  bulk.onclick=()=>{for(const e of missing()){e.tick.checked=true;e.tick.dispatchEvent(new Event("change",{bubbles:true}));}update();};update();
+  return rows.length;
 }
 
 function renderMissionLoadouts(list){

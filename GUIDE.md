@@ -201,6 +201,8 @@ In **Standouts**, choose **Mark kits collected** to edit the separate kit flags.
 
 ## Weapons
 
+In **Melee → Optional melee weapons**, choose an individual item or filter by golf clubs, knives or tools. Select Lucia, Jason or both for a missing-only grant. The tool preserves existing unowned rows and shows them separately because the ordinary grant cannot convert them. These additions leave discovery, awards and variants intact. Equip behavior still needs console verification.
+
 Under **Guns**, open **Weapon shop availability**. Edit individual offers, the available records for one weapon or all shown offers. The H-AT, GLR40 and LMG 6 have separate base, kit and ammo flags. Baseball Bat and Aluminum Bat have base entries here. Missing rows are skipped, including machine gun ammunition on early saves. To give a weapon to a character, use the inventory controls separately.
 
 Restore Jason’s missing gun shop coupons individually or together. Existing coupons stay in place. The modification coupon was observed in saves. The weapon coupon uses the matching catalogue template and needs an in-game check. This leaves the tutorial, purchases and award history untouched. The shop decides whether to apply a discount.

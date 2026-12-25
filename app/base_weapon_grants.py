@@ -18,6 +18,48 @@ EXPERIMENTAL_GRANTS = {
 }
 
 
+OPTIONAL_MELEE = {
+    0x1d1eabbb: ("Golf Club · Putter", "Golf clubs"),
+    0x2b14d923: ("Golf Club · Iron", "Golf clubs"),
+    0x1f1a340c: ("Fillet Knife", "Knives"),
+    0x8a545ec9: ("Vegetable Knife", "Knives"),
+    0x98e79c22: ("Chef's Knife", "Knives"),
+    0x3bb4edf6: ("Claw Hammer", "Tools"),
+    0x535741a4: ("Wrench", "Tools"),
+}
+
+
+def optional_state(state, key):
+    """Accept only existing list-3 leaves under the weapon container."""
+    rows=[r for r in state.view['rows'] if r['item']==key]
+    if any(r['list']!=3 or r['parent_guid']!=state.view['container'] or r['slot'] not in (guns.OWNED_SLOT,guns.UNOWNED_SLOT)
+           or state.kids.get(r['guid']) for r in rows):
+        return None
+    return len(rows)
+
+
+def optional_snapshot(save):
+    states={};revision=None
+    try:
+        if sum(e[0]==guns.SEC for e in save.ents)!=1:raise fl.FeatureError('inventory_damaged')
+        text,invs=inventory(save);revision=hashlib.sha256(text).hexdigest()
+        for who,n in guns.NTH.items():
+            try:states[who]=items._State(invs[n],who)
+            except READ_ERRORS:continue
+    except READ_ERRORS:pass
+    result=[]
+    for key,(label,group) in OPTIONAL_MELEE.items():
+        row=dict(label=label,group=group,owners={})
+        for who in guns.NTH:
+            state=states.get(who);count=optional_state(state,key) if state else None
+            field=offer(who,key,revision,state,count)
+            owned=sum(r['item']==key and r['slot']==guns.OWNED_SLOT for r in state.view['rows']) if count is not None else None
+            unowned=count-owned if count is not None else None
+            row['owners'][who]=dict(count=owned,unowned=unowned,control=field if 'path' in field else None,reason=field.get('reason'))
+        result.append(row)
+    return result
+
+
 def inventory(save):
     text = save.text(guns.SEC)
     _, inventories = guns._inventories(text)
@@ -27,6 +69,11 @@ def inventory(save):
 def offer(who, key, revision, state, count):
     if count is None or state is None:
         return {"reason":"Inventory could not be verified"}
+    if key in OPTIONAL_MELEE:
+        if optional_state(state,key)!=count:
+            return {"reason":"Inventory could not be verified"}
+        if count and not any(r['item']==key and r['slot']==guns.OWNED_SLOT for r in state.view['rows']):
+            return {"reason":"Present unowned · Ownership conversion unavailable"}
     if count:
         return {"reason":"Already owned"}
     spec = EXPERIMENTAL_GRANTS.get(key)
@@ -76,7 +123,7 @@ def update(editor, section, path, value, expected, error, covered=()):
         else:
             targets.append(dict(owner=who,item=ident))
         counts[who][item] += 1
-        labels.append(who.title()+" · "+items._gun_name(item))
+        labels.append(who.title()+" · "+(OPTIONAL_MELEE[item][0] if item in OPTIONAL_MELEE else items._gun_name(item)))
     if not labels:
         return {"changed":False}
     # Keep only inventory between engine calls, since each also updates discovery and unlocks.
@@ -90,6 +137,11 @@ def update(editor, section, path, value, expected, error, covered=()):
     new_text, new_inv = inventory(fl.Save(changed))
     for who, desired in counts.items():
         rows = guns._view(new_inv[guns.NTH[who]],who)["rows"]
+        optional={int(target["item"],16) for target in targets if target["owner"]==who}&OPTIONAL_MELEE.keys()
+        if optional:
+            state=items._State(new_inv[guns.NTH[who]],who)
+            if any(optional_state(state,ident)!=1 or not any(r["item"]==ident and r["slot"]==guns.OWNED_SLOT for r in rows) for ident in optional):
+                raise error("write_failed","The optional melee weapon did not verify.")
         if Counter(row["item"] for row in rows if row["list"]==3) != desired:
             raise error("write_failed","The requested weapons did not all appear in inventory.")
     save.set_text(guns.SEC,new_text)
@@ -108,3 +160,8 @@ def verify_requested(raw, paths, error):
             rows = guns._view(inventories[guns.NTH[who]],who)["rows"]
             if not needed <= {row["item"] for row in rows if row["list"]==3}:
                 raise error("write_failed","A requested base weapon did not survive the combined inventory change.")
+            optional=needed&OPTIONAL_MELEE.keys()
+            if optional:
+                state=items._State(inventories[guns.NTH[who]],who)
+                if any(optional_state(state,ident)!=1 or not any(r["item"]==ident and r["slot"]==guns.OWNED_SLOT for r in rows) for ident in optional):
+                    raise error("write_failed","A requested optional melee weapon did not survive the combined inventory change.")

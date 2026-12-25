@@ -1,5 +1,21 @@
 # Weapons, variants and ammo
 
+## Extra melee inventory
+
+A scan of 25 distinct saves found 17 weapon rows outside the ordinary catalogue across two files. All 17 belong to the relevant character's weapon container in list 3. Count them separately from compendium discovery and variants.
+
+| Item | Spec | Observed slot |
+| --- | --- | --- |
+| Golf club, putter | 1d1eabbb | 7a78c04d |
+| Golf club, iron | 2b14d923 | 7a78c04d |
+| Claw hammer | 3bb4edf6 | 7a78c04d |
+| Wrench 04b | 535741a4 | 7a78c04d |
+| Fillet knife | 1f1a340c | Lucia 1d2757a5, Jason 7a78c04d |
+| Vegetable knife | 8a545ec9 | 1d2757a5 |
+| Chef's knife | 98e79c22 | 1d2757a5 |
+
+One modified file contains all seven for both characters. A second contains all three knives for Lucia. Only the knives have game-sourced recipes in the engine. Preserve existing copies even when their slots differ. To test gameplay availability, equip each on a disposable save, switch character, save and reload, then check both inventories. A physical row alone cannot establish equip behavior.
+
 ## Standard component sets
 
 The populated slot defaults in the item template table give two independent paths to a standard component. One starts with the weapon and follows its child kit. The other starts at the kit itself. For 46 weapons, both lists and the engine agree on all 356 slot and item pairs. Use this exact intersection to offer standard fittings on a selected copy. Preserve optional parts outside these slots and the active variant. A custom build can legitimately differ from its defaults.
