@@ -1,5 +1,15 @@
 # OpenSix source review · 25 December 2026
 
+## Typed weapon data
+
+The parser identified the structure of 4,076 PSIN payloads with LSCH descriptors. A further 59 use PMAP. Reading the structure is the first step. Each field still requires a verified meaning and an exact match to the editor.
+
+The 112 weaponinfo files supplied 168 specifications, 825 presets, 256 recipes and 121 damage profiles. The 1,081 direct preset and recipe links agree with all 268 prior adjacency matches and add 813 associations. Six unrelated unresolved references stay open.
+
+Of 2,055 component references, 1,584 match the existing engine’s kit, part and slot checks. That includes 496 additional matches across 44 weapons. The 209 selected configurations describe 1,943 part entries across 41 specifications. No full variant or mission is awarded.
+
+The 999% test fixture gained 1,224 available fitting actions across copies plus 11 additional choices for parts already owned. The early fixture gained 12 fitting actions. Those are available operations, not claims that every combination was tested on a console.
+
 ## What the archive supplied
 
 | Source | Evidence | Editor consequence |
