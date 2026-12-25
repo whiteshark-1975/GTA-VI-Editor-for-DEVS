@@ -1,5 +1,9 @@
 # OpenSix source review · 25 December 2026
 
+## Active content flags
+
+In Story Recap open Active content flags to review or edit one tag at a time. The 437 named flags come from saved membership and verified name lookups. Of these, 21 also have direct TagId references in the typed game resources. A chapter or safehouse flag alone does not reconstruct the associated missions, move the player or restore dependent records.
+
 ## Watch world records
 
 In Collections → Exploration → Luxury Watches, open Watch world records. The 13 sites come from 38 saved observations. Use a nearby landmark and coordinates to identify the site. Recording a site copies its observed expiration data. Clearing a site removes the associated record. Neither action changes inventory. Respawn timing and in-game effects remain unverified.

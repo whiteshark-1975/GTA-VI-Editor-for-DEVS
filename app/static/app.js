@@ -598,6 +598,7 @@ async function readFields(request){
   state.helpGates = payload.helpGates || [];
   state.storyUnlocks = payload.storyUnlocks || [];
   state.characterDeaths = payload.characterDeaths || null;
+  state.activeContentTags = payload.activeContentTags || null;
   state.housePaint = payload.housePaint || null;
   state.characterSchedules = payload.characterSchedules || null;
   state.encounterCooldowns = payload.encounterCooldowns || null;
@@ -2912,7 +2913,7 @@ function renderFields() {
   }
   renderStudiedCounters(list);
   if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
-  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHousePaint(list);renderCharacterSchedules(list);renderHelpGates(list);renderStoryUnlocks(list);renderCharacterDeaths(list);renderEncounterCooldowns(list);}
+  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHousePaint(list);renderCharacterSchedules(list);renderHelpGates(list);renderStoryUnlocks(list);renderCharacterDeaths(list);renderActiveContentTags(list);renderEncounterCooldowns(list);}
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
@@ -6680,6 +6681,58 @@ function renderStoryUnlocks(parent){
       refresh();refreshApplyButton();
     };refresh();
   }
+}
+
+function renderActiveContentTags(parent){
+  const data=state.activeContentTags;if(!data)return;
+  const add=(target,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;target.append(el);return el;};
+  const groups=["Chapter and safehouse","Outcome flags","Character schedules","House repairs","Heists and robberies","Mission progress","Activities and challenges","World and encounters","Property and access"];
+  const rows=[...(data.rows||[])].sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group)||a.name.localeCompare(b.name));
+  const panel=add(parent,"details","","story-evidence active-content-tags");
+  add(panel,"summary",`Active content flags (${rows.filter(r=>r.recorded).length}/${rows.length} named tags present)`);
+  panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  if(data.problem){add(panel,"p",data.problem,"caution");return;}
+  add(panel,"p","Changing individual chapter, safehouse, outcome or other content flags can affect story logic. A single tag edit cannot reconstruct a mission, relocate a character or rebuild dependent records.","caution");
+  add(panel,"p",`${data.unknown} unidentified saved entries preserved, with ${data.dynamic} dynamic or unusual metadata entries preserved. Typed reference indicates a direct game-data condition or script link.`,"muted");
+  const filters=add(panel,"div","","listing-tools");
+  const search=add(filters,"input");search.type="search";search.placeholder="Find content flag";search.setAttribute("aria-label","Find content flag");
+  const group=add(filters,"select");group.setAttribute("aria-label","Content flag group");group.append(new Option("All groups",""));
+  for(const name of groups)if(rows.some(r=>r.group===name))group.append(new Option(name,name));
+  const stateFilter=add(filters,"select");stateFilter.setAttribute("aria-label","Content flag state");
+  for(const [text,value] of [["All flags",""],["Present in save","present"],["Absent from save","absent"],["Pending changes","pending"],["Direct typed references","typed"]])stateFilter.append(new Option(text,value));
+  const status=add(panel,"p","","muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");for(const label of ["Content flag","Group","Saved membership","Active"])add(head,"th",label).scope="col";
+  const body=add(table,"tbody");
+  const pages=add(panel,"div","","phone-pages");const prev=add(pages,"button","Previous","secondary"),count=add(pages,"span","","muted"),next=add(pages,"button","Next","secondary");prev.type=next.type="button";
+  let offset=0;const size=20;
+  const pending=row=>row.control&&state.pending.has(pendingKey(row.control));
+  const matching=()=>rows.filter(r=>(!group.value||r.group===group.value)&&[r.name,r.lookup,r.group].join(" ").toLowerCase().includes(search.value.trim().toLowerCase())&&
+    (!stateFilter.value||stateFilter.value==="present"&&r.recorded||stateFilter.value==="absent"&&!r.recorded||stateFilter.value==="pending"&&pending(r)||stateFilter.value==="typed"&&r.typed));
+  function draw(focus){
+    const found=matching();offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/size)*size));body.replaceChildren();
+    status.textContent=`${found.length} matching / ${rows.filter(pending).length} pending`;
+    for(const row of found.slice(offset,offset+size)){
+      const tr=add(body,"tr"),label=add(tr,"th",row.name);label.scope="row";label.title=row.lookup;
+      if(row.typed)add(label,"small","Direct typed reference","muted document-note");
+      add(tr,"td",row.group,"muted");add(tr,"td",row.recorded?"Present":"Absent",row.recorded?"good":"muted");
+      const cell=add(tr,"td");if(!row.control){add(cell,"small","Ambiguous entry preserved","muted");continue;}
+      const item=row.control,key=pendingKey(item),input=inputFor(item);input.setAttribute("aria-label",row.name+" content flag");cell.append(input);
+      if(key===focus)input.focus({preventScroll:true});
+      input.onchange=()=>{
+        if(input.checked===item.value)state.pending.delete(key);
+        else state.pending.set(key,{item,value:input.checked,expected:item.expected,origin:{area:"story-recap",tab:state.selectedSubnav}});
+        draw(key);refreshApplyButton();
+      };
+      if(pending(row))add(cell,"small"," Pending","muted");
+    }
+    count.textContent=found.length?`${offset+1}–${Math.min(offset+size,found.length)} of ${found.length}`:"No matching flags";
+    prev.disabled=offset===0;next.disabled=offset+size>=found.length;
+  }
+  const reset=()=>{offset=0;draw();};search.oninput=group.onchange=stateFilter.onchange=reset;
+  prev.onclick=()=>{offset-=size;draw();};next.onclick=()=>{offset+=size;draw();};
+  if(state.reviewTarget?.mode==="active_content_tag")search.value=rows.find(r=>r.control?.path===state.reviewTarget.path)?.lookup||"";
+  draw();
 }
 
 function renderCharacterDeaths(parent){
@@ -12804,6 +12857,7 @@ function pendingDetails(c) {
   if(item.mode==="character_schedule")return {title:item.recordName,change:item.options[item.value]+" → "+item.options[value]};
   if(item.mode==="body_shape")return {title:item.recordName,change:item.options[item.value]+" → "+item.options[value]};
   if(item.mode==="watch_world_record")return {title:item.recordName+" / Watch world record",change:value?"Absent to recorded":"Recorded to absent"};
+  if(item.mode==="active_content_tag")return {title:item.recordName+" / Active content tag",change:value?"Absent to present":"Present to absent"};
   if(item.mode==="character_death_record")return {title:item.recordName+" / Persistent character death record",change:value?"Absent to recorded":"Recorded to absent"};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
@@ -13289,7 +13343,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair"||c.mode==="body_shape");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro"||c.mode==="tutorial_prompt"||c.mode==="saved_media");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="character_death_record"||c.mode==="house_paint"||c.mode==="character_schedule"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="character_death_record"||c.mode==="active_content_tag"||c.mode==="house_paint"||c.mode==="character_schedule"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

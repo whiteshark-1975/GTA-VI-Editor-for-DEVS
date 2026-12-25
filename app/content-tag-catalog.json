@@ -1,0 +1,2624 @@
+{
+  "009dfbed": {
+    "lookup": "flowchapter4complete",
+    "name": "Chapter 4 Completion",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "00a07adc": {
+    "lookup": "flowmoneymeetlawyercomplete",
+    "name": "Money Meet Lawyer Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "00e20442": {
+    "lookup": "flowsafehousepenthouse",
+    "name": "Active Safehouse Penthouse",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "01612dbb": {
+    "lookup": "flowchapter1",
+    "name": "Active Chapter 1",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "02618194": {
+    "lookup": "characterlocationluciasafehousemotel",
+    "name": "Lucia Safehouse Motel (Location)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "030b462a": {
+    "lookup": "RaulsGateIntroComplete",
+    "name": "Raul's Gate Intro Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "0406217f": {
+    "lookup": "flowdealerintrocomplete",
+    "name": "Dealer Intro Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "046378ec": {
+    "lookup": "snap_ch1",
+    "name": "Chapter 1 Snapshot",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "049efe2f": {
+    "lookup": "iem7torturewarehousecompleted",
+    "name": "M7 Torture Warehouse Completed",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "04f2f5ec": {
+    "lookup": "activityracingchallengewaningmxbronze",
+    "name": "Racing Challenge Waning MX Bronze",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "051fb6d1": {
+    "lookup": "flowshowroomtrailercardelivercomplete",
+    "name": "Showroom Trailer Car Deliver Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "0613d3e5": {
+    "lookup": "flowdonniedrugsrecovered",
+    "name": "Donnie Drugs Recovered",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "070d18a9": {
+    "lookup": "flowbuckmetutorialcomplete",
+    "name": "Buck Me Tutorial Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "08027ce1": {
+    "lookup": "flowvehicleracinghubvcunlocked",
+    "name": "Vehicle Racing Hub VC Unlocked",
+    "group": "Property and access",
+    "typed": false
+  },
+  "08106a02": {
+    "lookup": "activityracingchallengetmcairtimebronze",
+    "name": "Racing Challenge TMC Airtime Bronze",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "081b0023": {
+    "lookup": "characteroccupationluciacrime",
+    "name": "Lucia Crime (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "08f551a3": {
+    "lookup": "flowmotelstealcontractscomplete",
+    "name": "Motel Steal Contracts Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "0a60b3b1": {
+    "lookup": "flowsafehousehotel",
+    "name": "Active Safehouse Hotel",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "0b36cdee": {
+    "lookup": "flowmotelrentpaid",
+    "name": "Motel Rent Paid",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "0baec8c3": {
+    "lookup": "ambientwymanscrapyardintrocomplete",
+    "name": "Wyman Scrapyard Intro Complete",
+    "group": "World and encounters",
+    "typed": true
+  },
+  "0c5a17bb": {
+    "lookup": "flowcoastguardraidcomplete",
+    "name": "Coast Guard Raid Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "0d1ee2d5": {
+    "lookup": "flowjasonkeystvtaskcompleted",
+    "name": "Jason Keys TV Task Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "0ea6d88c": {
+    "lookup": "exconmeditationjason04",
+    "name": "Meditation Jason 04",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "0f5867bb": {
+    "lookup": "flowjasonrecovered",
+    "name": "Jason Recovered",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "10192056": {
+    "lookup": "ambientfirstcollectiblecardfound",
+    "name": "First Collectible Card Found",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "1171a8c1": {
+    "lookup": "exconcirclesofhellhouseunlocked",
+    "name": "Circles Of Hell House Unlocked",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "11e00279": {
+    "lookup": "flowbankheistfinaleaverage",
+    "name": "Bank Heist Finale Average",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "126d5b90": {
+    "lookup": "flowluciamomhouseflipcompleted",
+    "name": "Lucia Mom House Flip Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "12ba2163": {
+    "lookup": "flowrobbergetawaydriverprepcompleted",
+    "name": "Robber Getaway Driver Prep Completed",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "13f245d2": {
+    "lookup": "flowstuntjumpchallengescompleted",
+    "name": "Stunt Jump Challenges Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "1438f539": {
+    "lookup": "flowbillionairefinalebriancompleted",
+    "name": "Billionaire Finale Brian Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "14d86442": {
+    "lookup": "flowbankheistpreprescuesafecrackercomplete",
+    "name": "Bank Heist Prep Rescue Safecracker Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "151051e4": {
+    "lookup": "flowsmugglerdeliverypelicanvalleycompleted",
+    "name": "Smuggler Delivery Pelican Valley Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "157bc6eb": {
+    "lookup": "exconbustedcheatervisit1",
+    "name": "Busted Cheater Visit 1",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "15ec7162": {
+    "lookup": "flowfriendfishingspadefishcaught",
+    "name": "Friend Fishing Spadefish Caught",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "15f85a70": {
+    "lookup": "flowbankheistprepcartelkidnapcomplete",
+    "name": "Bank Heist Prep Cartel Kidnap Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "1647c096": {
+    "lookup": "flowhuntingset6completed",
+    "name": "Hunting Set 6 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "1670b71b": {
+    "lookup": "exconghosthotelsafe",
+    "name": "Ghost Hotel Safe",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "16a383ca": {
+    "lookup": "flowcscecogroupmonkeylabcomplete",
+    "name": "CSC Eco Group Monkey Lab Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "17ea551d": {
+    "lookup": "flowintroplaneshepherdcomplete",
+    "name": "Intro Plane Shepherd Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "181a3fc0": {
+    "lookup": "exconutilitymarkingspuzzlejoinedchat",
+    "name": "Utility Markings Puzzle Joined Chat",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "18cf70fc": {
+    "lookup": "flowsmugglerdeliveryfoothillscompleted",
+    "name": "Smuggler Delivery Foothills Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "197619b4": {
+    "lookup": "ambientufocompletelucia",
+    "name": "UFO Complete Lucia",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "1a241c70": {
+    "lookup": "flowcoastguardcargoshipcomplete",
+    "name": "Coast Guard Cargo Ship Complete",
+    "group": "Heists and robberies",
+    "typed": true
+  },
+  "1a298d63": {
+    "lookup": "flowaddictemeraldspringscomplete",
+    "name": "Addict Emerald Springs Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "1a37d5d8": {
+    "lookup": "flowluciaplayable",
+    "name": "Lucia Playable",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "1ae35f7a": {
+    "lookup": "activityracingchallengetmcovalttgold",
+    "name": "Racing Challenge TMC Oval TT Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "1ae45d93": {
+    "lookup": "flowantiqueintrocomplete",
+    "name": "Antique Intro Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "1b2a8436": {
+    "lookup": "flowbillionairepenthousecomplete",
+    "name": "Billionaire Penthouse Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "1b6c6593": {
+    "lookup": "flowhuntingset8completed",
+    "name": "Hunting Set 8 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "1b7c6663": {
+    "lookup": "flowjasonkeyspaintmissioncompleted",
+    "name": "Jason Keys Paint Mission Completed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "1c261dca": {
+    "lookup": "flowhuntingset12completed",
+    "name": "Hunting Set 12 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "1c6629a5": {
+    "lookup": "ambientfreewaychallengedead",
+    "name": "Freeway Challenge Dead",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "1c70f420": {
+    "lookup": "exconmeditationjason03",
+    "name": "Meditation Jason 03",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "1d1307dc": {
+    "lookup": "doorsdealerunlocked",
+    "name": "Dealer Doors Unlocked",
+    "group": "Property and access",
+    "typed": false
+  },
+  "1d7dade3": {
+    "lookup": "FlowDisableGiorgioOfficeElevatorAccess",
+    "name": "Disable Giorgio Office Elevator Access",
+    "group": "Property and access",
+    "typed": false
+  },
+  "1d9da236": {
+    "lookup": "flowflowhouserepairscompleted",
+    "name": "House Repairs Completed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "1e1110a8": {
+    "lookup": "characteroccupationjasonleisure",
+    "name": "Jason Leisure (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "1ef17f6d": {
+    "lookup": "ieemergencylandingkoltcrashsitefinished",
+    "name": "Emergency Landing Kolt Crash Site Finished",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "1f144521": {
+    "lookup": "flowknifeflightscompleted",
+    "name": "Knife Flights Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "2009caf1": {
+    "lookup": "flowcubanintrocomplete",
+    "name": "Cuban Intro Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "207ca153": {
+    "lookup": "flowneighbourrentcomplete",
+    "name": "Neighbour Rent Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "2178d57b": {
+    "lookup": "flowdonniedeadknown",
+    "name": "Donnie Dead Known",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "221d2a37": {
+    "lookup": "flowshowroomshowroomexportlistcompleted",
+    "name": "Showroom Showroom Export List Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "2249a5a0": {
+    "lookup": "activitybasketballunlocked",
+    "name": "Basketball Unlocked",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "242ced76": {
+    "lookup": "flowpartnerkeyscookoutcompleted",
+    "name": "Partner Keys Cookout Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "2532c405": {
+    "lookup": "flowspawncalsfishingrod",
+    "name": "Spawn Cal's Fishing Rod",
+    "group": "Property and access",
+    "typed": true
+  },
+  "25de06fa": {
+    "lookup": "exconmeditationjason07",
+    "name": "Meditation Jason 07",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "289f15b1": {
+    "lookup": "ambientpolicechopperhuntseen",
+    "name": "Police Chopper Hunt Seen",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "28f1c7d7": {
+    "lookup": "exconutilitymarkingspuzzlestorageunit",
+    "name": "Utility Markings Puzzle Storage Unit",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "292a4d8a": {
+    "lookup": "flowsafehouseflatpackfurniturecomplete",
+    "name": "Safehouse Flatpack Furniture Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "29f7ce39": {
+    "lookup": "flowhollowearthersinkholeactive",
+    "name": "Hollow Earther Sinkhole Active",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "2a10d701": {
+    "lookup": "flowhuntingset10completed",
+    "name": "Hunting Set 10 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "2afa2090": {
+    "lookup": "activityracingchallengetmcswamprunsilver",
+    "name": "Racing Challenge TMC Swamp Run Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "2b367df3": {
+    "lookup": "flowrobberboatchasecomplete",
+    "name": "Robber Boat Chase Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "2b3a7a71": {
+    "lookup": "flowfarmmonstermanwarehousefinalecomplete",
+    "name": "Farm Monster Man Warehouse Finale Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "2b7e193a": {
+    "lookup": "activityracingchallengegrttgold",
+    "name": "Racing Challenge GR TT Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "2becf8bc": {
+    "lookup": "exconmeditationlucia08",
+    "name": "Meditation Lucia 08",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "2ce32795": {
+    "lookup": "flowantiquechasecomplete",
+    "name": "Antique Chase Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "2e1b39e3": {
+    "lookup": "flowgaragess50",
+    "name": "Garage SS 50",
+    "group": "Property and access",
+    "typed": false
+  },
+  "2e8e0a97": {
+    "lookup": "flowmodshoptutorialcompleted",
+    "name": "Mod Shop Tutorial Completed",
+    "group": "Property and access",
+    "typed": false
+  },
+  "2f801260": {
+    "lookup": "FlowEndlessSpring",
+    "name": "Endless Spring",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "2fdcee7f": {
+    "lookup": "exconcirclesofhelldrugtripunlocked",
+    "name": "Circles Of Hell Drug Trip Unlocked",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "324b81e7": {
+    "lookup": "flowantiquerecovercomplete",
+    "name": "Antique Recover Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "32f95632": {
+    "lookup": "flowhouserepairstarted",
+    "name": "House Repair Started",
+    "group": "House repairs",
+    "typed": false
+  },
+  "33479b99": {
+    "lookup": "exconfunnysignvisit2",
+    "name": "Funny Sign Visit 2",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "33fe953d": {
+    "lookup": "characterlocationluciavicedalecounty",
+    "name": "Lucia Vice-Dale County (Location)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "3461a401": {
+    "lookup": "exconmeditationjason06",
+    "name": "Meditation Jason 06",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "34fcd909": {
+    "lookup": "flowgarageoceanbeach",
+    "name": "Garage Ocean Beach",
+    "group": "Property and access",
+    "typed": false
+  },
+  "357d9db6": {
+    "lookup": "flowairportheistdatahacksuccess",
+    "name": "Airport Heist Data Hack Success",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "359f2348": {
+    "lookup": "flowmoneyescortcomplete",
+    "name": "Money Escort Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "35a251ca": {
+    "lookup": "flowgaragenm14",
+    "name": "Garage NM 14",
+    "group": "Property and access",
+    "typed": false
+  },
+  "36a4c6a8": {
+    "lookup": "flowfriendfishingpermitfishcaught",
+    "name": "Friend Fishing Permit Fish Caught",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "36f22daf": {
+    "lookup": "flowfreeroamintropawnshopselected",
+    "name": "Freeroam Intro Pawnshop Selected",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "373b1da3": {
+    "lookup": "flowflowdirtracerprepjobcompleted",
+    "name": "Dirt Racer Prep Job Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "387c9e29": {
+    "lookup": "flowflowdirtracermallrobberycompleted",
+    "name": "Dirt Racer Mall Robbery Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "38a2487a": {
+    "lookup": "contenthubrodgersranchdisabled",
+    "name": "Content Hub Rodgers Ranch Disabled",
+    "group": "Property and access",
+    "typed": false
+  },
+  "3b07c92b": {
+    "lookup": "flowhuntingset15completed",
+    "name": "Hunting Set 15 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "3ba5c2e1": {
+    "lookup": "ExconSnapmaticRooftopArt",
+    "name": "Snapmatic Rooftop Art",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "3bdc2bae": {
+    "lookup": "flowcubanatmtipcrosstowncompleted",
+    "name": "Cuban ATM Tip Crosstown Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "3d382b4f": {
+    "lookup": "flowbankheistsetupcomplete",
+    "name": "Bank Heist Setup Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "3d3e5190": {
+    "lookup": "flowhuntinglegendarygator2completed",
+    "name": "Hunting Legendary Gator 2 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "3e43a2e7": {
+    "lookup": "FlowHollowEartherStandActive",
+    "name": "Hollow Earther Stand Active",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "3ecdbd10": {
+    "lookup": "flowmotelgetclothescomplete",
+    "name": "Motel Get Clothes Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "3f9ccdf0": {
+    "lookup": "flowecogroupfrackingcomplete",
+    "name": "Eco Group Fracking Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "40520483": {
+    "lookup": "flowrecoverdropdrugbeachcompleted",
+    "name": "Recover Drop Drug Beach Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "4095765e": {
+    "lookup": "flowsmugglerdeliverypvcomplete",
+    "name": "Smuggler Delivery Pv Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "412d4a54": {
+    "lookup": "flowmotelmudclubcompleted",
+    "name": "Motel Mud Club Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "41a2f097": {
+    "lookup": "flowhuntingset14completed",
+    "name": "Hunting Set 14 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "41c7581b": {
+    "lookup": "flowhotelpoolsidecomplete",
+    "name": "Hotel Poolside Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "421135cb": {
+    "lookup": "flowgaragestarlet",
+    "name": "Garage Starlet",
+    "group": "Property and access",
+    "typed": false
+  },
+  "424c3119": {
+    "lookup": "flowcscsrsmeetcomplete",
+    "name": "CSC SRS Meet Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "42629361": {
+    "lookup": "flowhuntingtutorialcompleted",
+    "name": "Hunting Tutorial Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "45bf8fc9": {
+    "lookup": "flowbullettimeunlocked",
+    "name": "Bullet Time Unlocked",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "46e7605e": {
+    "lookup": "flowfreeroampartnerjewelryrobberycompleted",
+    "name": "Freeroam Partner Jewelry Robbery Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "47b03a5c": {
+    "lookup": "flowchapter4",
+    "name": "Active Chapter 4",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "4814cfa4": {
+    "lookup": "flowgaragelospl07",
+    "name": "Garage Los Pl 07",
+    "group": "Property and access",
+    "typed": false
+  },
+  "4955d40c": {
+    "lookup": "flowmotelambulancecomplete",
+    "name": "Motel Ambulance Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "49c0c66d": {
+    "lookup": "flowaddictstealdrugsdrugdencompleted",
+    "name": "Addict Steal Drugs Drug Den Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "4a3dcfb9": {
+    "lookup": "exconmeditationjason01",
+    "name": "Meditation Jason 01",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "4a4d5406": {
+    "lookup": "characteroccupationjasonexercise",
+    "name": "Jason Exercise (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "4a9c014f": {
+    "lookup": "flowbriancleanupaftermath",
+    "name": "Brian Cleanup Aftermath",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "4ab0cc3b": {
+    "lookup": "flowbillionairemotelshootoutcompleted",
+    "name": "Billionaire Motel Shootout Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "4aef0e60": {
+    "lookup": "characteroccupationjasonanything",
+    "name": "Jason Anything (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "4b093614": {
+    "lookup": "flowairportheistgangintegrationcomplete",
+    "name": "Airport Heist Gang Integration Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "4bc4210c": {
+    "lookup": "flowaddictstealdrugsportgellhorn2completed",
+    "name": "Addict Steal Drugs Port Gellhorn 2 Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "4bf14a4b": {
+    "lookup": "flowphotostaken",
+    "name": "Photos Taken",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "4ce87749": {
+    "lookup": "exconutilitymarkingspuzzlephotoops",
+    "name": "Utility Markings Puzzle Photo Ops",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "4dd01471": {
+    "lookup": "flowmotelhaircutcomplete",
+    "name": "Motel Haircut Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "4e35f6dc": {
+    "lookup": "exconbustedcheaterdoors",
+    "name": "Busted Cheater Doors",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "4e7c04b9": {
+    "lookup": "flowgaragetw322",
+    "name": "Garage TW 322",
+    "group": "Property and access",
+    "typed": false
+  },
+  "50163815": {
+    "lookup": "enterprisekoltbowlingalleyempty",
+    "name": "Enterprise Kolt Bowling Alley Empty",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "50a5902c": {
+    "lookup": "flowgaragetw426",
+    "name": "Garage TW 426",
+    "group": "Property and access",
+    "typed": false
+  },
+  "50e97532": {
+    "lookup": "characteroccupationluciadrinking",
+    "name": "Lucia Drinking (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "50ef815c": {
+    "lookup": "flowcubanjewelryrobberydowntowncompleted",
+    "name": "Cuban Jewelry Robbery Downtown Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "5193ad67": {
+    "lookup": "flowcscstuntpromoterpitchcomplete",
+    "name": "CSC Stunt Promoter Pitch Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "520647ae": {
+    "lookup": "flowantiquestrandcomplete",
+    "name": "Antique Strand Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "5282babe": {
+    "lookup": "flowbankheistfinalegreat",
+    "name": "Bank Heist Finale Great",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "533f3c27": {
+    "lookup": "exconportvcgarage",
+    "name": "Port VC Garage",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "541ffca3": {
+    "lookup": "flowbriancarcollateralcomplete",
+    "name": "Brian Car Collateral Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "543e347c": {
+    "lookup": "flowmoteldrivetotowncomplete",
+    "name": "Motel Drive To Town Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "550a3475": {
+    "lookup": "activityracingchallengetmcairtimegold",
+    "name": "Racing Challenge TMC Airtime Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "55a2b4c6": {
+    "lookup": "flowhuntingset3completed",
+    "name": "Hunting Set 3 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "56018c90": {
+    "lookup": "metaldetectortutorialcomplete",
+    "name": "Metal Detector Tutorial Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "5697be8e": {
+    "lookup": "flowsmugglerdeliveryportgellhorncompleted",
+    "name": "Smuggler Delivery Port Gellhorn Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "56aa1b93": {
+    "lookup": "flowstealfirstcarobjectiveactive",
+    "name": "Steal First Car Objective Active",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "58a95234": {
+    "lookup": "exconmeditationlucia05",
+    "name": "Meditation Lucia 05",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "58f06d1e": {
+    "lookup": "exconmeditationjason08",
+    "name": "Meditation Jason 08",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "5abb3576": {
+    "lookup": "flowhuntingset1completed",
+    "name": "Hunting Set 1 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "5bc6d720": {
+    "lookup": "flowairportheistcateringtruckcomplete",
+    "name": "Airport Heist Catering Truck Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "5bdb6bf4": {
+    "lookup": "flowpartnerhotelpoolsideaccepted",
+    "name": "Partner Hotel Poolside Accepted",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "5d521fe2": {
+    "lookup": "characteroccupationlucialeisure",
+    "name": "Lucia Leisure (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "5d6f2155": {
+    "lookup": "flowsmugglerdeliverywaningsandscompleted",
+    "name": "Smuggler Delivery Waning Sands Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "5d8ae308": {
+    "lookup": "exconbillboardspuzzlecompleted",
+    "name": "Billboards Puzzle Completed",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "5e6901cc": {
+    "lookup": "bankheistnicolerescued",
+    "name": "Bank Heist Nicole Rescued",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "5e9c6225": {
+    "lookup": "flowintroprologuecomplete",
+    "name": "Intro Prologue Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "5eb8f76b": {
+    "lookup": "jasonkeysrooffixed",
+    "name": "Jason Keys Roof Fixed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "5ec1253a": {
+    "lookup": "flowjasonkeysfixstepscompleted",
+    "name": "Jason Keys Fix Steps Completed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "5f86dcdf": {
+    "lookup": "flowintroairboatcomplete",
+    "name": "Intro Airboat Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "5fa8f45b": {
+    "lookup": "exconfunnysignvisit3",
+    "name": "Funny Sign Visit 3",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "6139c727": {
+    "lookup": "playerscheduleluciapersonalvehicleavailable",
+    "name": "Lucia Personal Vehicle Available (Player Schedule)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "61f77822": {
+    "lookup": "jasonkeysdrywallfixed",
+    "name": "Jason Keys Drywall Fixed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "6233e18b": {
+    "lookup": "flowcscstuntpromoterstadiumjumpcomplete",
+    "name": "CSC Stunt Promoter Stadium Jump Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "623a5515": {
+    "lookup": "flowsafehousetaxiflashbackcomplete",
+    "name": "Safehouse Taxi Flashback Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "623f33b8": {
+    "lookup": "flowpartnerhotelpoolsidecompleted",
+    "name": "Partner Hotel Poolside Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "624b3cc0": {
+    "lookup": "ieyardsalekeysseen",
+    "name": "Yard Sale Keys Seen",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "629ebacb": {
+    "lookup": "flowmlminitiationcompleted",
+    "name": "MLM Initiation Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "62ea4a5a": {
+    "lookup": "flowmlmwarehousecomplete",
+    "name": "MLM Warehouse Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "63f7f2eb": {
+    "lookup": "flowchapter2",
+    "name": "Active Chapter 2",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "640b1efd": {
+    "lookup": "flowfriendfishingparrotfishcaught",
+    "name": "Friend Fishing Parrotfish Caught",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "64da22f6": {
+    "lookup": "flowhuntingset13completed",
+    "name": "Hunting Set 13 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "658279ec": {
+    "lookup": "flowcoastguardsnifferdogcomplete",
+    "name": "Coast Guard Sniffer Dog Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "66568447": {
+    "lookup": "flowtaskcollectmotorcyclecomplete",
+    "name": "Task Collect Motorcycle Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6680498e": {
+    "lookup": "flowclubviralvideocomplete",
+    "name": "Club Viral Video Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "66fdedc9": {
+    "lookup": "ambientsaharadeliverycompletelucia",
+    "name": "Sahara Delivery Complete Lucia",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "67e0a69a": {
+    "lookup": "flowgaragesn16",
+    "name": "Garage SN 16",
+    "group": "Property and access",
+    "typed": false
+  },
+  "680bc7d8": {
+    "lookup": "flowmotelspeaktomanagercomplete",
+    "name": "Motel Speak To Manager Complete",
+    "group": "Mission progress",
+    "typed": true
+  },
+  "693dadc3": {
+    "lookup": "characteroccupationjasonsafehouseschedule",
+    "name": "Jason Safehouse Schedule (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "69a0a34b": {
+    "lookup": "flowbillionaireconfrontcomplete",
+    "name": "Billionaire Confront Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "69c44a6e": {
+    "lookup": "characteroccupationlucialunch",
+    "name": "Lucia Lunch (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "6ab7673b": {
+    "lookup": "flowcubanpaydayloansouthsidecompleted",
+    "name": "Cuban Payday Loan Southside Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6abe9895": {
+    "lookup": "flowstuntpromoterlaunchpartycomplete",
+    "name": "Stunt Promoter Launch Party Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6b74d72e": {
+    "lookup": "flowstuntpromotertrialscompleted",
+    "name": "Stunt Promoter Trials Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6c39fd42": {
+    "lookup": "flowsmugglerdeliverypgcomplete",
+    "name": "Smuggler Delivery Pg Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6d580844": {
+    "lookup": "flowshowroomleaflinkscarstealcomplete",
+    "name": "Showroom Leaf Links Car Steal Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6d99bf6f": {
+    "lookup": "flowsmugglerdeliveryfhcomplete",
+    "name": "Smuggler Delivery Fh Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6dc9e1b2": {
+    "lookup": "flowcubanatmtipbalserocompleted",
+    "name": "Cuban ATM Tip Balsero Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6f27c82a": {
+    "lookup": "flowclubscufflecomplete",
+    "name": "Club Scuffle Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6f2bd4d7": {
+    "lookup": "flowmotelgetguncompleted",
+    "name": "Motel Get Gun Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "6f4e9948": {
+    "lookup": "flowclubgetevidencecomplete",
+    "name": "Club Get Evidence Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "705c3c5b": {
+    "lookup": "flowmoteldeliverrentcomplete",
+    "name": "Motel Deliver Rent Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "70652ce1": {
+    "lookup": "flowgaragetw1011c",
+    "name": "Garage TW 1011 C",
+    "group": "Property and access",
+    "typed": false
+  },
+  "713de008": {
+    "lookup": "flowgarageky37",
+    "name": "Garage KY 37",
+    "group": "Property and access",
+    "typed": false
+  },
+  "744d4088": {
+    "lookup": "activityracingchallengewaningmxsilver",
+    "name": "Racing Challenge Waning MX Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "7545820c": {
+    "lookup": "flowstreetracerlearntheropescompleted",
+    "name": "Street Racer Learn The Ropes Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7638bfcb": {
+    "lookup": "flowbillionairepregnantcomplete",
+    "name": "Billionaire Pregnant Complete",
+    "group": "Mission progress",
+    "typed": true
+  },
+  "76ea8eb6": {
+    "lookup": "exconmeditationlucia04",
+    "name": "Meditation Lucia 04",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "77cb958c": {
+    "lookup": "flowclubstealcarcomplete",
+    "name": "Club Steal Car Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7951af53": {
+    "lookup": "flowjasonkeysfixroofcompleted",
+    "name": "Jason Keys Fix Roof Completed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "7999a307": {
+    "lookup": "ieplanesmugglingdoublecrosscompleted",
+    "name": "Plane Smuggling Doublecross Completed",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "7a86167f": {
+    "lookup": "ieyardsaleportgellhornseen",
+    "name": "Yard Sale Port Gellhorn Seen",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "7ac21437": {
+    "lookup": "flowjasonkeysfixwallmissioncompleted",
+    "name": "Jason Keys Fix Wall Mission Completed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "7ace88a6": {
+    "lookup": "flowbusybodyneighbourrumdelivered",
+    "name": "Busybody Neighbour Rum Delivered",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7afbd931": {
+    "lookup": "flowhuntingset2completed",
+    "name": "Hunting Set 2 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "7b0b616d": {
+    "lookup": "FlowCubanWinchVehicleUnlocked",
+    "name": "Cuban Winch Vehicle Unlocked",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7b60a527": {
+    "lookup": "characteroccupationluciasafehouseschedule",
+    "name": "Lucia Safehouse Schedule (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "7b6e24ce": {
+    "lookup": "exconabandonedresearchoutpostcrabattackdone",
+    "name": "Abandoned Research Outpost Crab Attack Done",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "7b741bbb": {
+    "lookup": "flowbillionairemeetbosscomplete",
+    "name": "Billionaire Meet Boss Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7cf842c3": {
+    "lookup": "flowhuntingset9completed",
+    "name": "Hunting Set 9 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "7d82b11b": {
+    "lookup": "ambientmissingtouriststrophyroomseen",
+    "name": "Missing Tourists Trophy Room Seen",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "7d9e5e2f": {
+    "lookup": "flowkentontreasurehunterchartercompleted",
+    "name": "Kenton Treasure Hunter Charter Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7e743053": {
+    "lookup": "flowclubpromotercomplete",
+    "name": "Club Promoter Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7f4e9999": {
+    "lookup": "flowbrianradarstationactive",
+    "name": "Brian Radar Station Active",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "7f7da803": {
+    "lookup": "characteroccupationluciaanything",
+    "name": "Lucia Anything (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "7f821ebc": {
+    "lookup": "characterlocationjasonsafehousepenthouse",
+    "name": "Jason Safehouse Penthouse (Location)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "8011c336": {
+    "lookup": "flowaddicttrailerinteractionscomplete",
+    "name": "Addict Trailer Interactions Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "80880698": {
+    "lookup": "flowairportheistdronecomplete",
+    "name": "Airport Heist Drone Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "809b941d": {
+    "lookup": "bankheistnicoledead",
+    "name": "Bank Heist Nicole Dead",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "80bbc092": {
+    "lookup": "flowaskaboutpainkillerscomplete",
+    "name": "Ask About Painkillers Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "814335bc": {
+    "lookup": "characteroccupationjasoncrime",
+    "name": "Jason Crime (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "822b884a": {
+    "lookup": "flowrobbergetawaydrivercomplete",
+    "name": "Robber Getaway Driver Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "824160da": {
+    "lookup": "flowfriendfishingcobiafishcaught",
+    "name": "Friend Fishing Cobia Fish Caught",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "827e616c": {
+    "lookup": "flowkeysbossshoprentcompleted",
+    "name": "Keys Boss Shop Rent Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "83504db4": {
+    "lookup": "flowbasejumpscompleted",
+    "name": "Base Jumps Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "835bc1f4": {
+    "lookup": "exconmeditationjason05",
+    "name": "Meditation Jason 05",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "845e48de": {
+    "lookup": "flowdealersummonunlocked",
+    "name": "Dealer Summon Unlocked",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "8495a6ed": {
+    "lookup": "flowcscstuntpromoterlaunchpartycomplete",
+    "name": "CSC Stunt Promoter Launch Party Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "849a8fd7": {
+    "lookup": "exconstreetartcar",
+    "name": "Street Art Car",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "84d7867a": {
+    "lookup": "flowmotelbillionairepickupaftermathinitialplayed",
+    "name": "Motel Billionaire Pickup Aftermath Initial Played",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "852e2b3d": {
+    "lookup": "exconmeditationlucia07",
+    "name": "Meditation Lucia 07",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "861b72ad": {
+    "lookup": "flowhuntingset7completed",
+    "name": "Hunting Set 7 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "86de319d": {
+    "lookup": "flowsmugglerrecoverplanecompleted",
+    "name": "Smuggler Recover Plane Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "87912b14": {
+    "lookup": "exconbustedcheatervisit3",
+    "name": "Busted Cheater Visit 3",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "87b307f1": {
+    "lookup": "activityracingchallengegrttsilver",
+    "name": "Racing Challenge GR TT Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "87c7cd5b": {
+    "lookup": "flowaddictstealdrugsmotelcompleted",
+    "name": "Addict Steal Drugs Motel Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "887afa04": {
+    "lookup": "flowbillionairevisitlawyercomplete",
+    "name": "Billionaire Visit Lawyer Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "88c3c326": {
+    "lookup": "flowairportheistrecruitcomplete",
+    "name": "Airport Heist Recruit Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "8949e2aa": {
+    "lookup": "flowdonnieactiveinworld",
+    "name": "Donnie Active In World",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "89564efb": {
+    "lookup": "flowstuntjumpscompleted",
+    "name": "Stunt Jumps Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "89f544f8": {
+    "lookup": "flowintroprisonreleasecomplete",
+    "name": "Intro Prison Release Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "8b7e71b9": {
+    "lookup": "cssmistermangrovestage2effigy",
+    "name": "Mister Mangrove Stage 2 Effigy",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "8bc45883": {
+    "lookup": "flowairportheistfinalecomplete",
+    "name": "Airport Heist Finale Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "8c5f9fc8": {
+    "lookup": "flowbriancleanupcomplete",
+    "name": "Brian Cleanup Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "8c61880e": {
+    "lookup": "flowmlmleaderjobcompleted",
+    "name": "MLM Leader Job Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "8d9ad115": {
+    "lookup": "flowcubanpaydayloanrockridgecompleted",
+    "name": "Cuban Payday Loan Rockridge Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "8de80995": {
+    "lookup": "flowbillionaireprecinctassaultcomplete",
+    "name": "Billionaire Precinct Assault Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "8e2c0385": {
+    "lookup": "flowdealermissingpersoncomplete",
+    "name": "Dealer Missing Person Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "8f73f582": {
+    "lookup": "ambienthauntedwarehousecomplete",
+    "name": "Haunted Warehouse Complete",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "8f7df0dd": {
+    "lookup": "flowmoneyhotelmeetcomplete",
+    "name": "Money Hotel Meet Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "902c055d": {
+    "lookup": "FlowAllDroneRacesComplete",
+    "name": "All Drone Races Complete",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "9086bff6": {
+    "lookup": "flowmotelrecoverrentcomplete",
+    "name": "Motel Recover Rent Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "9086d055": {
+    "lookup": "flowradarstationcomplete",
+    "name": "Radar Station Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "90a7cd0b": {
+    "lookup": "flowmotelmudclubopen",
+    "name": "Motel Mud Club Open",
+    "group": "Mission progress",
+    "typed": true
+  },
+  "9123f50f": {
+    "lookup": "flowhuntinglegendarycroccompleted",
+    "name": "Hunting Legendary Croc Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "91b32020": {
+    "lookup": "flowrobberbankjobcomplete",
+    "name": "Robber Bankjob Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "929c27a6": {
+    "lookup": "flowbankheistfinaleaftermath",
+    "name": "Bank Heist Finale Aftermath",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "92b44649": {
+    "lookup": "exconmeditationlucia06",
+    "name": "Meditation Lucia 06",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "92f23978": {
+    "lookup": "flowairportheisttrainingmontagecomplete",
+    "name": "Airport Heist Training Montage Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "93f15254": {
+    "lookup": "flowpartnerjewelrycomplete",
+    "name": "Partner Jewelry Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "981621ba": {
+    "lookup": "flowecogroupaquariumcompleted",
+    "name": "Eco Group Aquarium Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "98175b29": {
+    "lookup": "flowchapter5",
+    "name": "Active Chapter 5",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "99a53e04": {
+    "lookup": "jasonkeysdrywallpaint",
+    "name": "Jason Keys Drywall Paint",
+    "group": "House repairs",
+    "typed": false
+  },
+  "99b6476b": {
+    "lookup": "activityracingchallengetmchillclimbsilver",
+    "name": "Racing Challenge TMC Hillclimb Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "99b80d1e": {
+    "lookup": "flowbankheistprepstealsafecomplete",
+    "name": "Bank Heist Prep Steal Safe Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "99dba517": {
+    "lookup": "flowmotelshoppinglistcomplete",
+    "name": "Motel Shopping List Complete",
+    "group": "Mission progress",
+    "typed": true
+  },
+  "9a89a226": {
+    "lookup": "flowdealerstealdrugssouthsidecompleted",
+    "name": "Dealer Steal Drugs Southside Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "9ae8efcc": {
+    "lookup": "characterlocationjasonsafehousemotel",
+    "name": "Jason Safehouse Motel (Location)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "9b021706": {
+    "lookup": "flowcubandoorslocked",
+    "name": "Cuban Doors Locked",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "9bdfcf6a": {
+    "lookup": "flowcubanjewelryrobberyoceanbeachcompleted",
+    "name": "Cuban Jewelry Robbery Ocean Beach Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "9cf953f3": {
+    "lookup": "characterlocationluciasafehousepenthouse",
+    "name": "Lucia Safehouse Penthouse (Location)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "9d4b0435": {
+    "lookup": "flowgaragess33",
+    "name": "Garage SS 33",
+    "group": "Property and access",
+    "typed": false
+  },
+  "9ef006c2": {
+    "lookup": "flowfriendfishingcatfishcaught",
+    "name": "Friend Fishing Catfish Caught",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "9f19a1c4": {
+    "lookup": "flowbankheistfinalepoor",
+    "name": "Bank Heist Finale Poor",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "9f75c097": {
+    "lookup": "FlowPlayerSoldToCuban",
+    "name": "Player Sold To Cuban",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "9f903fc2": {
+    "lookup": "flowclubhelicomplete",
+    "name": "Club Heli Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "a0406e60": {
+    "lookup": "characteroccupationjasonreadytosleep",
+    "name": "Jason Ready To Sleep (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "a1dc8626": {
+    "lookup": "flowjasonkeysfixrailingcompleted",
+    "name": "Jason Keys Fix Railing Completed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "a33185e6": {
+    "lookup": "flowintrobankaccountcomplete",
+    "name": "Intro Bank Account Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "a336e74e": {
+    "lookup": "exconmeditationlucia01",
+    "name": "Meditation Lucia 01",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "a48a14e4": {
+    "lookup": "flowrobberdeathambushstart",
+    "name": "Robber Death Ambush Start",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "a4a6b781": {
+    "lookup": "flowmoneykidnapcomplete",
+    "name": "Money Kidnap Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "a4ce823e": {
+    "lookup": "activityracingchallengeambrosiattgold",
+    "name": "Racing Challenge Ambrosia TT Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "a55312b1": {
+    "lookup": "flowmotelcheckcomplete",
+    "name": "Motel Check Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "a75ce0f1": {
+    "lookup": "excondrugislandcontaineractive",
+    "name": "Drug Island Container Active",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "a78e2e2a": {
+    "lookup": "flowclubmeetcomplete",
+    "name": "Club Meet Complete",
+    "group": "Mission progress",
+    "typed": true
+  },
+  "a81ef6f8": {
+    "lookup": "flowgarageid16",
+    "name": "Garage ID 16",
+    "group": "Property and access",
+    "typed": false
+  },
+  "a8d3757d": {
+    "lookup": "flowrobbergetvehiclecomplete",
+    "name": "Robber Get Vehicle Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "a9a04ea6": {
+    "lookup": "ambientufobunkercompletelucia",
+    "name": "UFO Bunker Complete Lucia",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "a9ac3b20": {
+    "lookup": "flowgaragetw324",
+    "name": "Garage TW 324",
+    "group": "Property and access",
+    "typed": false
+  },
+  "aa156cbb": {
+    "lookup": "flowaddictfenceunlocked",
+    "name": "Addict Fence Unlocked",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "aa95495f": {
+    "lookup": "flowecogroupfinalecomplete",
+    "name": "Eco Group Finale Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "ab056270": {
+    "lookup": "flowclubdealfullreward",
+    "name": "Club Deal Full Reward",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "acae497f": {
+    "lookup": "snap_ch4",
+    "name": "Chapter 4 Snapshot",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "acb18cb5": {
+    "lookup": "flowsmugglerdeliverywscomplete",
+    "name": "Smuggler Delivery Ws Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "ad3e3f7c": {
+    "lookup": "flowclubdealcomplete",
+    "name": "Club Deal Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "ae700256": {
+    "lookup": "flowmechanicstealfirstcarcompleted",
+    "name": "Mechanic Steal First Car Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "af1d92ea": {
+    "lookup": "jasonkeysheavybagfixed",
+    "name": "Jason Keys Heavy Bag Fixed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "af4a7097": {
+    "lookup": "playerschedulescoreboostjasonexercise",
+    "name": "Player Schedule Score Boost Jason Exercise",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "afc55557": {
+    "lookup": "flowmkultracompleted",
+    "name": "MKUltra Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "b077a196": {
+    "lookup": "exconsubstationspuzzlecompletedjason",
+    "name": "Substations Puzzle Completed Jason",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "b09393b7": {
+    "lookup": "flowchapter1complete",
+    "name": "Chapter 1 Completion",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "b20fea48": {
+    "lookup": "flowantiquesearchcomplete",
+    "name": "Antique Search Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "b3023e5e": {
+    "lookup": "flowgaragewashingtonbeach",
+    "name": "Garage Washington Beach",
+    "group": "Property and access",
+    "typed": false
+  },
+  "b3156907": {
+    "lookup": "flowchapter2complete",
+    "name": "Chapter 2 Completion",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "b3d12a3c": {
+    "lookup": "flowshowroomhathawayapartmentscompleted",
+    "name": "Showroom Hathaway Apartments Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "b429c1ce": {
+    "lookup": "activityracingchallengetmcswamprungold",
+    "name": "Racing Challenge TMC Swamp Run Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "b443af90": {
+    "lookup": "flowhuntingset11completed",
+    "name": "Hunting Set 11 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "b4645145": {
+    "lookup": "flowairportheistbondbeachcomplete",
+    "name": "Airport Heist Bond Beach Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "b46e560b": {
+    "lookup": "flowairportheistbondbuscomplete",
+    "name": "Airport Heist Bond Bus Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "b4c018f2": {
+    "lookup": "flowdirtracerconvoyrobberycompleted",
+    "name": "Dirt Racer Convoy Robbery Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "b580be59": {
+    "lookup": "flowsafehousekeys",
+    "name": "Active Safehouse Keys",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "b5c6409e": {
+    "lookup": "disablecabinetrobbery",
+    "name": "Disable Cabinet Robbery",
+    "group": "Property and access",
+    "typed": true
+  },
+  "b5fd433d": {
+    "lookup": "flowpilotrecoverdropdrugcompleted",
+    "name": "Pilot Recover Drop Drug Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "b92aa2ba": {
+    "lookup": "flowenableatmcashcassetterobbery",
+    "name": "Enable ATM Cash Cassette Robbery",
+    "group": "Property and access",
+    "typed": true
+  },
+  "b9864f97": {
+    "lookup": "flowpartnertoolupcomplete",
+    "name": "Partner Tool Up Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "ba861473": {
+    "lookup": "activityracingchallengetmcovalttsilver",
+    "name": "Racing Challenge TMC Oval TT Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "ba9aa0e2": {
+    "lookup": "flowbankheistpreppickupbombscomplete",
+    "name": "Bank Heist Prep Pickup Bombs Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "bb0b16e7": {
+    "lookup": "FlowArmouredTruckShootoutTriggered",
+    "name": "Armoured Truck Shootout Triggered",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "bb3263c7": {
+    "lookup": "flowclublaunchpartycomplete",
+    "name": "Club Launch Party Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "bd58c8d0": {
+    "lookup": "flowbankheistfinalecomplete",
+    "name": "Bank Heist Finale Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "bdcf1f58": {
+    "lookup": "flowbillionairefuncomplete",
+    "name": "Billionaire Fun Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "be74e28e": {
+    "lookup": "flowdealerstealdrugsbalserocontainercompleted",
+    "name": "Dealer Steal Drugs Balsero Container Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "bedfede2": {
+    "lookup": "snap_ch5",
+    "name": "Chapter 5 Snapshot",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "c18174bf": {
+    "lookup": "characteroccupationluciaexercise",
+    "name": "Lucia Exercise (Occupation)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "c1c27783": {
+    "lookup": "jasonkeysstepfixed",
+    "name": "Jason Keys Step Fixed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "c20b2c40": {
+    "lookup": "flowshowroomferrycarstealcomplete",
+    "name": "Showroom Ferry Car Steal Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "c294d359": {
+    "lookup": "flowmotelspeaktomanagerconfronted",
+    "name": "Motel Speak To Manager Confronted",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "c2a7b20c": {
+    "lookup": "ambientmissingtouristscompleted",
+    "name": "Missing Tourists Completed",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "c4306f33": {
+    "lookup": "flowtipfriendlostpackagecompleted",
+    "name": "Tip Friend Lost Package Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "c4aa795f": {
+    "lookup": "flowmoneycargodomissioncomplete",
+    "name": "Money Cargo Do Mission Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "c572b4f4": {
+    "lookup": "activityracingchallengegrdraggold",
+    "name": "Racing Challenge GR Drag Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "c69b1aa7": {
+    "lookup": "flowmotelwakeupcomplete",
+    "name": "Motel Wake Up Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "c6c87a5e": {
+    "lookup": "flowbillionaireredherringcomplete",
+    "name": "Billionaire Red Herring Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "c6ca0279": {
+    "lookup": "flowfarmmonstertransformcomplete",
+    "name": "Farm Monster Transform Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "c6cfc644": {
+    "lookup": "flowfreeroamintrocompoundselected",
+    "name": "Freeroam Intro Compound Selected",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "c77270f8": {
+    "lookup": "playercontextpartnerrespawn",
+    "name": "Player Context Partner Respawn",
+    "group": "Character schedules",
+    "typed": true
+  },
+  "c95e7e5e": {
+    "lookup": "flowmoteldinerrobberycompleted",
+    "name": "Motel Diner Robbery Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "ca0770d0": {
+    "lookup": "flowpilotrecoverstashcompleted",
+    "name": "Pilot Recover Stash Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "ca077eeb": {
+    "lookup": "flowantiquegivecomplete",
+    "name": "Antique Give Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "caa0c03d": {
+    "lookup": "ambientufostage1completelucia",
+    "name": "UFO Stage 1 Complete Lucia",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "cb151ffb": {
+    "lookup": "activityracingchallengetmcmxttsilver",
+    "name": "Racing Challenge TMC MX TT Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "cc61b9ab": {
+    "lookup": "exconmeditationlucia03",
+    "name": "Meditation Lucia 03",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "cc9b51b9": {
+    "lookup": "flowchapter3complete",
+    "name": "Chapter 3 Completion",
+    "group": "Chapter and safehouse",
+    "typed": true
+  },
+  "cca098ce": {
+    "lookup": "flowkeysbosssalvagedrugscompleted",
+    "name": "Keys Boss Salvage Drugs Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "cce1205c": {
+    "lookup": "activityracingchallengetmcairtimesilver",
+    "name": "Racing Challenge TMC Airtime Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "ccf7fb95": {
+    "lookup": "exconbigwarpresidentialbunkerdoor",
+    "name": "Big War Presidential Bunker Door",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "ce9ed9c9": {
+    "lookup": "ambientsecurityvanenabled",
+    "name": "Security Van Enabled",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "cea793f5": {
+    "lookup": "flowkeysleft",
+    "name": "Keys Left",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "cfd1442c": {
+    "lookup": "flowhuntinglegendarybearcompleted",
+    "name": "Hunting Legendary Bear Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "d078caad": {
+    "lookup": "flowgaragesalton",
+    "name": "Garage Salton",
+    "group": "Property and access",
+    "typed": false
+  },
+  "d0a7e6f3": {
+    "lookup": "flowgaragestockyard",
+    "name": "Garage Stockyard",
+    "group": "Property and access",
+    "typed": false
+  },
+  "d1181256": {
+    "lookup": "snap_ch2",
+    "name": "Chapter 2 Snapshot",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "d1c14f5e": {
+    "lookup": "flowkentontreasurehunterdrugplanecompleted",
+    "name": "Kenton Treasure Hunter Drug Plane Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "d2049ce9": {
+    "lookup": "flowallstuntscompleted",
+    "name": "All Stunts Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "d25e5ab6": {
+    "lookup": "flowhuntingset4completed",
+    "name": "Hunting Set 4 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "d2a05fd9": {
+    "lookup": "activityracingchallengehamletbmxbronze",
+    "name": "Racing Challenge Hamlet BMX Bronze",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "d37423b2": {
+    "lookup": "jasonkeysrailfixed",
+    "name": "Jason Keys Rail Fixed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "d39b8940": {
+    "lookup": "doorsshowroomunlocked",
+    "name": "Showroom Doors Unlocked",
+    "group": "Property and access",
+    "typed": false
+  },
+  "d3e99e3c": {
+    "lookup": "activityracingchallengehamletttgold",
+    "name": "Racing Challenge Hamlet TT Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "d4075cd0": {
+    "lookup": "flowshowroomrewardcomplete",
+    "name": "Showroom Reward Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "d439bf3f": {
+    "lookup": "activityracingchallengekalagamtbbronze",
+    "name": "Racing Challenge Kalaga MTB Bronze",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "d472b9a8": {
+    "lookup": "exconbigwarpresidentialbunkersafe",
+    "name": "Big War Presidential Bunker Safe",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "d4ebfa88": {
+    "lookup": "exconbigwarsecrethatchhangardoor",
+    "name": "Big War Secret Hatch Hangar Door",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "d4ef3b7f": {
+    "lookup": "flowfreeroamintroimpoundselected",
+    "name": "Freeroam Intro Impound Selected",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "d5ca3351": {
+    "lookup": "flowintroboatchasecomplete",
+    "name": "Intro Boat Chase Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "d748126d": {
+    "lookup": "FlowBankHeistPrepSetupDistraction1Complete",
+    "name": "Bank Heist Prep Setup Distraction 1 Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "d862df6a": {
+    "lookup": "flowclubmeetnewwheelscompleted",
+    "name": "Club Meet New Wheels Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "d93496ca": {
+    "lookup": "flowsafehousemovingfurniturecomplete",
+    "name": "Safehouse Moving Furniture Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "d99286bf": {
+    "lookup": "flowdealerstealdrugsoceanbeachcompleted",
+    "name": "Dealer Steal Drugs Ocean Beach Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "d99bd41f": {
+    "lookup": "exconmeditationlucia02",
+    "name": "Meditation Lucia 02",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "da7127a6": {
+    "lookup": "enterprisebreedingcampempty",
+    "name": "Enterprise Breeding Camp Empty",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "db9ef7b7": {
+    "lookup": "flowgaragetw215",
+    "name": "Garage TW 215",
+    "group": "Property and access",
+    "typed": false
+  },
+  "dc0fd12c": {
+    "lookup": "flowairportheistscopecomplete",
+    "name": "Airport Heist Scope Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "dc94c2a3": {
+    "lookup": "flowclubscuffleaftermathcompleted",
+    "name": "Club Scuffle Aftermath Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "dd85a247": {
+    "lookup": "cssmistermangrovestage3lucia",
+    "name": "Mister Mangrove Stage 3 Lucia",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "ddbe6cf5": {
+    "lookup": "doorsmechanicunlocked",
+    "name": "Mechanic Doors Unlocked",
+    "group": "Property and access",
+    "typed": false
+  },
+  "de08a54d": {
+    "lookup": "enterprisebreedingcampintroboatchase",
+    "name": "Enterprise Breeding Camp Intro Boat Chase",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "de47eeac": {
+    "lookup": "flowskymessageraidcomplete",
+    "name": "Sky Message Raid Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "dfe68ce1": {
+    "lookup": "flowbillionairewheelchairescapecomplete",
+    "name": "Billionaire Wheelchair Escape Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "dfffffdf": {
+    "lookup": "flowluciamomm7aftermath",
+    "name": "Lucia Mom M7 Aftermath",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "e024119b": {
+    "lookup": "enterprisekoltdocksempty",
+    "name": "Enterprise Kolt Docks Empty",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "e0b1e993": {
+    "lookup": "activityracingchallengetmcdragsilver",
+    "name": "Racing Challenge TMC Drag Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "e0cd1902": {
+    "lookup": "flowjasonkeysfixheavybagcompleted",
+    "name": "Jason Keys Fix Heavy Bag Completed",
+    "group": "House repairs",
+    "typed": false
+  },
+  "e1a07365": {
+    "lookup": "flowstuntpromoterplanecompleted",
+    "name": "Stunt Promoter Plane Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "e1c80ba2": {
+    "lookup": "flowmlmporchpiratecompleted",
+    "name": "MLM Porch Pirate Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "e1c9ca2e": {
+    "lookup": "flowmechanicintrocompleted",
+    "name": "Mechanic Intro Completed",
+    "group": "Property and access",
+    "typed": false
+  },
+  "e30c82bd": {
+    "lookup": "exconarosafe",
+    "name": "Aro Safe",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "e31e8d59": {
+    "lookup": "activityracingchallengetmchillclimbgold",
+    "name": "Racing Challenge TMC Hillclimb Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "e362b6eb": {
+    "lookup": "snap_ch3",
+    "name": "Chapter 3 Snapshot",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "e3880d1d": {
+    "lookup": "flowrecoverdropdrugairboatcompleted",
+    "name": "Recover Drop Drug Airboat Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "e5acee13": {
+    "lookup": "flowmotelgetpainkillerscomplete",
+    "name": "Motel Get Painkillers Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "e5f444f0": {
+    "lookup": "flowbankheistprepacquireexplosivescomplete",
+    "name": "Bank Heist Prep Acquire Explosives Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "e6176ba5": {
+    "lookup": "flowcoastguardstealheliscomplete",
+    "name": "Coast Guard Steal Helis Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "e658d695": {
+    "lookup": "flowgaragesb03",
+    "name": "Garage SB 03",
+    "group": "Property and access",
+    "typed": false
+  },
+  "e6722f91": {
+    "lookup": "flowdealerstealdrugslittlecubacompleted",
+    "name": "Dealer Steal Drugs Little Cuba Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "e6db6ddc": {
+    "lookup": "characterlocationluciasafehouseyhotel",
+    "name": "Lucia Safehouse Y Hotel (Location)",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "e6f7d80a": {
+    "lookup": "exconmoviecollectable",
+    "name": "Movie Collectable",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "e720b544": {
+    "lookup": "activityracingchallengetmcmxttgold",
+    "name": "Racing Challenge TMC MX TT Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "e996f58b": {
+    "lookup": "ambienthauntedwarehousecompletelucia",
+    "name": "Haunted Warehouse Complete Lucia",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "ea68a051": {
+    "lookup": "FlowSkyMessageBeginAutomatedMessageLucia",
+    "name": "Sky Message Begin Automated Message Lucia",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "eb6e121b": {
+    "lookup": "exconmeditationjason02",
+    "name": "Meditation Jason 02",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "ecbd8eb2": {
+    "lookup": "exconfunnysignvisit1",
+    "name": "Funny Sign Visit 1",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "ecf02357": {
+    "lookup": "flowairportheisttailbodybuilderscomplete",
+    "name": "Airport Heist Tail Bodybuilders Complete",
+    "group": "Heists and robberies",
+    "typed": true
+  },
+  "eda1e48e": {
+    "lookup": "flowrobberkilldrivercomplete",
+    "name": "Robber Kill Driver Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "ee2d41ac": {
+    "lookup": "excondancermystery02garage",
+    "name": "Dancer Mystery 02 Garage",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "ee8d8111": {
+    "lookup": "flowhuntingset5completed",
+    "name": "Hunting Set 5 Completed",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "ef083b18": {
+    "lookup": "flowrecoverdropbuggycompleted",
+    "name": "Recover Drop Buggy Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f06579c2": {
+    "lookup": "FlowSkyMessageBeginAutomatedMessage",
+    "name": "Sky Message Begin Automated Message",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f09324e6": {
+    "lookup": "flowbillionairepickupcomplete",
+    "name": "Billionaire Pickup Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f200b035": {
+    "lookup": "flowrobberdeathambushcomplete",
+    "name": "Robber Death Ambush Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "f27a45cc": {
+    "lookup": "cssmistermangroveinprogress",
+    "name": "Mister Mangrove In Progress",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "f2a3619d": {
+    "lookup": "FlowPlayerSoldToDealer",
+    "name": "Player Sold To Dealer",
+    "group": "Outcome flags",
+    "typed": false
+  },
+  "f2cdcab5": {
+    "lookup": "flowairportheistarmouredtruckcomplete",
+    "name": "Airport Heist Armoured Truck Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "f3a68b91": {
+    "lookup": "flowgaragemamar04",
+    "name": "Garage Mamar 04",
+    "group": "Property and access",
+    "typed": false
+  },
+  "f435c853": {
+    "lookup": "flowclubtowerblockcomplete",
+    "name": "Club Tower Block Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f43a1fdb": {
+    "lookup": "flowdealersyntheticscookcomplete",
+    "name": "Dealer Synthetics Cook Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f4977306": {
+    "lookup": "flowgaragesb05",
+    "name": "Garage SB 05",
+    "group": "Property and access",
+    "typed": false
+  },
+  "f4e96663": {
+    "lookup": "flowbusybodyneighbourscootercompleted",
+    "name": "Busybody Neighbour Scooter Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f5e93497": {
+    "lookup": "flowmotelrobberymontagestart",
+    "name": "Motel Robbery Montage Start",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f5ed0a5f": {
+    "lookup": "flowsafehousemotel",
+    "name": "Active Safehouse Motel",
+    "group": "Chapter and safehouse",
+    "typed": false
+  },
+  "f6318cec": {
+    "lookup": "flowmoneycardealershipcomplete",
+    "name": "Money Car Dealership Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f8be880a": {
+    "lookup": "activityracingchallengehamletttsilver",
+    "name": "Racing Challenge Hamlet TT Silver",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "f93efb59": {
+    "lookup": "flowdirtracerfinalecomplete",
+    "name": "Dirt Racer Finale Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "f9c4b114": {
+    "lookup": "flowfarmmonstermanmonstertransformcomplete",
+    "name": "Farm Monster Man Monster Transform Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "fa118c2a": {
+    "lookup": "flowbillionairehouseattackcomplete",
+    "name": "Billionaire House Attack Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "fb0a292e": {
+    "lookup": "playerschedulescoreboostluciaexercise",
+    "name": "Player Schedule Score Boost Lucia Exercise",
+    "group": "Character schedules",
+    "typed": false
+  },
+  "fb3a4b0b": {
+    "lookup": "flowmoneymeetcomplete",
+    "name": "Money Meet Complete",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "fb7c1793": {
+    "lookup": "ambientpentagramactive",
+    "name": "Pentagram Active",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "fba946a1": {
+    "lookup": "cssroguedeputycomplete",
+    "name": "Rogue Deputy Complete",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "fd0b12ab": {
+    "lookup": "flowairportheistdatahackcomplete",
+    "name": "Airport Heist Data Hack Complete",
+    "group": "Heists and robberies",
+    "typed": false
+  },
+  "fd286beb": {
+    "lookup": "activityracingchallengewaningmxgold",
+    "name": "Racing Challenge Waning MX Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "fe1eb2c3": {
+    "lookup": "activityracingchallengetmcdraggold",
+    "name": "Racing Challenge TMC Drag Gold",
+    "group": "Activities and challenges",
+    "typed": false
+  },
+  "fe768165": {
+    "lookup": "flowcubanjewelryrobberypeacockbaycompleted",
+    "name": "Cuban Jewelry Robbery Peacock Bay Completed",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "fe86c6b5": {
+    "lookup": "flowmotelrobberymontagecomplete",
+    "name": "Motel Robbery Montage Complete",
+    "group": "Mission progress",
+    "typed": true
+  },
+  "ff54b139": {
+    "lookup": "flowmissingtouristsconclusion",
+    "name": "Missing Tourists Conclusion",
+    "group": "Mission progress",
+    "typed": false
+  },
+  "ff990907": {
+    "lookup": "lighthousemystery2seen",
+    "name": "Lighthouse Mystery 2 Seen",
+    "group": "World and encounters",
+    "typed": false
+  },
+  "ffa7a802": {
+    "lookup": "flowcubanvaultrobberycompleted",
+    "name": "Cuban Vault Robbery Completed",
+    "group": "Mission progress",
+    "typed": false
+  }
+}

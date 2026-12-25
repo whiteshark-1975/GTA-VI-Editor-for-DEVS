@@ -1,5 +1,11 @@
 # Story, missions and heists
 
+## Active content tags and typed references
+
+The 43 snapshots contain 10,265 active rows for 781 identifiers. Of those, 437 have a matching unambiguous lookup and the two metadata fields always equal zero. Six unnamed tags vary between snapshots. Preserve all unrecognized metadata. There are no duplicate tag IDs within an observed list.
+
+ContentTags (8496351d) holds ActiveContentTags 87fcfc4b. The tag is wrapped under 964561c1, with companion fields c4a17a2d and 75ccd129. Of 24 distinct direct TagId overlaps across 4,076 LSCH sources, 21 have resolved names. References include safehouse schedules, the ATM robbery condition and cabinet controls. The XML loadouts additionally reference three chapter completion tags. A script reference or named condition alone cannot reproduce a chapter, reposition a character or complete a mission. Preserve dependent records separately.
+
 ## Persistent character death records
 
 The PersChars section (56e4cf96) holds DeathInfos (24447d1b). All 18 distinct observed character IDs match named definitions among 3,689 persistent characters. The 43-snapshot review found 194 entries, including repeated checkpoints. The observed entry has d8469403 wrapping the character ID in $data and 1f9173b0 set to true. Remove the entry to clear recorded membership. A false row was never observed.

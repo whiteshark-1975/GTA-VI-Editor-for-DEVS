@@ -490,6 +490,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+In Story Recap open Active content flags to review or edit one tag at a time. The 437 named flags come from saved membership and verified name lookups. Of these, 21 also have direct TagId references in the typed game resources. A chapter or safehouse flag alone does not reconstruct the associated missions, move the player or restore dependent records.
+
 Story Recap shows the 18 people identified in persistent death records. Search or filter, mark or clear matching records, then use Apply changes. The early test save had none and the 999% reference had 17. These records are independent of mission flags. Clearing an entry has no verified effect on character revival or quest availability.
 
 Story Recap shows repair, flow and interaction evidence for six tasks. The house can be complete while the punching bag is unfinished. Advanced schedule edits replace an existing Jason and Lucia pair with a recorded pair from Chapter 2, 4 or 5. This changes their schedules only. Mission progress and safehouse access are separate. Check in-game behaviour on a spare copy. The early single-character layout stays intact.

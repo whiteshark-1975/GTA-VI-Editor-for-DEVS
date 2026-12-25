@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Search and change 437 named active content flags with independent saved-state indicators.
+
 Edit 13 watch pickup locations independently of watch inventory and rewards.
 
 Filter by native shop colours and add 25 encoded clothing combinations while retaining unrelated outfit layers.

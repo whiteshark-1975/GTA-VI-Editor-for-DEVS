@@ -1174,3 +1174,7 @@ dialog.progression[open]{display:flex;flex-direction:column;gap:12px}
 .watch-world-records .document-note { display:block; margin-top:.2rem; }
 .watch-world-records td.good { color:#8ee9dc; }
 .watch-world-records .listing-tools { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.4rem 0; }
+
+.active-content-tags .document-note { display:block; margin-top:.2rem; }
+.active-content-tags td.good { color:#8ee9dc; }
+.active-content-tags .listing-tools { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.4rem 0; }
