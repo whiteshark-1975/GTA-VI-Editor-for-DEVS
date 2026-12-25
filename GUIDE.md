@@ -446,6 +446,8 @@ This copies one measured world pickup and its captured expiration when present. 
 
 ## Garage service and rim settings
 
+Change vehicle registration and standard tracker removal availability from Garage. Registration includes its fee entry. You can also record the associated awards for both characters. These choices leave existing cars, their trackers, account balances and the advanced tracker mission untouched.
+
 Open a vehicle in **Garage → Garage & service**. Fuel and dirt appear above the vehicle details. Enter a percentage from 0 to 100 with up to two decimals, or choose Refuel or Clean. Use one method per reading. An absent reading stays absent. Setting the repair price to zero leaves actual damage unchanged.
 
 **Wheels & tyres** distinguishes a saved stock rim setting from an empty component slot. A different scale replaces the setting for that axle. The tracker label explains when impound status or mismatched records prevent removal. Safehouse parking removal is experimental.

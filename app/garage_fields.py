@@ -134,7 +134,9 @@ def snapshot(data):
               and not m["noRecord"] and m["name"] and m["trunk"] is not None}
     result["models"] = dict(sorted(models.items(), key=lambda pair: pair[1].casefold()))
     import shop_intro_fields
+    import garage_shop_services
     result["shopIntros"]=shop_intro_fields.snapshot(data)
+    result["shopServices"]=garage_shop_services.snapshot(garage.fl.Save(data))
     relevant = set(models) | {v["model"] for v in info["vehicles"]}
     result["modelRatings"] = {key: value for key, value in vehicle_ratings.catalog().items() if key in relevant}
 

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Unlock vehicle registration and standard tracker removal separately or together, with optional award records for both characters.
+
 - Restore two missing reward documents in Collections. See physical ownership and award history for each character separately.
 
 - Choose an editable savings target in Wallet and compare the current and proposed interest bands. No interest payment is added.

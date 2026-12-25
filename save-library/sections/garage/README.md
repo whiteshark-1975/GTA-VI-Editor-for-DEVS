@@ -1,5 +1,13 @@
 # Garage, parts and paint
 
+## Garage shop services
+
+Award 7e6fb4fa pairs the vehicle registration fee 4e3a9baf with service c5148b35. Award a2e37de1 enables standard tracker removal 9e77f306. Each rule sets visible, purchasable and unlocked. All three are in the shared unlock list 7f587594 on the comparison saves. The observed available byte is 15. Preserve 14 when its three availability bits are already present.
+
+The paired-awards table compares 19 distinct saves, including related checkpoints and modified examples. Fifteen had all three values at zero and neither award. Four had all three at 15 with one matching entry in each character’s award history. Recording history is optional. These controls do not pay fees, register specific vehicles or remove trackers. One of the four lacked advanced service 74113c00 and its award a54e82b7. Keep that story path separate.
+
+To confirm in-game, check the shop menu with an unregistered vehicle before and after the availability edit. Compare a separate save after purchasing the service. Test the menu with and without the optional history to identify its role.
+
 ## Part name table
 
 The dataset’s vehicle-part-names table pairs eight internal strings at offset 816 with eight 40-byte records at offset 960 in 2e730c8ac8406f39.zdatb. Each record starts with a little-endian 32-bit ID and 16-bit display length. All eight lowercase names reproduce the stored ID. This supplies bumper_front (43e2e4c9) and unknownmod (17c256d9) and confirms the existing candidate spellings wing and suspension. Keep unknownmod as a generic label.
