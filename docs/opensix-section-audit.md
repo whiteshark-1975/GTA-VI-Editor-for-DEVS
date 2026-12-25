@@ -1,5 +1,7 @@
 # OpenSix editor coverage
 
+[OpenSix source ledger and evidence boundaries](opensix-source-review.md)
+
 ## Garage styling references
 
 In Garage → Vinyls & paint, look for a brand or styling reference on a supported installed part. A reference describes a decal rule and can depend on other parts. Use the existing matching slot to choose an alternative. Changing one part does not apply the whole style or change the paint palette.
