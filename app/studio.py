@@ -1106,6 +1106,8 @@ def _batch(editor, body, verify, preview=False):
     feed_edits=[c for c in changes if c["mode"]==social_feed.MODE]
     if feed_edits and any(c["mode"]!=social_feed.MODE and (str(c.get("section", "")).lower().removeprefix("0x")==social_feed.SECTION or c["mode"]=="studio" and c["path"]=="story-event/collab1010") for c in changes):
         raise EditorError("bad_request","Review social feed flags separately from the dedicated story event or raw social section.")
+    import saved_media
+    if any(c["mode"]==saved_media.MODE for c in changes):saved_media.check_conflicts(changes,EditorError)
     import tutorial_prompts
     if any(c["mode"]==tutorial_prompts.MODE for c in changes):tutorial_prompts.check_conflicts(changes,EditorError)
     import ambient_interactions
@@ -1371,7 +1373,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', phone_settings.MODE, message_history.MODE, 'story_hair', 'shop_intro', 'help_gate', story_unlocks.MODE, house_paint.MODE, 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, tutorial_prompts.MODE, social_feed.MODE, tackle_fields.MODE, dacity_coin.MODE, safehouse_stock.MODE, key_cloner_access.MODE, tool_access.MODE, optional_cheats.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, phone_items.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', phone_settings.MODE, message_history.MODE, 'story_hair', 'shop_intro', 'help_gate', story_unlocks.MODE, house_paint.MODE, 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, tutorial_prompts.MODE, saved_media.MODE, social_feed.MODE, tackle_fields.MODE, dacity_coin.MODE, safehouse_stock.MODE, key_cloner_access.MODE, tool_access.MODE, optional_cheats.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, phone_items.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1464,6 +1466,8 @@ def _batch(editor, body, verify, preview=False):
         if ambient_edits:effects.extend(ambient_interactions.apply(stage,original,ambient_edits,EditorError))
         prompt_edits=[c for c in changes if c.get("mode")==tutorial_prompts.MODE]
         if prompt_edits:effects.extend(tutorial_prompts.apply(stage,original,prompt_edits,EditorError))
+        media_edits=[c for c in changes if c.get("mode")==saved_media.MODE]
+        if media_edits:effects.extend(saved_media.apply(stage,original,media_edits,EditorError))
         if feed_edits:effects.extend(social_feed.apply(stage,original,feed_edits,EditorError))
         if health_rewards:
             original_rewards=health_race_rewards(editor)
@@ -2417,11 +2421,13 @@ def read(e,action,root):
         import time_records
         import ambient_interactions
         import tutorial_prompts
+        import saved_media
         raw=e.working_path.read_bytes()
         actions[action]=lambda:dict(world=world.read(raw),fog=fog.read(raw),clockReport=time_records.clock_report(raw),
                                     regionVisits=region_visits.fields(featurelib.Save(raw),e._stat_value_path),
                                     ambientInteractions=ambient_interactions.snapshot(featurelib.Save(raw)),
-                                    tutorialPrompts=tutorial_prompts.snapshot(featurelib.Save(raw)))
+                                    tutorialPrompts=tutorial_prompts.snapshot(featurelib.Save(raw)),
+                                    savedMedia=saved_media.snapshot(featurelib.Save(raw)))
     if action not in actions:
         raise EditorError('bad_request')
     revision=digest(e.working_path.read_bytes())

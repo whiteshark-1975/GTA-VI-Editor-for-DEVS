@@ -23,6 +23,8 @@ Check the filename and 12-character Source ID before editing. The ID comes from 
 
 ## Tools and map
 
+Open World → Saved media. Filter by series to mark or clear matching finished flags. Reset playback clears elapsed and progress seconds while keeping the recorded duration. Choose the last series and episode independently. Display controls apply to existing records. In-game resume behaviour and screen locations remain unverified.
+
 Open World → Tutorial prompts and filter by name, prompt or state. Bulk actions affect matching ordinary entries. Existing escalating prompts use their own observed levels and exhaustion states. Restoring a prompt does not replay a mission. In-game display timing remains unverified.
 
 In **World**, search for a property or task. Adjust individual entries or use **Record matching missing** after filtering. Exhausted tracks used interactions, unlocked tracks availability and discovered tracks known tasks. Marking Paint wall as discovered leaves the paint colour unchanged. Garage purchase prompts leave parking access unchanged. The editor preserves unnamed entries.

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit podcast playback across six series and set power, volume and channels for recorded displays.
+
 - Manage 257 tutorial prompts with individual controls, filtered actions and separate escalation records.
 
 - Search saved messages and change individual status values observed for that exact message.

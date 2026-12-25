@@ -12649,6 +12649,7 @@ function pendingDetails(c) {
   if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};
   if(item.mode==="ambient_interaction")return {title:item.recordName+" · "+item.label,change:value?"Not recorded → Recorded":"Recorded → Not recorded"};
   if(item.mode==="tutorial_prompt")return {title:item.recordName+" · "+item.label,change:item.options?item.options[String(item.value)]+" → "+item.options[String(value)]:value?"Not recorded → Recorded":"Recorded → Not recorded"};
+  if(item.mode==="saved_media")return {title:item.recordName+" · "+item.label,change:item.options?item.options[String(item.value)]+" → "+item.options[String(value)]:item.label==="Reset playback progress"?"Reset elapsed and progress":String(item.value)+" → "+String(value)};
   if(item.mode==="heist_prep")return {title:item.label,change:item.path.endsWith("/towers")?item.value+" → "+value+" towers · paired records":"Missing → Recorded · Monty’s intel"};
   if(item.mode==="studio"&&item.path==="fog")return {title:"Map discovery",change:item.label};
   if(item.mode==="studio"&&item.path==="card-world-transfer")return {title:item.label,change:c.description};
@@ -13116,7 +13117,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair");
-    const tutorialEdits=changes.some(c=>c.mode==="shop_intro"||c.mode==="tutorial_prompt");
+    const tutorialEdits=changes.some(c=>c.mode==="shop_intro"||c.mode==="tutorial_prompt"||c.mode==="saved_media");
     const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="house_paint"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");

@@ -1513,6 +1513,104 @@ function tutorialPrompts(parent,data){
   if(panel.open)draw();
 }
 
+function savedMedia(parent,data){
+  if(!data)return;
+  const panel=node(parent,"details","","ambient-interactions saved-media");
+  node(panel,"summary","Saved media · Podcasts and displays");
+  panel.open=[...state.pending.values()].some(p=>p.item.mode==="saved_media");
+  const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+  function stage(item,value){
+    const key=pendingKey(item);
+    if(value===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,value,expected:item.expected,origin:{area:"world"}});
+    refreshApplyButton();
+  }
+  function editor(cell,item,label,refresh){
+    const input=inputFor(item);input.setAttribute("aria-label",label);cell.append(input);
+    if(item.minimum!=null){input.type="number";input.min=item.minimum;input.max=item.maximum;input.step="any";}
+    input.onchange=()=>{
+      const value=item.type==="boolean"?input.checked:item.type==="string"?input.value:Number(input.value);
+      if(item.minimum!=null&&(!input.value.trim()||!input.checkValidity()||!Number.isFinite(value))){
+        state.pending.set(pendingKey(item),{item,value:input.value,input,error:"Enter seconds within the recorded duration.",expected:item.expected,origin:{area:"world"}});
+        refreshApplyButton();return;
+      }
+      stage(item,value);if(refresh)refresh();
+    };
+    return input;
+  }
+  node(panel,"p","Saved playback and completion flags are independent. Reset clears elapsed and progress seconds while keeping the recorded duration. Display locations and channel eligibility are unverified.","muted");
+  if(data.podcastProblem)node(panel,"p",data.podcastProblem,"caution");
+  if(data.unknownEpisodes)node(panel,"p",data.unknownEpisodes+" unidentified episode records preserved.","muted");
+  const podcast=node(panel,"section","","ambient-list");
+  node(podcast,"h4","Podcasts");
+  const tools=row(podcast);
+  const scope=select(tools,"Podcast series",[["all","All series"],...data.series.map((g,i)=>[String(i),g.title])],draw);
+  const finished=button(tools,"Finish matching episodes",()=>bulk(true)),clear=button(tools,"Clear matching finished",()=>bulk(false));
+  const count=node(tools,"span","","muted");
+  if(data.lastSeries){
+    const last=row(podcast);node(last,"label","Last podcast series");editor(last,data.lastSeries,"Last podcast series");
+  }
+  const list=node(podcast,"div");
+  function matching(){return data.series.filter((g,i)=>scope.value==="all"||scope.value===String(i));}
+  function bulk(value){
+    for(const g of matching())for(const episode of g.episodes)stage(episode.controls.finished,value);
+    draw();
+  }
+  function update(){
+    const episodes=matching().flatMap(g=>g.episodes),n=episodes.filter(r=>current(r.controls.finished)).length;
+    count.textContent=`${n} / ${episodes.length} finished in draft`;
+    finished.disabled=n===episodes.length;clear.disabled=n===0;
+  }
+  function draw(){
+    list.replaceChildren();
+    for(const group of matching()){
+      const block=node(list,"section","","ambient-list");
+      node(block,"h4",group.title);
+      if(group.lastEpisode){
+        const last=row(block);node(last,"span","Last played episode");editor(last,group.lastEpisode,group.title+" last played episode");
+      }
+      const table=node(node(block,"div","","phone-table-wrap"),"table","","phone-table");
+      const head=node(node(table,"thead"),"tr");
+      for(const name of ["Episode","Finished","Elapsed (s)","Progress (s)","Duration (s)","Reset"])node(head,"th",name).scope="col";
+      const body=node(table,"tbody");
+      for(const episode of group.episodes){
+        const tr=node(body,"tr"),label=group.title+" · "+episode.label,controls=episode.controls;
+        node(tr,"th",episode.label).scope="row";
+        editor(node(tr,"td"),controls.finished,label+" finished",update);
+        for(const field of ["elapsed","progress"]){
+          const cell=node(tr,"td");
+          if(controls.reset&&current(controls.reset))node(cell,"span","0","muted");
+          else if(controls[field])editor(cell,controls[field],label+" "+field+" seconds");
+          else node(cell,"span",String(episode[field]),"muted");
+        }
+        node(tr,"td",episode.duration?String(episode.duration):"—");
+        const cell=node(tr,"td");
+        if(controls.reset){
+          const input=editor(cell,controls.reset,label+" reset progress");
+          input.onchange=()=>{
+            if(input.checked)for(const field of ["elapsed","progress"])if(controls[field])state.pending.delete(pendingKey(controls[field]));
+            stage(controls.reset,input.checked);draw();
+          };
+        }else node(cell,"span","—","muted");
+      }
+    }
+    update();
+  }
+  draw();
+  const displays=node(panel,"section","","ambient-list");
+  node(displays,"h4","Media displays");
+  if(data.displayProblem)node(displays,"p",data.displayProblem,"caution");
+  if(data.unknownDisplays)node(displays,"p",data.unknownDisplays+" unidentified displays preserved.","muted");
+  const table=node(node(displays,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=node(node(table,"thead"),"tr");
+  for(const name of ["Display","Power","Volume","Channel"])node(head,"th",name).scope="col";
+  const body=node(table,"tbody");
+  for(const display of data.displays){
+    const tr=node(body,"tr");node(tr,"th",display.name).scope="row";
+    for(const field of ["power","volume","channel"])editor(node(tr,"td"),display.controls[field],display.name+" "+field);
+  }
+}
+
 function world(data,tool,options={}){
   const {clock}=data.world,f=data.fog;
   const time=[clock.hour,clock.minute,clock.second].map(x=>String(x).padStart(2,"0")).join(":");
@@ -1570,6 +1668,7 @@ function world(data,tool,options={}){
   conflict.setAttribute("role","status");
   ambientInteractions(body,data.ambientInteractions);
   tutorialPrompts(body,data.tutorialPrompts);
+  savedMedia(body,data.savedMedia);
   node(body,"h3","Recorded region visits");
   node(body,"p","Visit edits change only the saved visit flags. Existing map visibility is preserved. Choose unvisited regions using the filter or change an individual checkbox.","muted");
   const controls=row(body);

@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Podcasts and displays
+
+Open World → Saved media. Filter by series to mark or clear matching finished flags. Reset playback clears elapsed and progress seconds while keeping the recorded duration. Choose the last series and episode independently. Display controls apply to existing records. In-game resume behaviour and screen locations remain unverified.
+
 ## Tutorial prompts
 
 Open World → Tutorial prompts and filter by name, prompt or state. Bulk actions affect matching ordinary entries. Existing escalating prompts use their own observed levels and exhaustion states. Restoring a prompt does not replay a mission. In-game display timing remains unverified.
