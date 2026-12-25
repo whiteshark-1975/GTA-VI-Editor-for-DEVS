@@ -368,6 +368,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+Open **Bank payees and payment flags** to add missing recipients or edit individual offers. **Enabled** and **Paid** are independent. Enabling an offer also selects its missing recipients unless you clear the linked-payees option. Review the selected names before applying. A payment flag changes neither your balance nor your bank ledger.
+
 Use **Phone cases** to add missing designs to each character’s inventory. Prices are for reference and no money is spent. The default cases were observed in saves. The other designs follow the catalogue and still need in-game verification. Adding one does not select it as the active design.
 
 Search **Social feed** for caption text and change read history for Lucia or Jason. A shared post can stay unread on one phone. Check the filtered list before applying a group change. The editor keeps event clues separate and never creates posts or changes delivery.

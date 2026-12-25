@@ -580,6 +580,7 @@ async function readFields(request){
   state.huntingSales = payload.huntingSales || null;
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
+  state.bankPayees = payload.bankPayees || null;
   state.socialFeed = payload.socialFeed || null;
   state.phoneCases = payload.phoneCases || null;
   state.studiedCounters = payload.studiedCounters || [];
@@ -3267,7 +3268,7 @@ function renderFields() {
       list.append(section);
       if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
     }
-    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneCases(list,state.phoneCases,query);
+    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneCases(list,state.phoneCases,query)+renderBankPayees(list,state.bankPayees,query);
     if(state.fields.length)renderContacts(list,state.fields);
     else if(!totals.length&&!phoneMatches){
       const reset=document.createElement("button");
@@ -5789,6 +5790,77 @@ function progressRow(row) {
     return item;
   });
   return {...row, values};
+}
+
+function renderBankPayees(parent,data,query=""){
+  if(!data)return 0;
+  const match=label=>!query||("bank payee payment "+label).toLowerCase().includes(query);
+  const payments=data.payments.filter(r=>match(r.label)||r.payees.some(key=>match(data.payees.find(p=>p.key===key)?.label||"")));
+  const payees=data.payees.filter(r=>match(r.label)||payments.some(p=>p.payees.includes(r.key)));
+  if(!payments.length&&!payees.length)return 0;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(parent,"details","","phone-panel bank-payees");
+  add(panel,"summary","Bank payees and payment flags · "+data.payees.filter(r=>r.state==="Present").length+" / 6 payees present");
+  panel.open=!!query||[...data.payees.map(r=>r.control),...data.payments.flatMap(r=>[r.enabled.control,r.paid.control])].some(c=>c&&(state.pending.has(pendingKey(c))||state.reviewTarget?.path===c.path));
+  add(panel,"p","Add shared payee records or edit saved payment flags. Enabled and paid are independent. These edits do not charge your account, record a transaction or complete a mission.","muted");
+  const tools=add(panel,"div","","listing-tools");const addAll=add(tools,"button","Add missing payees","secondary");addAll.type="button";
+  const options=add(tools,"label");const include=add(options,"input");include.type="checkbox";include.checked=true;include.setAttribute("aria-label","Include linked missing payees when enabling");options.append(" Include linked missing payees when enabling");
+  const count=add(tools,"span","","muted");count.setAttribute("aria-live","polite");
+  const payeeInputs=[],flagInputs=[];
+  const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+  const conflict=item=>[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+  function stage(item,value,automatic=false){
+    if(conflict(item))return;
+    const key=pendingKey(item);
+    if(value===item.value)state.pending.delete(key);
+    else if(!automatic||!state.pending.has(key))state.pending.set(key,{item,expected:item.expected,value,bankPayeeAuto:automatic,origin:{area:"contacts"}});
+  }
+  function pruneAutoPayees(){
+    const needed=new Set(data.payments.filter(r=>r.enabled.control&&state.pending.get(pendingKey(r.enabled.control))?.value===true).flatMap(r=>r.payees));
+    for(const row of data.payees){
+      if(!row.control||needed.has(row.key))continue;
+      const key=pendingKey(row.control);
+      if(state.pending.get(key)?.bankPayeeAuto)state.pending.delete(key);
+    }
+  }
+  function table(labels){const t=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");const head=add(add(t,"thead"),"tr");for(const label of labels)add(head,"th",label).scope="col";return add(t,"tbody");}
+  const payeeBody=table(["Shared bank payee","Saved inventory","Add"]);
+  for(const row of payees){
+    const tr=add(payeeBody,"tr");add(tr,"th",row.label).scope="row";add(tr,"td",row.state,row.state==="Present"?"good":"muted");const cell=add(tr,"td");
+    if(row.control){const item=row.control,input=inputFor(item);input.setAttribute("aria-label","Add payee · "+row.label);cell.append(input);const status=add(cell,"span","","muted");payeeInputs.push({item,input,status});input.onchange=()=>{stage(item,input.checked);update();};}
+    else add(cell,"span",row.state==="Present"?"Saved":"Unverified","muted");
+  }
+  const paymentTools=add(panel,"div","","listing-tools");
+  const buttons=[];for(const [kind,value,label] of [["enabled",true,"Enable all shown"],["enabled",false,"Disable all shown"],["paid",true,"Mark all shown paid"],["paid",false,"Mark all shown unpaid"]]){
+    const button=add(paymentTools,"button",label,"secondary");button.type="button";buttons.push({button,kind,value});button.onclick=()=>{for(const r of flagInputs.filter(r=>r.kind===kind&&!r.input.disabled))setFlag(r,value);update();};
+  }
+  const paymentBody=table(["Payment / linked payees","Saved enabled","Enabled","Saved paid","Paid"]);
+  for(const row of payments){
+    const tr=add(paymentBody,"tr"),label=add(tr,"th",row.label);label.scope="row";
+    add(label,"small",row.payees.map(key=>data.payees.find(p=>p.key===key)?.label).filter(Boolean).join(" · "),"muted document-note");
+    for(const kind of ["enabled","paid"]){
+      const entry=row[kind];add(tr,"td",entry.state,entry.state==="Yes"?"good":"muted");const cell=add(tr,"td");
+      if(entry.control){const item=entry.control,input=inputFor(item);input.setAttribute("aria-label",row.label+" · "+kind);cell.append(input);const status=add(cell,"span","","muted");const binding={row,kind,item,input,status};flagInputs.push(binding);input.onchange=()=>{setFlag(binding,input.checked);update();};}
+      else add(cell,"span","Unverified","muted");
+    }
+  }
+  function setFlag(binding,value){
+    const {row,kind,item}=binding;stage(item,value);
+    if(kind==="enabled"){
+      if(value&&include.checked&&state.pending.get(pendingKey(item))?.value===true)for(const key of row.payees){
+        const payee=data.payees.find(p=>p.key===key);
+        if(payee?.control&&!conflict(payee.control))stage(payee.control,true,true);
+      }
+      pruneAutoPayees();
+    }
+  }
+  function update(){
+    for(const e of [...payeeInputs,...flagInputs]){e.input.checked=current(e.item);e.input.disabled=conflict(e.item);e.status.textContent=e.input.disabled?" Other pending edit":state.pending.has(pendingKey(e.item))?" Pending":" Saved";}
+    const missing=payeeInputs.filter(e=>!e.input.checked&&!e.input.disabled);addAll.disabled=!missing.length;addAll.textContent="Add missing payees · "+missing.length;
+    for(const {button,kind,value} of buttons)button.disabled=!flagInputs.some(e=>e.kind===kind&&!e.input.disabled&&e.input.checked!==value);
+    count.textContent=[...payeeInputs,...flagInputs].filter(e=>state.pending.has(pendingKey(e.item))).length+" pending shown";refreshApplyButton();
+  }
+  addAll.onclick=()=>{for(const e of payeeInputs)if(!e.input.disabled&&!e.input.checked)stage(e.item,true);update();};update();return payees.length+payments.length;
 }
 
 function renderRewardDocuments(parent){
@@ -11788,6 +11860,8 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="bank_payee")return {title:item.recordName,change:"Missing → Add shared bank payee"};
+  if(item.mode==="bank_payment_flag")return {title:item.recordName+" · "+item.label,change:value?"No → Yes":"Yes → No"};
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
@@ -12265,7 +12339,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter);
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="treasure_unlock");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

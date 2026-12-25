@@ -80,6 +80,7 @@ import social_feed  # noqa: E402
 import weapon_coupons  # noqa: E402
 import phone_cases  # noqa: E402
 import treasure_unlocks  # noqa: E402
+import bank_payees  # noqa: E402
 import reward_documents  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
@@ -2194,7 +2195,7 @@ class SaveEditor:
             **({"contactTotals": category_views.contact_totals(self),
                 "phoneRecords": phone_records.snapshot(self.working_path.read_bytes()),
                 "socialFeed": social_feed.snapshot(self._save),
-                "phoneCases": phone_cases.snapshot(self._save)} if domain == "contacts" and not raw else {}),
+                "phoneCases": phone_cases.snapshot(self._save),"bankPayees":bank_payees.snapshot(self._save)} if domain == "contacts" and not raw else {}),
             **({"additionalStats": additional_stats.rows(self._save, domain, subnav)} if not raw else {}),
             "menu": menu,
             "offset": offset,

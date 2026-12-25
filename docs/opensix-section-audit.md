@@ -1,5 +1,19 @@
 # OpenSix editor coverage
 
+## Availability, ownership and payment records
+
+The dataset now compares 585 individual targets across 19 distinct snapshots. Each target has a rule that enables all three availability bits and examples with and without the full mask. Several snapshots are related or modified. Counts below describe what changed in the editor.
+
+| Panel | Change | What stays separate |
+|---|---|---|
+| Garage | Change 13 listing flags without purchasing a property. Registration updates two linked entries. Standard tracker removal has its own switch. | Four snapshots have all 13 listings, but own 9 or 11 of those properties. The advanced tracker service has separate mission requirements. |
+| Wardrobe | Change 208 clothing offers by wearer, including 10 grill sets and one manicure. | All 208 were available on the reference copy. Eleven lacked an owned wardrobe entry. |
+| Tattoos | Group 66 existing offers into 35 sets. This adds a selection method, with no increase to the 221 named shop records. | The offer wearer differs from the only recorded award recipient on 17 offers. |
+| Collections | Edit five wreck flags and two dive sites. Toggle detector range separately. | One snapshot has all sites without the upgrade. Check the detector at the same distance from an untouched object. |
+| Contacts | Add six shared recipients and change ten pairs of enabled and paid flags. | One modified copy had Lorena’s first offer enabled and unpaid. Adding three payees and enabling eight offers preserved 666 extra checking rows and 999,885,769 dollars. |
+
+For a bank payment, save before receiving the offer, before paying and after paying. Compare the recipient, both flags, the ledger and the next call separately. The three recipient definitions without inventory examples are Parole Officer, Selina and the alternate Lucresia Law Group spelling. Only Lucretia Law Group has a verified row.
+
 The early SARC0003 and 999% v1.0.3 save both opened all 90 navigation views. Each exported byte-for-byte unchanged. Opening a view tests the reader only. Separate edit tests cover specific writes.
 
 The table distinguishes catalogue definitions from saved records. A matching unlock row alone cannot establish ownership, discovery or shop availability.

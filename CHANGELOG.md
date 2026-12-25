@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Add six shared bank recipients and edit ten payment offers in Contacts. Enable an offer with its related recipients, or change paid status separately without debiting your account.
+
 - Edit seven Kenton treasure-site flags individually or together. Change detector range independently of the site selection.
 
 - Unlock 110 clothing and accessory offers for Lucia and 98 for Jason. Choose an offer or a filtered group without granting or equipping it.

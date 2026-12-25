@@ -10,7 +10,7 @@
 | [Garage](GUIDE.md#garage) and [shop unlocks](GUIDE.md#progression-review) | Edit listings separately from ownership, unlock garage services, compare stock ratings, choose a vehicle, unlock shop items and manage workshop tutorials. |
 | [Weapons](GUIDE.md#weapons), [Equipment](GUIDE.md#equipment) and [Activities](GUIDE.md#activities) | Restore Jason’s gun shop coupons, grant variant awards, set pocket treasures and supplies, copy mission weapon selections and add range waivers. |
 | [Animals](GUIDE.md#animals) and [Collections](GUIDE.md#collections) | Unlock treasure sites, change detector range, restore reward documents, record hunting sales, review variant studies, manage radio mixes and check playlist locations. |
-| [Contacts](GUIDE.md#contacts) and [Story recap](GUIDE.md#story-recap) | Edit contacts, phone case inventory, social feed read status and news history, adjust Help records, plan bank heist preparation and reset encounter cooldowns. |
+| [Contacts](GUIDE.md#contacts) and [Story recap](GUIDE.md#story-recap) | Manage bank payees, payment flags, contacts, phone case inventory, social feed read status and news history, adjust Help records, plan bank heist preparation and reset encounter cooldowns. |
 
 **Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, 62 reversible cheat switches including Super Jump, local awards, individual and bulk collection review, 43 additional discoveries and mission branch comparisons.
 

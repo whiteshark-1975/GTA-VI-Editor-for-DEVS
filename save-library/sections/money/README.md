@@ -1,5 +1,13 @@
 # Cash and ledger
 
+## Payment flags and bank recipients
+
+The payment-records table lists ten enabled and paid pairs. Five Wyman offers share one recipient. Both Abe fees reference Abe Gonzales and Lucretia Law Group. Both Lorena payments reference Lorena. The initiation fee references Andy. Top Fun also has an observed bank record, independent of these pairs.
+
+On 19 distinct snapshots, 15 had no recipients and none of these flags. Three had six recipients and all pairs enabled and paid. One modified snapshot had Andy, Lorena and Top Fun with the initiation fee marked paid and Lorena’s first offer enabled but unpaid. This supports separate controls. It cannot establish the normal order of story events.
+
+All observed recipients are single, unequipped rows in the first inventory list under shared sp_player 48c58e62 at slot c83ae766. This root sits in Lucia’s inventory. Never consolidate same-slot currency or stacked wallets. Parole Officer, Selina and the distinct Lucresia spelling have no observed inventory template. Compare the bank screen before an offer, once available and just after paying. Capture the ledger and the next call separately before linking a transaction or story consequence.
+
 ## Savings interest thresholds
 
 OpenSix award 70b4654d names the savings account path and currency_cash. Resolve its seven modifier references through /94f14fc3/d3ae52cd and the conditions through /94f14fc3/e7a3009e. Six use the savings path with inclusive lower and upper balances. The remaining modifier 1ff0c4e5 has no balance interval. The savings-interest dataset records the condition and modifier IDs.
