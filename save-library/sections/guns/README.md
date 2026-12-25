@@ -1,5 +1,9 @@
 # Weapons, variants and ammo
 
+## Nested mission loadout reference
+
+LO_BIL_CONFR_GIORGIO_BASE uses LO_MISSION_DEFAULT_PISTOL_NO_EQUIP (34c4b39f) inside WeaponPreset with zero ammo. The named loadout lists WEAPONPRESET_PISTOL_POLYMER_STANDARD (25df60b3), a typed Klose K17 preset. Runtime expansion of the nested name is unverified. Keep it separate from loadouts that reference an actual preset directly. The five other unresolved IDs and names appear only in loadouts.meta among retained metadata. No corresponding definition is available.
+
 ## Weapon locations and component evidence
 
 30 item nodes reference 28 actual gun specifications across 24 named shop labels. These associations appear with scene position records. They do not prove that the weapon is for sale, fitted or unlocked. The other 85 weapon references are state identifiers.
@@ -12,7 +16,7 @@ All 619 observed pairs of specification and runtime slot map to one inventory sl
 
 ## Typed weapon specifications and part sets
 
-The retained OpenSix weaponinfo files contain 112 primary definitions and 168 specifications. The 96 recognized editor specifications are a subset. The primary type is 454c2e3b and the specification type is bc92474a. Field 43ab621f lists component references. Preset field 8be4f909 lists individual items. The direct specification field replaces proximity as evidence for matching references. Of 1,081 links, 268 agree with previous adjacent pairs and 813 extend the table. Six previously unresolved references remain unresolved.
+The retained OpenSix weaponinfo files contain 112 primary definitions and 168 specifications. The 96 recognized editor specifications are a subset. The primary type is 454c2e3b and the specification type is bc92474a. Field 43ab621f lists component references. Preset field 8be4f909 lists individual items. The direct specification field replaces proximity as evidence for matching references. Of 1,081 links, 268 agree with previous adjacent pairs and 813 extend the table. Five reference definitions remain missing. One further reference names a nested loadout.
 
 Across 2,055 references, 1,584 match the default kit, engine slot and item compatibility. The pre-import editor had 1,088 of those. The additional 496 include 495 attachments and one finish across 44 guns. Exclude 252 absent engine entries, 192 other item types, 23 slot or ownership disagreements and four default kit differences. A declared part is not necessarily owned or currently selectable.
 
