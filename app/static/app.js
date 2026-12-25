@@ -13849,12 +13849,12 @@ function renderWardrobe(list) {
     const owner=who==="lucia"?"Lucia":"Jason";
     add(box,"h3","",owner+"’s barber");
     if(!data||data.problem){add(box,"p","muted","Saved barber records unavailable.");return;}
-    add(box,"p","muted",`${data.records} eligible saved looks. Barber purchases replace or add the associated inventory item. Story and other character styles change appearance only. Colour samples are approximate. Appearance changes are experimental; review exact changes before applying.`);
+    add(box,"p","muted",`${data.records} eligible saved looks. Barber purchases and extra catalogue styles replace or add the associated inventory item. Story and other character styles change appearance only. Colour samples are approximate. Appearance changes are experimental; review exact changes before applying.`);
     if(data.skipped.length) add(box,"p","muted",`${data.skipped.length} unusual saved looks will be skipped.`);
     if(data.doubled.length) add(box,"p","muted","Selecting a corresponding style, colour or beard can merge duplicate kits in a saved look.");
     if(data.rowsProblem) add(box,"p","muted","Some saved inventory rows could not be verified. Purchase options are unavailable.");
     const labels={style:"Hairstyle",colour:"Hair colour",brows:"Eyebrows",lashes:"Eyelashes",beard:"Beard",beardColour:"Beard colour"};
-    const sources={barber:"Barber purchases",story:"Story styles",npc:"Other character styles"};
+    const sources={barber:"Barber purchases",catalogue:"Extra catalogue styles",story:"Story styles",npc:"Other character styles"};
     const field=kind=>({mode:"barber_edit",section:"9653b39d",path:`/barber_edit/${who}/${kind}`,expected:data.expected,recordName:owner,label:labels[kind]||"Repair beard"});
     const draft=kind=>state.pending.get(pendingKey(field(kind)))?.value;
     function stage(kind,value,description){
@@ -13902,7 +13902,7 @@ function renderWardrobe(list) {
           const sw=button(swatches,"",()=>{chosen=r.id;render();},r.id===chosen);sw.title=r.name;sw.setAttribute("aria-label","Preview "+r.name);sw.disabled=!!blocked(r);
           const [a,b]=r.swatch;sw.style.background=b?`linear-gradient(90deg,${a} 50%,${b} 50%)`:a;
         }
-        summary.textContent=selected?`${selected.name} · ${selected.row?"Inventory and appearance":"Appearance only"}${selected.source==="npc"?" · Experimental style":""}`:"Choose an option to preview its scope.";
+        summary.textContent=selected?`${selected.name} · ${selected.row?"Inventory and appearance":"Appearance only"}${selected.source==="npc"?" · Experimental style":selected.source==="catalogue"?" · Catalogue-based, in-game effect unverified"+(selected.id==="7605d5ae"?" · Descriptive style name":""):""}`:"Choose an option to preview its scope.";
         apply.disabled=!selected||!!blocked(selected);clear.disabled=draft(kind)===undefined;
         count.textContent=
           `${shown.length} matching${draft(kind)?" · Pending: "+offers.find(r=>r.id===draft(kind))?.name:""}`;

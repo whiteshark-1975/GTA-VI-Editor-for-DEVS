@@ -1,5 +1,20 @@
 # Jason and Lucia
 
+## Extra Lucia styles
+
+All 232 catalogue hairstyle IDs use slot 68146fbf. The existing barber offers cover 96 FR1 and 130 MR1 styles. Six remaining FR1 names hash exactly and specify a single item in the same slot. They can be written as matching Lucia wardrobe and appearance records. Keep them separate from the barber purchase list.
+
+| ID | Display | Evidence |
+| --- | --- | --- |
+| 140a2f46 | Straight Lob & Wide Headband | Same active and wardrobe ID in one potentially modified file |
+| 0ed3b80b | High Twin Buns | Catalogue |
+| 1a13788b | Straight Side Ponytail | Catalogue |
+| 7605d5ae | Straight Top Knot | Descriptive label from the model name |
+| 8f9032d6 | Long Wavy Ponytail & Framing | Catalogue |
+| f95f2035 | Curly Bun & Framing | Catalogue |
+
+Verify appearance after loading, changing outfits and saving again. These examples do not establish shop availability. Shaped Stubble aa57d686 appears alongside two different worn kits in the extra saves, 1f9f4954 and 8580b9d6. Capture Jason before and immediately after buying only that beard to establish the worn kit.
+
 ## Tattoo shop rewards and history
 
 Thirty-five OpenSix awards point to 66 unique tattoo offers. Each offer has one unlock rule source in the award table. Compare the three availability bits (mask 14) separately from the low bit. Zero on all targets coincided with no history. With the three bits on, ten awards appeared only for Lucia, eight only for Jason and seventeen for both in 19 distinct snapshots. These are observations across related checkpoints and modified saves. They cannot establish who earned the award in another playthrough.

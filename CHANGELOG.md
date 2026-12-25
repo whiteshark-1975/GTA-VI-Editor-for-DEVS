@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Choose six additional Lucia hairstyles separately from the barber purchase list. The saved wardrobe item follows the selected appearance.
+
 - Compare Garage records with 233 verified Standout preset links. Mark missing discoveries individually or by filter without moving vehicles.
 
 - Expand standard-kit fitting choices for the Klose K17, Vom Feuer VF-G1 and AdB FRA. Only the K17 suppressor adds a new shop choice.

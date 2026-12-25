@@ -161,7 +161,18 @@ BROW_IDS = {_i(i) for i, _, _, _ in SH.BROWS}
 LASH_IDS = {_i(i) for i, _, _, _ in SH.LASHES}
 ALL_STYLES = {_i(i) for i in BD.ALL_STYLES}
 ALL_COLOURS = {_i(i) for i in BD.ALL_COLOURS}
-NAMES = {**BD.NAMES, **{i: n for i, n, _, _ in SH.STYLES + SH.JASON_STYLES + SH.BEARDS + SH.BROWS + SH.LASHES + SH.NPC_STYLES},
+# Exact FR1 inventory/appearance definitions outside barber purchase pools.
+# The top-knot label describes the catalogue model; no English label is known.
+EXTRA_LUCIA_STYLES = {
+    '0ed3b80b': 'High Twin Buns',
+    '140a2f46': 'Straight Lob & Wide Headband',
+    '1a13788b': 'Straight Side Ponytail',
+    '7605d5ae': 'Straight Top Knot',
+    '8f9032d6': 'Long Wavy Ponytail & Framing',
+    'f95f2035': 'Curly Bun & Framing',
+}
+assert all(_i(i) in ALL_STYLES for i in EXTRA_LUCIA_STYLES)
+NAMES = {**BD.NAMES, **EXTRA_LUCIA_STYLES, **{i: n for i, n, _, _ in SH.STYLES + SH.JASON_STYLES + SH.BEARDS + SH.BROWS + SH.LASHES + SH.NPC_STYLES},
          '%08x' % STORY_COLOUR: 'Story dark'}
 for _shop, (_worn, _) in BEARD_COLOUR_WORN.items():                # the worn beard colour reads as the barber's name
     NAMES[_worn] = BD.NAMES.get(_shop, NAMES.get(_worn))
@@ -177,7 +188,7 @@ def name(h):
 
 # ---------------------------------------------------------------- what is on offer
 def _offer():
-    """{who: {kind: [{'id', 'name', 'source': 'barber'|'story'|'npc', 'row', 'model', 'wears'}]}}: a barber item first in
+    """{who: {kind: [{'id', 'name', 'source': 'barber'|'catalogue'|'story'|'npc', 'row', 'model', 'wears'}]}}: a barber item first in
     the catalogue's order, then the story kits, then (Lucia's styles, 1.57.0) other characters' hair with 'worn', who wears
     it in the game. 'wears' is the kit written into the looks, 'model' the id of its 3D model."""
     out = {}
@@ -185,6 +196,9 @@ def _offer():
         o = {k: [] for k in KINDS[who]}
         for i, n in BD.STYLES[who]:
             o['style'].append({'id': i, 'name': n, 'source': 'barber', 'row': True, 'model': i, 'wears': i})
+        if who == 'lucia':
+            o['style'].extend({'id': i, 'name': n, 'source': 'catalogue', 'row': True, 'model': i, 'wears': i,
+                               'tested': False} for i,n in EXTRA_LUCIA_STYLES.items())
         story = SH.STYLES if who == 'lucia' else SH.JASON_STYLES
         have = {x['id'] for x in o['style']}
         for i, n, _, tested in story:

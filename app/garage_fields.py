@@ -621,4 +621,3 @@ def update(editor, section, path, value, expected, error):
                 raise error("write_failed","The selected part did not survive the save rebuild.")
     editor._commit(built, section, path, "Garage", before, value)
     return {"changed": True, "value": value, "history": editor._history[-1]}
-

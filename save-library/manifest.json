@@ -176,8 +176,8 @@
     "sha256": "23a0124714c2bee6a2ac56b2989b36a813250e7233ffcf36d64d8ee5d5e3b248"
   },
   "engine/barber.py": {
-    "bytes": 51251,
-    "sha256": "d5c38a6401c5ced37da7445e2cb1f0b0854565b8e2397f5645b35933bca681c1"
+    "bytes": 52938,
+    "sha256": "39b496b63355929c03b5b6916841a135b69d9da0dfe3d58e2e34dffd33be7673"
   },
   "engine/barberdata.py": {
     "bytes": 36913,
@@ -3668,8 +3668,8 @@
     "sha256": "6b2c9f4a3396610869b4e63bc469707a0f5c9ffab6f1475ea2683eab152b2598"
   },
   "sections/characters/README.md": {
-    "bytes": 10869,
-    "sha256": "595f8e10b76066485be1802a7380519e8054385f7e015e37fadca4a529ce5dde"
+    "bytes": 11952,
+    "sha256": "09e917f39281652277e504d9552e83a75ab007f4e8b387140146bffca705ce9b"
   },
   "sections/characters/character-fields.tsv": {
     "bytes": 8202,
@@ -3797,7 +3797,7 @@
   },
   "sections/format/packaged-engine.tsv": {
     "bytes": 13821,
-    "sha256": "dd8ce33f635fd7db186a0e1e28c4c330dcc9ae1709f00555c821df0471b6599a"
+    "sha256": "28bcb24816a289e5c765a51ce471867c1d4bf7f5db8ce37fc5436a624ce35ebe"
   },
   "sections/format/progress_compare.py.txt": {
     "bytes": 83021,
