@@ -246,7 +246,7 @@ def range_tier_results(save):
     result = {}
     for pool in a.RANGE_CONTENT:
         matches = offsets.get(pool, ())
-        status, rows = _read(_milestones, text, matches[0], pool, RANGE_MILESTONES) if len(matches) == 1 else (
+        status, rows = _read(_milestones, text, matches[0], pool, {**RANGE_MILESTONES, fl.h("dnf"): "DNF", fl.h("failed"): "Failed"}) if len(matches) == 1 else (
             "ambiguous" if matches else "absent", None)
         by_content = {r["id"]: r for r in rows or []}
         for (p, content), identity in content_identities().items():
@@ -255,7 +255,8 @@ def range_tier_results(save):
             row = by_content.get(str(content))
             key = identity["owner"], identity["qualifier"]
             result[key] = dict(state=row["state"] if row else "verified" if status == "available" else status,
-                               places=row["places"] if row else [])
+                               places=[p for p in row["places"] if p in RANGE_MILESTONES.values()] if row else [],
+                               history=[p for p in row["places"] if p in ("DNF", "Failed")] if row else [])
     return result
 
 
@@ -282,7 +283,7 @@ def range_match_controls(save, results=None):
             continue
         controls[owner, tier] = dict(section=fl.hexid(a.POOLS), path=f"/range-match/{owner}/{tier}",
                                      mode=RANGE_MATCH_MODE, value=True,
-                                     expected=dict(medal=medal, places=result["places"]),
+                                     expected=dict(medal=medal, places=result["places"], history=result["history"]),
                                      missing=[place for place in places if place not in result["places"]])
     return controls
 

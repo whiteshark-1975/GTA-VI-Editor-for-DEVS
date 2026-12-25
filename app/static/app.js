@@ -12231,6 +12231,7 @@ function renderRangeCourses(list, courses) {
       const saved=row.milestones;
       milestoneNote.textContent="Saved milestones · "+(saved?.state==="verified"?(saved.places.join(" / ")||"None recorded"):
         saved?.state==="absent"?"No pool in this save":"Unverified");
+      if(saved?.history?.length)milestoneNote.textContent+=" · Past attempts: "+saved.history.join(" / ");
       const match=row.milestoneMatch;
       milestoneMatch.hidden=!match;
       if(match){

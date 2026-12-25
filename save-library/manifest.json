@@ -4044,8 +4044,8 @@
     "sha256": "cecd69b30d66282730823074346da4e29d273291eb4785d9c80686f67b21fa92"
   },
   "sections/ranges/README.md": {
-    "bytes": 2857,
-    "sha256": "0baac27937ddfc644f368ec9e351cafa0d1142eab665a64329d2a7f52f4bd888"
+    "bytes": 3094,
+    "sha256": "665895ff70b60bbe05458b076f6d3ff1c5d62ce83a82bee736afdf9918923ef9"
   },
   "sections/ranges/field-guide.md": {
     "bytes": 1770,
@@ -4160,8 +4160,8 @@
     "sha256": "cb62451fe4ef9a8d9b927955a8e31a800aa05f73da544f192b2646c50925da4e"
   },
   "sections/story/README.md": {
-    "bytes": 21300,
-    "sha256": "f4a5038e7f532b867ca89ebd9dd650b4159eb27bfd24a3056ec88ccad47bd629"
+    "bytes": 22178,
+    "sha256": "ed80e363e93f50819de402582b4ead235ccd16bfd93713b144924cbd6f392f13"
   },
   "sections/story/capture-guide.md": {
     "bytes": 3668,

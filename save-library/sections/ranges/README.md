@@ -1,5 +1,9 @@
 # Shooting ranges
 
+## Attempts and milestones
+
+DNF and Failed flags can coexist with a gold result. Preserve them as history. Only Finished, Bronze, Silver and Gold participate in the additive match action. Duplicate or unknown results remain unverified.
+
 ## Verified activity identity bridge
 
 The first 64-bit lane of MurmurHash3 x64 128 over each little-endian UUID identifies all 125 ContentIds observed in the pool records of 43 saves. Only 109 were previously catalogued. Of 57 typed activity aliases, several share the same identifier. A direct text or integer search misses the derived relationship.
