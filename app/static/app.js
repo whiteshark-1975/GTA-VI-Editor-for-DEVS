@@ -597,6 +597,7 @@ async function readFields(request){
   state.artStatus = payload.artStatus;
   state.ocioPickups = payload.ocioPickups || [];
   state.radioFlags = payload.radioFlags || null;
+  state.rewardDocuments = payload.rewardDocuments || null;
   state.visitLocations = payload.visitLocations || null;
   if(payload.stuntFilters)state.offset=payload.offset;
   state.droneTotals = payload.droneTotals;
@@ -2850,7 +2851,7 @@ function renderFields() {
   const extraCount=renderAdditionalStats(statsExtras);
   if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
   const games=state.selectedDomain==="activities"&&state.selectedSubnav==="games";
-  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list);
+  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderRewardDocuments(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -5787,6 +5788,47 @@ function progressRow(row) {
     return item;
   });
   return {...row, values};
+}
+
+function renderRewardDocuments(parent){
+  if(state.selectedDomain!=="collections"||state.selectedSubnav!=="exploration"||!state.rewardDocuments)return 0;
+  const data=state.rewardDocuments,query=(state.query||"").trim().toLowerCase();
+  if(query&&!data.rows.some(r=>("Collection reward documents "+r.name+" "+r.location).toLowerCase().includes(query)))return 0;
+  const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;};
+  const panel=add(parent,"details",null,"phone-panel reward-documents");
+  panel.open=!!query||data.rows.some(r=>r.control&&state.pending.has(pendingKey(r.control)));
+  add(panel,"summary",`Collection reward documents · ${data.rows.filter(r=>r.state==="Present").length} / 2 present`);
+  add(panel,"p","Adds missing physical documents to the recorded inventory location. Award history and collection progress remain independent. Adding the service card does not provide verified towing access, vehicles or story completion.","muted");
+  const bulk=add(panel,"button","Add missing documents","secondary");bulk.type="button";
+  const table=add(add(panel,"div",null,"phone-table-wrap"),"table",null,"phone-table");
+  const head=add(add(table,"thead"),"tr");for(const label of ["Document","Saved inventory","Award history","Add"])add(head,"th",label).scope="col";
+  const body=add(table,"tbody"),controls=[];
+  for(const row of data.rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.name);label.scope="row";
+    add(label,"small",row.location,"muted document-note");
+    if(Object.hasOwn(row,"serviceFlag"))add(label,"small","Saved Wyman service flag · "+(row.serviceFlag??"Unknown"),"muted document-note");
+    add(tr,"td",row.state,row.state==="Present"?"good":"muted");
+    const history=add(tr,"td");
+    add(history,"span","Lucia · "+(row.history.lucia??"Unknown"));
+    add(history,"small","Jason · "+(row.history.jason??"Unknown"),"muted document-note");
+    const action=add(tr,"td");
+    if(row.control){
+      const item=row.control,wrap=add(action,"label"),input=inputFor(item);
+      input.setAttribute("aria-label",item.label);wrap.append(input);
+      const status=add(wrap,"span","Add");bindPendingInput(input,item);
+      controls.push({item,input,status});input.addEventListener("change",update);
+    }else if(row.reason)add(action,"small",row.reason,"muted");
+  }
+  function update(){
+    for(const {item,input,status} of controls){input.checked=state.pending.has(pendingKey(item));status.textContent=input.checked?"Pending add":"Add";}
+    const available=controls.filter(c=>!c.input.checked).length;
+    bulk.textContent="Add missing documents · "+available;bulk.disabled=!available;
+  }
+  bulk.onclick=()=>{
+    for(const {item} of controls)if(!state.pending.has(pendingKey(item)))state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"collections",tab:"exploration"}});
+    update();refreshApplyButton();
+  };
+  update();return data.rows.length;
 }
 
 function renderRadioFlags(parent){
@@ -11712,6 +11754,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
   if(item.mode==="equipment_tool_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped tool"+(item.catalogueOnly?" · Catalogue-based, in-game unverified":"")};

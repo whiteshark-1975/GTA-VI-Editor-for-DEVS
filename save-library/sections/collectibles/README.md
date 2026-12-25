@@ -1,5 +1,16 @@
 # Collections and Kenton
 
+## Reward documents and ownership
+
+Compare the physical record separately from 767f4a33 / 1234eb01 award history. Among 19 distinct saves, 15 had neither document nor award. Four contained both documents, with one Wyman award for each protagonist and one Old Dossier award for Lucia. All 19 retained zero for the Wyman service flag 7441f71a. The catalogue rule on b8a755da explicitly sets uf_unlocked false.
+
+| Physical item | Direct award | Location in inventory list 1 |
+| --- | --- | --- |
+| Wyman Tow Service Card 137c39e6 | b8a755da | Shared sp_player 48c58e62 in Lucia’s inventory, slotid_document b0b67f6b |
+| Old Dossier d4a62854 | 153b31cb | Lucia’s character root 4f31c2d3, slotid_pocket dfb35a06 |
+
+Each is a single unequipped item. Restore only missing rows. Preserve both award lists and the service flag. Never add a second card under Jason because his award history mentions it. Compare the same player immediately before receipt, after receipt and after trying to use the document to establish any independent story effects.
+
 ## Pocket treasures
 
 Use the main inventory list, the character root as parent and Pocket (dfb35a06). Gold Doubloon fceaca6e and Meteorite 11fc3a9d are physical items. Do not select c20b6692 by its matching display label. A change to quantity alone preserves the row GUID. Individual collectible records, Kenton sales, wallet balances and acquisition history are independent.
