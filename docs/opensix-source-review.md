@@ -1,5 +1,9 @@
 # OpenSix source review · 25 December 2026
 
+## Drone route comparisons
+
+Use Top Fun to find differences between a route result and saved finish or par records. The catalogue pairs 14 named launch hubs with route letters A, B and C. All 43 saves had all or none of the milestones. An isolated flight is still needed to verify the individual pairings in game. Editing Stats preserves the milestone history.
+
 ## World event unlocks
 
 Story Recap offers 1,489 world event unlocks observed across 43 snapshots. Filter by type, search and presence. Review the visible page before bulk changes. Entries without verified names use numbered labels. Membership can affect which events appear and does not complete a mission or reset an encounter timer.

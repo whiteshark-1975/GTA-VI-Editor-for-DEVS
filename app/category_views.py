@@ -1161,12 +1161,14 @@ def arcade_record(fields, owner, label, duplicates):
 
 
 def activity_rows(data, tab, editor):
+    import drone_route_milestones
     fields = StatFields(editor)
     game_duplicates = duplicate_stat_keys(fields.stats) if tab in ("games","sports","top-fun-drones","racing-challenges") else set()
     stat = fields.get
     trials = {activities2._name(q): q for q, _ in activities2.RACE_CHALLENGES}
     verified = verified_trial_medals(fields) if tab=="racing-challenges" else {}
     map_results = race_results.trial_map_records(editor._save) if tab=="racing-challenges" else {}
+    drone_milestones = drone_route_milestones.snapshot(editor._save) if tab=="top-fun-drones" else {}
     pool = {activities2._name(q): q for q in activities2.POOL_VENUES}
     lines = {"sports": ("minigolf", "pool"), "racing": ("races",),
              "racing-challenges": ("racechallenges",), "shooting-ranges": ("shootingranges",),
@@ -1220,6 +1222,7 @@ def activity_rows(data, tab, editor):
                     state, attempts, best = drone_stats(fields,game_duplicates,owner,q)
                     rec = row(venue,q.replace("route","Route ").title(),DRONE_STATES.get(state["value"]))
                     rec.update(droneOwner=owner,droneRouteId=q)
+                    rec["droneMilestones"] = drone_route_milestones.compare(drone_milestones.get((owner,q)), state["value"])
                     result.append(attach(rec,state,attempts,best))
             elif key == "pool":
                 venue = activity_label(POOL_VENUES, item["id"], f"Pool opponent {n}")

@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Compare 42 drone routes with recorded milestones and filter mismatches without overwriting history.
+
 Search and edit 1,489 observed world event unlocks individually or by visible page.
 
 Name race results and compare every shooting range tier with its saved milestones. Add missing milestones to match the saved medal.

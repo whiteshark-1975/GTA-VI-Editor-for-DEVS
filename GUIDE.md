@@ -386,6 +386,8 @@ World pickups have separate evidence. A card can be held while a location is sti
 
 ## Activities
 
+Use Top Fun to find differences between a route result and saved finish or par records. The catalogue pairs 14 named launch hubs with route letters A, B and C. All 43 saves had all or none of the milestones. An isolated flight is still needed to verify the individual pairings in game. Editing Stats preserves the milestone history.
+
 Past attempts include DNF and Failed. These can coexist with gold. Matching milestones preserves the attempts.
 
 Racing identifies 39 course qualifiers and separates three Gellhorn result pools. Two pool entries lack a verified Stats course. Shooting ranges compare all 42 tiers with their own saved milestones. Match adds missing milestones up to the saved medal for an existing, verified pool. Apply a changed medal first. Existing results, scores, attempts and unrelated courses are preserved. No new pool is created.

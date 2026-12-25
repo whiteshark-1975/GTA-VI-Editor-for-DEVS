@@ -3132,6 +3132,20 @@ function renderFields() {
   }
   const groupedRows = state.fields.filter(field => field.values);
   let grouped = editGroups(list, groupedRows, hasMenu ? menu : []);
+  if(state.selectedDomain==="activities"&&state.selectedSubnav==="top-fun-drones"&&grouped.some(r=>r.droneRouteId)){
+    const note=document.createElement("p");note.className="muted";
+    note.textContent="Source-derived route milestone associations. In 34 sampled saves, none of the 42 routes had milestones; in nine, all had both. Individual route links lack split-sample proof. Stats edits leave milestones independent.";
+    list.append(note);
+    const filters=document.createElement("div");filters.className="listing-tools";
+    const select=document.createElement("select");select.setAttribute("aria-label","Filter drone milestone comparison");
+    for(const [text,value] of [["All milestone comparisons","all"],["Different from saved Stats","different"],["No milestones recorded","absent"],["Unverified comparison","unknown"]])select.add(new Option(text,value));
+    select.value=state.droneMilestoneScope||"all";
+    select.onchange=()=>{state.droneMilestoneScope=select.value;renderFields();refreshApplyLabel();list.querySelector('[aria-label="Filter drone milestone comparison"]')?.focus();};
+    const scope=select.value;
+    grouped=grouped.filter(r=>scope==="all"||scope==="absent"&&["no-pool","no-record"].includes(r.droneMilestones?.state)||scope===r.droneMilestones?.comparison);
+    const count=document.createElement("span");count.className="muted";count.setAttribute("aria-live","polite");count.textContent=grouped.length+" matching routes";
+    filters.append(select,count);list.append(filters);
+  }
   const deathHistory=state.selectedDomain==="stats"&&state.selectedSubnav==="combat"&&grouped[0]?.editGroup==="Deaths";
   if(deathHistory){
     const note=document.createElement("p");
@@ -10906,6 +10920,15 @@ function renderGroupedTable(list, fields, firstColumn, rewardControls) {
     const controls = [];
     const caption = document.createElement("div");
     caption.innerHTML = `<strong>${escapeHtml(field.label)}</strong><span>${escapeHtml(description || "")}</span>`;
+    if(drone&&field.droneMilestones){
+      const saved=field.droneMilestones;
+      const note=document.createElement("small");note.className="drone-milestone-note";
+      note.textContent=saved.state==="no-pool"?"Milestones · Pool absent":saved.state==="unknown"?"Milestones · Unverified":
+        "Milestones · Finish "+(saved.finished?"Yes":"No")+" / Par "+(saved.par?"Yes":"No");
+      const compare=document.createElement("small");compare.className=saved.comparison==="different"?"caution":"muted";
+      compare.textContent=({match:"Matches saved Stats",different:"Differs from saved Stats",unknown:"Comparison unavailable"})[saved.comparison];
+      caption.append(note,compare);
+    }
     if(field.variantShop){
       const shop=document.createElement("small");
       shop.className="variant-shop-price";
