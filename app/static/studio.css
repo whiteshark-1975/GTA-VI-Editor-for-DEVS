@@ -496,6 +496,20 @@ summary.story-heading:before{content:"›";font-size:21px;color:var(--accent);te
 #studio .map-layers,#studio .atlas-list{overflow:visible;max-height:none;padding:0}
 #studio .map-layers>.s-row{position:sticky;top:0;z-index:2;background:#0d1724;padding:5px 0;justify-content:flex-start}
 #studio .map-side details{border:0;padding:0;margin:0 0 6px;background:transparent}
+#studio .atlas-places>summary{color:#c5a3ff;font-weight:650;cursor:pointer}
+#studio .atlas-places p{font-size:12px;line-height:1.45;margin:6px 0}
+#studio .atlas-places .s-row{gap:4px;flex-wrap:wrap;margin:6px 0}
+#studio .atlas-places input[type=search],#studio .atlas-places select{min-width:0;width:100%;font-size:12px}
+#studio .atlas-places label{display:flex;align-items:center;gap:6px;font-size:12px}
+#studio .atlas-places label input[type=checkbox]{width:auto;flex:none}
+.atlas-place-results{display:grid;gap:4px}
+#studio .atlas-place-results button{text-align:left;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#studio .atlas-place-results button.selected{border-color:#c5a3ff;background:#262641}
+.atlas-place-results small{display:block;color:var(--muted)}
+#studio .atlas-popup .place-coordinates{color:#c5a3ff;font-variant-numeric:tabular-nums}
+#studio .atlas-popup .place-note{display:block}
+#studio .atlas-popup .place-nearby{display:grid;gap:4px;margin-top:8px}
+#studio .atlas-popup .place-nearby button{text-align:left;white-space:normal;overflow-wrap:anywhere}
 #studio .map-side summary{font-size:13px;padding:8px 10px;color:var(--accent);border-radius:7px;background:#142738;position:static}
 #studio .map-side summary:focus-visible{outline:2px solid #65ebd7;outline-offset:-2px}
 #studio .atlas-categories>summary{margin-bottom:6px}

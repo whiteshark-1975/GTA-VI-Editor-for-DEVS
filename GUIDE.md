@@ -23,6 +23,8 @@ Check the filename and 12-character Source ID before editing. The ID comes from 
 
 ## Tools and map
 
+Expand Interior place references in the Atlas. Search 1,137 English-labelled sites, or include locations without an English name for all 1,653 sites. Select a result to focus the map and see nearby pins. An interior location may be above or below ground. It does not imply access or change progress.
+
 Open World → Saved media. Filter by series to mark or clear matching finished flags. Reset playback clears elapsed and progress seconds while keeping the recorded duration. Choose the last series and episode independently. Display controls apply to existing records. In-game resume behaviour and screen locations remain unverified.
 
 Open World → Tutorial prompts and filter by name, prompt or state. Bulk actions affect matching ordinary entries. Existing escalating prompts use their own observed levels and exhaustion states. Restoring a prompt does not replay a mission. In-game display timing remains unverified.

@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Interior places on the Atlas
+
+Expand Interior place references in the Atlas. Search 1,137 English-labelled sites, or include locations without an English name for all 1,653 sites. Select a result to focus the map and see nearby pins. An interior location may be above or below ground. It does not imply access or change progress.
+
 ## Compare vehicle performance
 
 In the Garage model selector, compare the current vehicle with a candidate, search or sort by a performance parameter and choose a supported model. The two OpenSix VehiclePerformanceData maps supply 285 records. Their raw parameters have no verified unit conversion. They do not predict custom tuning. Models without a picker entry remain comparison references.

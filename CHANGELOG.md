@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Find 1,653 interior sites in the Atlas, including 1,137 with English labels, and jump to nearby pins.
+
 - Compare 285 models including 34 watercraft across ten stock performance parameters in the garage picker.
 
 - Plan a wardrobe budget with an optional GTA+ estimate on 4,529 matched garments.

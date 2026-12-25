@@ -4307,6 +4307,55 @@ function atlas(data,tool,options){
   const side=node(frame,"div","","map-side");
   const layers=node(side,"div","","map-layers");
   if(options.shortlist)layers.hidden=true;
+  const placePanel=node(side,"details","","atlas-places");
+  placePanel.hidden=!!options.shortlist;
+  node(placePanel,"summary","Interior place references");
+  node(placePanel,"p","Source coordinates only. These references do not establish an entrance, accessibility or save progress.","muted");
+  const placeTools=row(placePanel);
+  const placeSearch=search(placeTools,"Find a place",()=>{placeOffset=0;updatePlaces();});
+  const placeFilter=select(placeTools,"Place label filter",[["all","All places"],["named","English labels"],["unnamed","Unlabelled places"]],()=>{placeOffset=0;updatePlaces();});
+  placeFilter.value="named";
+  const plotLabel=node(placePanel,"label");
+  const plotPlaces=node(plotLabel,"input");plotPlaces.type="checkbox";plotPlaces.setAttribute("aria-label","Plot matching places");
+  plotLabel.append(" Plot matching places");
+  const placePages=row(placePanel),placePrev=button(placePages,"Previous",()=>{placeOffset-=8;updatePlaces();});
+  const placeCount=node(placePages,"small","","muted");placeCount.setAttribute("aria-live","polite");
+  const placeNext=button(placePages,"Next",()=>{placeOffset+=8;updatePlaces();});
+  const placeResults=node(placePanel,"div","","atlas-place-results");
+  let placeData=null,placeLoading=false,placeOffset=0,placeMatches=[],placeSelected=null,placeHits=[];
+  const placeName=s=>s.label||"Unlabelled place";
+  function updatePlaces(){
+    if(!placeData)return;
+    const term=placeSearch.value.trim().toLowerCase();
+    placeMatches=placeData.filter(s=>(placeFilter.value==="all"||(placeFilter.value==="named")===!!s.label)&&
+      (placeName(s)+" "+s.x+" "+s.y+" "+s.z).toLowerCase().includes(term));
+    placeOffset=Math.max(0,Math.min(placeOffset,Math.floor(Math.max(0,placeMatches.length-1)/8)*8));
+    placeResults.replaceChildren();
+    for(const site of placeMatches.slice(placeOffset,placeOffset+8)){
+      const b=button(placeResults,placeName(site),()=>focusPlace(site));
+      node(b,"small",`X ${site.x} · Y ${site.y} · Z ${site.z}`);
+      b.classList.toggle("selected",site===placeSelected);
+    }
+    placeCount.textContent=placeMatches.length?`${placeOffset+1}–${Math.min(placeOffset+8,placeMatches.length)} of ${placeMatches.length}`:"No matching places";
+    placePrev.disabled=placeOffset===0;placeNext.disabled=placeOffset+8>=placeMatches.length;redraw();
+  }
+  async function loadPlaces(){
+    if(placeData||placeLoading)return;
+    placeLoading=true;placeCount.textContent="Loading place references…";
+    try{
+      const source=await api("/atlas/interior-sites.json");
+      if(disposed)return;
+      if(!Array.isArray(source))throw Error("Invalid place catalogue");
+      placeData=source.filter(s=>typeof s.label==="string"&&[s.x,s.y,s.z].every(Number.isFinite));
+      updatePlaces();
+    }catch(error){placeCount.textContent="Place references unavailable";}
+    finally{placeLoading=false;}
+  }
+  placePanel.addEventListener("toggle",()=>{
+    if(placePanel.open)loadPlaces();
+    else{plotPlaces.checked=false;if(placeSelected){placeSelected=null;popup.replaceChildren();}redraw();}
+  });
+  plotPlaces.onchange=redraw;
   const confidenceKey=node(side,"details","","card-confidence-key");
   node(confidenceKey,"summary","Card location confidence");
   const confidenceNote=node(confidenceKey,"small","The dot rates location confidence.");
@@ -4461,7 +4510,22 @@ function atlas(data,tool,options){
         if(p.group==="Cards")confidenceDot(p,x,y);
       });
     }
-    recover.hidden=visible>0||!filtered.length;
+    placeHits=[];
+    if(placePanel.open){
+      for(const site of plotPlaces.checked?placeMatches:placeSelected?[placeSelected]:[]){
+        const [x,y]=xy(site);if(x<0||x>w||y<0||y>h)continue;
+        if(site===placeSelected)continue;
+        ctx.fillStyle="#c5a3ff";ctx.fillRect(x-2,y-2,4,4);
+        placeHits.push({site,x,y});
+      }
+      if(placeSelected){
+        const [x,y]=xy(placeSelected);
+        ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.stroke();
+        ctx.strokeStyle="#caadff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-15,y);ctx.lineTo(x+15,y);ctx.moveTo(x,y-15);ctx.lineTo(x,y+15);ctx.stroke();
+        placeHits.push({site:placeSelected,x,y});
+      }
+    }
+    recover.hidden=visible>0||!filtered.length||!!placeSelected;
     if(selected){
       const [x,y]=xy(selected);ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.strokeStyle="white";ctx.lineWidth=3;ctx.stroke();
     }
@@ -4507,6 +4571,7 @@ function atlas(data,tool,options){
     if(options.shortlist&&route.has(id))node(popup,"small","In My route · Open Leonida map to review your stops.");
   }
   function choose(p,focus){
+    placeSelected=null;
     if(p?.card){
       chooseRouteSite(p.card,p.site);
       p=p.card;
@@ -4611,6 +4676,27 @@ function atlas(data,tool,options){
     }
     button(bar,p.group==="Cars"?"Open car":"Open in editor",()=>jump(p),"");button(bar,"Dismiss",()=>choose(null,false));redraw();rememberMap();
   }
+  function focusPlace(site){
+    selected=null;placeSelected=site;fitted=false;scale=Math.max(scale,.35);cx=site.x;cy=site.y-h*.14/scale;
+    for(const b of list.querySelectorAll("button.selected"))b.classList.remove("selected");
+    popup.replaceChildren();
+    node(popup,"h3",placeName(site));
+    node(popup,"p",`Reference site · X ${site.x} · Y ${site.y} · Z ${site.z}`,"place-coordinates");
+    node(popup,"small","Catalogue reference. Entrance, access and progress are unverified.","place-note");
+    const near=data.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))
+      .map(pin=>({pin,distance:Math.hypot(pin.x-site.x,pin.y-site.y)})).sort((a,b)=>a.distance-b.distance).slice(0,3);
+    if(near.length){
+      const nearby=node(popup,"div","","place-nearby");
+      node(nearby,"strong","Nearest mapped pins · XY distance");
+      for(const {pin,distance} of near){
+        const b=button(nearby,pin.label+" · "+Math.round(distance)+" units",()=>{
+          placeSelected=null;cardMode.value="collection";isolate(pin.group,false);choose(pin,true);
+        });
+        b.setAttribute("aria-label","Open nearby pin "+pin.label);
+      }
+    }
+    updatePlaces();redraw();rememberMap();
+  }
   function syncTools(){
     const available=stops().length,missing=route.size-available;
     toolbar.hidden=routeOnly;
@@ -4700,7 +4786,7 @@ function atlas(data,tool,options){
     empty.hidden=!!filtered.length;
     if(!filtered.length||group.value||term||routeOnly)layerPanel.open=false;
     side.scrollTop=0;
-    selected=null;popup.replaceChildren();list.replaceChildren();
+    selected=null;placeSelected=null;popup.replaceChildren();list.replaceChildren();
     if(!filtered.length&&routeOnly){
       const available=stops().length;
       node(empty,"p",available?"All available stops are completed. Choose Show completed to review them.":
@@ -4770,6 +4856,11 @@ function atlas(data,tool,options){
         const dist=Math.hypot(cell.x-ev.offsetX,cell.y-ev.offsetY);
         if(dist<best){nearest=cell;best=dist;}
       }
+      for(const hit of placeHits){
+        const dist=Math.hypot(hit.x-ev.offsetX,hit.y-ev.offsetY);
+        if(dist<8&&dist<best){best=dist;nearest=hit;}
+      }
+      if(nearest?.site){focusPlace(nearest.site);drag=null;return;}
       if(nearest?.items.length>1){
         cx+=(nearest.x-w/2)/scale;cy-=(nearest.y-h/2)/scale;
         choose(null,false);zoom(3);

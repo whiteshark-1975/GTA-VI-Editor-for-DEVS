@@ -1,5 +1,11 @@
 # Map, discovery and fog
 
+## Named interior points from OpenSix
+
+LocationNameLookups.meta contains 5,073 entries including 2,280 interior points. Grouping by label ID and exact XYZ gives 1,653 sites, 1,137 with English labels. A display name does not uniquely identify a site. Multiple points may be above each other. Preserve height and the entity references for research.
+
+The coordinates indicate interior locations. They do not establish an entrance, accessibility, a pickup GUID or a discovery bit. Avoid inferring unlocks from proximity. Use the original world coordinates to compare with existing map pins.
+
 ## World interactions
 
 Section a59a2a6d stores separate lists for exhausted interactions (7019b244), unlocked interactions (e010903d) and discovered tasks (5e202b2a). Match each e30a73b2 ID within its own list. Jason’s house repairs 9b43ef95 occurs in both exhausted and unlocked on the reference. Never clear one to set the other.
