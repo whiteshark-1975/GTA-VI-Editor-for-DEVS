@@ -12648,6 +12648,7 @@ function renderWardrobe(list) {
   const target=state.reviewTarget;
   if(who==="lucia"&&target?.mode==="story_hair")group="Story hair";
   if(target?.mode==="tattoo_edit"||target?.mode==="catalog_unlock"&&page.tattooRewardSets?.some(g=>g.targets.some(t=>t.control?.path===target.path)))group="Tattoos";
+  if(target?.mode==="catalog_unlock"&&page.clothingShop?.some(r=>r.control?.path===target.path))group="Shop availability";
   if(target?.mode==="barber_edit")group="Barber";
   if(who==="lucia"&&target?.mode==="salon_edit")group="Salon";
   let clothingTarget;
@@ -13104,6 +13105,57 @@ function renderWardrobe(list) {
       search.oninput=source.onchange=render;
       select.onchange=()=>{chosen=select.value;render();};render();
     }
+  }
+  function clothingShop(){
+    const data=page.clothingShop||[];
+    const box=add(results,"section","clothing-shop");
+    add(box,"h3","",who==="lucia"?"Lucia’s clothing shop offers":"Jason’s clothing shop offers");
+    if(!data.length){add(box,"p","muted","Saved shop offers could not be verified.");return;}
+    add(box,"p","muted","Unlock saved offers for purchase. Ownership, current outfits and award history stay separate. Store appearance after editing is unverified.");
+    const filters=add(box,"div","listing-tools");
+    const search=add(filters,"input");search.type="search";search.placeholder="Find clothing offer";search.setAttribute("aria-label","Find clothing offer");
+    const category=add(filters,"select");category.setAttribute("aria-label","Clothing shop category");category.add(new Option("All categories",""));
+    for(const name of [...new Set(data.map(r=>r.category))].sort())category.add(new Option(name,name));
+    const filter=add(filters,"select");filter.setAttribute("aria-label","Clothing shop status");
+    for(const [v,n] of [["all","All offers"],["locked","Locked"],["available","Available"],["owned","Owned"],["unowned","Not owned"]])filter.add(new Option(n,v));
+    const tools=add(box,"div","listing-tools");const bulk=add(tools,"button","secondary","Unlock matching offers");bulk.type="button";
+    const status=add(tools,"span","muted");status.setAttribute("aria-live","polite");
+    const table=add(add(box,"div","clothshop-wrap"),"table","phone-table");
+    const head=add(add(table,"thead"),"tr");for(const label of ["Shop offer","Category","Saved availability","Ownership","Edit"])add(head,"th","",label).scope="col";
+    const rows=add(table,"tbody");
+    const item=r=>({...r.control,mode:"catalog_unlock",type:"integer",label:r.label+(r.detail?" · "+r.detail:""),recordName:r.label});
+    const staged=r=>r.control&&state.pending.has(pendingKey(item(r)));
+    function conflict(r){
+      if(!r.control)return false;
+      return [...state.pending.values()].some(c=>c.item.section===r.control.section&&c.item.path===r.control.path||c.item.mode==="wardrobe"&&(c.item.path.endsWith("/"+r.id)||c.value===r.id||Array.isArray(c.value)&&JSON.stringify(c.value).includes(r.id))||c.item.mode==="salon_edit"&&c.value===r.id);
+    }
+    const canUnlock=r=>r.control&&!conflict(r);
+    const matches=()=>data.filter(r=>r.label.toLowerCase().includes(search.value.trim().toLowerCase())&&(!category.value||r.category===category.value)&&
+      (filter.value==="all"||filter.value===r.state.toLowerCase()||filter.value==="owned"&&r.owned||filter.value==="unowned"&&!r.owned));
+    function queue(chosen){
+      for(const row of chosen.filter(canUnlock)){
+        const field=item(row);state.pending.set(pendingKey(field),{item:field,expected:field.value,value:field.target,
+          description:"Unlock clothing shop offer · "+field.label,origin:{area:"wardrobe",tab:who}});
+      }
+      draw();refreshApplyButton();
+    }
+    function draw(){
+      const found=matches();rows.replaceChildren();const count=found.filter(canUnlock).length;
+      status.textContent=found.length+" / "+data.length+" offers · "+count+" available to unlock";bulk.disabled=!count;
+      for(const row of found){
+        const tr=add(rows,"tr"),label=add(tr,"th","",row.label);label.scope="row";
+        if(row.detail)add(label,"small","muted document-note",row.detail);
+        add(tr,"td","muted",row.category);add(tr,"td",row.state==="Available"?"good":"muted",row.state);
+        add(tr,"td",row.owned?"good":"muted",row.owned?"Owned":"Not owned");
+        const cell=add(tr,"td");
+        if(row.control){
+          const button=add(cell,"button","secondary",staged(row)?"Unlock pending":conflict(row)?"Other pending edit":"Unlock offer");button.type="button";button.disabled=!canUnlock(row);
+          button.setAttribute("aria-label","Unlock offer · "+row.label+(row.detail?" · "+row.detail:""));button.onclick=()=>queue([row]);
+        }else add(cell,"span","muted",row.state==="Available"?"Saved":"Unverified");
+      }
+    }
+    if(state.reviewTarget?.mode==="catalog_unlock")search.value=data.find(r=>r.control?.path===state.reviewTarget.path)?.label||"";
+    search.oninput=category.onchange=filter.onchange=draw;bulk.onclick=()=>queue(matches());draw();
   }
   function tattooEditor(){
     const data=page.tattoos;
@@ -13973,7 +14025,7 @@ function renderWardrobe(list) {
     results.replaceChildren();
     const clothes=page.clothes.filter(r=>!r.extra || view.extra);
     const groups=[...new Set(clothes.map(r=>r.group))].sort();
-    const main=["Wearing now","Body",...(who==="lucia"?["Story hair","Salon"]:[]),"Barber","Tattoos","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
+    const main=["Wearing now","Body",...(who==="lucia"?["Story hair","Salon"]:[]),"Barber","Tattoos","Shop availability","Saved outfits","Outfit library","XENO catalogue","NPC pieces","All"];
     if (!main.includes(group) && !groups.includes(group)) group="All";
     Object.assign(view,{group,filter,evidence});
     for (const name of [...main,...groups]) {
@@ -13984,6 +14036,7 @@ function renderWardrobe(list) {
     if (group==="Body") return bodyEditor();
     if (group==="Story hair") return storyHairEditor();
     if (group==="Tattoos") return tattooEditor();
+    if (group==="Shop availability") return clothingShop();
     if (group==="Barber") return barberEditor();
     if (group==="Salon") return salonEditor();
     if (group==="Wearing now") return wearing();

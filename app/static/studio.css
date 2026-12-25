@@ -3080,3 +3080,9 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .tattoo-reward-row ul{margin:6px 0;padding-left:18px}
 .tattoo-reward-row button{flex:none}
 @media(max-width:600px){.tattoo-reward-row{align-items:flex-start;flex-direction:column}}
+.clothing-shop .listing-tools{margin:8px 0}
+.clothshop-wrap{max-height:620px;overflow:auto}
+.clothshop-wrap .phone-table{width:100%;min-width:600px}
+.clothshop-wrap th:first-child{width:36%}
+.clothshop-wrap thead{position:sticky;top:0;z-index:1;background:var(--panel,#142235)}
+.clothshop-wrap th small{display:block;font-weight:400;margin-top:3px}

@@ -135,6 +135,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Choose Lucia or Jason and open **Shop availability**. Search by label or filter by category, ownership and availability. Choose one offer or unlock the filtered results. Use the normal wardrobe grant separately to put a piece in inventory. Shop edits preserve worn outfits, purchases and balances.
+
 Under **Tattoos**, open **Tattoo shop reward sets**. Search by design or select a wearer to find sets that include them. Unlocking a set includes every wearer listed for that set. Review the individual offers before applying. This leaves worn designs, tattoo ownership, award history and activity progress alone.
 
 Check Review changes before applying a large selection. Inventory space shows the cost for each character. Both characters’ vehicles use Lucia’s entries. If a selection exceeds the editor allowance, remove some pending additions and preview again. The allowance is an editing safeguard. It does not establish a console limit.

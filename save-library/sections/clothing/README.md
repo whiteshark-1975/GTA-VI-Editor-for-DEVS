@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Clothing shop availability
+
+All 208 garment identifiers match their lookup names, English labels and award rules for visibility, availability and purchase. Each was present in all 19 snapshots and appeared with and without the full mask 14. Of these, 197 match the wardrobe inventory catalogue by wearer. Ten are dental accessories and one is a manicure. The catalogue contains 110 Lucia targets and 98 Jason targets. Compare availability-evidence in the dataset.
+
+Set only the three availability bits and retain the low bit. Of the 208 targets, 168 have a single availability award source and 40 have multiple sources. An enabled item cannot identify which award fired. Keep purchase, equipped state, worn appearance and balances separate. Check a locked shop item before and after the edit, then purchase it and compare inventory and money in the third save.
+
 ## Wardrobe budget
 
 The base price uses a single unit in tier c96fec6b, type 537ee473, with a single currency 7c407083 and no secondary cost. The catalogue key must agree with the item field. All 28 weapon variants with separate shop and award prices match. The 23,985 matching catalogue items include 4,635 clothing rows in the engine, of which 80 have alternative offers. No price means unknown. Never infer a zero price or charge the player.

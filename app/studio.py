@@ -1057,6 +1057,9 @@ def _batch(editor, body, verify, preview=False):
     import reward_documents
     import garage_shop_services
     import garage_listings
+    if any(c["mode"]=="catalog_unlock" for c in changes):
+        import clothing_shop
+        clothing_shop.check_conflicts(featurelib.Save(original),changes,EditorError)
     if any(c["mode"]==garage_listings.MODE for c in changes):
         garage_listings.check_conflicts(featurelib.Save(original),changes,EditorError)
     if any(c["mode"]==garage_shop_services.MODE for c in changes):

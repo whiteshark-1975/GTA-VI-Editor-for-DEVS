@@ -184,15 +184,19 @@ def _unlock_states(save, paths=None):
             if len(values) == 1 and values[0] is not None}
 
 
-def named_unlock_fields(save,states=None,paths=None):
+def named_unlock_fields(save,states=None,paths=None,include_clothing=False):
     import rangerewards
 
     if states is None or paths is None:
         paths = {}
         states = _unlock_states(save,paths)
+    names=catalog().get("namedUnlocks",{})
+    if include_clothing:
+        import clothing_shop
+        names=names|clothing_shop.named_catalogue()
     return [dict(key=key,family=family,label=label,detail=detail,section=paths[key][0],path=paths[key][1],
                  value=states[key],target=states[key]|rangerewards.FLAGS)
-            for key,(family,label,detail) in catalog().get("namedUnlocks",{}).items()
+            for key,(family,label,detail) in names.items()
             if key in states and key in paths]
 
 
@@ -200,10 +204,10 @@ def apply_named_unlocks(stage, original, changes, error):
     """Validate requested saved records, then set only the three known availability bits."""
     if not changes:
         return
-    before = named_unlock_fields(fl.Save(original))
+    before = named_unlock_fields(fl.Save(original),include_clothing=True)
     offered = {(row["section"],row["path"]):row for row in before}
     save = fl.Save(stage.working_path.read_bytes())
-    current = {row["key"]:row for row in named_unlock_fields(save)}
+    current = {row["key"]:row for row in named_unlock_fields(save,include_clothing=True)}
     requested = {}
     by_section = defaultdict(list)
     for change in changes:

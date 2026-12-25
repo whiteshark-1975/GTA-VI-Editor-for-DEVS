@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Unlock 110 clothing and accessory offers for Lucia and 98 for Jason. Choose an offer or a filtered group without granting or equipping it.
+
 - Unlock 35 tattoo reward sets covering 66 shop offers. Search designs and filter sets by wearer, then unlock one set or all matching sets.
 
 - Change 13 garage catalogue flags independently of ownership. Filter by parking or listing status and include non-vanilla locations in bulk edits by choice.
