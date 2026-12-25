@@ -1,5 +1,11 @@
 # Story, missions and heists
 
+## Distinguish character schedules and house repairs
+
+Across 43 snapshots, each repair marker agreed with its paired flow tag and interaction record. The punching bag has a distinct triplet (af1d92ea, e0cd1902, 5d7be327). It appears in 25 files. Nine of the 34 files marked house complete lack it. Avoid adding the bag from house completion alone.
+
+ScriptPlayerCharacterSchedule (f74954e3) stores owner 66434d1d and active schedule 65b74cd1 under bffc3ef4. Sixteen early saves have Lucia in prison with no Jason row. Sixteen have the Chapter 2 motel pair. One has the Chapter 4 pair and ten have the Chapter 5 pair. No Chapter 3 sample is available. These are associated schedules. They do not prove a chapter transition or restore a safehouse. Preserve independent timers and avoid inferring access or mission progress.
+
 ## Separate tutorial visibility and exhaustion
 
 Across 43 snapshots, all 257 nonzero tutorial IDs have names and 232 have English prompts. There are 95 distinct unlock IDs and 230 exhaustion IDs.

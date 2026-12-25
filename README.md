@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Cross-check house repairs and edit matched character schedules separately from mission progress.
+
 Edit podcast playback across six series and set power, volume and channels for recorded displays.
 
 Manage 257 tutorial prompts with individual controls, filtered actions and separate escalation records.

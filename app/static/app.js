@@ -598,6 +598,7 @@ async function readFields(request){
   state.helpGates = payload.helpGates || [];
   state.storyUnlocks = payload.storyUnlocks || [];
   state.housePaint = payload.housePaint || null;
+  state.characterSchedules = payload.characterSchedules || null;
   state.encounterCooldowns = payload.encounterCooldowns || null;
   state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
@@ -2909,7 +2910,7 @@ function renderFields() {
   }
   renderStudiedCounters(list);
   if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
-  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHousePaint(list);renderHelpGates(list);renderStoryUnlocks(list);renderEncounterCooldowns(list);}
+  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHousePaint(list);renderCharacterSchedules(list);renderHelpGates(list);renderStoryUnlocks(list);renderEncounterCooldowns(list);}
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
@@ -6529,12 +6530,17 @@ function renderHousePaint(parent) {
   panel.open=Boolean(data.control&&(state.pending.has(pendingKey(data.control))||state.reviewTarget?.path===data.control.path));
   const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
   const head=add(add(table,"thead"),"tr");
-  for(const name of ["Repair","Recorded progress"])add(head,"th",name).scope="col";
+  for(const name of ["Repair","Repair marker","Flow marker","Interaction marker"])add(head,"th",name).scope="col";
   const body=add(table,"tbody");
   for(const row of data.repairs){
-    const tr=add(body,"tr"); add(tr,"th",row.title).scope="row";
-    add(tr,"td",row.present?"Recorded":"No marker",row.present?"house-recorded":"muted");
+    const tr=add(body,"tr"),label=add(tr,"th",row.title);label.scope="row";
+    if(row.disagreement)add(label,"small","Markers disagree","caution document-note");
+    for(const value of [row.present,row.flow,row.interaction]){
+      add(tr,"td",value==null?"—":value?"Recorded":"No marker",value?"house-recorded":"muted");
+    }
   }
+  add(panel,"p","Recorded repair, flow and interaction markers should agree. House completion can be recorded without the punching bag repair.","muted");
+  if(data.repairs.some(r=>r.disagreement))add(panel,"p","Some repair markers disagree. Review the relevant checkpoint before editing story progress.","caution");
   const line=add(panel,"div","","house-paint-control");
   const label=add(line,"label","Bedroom paint");
   const names=data.selected.map(key=>data.paints[key]);
@@ -6559,6 +6565,36 @@ function renderHousePaint(parent) {
   };
   refresh();
   add(panel,"p","This changes the recorded paint choice. The appearance in game after reload still needs testing.","muted");
+}
+
+function renderCharacterSchedules(parent){
+  const data=state.characterSchedules;if(!data)return;
+  const add=(target,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;target.append(el);return el;};
+  const panel=add(parent,"details","","story-evidence character-schedules");
+  add(panel,"summary","Advanced · Saved character schedules");
+  panel.open=Boolean(data.control&&(state.pending.has(pendingKey(data.control))||state.reviewTarget?.path===data.control.path));
+  if(data.problem){add(panel,"p",data.problem,"caution");return;}
+  add(panel,"p","Changing the saved schedule pair does not switch chapters or properties. Behaviour after reload is unverified.","muted");
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");
+  for(const label of ["Character","Recorded schedule"])add(head,"th",label).scope="col";
+  const body=add(table,"tbody");
+  for(const row of data.rows){
+    const tr=add(body,"tr");add(tr,"th",row.name).scope="row";add(tr,"td",row.record);
+  }
+  if(data.unknown)add(panel,"p",data.unknown+" unidentified schedule records preserved.","muted");
+  if(!data.control){add(panel,"p","An observed two-character schedule pair is required for changing this record.","muted");return;}
+  const item=data.control,key=pendingKey(item);
+  const line=add(panel,"div","","house-paint-control"),label=add(line,"label","Saved schedule pair");
+  const input=inputFor(item);input.setAttribute("aria-label","Saved schedule pair");label.append(input);
+  const status=add(line,"small","","muted");
+  function refresh(){status.textContent=state.pending.has(key)?"Pending · "+item.options[input.value]:"Saved · "+item.options[item.value];}
+  input.onchange=()=>{
+    if(input.value===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,input,value:input.value,expected:item.expected,origin:{area:"story-recap"}});
+    refresh();refreshApplyButton();
+  };
+  refresh();
 }
 
 function renderStoryUnlocks(parent){
@@ -12634,6 +12670,7 @@ function pendingDetails(c) {
   if(item.mode==="phone_settings")return {title:item.recordName,change:item.options?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
   if(item.mode==="message_history")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]};
   if(item.mode==="house_paint")return {title:"Bedroom paint",change:state.housePaint.paints[item.value]+" → "+state.housePaint.paints[value]};
+  if(item.mode==="character_schedule")return {title:item.recordName,change:item.options[item.value]+" → "+item.options[value]};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
@@ -13118,7 +13155,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro"||c.mode==="tutorial_prompt"||c.mode==="saved_media");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="house_paint"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="house_paint"||c.mode==="character_schedule"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

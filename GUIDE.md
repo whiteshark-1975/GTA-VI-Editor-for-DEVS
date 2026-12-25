@@ -470,6 +470,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Story Recap shows repair, flow and interaction evidence for six tasks. The house can be complete while the punching bag is unfinished. Advanced schedule edits replace an existing Jason and Lucia pair with a recorded pair from Chapter 2, 4 or 5. This changes their schedules only. Mission progress and safehouse access are separate. Check in-game behaviour on a spare copy. The early single-character layout stays intact.
+
 Open **Chapter 1 · Jason’s house** to review six repair markers. If the save records a single colour, choose another, then use Apply changes. This leaves mission completion, access and housing unchanged. A missing or ambiguous choice stays visible without creating new progress.
 
 Review Mo and Randy tiers and individual story unlocks separately. The observed values are 0 and 6. Changing one record leaves the other tiers, award history and mission results alone. Keep a backup before trying a different story state.

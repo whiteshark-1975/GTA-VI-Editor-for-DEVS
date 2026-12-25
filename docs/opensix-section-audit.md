@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Character schedules and house repairs
+
+Story Recap shows repair, flow and interaction evidence for six tasks. The house can be complete while the punching bag is unfinished. Advanced schedule edits replace an existing Jason and Lucia pair with a recorded pair from Chapter 2, 4 or 5. This changes their schedules only. Mission progress and safehouse access are separate. Check in-game behaviour on a spare copy. The early single-character layout stays intact.
+
 ## Podcasts and displays
 
 Open World → Saved media. Filter by series to mark or clear matching finished flags. Reset playback clears elapsed and progress seconds while keeping the recorded duration. Choose the last series and episode independently. Display controls apply to existing records. In-game resume behaviour and screen locations remain unverified.
