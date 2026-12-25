@@ -755,14 +755,20 @@ def race_records(items, groups, fields):
         series,number = RACE_SERIES.get(ident,(None,order.get(ident,0)))
         label = f"{series or 'Race'} {number}" if number else "Unmatched race"
         group = known[0] if len(known)==1 else None
-        record = row(label,group or ("Venue unconfirmed" if series else "Unassigned"),None)
-        record["editGroup"] = series or record["description"]
+        identity = race_results.race_stat_identities().get(ident)
+        pool_label = None
+        if identity:
+            group, pool_label = race_results.RACE_POOL_LABELS[int(identity["pool"], 16)]
+            label = identity["name"] or label
+        record = row(label,pool_label or group or ("Venue unconfirmed" if series else "Unassigned"),None)
+        record["editGroup"] = group or series or record["description"]
+        record["raceOrder"] = number
         alias = COURSES.get(ident)
         if alias and ident in order and money.joaat(alias)==int(ident,16):
             record["courseCode"] = alias.removeprefix("course_").replace("_"," ").upper()
             record["courseAlias"] = alias
-        record["unverified"] = not (group or series)
-        blocked = ident not in order or multiplicity[ident]!=1 or len(known)>1
+        record["unverified"] = not (identity or group or series)
+        blocked = ident not in order or multiplicity[ident]!=1 or (not identity and len(known)>1)
         repeated = multiplicity[ident] > 1
         if not blocked:
             q = int(ident,16)
@@ -1239,7 +1245,7 @@ def activity_rows(data, tab, editor):
                           "Cops & Robbers Range", "Market Range", "Alien Range", "3-Point Range",
                           "Hook Range", "Loop Range", "Maze Range", "Compound Range", "Villa Range"))
     if tab == "racing":
-        result.sort(key=lambda r: int(r["label"].rsplit(" ", 1)[1]) if r["label"][-1].isdigit() else 999)
+        result.sort(key=lambda r: r["raceOrder"] or 999)
         return menu_order(result, "editGroup", ("Hit 'n' Run VC", "Motorsport Park", "Beach off-road"))
     if tab == "games":
         access=pf.arcade_access_fields(editor._save)

@@ -86,8 +86,6 @@ STUNTS = {
 
 
 STUNT_KEYS = {"jumps":"stuntjumps", "base":"basejumps", "bridges":"underthebridge", "knife":"knifeflights"}
-
-
 STUNT_COUNTY_NAMES = {
     "vicedale": "Vice-Dale County", "mariana": "Mariana County", "leonard": "Leonard County",
     "lummox": "Lummox County", "kelly": "Kelly County",
@@ -291,6 +289,7 @@ def race_menu(groups, editor):
             values.append(entry or {"label": label, "type": "string", "readOnly": True, "value": "Unknown"})
         result.append({"label": title, "description": description, "sectionName": "Racing", "values": values,
                        "results":pools.get(key),
+                       "additionalResults":results["additionalPools"] if key=="gellhornracewaygroup" else [],
                        "vcBest":results["vcBest"] if key=="vcgroup" else None,
                        "completedCounter":stat("Races completed","racescompleted",key),
                        "extraCounters":[stat(label,base,key) or {"label":label,"readOnly":True}
@@ -440,6 +439,9 @@ def progress(editor, domain, tab, choice, rows):
             return result
         if tab == "shooting-ranges":
             import range_awards
+            import race_results
+            milestones = race_results.range_tier_results(editor._save)
+            matches = race_results.range_match_controls(editor._save, milestones)
             wraps = range_awards.course_wraps(editor._save)
             stat_fields = cv.StatFields(editor)
             stats = stat_fields.stats
@@ -470,6 +472,8 @@ def progress(editor, domain, tab, choice, rows):
             for record in rows:
                 venue, difficulty = record["venue"].title(), record["difficulty"].title()
                 owner, tier = record["course"].split("/")
+                record["milestones"] = milestones.get((featurelib.hexid(featurelib.h(owner)), featurelib.hexid(featurelib.h(tier))))
+                record["milestoneMatch"] = matches.get((featurelib.hexid(featurelib.h(owner)), featurelib.hexid(featurelib.h(tier))))
                 record["accessState"] = range_access.classify(stats, record["venue"], owner, tier,duplicates)
                 if not range_access.unique(stats,duplicates,"highestmedal",tier,owner,"u8"):
                     record["medal"]=None

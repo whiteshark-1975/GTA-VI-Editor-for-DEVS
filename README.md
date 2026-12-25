@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Name race results and compare every shooting range tier with its saved milestones. Add missing milestones to match the saved medal.
+
 Filter Story Recap by source type, including story missions, flow tasks and contact missions. Compare source types alongside saved branch records.
 
 Compare advanced unlock values with recorded examples for 2,045 exact IDs before applying a change.

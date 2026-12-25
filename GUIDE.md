@@ -386,6 +386,8 @@ World pickups have separate evidence. A card can be held while a location is sti
 
 ## Activities
 
+Racing identifies 39 course qualifiers and separates three Gellhorn result pools. Two pool entries lack a verified Stats course. Shooting ranges compare all 42 tiers with their own saved milestones. Match adds missing milestones up to the saved medal for an existing, verified pool. Apply a changed medal first. Existing results, scores, attempts and unrelated courses are preserved. No new pool is created.
+
 Open **Race access** under Racing or Race Challenges. The panels list six series and fourteen challenge or trial flags. Select any entry individually or stage the missing standard flags in that panel. The two bulk actions cover 14 flags in total. The six other entries may depend on story progress. Changing access leaves times, scores, medals and rewards untouched. Check the event in game after reloading.
 
 In **Stunts → Stunt jumps**, unlock either Sanchez Berserker Rush livery or both. Completing the last of 130 jumps also offers the missing liveries in the preview. Choose which colours to include before applying. This changes availability only. It leaves cash, motorcycles and award history untouched.

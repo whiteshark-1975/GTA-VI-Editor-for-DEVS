@@ -1384,7 +1384,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', phone_settings.MODE, message_history.MODE, 'story_hair', 'shop_intro', 'help_gate', story_unlocks.MODE, persistent_character_deaths.MODE, active_content_tags.MODE, watch_world_records.MODE, house_paint.MODE, character_schedules.MODE, body_shapes.MODE, 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, tutorial_prompts.MODE, saved_media.MODE, social_feed.MODE, tackle_fields.MODE, dacity_coin.MODE, safehouse_stock.MODE, key_cloner_access.MODE, tool_access.MODE, optional_cheats.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, phone_items.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', phone_settings.MODE, message_history.MODE, 'story_hair', 'shop_intro', 'help_gate', story_unlocks.MODE, persistent_character_deaths.MODE, active_content_tags.MODE, watch_world_records.MODE, "range_milestone_match", house_paint.MODE, character_schedules.MODE, body_shapes.MODE, 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, tutorial_prompts.MODE, saved_media.MODE, social_feed.MODE, tackle_fields.MODE, dacity_coin.MODE, safehouse_stock.MODE, key_cloner_access.MODE, tool_access.MODE, optional_cheats.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, phone_items.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1710,6 +1710,10 @@ def _batch(editor, body, verify, preview=False):
         if bank_edits:effects.extend(bank_payees.apply(stage,original,bank_edits,EditorError))
         livery_edits=[c for c in changes if c["mode"]==stunt_liveries.MODE]
         if livery_edits:effects.extend(stunt_liveries.apply(stage,original,livery_edits,EditorError))
+        range_matches=[c for c in changes if c["mode"]=="range_milestone_match"]
+        if range_matches:
+            import race_results
+            effects.extend(race_results.apply_range_matches(stage,original,range_matches,EditorError))
         built = stage.working_path.read_bytes()
         robbery_fields.verify_completion_sums(featurelib.Save(built),robbery_sums,EditorError)
         for key,signature in robbery_sums.items():

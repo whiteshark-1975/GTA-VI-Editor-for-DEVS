@@ -1402,7 +1402,7 @@ function renderRacing(list) {
     course.setAttribute("aria-label","Jump to course");
     course.add(new Option("Browse race groups",""));
     const indexed=rows.filter(r=>r.courseCode).sort((a,b)=>a.courseCode.localeCompare(b.courseCode));
-    for(const r of indexed)course.add(new Option(r.courseCode+" · "+r.label,r.courseCode));
+    for(const r of indexed)course.add(new Option(r.label+" · "+r.description,r.courseCode));
     picker.hidden=!indexed.length;
     const table=add(list,"div","race-course-table");
     function renderCourse(){
@@ -1412,7 +1412,7 @@ function renderRacing(list) {
         description:[r.description,r.courseCode&&"Course "+r.courseCode].filter(Boolean).join(" · ")})), "Race");
     }
     course.onchange=renderCourse;
-    add(list,"p","muted","Series numbers identify save records. Entered and Completed are separate counters. Editing a race leaves venue totals unchanged.");
+    add(list,"p","muted","Named courses use verified Stats qualifiers. Entered and Completed are separate counters. Editing a race leaves venue totals and saved milestones unchanged.");
     renderCourse();
     return;
   }
@@ -1545,10 +1545,25 @@ function renderRacing(list) {
         add(block,"p","muted","No results recorded.");
       }else{
         add(block,"p","muted","Read only · One race can have several records. A finish and a DNF can both be saved.");
+        if(venue.additionalResults?.length)add(block,"strong","","Gellhorn · Five-course pool");
         const grid=add(block,"div","race-result-grid");
         for(const row of records){
           const item=add(grid,"div","race-result");
-          add(item,"span","","Record "+row.index);
+          add(item,"span","",row.name||"Unmapped record "+row.index);
+          if(row.state!=="verified")add(item,"small","caution","Unverified");
+          else for(const place of row.places)add(item,"b",place==="DNF"?"caution":"",place);
+        }
+      }
+      for(const pool of venue.additionalResults||[]){
+        add(block,"strong","",pool.label);
+        if(pool.state!=="present"||!pool.records.length){
+          add(block,"p","muted",pool.state==="present"?"No results recorded.":pool.state==="absent"?"No result list in this save.":"Results could not be verified.");
+          continue;
+        }
+        const grid=add(block,"div","race-result-grid");
+        for(const row of pool.records){
+          const item=add(grid,"div","race-result");
+          add(item,"span","",row.name||"Unmapped record "+row.index);
           if(row.state!=="verified")add(item,"small","caution","Unverified");
           else for(const place of row.places)add(item,"b",place==="DNF"?"caution":"",place);
         }
@@ -12184,6 +12199,11 @@ function renderRangeCourses(list, courses) {
     choices.setAttribute("aria-label", course.label + " stats difficulty");
     const key = rows[0].venue + "/" + course.label;
     const buttons = [];
+    const milestoneNote=document.createElement("small");
+    milestoneNote.className="range-saved-tiers";
+    const milestoneMatch=document.createElement("button");
+    milestoneMatch.type="button";
+    milestoneMatch.className="secondary";
     for (const row of rows) {
       const option = document.createElement("option");
       option.value = row.difficulty;
@@ -12208,6 +12228,26 @@ function renderRangeCourses(list, courses) {
     function showStats() {
       const row = rows.find(r => r.difficulty === choices.value) || rows[0];
       choices.value = row.difficulty;
+      const saved=row.milestones;
+      milestoneNote.textContent="Saved milestones · "+(saved?.state==="verified"?(saved.places.join(" / ")||"None recorded"):
+        saved?.state==="absent"?"No pool in this save":"Unverified");
+      const match=row.milestoneMatch;
+      milestoneMatch.hidden=!match;
+      if(match){
+        const item={...match,label:"Add missing milestones · "+course.label+" · "+row.difficulty,value:false,type:"boolean"};
+        const pending=pendingKey(item);
+        const sync=()=>{
+          milestoneMatch.textContent=state.pending.has(pending)?"Cancel milestone match":"Add "+match.missing.join(" / ");
+          milestoneMatch.setAttribute("aria-pressed",String(state.pending.has(pending)));
+        };
+        milestoneMatch.title="Match the saved medal by adding missing milestones. Apply medal edits separately.";
+        milestoneMatch.onclick=()=>{
+          if(state.pending.has(pending))state.pending.delete(pending);
+          else state.pending.set(pending,{item,value:true,expected:item.expected,description:"Add saved milestones · "+match.missing.join(" / ")});
+          sync();refreshApplyButton();
+        };
+        sync();
+      }
       state.rangeLevels.set(key, row.difficulty);
       for (const [button, difficulty] of buttons) button.dataset.active = String(row.difficulty === difficulty);
       const fields = [
@@ -12234,6 +12274,8 @@ function renderRangeCourses(list, courses) {
     choices.addEventListener("change", ()=>{showStats();refreshApplyLabel();});
     showStats();
     level.append(choices);
+    level.append(milestoneNote);
+    level.append(milestoneMatch);
     name.className="record-label";
     [medals,level,...stats].forEach((cell,i)=>cell.setAttribute("data-caption",titles.children[i+1].textContent));
     tr.append(name, medals, level, ...stats);
@@ -13360,7 +13402,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair"||c.mode==="body_shape");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro"||c.mode==="tutorial_prompt"||c.mode==="saved_media");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="character_death_record"||c.mode==="active_content_tag"||c.mode==="house_paint"||c.mode==="character_schedule"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="range_milestone_match"||c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="character_death_record"||c.mode==="active_content_tag"||c.mode==="house_paint"||c.mode==="character_schedule"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");
