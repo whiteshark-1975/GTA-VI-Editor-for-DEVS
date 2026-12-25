@@ -1387,6 +1387,56 @@ function times(records,tool,options={}){
   }
   draw();
 }
+function ambientInteractions(parent,data){
+  if(!data)return;
+  const panel=node(parent,"details","","ambient-interactions");
+  const groups=data.groups||[];
+  const hasPending=groups.some(g=>g.rows.some(r=>r.control&&state.pending.has(pendingKey(r.control))));
+  panel.open=hasPending;
+  node(panel,"summary","World interaction records · "+groups.reduce((n,g)=>n+g.rows.length,0)+" named");
+  if(data.problem){node(panel,"p",data.problem,"caution");return;}
+  node(panel,"p","Experimental. Edit the saved membership of each list independently. Exhaustion, availability and discovery are separate records; changing them does not complete repairs, unlock garage access or advance the story.","muted");
+  const tools=row(panel);
+  const query=search(tools,"Search interactions",draw);
+  const scope=select(tools,"Interaction list",[["all","All lists"],...groups.map(g=>[g.key,g.title])],draw);
+  const bulk=button(tools,"Record matching missing",()=>{
+    const chosen=matching().flatMap(g=>g.rows).map(r=>r.control).filter(item=>item&&item.value===false&&!state.pending.has(pendingKey(item)));
+    for(const item of chosen)state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"world"}});
+    refreshApplyButton();draw();
+  });
+  const count=node(panel,"p","","muted"),list=node(panel,"div","","ambient-lists");
+  function matching(){
+    const term=query.value.trim().toLowerCase();
+    return groups.filter(g=>scope.value==="all"||scope.value===g.key).map(g=>({...g,rows:g.rows.filter(r=>(r.label+" "+g.title).toLowerCase().includes(term))})).filter(g=>g.rows.length);
+  }
+  function update(){
+    const matches=matching().flatMap(g=>g.rows);
+    const available=matches.filter(r=>r.control&&!r.value&&!state.pending.has(pendingKey(r.control))).length;
+    count.textContent=`${matches.length} matching records · ${available} missing available to record`;
+    bulk.disabled=!available;
+  }
+  function draw(){
+    list.replaceChildren();
+    for(const group of matching()){
+      const card=node(list,"section","","ambient-list");
+      node(card,"h4",group.title);
+      node(card,"p",`${group.recorded} saved records · ${group.unknown} unnamed preserved`,"muted");
+      for(const entry of group.rows){
+        const line=node(card,"div","","ambient-row");
+        const label=node(line,"label",entry.label),status=node(line,"small",entry.value?"Recorded":"Not recorded",entry.value?"good":"muted");
+        if(entry.control){
+          const input=inputFor(entry.control);
+          input.setAttribute("aria-label",group.title+" · "+entry.label);
+          label.append(input);bindPendingInput(input,entry.control);
+          const refresh=()=>{const pending=state.pending.get(pendingKey(entry.control));status.textContent=pending?(pending.value?"Pending add":"Pending removal"):(entry.value?"Recorded":"Not recorded");update();};
+          input.addEventListener("change",refresh);refresh();
+        }else{node(line,"small",entry.reason,"caution");}
+      }
+    }
+    update();
+  }
+  draw();
+}
 function world(data,tool,options={}){
   const {clock}=data.world,f=data.fog;
   const time=[clock.hour,clock.minute,clock.second].map(x=>String(x).padStart(2,"0")).join(":");
@@ -1442,6 +1492,7 @@ function world(data,tool,options={}){
   }
   const conflict=node(fog,"p","","caution");
   conflict.setAttribute("role","status");
+  ambientInteractions(body,data.ambientInteractions);
   node(body,"h3","Recorded region visits");
   node(body,"p","Visit edits change only the saved visit flags. Existing map visibility is preserved. Choose unvisited regions using the filter or change an individual checkbox.","muted");
   const controls=row(body);

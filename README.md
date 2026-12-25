@@ -4,7 +4,7 @@
 
 | Start here | What you can change |
 | --- | --- |
-| [World](GUIDE.md#tools-and-map) | Leave one region for a final trip or mark visits independently of map visibility. |
+| [World](GUIDE.md#tools-and-map) | Edit house tasks and property prompts. Leave one region for a final trip or mark visits independently of map visibility. |
 | [Stats](GUIDE.md#stats) and [Character](GUIDE.md#character) | Set flamingo and playlist progress independently. Review stacked checking before changing it. |
 | [Wardrobe](GUIDE.md#wardrobe) | Preview inventory space, grant reward sets, change garment states, switch hair styles and colours, edit tattoos and replace linked nail polish. |
 | [Garage](GUIDE.md#garage) and [shop unlocks](GUIDE.md#progression-review) | Compare stock ratings, choose a vehicle, unlock shop items and manage workshop tutorials. |

@@ -1,5 +1,13 @@
 # Map, discovery and fog
 
+## World interactions
+
+Section a59a2a6d stores separate lists for exhausted interactions (7019b244), unlocked interactions (e010903d) and discovered tasks (5e202b2a). Match each e30a73b2 ID within its own list. Jason’s house repairs 9b43ef95 occurs in both exhausted and unlocked on the reference. Never clear one to set the other.
+
+The Chapter 1 wall repair from C01-001 to C01-002 adds only paint_wall 3c7fa243 to discovered tasks in this section. The section stays identical through C01-014, including all three paint choices and later repairs. Discovery alone cannot reproduce a painted or repaired house. Garage purchase interactions are separate from parking access.
+
+Ten exhausted, four unlocked and six discovered entries have identified meanings. Preserve unnamed records, duplicates on rejected edits and the last member when an empty representation is unknown. To test prompt availability, change one discovery on an early copy and revisit the house before completing any repairs.
+
 ## Region visits and final trip
 
 The mapregions stats group lists 52 distinct members. Each internal name reproduces the saved qualifier and the set equals fog.REGION_ID. The story-owned discoveredmapregion flags are independent of the map list. In SARC0003, 19 named regions are revealed and two visited. Company Cars has all 889 entries revealed and only ten visits. Keep filtered visits separate from fog writes.

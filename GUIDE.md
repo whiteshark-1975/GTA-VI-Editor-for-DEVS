@@ -23,6 +23,8 @@ Check the filename and 12-character Source ID before editing. The ID comes from 
 
 ## Tools and map
 
+In **World**, search for a property or task. Adjust individual entries or use **Record matching missing** after filtering. Exhausted tracks used interactions, unlocked tracks availability and discovered tracks known tasks. Marking Paint wall as discovered leaves the paint colour unchanged. Garage purchase prompts leave parking access unchanged. The editor preserves unnamed entries.
+
 In **World**, pick a hidden, unvisited region to leave for a final trip. Check how much fog will remain before applying. Some surrounding cells can stay covered too. To change only the visit flags, filter the region list and stage the matching visits separately. Revealed regions cannot be hidden again by this tool.
 
 Open **Save health** to compare range access and awards, earned challenge rewards and found or sold cards. World pickups and pickup counts have separate results. Review a finding in its editor section before choosing changes.

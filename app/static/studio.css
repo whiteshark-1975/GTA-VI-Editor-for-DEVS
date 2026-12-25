@@ -3001,3 +3001,12 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .heist-control small{line-height:1.4;}
 
 .heist-control input[type="checkbox"]{width:18px;height:18px;min-width:18px;min-height:18px;padding:0;flex:0 0 18px;accent-color:#58dcca;}
+
+.ambient-interactions{margin:1rem 0;padding:12px;border:1px solid #274159;border-radius:8px;background:#111e2c;}
+.ambient-interactions>summary{font-weight:700;cursor:pointer;}
+.ambient-lists{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;}
+.ambient-list{padding:10px;background:#0b1521;border:1px solid #274159;border-radius:7px;}
+.ambient-list h4,.ambient-list p{margin:0 0 8px;}
+.ambient-row{display:grid;gap:4px;padding:8px 0;border-top:1px solid #23364a;}
+.ambient-row label{display:flex;align-items:center;justify-content:space-between;font-weight:600;gap:8px;font-size:13px;}
+.ambient-row input[type="checkbox"]{width:18px;height:18px;min-width:18px;min-height:18px;flex:0 0 18px;accent-color:#58dcca;}

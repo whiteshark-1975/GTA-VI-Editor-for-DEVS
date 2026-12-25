@@ -1051,6 +1051,10 @@ def _batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    import ambient_interactions
+    ambient_edits=[c for c in changes if c["mode"]==ambient_interactions.MODE]
+    if ambient_edits and any(c["mode"]!=ambient_interactions.MODE and str(c.get("section", "")).lower().removeprefix("0x")==ambient_interactions.SECTION for c in changes):
+        raise EditorError("bad_request","Apply the recorded interactions separately from raw interaction changes.")
     import heist_fields
     heist_edits=[c for c in changes if c["mode"]==heist_fields.MODE]
     if heist_edits and any(c["mode"]!=heist_fields.MODE and str(c.get("section", "")).lower().removeprefix("0x")==heist_fields.SECTION for c in changes):
@@ -1302,7 +1306,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1392,6 +1396,7 @@ def _batch(editor, body, verify, preview=False):
         category_views.stage_story_results(stage,story_bulk,EditorError)
         story_events.stage(stage,original,story_reoffers,EditorError)
         if heist_edits:effects.extend(heist_fields.apply(stage,original,heist_edits,EditorError))
+        if ambient_edits:effects.extend(ambient_interactions.apply(stage,original,ambient_edits,EditorError))
         if health_rewards:
             original_rewards=health_race_rewards(editor)
             current_rewards=health_race_rewards(stage)
@@ -2296,9 +2301,11 @@ def read(e,action,root):
         actions[action]=lambda:search_index(e,action[7:])
     if action=='world':
         import time_records
+        import ambient_interactions
         raw=e.working_path.read_bytes()
         actions[action]=lambda:dict(world=world.read(raw),fog=fog.read(raw),clockReport=time_records.clock_report(raw),
-                                    regionVisits=region_visits.fields(featurelib.Save(raw),e._stat_value_path))
+                                    regionVisits=region_visits.fields(featurelib.Save(raw),e._stat_value_path),
+                                    ambientInteractions=ambient_interactions.snapshot(featurelib.Save(raw)))
     if action not in actions:
         raise EditorError('bad_request')
     revision=digest(e.working_path.read_bytes())
