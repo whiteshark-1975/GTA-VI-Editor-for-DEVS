@@ -220,6 +220,8 @@ Open **Gun setup** to see each character’s fitted kit. Selecting a different k
 
 ## Gun setup
 
+Choose a character and a specific copy of the Morgan, Duke 1922, K17 or Girardi ES9. Review the reward configurations for its standard kit. Each preview separates fitted parts, owned parts you can fit, additions and unmatched slots. Check the unmatched count before applying a partial setup. Parts outside the configuration stay in place. Switching to a variant or awarding a gun is a separate action.
+
 Choose a common finish for compatible parts, then adjust the frame or attachments individually. [See the controls](docs/tour.md#match-a-finish-across-a-weapon).
 
 1. In **Weapons → Guns**, expand **Gun setup** on a supported row. Match the owner and copy number. An unowned slot can contain retained data.

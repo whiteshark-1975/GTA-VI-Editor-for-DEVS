@@ -7,6 +7,8 @@ import compendium
 import featurelib as fl
 import gungear as gg
 from gun_setup_catalog import OBSERVED
+import gun_reward_fits
+PART_CHOICES=OBSERVED|gun_reward_fits.SUPPRESSORS
 import variant_fields
 import k17_appearance
 from gun_labels import NAMES
@@ -111,13 +113,13 @@ def slot_name(rows):
 def shop_pool():
     """Intersect observed standard-kit slots with engine compatibility."""
     pool=defaultdict(list)
-    for sig in sorted(OBSERVED):
+    for sig in sorted(PART_CHOICES):
         weapon,kit,slot,item=sig.split("/")
         if slot=="kit":
             continue
         w,s,x=(int(k,16) for k in (weapon,slot,item))
         meta=gg.items.ITEMS.get(x,{})
-        if (meta.get("k")=="attachment" and "game" in meta.get("tg",())
+        if (meta.get("k")=="attachment" and ("game" in meta.get("tg",()) or sig in gun_reward_fits.SUPPRESSORS)
                 and weapon in meta.get("g",()) and (meta.get("gs") or {}).get(weapon,meta.get("s"))==slot
                 and gg.items.GUNS.get(w,{}).get("kit")==kit and display_name(x)
                 and NAMES.get(s,"").startswith("slotid_weaponmod_")):
@@ -151,7 +153,7 @@ def verified_attachment_choices(gun,owner,slot,choices,parts,quantities):
         meta=gg.items.ITEMS.get(item,{})
         if (part["list"]!=1 or quantities[part["pos"]]!=1 or part["guid"] in gun.st.view["parents"]
                 or type(gun.st.eq.get(part["guid"])) is not bool or not display_name(item)
-                or f"{weapon}/{kit}/{slot_id}/{fl.hexid(item)}" not in OBSERVED
+                or f"{weapon}/{kit}/{slot_id}/{fl.hexid(item)}" not in PART_CHOICES
                 or meta.get("k")!="attachment" or owner[0].upper() not in meta.get("c","")
                 or weapon not in meta.get("g",()) or (meta.get("gs") or {}).get(weapon,meta.get("s"))!=slot_id):
             return False
@@ -274,7 +276,7 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                     for key in ids:
                         signature=(f"{gun_id}/{key}/kit/{key}" if kit is None else
                                    f"{gun_id}/{fl.hexid(kit['item'])}/{fl.hexid(choices[0]['slot'])}/{key}")
-                        if signature in OBSERVED:
+                        if signature in PART_CHOICES:
                             allowed[key]=opts[key]
                     if valid and decoration and not selected and allowed:
                         current="unchanged"
@@ -381,6 +383,7 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                                              fixed=kit is not gun.std,standard=kit is gun.std,partCount=sum(map(len,slots.values())),
                                              partLimit=gg.items.GAME_MAX_PARTS,
                                              parts=sorted(parts,key=part_order)))
+                card["rewardFits"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot)
     return cards,targets
 
 

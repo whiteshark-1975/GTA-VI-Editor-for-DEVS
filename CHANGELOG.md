@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Preview seven reward configurations across four guns. Fit compatible parts to the selected standard kit and see exactly which slots still need attention.
+
 - Choose Blue or Green Berserker Rush liveries for the Sanchez. Completing 130 stunt jumps offers both missing colours for review.
 
 - Unlock saved weapon, base kit and ammunition offers for three weapons and the two bat bases. The preview skips absent records and preserves weapon inventory.

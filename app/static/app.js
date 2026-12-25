@@ -7037,6 +7037,7 @@ function gunSetup(row,caption,record,width,index){
           anchor.scrollIntoView({block:"center",inline:"nearest"});
         };
       };
+      const fitBindings=new Map();let refreshRewardFits;
       function field(parent,v,kit){
         const name=[record.label,setup.owner,kit,v.label].filter(Boolean).join(" · ");
         const wrap=add(parent,"div","gun-fitting");
@@ -7062,6 +7063,7 @@ function gunSetup(row,caption,record,width,index){
         input.setAttribute("aria-label",name);
         wrap.append(input);
         bindPendingInput(input,item);
+        if(v.slotKey&&input.tagName==="SELECT")fitBindings.set(v.path,{select:input});
         return input;
       }
       const active=field(owner,setup.active);
@@ -7215,6 +7217,7 @@ function gunSetup(row,caption,record,width,index){
           if(native)o.nativePart=part;
           const option=new Option(o.v.label.slice(o.v.slotName.length+3)+" · Buy and fit","buy-"+options.size);
           options.set(option.value,{o,option,label:option.text});
+          fitBindings.set(o.item.path,{select,value:option.value});
           select.add(option);
         }
         function buying(o){return o.input.checked&&(o.item.buyFit||o.v.firstFit&&!o.item.ownOnly);}
@@ -7240,6 +7243,7 @@ function gunSetup(row,caption,record,width,index){
             if(native)state.pending.delete(pendingKey(part));
             stage(chosen,true);
             refreshShop();
+            refreshRewardFits?.();
             refresh();
           }
         },true);
@@ -7385,6 +7389,55 @@ function gunSetup(row,caption,record,width,index){
             parts.addEventListener("change",filter);
           }
         }
+      }
+      if(setup.rewardFits?.length){
+        const box=add(owner,"details","gun-kit gun-reward-fits");
+        add(box,"summary","","Reward configurations · "+setup.rewardFits.length);
+        jump("Reward configurations",box);
+        add(box,"p","muted","Match the specified parts on this standard kit. Existing optional components and the active kit stay as saved. Unmatched parts are skipped; no weapon or award history is granted.");
+        const choice=add(box,"select");choice.setAttribute("aria-label",setup.owner+" · Reward configuration");
+        setup.rewardFits.forEach((r,i)=>choice.add(new Option(r.label,String(i))));
+        const status=add(box,"p","muted");status.setAttribute("aria-live","polite");
+        const grid=add(box,"div","reward-fit-parts");
+        const stage=add(box,"button","secondary","Stage matching parts");stage.type="button";
+        let planned=[];
+        const fields=setupFields(setup),slotFields=slot=>fields.filter(v=>v.slotKey===slot&&v.path);
+        const pendingFor=slot=>slotFields(slot).map(item=>state.pending.get(pendingKey(item))).filter(Boolean);
+        const same=(edit,row)=>edit.item.path===row.path&&(row.state==="Add"?edit.value===true&&(edit.item.buyFit||edit.item.firstFit&&!edit.item.ownOnly):edit.value===row.value);
+        function draw(){
+          const recipe=setup.rewardFits[Number(choice.value)||0];grid.replaceChildren();planned=[];
+          let matched=0,unmatched=0,pending=0;
+          const shopOrders=(setup.shop||[]).filter(v=>!v.value&&state.pending.has(pendingKey(v))).length;
+          const freed=(setup.shop||[]).filter(v=>v.removable&&state.pending.get(pendingKey(v))?.value===false).length;
+          let room=Math.max(0,(setup.shop?.[0]?.kitSpace||0)+freed-shopOrders);
+          for(const row of recipe.parts){
+            const edits=pendingFor(row.slot);const binding=fitBindings.get(row.path);
+            let description=row.reason,good=false;
+            if(edits.length){
+              if(edits.length===1&&same(edits[0],row)){description="Matching change pending";pending++;good=true;}
+              else{description="Other pending edit in this slot";unmatched++;}
+            }else if(row.state==="Matched"){matched++;good=true;}
+            else if(row.state==="Unmatched"){unmatched++;}
+            else{
+              const option=binding&&[...binding.select.options].find(o=>o.value===(binding.value??row.value));
+              if(!option||binding.select.disabled||option.disabled){description="No available verified fitting";unmatched++;}
+              else if(row.state==="Add"&&room<=0){description="Standard kit has no free space";unmatched++;}
+              else{if(row.state==="Add")room--;planned.push({row,binding});}
+            }
+            const line=add(grid,"div","reward-fit-line");add(line,"span","",row.label+" · "+row.name);add(line,"small",good?"good":"muted",description);
+          }
+          status.textContent=matched+" already fitted · "+pending+" pending · "+planned.length+" to change · "+unmatched+" unmatched";
+          stage.disabled=!planned.length;stage.textContent=planned.length?"Stage "+planned.length+" matching parts":"No matching changes to stage";
+        }
+        stage.onclick=()=>{
+          draw();const selected=[...planned];
+          for(const {row,binding} of selected){
+            binding.select.value=binding.value??row.value;
+            binding.select.dispatchEvent(new Event("change",{bubbles:true}));
+          }
+          draw();refresh();
+        };
+        choice.onchange=draw;owner.addEventListener("change",draw);refreshRewardFits=draw;draw();
       }
       function mark(expand){
         for(const {kit,box,status} of panels){

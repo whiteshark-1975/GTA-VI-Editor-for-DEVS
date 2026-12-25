@@ -1,5 +1,20 @@
 # Weapons, variants and ammo
 
+## Fitted reward configurations
+
+The award contents table contains 101 nested weapon parts in 15 installations. Group by standard kit and the complete, ordered-by-slot list of slot and item pairs. Seven configurations remain. No installation repeats a slot. Use the award section /94f14fc3/awards explicitly because identifiers can recur in other sections.
+
+| Weapon | Standard kit | Parts per configuration | Occurrences |
+| --- | --- | --- | --- |
+| Morgan | 0c7ed785 | 5, 6 | 2, 2 |
+| Duke 1922 | 3ca840bd | 8 | 3 |
+| K17 | 8926a49b | 6 | 4 |
+| Girardi ES9 | c4eef685 | 7, 8, 8 | 1, 1, 2 |
+
+Compare equipped children of the selected standard kit by slot and item. Inventory presence alone overcounts spare parts. Preserve any slots outside the recipe. Resolve the owner, weapon instance and kit separately. The reference save gives Lucia two Duke copies with different matches (2/8 and 5/8). The early Jason ES9 already matches all eight parts in one configuration. A match does not establish how the player acquired a gun.
+
+Two suppressor pairs have direct award evidence beyond the observed parts list. Duke 1922 uses f7503ae7 → 91f589df and ES9 uses 386173cc → 42b2465f. Keep these scoped to the listed kit. For an in-game check, equip the standard version of each, inspect the muzzle at a workbench and reload after saving. Check that the selected muzzle persists and other copies retain their previous setup.
+
 ## Weapon shop availability
 
 | Award | Weapon | Base kit | Ammo |
