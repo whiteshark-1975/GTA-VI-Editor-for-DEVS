@@ -3110,3 +3110,8 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 @media(max-width:550px){.reward-fit-line{grid-template-columns:1fr}}
 .gun-owner .gun-shop-builds>select{width:100%;max-width:100%;min-width:0;margin:6px 0}
 .gun-shop-builds .reward-fit-parts{max-height:430px;overflow:auto;padding-right:6px}
+
+.wd-pack-list {max-height:30dvh;overflow:auto;display:grid;gap:6px;min-width:0}
+.wd-pack-row {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px;padding:8px;border:1px solid #283b4e;border-radius:6px;overflow-wrap:anywhere}
+.wd-pack-row summary {cursor:pointer;font-size:12px;line-height:1.45}
+.wd-pack-row ul {margin:8px 0;padding-left:1.25rem;font-size:12px}

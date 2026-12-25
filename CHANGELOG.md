@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Choose 103 additional wardrobe combinations, including 101 complete looks and two clothing-only motocross sets. Stage missing garments once, or load a compatible owned look into a free outfit slot for review.
+
 - Compare 62 shop builds across 41 guns. Stage compatible attachments and finishes on a specific copy. The preview identifies unsupported slots and preserves unrelated parts.
 
 - Stage four reward settings together or individually. Kenton charter access has its own choice and checks for conflicting edits to Treasure hunting Help.

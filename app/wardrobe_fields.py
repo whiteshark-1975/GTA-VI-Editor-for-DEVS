@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 from collections import Counter
+from functools import lru_cache
 
 import equip
 import charlooks
@@ -87,7 +88,7 @@ def _catalogue_state(ident,state):
         return None
     name,ordinal,observed=row
     fallback=name.replace("_"," ").capitalize() if name else f"Catalogue state {ordinal+1}"
-    provenance="Game catalogue · outfit observed" if observed else "Exact game catalogue"
+    provenance="Game catalogue Â· outfit observed" if observed else "Exact game catalogue"
     return dict(value=state,label=_state_name(state,fallback),source=provenance)
 
 
@@ -186,8 +187,8 @@ def snapshot(data, who):
         for look in saved["outfits"]:
             label = look.get("title") or look["name"] or "Custom outfit"
             if look["variant"]:
-                label += " · " + look["variant"].replace("_", " ")
-            label += f" · #{look['number']}"
+                label += " Â· " + look["variant"].replace("_", " ")
+            label += f" Â· #{look['number']}"
             reason = ("Saved" if look["state"] == "has" else "Requires missing gear" if look["leftOut"]
                       else "Acquire special items first" if any(g["owned"] is not True and
                       set(CATALOG.get(g["id"], {}).get("tg", [])) & {"story","watch"} for g in look["garments"]) else "")
@@ -196,7 +197,7 @@ def snapshot(data, who):
             result["presets"].append(dict(id=look["id"], name=label, category=category, reason=reason,
                 pieces=[garmentnames.label(g["id"]) or "Unidentified piece" for g in look["garments"]]))
             if not reason:
-                result["looks"][look["id"]] = category + " · " + label
+                result["looks"][look["id"]] = category + " Â· " + label
         costume = {}
         for look in saved["outfits"]:
             for g in look["garments"]:
@@ -204,7 +205,7 @@ def snapshot(data, who):
                     costume.setdefault((g["id"],g["state"]), look.get("title") or look["name"] or "Custom")
         for k, info in items.TRY_ON.items():
             if info["who"] == who:
-                costume.setdefault((k, f"{equip.BASE:08x}"), "NPC · "+info["cat"])
+                costume.setdefault((k, f"{equip.BASE:08x}"), "NPC Â· "+info["cat"])
         for (k, st), source in costume.items():
             blocked = k in outfit["noShow"]
             model_context = wardrobe_npc_references.get(who, k, st) if not blocked else {}
@@ -265,6 +266,19 @@ def snapshot(data, who):
         if display and (label==display["label"] or label.startswith(display["label"]+", ")):
             result["clothes"][-1].update(displayName=display["label"],styleFamily=display["family"])
     result["clothes"].sort(key=lambda row: row["name"].casefold())
+    result["costumePacks"] = costume_packs(who)
+    empty = next((slot for slot in result["slots"] if slot["empty"] and not slot["protected"]), None)
+    if empty and result.get("free") and "warning" not in result:
+        clothes = {row["id"]: row for row in result["clothes"]}
+        for pack in result["costumePacks"]:
+            if pack["armorExcluded"] or not all(clothes[k]["owned"] and clothes[k]["kitState"] for k in pack["items"]):
+                continue
+            draft = [[k, clothes[k]["kitState"]] for k in pack["items"]]
+            try:
+                if not outfiteditor.check(data, {who: {"slots": {empty["id"]: {"kits": draft, "label": f"{outfiteditor.GENERIC:08x}", "flag": 0}}}})[who][empty["id"]]:
+                    pack["draft"] = draft
+            except (featurelib.FeatureError, featurelib.money.SaveError):
+                pass
     result["layers"] = sorted(layers.values(), key=lambda x:x["name"])
     result["values"] = [dict(label="Owned", value=len(have.intersection(ids)), readOnly=True),
                         dict(label="Catalogue", value=len(ids), readOnly=True)]
@@ -282,6 +296,35 @@ def reward_sets():
     menu_ids = {key for who in PEOPLE for part in clothing_menu_ids(who) for key in part}
     return [reward for reward in progression_catalog.catalog().get("garmentAwardSets", [])
             if set(reward["items"]) <= menu_ids]
+
+
+@lru_cache(maxsize=1)
+def _costume_packs():
+    rows = json.loads(Path(__file__).with_name("costume-packs.json").read_bytes())
+    menus = {who: set().union(*clothing_menu_ids(who)) for who in PEOPLE}
+    awards = {frozenset(row["items"]) for row in reward_sets()}
+    seen = set()
+    result = []
+    for row in rows:
+        keys = frozenset(row["items"])
+        if featurelib.h(row["lookup"]) != int(row["id"], 16) or keys in awards:
+            continue
+        armor = {key for key in keys if int(key, 16) in items.VEST_GARMENTS}
+        eligible = keys - armor
+        owners = [who for who, menu in menus.items() if eligible and eligible <= menu]
+        if len(owners) != 1 or row["wearer"] not in (None, owners[0]):
+            continue
+        who = owners[0]
+        identity = who, eligible
+        if identity in seen:
+            continue
+        seen.add(identity)
+        result.append(dict(key=row["id"], who=who, items=sorted(eligible), armorExcluded=bool(armor)))
+    return result
+
+
+def costume_packs(who):
+    return [dict(row) for row in _costume_packs() if row["who"] == who]
 
 
 def _reorder_saved_kits(data, plan, error):

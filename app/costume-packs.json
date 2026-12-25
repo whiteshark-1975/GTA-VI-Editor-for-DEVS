@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "03437197",
+    "lookup": "costume_mannequin_sg962_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "d209675c",
+      "d6382577",
+      "ecae0cb1"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "042099d8",
+    "lookup": "costume_s01_air_train_f_001",
+    "wearer": "lucia",
+    "items": [
+      "1e38a1be",
+      "549ab604",
+      "c83cacb1"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "0583ec38",
+    "lookup": "costume_mannequin_sg959_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "5555e524",
+      "96f7f21d",
+      "9bbd5171",
+      "9c7afc34"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "06b90f13",
+    "lookup": "costume_sh_ch4_wardrobe_mr1_004",
+    "wearer": "jason",
+    "items": [
+      "02c11ce8",
+      "6a4fcd11",
+      "bb5ae258"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "0a022653",
+    "lookup": "costume_mannequin_sg1646_launch_f_00",
+    "wearer": null,
+    "items": [
+      "3c0b95d5",
+      "6ef3077f",
+      "b777ac7c",
+      "f951bdd0"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "0a8e7649",
+    "lookup": "costume_s01_air_tail_f_001",
+    "wearer": "lucia",
+    "items": [
+      "12510f45",
+      "2ba464b3",
+      "549ab604",
+      "6d55c601",
+      "b84e6d13"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "0ac2b503",
+    "lookup": "costume_s01_bonus_se_wardrobe_fr1_000",
+    "wearer": "lucia",
+    "items": [
+      "2b2a5e7a",
+      "4fd5cabd",
+      "54763c5c",
+      "715f6fd5"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "130c8660",
+    "lookup": "costume_mannequin_sg902_launch_f_05",
+    "wearer": "lucia",
+    "items": [
+      "d17e3a94",
+      "d1f29af7",
+      "e92be115"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "16b10765",
+    "lookup": "costume_mannequin_sg973_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "6df76a12",
+      "92d3d2bd"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "1a7207f8",
+    "lookup": "costume_mannequin_sg988_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "0119a2f3",
+      "1bee720d",
+      "3ed7ec28",
+      "a363d2c6"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "1acf881b",
+    "lookup": "costume_s01_huntingoutfit_f_01",
+    "wearer": "lucia",
+    "items": [
+      "07ade72b",
+      "23509bd2",
+      "35072046",
+      "614ead3c",
+      "9d37f3ef"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "1cc92ffb",
+    "lookup": "costume_mannequin_sg954_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "1bf9d808",
+      "3e552e34"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "1d057a54",
+    "lookup": "garmentset_sh_ch3_wardrobe_fr1_001",
+    "wearer": "lucia",
+    "items": [
+      "28d00594",
+      "6acd0b77"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "1d213be7",
+    "lookup": "costume_sh_ch4_wardrobe_mr1_002",
+    "wearer": "jason",
+    "items": [
+      "7260c7bb",
+      "d39bb5c1",
+      "ecdc9233"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "1f1c00e3",
+    "lookup": "costume_mannequin_sg1199_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "28cd25e2",
+      "c7008a77",
+      "d6c83341"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "228a1d97",
+    "lookup": "costume_sh_ch4_wardrobe_fr1_006",
+    "wearer": "lucia",
+    "items": [
+      "1e015dba",
+      "2beab321",
+      "45e381a0"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "243b7347",
+    "lookup": "costume_s01_sh_wardrobe_ch5_m_000",
+    "wearer": "jason",
+    "items": [
+      "239be3cc",
+      "5b9b6240",
+      "78e5ea26"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "26ea9ce9",
+    "lookup": "costume_mannequin_sg959_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "16f9c03a",
+      "1cd3f55f",
+      "35e0e108",
+      "a9efb61a"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "286220a9",
+    "lookup": "costume_m_ch4_moneyescort_mr1_001",
+    "wearer": "jason",
+    "items": [
+      "1da98913",
+      "2ff8fff7",
+      "62d46413",
+      "9e43009e"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": true
+  },
+  {
+    "id": "2bcc301b",
+    "lookup": "costume_sh_ch4_wardrobe_fr1_005",
+    "wearer": "lucia",
+    "items": [
+      "4244b86a",
+      "5845b63a",
+      "84807af7"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "2d5ad13e",
+    "lookup": "costume_mannequin_sg93_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "024fa33c",
+      "0d7bed20",
+      "b27298ff"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "2da691bf",
+    "lookup": "costume_mannequin_sg955_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "1f413023",
+      "4a32f6d0",
+      "876c20c0"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "2e3a2742",
+    "lookup": "costume_m_ch2_mtlwake_fr1_001",
+    "wearer": "lucia",
+    "items": [
+      "315c9c28",
+      "5d8591e7",
+      "dc09f658"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "2f6a64b6",
+    "lookup": "costume_sh_ch3_wardrobe_mr1_004",
+    "wearer": "jason",
+    "items": [
+      "0a233319",
+      "b5eedcd7",
+      "beec3933"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "2fc04291",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_023",
+    "wearer": "jason",
+    "items": [
+      "1cd3f55f",
+      "3b52bc2e",
+      "88f03659",
+      "99d82b84"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "3252dfc2",
+    "lookup": "costume_mannequin_sg109_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "12510f45",
+      "4816a7bf",
+      "5f75d918",
+      "f8e57c47"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "36b96ae6",
+    "lookup": "costume_mannequin_sg93_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "4451ffb4",
+      "54c57c17",
+      "722872d6"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "3b247520",
+    "lookup": "costume_s01_bonus_day1_wardrobe_fr1_000",
+    "wearer": "lucia",
+    "items": [
+      "57091078",
+      "6970846a"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "3e7d2a8f",
+    "lookup": "costume_mannequin_sg978_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "5d6a4f8c",
+      "644087ce"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "42f98dd9",
+    "lookup": "costume_mannequin_sg737_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "64f1c9cd",
+      "72f93049",
+      "8cde9f61",
+      "cad9c458"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "49646b4b",
+    "lookup": "costume_sh_ch4_wardrobe_fr1_004",
+    "wearer": "lucia",
+    "items": [
+      "2beab321",
+      "3421f55b",
+      "8e967c99"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "4e3d85b1",
+    "lookup": "costume_sh_ch2_wardrobe_fr1_001",
+    "wearer": "lucia",
+    "items": [
+      "18cd978d",
+      "19d7304d",
+      "61b23f6e",
+      "daf6ac13"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "5081184e",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_007",
+    "wearer": "jason",
+    "items": [
+      "0211d64c",
+      "6a658c14",
+      "c8c19db6",
+      "d673ee71"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "525c5035",
+    "lookup": "costume_mannequin_sg95_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "18cd978d",
+      "19d7304d",
+      "61b23f6e",
+      "aa4393dc",
+      "daf6ac13"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "5af8c2d6",
+    "lookup": "costume_mannequin_sg95_launch_m_01",
+    "wearer": "jason",
+    "items": [
+      "310a1c54",
+      "73aa7ba5",
+      "a3ef04e0"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "5efe8de5",
+    "lookup": "costume_m_ch4_moneyescort_mr1_002",
+    "wearer": "jason",
+    "items": [
+      "1da98913",
+      "2ff8fff7",
+      "522b554f",
+      "8e52bb0f"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": true
+  },
+  {
+    "id": "61ac9476",
+    "lookup": "costume_mannequin_sg494_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "2561d313",
+      "617ad17b",
+      "f53b2587"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "628ba08c",
+    "lookup": "costume_mannequin_sg988_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "b22b5d81",
+      "df8dae75",
+      "e07ed10b",
+      "fbc14c6e"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "6452bff1",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_008",
+    "wearer": "jason",
+    "items": [
+      "6170b670",
+      "88f2a244",
+      "8c73a9e8"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "64551584",
+    "lookup": "garmentset_s01_suburban_basetopstights_000_003",
+    "wearer": "lucia",
+    "items": [
+      "0c774cdf",
+      "821f49e1"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "6585276a",
+    "lookup": "costume_mannequin_sg902_launch_m_05",
+    "wearer": "jason",
+    "items": [
+      "1cd3f55f",
+      "4ce70e1d",
+      "a90cdd65",
+      "c28b7e26"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "660fd204",
+    "lookup": "costume_sh_ch3_wardrobe_mr1_008",
+    "wearer": "jason",
+    "items": [
+      "0e041161",
+      "1cd3f55f",
+      "2c4957b3",
+      "3616c698"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "67192814",
+    "lookup": "costume_sh_ch4_wardrobe_fr1_011",
+    "wearer": "lucia",
+    "items": [
+      "0e758813",
+      "5845b63a"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "6e04d355",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_009",
+    "wearer": "jason",
+    "items": [
+      "6a658c14",
+      "6e7f7bae",
+      "c04b24aa",
+      "de754447"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "724898f8",
+    "lookup": "costume_s01_ban_final_m_001",
+    "wearer": "jason",
+    "items": [
+      "2be6afc3",
+      "9e2f7319",
+      "e801bee6",
+      "f661a732",
+      "fbb41b17"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": true
+  },
+  {
+    "id": "73177136",
+    "lookup": "costume_mannequin_sg109_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "1cd3f55f",
+      "2bce640e",
+      "cb5314ac"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "7409edf8",
+    "lookup": "costume_sh_ch3_wardrobe_mr1_009",
+    "wearer": "jason",
+    "items": [
+      "446da60c",
+      "6a97658e",
+      "a3201269"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "7b9080c1",
+    "lookup": "costume_mannequin_sg962_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "12510f45",
+      "2cbdc5d9",
+      "4e90bcbf",
+      "7c21d194",
+      "ab51fb35"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "7db5a7b5",
+    "lookup": "costume_s01_rob_veh_f_001a",
+    "wearer": "lucia",
+    "items": [
+      "0a01f673",
+      "e9fc5726"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "7dfbd857",
+    "lookup": "costume_mannequin_sg902_launch_m_03",
+    "wearer": "jason",
+    "items": [
+      "2a8b7f69",
+      "4e23e0cb",
+      "5fe979fd",
+      "afa93e24"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "82c81a24",
+    "lookup": "costume_sh_ch3_wardrobe_fr1_001",
+    "wearer": "lucia",
+    "items": [
+      "28d00594",
+      "3009898d",
+      "7bfeb245",
+      "e75209b5"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "83cfb03c",
+    "lookup": "costume_mannequin_sg1736_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "2c620efa",
+      "994568c1",
+      "e1cd9fb3",
+      "f4f941c2"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "87f2dcbf",
+    "lookup": "garmentset_s01_suburban_basetopstights_000_001",
+    "wearer": "lucia",
+    "items": [
+      "0fc8e536",
+      "28d00594"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "8b968e78",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_003",
+    "wearer": "jason",
+    "items": [
+      "5f119040",
+      "7641dbfb",
+      "c8c19db6",
+      "d71652ac"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "8d2da743",
+    "lookup": "costume_mannequin_sg95_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "321aa4ad",
+      "538d39bd",
+      "55202a2a",
+      "abfccb87"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "8d855306",
+    "lookup": "costume_m_ch4_clubpromoter_mr1_001",
+    "wearer": "jason",
+    "items": [
+      "08fe0fb2",
+      "48fc8111",
+      "7e50cbdd"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": true
+  },
+  {
+    "id": "91314308",
+    "lookup": "costume_mannequin_sg955_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "b0c39bab",
+      "f4aff404",
+      "fab4ec5a"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "913b46db",
+    "lookup": "costume_mannequin_sg900_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "2d74ab41",
+      "52c41b2b",
+      "6dda00e0",
+      "f77ee14a"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "94307e34",
+    "lookup": "costume_mannequin_sg494_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "1ea20d9c",
+      "a482045f",
+      "c0883152",
+      "f58dd995"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "950abea9",
+    "lookup": "costume_sh_ch3_wardrobe_fr1_002",
+    "wearer": "lucia",
+    "items": [
+      "28d00594",
+      "31b30392",
+      "6acd0b77",
+      "840f48ac"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "95b67846",
+    "lookup": "garmentset_s01_suburban_basetopstights_000_004",
+    "wearer": "lucia",
+    "items": [
+      "244dfc90",
+      "32682a74"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "97b01ecf",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_010",
+    "wearer": "jason",
+    "items": [
+      "0b1bce4d",
+      "6170b670",
+      "d8f19181"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "9b1e2d87",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_004",
+    "wearer": "jason",
+    "items": [
+      "0211d64c",
+      "6a658c14",
+      "a8cd0d66",
+      "c8c19db6"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "9c909580",
+    "lookup": "costume_mannequin_sg902_launch_m_01",
+    "wearer": "jason",
+    "items": [
+      "1cd3f55f",
+      "2546d5d7",
+      "7dfeecf4",
+      "a1778775"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "9fb48508",
+    "lookup": "costume_s01_ban_final_f_001",
+    "wearer": "lucia",
+    "items": [
+      "6ab504ea",
+      "967d4685",
+      "bed2fd9f",
+      "f41cffd6"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": true
+  },
+  {
+    "id": "9fc7f78b",
+    "lookup": "costume_m_ch4_clubpromoter_mr1_002",
+    "wearer": "jason",
+    "items": [
+      "6be78b02",
+      "a4dd177d",
+      "be52f479",
+      "e3908e4b"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": true
+  },
+  {
+    "id": "a20f338d",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_011",
+    "wearer": "jason",
+    "items": [
+      "53d7380e",
+      "854a5ac4",
+      "88f03659",
+      "99d82b84"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "a50c4163",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_005",
+    "wearer": "jason",
+    "items": [
+      "0b1bce4d",
+      "6a658c14",
+      "854a5ac4"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "a86bf822",
+    "lookup": "costume_mannequin_sg11410_com_kbos_colat_m_01",
+    "wearer": "jason",
+    "items": [
+      "8bce12e0",
+      "d4d246b1",
+      "d7c83d79"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "ab1660d0",
+    "lookup": "costume_mannequin_sg1736_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "0284d4c7",
+      "1915b216",
+      "1a65c1c9",
+      "af37ac21"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "ab29232b",
+    "lookup": "garmentset_s01_suburban_basetopstights_000_002",
+    "wearer": "lucia",
+    "items": [
+      "1e997123",
+      "93dded5e"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "ab389382",
+    "lookup": "costume_s01_clb_video_f_001",
+    "wearer": "lucia",
+    "items": [
+      "3c1b1f99",
+      "49a932ec",
+      "5d61ba5b"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "acbf5c35",
+    "lookup": "costume_sh_ch4_wardrobe_mr1_012",
+    "wearer": "jason",
+    "items": [
+      "588726dd",
+      "6a4fcd11",
+      "98f34eb2"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "acec60ef",
+    "lookup": "costume_sh_ch2_wardrobe_mr1_001",
+    "wearer": "jason",
+    "items": [
+      "6042df35",
+      "683e9b0a",
+      "fd3a4de7"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": true
+  },
+  {
+    "id": "aff71fa3",
+    "lookup": "costume_s01_ban_carte_f_001",
+    "wearer": "lucia",
+    "items": [
+      "31b30392",
+      "91e61f50",
+      "a757c504"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "b086d0a4",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_015",
+    "wearer": "jason",
+    "items": [
+      "6170b670",
+      "88f03659",
+      "c06d0400",
+      "c8c19db6"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "b513efb0",
+    "lookup": "costume_mannequin_sg954_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "33b8ad09",
+      "48f189d4",
+      "7beb37b4",
+      "da233d76"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "ba2f08f1",
+    "lookup": "costume_sh_ch3_wardrobe_fr1_004",
+    "wearer": "lucia",
+    "items": [
+      "19c0bda9",
+      "3009898d",
+      "a0eac6b2"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "bb95f5cb",
+    "lookup": "costume_mannequin_sg967_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "2861bc0e",
+      "7b81bd21",
+      "9ba3b5b5"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "be93ffde",
+    "lookup": "costume_sh_ch4_wardrobe_mr1_013",
+    "wearer": "jason",
+    "items": [
+      "692a9f4d",
+      "6a4fcd11",
+      "84cde3a0"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "c43151db",
+    "lookup": "costume_s01_huntingoutfit_m_01",
+    "wearer": "jason",
+    "items": [
+      "278b48a0",
+      "28179fec",
+      "77e9ffd6",
+      "ae080664",
+      "ee4f4831"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "c45c17cd",
+    "lookup": "costume_mannequin_sg1199_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "3637fdd4",
+      "78c86a02",
+      "84ee7e8b"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "c4b3035e",
+    "lookup": "costume_mannequin_sg900_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "045cc76a",
+      "063cb46b",
+      "54f84586"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "c5d3e806",
+    "lookup": "costume_mannequin_sg902_launch_m_02",
+    "wearer": "jason",
+    "items": [
+      "0691474e",
+      "1cd3f55f",
+      "8aef46d1",
+      "d2ba9108",
+      "e3520c51"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "c60cf6ac",
+    "lookup": "costume_mannequin_sg737_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "01338471",
+      "078fd908",
+      "71b642c8"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "cbbd77bb",
+    "lookup": "costume_mannequin_sg902_launch_f_01",
+    "wearer": "lucia",
+    "items": [
+      "12510f45",
+      "6deb7b70",
+      "733d559a",
+      "de507221"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "cbe5ac5e",
+    "lookup": "costume_sh_ch3_wardrobe_fr1_005",
+    "wearer": "lucia",
+    "items": [
+      "12510f45",
+      "7ed8f429",
+      "af27cfab",
+      "dc09f658"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "cdb00a12",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_002",
+    "wearer": "jason",
+    "items": [
+      "1cd3f55f",
+      "620c3dec",
+      "99d82b84",
+      "b244e386"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "d074b8f6",
+    "lookup": "costume_s01_sh_wardrobe_ch5_f_000",
+    "wearer": "lucia",
+    "items": [
+      "00eb36e5",
+      "94d10f9b",
+      "dae69af9"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "d0a3e2e9",
+    "lookup": "costume_s01_bonus_day1_wardrobe_mr1_000",
+    "wearer": "jason",
+    "items": [
+      "3a8aaeef",
+      "9c4880c9",
+      "ac0c448a",
+      "f927f34a"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "d24ffd45",
+    "lookup": "costume_mannequin_sg973_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "2a37402b",
+      "386c5e27",
+      "51a9c1be",
+      "9519b992"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "d32969dc",
+    "lookup": "costume_mannequin_sg978_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "20393279",
+      "c6d127e8",
+      "d3b2c802",
+      "dea658c2"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "d3c72d71",
+    "lookup": "costume_sh_ch3_wardrobe_mr1_002",
+    "wearer": "jason",
+    "items": [
+      "c2087f54",
+      "fd3a4de7"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "d6fdb0b1",
+    "lookup": "costume_sh_ch4_wardrobe_mr1_011",
+    "wearer": "jason",
+    "items": [
+      "7260c7bb",
+      "735ad275",
+      "f1c72ab8"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "da3a14bc",
+    "lookup": "costume_mannequin_sg902_launch_f_00",
+    "wearer": "lucia",
+    "items": [
+      "6ab9230d",
+      "e003a771"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "dd5e94a1",
+    "lookup": "costume_sh_ch4_wardrobe_fr1_013",
+    "wearer": "lucia",
+    "items": [
+      "49a932ec",
+      "78331986",
+      "a5ac3cfb"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "df785383",
+    "lookup": "costume_sh_ch3_wardrobe_fr1_003",
+    "wearer": "lucia",
+    "items": [
+      "5845b63a",
+      "a1e59519"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "e23c5c85",
+    "lookup": "costume_s01_sh_wardrobe_ch5_f_001",
+    "wearer": "lucia",
+    "items": [
+      "1b95f267",
+      "5df2cdca",
+      "d4526d76"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "e267a12d",
+    "lookup": "costume_mannequin_sg902_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "18342160",
+      "fb01506e",
+      "fe95e8c4"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "e76f1853",
+    "lookup": "costume_s01_mny_party_f_001",
+    "wearer": "lucia",
+    "items": [
+      "06ac526e",
+      "e89c5f5f"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": true
+  },
+  {
+    "id": "e92e32a4",
+    "lookup": "costume_mannequin_sg902_launch_f_03",
+    "wearer": "lucia",
+    "items": [
+      "47829bd4",
+      "ec27a5ec"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "e9bdc30d",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_018",
+    "wearer": "jason",
+    "items": [
+      "183ffc97",
+      "6a658c14",
+      "9319f3ea",
+      "c8c19db6"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "ec4fd9ea",
+    "lookup": "costume_sh_ch3_wardrobe_mr1_010",
+    "wearer": "jason",
+    "items": [
+      "0a233319",
+      "14f5b874",
+      "31747345",
+      "da4980bf"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": true
+  },
+  {
+    "id": "eca69591",
+    "lookup": "costume_mannequin_sg967_launch_m_00",
+    "wearer": "jason",
+    "items": [
+      "947f6bed",
+      "b735a898",
+      "fc380aac"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "eeece5dd",
+    "lookup": "costume_mannequin_sg1646_launch_m_00",
+    "wearer": null,
+    "items": [
+      "12c94970",
+      "76151f48",
+      "c07229a3",
+      "f4a482a5"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "f16e518e",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_001",
+    "wearer": "jason",
+    "items": [
+      "0b83a3f0",
+      "5f119040",
+      "8c73a9e8",
+      "c8c19db6"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "f1a9f6b2",
+    "lookup": "costume_s01_bonus_se_wardrobe_mr1_000",
+    "wearer": "jason",
+    "items": [
+      "31747345",
+      "3266b406",
+      "3b8e026d",
+      "60c5bbf0"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "f3189102",
+    "lookup": "costume_s01_sh_wardrobe_ch5_m_001",
+    "wearer": "jason",
+    "items": [
+      "0e4ce3c3",
+      "1da98913",
+      "46cefaec",
+      "fec167a3"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "f451cbb9",
+    "lookup": "costume_sh_ch1_wardrobe_mr1_022",
+    "wearer": "jason",
+    "items": [
+      "2d08f921",
+      "6a658c14",
+      "8b4e776f"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  },
+  {
+    "id": "fcffda47",
+    "lookup": "costume_mannequin_sg902_launch_f_02",
+    "wearer": "lucia",
+    "items": [
+      "341810e0",
+      "555fbaa7",
+      "5fb55f08",
+      "72e4d70b"
+    ],
+    "equipped": false,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "fd0f8001",
+    "lookup": "costume_sh_ch3_wardrobe_mr1_005",
+    "wearer": "jason",
+    "items": [
+      "0ef64932",
+      "1cd3f55f",
+      "2c4957b3",
+      "5cb1abb2"
+    ],
+    "equipped": true,
+    "shop": true,
+    "awardMatch": false
+  },
+  {
+    "id": "ffa9027d",
+    "lookup": "costume_s01_mny_party_m_001",
+    "wearer": "jason",
+    "items": [
+      "4c22a5e7",
+      "6dcb9fcf",
+      "aa3d323f"
+    ],
+    "equipped": true,
+    "shop": false,
+    "awardMatch": false
+  }
+]

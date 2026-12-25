@@ -1,5 +1,19 @@
 # OpenSix editor coverage
 
+## Composite item templates
+
+The item contents section has 26,696 records. Of these, 26,429 have just one direct reference to themselves. The remaining 267 contain 1,811 components across 107 costumes, five garment sets, 73 bundles, 54 weapon definitions and 28 properties. The separate default-slot array has 29,082 entries. Exactly 969 specify an item. The dataset indexes both branches and preserves all 2,780 populated rows under 493 template IDs.
+
+| Use | Result and boundary |
+|---|---|
+| Shop builds | The 27 shop types and 453 shop definitions reference 8,832 different items across type menus and local additions. All 1,189 entries in the second shop list also occur under the matching type and menu. No direct location qualifier matched. Compare the same item at two shops before assigning a store name or treating the second list as exclusions. |
+| Guns | 62 builds across 41 models contribute 573 modifications and 452 decorations. Of 62 builds on the 999% save, 24 already matched on one or more copies, one more could be matched completely and 37 remained partial. All 55 builds with edits on some copy passed individual export, reparse and Undo. Seven were already matched with no edits offered. |
+| Clothing | 110 templates map entirely to one wardrobe, including nine combinations already in the reward list. Two additional looks contain a separate vest entry. Compare each motocross guard with the equipped armour inventory before adding an automatic vest grant. |
+| Properties | All 30 container, slot and garage combinations under the 27 known properties agree with the engine. The apartment key template has an ambient garage container but lacks an independently matched property. Save before and after acquiring an apartment key and compare the inventory parent and storage paths. |
+| Trunks | 150 of 155 vehicle templates with trunk defaults match catalogue models by item. Two disagree on capacity. The Dominator Buggy template says two and the Ganado says six. Eighteen snapshots carry four for both and one modified snapshot carries ten. Keep existing saved sizes. Compare a freshly obtained standard model with its edition version before changing the defaults. |
+
+No template counts as a world pickup or an inventory entry by itself. Unpopulated slot descriptors remain indexed locally in the source metadata.
+
 ## Availability audit by editor area
 
 The comparison covers 585 varying targets from three-flag award rules across 19 snapshots. Each row has one primary route in the dataset. This table counts distinct target IDs. It includes existing controls, grouped operations and inventory-dependent entries.

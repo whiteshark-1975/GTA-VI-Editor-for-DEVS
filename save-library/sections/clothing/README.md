@@ -1,5 +1,13 @@
 # Wardrobe, appearance and tattoos
 
+## Outfit templates and garment sets
+
+The item template catalogue contains 107 costumes and five garment sets with 380 garment references. Compare exact item IDs against the wardrobe menu for each wearer. Sixty complete sets belong to Jason and 50 to Lucia. Nine duplicate existing reward combinations by exact item membership. The 101 other complete combinations add 53 for Jason and 48 for Lucia.
+
+Two additional mannequin looks contain three normal garments each and a Motocross Chest Guard. The women’s guard 6ef3077f is Black, Red & Yellow. The men’s guard c07229a3 is Black & Lime Green. Both are vest entries. Keep them outside wardrobe grants. The remaining wearable items across all 112 templates reduce to 138 distinct items for Lucia and 181 for Jason.
+
+Early SARC0003 has the pieces for 14 of Jason’s 60 complete combinations and none of Lucia’s 50. The 999% save has all 319 eligible items. The template equipped field is true across 60 templates and false across 52. This describes the template payload. It does not establish a saved outfit, current appearance or award history. Verify a new mannequin look by purchasing its pieces in game and comparing the wardrobe and worn slots separately.
+
 ## Clothing shop availability
 
 All 208 garment identifiers match their lookup names, English labels and award rules for visibility, availability and purchase. Each was present in all 19 snapshots and appeared with and without the full mask 14. Of these, 197 match the wardrobe inventory catalogue by wearer. Ten are dental accessories and one is a manicure. The catalogue contains 110 Lucia targets and 98 Jason targets. Compare availability-evidence in the dataset.

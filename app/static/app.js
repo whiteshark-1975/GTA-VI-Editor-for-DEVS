@@ -12973,7 +12973,7 @@ function renderWardrobe(list) {
     for(const name of [...owners,"both"])add(owner,"option","",name==="both"?"Both characters":ownerLabel(name)).value=name;
     owner.value=who;
     const scope=add(add(controls,"label","","Scope "),"select");
-    for(const [key,label] of [["current","Current category, search and filter"],["all","All clothing categories"],["selected","Pick individual items"],["reward-sets","Reward clothing sets"]]){
+    for(const [key,label] of [["current","Current category, search and filter"],["all","All clothing categories"],["selected","Pick individual items"],["reward-sets","Reward clothing sets"],["costume-packs","Catalogue clothing combinations"]]){
       const choice=add(scope,"option","",label);
       choice.value=key;
       if(key==="current") choice.disabled=!queryScope;
@@ -13029,6 +13029,16 @@ function renderWardrobe(list) {
     const rewardCount=add(rewards,"small","muted");
     rewardCount.setAttribute("aria-live","polite");
     const rewardContents=add(rewards,"div","wd-reward-contents");
+    const packs=add(dialog,"section","wd-reward-picker");
+    add(packs,"p","muted","Browse catalogue combinations by garment and select one or several looks. Shared pieces count once. Armour stays separate.");
+    const packSearch=add(add(packs,"label","","Find catalogue combinations "),"input");packSearch.type="search";
+    const packTools=add(packs,"div","wd-selection-tools");
+    button(packTools,"Select matching looks",()=>setPackMatching(true));
+    button(packTools,"Clear matching looks",()=>setPackMatching(false));
+    button(packTools,"Clear all looks",()=>{selectedPacks.clear();drawPacks();preview();});
+    const packCount=add(packs,"small","muted");packCount.setAttribute("aria-live","polite");
+    const packList=add(packs,"div","wd-pack-list");
+    const packDraft=add(packs,"div","wd-reward-picker");
     const count=add(dialog,"p","wd-bulk-count");
     count.setAttribute("aria-live","polite");
     const detail=add(dialog,"details","wd-bulk-details");
@@ -13050,7 +13060,61 @@ function renderWardrobe(list) {
     });
     dialog.onclose=()=>{abort.abort();dialog.remove();if(launch.isConnected)launch.focus();};
     let loading=true, revisionRequest=0, activePages=[], pickerPage=0;
-    let activeRewards=[],rewardChoice=null;
+    let activeRewards=[],rewardChoice=null,activePacks=[];
+    const selectedPacks=new Set();
+    const matchingPacks=()=>activePacks.filter(pack=>pack.search.includes(packSearch.value.trim().toLowerCase()));
+    function setPackMatching(on){
+      for(const pack of matchingPacks())if(on)selectedPacks.add(pack.key);else selectedPacks.delete(pack.key);
+      drawPacks();preview();
+    }
+    function drawPacks(){
+      const matching=matchingPacks();packList.replaceChildren();
+      packCount.textContent=`${matching.length} matching combinations · ${activePacks.filter(p=>selectedPacks.has(p.key)).length} selected`;
+      for(const pack of matching){
+        const line=add(packList,"div","wd-pack-row");
+        const tick=add(line,"input");tick.type="checkbox";tick.checked=selectedPacks.has(pack.key);
+        tick.setAttribute("aria-label","Select "+pack.label);
+        const contents=add(line,"details");
+        add(contents,"summary","",pack.label+` · ${pack.pieces.filter(r=>r.owned).length}/${pack.pieces.length} owned`);
+        const rows=add(contents,"ul");
+        for(const row of pack.pieces)add(rows,"li",row.owned?"good":"muted",row.name+" · "+(row.owned?"Owned":"Missing"));
+        if(pack.armorExcluded)add(contents,"p","muted","Motocross Chest Guard stays separate under body armour.");
+        tick.onchange=()=>{if(tick.checked)selectedPacks.add(pack.key);else selectedPacks.delete(pack.key);packCount.textContent=`${matching.length} matching combinations · ${activePacks.filter(p=>selectedPacks.has(p.key)).length} selected`;preview();};
+      }
+    }
+    function loadPacks(){
+      activePacks=activePages.flatMap(p=>{
+        const clothes=new Map(p.clothes.map(row=>[row.id,row]));
+        return (p.costumePacks||[]).map(pack=>{
+          const pieces=pack.items.map(id=>clothes.get(id)).filter(Boolean);
+          const names=pieces.map(row=>row.name).sort((a,b)=>a.localeCompare(b));
+          return {...pack,pieces,label:`${ownerLabel(p.who)} · ${names.join(" / ")}`,
+            search:[ownerLabel(p.who),...pieces.flatMap(row=>[row.name,row.group,...row.aliases])].join(" ").toLowerCase()};
+        });
+      }).sort((a,b)=>a.label.localeCompare(b.label));
+      drawPacks();
+    }
+    function drawPackDraft(){
+      packDraft.replaceChildren();
+      const chosen=activePacks.filter(p=>selectedPacks.has(p.key));
+      if(chosen.length!==1||chosen[0].who!==who)return;
+      const pack=chosen[0];
+      const changedSlot=s=>["pieces","slot","catalogue","copy"].some(kind=>pending(kind,s.id));
+      const free=page.slots.filter(s=>s.empty&&!s.protected&&!changedSlot(s)&&!copying(s.id));
+      const blocked=[...state.pending.values()].some(c=>c.item.mode==="wardrobe"&&c.item.path.startsWith(who+"/"));
+      if(!pack.draft||blocked||!free.length||page.free<=page.slots.filter(s=>s.empty&&changedSlot(s)).length){
+        add(packDraft,"small","muted","An outfit draft requires owned compatible pieces, an empty slot and no pending wardrobe edits for this character.");return;
+      }
+      const destination=add(add(packDraft,"label","","Empty outfit slot "),"select");
+      destination.append(new Option("Choose a slot",""));
+      for(const slot of free)destination.append(new Option("Slot "+slot.number,slot.id));
+      const compose=button(packDraft,"Load owned pieces into outfit draft",()=>{
+        const slot=free.find(s=>s.id===destination.value);if(!slot||state.revision!==revision||state.applying||state.historyBusy)return;
+        dialog.close();group="Saved outfits";view.edit=slot.id;change("pieces",slot.id,pack.draft,slot.kits);
+      });
+      compose.disabled=true;destination.onchange=()=>{compose.disabled=!destination.value;};
+      add(packDraft,"small","muted","Uses verified saved garment states. Review the draft before applying.");
+    }
     const selectionKey=(owner,id)=>owner+"/item/"+id;
     const selectionFilter=(row,owner)=>state.wardrobeSelection.has(selectionKey(owner,row.id));
     const pickerMatches=row=>wardrobeEvidenceMatch(row,selectEvidence.value)&&
@@ -13068,8 +13132,9 @@ function renderWardrobe(list) {
       drawChoices();preview();
     }
     const rewardFilter=row=>rewardChoice?.ids.has(row.id)||false;
+    const packFilter=(row,owner)=>activePacks.some(pack=>pack.who===owner&&selectedPacks.has(pack.key)&&pack.items.includes(row.id));
     const plan=()=>planWardrobeBulk(activePages,scope.value==="all"?()=>true:scope.value==="current"?localFilter:
-      scope.value==="reward-sets"?rewardFilter:selectionFilter,
+      scope.value==="reward-sets"?rewardFilter:scope.value==="costume-packs"?packFilter:selectionFilter,
       {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked,budget:budgetValue()},state.pending);
     function preview(){
       extra.parentElement.hidden=scope.value!=="selected";
@@ -13092,6 +13157,7 @@ function renderWardrobe(list) {
       lines.replaceChildren();
       if(detail.open) for(const row of data)
         add(lines,"li",row.reason?"muted":"",ownerLabel(row.who)+" · "+row.name+" · "+wardrobePriceLabel(row)+" — "+(row.reason||row.change.description));
+      if(scope.value==="costume-packs")drawPackDraft();
       if(scope.value==="reward-sets"){
         rewardContents.replaceChildren();
         if(!rewardChoice){add(rewardContents,"p","muted","Select a set to review its pieces.");return;}
@@ -13178,6 +13244,7 @@ function renderWardrobe(list) {
       lines.replaceChildren();
       manual.hidden=scope.value!=="selected";
       rewards.hidden=scope.value!=="reward-sets";
+      packs.hidden=scope.value!=="costume-packs";
       choices.replaceChildren();
       try{
         const data=await Promise.all((owner.value==="both"?owners:[owner.value]).map(read));
@@ -13189,6 +13256,7 @@ function renderWardrobe(list) {
         pickerPage=0;
         if(!manual.hidden)drawChoices();
         if(!rewards.hidden)loadRewardChoices();
+        if(!packs.hidden)loadPacks();
         preview();
         const unavailable=data.filter(r=>r.problem||r.warning).map(r=>ownerLabel(r.who));
         if(unavailable.length)count.textContent+=" · Unverified wardrobe for "+unavailable.join(", ");
@@ -13201,6 +13269,7 @@ function renderWardrobe(list) {
     budgetToggle.onchange=()=>{budgetInput.disabled=!budgetToggle.checked;preview();};
     budgetInput.oninput=preview;
     search.oninput=selectEvidence.onchange=()=>{pickerPage=0;drawChoices();};
+    packSearch.oninput=()=>{drawPacks();preview();};
     rewardSearch.oninput=drawRewardChoices;
     rewardSelect.onchange=()=>{rewardChoice=activeRewards.find(set=>set.key===rewardSelect.value)||null;preview();};
     detail.ontoggle=preview;
