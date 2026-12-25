@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Compare 62 shop builds across 41 guns. Stage compatible attachments and finishes on a specific copy. The preview identifies unsupported slots and preserves unrelated parts.
+
 - Stage four reward settings together or individually. Kenton charter access has its own choice and checks for conflicting edits to Treasure hunting Help.
 
 - Edit six garage rewards and the big house stash. Salton keeps its garage and container in sync. Compare availability with ownership before applying a change.

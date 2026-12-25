@@ -8,7 +8,9 @@ import featurelib as fl
 import gungear as gg
 from gun_setup_catalog import OBSERVED
 import gun_reward_fits
-PART_CHOICES=OBSERVED|gun_reward_fits.SUPPRESSORS
+import gun_shop_builds
+SHOP_BUILD_CHOICES=gun_shop_builds.compatible_pairs()
+PART_CHOICES=OBSERVED|gun_reward_fits.SUPPRESSORS|SHOP_BUILD_CHOICES
 import variant_fields
 import k17_appearance
 from gun_labels import NAMES
@@ -119,7 +121,7 @@ def shop_pool():
             continue
         w,s,x=(int(k,16) for k in (weapon,slot,item))
         meta=gg.items.ITEMS.get(x,{})
-        if (meta.get("k")=="attachment" and ("game" in meta.get("tg",()) or sig in gun_reward_fits.SUPPRESSORS)
+        if (meta.get("k")=="attachment" and ("game" in meta.get("tg",()) or sig in gun_reward_fits.SUPPRESSORS or sig in SHOP_BUILD_CHOICES)
                 and weapon in meta.get("g",()) and (meta.get("gs") or {}).get(weapon,meta.get("s"))==slot
                 and gg.items.GUNS.get(w,{}).get("kit")==kit and display_name(x)
                 and NAMES.get(s,"").startswith("slotid_weaponmod_")):
@@ -370,6 +372,9 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                                 if appearance is not None and appearance[scope] and appearance[scope].get(slot):
                                     active,opts,_,caption=appearance[scope][slot]
                                     appearance[scope][slot]=(active,opts,offer["path"],caption)
+                            offer["slotKeys"]=[fl.hexid(s) for s in sorted(k17_appearance.zone_slots(zone))]
+                            stored={(p["slot"],p["item"]) for p in gun.kids(kit["guid"]) if p["slot"] in k17_appearance.zone_slots(zone)}
+                            offer["growthByOption"]={key:max(0,len(set(k17_appearance.pairs_for(zone,key))-stored) if offer["preserve"] else len(k17_appearance.pairs_for(zone,key))-len(stored)) for key in offer["options"] if key not in ("keep","clear")}
                             parts.append(offer)
                     for part in parts:
                         part.pop("_slot",None)
@@ -384,6 +389,7 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                                              partLimit=gg.items.GAME_MAX_PARTS,
                                              parts=sorted(parts,key=part_order)))
                 card["rewardFits"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot)
+                card["shopBuilds"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot,shop_build=True)
     return cards,targets
 
 

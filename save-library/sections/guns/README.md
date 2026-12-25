@@ -1,5 +1,13 @@
 # Weapons, variants and ammo
 
+## Gun shop builds
+
+Match the shop item to its /77378909 template, then follow the weapon, standard kit and part slots in that order. All 62 shop builds have different slot and item combinations across 41 standard kits. Each part has quantity one and is marked equipped in the template. The 573 modifications and 452 decoration entries use unique slots within each build. The editor adds 34 part choices beyond the existing observations and two earlier award suppressors. Each addition requires the engine to confirm the same gun and slot.
+
+Preview one weapon copy at a time. A finish can affect several materials. Only use a whole finish operation when its pairs agree with the requested slots and it preserves other saved parts. Unsupported parts remain in the preview. Owning a gun with an active variant does not prove that the standard copy can accept every part.
+
+On the reference save, 24 builds already matched at least one copy. One additional build could be matched completely by changing a copy. The other 37 were partial. A separate count found 55 builds with edits on at least one copy, including copies of builds already matched elsewhere. All 55 passed isolated preview, export, reparse and Undo. The early save offered four build previews across two weapons. For an unmatched finish, save before and after buying that finish on the same standard kit and compare the affected slots.
+
 ## Fitted reward configurations
 
 The award contents table contains 101 nested weapon parts in 15 installations. Group by standard kit and the complete, ordered-by-slot list of slot and item pairs. Seven configurations remain. No installation repeats a slot. Use the award section /94f14fc3/awards explicitly because identifiers can recur in other sections.

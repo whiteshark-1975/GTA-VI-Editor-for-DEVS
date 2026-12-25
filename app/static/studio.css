@@ -3108,3 +3108,5 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .gun-owner .gun-reward-fits>select{width:100%;max-width:100%;min-width:0}
 .reward-fit-line{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:6px;padding:5px 0}
 @media(max-width:550px){.reward-fit-line{grid-template-columns:1fr}}
+.gun-owner .gun-shop-builds>select{width:100%;max-width:100%;min-width:0;margin:6px 0}
+.gun-shop-builds .reward-fit-parts{max-height:430px;overflow:auto;padding-right:6px}

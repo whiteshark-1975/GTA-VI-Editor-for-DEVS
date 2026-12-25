@@ -222,6 +222,8 @@ Open **Gun setup** to see each character’s fitted kit. Selecting a different k
 
 ## Gun setup
 
+Open **Shop builds** for the selected character and gun copy. Choose a build and review its matched, pending and unmatched parts. Stage the supported changes and check the preview before applying. A paired finish can cover multiple parts in one action. If any entries remain unmatched, the result is a partial build. The seven reward configurations are listed separately.
+
 Choose a character and a specific copy of the Morgan, Duke 1922, K17 or Girardi ES9. Review the reward configurations for its standard kit. Each preview separates fitted parts, owned parts you can fit, additions and unmatched slots. Check the unmatched count before applying a partial setup. Parts outside the configuration stay in place. Switching to a variant or awarding a gun is a separate action.
 
 Choose a common finish for compatible parts, then adjust the frame or attachments individually. [See the controls](docs/tour.md#match-a-finish-across-a-weapon).
