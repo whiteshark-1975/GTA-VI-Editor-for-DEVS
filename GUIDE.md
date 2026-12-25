@@ -100,6 +100,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+In the Garage model selector, compare the current vehicle with a candidate, search or sort by a performance parameter and choose a supported model. The two OpenSix VehiclePerformanceData maps supply 285 records. Their raw parameters have no verified unit conversion. They do not predict custom tuning. Models without a picker entry remain comparison references.
+
 Garage catalogue listings show base and conditional prices for eight matched properties. Filter to see totals for unowned matches. Five unpriced listings stay out of the arithmetic. The Chapter 3 bank add-on is referenced by the price rule. Actual eligibility needs an in-game check. No balance is deducted.
 
 Check **Standout discovery** to compare linked vehicle records with the compendium. Filter the list, then mark one or all matching missing designs discovered. A linked vehicle can be away from its parking spot. This action leaves driving history, garage inventory, kits and world pickups unchanged.

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Compare 285 models including 34 watercraft across ten stock performance parameters in the garage picker.
+
 - Plan a wardrobe budget with an optional GTA+ estimate on 4,529 matched garments.
 
 - Cross-check house repairs and edit matched character schedules separately from mission progress.

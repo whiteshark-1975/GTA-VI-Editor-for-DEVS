@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Compare vehicle performance
+
+In the Garage model selector, compare the current vehicle with a candidate, search or sort by a performance parameter and choose a supported model. The two OpenSix VehiclePerformanceData maps supply 285 records. Their raw parameters have no verified unit conversion. They do not predict custom tuning. Models without a picker entry remain comparison references.
+
 ## What still needs a fresh capture
 
 The comparison pool contains 43 distinct readable snapshots, including related checkpoints and modified saves. Counts describe the pool. They are not independent trials.

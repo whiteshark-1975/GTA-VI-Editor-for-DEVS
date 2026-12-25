@@ -4236,8 +4236,8 @@
     "sha256": "91bd147652ce7b90d62df147edede3dfdcc38b2fc93e6a49f2a29bdfa1edef0b"
   },
   "sections/vehicles/README.md": {
-    "bytes": 6454,
-    "sha256": "828d04729ac6de69c5fe60413a0e7ad18ec1c40c772ac4981e339d4fbaa9bbc9"
+    "bytes": 7342,
+    "sha256": "fe73347ac91b2d9d59849f132308c53413e315e4c9ce282d499a27603c92a1e9"
   },
   "sections/vehicles/discovery-keys.tsv": {
     "bytes": 15691,

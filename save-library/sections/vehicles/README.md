@@ -1,5 +1,11 @@
 # Vehicles and Standouts
 
+## Vehicle performance maps from OpenSix
+
+The XML root CVehiclePerformanceMaps supplies 285 stock model records with ten parameters per model. The two retained files are VehiclePerformanceData_nonWater.meta and VehiclePerformanceData_water.meta. All 251 non-water IDs match the stock rating table. The 34 water IDs add performance data where that table has none. 275 IDs match the model ordering list. The garage control offers 144 exact matches for selection, with all 34 water records available for comparison only. Keep catalogue-only models separate.
+
+Join by the exact model ID. Never derive performance from the model name, handling bars, tuning or standout label. Source units are undocumented. Zero is a recorded value and can occur for inapplicable parameters. These are comparison values, independent of stored modifications. No ownership or availability follows from the XML.
+
 ## Standout families
 
 The 281 compendium presets map to 143 model families. Match the complete model token after `vehiclepreset_` against the base catalogue and require a matching `vehiclespec_<model>_base_spec` or `vehiclespec_<model>_base_spec_item` definition. Verify the catalogue hashes before joining. The Police Maverick has a family label but no row in the 277 base entries.

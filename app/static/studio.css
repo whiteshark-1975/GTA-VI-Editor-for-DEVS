@@ -2762,10 +2762,12 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .heist-boards dd{text-align:right;margin:0;font-weight:600}
 .heist-boards dt{color:#bed0e5}
 #sourceRelease{background:#123a38;color:#a6f6dd;border:1px solid #347a70;border-radius:6px;padding:3px 7px;font:650 12px/1.35 system-ui}
-.garage-ratings {grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid #2a4357;border-radius:8px;background:#101b28}
-.garage-place>.garage-ratings {flex:1 0 100%;max-width:100%;box-sizing:border-box}
-.garage-ratings>summary {cursor:pointer;font-weight:650;color:#72e0d5;font-size:13px}
-.garage-ratings>p {font-size:12px;margin:9px 0}
+.garage-ratings,.garage-performance {grid-column:1/-1;min-width:0;padding:10px 12px;border:1px solid #2a4357;border-radius:8px;background:#101b28}
+.garage-place>.garage-ratings,.garage-place>.garage-performance {flex:1 0 100%;max-width:100%;box-sizing:border-box}
+.garage-ratings>summary,.garage-performance>summary {cursor:pointer;font-weight:650;color:#72e0d5;font-size:13px}
+.garage-ratings>p,.garage-performance>p {font-size:12px;margin:9px 0}
+.garage-performance .performance-comparison{margin-bottom:4px}
+.garage-performance .garage-rating-scroll+.garage-rating-scroll{margin-top:8px}
 .garage-rating-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px}
 .garage-rating-filters input,.garage-rating-filters select {min-width:0;width:100%;font-size:12px}
 .garage-rating-summary {display:grid;gap:4px;color:#b9d1e4}

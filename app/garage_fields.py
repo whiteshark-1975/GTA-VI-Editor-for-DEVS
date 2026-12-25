@@ -12,6 +12,7 @@ import garage_audit
 import garage_direct
 import garage_trunks
 import vehicle_ratings
+import vehicle_performance
 from garage_part_names import PART_NAMES, catalog_label, PART_IDENTIFIERS
 import vehicleshare
 import wyman_cars
@@ -188,6 +189,10 @@ def snapshot(data):
     result["propertyRewards"]=property_rewards.snapshot(save,info["properties"])
     relevant = set(models) | {v["model"] for v in info["vehicles"]}
     result["modelRatings"] = {key: value for key, value in vehicle_ratings.catalog().items() if key in relevant}
+    try:
+        result["modelPerformance"] = vehicle_performance.catalog()
+    except (OSError,ValueError,TypeError,KeyError):
+        result["modelPerformance"] = {}
 
     def control(key, label, value="", options=None, **metadata):
         result["controls"][key] = dict(label=label, value=value, options=options, **metadata)
