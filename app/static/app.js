@@ -617,6 +617,7 @@ async function readFields(request){
   state.drivingStunts = payload.drivingStunts;
   state.shopCategories = payload.shopCategories;
   state.weaponShops = payload.weaponShops||[];
+  state.optionalCheats = payload.optionalCheats||[];
   state.cheatExtras = payload.cheatExtras||[];
   state.cheatContext = payload.cheatContext;
   state.cheatDifferences = payload.cheatDifferences;
@@ -1267,6 +1268,26 @@ function editGroups(list, rows, menu) {
   }
   if (!selected[0]) return current === "Overview" && tab === "collectible-cards" ? rows : menu;
   return selected;
+}
+
+function renderOptionalCheats(list){
+  const query=(state.query||"").trim().toLowerCase();
+  const rows=(state.optionalCheats||[]).filter(row=>(row.label+" Optional saved cheat flags").toLowerCase().includes(query));
+  if(!rows.length)return;
+  const panel=document.createElement("details");panel.className="optional-cheats";
+  const summary=document.createElement("summary");summary.textContent="Optional saved cheat flags";panel.append(summary);
+  const info=document.createElement("p");info.className="muted";info.textContent="These four catalogue unlocks are outside the normal cheat menu and bulk actions. Their in-game effects, menu presence and activation sequences are unverified. Edit each saved flag individually.";panel.append(info);
+  for(const row of rows){
+    const label=document.createElement("label"),text=document.createElement("span"),name=document.createElement("strong"),saved=document.createElement("small");
+    name.textContent=row.label;saved.textContent="Saved "+row.state.toLowerCase();saved.className=row.state==="On"?"good":"muted";text.append(name,saved);
+    if(row.control){
+      const item=row.control,input=inputFor(item);input.setAttribute("aria-label",row.label);label.append(input);bindPendingInput(input,item);
+      input.disabled=[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);
+      if(state.pending.has(pendingKey(item))||state.reviewTarget?.path===item.path)panel.open=true;
+    }else{const unavailable=document.createElement("small");unavailable.textContent="Saved flag unavailable";text.append(unavailable);}
+    label.append(text);panel.append(label);
+  }
+  if(query)panel.open=true;list.append(panel);
 }
 
 function renderRaceAccess(list){
@@ -3128,6 +3149,7 @@ function renderFields() {
   if(grouped[0]?.styleInfo)globalThis.styleRewardPanel?.(list,grouped[0].styleInfo);
   if(state.selectedDomain==="cheats" || (state.selectedDomain==="challenges" && grouped[0]?.challengeCredit?.rewards?.some(r=>r.control)))
     globalThis.cheatContextBanner?.(list,state.cheatContext);
+  if(state.selectedDomain==="cheats"&&state.selectedSubnav==="player")renderOptionalCheats(list);
   if(cheatExtras.length){
     const panel=document.createElement("details");
     panel.className="cheat-extras";
@@ -12333,6 +12355,7 @@ function pendingDetails(c) {
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical "+(item.recordKind||"document")};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
+  if(item.mode==="optional_cheat")return {title:item.recordName+" · Optional saved cheat",change:value?"Off → On · In-game effect unverified":"On → Off · In-game effect unverified"};
   if(item.mode==="race_access")return {title:item.recordName+" · Race access",change:value?"Locked → Unlocked":"Unlocked → Locked"};
   if(item.mode==="equipment_tool_access")return {title:item.recordName+" · Shared access",change:value?"Locked → Unlocked":"Unlocked → Locked"};
   if(item.mode==="key_cloner_access")return {title:item.recordName,change:value?"Locked → Shared access unlocked":"Unlocked → Shared access locked"};
@@ -12807,7 +12830,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="story_unlock"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="story_unlock"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

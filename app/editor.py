@@ -105,6 +105,7 @@ import last_mission
 import story_events
 import socialposts
 import cheat_extras
+import optional_cheats
 import additional_stats
 import favorite_records
 import shop_records
@@ -2177,6 +2178,7 @@ class SaveEditor:
                if domain=="cheats" and not raw else {}),
             **({"cheatContext":category_views.cheat_context(self._save)}
                if domain in ("cheats","challenges") and not raw else {}),
+            **({"optionalCheats":optional_cheats.snapshot(self._save)} if domain=="cheats" and subnav=="player" and not raw else {}),
             **({"cheatExtras":category_views.cheat_extra_fields(self._save)}
                if domain == "cheats" and subnav == "player" and not raw else {}),
             **({"playTotals":play_totals} if play_totals else {}),

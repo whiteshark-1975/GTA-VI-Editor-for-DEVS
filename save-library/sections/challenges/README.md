@@ -1,5 +1,18 @@
 # Challenges, trophies and cheats
 
+## Four optional cheat flags
+
+OpenSix has one unlock-only rule for each entry below. These sit outside the editor’s 61 menu entries. Read by target ID, since the array position varies by save. Set or clear only mask 0x02. Keep unrelated bits, shared access, tracked objectives and normal menu bulk edits independent.
+
+| Lookup | Target | Award | Section | Observed in 25 files |
+| --- | --- | --- | --- | --- |
+| unlock_cheat_vehicle_spawn_lowline | 21f9d5cb | 647246e4 | 7f587594 | 24 zero, one 2 |
+| unlock_cheat_vehicle_spawn_mamba_gt | 4d184a67 | cd9b494a | 6df5d2cf | 25 zero |
+| unlock_cheat_ultra_force_ped | 27db004a | 1f51e829 | 6df5d2cf | 25 zero |
+| unlock_cheat_ultra_force_vehicle | de6a8ada | 539058c3 | 7f587594 | 25 zero |
+
+The Lowline example comes from the additional files, which include modified saves. No activation sequence is established. To test each flag, compare the menu before and after changing that flag alone, save again and check persistence. Do not equate Ultra Force with the normal Attack Force or Vehicle Force entries.
+
 [Read the metadata evidence](progression-evidence.md) · [challenge-groups](challenge-groups.tsv) · [progression-analysis](progression-analysis.tsv)
 
 [All topics](../README.md) · [AI file list](index.json)

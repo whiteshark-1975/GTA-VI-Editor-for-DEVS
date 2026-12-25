@@ -468,6 +468,8 @@ Select the Prologue, Chapters 1–5 or Unassigned. Expand a title to distinguish
 
 ## Cheats
 
+Expand **Optional saved cheat flags** under Player to change Lowline, Mamba GT or either Ultra Force flag. The regular bulk action skips these four records. Their in-game effects and activation sequences remain unverified.
+
 Open **Cheats → Player → Additional switches** for Super Jump. Review the listed requirement, saved tracker status, stored score and current drawbridge jumps. Expand the effect to copy the button sequence. This switch stays outside the 61 menu unlocks. Its in-game availability remains unverified.
 
 Choose Unlock cheats in bulk to review the current filter, one category, all 61 menu entries or selected cheats. Already unlocked entries and pending edits are skipped. Tracker results, the shared access switch and additional switches remain separate. Use Show sequences to see the button combinations.

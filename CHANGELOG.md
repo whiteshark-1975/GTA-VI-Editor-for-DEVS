@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit four additional cheat flags individually without affecting the normal 61-entry menu or its bulk action.
+
 - Edit the shared DacityCoin balance independently of personal cash, bank accounts and past awards. Use individual reward amounts as optional starting values.
 
 - Add the one-space apartment parking record independently of Bayside and garage purchases.
