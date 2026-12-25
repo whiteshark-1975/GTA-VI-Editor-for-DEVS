@@ -1,5 +1,13 @@
 # Equipment, items and slots
 
+## Shared safehouse stock
+
+All 25 byte-distinct files contain character_safehouse (7b3e590a) under sp_player in Lucia’s inventory. The container uses slot 28e5e6dc. Its 343 observed stock rows are unequipped list 1 leaves at d140c7b7. Keep the parent in the item identity. Eleven IDs may also occur in personal pockets. A matching pocket item is no reason to skip a missing safehouse row or to change its quantity.
+
+The safehouse-stock table covers 35 drinks, 21 foods and 11 supplies. Quantities of one appeared 259 times and two appeared 21 times. A single potentially modified save had 63 rows at 999. Never use 999 as a suggested amount. Limit bulk fill to missing examples among the 28 items seen at one or two. The other 39 remain individual. Protein Shake, both Blitz smoothies and CBD Soda use a conservative one-item limit. The two smoothies and CBD Soda have a generic catalogue slot but verified safehouse placement. The catalogue’s unrestricted quantity marker does not establish a gameplay maximum.
+
+Two of five minifridge restock IDs occur in this storage in the additional example. The dedicated restock slot and quantities differ. Do not equate this storage with a physical fridge. Save before taking a drink, after taking it and immediately after a restock to establish the connection.
+
 ## Optional tool inventory
 
 The expanded comparison covers 25 distinct files and 400 root tool rows. Both characters have examples of 23 of the 24 catalogue items. The mobile phone tool has no matching row. Treat the SIM and phone mod container separately.

@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit 67 shared safehouse items. Fill missing stock by filter without changing personal pockets or copying inflated quantities from modified saves.
+
 - Edit 45 optional pocket items for either character. Filter documents, valuables and goods for missing-only additions. Story items stay individual.
 
 - Edit four additional cheat flags individually without affecting the normal 61-entry menu or its bulk action.

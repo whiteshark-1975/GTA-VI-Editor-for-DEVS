@@ -276,6 +276,8 @@ Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amph
 
 ## Equipment
 
+Open **Safehouse stock** to adjust food, drinks and supplies. Filter by group or availability. **Fill missing observed stock** uses one or two units for the visible missing items with ordinary examples. Existing quantities stay intact. The 39 items seen only at 999 in one additional save require individual selection. The editor keeps pocket copies separate.
+
 Open **Extra tools → Optional tools** for either character. Choose one item or **Add optional missing tools** for the seven extra tools. Each adds one unequipped copy if missing. The normal bulk action skips them. The Candy Cane Lure remains an individual choice. These items occur in additional saves that may have been modified. Their gameplay effects remain unverified.
 
 Open **Extra tools and carried bags → Tools and shared access**. Choose Lucia, Jason or both. Select a Slim Jim, Snap Gun, Cut-Off Tool or Dye Pack Jammer, or choose **Select missing tools**. Leave **Include missing shared access** checked to include the saved access records. Clear it for inventory only. **Add selected tools** stages the selection for review. The jammer uses its existing shop offer. Individual access switches on the other three leave carried tools in place.

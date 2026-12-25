@@ -605,6 +605,7 @@ async function readFields(request){
   state.ocioPickups = payload.ocioPickups || [];
   state.treasureUnlocks = payload.treasureUnlocks || [];
   state.radioFlags = payload.radioFlags || null;
+  state.safehouseStock = payload.safehouseStock || [];
   state.optionalPockets = payload.optionalPockets || [];
   state.rewardDocuments = payload.rewardDocuments || null;
   state.visitLocations = payload.visitLocations || null;
@@ -817,7 +818,7 @@ function inputFor(field) {
   if (field.gameType) input.dataset.gameType=field.gameType;
   if (field.lootKey) input.dataset.lootKey="1";
   if(field.mode==="arcade_script")input.dataset.arcadeMin=String(field.minimum);
-  if(field.mode==="pocket_supply"){input.dataset.pocketCap=String(field.cap);if(field.collectiblePocket)input.dataset.collectiblePocket="1";}
+  if(field.mode==="pocket_supply"||field.mode==="safehouse_stock"){input.dataset.pocketCap=String(field.cap);if(field.collectiblePocket)input.dataset.collectiblePocket="1";}
   if (field.trialTime) input.dataset.trialTime = "1";
   if (field.unit) input.dataset.unit = field.unit;
   if (field.scale) input.dataset.scale = String(field.scale);
@@ -885,12 +886,12 @@ function parseInput(input) {
     return input.checked;
   }
   const raw = input.value.trim();
-  if(input.dataset.mode==="pocket_supply"){
+  if(input.dataset.mode==="pocket_supply"||input.dataset.mode==="safehouse_stock"){
     if(input.dataset.collectiblePocket){
       if(!/^\d{1,19}$/.test(raw))throw Error("Enter a positive whole quantity.");
       const quantity=BigInt(raw);
       if(String(quantity)===input.dataset.expectedDisplay)return String(quantity);
-      if(quantity<1n||quantity>BigInt(input.dataset.pocketCap))throw Error("Enter a positive whole quantity within the saved integer range.");
+      if(quantity<1n||quantity>BigInt(input.dataset.pocketCap))throw Error("Enter a positive whole quantity within the listed limit.");
       return String(quantity);
     }
     if(!/^\d{1,10}$/.test(raw))throw Error("Enter a whole quantity from 1 to "+input.dataset.pocketCap+".");
@@ -2913,7 +2914,7 @@ function renderFields() {
   const extraCount=renderAdditionalStats(statsExtras);
   if(allStats&&(!globalThis.statsScreen||!state.fields.some(field=>field.values)))renderDeathShortcut(list);
   const games=state.selectedDomain==="activities"&&state.selectedSubnav==="games";
-  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderWeaponShopOffers(list)+renderRewardDocuments(list)+renderOptionalPockets(list);
+  const extraHits=extraCount+(games?0:renderExtraWeaponHistory(list))+missionHits+cheatExtras.length+renderSlotCosmetics(list)+renderAnimalHistory(list)+renderWeaponCoupons(list)+renderWeaponShopOffers(list)+renderRewardDocuments(list)+renderOptionalPockets(list)+renderSafehouseStock(list);
   if(state.selectedDomain==="vehicles" && state.selectedSubnav==="driving-history"){
     renderDrivingHistory(list);
     return;
@@ -4499,7 +4500,7 @@ function bindPendingInput(input, field) {
   if(state.selectedDomain==="cheats" && state.selectedSubnav)
     field.cheatTab=state.selectedSubnav;
   function showIssue(message){
-    if (!field.gameType && !field.raceUnsigned && !field.trialTime && field.mode!=="character" && field.mode!=="arcade_script" && field.mode!=="pocket_supply") return;
+    if (!field.gameType && !field.raceUnsigned && !field.trialTime && field.mode!=="character" && field.mode!=="arcade_script" && field.mode!=="pocket_supply" && field.mode!=="safehouse_stock") return;
     let issue=input.parentElement?.querySelector(".race-input-error");
     if (message) {
       if(!issue){
@@ -4534,7 +4535,7 @@ function bindPendingInput(input, field) {
       if(input.dataset.hint)input.setAttribute("aria-describedby",input.dataset.hint);
     }
   }
-  if(field.gameType || field.raceUnsigned || field.trialTime || field.mode==="character" || field.mode==="arcade_script" || field.mode==="pocket_supply"){
+  if(field.gameType || field.raceUnsigned || field.trialTime || field.mode==="character" || field.mode==="arcade_script" || field.mode==="pocket_supply" || field.mode==="safehouse_stock"){
     const error=state.pending.get(pendingKey(field))?.error;
     if(input.parentElement)showIssue(error);
     else if(error)queueMicrotask(()=>{if(input.isConnected)showIssue(state.pending.get(pendingKey(field))?.error);});
@@ -6034,6 +6035,48 @@ function renderBankPayees(parent,data,query=""){
     count.textContent=([...payeeInputs,...flagInputs,...topInputs].filter(e=>state.pending.has(pendingKey(e.item))).length+Number(!!numberedInput&&state.pending.has(pendingKey(topFun.numbered.control))))+" pending shown";refreshApplyButton();
   }
   addAll.onclick=()=>{for(const e of payeeInputs)if(!e.input.disabled&&!e.input.checked)stage(e.item,true);update();};update();return payees.length+payments.length+topVenues.length+Number(showNumbered);
+}
+
+function renderSafehouseStock(parent){
+  if(state.selectedDomain!=="equipment")return 0;
+  const query=(state.query||"").trim().toLowerCase();
+  const rows=(state.safehouseStock||[]).filter(row=>(row.label+" "+row.kind+" Safehouse stock").toLowerCase().includes(query));
+  if(!rows.length)return 0;
+  const add=(host,tag,label="",className="")=>{const el=document.createElement(tag);el.textContent=label;el.className=className;host.append(el);return el;};
+  const panel=add(parent,"details","","pocket-supplies optional-pockets safehouse-stock");
+  const reviewRow=rows.find(row=>row.control&&state.reviewTarget?.path===row.control.path);
+  panel.open=!!query||!!reviewRow||rows.some(row=>row.control&&state.pending.has(pendingKey(row.control)));
+  add(panel,"summary",`Safehouse stock · ${rows.filter(row=>row.state==="Present").length} / ${rows.length} stored`);
+  add(panel,"p","Shared safehouse storage. Personal pockets, fridge status, chapter progress and property access are separate. Change positive quantities within the listed limits; 0 means no saved stock entry. Game effects of edits are unverified.","muted");
+  const tools=add(panel,"div","","listing-tools");
+  const kind=add(add(tools,"label","Group "),"select");kind.setAttribute("aria-label","Safehouse stock group");
+  for(const [key,title] of [["all","All"],["drink","Drinks"],["food","Food"],["pocket","Pocket item types"]])kind.append(new Option(title,key));
+  kind.value=reviewRow?.kind||state.safehouseStockKind||"all";
+  const filter=add(add(tools,"label","Availability "),"select");filter.setAttribute("aria-label","Safehouse stock availability");
+  for(const [key,title] of [["all","All items"],["standard","Observed at 1 or 2"],["optional","Additional save only"],["missing","Missing"]])filter.append(new Option(title,key));
+  filter.value=reviewRow?"all":state.safehouseStockFilter||"all";
+  const bulk=add(tools,"button","Fill missing observed stock","secondary");bulk.type="button";
+  const status=add(panel,"small","","muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","pocket-table");
+  const head=add(add(table,"thead"),"tr");for(const title of ["Item","Quantity","Suggested","Limit"])add(head,"th",title).scope="col";
+  const body=add(table,"tbody"),lines=[];
+  for(const row of rows){
+    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";if(row.optional)add(label,"small","Additional example · Manual only","muted document-note");
+    const cell=add(tr,"td"),item=row.control;let input;
+    if(item){input=inputFor(item);input.setAttribute("aria-label","Safehouse quantity · "+row.label);cell.append(input);bindPendingInput(input,item);input.addEventListener("input",update);input.addEventListener("change",update);}
+    else add(cell,"span","Unknown","muted");
+    add(tr,"td",row.optional?"Manual":String(row.suggestion),"muted");add(tr,"td",row.cap==="1"?"1":"Saved integer","muted");lines.push({row,tr,item,input,cell});
+  }
+  const visible=row=>(kind.value==="all"||row.kind===kind.value)&&(filter.value==="all"||filter.value==="standard"&&!row.optional||filter.value==="optional"&&row.optional||filter.value==="missing"&&row.state==="Missing");
+  const missing=()=>lines.filter(e=>visible(e.row)&&!e.row.optional&&e.item&&e.row.state==="Missing"&&!state.pending.has(pendingKey(e.item)));
+  function update(){
+    for(const e of lines){e.tr.hidden=!visible(e.row);if(e.item)e.cell.dataset.changed=String(state.pending.has(pendingKey(e.item)));}
+    const n=missing().length;bulk.textContent=`Fill missing observed stock · ${n}`;bulk.disabled=!n;
+    status.textContent=`${lines.filter(e=>e.item&&state.pending.has(pendingKey(e.item))).length} pending · Additional items seen only in a possibly modified save require individual edits. Bulk keeps current quantities.`;
+  }
+  kind.onchange=()=>{state.safehouseStockKind=kind.value;update();};filter.onchange=()=>{state.safehouseStockFilter=filter.value;update();};
+  bulk.onclick=()=>{for(const e of missing()){e.input.value=String(e.row.suggestion);e.input.dispatchEvent(new Event("change",{bubbles:true}));}update();};update();
+  return rows.length;
 }
 
 function renderOptionalPockets(parent){
@@ -12393,6 +12436,7 @@ function pendingDetails(c) {
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="property_reward")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]+" · Reward availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
+  if(item.mode==="safehouse_stock")return {title:item.recordName+" · Safehouse stock",change:item.value+" → "+value+(item.value==="0"?" · Add shared stock entry":"")};
   if(item.optionalPocket)return {title:item.recordName,change:item.value+" → "+value+(item.value==="0"?" · Add pocket entry":"")};
   if(item.mode==="dacity_coin")return {title:"DacityCoin · Shared inventory",change:item.value+" → "+value+" coins"+(item.value==="0"?" · Add shared entry":"")};
   if(item.mode==="phone_settings")return {title:item.recordName,change:item.setting==="ringtone"?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};

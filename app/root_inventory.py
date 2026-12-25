@@ -9,14 +9,14 @@ class ItemRows:
         self.rows=[dict(list=1,item=ident,slot=slot,parent=('old',parent),qty=1,eq=False,extra={}) for ident in ids]
 
 
-def append(raw,who,ids,slot,allowed,*,parent=None):
+def append(raw,who,ids,slot,allowed,*,parent=None,parent_scoped=False):
     """Append exact verified items under the root or a caller-verified existing parent."""
     save=fl.Save(raw)
     if sum(e[0]==guns.SEC for e in save.ents)!=1:raise fl.FeatureError('items_layout')
     text=save.text(guns.SEC);top,invs=guns._inventories(text);nth=guns.NTH[who];view=guns._view(invs[nth],who)
     parent=view['root'] if parent is None else parent
     if parent not in view['by_guid']:raise fl.FeatureError('items_layout')
-    if not ids or len(ids)!=len(set(ids)) or not set(ids)<=set(allowed) or any(r['item'] in ids for r in view['rows']):
+    if not ids or len(ids)!=len(set(ids)) or not set(ids)<=set(allowed) or any(r['item'] in ids and (not parent_scoped or r['parent_guid']==parent) for r in view['rows']):
         raise fl.FeatureError('not_offered')
     if items.item_over(len(view['items']),len(ids),who):raise items.item_limit(who,len(view['items']),len(ids))
     high,used,low=items._console(invs)
