@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Review Jason’s house repairs and change a recorded bedroom paint choice without advancing Chapter 1.
+
 - Restore individual phone items or fill missing items for one character while preserving active settings and phone cases.
 
 - Choose six additional Lucia hairstyles separately from the barber purchase list. The saved wardrobe item follows the selected appearance.

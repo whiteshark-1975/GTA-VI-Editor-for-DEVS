@@ -460,6 +460,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Open **Chapter 1 · Jason’s house** to review six repair markers. If the save records a single colour, choose another, then use Apply changes. This leaves mission completion, access and housing unchanged. A missing or ambiguous choice stays visible without creating new progress.
+
 Review Mo and Randy tiers and individual story unlocks separately. The observed values are 0 and 6. Changing one record leaves the other tiers, award history and mission results alone. Keep a backup before trying a different story state.
 
 Review the story trigger beside each Help topic before changing its saved value. For example, Vehicle management shares a record with Mo tier 1, and the Key Cloner Help topic shares a record with Randy tier 3. Use Equipment to give someone a Key Cloner. A Help change can affect progression.

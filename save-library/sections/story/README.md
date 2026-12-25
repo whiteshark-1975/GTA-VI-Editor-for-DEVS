@@ -1,5 +1,17 @@
 # Story, missions and heists
 
+## Chapter 1 bedroom paint and repairs
+
+Read active content tags through socialposts._tag_ids. C01-003, 004 and 005 each start from C01-002. Among the five tracked story fields, only the colour tags distinguish those three deltas. Replace only the existing colour ID in the active tag row. Require one known colour, a matching prior value and unchanged repair evidence. Reject duplicates and concurrent writes to the same section. Leave the two common paint markers 1b7c6663 and 99a53e04 intact.
+
+| Choice | Active tag | First observed |
+| --- | --- | --- |
+| Tropical Green | 13e98ee5 | 003 |
+| Stormy Blue | 9178b56a | 004 |
+| Pastel Peach | 83fa55ba | 005, then 006–014 and reference v1.0.3 |
+
+Drywall 61f77822, roof 5eb8f76b, railing d37423b2 and steps c1c27783 appear at 002, 006, 007 and 008. Completion 1d9da236 and task 449725be also change at 008. A colour change leaves those records alone. Later saves retain the colour even when the building is inaccessible. Reload a changed Chapter 1 copy in the bedroom to check visible paint.
+
 ## Individual story unlocks
 
 The following eight rules each switch on Unlocked and Visible. The table counts distinct save files, including related checkpoints and modified saves. It does not measure typical player progress.

@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Chapter 1 house
+
+Three sibling checkpoints isolate the bedroom colour. The editor replaces that tag alone. Four disposable copies passed export, reparse and byte-exact Undo. Confirm the visible room colour on a Chapter 1 reload. The post-story record does not restore access to the house.
+
 ## Latest verified changes
 
 Local verification through editor revision f3bc9e3 covered 644 Python regression tests in 2,211.575 seconds. All passed. Four additional tests added after discovery passed separately for standard-kit fittings, garage discovery, hairstyles and phone items. The final gallery contains 82 section anchors and 89 distinct screenshots. Browser checks decoded each image, checked every navigation target and opened the release notes at widths of 390 and 1,400 pixels.

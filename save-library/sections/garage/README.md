@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Conditional shop prices
+
+Join catalog_price_sp /83866adb item links to /855decc8 modifiers, /93a312c3 conditions and /11f28028 costs by item, tier and currency. Keep both modifiers when present. The dataset table conditional-prices contains 23,036 matches. Eight garage costs use 2591437d at 0.8 with condition 4bb51682 referencing 00fc0216. Use the listing ID and the editor's verified address. For example, 1d2920c4 is Bonita Court, with a base price of $42,500 and a conditional estimate of $34,000.
+
+All 71 liveries linked to 475b9dfc also reference 2071fce8. The first references shop 67237dcb and condition 3e63fbe0 with item db44180c. Stacking, rounding and actual eligibility need a purchase comparison. Five food fees use 1825e077 with four garment references. Three charging fees use 9f974d26 with two unlock references. Zero multipliers alone do not prove a free purchase. Never change wallet balances from these rules.
+
 ## Link a vehicle record to Standouts
 
 The Standout garage links table matches 233 verified discovery IDs to a model and saved preset. Confirm the full vehiclepreset_ name against the compendium key, remove the prefix to match the saved preset, then require an exact model match and a recipe that retains that same preset. The one blank Emerus reference uses the hash-verified vehiclepreset_emerus_cmp_cartheftring_preset1. Keep names and photos out of the matching logic.

@@ -596,6 +596,7 @@ async function readFields(request){
   state.storyEvidence = payload.storyEvidence || null;
   state.helpGates = payload.helpGates || [];
   state.storyUnlocks = payload.storyUnlocks || [];
+  state.housePaint = payload.housePaint || null;
   state.encounterCooldowns = payload.encounterCooldowns || null;
   state.additionalStats = payload.additionalStats || [];
   state.medalTotals = payload.medalTotals;
@@ -2907,7 +2908,7 @@ function renderFields() {
   }
   renderStudiedCounters(list);
   if(["challenges","cheats","collections","story-recap"].includes(state.selectedDomain)) progressionButton(list);
-  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHelpGates(list);renderStoryUnlocks(list);renderEncounterCooldowns(list);}
+  if(state.selectedDomain==="story-recap"){renderStoryEvidence(list);renderHousePaint(list);renderHelpGates(list);renderStoryUnlocks(list);renderEncounterCooldowns(list);}
   const missionHits=state.selectedDomain==="story-recap"?renderLastMission(list)+renderMissionTotals(list):0;
   const cheatExtras=state.selectedDomain==="cheats"&&state.selectedSubnav==="player"?
     (state.cheatExtras||[]).filter(f=>[f.label,f.recordName,"Additional switches",f.path.endsWith("story-marker")?"Shared access flag Story marker":"Super Jump"].join(" ").toLowerCase().includes((state.query||"").trim().toLowerCase())):[];
@@ -6441,6 +6442,49 @@ function renderHelpGates(parent){
   none.onclick=()=>{for(const r of controls)r.tick.checked=false;update();};
   stage.onclick=()=>{for(const {row,tick,input} of controls)if(tick.checked&&input){input.value=String(row[profile.value]);set(row.control,input,input.value);}update();};
   update();
+}
+
+function renderHousePaint(parent) {
+  const data = state.housePaint;
+  if (!data) return;
+  const add = (target,tag,text="",cls="") => {
+    const el = document.createElement(tag); el.className=cls; el.textContent=text; target.append(el); return el;
+  };
+  const panel=add(parent,"details","","story-evidence house-paint");
+  add(panel,"summary","Chapter 1 · Jason’s house");
+  panel.open=Boolean(data.control&&(state.pending.has(pendingKey(data.control))||state.reviewTarget?.path===data.control.path));
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");
+  for(const name of ["Repair","Recorded progress"])add(head,"th",name).scope="col";
+  const body=add(table,"tbody");
+  for(const row of data.repairs){
+    const tr=add(body,"tr"); add(tr,"th",row.title).scope="row";
+    add(tr,"td",row.present?"Recorded":"No marker",row.present?"house-recorded":"muted");
+  }
+  const line=add(panel,"div","","house-paint-control");
+  const label=add(line,"label","Bedroom paint");
+  const names=data.selected.map(key=>data.paints[key]);
+  if(!data.control) {
+    add(line,"span",names.length?names.join(", "):"No recorded paint choice","muted");
+    return;
+  }
+  const item=data.control,key=pendingKey(item);
+  const input=add(label,"select");
+  input.setAttribute("aria-label","Bedroom paint colour");
+  input.dataset.path=item.path; input.dataset.expected=JSON.stringify(item.expected);
+  for(const [id,name] of Object.entries(data.paints)) {
+    const option=add(input,"option",name); option.value=id;
+  }
+  input.value=state.pending.get(key)?.value??item.value;
+  const status=add(line,"small","","muted");
+  function refresh(){status.textContent=state.pending.has(key)?"Pending · "+data.paints[input.value]:"Saved · "+data.paints[item.value];}
+  input.onchange=()=>{
+    if(input.value===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,input,value:input.value,expected:item.expected});
+    refresh(); refreshApplyButton();
+  };
+  refresh();
+  add(panel,"p","This changes the recorded paint choice. The appearance in game after reload still needs testing.","muted");
 }
 
 function renderStoryUnlocks(parent){
@@ -12514,6 +12558,7 @@ function pendingDetails(c) {
   if(item.optionalPocket)return {title:item.recordName,change:item.value+" → "+value+(item.value==="0"?" · Add pocket entry":"")};
   if(item.mode==="dacity_coin")return {title:"DacityCoin · Shared inventory",change:item.value+" → "+value+" coins"+(item.value==="0"?" · Add shared entry":"")};
   if(item.mode==="phone_settings")return {title:item.recordName,change:item.setting==="ringtone"?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
+  if(item.mode==="house_paint")return {title:"Bedroom paint",change:state.housePaint.paints[item.value]+" → "+state.housePaint.paints[value]};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
@@ -12996,7 +13041,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="story_unlock"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="story_unlock"||c.mode==="house_paint"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

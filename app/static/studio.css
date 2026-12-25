@@ -3173,3 +3173,10 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .optional-pockets thead{position:sticky;top:0;background:#142437;z-index:1}
 .optional-pockets .document-note{display:block;font-size:11px;font-weight:400;margin-top:3px}
 .optional-pockets .listing-tools{flex-wrap:wrap;gap:8px}
+
+.house-paint .phone-table-wrap{margin:10px 14px}
+.house-paint .house-recorded{color:#75efdd;font-weight:600}
+.house-paint-control{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#112132;border-top:1px solid #283f52}
+.house-paint-control label{display:grid;gap:6px;min-width:min(100%,240px)}
+.house-paint-control select{width:100%;min-height:36px}
+.house-paint-control small{padding-bottom:8px}

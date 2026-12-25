@@ -2,6 +2,8 @@
 
 ## New editing options
 
+In **Story recap → Chapter 1**, check Jason’s house repairs and switch an existing bedroom colour between Tropical Green, Stormy Blue and Pastel Peach.
+
 | Start here | What you can change |
 | --- | --- |
 | [World](GUIDE.md#tools-and-map) | Edit house tasks and property prompts. Leave one region for a final trip or mark visits independently of map visibility. |
