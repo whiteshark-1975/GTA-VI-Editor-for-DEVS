@@ -17,11 +17,14 @@ def catalogue():
     return [dict(row,label=name) for name,row in zip(NAMES,rows,strict=True)]
 
 
-def recipes(gun,card,permitted,display_name,verified_slot,shop_build=False,stock=False):
+def recipes(gun,card,permitted,display_name,verified_slot,shop_build=False,stock=False,source_parts=False):
     if gun.std is None:return []
     weapon,kit=map(fl.hexid,(gun.w,gun.std['item']))
     actual=gun.kids(gun.std['guid']);base=next(k for k in card['kits'] if k['standard']);result=[]
-    if shop_build or stock:
+    if source_parts:
+        import gun_spec_parts
+        source=gun_spec_parts.presets()
+    elif shop_build or stock:
         import gun_shop_builds
         source=gun_shop_builds.stock_catalogue() if stock else gun_shop_builds.labelled(display_name)
     else:source=catalogue()
@@ -49,7 +52,7 @@ def recipes(gun,card,permitted,display_name,verified_slot,shop_build=False,stock
             fitted=[p for p in parts if gun.st.eq.get(p['guid']) is True]
             field=next((p for p in base['parts'] if p.get('slotKey')==slot),None)
             offer=next((p for p in card['shop'] if p['slotKey']==slot and p['path'].rsplit('/',1)[1]==target),None)
-            name=display_name(int(target,16)) or recipe.get('partLabels',{}).get(slot) or ('Saved reward decoration' if not shop_build and slot=='39a25e94' else 'Unnamed standard component' if stock else 'Unnamed catalogue part' if shop_build else 'Unnamed reward part')
+            name=display_name(int(target,16)) or recipe.get('partLabels',{}).get(slot) or ('Unnamed source component' if source_parts else 'Saved reward decoration' if not shop_build and slot=='39a25e94' else 'Unnamed standard component' if stock else 'Unnamed catalogue part' if shop_build else 'Unnamed reward part')
             label=verified_slot(int(slot,16)) or (field or {}).get('label','Part')
             row=dict(slot=slot,label=label,name=name,desired=target,state='Unmatched',reason='No verified fitting for this copy and slot.')
             # A matching single finish is still incomplete if another tint is fitted.

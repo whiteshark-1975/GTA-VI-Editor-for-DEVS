@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Weapon parts configurations
+
+In Weapons, open the gun setup for a standard kit and look for Source parts configurations. Search the listed components and inspect what is fitted, available or missing before adding changes. The 209 configurations cover 41 weapon specifications with 5 to 14 listed parts apiece. Unlisted slots stay untouched. Character, ownership and available kit space determine which changes are available.
+
 [OpenSix source ledger and evidence boundaries](opensix-source-review.md)
 
 ## Garage styling references

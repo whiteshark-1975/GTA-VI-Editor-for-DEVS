@@ -9,8 +9,11 @@ import gungear as gg
 from gun_setup_catalog import OBSERVED
 import gun_reward_fits
 import gun_shop_builds
+import gun_spec_parts
 SHOP_BUILD_CHOICES=gun_shop_builds.compatible_pairs()
-PART_CHOICES=OBSERVED|gun_reward_fits.SUPPRESSORS|SHOP_BUILD_CHOICES
+SOURCE_CHOICES=gun_spec_parts.compatible_pairs()
+LEGACY_CHOICES=OBSERVED|gun_reward_fits.SUPPRESSORS|SHOP_BUILD_CHOICES
+PART_CHOICES=LEGACY_CHOICES|SOURCE_CHOICES
 import variant_fields
 import k17_appearance
 from gun_labels import NAMES
@@ -121,7 +124,7 @@ def shop_pool():
             continue
         w,s,x=(int(k,16) for k in (weapon,slot,item))
         meta=gg.items.ITEMS.get(x,{})
-        if (meta.get("k")=="attachment" and ("game" in meta.get("tg",()) or sig in gun_reward_fits.SUPPRESSORS or sig in SHOP_BUILD_CHOICES)
+        if (meta.get("k")=="attachment" and ("game" in meta.get("tg",()) or sig in gun_reward_fits.SUPPRESSORS or sig in SHOP_BUILD_CHOICES or sig in SOURCE_CHOICES)
                 and weapon in meta.get("g",()) and (meta.get("gs") or {}).get(weapon,meta.get("s"))==slot
                 and gg.items.GUNS.get(w,{}).get("kit")==kit and display_name(x)
                 and NAMES.get(s,"").startswith("slotid_weaponmod_")):
@@ -205,7 +208,13 @@ def shop_fields(gun,owner,prefix,quantities):
                            slotName=verified_slot(slot),fitted=any(p["item"]==item and gun.st.eq[p["guid"]]
                                                                   for p in choices)))
     counts=Counter(f["label"] for f in fields)
-    fields=[f for f in fields if counts[f["label"]]==1]
+    def legacy(field):
+        item=field["path"].rsplit("/",1)[1]
+        sig="/".join((fl.hexid(gun.w),fl.hexid(gun.std["item"]),field["slotKey"],item))
+        meta=gg.items.ITEMS[int(item,16)]
+        return sig in LEGACY_CHOICES and ("game" in meta.get("tg",()) or sig in gun_reward_fits.SUPPRESSORS or sig in SHOP_BUILD_CHOICES)
+    legacy_counts=Counter(f["label"] for f in fields if legacy(f))
+    fields=[f for f in fields if counts[f["label"]]==1 or legacy(f) and legacy_counts[f["label"]]==1]
     if len(parts)==gg.items.GAME_MAX_PARTS and any(f["removable"] for f in fields):
         for field in fields:
             if not field["value"] and field["slotSpace"]>0:
@@ -391,6 +400,7 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                 card["rewardFits"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot)
                 card["shopBuilds"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot,shop_build=True)
                 card["stockFits"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot,stock=True)
+                card["specFits"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot,source_parts=True)
     return cards,targets
 
 

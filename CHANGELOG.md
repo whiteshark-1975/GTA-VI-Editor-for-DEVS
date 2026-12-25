@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Preview 209 additional source part sets and use exact specification matches to expand standard weapon fittings.
+
 - Search OpenSix styling references for 783 model and part combinations across 90 models.
 
 - Add 12 special valuables and three documents to either character with individual quantities or filtered grants.

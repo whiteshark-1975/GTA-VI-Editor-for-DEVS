@@ -1,0 +1,3826 @@
+[
+  {
+    "id": "98128d5b",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "68f95d4f",
+      "5630957f": "30e2574a",
+      "86e3a25b": "327f35e0",
+      "a06e8236": "d34cb9ca",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "145b6bbb",
+      "fa402287": "0671660d"
+    },
+    "source": "98128d5b",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "88ffa291",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "e3cc556f",
+      "39adfa62": "bf1579ad",
+      "5630957f": "30e2574a",
+      "5d7ce839": "6d9b07dd",
+      "86e3a25b": "327f35e0",
+      "9356fdc3": "f965f839",
+      "a06e8236": "d10e1b60",
+      "b007e560": "847c8e67",
+      "b422cfec": "7124c186",
+      "b48f3761": "30e39b81",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "ef43a18c",
+      "fa402287": "0671660d"
+    },
+    "source": "88ffa291",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "9ac94624",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "af9edac0",
+      "5630957f": "30e2574a",
+      "5d7ce839": "d08776a7",
+      "86e3a25b": "da2fc475",
+      "a06e8236": "7f9c1ee8",
+      "b007e560": "847c8e67",
+      "b422cfec": "7124c186",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "ef43a18c",
+      "fa402287": "993f8bab"
+    },
+    "source": "9ac94624",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "e6605040",
+    "weapon": "01b42dd9",
+    "kit": "7b0b69c1",
+    "parts": {
+      "4d35fa02": "6b2c94e0",
+      "5630957f": "30e2574a",
+      "5d7ce839": "d91fd546",
+      "75755b8b": "3a32a110",
+      "910d7bb4": "a3c8248d",
+      "972acd59": "f4bac2a0",
+      "a06e8236": "5376ee76",
+      "a0ff9c8c": "fda206a2",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "d9d57ad7": "cdba5e7a"
+    },
+    "source": "e6605040",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "c838bea5",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "68f95d4f",
+      "5630957f": "30e2574a",
+      "86e3a25b": "327f35e0",
+      "9356fdc3": "eecab033",
+      "a06e8236": "d34cb9ca",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "ef43a18c",
+      "fa402287": "0671660d"
+    },
+    "source": "c838bea5",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "d4fbc7a4",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "68f95d4f",
+      "5630957f": "30e2574a",
+      "86e3a25b": "327f35e0",
+      "a06e8236": "d34cb9ca",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "145b6bbb",
+      "fa402287": "aaed2f06"
+    },
+    "source": "d4fbc7a4",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "9ab8d31f",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "173639ca",
+      "5630957f": "30e2574a",
+      "86e3a25b": "327f35e0",
+      "a06e8236": "d10e1b60",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "145b6bbb",
+      "fa402287": "0671660d"
+    },
+    "source": "weaponpreset_autorifle_assault_ambient_generic_03",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "d0bc3f25",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "173639ca",
+      "5630957f": "30e2574a",
+      "86e3a25b": "d92e72fa",
+      "a06e8236": "8c30ab93",
+      "b007e560": "847c8e67",
+      "b422cfec": "8dddfaf8",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "e1e506cf",
+      "fa402287": "aaed2f06"
+    },
+    "source": "weaponpreset_autorifle_assault_ambient_generic_04",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "75de096a",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "e3cc556f",
+      "39adfa62": "173639ca",
+      "5630957f": "30e2574a",
+      "86e3a25b": "d92e72fa",
+      "a06e8236": "8c30ab93",
+      "b007e560": "847c8e67",
+      "b422cfec": "8dddfaf8",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "ef43a18c",
+      "fa402287": "aaed2f06"
+    },
+    "source": "weaponpreset_autorifle_assault_ambient_generic_05",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "ab30740e",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "6fc18602",
+      "39adfa62": "173639ca",
+      "5630957f": "30e2574a",
+      "5d7ce839": "9d4be927",
+      "86e3a25b": "327f35e0",
+      "9356fdc3": "c5495d25",
+      "a06e8236": "8c30ab93",
+      "b007e560": "847c8e67",
+      "b422cfec": "8dddfaf8",
+      "b48f3761": "6ee41779",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "ef43a18c",
+      "fa402287": "993f8bab"
+    },
+    "source": "weaponpreset_autorifle_assault_ambient_generic_06",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "5848ce40",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "e3cc556f",
+      "39adfa62": "173639ca",
+      "5630957f": "756b4863",
+      "5d7ce839": "ebb3a3be",
+      "86e3a25b": "d14d7bea",
+      "a06e8236": "8c30ab93",
+      "b007e560": "847c8e67",
+      "b422cfec": "8dddfaf8",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "ef43a18c",
+      "fa402287": "aaed2f06"
+    },
+    "source": "weaponpreset_autorifle_assault_ambient_generic_07",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "87b2ad13",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "6fc18602",
+      "39adfa62": "173639ca",
+      "5630957f": "30e2574a",
+      "86e3a25b": "327f35e0",
+      "a06e8236": "d34cb9ca",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "e1e506cf",
+      "fa402287": "aaed2f06"
+    },
+    "source": "weaponpreset_autorifle_assault_ambient_generic_08",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "95bee43c",
+    "weapon": "01b42dd9",
+    "kit": "7b0b69c1",
+    "parts": {
+      "5630957f": "30e2574a",
+      "75755b8b": "3a32a110",
+      "910d7bb4": "a3c8248d",
+      "972acd59": "f4bac2a0",
+      "a06e8236": "9b29fe0b",
+      "a0ff9c8c": "fda206a2",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "d9d57ad7": "cdba5e7a"
+    },
+    "source": "weaponpreset_autorifle_assault_ambient_ptt_short_01",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "19a18b7f",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "68f95d4f",
+      "5630957f": "30e2574a",
+      "86e3a25b": "327f35e0",
+      "a06e8236": "8c30ab93",
+      "b007e560": "847c8e67",
+      "b422cfec": "8dddfaf8",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "e1e506cf",
+      "fa402287": "993f8bab"
+    },
+    "source": "19a18b7f",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "0ae05fb7",
+    "weapon": "01b42dd9",
+    "kit": "7b0b69c1",
+    "parts": {
+      "5630957f": "756b4863",
+      "75755b8b": "3a32a110",
+      "910d7bb4": "a3c8248d",
+      "972acd59": "f4bac2a0",
+      "a06e8236": "8c30ab93",
+      "a0ff9c8c": "fda206a2",
+      "b007e560": "847c8e67",
+      "b422cfec": "8dddfaf8",
+      "ca0e029f": "9ea65f52",
+      "d9d57ad7": "cdba5e7a"
+    },
+    "source": "0ae05fb7",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "60566769",
+    "weapon": "5dd5e66d",
+    "kit": "74890579",
+    "parts": {
+      "2015fc8a": "a3c8248d",
+      "39adfa62": "68f95d4f",
+      "5630957f": "30e2574a",
+      "86e3a25b": "327f35e0",
+      "a06e8236": "d10e1b60",
+      "b007e560": "847c8e67",
+      "b422cfec": "e4f12915",
+      "ca0e029f": "9ea65f52",
+      "e235ac22": "145b6bbb",
+      "fa402287": "993f8bab"
+    },
+    "source": "weaponpreset_autorifle_assault_shop_pawn_02",
+    "sourceFile": "weapon_autorifle_assault/weaponinfo"
+  },
+  {
+    "id": "6c2e2a7a",
+    "weapon": "d20c3144",
+    "kit": "6b9f99fb",
+    "parts": {
+      "04e63784": "ea7a6369",
+      "101fe2be": "befba407",
+      "2dfe0234": "57890374",
+      "399d4bf8": "e9fa5ac4",
+      "3a1c76f6": "92e4edc6",
+      "4469d777": "77a8aa12",
+      "57cad568": "b06bfba8",
+      "866a777a": "824f2a44",
+      "8f2bfa46": "ca238d22",
+      "9592a4ef": "02b6274c",
+      "b610ad61": "1686aebf",
+      "c61bf458": "e491431a",
+      "d7e3f96b": "472885b2"
+    },
+    "source": "6c2e2a7a",
+    "sourceFile": "weapon_autorifle_battle/weaponinfo"
+  },
+  {
+    "id": "72a61793",
+    "weapon": "d20c3144",
+    "kit": "6b9f99fb",
+    "parts": {
+      "04e63784": "ea7a6369",
+      "101fe2be": "befba407",
+      "399d4bf8": "e9fa5ac4",
+      "3a1c76f6": "805f48bb",
+      "4469d777": "c9d3ce77",
+      "57cad568": "b06bfba8",
+      "866a777a": "ce2cc1fe",
+      "8f2bfa46": "fb5ee0d6",
+      "9592a4ef": "02b6274c",
+      "c61bf458": "e491431a",
+      "d7e3f96b": "7b031d14"
+    },
+    "source": "72a61793",
+    "sourceFile": "weapon_autorifle_battle/weaponinfo"
+  },
+  {
+    "id": "9f87f156",
+    "weapon": "d20c3144",
+    "kit": "6b9f99fb",
+    "parts": {
+      "04e63784": "ea7a6369",
+      "101fe2be": "befba407",
+      "399d4bf8": "e9fa5ac4",
+      "3a1c76f6": "92e4edc6",
+      "4469d777": "77a8aa12",
+      "57cad568": "b06bfba8",
+      "866a777a": "824f2a44",
+      "8f2bfa46": "fb5ee0d6",
+      "9592a4ef": "02b6274c",
+      "c61bf458": "e491431a",
+      "d7e3f96b": "7eecc10b"
+    },
+    "source": "9f87f156",
+    "sourceFile": "weapon_autorifle_battle/weaponinfo"
+  },
+  {
+    "id": "65f329a5",
+    "weapon": "1cdd313e",
+    "kit": "f1ed4101",
+    "parts": {
+      "1ce22f73": "e7574f43",
+      "37cca895": "3b3eb55d",
+      "480546e9": "70092165",
+      "5dbd085d": "5cd36538",
+      "5f7b9511": "88829f8d",
+      "939ef002": "6e7062a0",
+      "94e13db5": "13229dd1",
+      "b89af8b2": "d197dfd3",
+      "d0c15a3b": "7549ab39",
+      "dbd3ca8f": "3af0dcb8",
+      "fb42d686": "b7af74ed"
+    },
+    "source": "65f329a5",
+    "sourceFile": "weapon_autorifle_bullpup/weaponinfo"
+  },
+  {
+    "id": "11cf7204",
+    "weapon": "1cdd313e",
+    "kit": "f1ed4101",
+    "parts": {
+      "1ce22f73": "a822d0db",
+      "37cca895": "3b3eb55d",
+      "480546e9": "70092165",
+      "59b77b43": "39ddc11d",
+      "5dbd085d": "5cd36538",
+      "939ef002": "6e7062a0",
+      "94e13db5": "13229dd1",
+      "b89af8b2": "d197dfd3",
+      "d0c15a3b": "7549ab39",
+      "dbd3ca8f": "3af0dcb8",
+      "fb42d686": "b7af74ed"
+    },
+    "source": "weaponpreset_autorifle_bullpup_character_francisco_01",
+    "sourceFile": "weapon_autorifle_bullpup/weaponinfo"
+  },
+  {
+    "id": "892a4e5b",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "d63df56e": "eda1a655",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_01",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "9bbe7383",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "e5185264",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_02",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "6c9f9546",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "c9ff5c90",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "d63df56e": "3bf0c2f2",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_03",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "7f58bab8",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "ce3d33a1",
+      "57515b88": "53f74b88",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "8d265c55",
+      "9d37d1a6": "f70aeb6b",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "bac978de",
+      "d63df56e": "3bf0c2f2",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_04",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "0ff4db92",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "57515b88": "82a128db",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "a801cf6d": "c46e2fae",
+      "d63df56e": "276d19eb",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_05",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "e57a869e",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "ce3d33a1",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "c0256dee",
+      "a6768e58": "0acbc3f4",
+      "a801cf6d": "cefbb8b9",
+      "d63df56e": "276d19eb",
+      "dfc84584": "58e0fedb",
+      "eefa72f4": "d56c1f76"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_06",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "f24d2043",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "f83a78a8",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0acbc3f4",
+      "d63df56e": "276d19eb",
+      "dfc84584": "58e0fedb",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_07",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "484ecc35",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "e33d26b3",
+      "11450f3a": "1a00c241",
+      "15cebad3": "d4afb193",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0acbc3f4",
+      "d63df56e": "3bf0c2f2",
+      "dfc84584": "58e0fedb",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_08",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "cca2d4ef",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "ce3d33a1",
+      "57515b88": "9308ffa4",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "c0256dee",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "bac978de",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_generic_09",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "e765e5e0",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "57515b88": "9308ffa4",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "c9ff5c90",
+      "9d37d1a6": "c0256dee",
+      "a6768e58": "0d4e3df8",
+      "d63df56e": "276d19eb",
+      "dfc84584": "58e0fedb",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "e765e5e0",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "034b2057",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "57515b88": "53f74b88",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "c9ff5c90",
+      "9d37d1a6": "f70aeb6b",
+      "a6768e58": "0acbc3f4",
+      "a801cf6d": "da9c96b2",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "034b2057",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "d795598a",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "d4afb193",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_law_01",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "6cd6840a",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "e33d26b3",
+      "11450f3a": "1a00c241",
+      "15cebad3": "e5185264",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "d63df56e": "eda1a655",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_law_02",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "9c2962af",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "ce3d33a1",
+      "57515b88": "53f74b88",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "bac978de",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_law_03",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "91a04d9d",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "8d265c55",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "a801cf6d": "799a1cb0",
+      "d63df56e": "eda1a655",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_law_04",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "16c457e7",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "bffa971c",
+      "57515b88": "53f74b88",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "8d265c55",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "799a1cb0",
+      "d63df56e": "3bf0c2f2",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_law_05",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "c4883370",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "57515b88": "9308ffa4",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "c9ff5c90",
+      "9d37d1a6": "f70aeb6b",
+      "a6768e58": "0acbc3f4",
+      "a801cf6d": "cefbb8b9",
+      "d63df56e": "276d19eb",
+      "dfc84584": "58e0fedb",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_law_06",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "cc422862",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "11450f3a": "1a00c241",
+      "15cebad3": "d4afb193",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "f70aeb6b",
+      "a6768e58": "456f700d",
+      "a801cf6d": "bac978de",
+      "d63df56e": "276d19eb",
+      "dfc84584": "2b2bf784",
+      "e4c43b15": "950a6270",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "cc422862",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "027f94dc",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "ce3d33a1",
+      "8b1087b1": "0c05c5c7",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "d56c1f76"
+    },
+    "source": "027f94dc",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "799036ea",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2f384f1f",
+      "19164e97": "ce3d33a1",
+      "57515b88": "9308ffa4",
+      "8b1087b1": "0c05c5c7",
+      "908fd4ae": "8d265c55",
+      "9d37d1a6": "dcc9b6e9",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "799a1cb0",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "e4c43b15": "950a6270",
+      "eefa72f4": "d56c1f76"
+    },
+    "source": "799036ea",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "ead0a6c3",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "e33d26b3",
+      "11450f3a": "1a00c241",
+      "15cebad3": "e5185264",
+      "19164e97": "ce3d33a1",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "bac978de",
+      "d63df56e": "eda1a655",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "ead0a6c3",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "5642d722",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "d4afb193",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "d63df56e": "276d19eb",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "5642d722",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "70221cc6",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "908fd4ae": "8d265c55",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "bac978de",
+      "d63df56e": "3bf0c2f2",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_dirtycop_01",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "27c95a72",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "c0256dee",
+      "a6768e58": "0acbc3f4",
+      "d63df56e": "276d19eb",
+      "dfc84584": "58e0fedb",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_fchapter_01",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "a75d1a0a",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "d63df56e": "eda1a655",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_s4s_01",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "7f539ad9",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "11450f3a": "1a00c241",
+      "15cebad3": "d4afb193",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "5242f7d1",
+      "d63df56e": "276d19eb",
+      "dfc84584": "d5149c20",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_ambient_ptt_01",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "3bed6896",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2f384f1f",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "456f700d",
+      "a801cf6d": "bac978de",
+      "d63df56e": "276d19eb",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "3bed6896",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "d335177f",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "e5185264",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "c0256dee",
+      "a6768e58": "456f700d",
+      "d63df56e": "276d19eb",
+      "dfc84584": "d5149c20",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "d335177f",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "0a47d1c8",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "8a8d1d4b",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0acbc3f4",
+      "a801cf6d": "c46e2fae",
+      "d63df56e": "dbb90284",
+      "dfc84584": "2b2bf784",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "0a47d1c8",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "0dc08183",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "87b76fad",
+      "11450f3a": "1a00c241",
+      "15cebad3": "8a8d1d4b",
+      "19164e97": "bffa971c",
+      "8b1087b1": "0c05c5c7",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "cefbb8b9",
+      "d63df56e": "dbb90284",
+      "dfc84584": "58e0fedb",
+      "eefa72f4": "d56c1f76"
+    },
+    "source": "0dc08183",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "3f9d0867",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2f384f1f",
+      "19164e97": "ce3d33a1",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "d63df56e": "276d19eb",
+      "dfc84584": "4fe8c0f5",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "3f9d0867",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "46e2cb02",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "e33d26b3",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "bac978de",
+      "d63df56e": "eda1a655",
+      "dfc84584": "4fe8c0f5",
+      "e4c43b15": "950a6270",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_mission_bil_final_01",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "58d96eef",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "e33d26b3",
+      "11450f3a": "1a00c241",
+      "15cebad3": "2910c2cc",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "799a1cb0",
+      "d63df56e": "eda1a655",
+      "dfc84584": "4fe8c0f5",
+      "e4c43b15": "950a6270",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_mission_bil_final_02",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "6298826d",
+    "weapon": "298d4e30",
+    "kit": "ca5732be",
+    "parts": {
+      "0b2c9ad2": "d102823e",
+      "11450f3a": "1a00c241",
+      "15cebad3": "4482f9b0",
+      "19164e97": "bffa971c",
+      "8b1087b1": "39c3a142",
+      "9d37d1a6": "9ba8a4f5",
+      "a6768e58": "0d4e3df8",
+      "a801cf6d": "799a1cb0",
+      "d63df56e": "eda1a655",
+      "dfc84584": "4fe8c0f5",
+      "e4c43b15": "950a6270",
+      "eefa72f4": "03aafbf3"
+    },
+    "source": "weaponpreset_autorifle_carbine_mission_bil_final_03",
+    "sourceFile": "weapon_autorifle_carbine/weaponinfo"
+  },
+  {
+    "id": "eac506dd",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "07ef6cf5": "98ae8990",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "cbd9d028",
+      "c1c76271": "e54f4802",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "ea18e520",
+      "eff157ab": "59ffcff5",
+      "f7e63d5e": "4a0639b1",
+      "fc830a40": "e7be1115",
+      "ff1a8f7c": "57fb9924"
+    },
+    "source": "weaponpreset_autorifle_special_ambient_generic_01",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "0e73ce3a",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "07ef6cf5": "98ae8990",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "2ccaa71e",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "ea18e520",
+      "eff157ab": "b4f613bd",
+      "f7e63d5e": "604f6643",
+      "fc830a40": "e7be1115",
+      "ff1a8f7c": "57fb9924"
+    },
+    "source": "weaponpreset_autorifle_special_ambient_generic_03",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "be3ba966",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "0762cae7": "bfb9dcee",
+      "07ef6cf5": "aa6e2d0f",
+      "4c3512cf": "83d521a5",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "9b083a9c",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "d1b184c9",
+      "eff157ab": "cfcd58d8",
+      "f208c2f0": "a774730f",
+      "f7e63d5e": "4a0639b1",
+      "fc830a40": "e7be1115",
+      "ff1a8f7c": "6a573ddb"
+    },
+    "source": "weaponpreset_autorifle_special_ambient_military_01",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "5fc52f92",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "07ef6cf5": "aa6e2d0f",
+      "4c3512cf": "83d521a5",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "9b083a9c",
+      "c1c76271": "e54f4802",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "64fe8d75",
+      "eff157ab": "59ffcff5",
+      "f208c2f0": "910ac650",
+      "f7e63d5e": "604f6643",
+      "fc830a40": "14956ac3",
+      "ff1a8f7c": "24782271"
+    },
+    "source": "weaponpreset_autorifle_special_mission_coa_ship_01",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "593f243c",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "0762cae7": "e968304a",
+      "07ef6cf5": "98ae8990",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "cbd9d028",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "dc56c99c",
+      "eff157ab": "59ffcff5",
+      "f208c2f0": "f019b910",
+      "f7e63d5e": "4a0639b1",
+      "fc830a40": "e7be1115",
+      "ff1a8f7c": "24782271"
+    },
+    "source": "weaponpreset_autorifle_special_mission_coa_raid_01",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "2bbec938",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "0762cae7": "e968304a",
+      "07ef6cf5": "98ae8990",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "cbd9d028",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "d1b184c9",
+      "eff157ab": "59ffcff5",
+      "f208c2f0": "f019b910",
+      "f7e63d5e": "4a0639b1",
+      "fc830a40": "e7be1115",
+      "ff1a8f7c": "24782271"
+    },
+    "source": "weaponpreset_autorifle_special_mission_coa_raid_02",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "1c586962",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "07ef6cf5": "98ae8990",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "9b083a9c",
+      "c1c76271": "e54f4802",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "ea18e520",
+      "eff157ab": "cfcd58d8",
+      "f208c2f0": "a774730f",
+      "f7e63d5e": "4a0639b1",
+      "fc830a40": "e7be1115",
+      "ff1a8f7c": "6a573ddb"
+    },
+    "source": "weaponpreset_autorifle_special_mission_bil_final_01",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "2e780da1",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "07ef6cf5": "98ae8990",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "9b083a9c",
+      "c1c76271": "e54f4802",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "ea18e520",
+      "eff157ab": "cfcd58d8",
+      "f208c2f0": "c7d07a01",
+      "f7e63d5e": "4a0639b1",
+      "fc830a40": "14956ac3",
+      "ff1a8f7c": "6a573ddb"
+    },
+    "source": "weaponpreset_autorifle_special_mission_bil_final_02",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "37ae200d",
+    "weapon": "b371b958",
+    "kit": "5c7b1989",
+    "parts": {
+      "07ef6cf5": "aa6e2d0f",
+      "92858074": "33bc7b8f",
+      "98a9842b": "a6a4624e",
+      "bd53ed9a": "9b083a9c",
+      "c1c76271": "e54f4802",
+      "ce55c9b8": "8fcac482",
+      "eb26e538": "ea18e520",
+      "eff157ab": "cfcd58d8",
+      "f208c2f0": "d4bd8258",
+      "f7e63d5e": "604f6643",
+      "fc830a40": "14956ac3",
+      "ff1a8f7c": "6a573ddb"
+    },
+    "source": "weaponpreset_autorifle_special_mission_bil_final_03",
+    "sourceFile": "weapon_autorifle_special/weaponinfo"
+  },
+  {
+    "id": "ae5e52c0",
+    "weapon": "d1882243",
+    "kit": "25a22ed2",
+    "parts": {
+      "129e6131": "37f7f2da",
+      "23670bae": "c0bdd838",
+      "283b4464": "ed3600d8",
+      "2b1966cd": "71014384",
+      "5a2d7964": "7bfd7eb5",
+      "5bf461bd": "09f9d96c",
+      "75c60257": "25e097c5",
+      "893952cc": "4a54c2bb",
+      "9bfb7d4e": "cbe5b845",
+      "ade234a7": "8f931b3a",
+      "b0766b76": "088f0988",
+      "dfbc64db": "9902b80a"
+    },
+    "source": "ae5e52c0",
+    "sourceFile": "weapon_heavy_combatmg/weaponinfo"
+  },
+  {
+    "id": "be776f6a",
+    "weapon": "f2fb85f4",
+    "kit": "a1bf5c2b",
+    "parts": {
+      "319de57a": "c08f7b81",
+      "36ff043e": "8093feb4",
+      "40844537": "7f096f90",
+      "480b65aa": "11c33723",
+      "504e40ab": "a79ef6c5",
+      "79a55ad3": "1b31db19",
+      "8ad90b8e": "885dc69d",
+      "ad5fbf30": "999903eb",
+      "d1cb4b44": "653c3a97",
+      "df931412": "7045d3c4"
+    },
+    "source": "weaponpreset_heavy_gpmg_standard",
+    "sourceFile": "weapon_heavy_gpmg/weaponinfo"
+  },
+  {
+    "id": "efdaf5b7",
+    "weapon": "9a605b86",
+    "kit": "28dbdbe2",
+    "parts": {
+      "43062157": "c16d5888",
+      "499d1b91": "6efc306f",
+      "5e8e4dcf": "6352131d",
+      "69ce2add": "5c7f1241",
+      "a52b7c33": "ca8e5634"
+    },
+    "source": "efdaf5b7",
+    "sourceFile": "weapon_launched_compactgl/weaponinfo"
+  },
+  {
+    "id": "55bd1c2b",
+    "weapon": "a0f6d6a7",
+    "kit": "b4728725",
+    "parts": {
+      "67aa8e9c": "36d1dba0",
+      "8a374cc4": "fa32dec2",
+      "9649f2df": "8d410361",
+      "c771068f": "f1e22b6f",
+      "d2d947ae": "a73204b2",
+      "d2f8cc54": "2367dc88",
+      "e4698365": "6a89a4d9"
+    },
+    "source": "55bd1c2b",
+    "sourceFile": "weapon_pistol_civilian/weaponinfo"
+  },
+  {
+    "id": "608331b7",
+    "weapon": "a0f6d6a7",
+    "kit": "b4728725",
+    "parts": {
+      "67aa8e9c": "36d1dba0",
+      "8a374cc4": "fa32dec2",
+      "9649f2df": "2d2be48e",
+      "c771068f": "007cc8a4",
+      "d2d947ae": "a73204b2",
+      "d2f8cc54": "9dd9d172",
+      "e4698365": "6a89a4d9"
+    },
+    "source": "608331b7",
+    "sourceFile": "weapon_pistol_civilian/weaponinfo"
+  },
+  {
+    "id": "726dd58c",
+    "weapon": "a0f6d6a7",
+    "kit": "b4728725",
+    "parts": {
+      "67aa8e9c": "36d1dba0",
+      "8a374cc4": "fa32dec2",
+      "9649f2df": "2d2be48e",
+      "c771068f": "007cc8a4",
+      "d2d947ae": "a73204b2",
+      "d2f8cc54": "b02075ff",
+      "e4698365": "6a89a4d9"
+    },
+    "source": "weaponpreset_pistol_civilian_ambient_generic_03",
+    "sourceFile": "weapon_pistol_civilian/weaponinfo"
+  },
+  {
+    "id": "838877c1",
+    "weapon": "a0f6d6a7",
+    "kit": "b4728725",
+    "parts": {
+      "67aa8e9c": "36d1dba0",
+      "8a374cc4": "fa32dec2",
+      "9649f2df": "2d2be48e",
+      "c771068f": "007cc8a4",
+      "d2d947ae": "a73204b2",
+      "d2f8cc54": "7a440a47",
+      "e4698365": "6a89a4d9"
+    },
+    "source": "838877c1",
+    "sourceFile": "weapon_pistol_civilian/weaponinfo"
+  },
+  {
+    "id": "1463f044",
+    "weapon": "a0f6d6a7",
+    "kit": "b4728725",
+    "parts": {
+      "67aa8e9c": "36d1dba0",
+      "8a374cc4": "d65eec71",
+      "9649f2df": "2d2be48e",
+      "c771068f": "007cc8a4",
+      "d2d947ae": "a73204b2",
+      "d2f8cc54": "2367dc88",
+      "e4698365": "6a89a4d9"
+    },
+    "source": "1463f044",
+    "sourceFile": "weapon_pistol_civilian/weaponinfo"
+  },
+  {
+    "id": "9cc6aa41",
+    "weapon": "a0f6d6a7",
+    "kit": "b4728725",
+    "parts": {
+      "67aa8e9c": "36d1dba0",
+      "8a374cc4": "fa32dec2",
+      "9649f2df": "2d2be48e",
+      "c771068f": "007cc8a4",
+      "d2d947ae": "a73204b2",
+      "d2f8cc54": "8bbdad3a",
+      "e4698365": "6a89a4d9"
+    },
+    "source": "weaponpreset_pistol_civilian_ambient_generic_05",
+    "sourceFile": "weapon_pistol_civilian/weaponinfo"
+  },
+  {
+    "id": "ade84c84",
+    "weapon": "a0f6d6a7",
+    "kit": "b4728725",
+    "parts": {
+      "67aa8e9c": "36d1dba0",
+      "72b78039": "b652edc8",
+      "8a374cc4": "fa32dec2",
+      "c771068f": "007cc8a4",
+      "d2d947ae": "a73204b2",
+      "d2f8cc54": "42259a07",
+      "e4698365": "6a89a4d9"
+    },
+    "source": "ade84c84",
+    "sourceFile": "weapon_pistol_civilian/weaponinfo"
+  },
+  {
+    "id": "80c910be",
+    "weapon": "b46f4efe",
+    "kit": "da862409",
+    "parts": {
+      "155872eb": "5f5bc59f",
+      "386173cc": "9377e92e",
+      "56e2e477": "2ae4a682",
+      "741525ab": "505e4b62",
+      "747eb7eb": "67d95084",
+      "800eceb3": "b9b8643e",
+      "d819b52f": "8e5fdf83",
+      "e5120b4e": "ee48726a",
+      "fcd39fe0": "629f205a"
+    },
+    "source": "80c910be",
+    "sourceFile": "weapon_pistol_military/weaponinfo"
+  },
+  {
+    "id": "abaa060c",
+    "weapon": "362c337e",
+    "kit": "c4eef685",
+    "parts": {
+      "155872eb": "5f5bc59f",
+      "669aeeee": "01f12461",
+      "6caaf425": "97083091",
+      "741525ab": "eec89f67",
+      "747eb7eb": "798cf3eb",
+      "7e6ac7cc": "78dcc30c",
+      "add6759e": "03b35814",
+      "d819b52f": "5987eb56",
+      "e5120b4e": "ee48726a"
+    },
+    "source": "abaa060c",
+    "sourceFile": "weapon_pistol_military/weaponinfo"
+  },
+  {
+    "id": "c75ab9cd",
+    "weapon": "362c337e",
+    "kit": "c4eef685",
+    "parts": {
+      "155872eb": "3c7fcab1",
+      "39a25e94": "fdd8b912",
+      "741525ab": "505e4b62",
+      "747eb7eb": "67d95084",
+      "add6759e": "2ae4a682",
+      "d819b52f": "8e5fdf83",
+      "e5120b4e": "ee48726a",
+      "fcd39fe0": "629f205a"
+    },
+    "source": "weaponpreset_pistol_military_character_jason_01",
+    "sourceFile": "weapon_pistol_military/weaponinfo"
+  },
+  {
+    "id": "c7aeb256",
+    "weapon": "362c337e",
+    "kit": "c4eef685",
+    "parts": {
+      "155872eb": "3c7fcab1",
+      "386173cc": "50c0e27c",
+      "39a25e94": "fdd8b912",
+      "741525ab": "505e4b62",
+      "747eb7eb": "67d95084",
+      "add6759e": "2ae4a682",
+      "d819b52f": "8e5fdf83",
+      "e5120b4e": "ee48726a",
+      "fcd39fe0": "629f205a"
+    },
+    "source": "c7aeb256",
+    "sourceFile": "weapon_pistol_military/weaponinfo"
+  },
+  {
+    "id": "2233e495",
+    "weapon": "362c337e",
+    "kit": "c4eef685",
+    "parts": {
+      "155872eb": "3c7fcab1",
+      "386173cc": "50c0e27c",
+      "741525ab": "505e4b62",
+      "747eb7eb": "67d95084",
+      "add6759e": "2ae4a682",
+      "d819b52f": "8e5fdf83",
+      "e5120b4e": "ee48726a",
+      "fcd39fe0": "d9e83dc4"
+    },
+    "source": "weaponpreset_pistol_military_mission_mny_party_01",
+    "sourceFile": "weapon_pistol_military/weaponinfo"
+  },
+  {
+    "id": "218d1b9b",
+    "weapon": "b46f4efe",
+    "kit": "da862409",
+    "parts": {
+      "155872eb": "5f5bc59f",
+      "386173cc": "9377e92e",
+      "56e2e477": "2ae4a682",
+      "6caaf425": "97083091",
+      "741525ab": "eec89f67",
+      "747eb7eb": "67d95084",
+      "800eceb3": "b9b8643e",
+      "d819b52f": "8e5fdf83",
+      "e5120b4e": "ee48726a",
+      "fcd39fe0": "d9e83dc4"
+    },
+    "source": "218d1b9b",
+    "sourceFile": "weapon_pistol_military/weaponinfo"
+  },
+  {
+    "id": "1d52bfa3",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "548c62f1": "a789560f",
+      "a22589b9": "3bff743d",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "fd17e8ea",
+      "d1a2baf4": "82896332"
+    },
+    "source": "1d52bfa3",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "70cdf0d4",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "1d0eff0c": "51e8fd87",
+      "2bed60df": "7fdafdbc",
+      "548c62f1": "a789560f",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "82896332"
+    },
+    "source": "70cdf0d4",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "ce36f218",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "a22589b9": "3bff743d",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "fd17e8ea",
+      "d1a2baf4": "14a423ce"
+    },
+    "source": "ce36f218",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "3a48d5ac",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "2bed60df": "7fdafdbc",
+      "a22589b9": "3bff743d",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "82896332"
+    },
+    "source": "3a48d5ac",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "fbea5514",
+    "weapon": "58a6daa2",
+    "kit": "c8a93ddc",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "1d0eff0c": "08edaa1f",
+      "2bed60df": "7fdafdbc",
+      "35951902": "da1da920",
+      "548c62f1": "185fcfda",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "55e4ee0b",
+      "b5bac46e": "7e5e1a1f",
+      "cfe1986b": "ef4d4d55",
+      "f516f908": "73e9e610"
+    },
+    "source": "fbea5514",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "da66818d",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "fd17e8ea",
+      "d1a2baf4": "82896332"
+    },
+    "source": "weaponpreset_pistol_polymer_ambient_law_01",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "d8d77e6b",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "c341b5d9"
+    },
+    "source": "weaponpreset_pistol_polymer_ambient_law_02",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "c65dd978",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "2bed60df": "7fdafdbc",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "82896332"
+    },
+    "source": "weaponpreset_pistol_polymer_ambient_law_03",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "b53fb73c",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "2bed60df": "7fdafdbc",
+      "35951902": "da1da920",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "c341b5d9"
+    },
+    "source": "weaponpreset_pistol_polymer_ambient_law_04",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "a2c31243",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "1d0eff0c": "4d521c5e",
+      "2bed60df": "7fdafdbc",
+      "35951902": "da1da920",
+      "a22589b9": "3bff743d",
+      "ac2fa8cb": "2c5f7133",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "c341b5d9"
+    },
+    "source": "weaponpreset_pistol_polymer_ambient_law_05",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "843c2588",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "1e2cd4ce",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "c341b5d9"
+    },
+    "source": "weaponpreset_pistol_polymer_character_lucia_01",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "81b2737c",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "8a9e6ff7",
+      "18a2e7a5": "bd1876db",
+      "1d0eff0c": "4d521c5e",
+      "a22589b9": "3bff743d",
+      "ac2fa8cb": "1e2cd4ce",
+      "b580ddab": "55e4ee0b",
+      "cfe1986b": "fd17e8ea",
+      "d1a2baf4": "c341b5d9"
+    },
+    "source": "81b2737c",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "26280adf",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "1d0eff0c": "3fb2591a",
+      "35951902": "da1da920",
+      "548c62f1": "a789560f",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "1e2cd4ce",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "82896332"
+    },
+    "source": "26280adf",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "d0b934a7",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "a22589b9": "3bff743d",
+      "ac2fa8cb": "1e2cd4ce",
+      "b580ddab": "55e4ee0b",
+      "cfe1986b": "fd17e8ea",
+      "d1a2baf4": "82896332"
+    },
+    "source": "d0b934a7",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "b58eb7ce",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "8a9e6ff7",
+      "1d0eff0c": "3fb2591a",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "1e2cd4ce",
+      "b580ddab": "55e4ee0b",
+      "cfe1986b": "ef4d4d55",
+      "d1a2baf4": "c341b5d9"
+    },
+    "source": "weaponpreset_pistol_polymer_ambient_law_06",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "b6735b06",
+    "weapon": "58a6daa2",
+    "kit": "c8a93ddc",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "1d0eff0c": "4d521c5e",
+      "2bed60df": "7fdafdbc",
+      "35951902": "da1da920",
+      "548c62f1": "fa359386",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "1e2cd4ce",
+      "b580ddab": "1f1e807f",
+      "b5bac46e": "14a423ce",
+      "cfe1986b": "ef4d4d55",
+      "f516f908": "73e9e610"
+    },
+    "source": "b6735b06",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "1e38fa31",
+    "weapon": "5875b5dc",
+    "kit": "8926a49b",
+    "parts": {
+      "0a8f7d14": "5ff0d82f",
+      "548c62f1": "4cdd20b8",
+      "a22589b9": "dab26dd0",
+      "ac2fa8cb": "1e2cd4ce",
+      "b580ddab": "1f1e807f",
+      "cfe1986b": "fd17e8ea",
+      "d1a2baf4": "82896332"
+    },
+    "source": "1e38fa31",
+    "sourceFile": "weapon_pistol_polymer/weaponinfo"
+  },
+  {
+    "id": "11dc5488",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "4eb1a5df",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "9ba8cbfe",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "c81b0d17": "38f5754c",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "11dc5488",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "33656262",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "9b92b564",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "c08d9253",
+      "a0372eec": "49eea88b",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "33656262",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "3ba30cd2",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "9b92b564",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "c08d9253",
+      "a0372eec": "49eea88b",
+      "c5b5bc6f": "08ac41c7",
+      "e31b4727": "895df602",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "3ba30cd2",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "3faa824b",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "c08d9253",
+      "a0372eec": "49eea88b",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "f14eb819": "f1eef8f5",
+      "f7503ae7": "68553697"
+    },
+    "source": "weaponpreset_pistol_service_mission_mnykidnp_suppressed_01",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "7fb6b08e",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "49eea88b",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "7fb6b08e",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "37695979",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "49eea88b",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "da4a8058": "6ab4b4ad",
+      "e31b4727": "895df602",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "37695979",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "e26d23a3",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "c08d9253",
+      "a0372eec": "9ba8cbfe",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "c81b0d17": "38f5754c",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "weaponpreset_pistol_service_mission_mnykidnp_flash_01",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "26311230",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "9b92b564",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "c08d9253",
+      "a0372eec": "49eea88b",
+      "c2ecd281": "a500eb8e",
+      "c5b5bc6f": "08ac41c7",
+      "f14eb819": "f1eef8f5",
+      "f7503ae7": "91f589df"
+    },
+    "source": "26311230",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "dbf1fa97",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "9b92b564",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "c08d9253",
+      "a0372eec": "9ba8cbfe",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "c81b0d17": "38f5754c",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "weaponpreset_pistol_service_ambient_dirtycop_01",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "279054ef",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "4eb1a5df",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "49eea88b",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "e31b4727": "895df602",
+      "f14eb819": "f1eef8f5",
+      "f7503ae7": "68553697"
+    },
+    "source": "279054ef",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "0a7c0578",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "5bee4058",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "9ba8cbfe",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "f14eb819": "f1eef8f5"
+    },
+    "source": "0a7c0578",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "63de9893",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "4eb1a5df",
+      "9f76b69d": "c08d9253",
+      "a0372eec": "49eea88b",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "e31b4727": "895df602",
+      "f14eb819": "2f54897f",
+      "f7503ae7": "68553697"
+    },
+    "source": "63de9893",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "58b16a14",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "9b92b564",
+      "907f4f9e": "4eb1a5df",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "9ba8cbfe",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "6f27ddd5",
+      "da4a8058": "6ab4b4ad",
+      "e31b4727": "79c256cf",
+      "f14eb819": "2f54897f",
+      "f7503ae7": "40fa16b8"
+    },
+    "source": "58b16a14",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "08cfd1d2",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "4eb1a5df",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "9ba8cbfe",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "da4a8058": "6ab4b4ad",
+      "f14eb819": "f1eef8f5",
+      "f7503ae7": "4dc6b051"
+    },
+    "source": "08cfd1d2",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "ed7feb7b",
+    "weapon": "63701876",
+    "kit": "3ca840bd",
+    "parts": {
+      "2c3af0a6": "8cff983e",
+      "907f4f9e": "4eb1a5df",
+      "9f76b69d": "d2e336fe",
+      "a0372eec": "9ba8cbfe",
+      "c2ecd281": "e5c06049",
+      "c5b5bc6f": "08ac41c7",
+      "f14eb819": "2f54897f"
+    },
+    "source": "ed7feb7b",
+    "sourceFile": "weapon_pistol_service/weaponinfo"
+  },
+  {
+    "id": "aeb35fca",
+    "weapon": "9fcad864",
+    "kit": "b20f551e",
+    "parts": {
+      "4a23a3b0": "ba33c783",
+      "567ab941": "54b980cf",
+      "73104416": "1f865c42",
+      "7337715e": "aefa0506",
+      "835411ac": "4b27e3b3",
+      "908964cb": "9c0b07ad",
+      "ffa045cd": "7bd36cba"
+    },
+    "source": "aeb35fca",
+    "sourceFile": "weapon_pistol_tactical/weaponinfo"
+  },
+  {
+    "id": "2810265d",
+    "weapon": "9fcad864",
+    "kit": "b20f551e",
+    "parts": {
+      "4a23a3b0": "ba33c783",
+      "567ab941": "54b980cf",
+      "73104416": "1f865c42",
+      "7337715e": "aefa0506",
+      "835411ac": "4b27e3b3",
+      "908964cb": "9c0b07ad",
+      "ffa045cd": "2a496ce7"
+    },
+    "source": "weaponpreset_pistol_tactical_character_mendez_01",
+    "sourceFile": "weapon_pistol_tactical/weaponinfo"
+  },
+  {
+    "id": "d516f23e",
+    "weapon": "9fcad864",
+    "kit": "b20f551e",
+    "parts": {
+      "4a23a3b0": "ba33c783",
+      "4bfdee3a": "2cab0800",
+      "567ab941": "54b980cf",
+      "73104416": "1f865c42",
+      "7337715e": "aefa0506",
+      "835411ac": "4b27e3b3",
+      "908964cb": "9c0b07ad",
+      "ffa045cd": "2a496ce7"
+    },
+    "source": "weaponpreset_pistol_tactical_character_nate_01",
+    "sourceFile": "weapon_pistol_tactical/weaponinfo"
+  },
+  {
+    "id": "8a664ac5",
+    "weapon": "9fcad864",
+    "kit": "b20f551e",
+    "parts": {
+      "4a23a3b0": "ba33c783",
+      "567ab941": "54b980cf",
+      "73104416": "1f865c42",
+      "7337715e": "aefa0506",
+      "835411ac": "4b27e3b3",
+      "908964cb": "9c0b07ad",
+      "b4e331e4": "d87983c7",
+      "ffa045cd": "c18f7831"
+    },
+    "source": "weaponpreset_pistol_tactical_ambient_law_01",
+    "sourceFile": "weapon_pistol_tactical/weaponinfo"
+  },
+  {
+    "id": "3b7b3448",
+    "weapon": "9fcad864",
+    "kit": "b20f551e",
+    "parts": {
+      "4a23a3b0": "ba33c783",
+      "4bfdee3a": "2cab0800",
+      "567ab941": "54b980cf",
+      "73104416": "1f865c42",
+      "7337715e": "aefa0506",
+      "835411ac": "5c76b3ad",
+      "908964cb": "9c0b07ad",
+      "b4e331e4": "e9b02634",
+      "ffa045cd": "7bd36cba"
+    },
+    "source": "weaponpreset_pistol_tactical_mission_coa_ship_01",
+    "sourceFile": "weapon_pistol_tactical/weaponinfo"
+  },
+  {
+    "id": "1e908dd8",
+    "weapon": "b0942fb7",
+    "kit": "7ddb40fe",
+    "parts": {
+      "2be9c133": "7345a6a8",
+      "5c1e8587": "6488ccea",
+      "68ce64da": "3b07612a",
+      "b54315c0": "dbef5706",
+      "e95ff760": "5d8cbb9c"
+    },
+    "source": "1e908dd8",
+    "sourceFile": "weapon_revolver_civilian/weaponinfo"
+  },
+  {
+    "id": "33dd1a93",
+    "weapon": "40c2bfb8",
+    "kit": "a286d3ba",
+    "parts": {
+      "11ff9864": "64a178f1",
+      "6b88f101": "8aac039d",
+      "a1471386": "e32c96e1",
+      "a77d22e8": "6ff713cd",
+      "d0a57453": "2aee21d2",
+      "d243d714": "c83c63f5"
+    },
+    "source": "33dd1a93",
+    "sourceFile": "weapon_revolver_compact/weaponinfo"
+  },
+  {
+    "id": "2e6b942d",
+    "weapon": "796a1f2a",
+    "kit": "0c7ed785",
+    "parts": {
+      "50a2b0dd": "0b9eb95c",
+      "5192b405": "481d1e00",
+      "547c6158": "e9b2cf80",
+      "ce4eccf2": "80d05ef3",
+      "f7fbd35c": "3f69a34e"
+    },
+    "source": "2e6b942d",
+    "sourceFile": "weapon_revolver_long/weaponinfo"
+  },
+  {
+    "id": "76afb90d",
+    "weapon": "796a1f2a",
+    "kit": "0c7ed785",
+    "parts": {
+      "50a2b0dd": "0b9eb95c",
+      "5192b405": "481d1e00",
+      "547c6158": "3db9c836",
+      "a9c24858": "37d996e1",
+      "ce4eccf2": "f40c4569",
+      "f7fbd35c": "3f69a34e"
+    },
+    "source": "76afb90d",
+    "sourceFile": "weapon_revolver_long/weaponinfo"
+  },
+  {
+    "id": "e50048b8",
+    "weapon": "796a1f2a",
+    "kit": "0c7ed785",
+    "parts": {
+      "50a2b0dd": "0b9eb95c",
+      "5192b405": "481d1e00",
+      "547c6158": "3db9c836",
+      "a9c24858": "d9ac85a8",
+      "ce4eccf2": "56481c72",
+      "e6dba98b": "f542ffdd",
+      "f7fbd35c": "0574a516"
+    },
+    "source": "e50048b8",
+    "sourceFile": "weapon_revolver_long/weaponinfo"
+  },
+  {
+    "id": "36369293",
+    "weapon": "63900e61",
+    "kit": "bcd9891e",
+    "parts": {
+      "0fe78176": "6761281d",
+      "42ff17f1": "7bd095f6",
+      "9b4ac63a": "75959292",
+      "ac694091": "41be9ac7",
+      "d59b93a7": "3d1f543f"
+    },
+    "source": "weaponpreset_revolver_magnum_character_kordell_01",
+    "sourceFile": "weapon_revolver_magnum/weaponinfo"
+  },
+  {
+    "id": "60f32410",
+    "weapon": "63900e61",
+    "kit": "bcd9891e",
+    "parts": {
+      "0fe78176": "6761281d",
+      "42ff17f1": "6f9bd0bc",
+      "9b4ac63a": "75959292",
+      "ac694091": "fbb67209",
+      "d59b93a7": "3d1f543f"
+    },
+    "source": "60f32410",
+    "sourceFile": "weapon_revolver_magnum/weaponinfo"
+  },
+  {
+    "id": "aeb63f91",
+    "weapon": "63900e61",
+    "kit": "bcd9891e",
+    "parts": {
+      "0fe78176": "6761281d",
+      "42ff17f1": "6f9bd0bc",
+      "9b4ac63a": "2337edd4",
+      "ac694091": "fbb67209",
+      "d59b93a7": "3d1f543f"
+    },
+    "source": "aeb63f91",
+    "sourceFile": "weapon_revolver_magnum/weaponinfo"
+  },
+  {
+    "id": "794ef581",
+    "weapon": "62315124",
+    "kit": "e0a915ad",
+    "parts": {
+      "1a4fa682": "1e3588d9",
+      "23b49915": "d2e3ffec",
+      "3a0220bc": "1fa0df46",
+      "3be6c585": "16e7a6aa",
+      "529f9d5d": "ea798e50",
+      "7c007222": "7f5c15be",
+      "97848529": "66380051",
+      "97aef7d1": "a082f909",
+      "97e4aa6b": "d0653d95",
+      "bf044503": "67d0b629",
+      "ecfab70e": "c38af2b1",
+      "fe5ea24d": "b2678d98"
+    },
+    "source": "794ef581",
+    "sourceFile": "weapon_shotgun_auto/weaponinfo"
+  },
+  {
+    "id": "83d1eece",
+    "weapon": "62315124",
+    "kit": "e0a915ad",
+    "parts": {
+      "1a4fa682": "6c8b2583",
+      "23b49915": "d2e3ffec",
+      "3a0220bc": "0e4e3ca1",
+      "3be6c585": "16e7a6aa",
+      "529f9d5d": "ea798e50",
+      "7c007222": "7f5c15be",
+      "97848529": "66380051",
+      "97aef7d1": "a082f909",
+      "bf044503": "67d0b629",
+      "ecfab70e": "c38af2b1",
+      "fe5ea24d": "b2678d98"
+    },
+    "source": "83d1eece",
+    "sourceFile": "weapon_shotgun_auto/weaponinfo"
+  },
+  {
+    "id": "7a9956b5",
+    "weapon": "a4c51aae",
+    "kit": "4bca61cf",
+    "parts": {
+      "0478ddf5": "4f9d0373",
+      "3e61bddb": "4c8209b3",
+      "95ce4cb2": "ee5bb9ff",
+      "a58ed36f": "b82af9a0",
+      "c5b7b773": "bf435c48",
+      "e57b42c9": "8db69623",
+      "e5cac313": "d964e748",
+      "e70cc3bc": "3256321f",
+      "f1a766e4": "f3264b96"
+    },
+    "source": "weaponpreset_shotgun_combat_ambient_generic_01",
+    "sourceFile": "weapon_shotgun_combat/weaponinfo"
+  },
+  {
+    "id": "2d2dde5f",
+    "weapon": "a4c51aae",
+    "kit": "4bca61cf",
+    "parts": {
+      "0478ddf5": "4f9d0373",
+      "3e61bddb": "4c8209b3",
+      "95ce4cb2": "ee5bb9ff",
+      "a58ed36f": "384679d9",
+      "c5b7b773": "bf435c48",
+      "cc7f06b8": "6804493c",
+      "d76422f8": "691a225d",
+      "e57b42c9": "8db69623",
+      "e5cac313": "d964e748",
+      "e70cc3bc": "3256321f",
+      "f1a766e4": "be1ce184"
+    },
+    "source": "weaponpreset_shotgun_combat_mission_bil_final_01",
+    "sourceFile": "weapon_shotgun_combat/weaponinfo"
+  },
+  {
+    "id": "db77baf4",
+    "weapon": "a4c51aae",
+    "kit": "4bca61cf",
+    "parts": {
+      "0478ddf5": "4f9d0373",
+      "3e61bddb": "4c8209b3",
+      "95ce4cb2": "ee5bb9ff",
+      "a58ed36f": "384679d9",
+      "c5b7b773": "bf435c48",
+      "e57b42c9": "8db69623",
+      "e5cac313": "d964e748",
+      "e70cc3bc": "3256321f",
+      "f1a766e4": "f3264b96"
+    },
+    "source": "weaponpreset_shotgun_combat_mission_bil_final_02",
+    "sourceFile": "weapon_shotgun_combat/weaponinfo"
+  },
+  {
+    "id": "46be2146",
+    "weapon": "6ee185ac",
+    "kit": "20e33e89",
+    "parts": {
+      "0c0567ae": "78a77df0",
+      "7d657720": "00c691a4",
+      "904b2244": "939011a3",
+      "a8cef847": "77250ecf",
+      "c129d692": "c2986655"
+    },
+    "source": "46be2146",
+    "sourceFile": "weapon_shotgun_double/weaponinfo"
+  },
+  {
+    "id": "bb12ae59",
+    "weapon": "6ee185ac",
+    "kit": "20e33e89",
+    "parts": {
+      "0c0567ae": "78a77df0",
+      "7d657720": "00c691a4",
+      "904b2244": "8dad100a",
+      "a8cef847": "77250ecf",
+      "c129d692": "c2986655"
+    },
+    "source": "bb12ae59",
+    "sourceFile": "weapon_shotgun_double/weaponinfo"
+  },
+  {
+    "id": "99261c51",
+    "weapon": "73c0e6bd",
+    "kit": "33a00291",
+    "parts": {
+      "181ea60f": "dc6f5e9a",
+      "30472525": "d3a5b7c4",
+      "54f84ee0": "f91500eb",
+      "78e73dd0": "07ca98b8",
+      "7bed779f": "7e6c9ba8",
+      "8dc06053": "a657bdaf",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "d1f4b261"
+    },
+    "source": "99261c51",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "45be4305",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "13b596cf": "07ca98b8",
+      "54f84ee0": "f91500eb",
+      "7bed779f": "c0c11257",
+      "8dc06053": "a657bdaf",
+      "c52da6a6": "c470ae9d",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "533c104d",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "d1f4b261"
+    },
+    "source": "45be4305",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "8b5ed727",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "13b596cf": "07ca98b8",
+      "54f84ee0": "f91500eb",
+      "7bed779f": "7e6c9ba8",
+      "c52da6a6": "e84af651",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "a5b75c47",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "56a8bbcb"
+    },
+    "source": "weaponpreset_shotgun_pumpaction_ambient_law_01",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "fca4b9a1",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "126441a5": "221ece68",
+      "13b596cf": "3187151c",
+      "54f84ee0": "f91500eb",
+      "91d5115b": "3331a592",
+      "c52da6a6": "c470ae9d",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "a5b75c47",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "56a8bbcb"
+    },
+    "source": "weaponpreset_shotgun_pumpaction_ambient_law_02",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "ecf21a3c",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "126441a5": "c4945efb",
+      "13b596cf": "64c8511f",
+      "54f84ee0": "f91500eb",
+      "8dc06053": "a657bdaf",
+      "91d5115b": "3331a592",
+      "c52da6a6": "e84af651",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "0fc49ed1",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "2c2966c9"
+    },
+    "source": "weaponpreset_shotgun_pumpaction_ambient_law_03",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "2dc0f11c",
+    "weapon": "73c0e6bd",
+    "kit": "33a00291",
+    "parts": {
+      "181ea60f": "dc6f5e9a",
+      "30472525": "d3a5b7c4",
+      "54f84ee0": "f91500eb",
+      "5b2f1205": "7cd2468c",
+      "78e73dd0": "07ca98b8",
+      "7bed779f": "c0c11257",
+      "8dc06053": "8aa88651",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "56a8bbcb"
+    },
+    "source": "2dc0f11c",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "bf01299c",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "126441a5": "866b8b8c",
+      "13b596cf": "3187151c",
+      "54f84ee0": "f91500eb",
+      "8dc06053": "a657bdaf",
+      "91d5115b": "3331a592",
+      "c52da6a6": "c470ae9d",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "533c104d",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "2c2966c9"
+    },
+    "source": "weaponpreset_shotgun_pumpaction_ambient_dirtycop_01",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "05179809",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "13b596cf": "3187151c",
+      "54f84ee0": "f91500eb",
+      "7bed779f": "7e6c9ba8",
+      "c52da6a6": "c470ae9d",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "a5b75c47",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "2c2966c9"
+    },
+    "source": "05179809",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "39ef8058",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "13b596cf": "07ca98b8",
+      "54f84ee0": "f91500eb",
+      "7bed779f": "c0c11257",
+      "c52da6a6": "e84af651",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "a5b75c47",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "56a8bbcb"
+    },
+    "source": "39ef8058",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "6c1a64ad",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "13b596cf": "3187151c",
+      "54f84ee0": "f91500eb",
+      "7bed779f": "c0c11257",
+      "c52da6a6": "e84af651",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "a5b75c47",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "2c2966c9"
+    },
+    "source": "6c1a64ad",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "9712baa1",
+    "weapon": "f238661c",
+    "kit": "5e3316e5",
+    "parts": {
+      "13b596cf": "07ca98b8",
+      "54f84ee0": "f91500eb",
+      "7bed779f": "c0c11257",
+      "8dc06053": "a657bdaf",
+      "c52da6a6": "c470ae9d",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dae7139a": "533c104d",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "56a8bbcb"
+    },
+    "source": "9712baa1",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "49c9c977",
+    "weapon": "73c0e6bd",
+    "kit": "33a00291",
+    "parts": {
+      "181ea60f": "dc6f5e9a",
+      "30472525": "9102221d",
+      "54f84ee0": "f91500eb",
+      "78e73dd0": "07ca98b8",
+      "7bed779f": "7e6c9ba8",
+      "c80b4e88": "5cb1da92",
+      "c87fccde": "f379b22a",
+      "dc56f5a2": "fc8e4daf",
+      "f54b0e11": "2c2966c9"
+    },
+    "source": "49c9c977",
+    "sourceFile": "weapon_shotgun_pumpaction/weaponinfo"
+  },
+  {
+    "id": "10bbdeea",
+    "weapon": "3a7f4de1",
+    "kit": "e05085ec",
+    "parts": {
+      "6ccf0699": "fd7f40e7",
+      "807817cd": "5c4171d6",
+      "a942a8e4": "9adac390",
+      "bc3a3488": "69e99ebb",
+      "f9b1712a": "6ca6ef41"
+    },
+    "source": "10bbdeea",
+    "sourceFile": "weapon_shotgun_sbs/weaponinfo"
+  },
+  {
+    "id": "468eb271",
+    "weapon": "2e40179c",
+    "kit": "afc4ab95",
+    "parts": {
+      "08666f6b": "133f2640",
+      "1cbb0a19": "5b2282c2",
+      "456c2f82": "b139ca1c",
+      "5155be97": "b7b07b91",
+      "5a55e8e9": "253e19b9",
+      "622b3526": "ddc9a6ab",
+      "64f33302": "e15d67e9",
+      "700de90d": "faab9e05",
+      "7d6dc864": "9a6a41bf",
+      "c5e7243d": "40059eff",
+      "c745b43a": "af353fb4"
+    },
+    "source": "468eb271",
+    "sourceFile": "weapon_shotgun_semiauto/weaponinfo"
+  },
+  {
+    "id": "39b82b0b",
+    "weapon": "218cbd7d",
+    "kit": "14d0f57d",
+    "parts": {
+      "08666f6b": "133f2640",
+      "20e28791": "96728c19",
+      "32abec53": "0fc225cc",
+      "456c2f82": "b139ca1c",
+      "5155be97": "b7b07b91",
+      "5a55e8e9": "253e19b9",
+      "760574e6": "22a082d6",
+      "8fec1282": "8550178b",
+      "c5e7243d": "40059eff",
+      "c745b43a": "af353fb4"
+    },
+    "source": "weaponpreset_shotgun_semiauto_mission_mnykidnp_flash_01",
+    "sourceFile": "weapon_shotgun_semiauto/weaponinfo"
+  },
+  {
+    "id": "af33fe0a",
+    "weapon": "2e40179c",
+    "kit": "afc4ab95",
+    "parts": {
+      "08666f6b": "133f2640",
+      "456c2f82": "b139ca1c",
+      "5155be97": "b7b07b91",
+      "5a55e8e9": "253e19b9",
+      "622b3526": "ddc9a6ab",
+      "700de90d": "faab9e05",
+      "7d6dc864": "9345b376",
+      "c5e7243d": "40059eff",
+      "c745b43a": "af353fb4"
+    },
+    "source": "af33fe0a",
+    "sourceFile": "weapon_shotgun_semiauto/weaponinfo"
+  },
+  {
+    "id": "db9292bd",
+    "weapon": "2e40179c",
+    "kit": "afc4ab95",
+    "parts": {
+      "08666f6b": "133f2640",
+      "456c2f82": "b139ca1c",
+      "5155be97": "b7b07b91",
+      "5a55e8e9": "253e19b9",
+      "622b3526": "ddc9a6ab",
+      "64f33302": "bcde28dd",
+      "700de90d": "faab9e05",
+      "7d6dc864": "9345b376",
+      "c5e7243d": "40059eff",
+      "c745b43a": "af353fb4"
+    },
+    "source": "db9292bd",
+    "sourceFile": "weapon_shotgun_semiauto/weaponinfo"
+  },
+  {
+    "id": "cbe9c26a",
+    "weapon": "2e40179c",
+    "kit": "afc4ab95",
+    "parts": {
+      "08666f6b": "133f2640",
+      "456c2f82": "56b59515",
+      "5155be97": "b7b07b91",
+      "5a55e8e9": "253e19b9",
+      "622b3526": "ddc9a6ab",
+      "700de90d": "faab9e05",
+      "7d6dc864": "9a6a41bf",
+      "c5e7243d": "40059eff",
+      "c745b43a": "af353fb4"
+    },
+    "source": "cbe9c26a",
+    "sourceFile": "weapon_shotgun_semiauto/weaponinfo"
+  },
+  {
+    "id": "581db32d",
+    "weapon": "218cbd7d",
+    "kit": "14d0f57d",
+    "parts": {
+      "08666f6b": "150e12cb",
+      "20e28791": "96728c19",
+      "456c2f82": "b139ca1c",
+      "5155be97": "b7b07b91",
+      "5a55e8e9": "32e43505",
+      "760574e6": "22a082d6",
+      "8fec1282": "8550178b",
+      "c5e7243d": "40059eff",
+      "c745b43a": "af353fb4"
+    },
+    "source": "581db32d",
+    "sourceFile": "weapon_shotgun_semiauto/weaponinfo"
+  },
+  {
+    "id": "b681df71",
+    "weapon": "78f78bad",
+    "kit": "bd4cc99d",
+    "parts": {
+      "0685733c": "4fcd4837",
+      "11df8310": "085e77e2",
+      "126d51dc": "19c66212",
+      "2b99cee9": "52b9baa4",
+      "611cbaf9": "d389cb9d",
+      "6844819b": "c4b8e144",
+      "6cb52305": "fd54e5a5",
+      "b738d1ce": "b4a7d269"
+    },
+    "source": "b681df71",
+    "sourceFile": "weapon_smg_assault/weaponinfo"
+  },
+  {
+    "id": "071b1054",
+    "weapon": "78f78bad",
+    "kit": "bd4cc99d",
+    "parts": {
+      "0685733c": "4fcd4837",
+      "11df8310": "f9ac5a7e",
+      "126d51dc": "01ce1635",
+      "2b99cee9": "52b9baa4",
+      "611cbaf9": "6c3bd892",
+      "6844819b": "c4b8e144",
+      "6cb52305": "fd54e5a5",
+      "a57aa164": "fb877597",
+      "b738d1ce": "b4a7d269"
+    },
+    "source": "071b1054",
+    "sourceFile": "weapon_smg_assault/weaponinfo"
+  },
+  {
+    "id": "38d1f3c1",
+    "weapon": "78f78bad",
+    "kit": "bd4cc99d",
+    "parts": {
+      "0685733c": "e953afeb",
+      "11df8310": "76c78d85",
+      "126d51dc": "01ce1635",
+      "2b99cee9": "52b9baa4",
+      "611cbaf9": "6c3bd892",
+      "6844819b": "c4b8e144",
+      "6cb52305": "fd54e5a5",
+      "a57aa164": "fb877597",
+      "b738d1ce": "b4a7d269"
+    },
+    "source": "38d1f3c1",
+    "sourceFile": "weapon_smg_assault/weaponinfo"
+  },
+  {
+    "id": "5d56bcca",
+    "weapon": "78f78bad",
+    "kit": "bd4cc99d",
+    "parts": {
+      "0685733c": "e953afeb",
+      "11df8310": "f9ac5a7e",
+      "2b99cee9": "52b9baa4",
+      "4b8c477a": "bd02787a",
+      "611cbaf9": "d389cb9d",
+      "6844819b": "c4b8e144",
+      "6cb52305": "fd54e5a5",
+      "a57aa164": "099c11c0",
+      "b738d1ce": "b4a7d269"
+    },
+    "source": "5d56bcca",
+    "sourceFile": "weapon_smg_assault/weaponinfo"
+  },
+  {
+    "id": "b1160f82",
+    "weapon": "78f78bad",
+    "kit": "bd4cc99d",
+    "parts": {
+      "0685733c": "4fcd4837",
+      "11df8310": "76c78d85",
+      "2b99cee9": "14f20fac",
+      "611cbaf9": "6c3bd892",
+      "6844819b": "c4b8e144",
+      "6cb52305": "fd54e5a5",
+      "a57aa164": "fb877597",
+      "b738d1ce": "b4a7d269"
+    },
+    "source": "b1160f82",
+    "sourceFile": "weapon_smg_assault/weaponinfo"
+  },
+  {
+    "id": "2ea78abb",
+    "weapon": "78f78bad",
+    "kit": "bd4cc99d",
+    "parts": {
+      "0685733c": "4fcd4837",
+      "11df8310": "79ae92ff",
+      "126d51dc": "c3afc9e7",
+      "2b99cee9": "1f342430",
+      "4b8c477a": "7245024f",
+      "611cbaf9": "6c3bd892",
+      "6844819b": "c4b8e144",
+      "6cb52305": "fd54e5a5",
+      "a57aa164": "099c11c0",
+      "b738d1ce": "b4a7d269"
+    },
+    "source": "2ea78abb",
+    "sourceFile": "weapon_smg_assault/weaponinfo"
+  },
+  {
+    "id": "60686e3c",
+    "weapon": "78f78bad",
+    "kit": "bd4cc99d",
+    "parts": {
+      "0685733c": "e953afeb",
+      "11df8310": "79ae92ff",
+      "126d51dc": "01ce1635",
+      "2b99cee9": "52b9baa4",
+      "611cbaf9": "6c3bd892",
+      "6844819b": "c4b8e144",
+      "6cb52305": "907acd59",
+      "75df018b": "b3abefdd",
+      "a57aa164": "099c11c0",
+      "b738d1ce": "b4a7d269"
+    },
+    "source": "60686e3c",
+    "sourceFile": "weapon_smg_assault/weaponinfo"
+  },
+  {
+    "id": "675c7004",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "573761da",
+      "0a2fbfbf": "3cff68a3",
+      "0d6177da": "4e07ca2f",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "42d8c40d": "f70beed4",
+      "55f8e085": "169d84b4",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "675c7004",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "59aed4a9",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "49e0c731",
+      "0a2fbfbf": "3cff68a3",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "55f8e085": "644e96cb",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "9858187f": "ee8220ad",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "weaponpreset_smg_combatpdw_ambient_generic_02",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "c509ab5d",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "4b9d4aa6",
+      "0a2fbfbf": "61691d5a",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "42d8c40d": "f70beed4",
+      "55f8e085": "169d84b4",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "9858187f": "ee8220ad",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "c509ab5d",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "b3730830",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "49e0c731",
+      "0a2fbfbf": "c2ecaad7",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "42d8c40d": "f70beed4",
+      "55f8e085": "9745d31d",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "b3730830",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "b88ef1d7",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "49e0c731",
+      "0a2fbfbf": "3cff68a3",
+      "1bfc5d88": "d2943d8a",
+      "361267d8": "f85866c0",
+      "3f4a106c": "e5283e1e",
+      "42d8c40d": "f70beed4",
+      "55f8e085": "9745d31d",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "9858187f": "ee8220ad",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "weaponpreset_smg_combatpdw_ambient_law_01",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "a0afe2aa",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "573761da",
+      "0a2fbfbf": "7de6435a",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "42d8c40d": "f70beed4",
+      "55f8e085": "644e96cb",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "a0afe2aa",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "93064757",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "0a2fbfbf": "7de6435a",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "42d8c40d": "f70beed4",
+      "55f8e085": "7149c682",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "9858187f": "ee8220ad",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "93064757",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "0ca0ba8a",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "573761da",
+      "0a2fbfbf": "c2ecaad7",
+      "361267d8": "a0d56963",
+      "3f4a106c": "e5283e1e",
+      "55f8e085": "644e96cb",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "9858187f": "c392cced",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "0ca0ba8a",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "fdcc1ce1",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "573761da",
+      "0a2fbfbf": "61691d5a",
+      "0d6177da": "114bdf5f",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "55f8e085": "169d84b4",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "9858187f": "0a128596",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "fdcc1ce1",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "562259e0",
+    "weapon": "42a2194a",
+    "kit": "22b49bd0",
+    "parts": {
+      "039023fe": "4b9d4aa6",
+      "0a2fbfbf": "3cff68a3",
+      "361267d8": "714b5153",
+      "3f4a106c": "e5283e1e",
+      "55f8e085": "7149c682",
+      "62d1d25b": "522c1f88",
+      "94972206": "e961e031",
+      "9858187f": "0c13dbd0",
+      "b51271a3": "4ccbd616"
+    },
+    "source": "562259e0",
+    "sourceFile": "weapon_smg_combatpdw/weaponinfo"
+  },
+  {
+    "id": "abde7bd3",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "4e61a277",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "ff378d1e",
+      "9ed73a92": "fa3c2134",
+      "a13895f5": "d28899ab",
+      "b2e1e28f": "d8153d4c",
+      "b77890ee": "935a2d71",
+      "ff43f038": "7dcde75b"
+    },
+    "source": "weaponpreset_smg_compact_ambient_law_01",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "e1c8e7a7",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "a093831e",
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "ff378d1e",
+      "9ed73a92": "fa3c2134",
+      "a13895f5": "9c85ada2",
+      "b2e1e28f": "d8153d4c",
+      "ff43f038": "4b37022e"
+    },
+    "source": "weaponpreset_smg_compact_ambient_law_02",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "24b5659d",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "3bf0f8d3": "f3a382f8",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "ff378d1e",
+      "9ed73a92": "f111bdc7",
+      "a13895f5": "9c85ada2",
+      "b2e1e28f": "d8153d4c",
+      "b77890ee": "935a2d71",
+      "ff43f038": "7579a82d"
+    },
+    "source": "24b5659d",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "793d8393",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "4e61a277",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "2457d75e",
+      "9ed73a92": "fa3c2134",
+      "b2e1e28f": "d8153d4c",
+      "ff43f038": "7dcde75b"
+    },
+    "source": "793d8393",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "e4c75aa5",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "1d930fcf",
+      "94371c67": "2457d75e",
+      "9ed73a92": "aaaa9af9",
+      "b2e1e28f": "d8153d4c"
+    },
+    "source": "weaponpreset_smg_compact_bank_heist_04",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "886ad2a7",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "a093831e",
+      "04f5e469": "4e61a277",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "2457d75e",
+      "9ed73a92": "fa3c2134",
+      "b2e1e28f": "d8153d4c"
+    },
+    "source": "weaponpreset_smg_compact_ambient_generic_01",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "a24f066f",
+    "weapon": "edda1bf8",
+    "kit": "7d2c4648",
+    "parts": {
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "15336ab2": "e8f5609a",
+      "3b353f5e": "c29f75cd",
+      "8bc7f872": "deea4961",
+      "8e2a190e": "1d930fcf",
+      "9ed73a92": "fa3c2134",
+      "b2e1e28f": "d8153d4c",
+      "b6760ecd": "1ae3c596"
+    },
+    "source": "weaponpreset_smg_compact_ambient_generic_03",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "b118a402",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "a093831e",
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "ff378d1e",
+      "9ed73a92": "fa3c2134",
+      "b2e1e28f": "d8153d4c",
+      "b77890ee": "935a2d71"
+    },
+    "source": "weaponpreset_smg_compact_ambient_generic_04",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "bff441b9",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "aca8e4df",
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "2457d75e",
+      "9ed73a92": "fa3c2134",
+      "b2e1e28f": "d8153d4c"
+    },
+    "source": "weaponpreset_smg_compact_ambient_generic_05",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "c00e0229",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "4e61a277",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "2457d75e",
+      "9ed73a92": "aaaa9af9",
+      "b2e1e28f": "d8153d4c"
+    },
+    "source": "c00e0229",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "16dcafc5",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "ff378d1e",
+      "9ed73a92": "f111bdc7",
+      "a13895f5": "9c85ada2",
+      "b2e1e28f": "d8153d4c"
+    },
+    "source": "16dcafc5",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "e492cb32",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "44ec8f8d",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "ff378d1e",
+      "9ed73a92": "f111bdc7",
+      "a13895f5": "9c85ada2",
+      "b2e1e28f": "d8153d4c",
+      "ff43f038": "7dcde75b"
+    },
+    "source": "e492cb32",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "6ebd6f3b",
+    "weapon": "9b877501",
+    "kit": "7cbc35a1",
+    "parts": {
+      "019d465d": "b1907884",
+      "04f5e469": "4e61a277",
+      "0bd4da2f": "bbd88cdb",
+      "3b353f5e": "c29f75cd",
+      "3bf0f8d3": "6a8af0cd",
+      "7916d777": "4e2d2c4c",
+      "8e2a190e": "899b9e02",
+      "94371c67": "ff378d1e",
+      "9ed73a92": "fa3c2134",
+      "b2e1e28f": "d8153d4c",
+      "b77890ee": "2da5864a",
+      "ff43f038": "5ed6296c"
+    },
+    "source": "6ebd6f3b",
+    "sourceFile": "weapon_smg_compact/weaponinfo"
+  },
+  {
+    "id": "57efda88",
+    "weapon": "5ea6e528",
+    "kit": "e3124708",
+    "parts": {
+      "017ab80b": "0afd1ebb",
+      "2addcb32": "391e558f",
+      "30cf1788": "242be9f9",
+      "369f6322": "fa88db8a",
+      "5c9c0f40": "2675cbce",
+      "5ce0481a": "b6f760c8",
+      "69b0600c": "c7588786",
+      "7f55cbdf": "b4331dce",
+      "ac1dba19": "36d3fbc8",
+      "c9d50f23": "8ff858a5"
+    },
+    "source": "57efda88",
+    "sourceFile": "weapon_smg_heavy/weaponinfo"
+  },
+  {
+    "id": "794772f9",
+    "weapon": "817f229b",
+    "kit": "37997652",
+    "parts": {
+      "397d4a02": "f88a2d13",
+      "5bcc2e89": "c81450e7",
+      "838cabce": "5d73b76b",
+      "93ee22b5": "4b1e4104",
+      "aa706eb4": "b3d32870",
+      "aef16385": "49162828",
+      "ba02e018": "337a2262"
+    },
+    "source": "794772f9",
+    "sourceFile": "weapon_smg_machine/weaponinfo"
+  },
+  {
+    "id": "6884d174",
+    "weapon": "817f229b",
+    "kit": "37997652",
+    "parts": {
+      "397d4a02": "f88a2d13",
+      "838cabce": "5d73b76b",
+      "93ee22b5": "4b1e4104",
+      "aa706eb4": "b3d32870",
+      "aef16385": "49162828",
+      "ba02e018": "337a2262"
+    },
+    "source": "6884d174",
+    "sourceFile": "weapon_smg_machine/weaponinfo"
+  },
+  {
+    "id": "8f9a9f9f",
+    "weapon": "817f229b",
+    "kit": "37997652",
+    "parts": {
+      "397d4a02": "f88a2d13",
+      "838cabce": "5d73b76b",
+      "93ee22b5": "4b1e4104",
+      "aa706eb4": "b3d32870",
+      "aef16385": "d2f842e1",
+      "ba02e018": "337a2262"
+    },
+    "source": "8f9a9f9f",
+    "sourceFile": "weapon_smg_machine/weaponinfo"
+  },
+  {
+    "id": "a9705268",
+    "weapon": "3b209582",
+    "kit": "75c8891d",
+    "parts": {
+      "01d7e02b": "b37607a3",
+      "19b16714": "442d530e",
+      "20dc7c72": "aeb232b5",
+      "38d5cdef": "545a541e",
+      "75f4e212": "94d17b46",
+      "943031fa": "998f165b",
+      "bca99c60": "297672f9",
+      "d753f217": "f8463d1c"
+    },
+    "source": "weaponpreset_smg_tactical_mission_mnykidnp_flash_01",
+    "sourceFile": "weapon_smg_tactical/weaponinfo"
+  },
+  {
+    "id": "ddaa02b2",
+    "weapon": "3b209582",
+    "kit": "75c8891d",
+    "parts": {
+      "01d7e02b": "b37607a3",
+      "19b16714": "442d530e",
+      "38d5cdef": "545a541e",
+      "4f65d71b": "eee71c64",
+      "75f4e212": "94d17b46",
+      "943031fa": "998f165b",
+      "bca99c60": "c63e209b",
+      "d753f217": "f8463d1c"
+    },
+    "source": "ddaa02b2",
+    "sourceFile": "weapon_smg_tactical/weaponinfo"
+  },
+  {
+    "id": "0e86a88a",
+    "weapon": "3b209582",
+    "kit": "75c8891d",
+    "parts": {
+      "01d7e02b": "b37607a3",
+      "19b16714": "442d530e",
+      "38d5cdef": "545a541e",
+      "75f4e212": "94d17b46",
+      "943031fa": "998f165b",
+      "bca99c60": "c63e209b",
+      "d753f217": "f8463d1c"
+    },
+    "source": "0e86a88a",
+    "sourceFile": "weapon_smg_tactical/weaponinfo"
+  },
+  {
+    "id": "5fd7cb2f",
+    "weapon": "3b209582",
+    "kit": "75c8891d",
+    "parts": {
+      "01d7e02b": "b37607a3",
+      "19b16714": "442d530e",
+      "38d5cdef": "545a541e",
+      "75f4e212": "94d17b46",
+      "943031fa": "65ca1937",
+      "bca99c60": "c63e209b",
+      "d753f217": "f8463d1c"
+    },
+    "source": "5fd7cb2f",
+    "sourceFile": "weapon_smg_tactical/weaponinfo"
+  },
+  {
+    "id": "72206fc0",
+    "weapon": "3b209582",
+    "kit": "75c8891d",
+    "parts": {
+      "01d7e02b": "b37607a3",
+      "19b16714": "442d530e",
+      "38d5cdef": "545a541e",
+      "4f65d71b": "bab3bc99",
+      "75f4e212": "94d17b46",
+      "943031fa": "998f165b",
+      "bca99c60": "297672f9",
+      "d753f217": "f8463d1c"
+    },
+    "source": "72206fc0",
+    "sourceFile": "weapon_smg_tactical/weaponinfo"
+  },
+  {
+    "id": "33304577",
+    "weapon": "3b209582",
+    "kit": "75c8891d",
+    "parts": {
+      "01d7e02b": "b37607a3",
+      "19b16714": "442d530e",
+      "20dc7c72": "aeb232b5",
+      "38d5cdef": "cd01394c",
+      "4f65d71b": "d109efec",
+      "75f4e212": "94d17b46",
+      "943031fa": "750e4d52",
+      "bca99c60": "297672f9",
+      "d753f217": "f8463d1c"
+    },
+    "source": "weaponpreset_smg_tactical_mission_coa_ship_01",
+    "sourceFile": "weapon_smg_tactical/weaponinfo"
+  },
+  {
+    "id": "8feef4e3",
+    "weapon": "3b209582",
+    "kit": "75c8891d",
+    "parts": {
+      "01d7e02b": "b37607a3",
+      "19b16714": "442d530e",
+      "38d5cdef": "545a541e",
+      "4f65d71b": "eee71c64",
+      "75f4e212": "94d17b46",
+      "943031fa": "998f165b",
+      "bca99c60": "297672f9",
+      "d753f217": "f8463d1c"
+    },
+    "source": "8feef4e3",
+    "sourceFile": "weapon_smg_tactical/weaponinfo"
+  },
+  {
+    "id": "f5adfe84",
+    "weapon": "13a8dc79",
+    "kit": "d7979509",
+    "parts": {
+      "1360b058": "77b7fb86",
+      "1fad91bb": "47e8b229",
+      "1fbdd9e9": "6a28ed32",
+      "5c17da18": "3968c3fa",
+      "7dc15439": "eac8528e",
+      "b495b78c": "c7bf6a77"
+    },
+    "source": "weaponpreset_sniper_country_ambient_generic_02",
+    "sourceFile": "weapon_sniper_country/weaponinfo"
+  },
+  {
+    "id": "c5041d31",
+    "weapon": "13a8dc79",
+    "kit": "d7979509",
+    "parts": {
+      "1338cf47": "9d4d38b9",
+      "1360b058": "c9a22553",
+      "1fad91bb": "47e8b229",
+      "1fbdd9e9": "6a28ed32",
+      "5c17da18": "3968c3fa",
+      "7dc15439": "eac8528e",
+      "b495b78c": "c7bf6a77"
+    },
+    "source": "weaponpreset_sniper_country_ambient_generic_03",
+    "sourceFile": "weapon_sniper_country/weaponinfo"
+  },
+  {
+    "id": "d23b379f",
+    "weapon": "13a8dc79",
+    "kit": "d7979509",
+    "parts": {
+      "1360b058": "77b7fb86",
+      "1fad91bb": "47e8b229",
+      "1fbdd9e9": "6a28ed32",
+      "5c17da18": "3391b84c",
+      "7dc15439": "eac8528e",
+      "b495b78c": "c7bf6a77"
+    },
+    "source": "weaponpreset_sniper_country_ambient_generic_04",
+    "sourceFile": "weapon_sniper_country/weaponinfo"
+  },
+  {
+    "id": "9f78521a",
+    "weapon": "13a8dc79",
+    "kit": "d7979509",
+    "parts": {
+      "1338cf47": "9d4d38b9",
+      "1fad91bb": "47e8b229",
+      "1fbdd9e9": "4bb7b050",
+      "5c17da18": "3391b84c",
+      "7dc15439": "eac8528e",
+      "b495b78c": "c7bf6a77"
+    },
+    "source": "weaponpreset_sniper_country_ambient_generic_05",
+    "sourceFile": "weapon_sniper_country/weaponinfo"
+  },
+  {
+    "id": "ae75aedb",
+    "weapon": "3db03763",
+    "kit": "cf5303f3",
+    "parts": {
+      "17e5a82d": "aeeeb143",
+      "4760bda4": "f3419d2e",
+      "508ddb81": "5dbf1db8",
+      "65c4047b": "0cdf0a9f",
+      "b15a34ad": "dfb3d1e8"
+    },
+    "source": "weaponpreset_sniper_hunter_standard",
+    "sourceFile": "weapon_sniper_hunter/weaponinfo"
+  },
+  {
+    "id": "9d8664d1",
+    "weapon": "2f824957",
+    "kit": "a10ab209",
+    "parts": {
+      "100cb60c": "c434f4e4",
+      "12534970": "b01af741",
+      "31913486": "a33f1243",
+      "56270167": "fa933ee2",
+      "65f2f6a6": "5422752c",
+      "8aaa16cb": "fe38a51e",
+      "b4431906": "138c3d93",
+      "c5670fd7": "ba61feee",
+      "cbb11597": "3923660b",
+      "ceea7c88": "b378a065"
+    },
+    "source": "9d8664d1",
+    "sourceFile": "weapon_sniper_service/weaponinfo"
+  },
+  {
+    "id": "6503aee0",
+    "weapon": "2f824957",
+    "kit": "a10ab209",
+    "parts": {
+      "100cb60c": "41559ec9",
+      "12534970": "b01af741",
+      "31913486": "a33f1243",
+      "56270167": "ea02b564",
+      "65f2f6a6": "5422752c",
+      "8aaa16cb": "fe38a51e",
+      "b4431906": "138c3d93",
+      "c5670fd7": "ba61feee",
+      "cbb11597": "3923660b",
+      "ceea7c88": "b378a065"
+    },
+    "source": "6503aee0",
+    "sourceFile": "weapon_sniper_service/weaponinfo"
+  },
+  {
+    "id": "cc92f680",
+    "weapon": "e685e32f",
+    "kit": "b5704d02",
+    "parts": {
+      "39016e3e": "a563f4ed",
+      "3c167aba": "c23e8518",
+      "4bb3131c": "33de51d5",
+      "637963d4": "b3eb9a47",
+      "7538b8b6": "8d09838f",
+      "932f7752": "4f6a9bd7",
+      "9c36260f": "ec3edf2a",
+      "ae14354a": "4f824592",
+      "b7f4f6f4": "309cb2a9",
+      "bb4493fa": "f51c614f",
+      "f81c2155": "a6c09d9e"
+    },
+    "source": "cc92f680",
+    "sourceFile": "weapon_tacrifle_carbine/weaponinfo"
+  },
+  {
+    "id": "031a63ea",
+    "weapon": "e685e32f",
+    "kit": "b5704d02",
+    "parts": {
+      "39016e3e": "4c2e6a8a",
+      "4bb3131c": "33de51d5",
+      "637963d4": "b3eb9a47",
+      "7538b8b6": "8d09838f",
+      "932f7752": "4f6a9bd7",
+      "9c36260f": "ec3edf2a",
+      "ae14354a": "4f824592",
+      "b7f4f6f4": "309cb2a9",
+      "bb4493fa": "f51c614f",
+      "f51853b1": "a31bd57b",
+      "f81c2155": "a6c09d9e"
+    },
+    "source": "031a63ea",
+    "sourceFile": "weapon_tacrifle_carbine/weaponinfo"
+  },
+  {
+    "id": "cc87da9f",
+    "weapon": "e685e32f",
+    "kit": "b5704d02",
+    "parts": {
+      "39016e3e": "a563f4ed",
+      "4bb3131c": "33de51d5",
+      "7538b8b6": "8d09838f",
+      "932f7752": "4894c49f",
+      "9c36260f": "ec3edf2a",
+      "ae14354a": "00eba866",
+      "bb4493fa": "f51c614f",
+      "f81c2155": "a6c09d9e"
+    },
+    "source": "cc87da9f",
+    "sourceFile": "weapon_tacrifle_carbine/weaponinfo"
+  },
+  {
+    "id": "ec59ed87",
+    "weapon": "cf339c0d",
+    "kit": "14212680",
+    "parts": {
+      "03d6567c": "ff4df941",
+      "05a62561": "b5951bc6",
+      "14e01e0c": "e060be6e",
+      "36dd6930": "432ea7c3",
+      "4ca05bd2": "a6729db2",
+      "b0bd1888": "99b53598",
+      "e1a080e9": "23be111d",
+      "eef28d5a": "23526d59",
+      "f05f4e82": "3866518b",
+      "f234daf9": "483d54b5"
+    },
+    "source": "ec59ed87",
+    "sourceFile": "weapon_tacrifle_marksman/weaponinfo"
+  },
+  {
+    "id": "d7c8c186",
+    "weapon": "acbf3e81",
+    "kit": "388f0b4f",
+    "parts": {
+      "03d6567c": "ff4df941",
+      "0c099f66": "d51e03b0",
+      "130043f4": "18cfe777",
+      "14e01e0c": "e060be6e",
+      "505f0d2c": "a1b8b575",
+      "b0bd1888": "99b53598",
+      "e1a080e9": "12f8efab",
+      "f24cefbb": "68a0ef81"
+    },
+    "source": "d7c8c186",
+    "sourceFile": "weapon_tacrifle_marksman/weaponinfo"
+  },
+  {
+    "id": "cf74e37b",
+    "weapon": "acbf3e81",
+    "kit": "388f0b4f",
+    "parts": {
+      "03d6567c": "ff4df941",
+      "0c099f66": "36c5f7e8",
+      "130043f4": "18cfe777",
+      "14e01e0c": "e060be6e",
+      "4ca05bd2": "a6729db2",
+      "505f0d2c": "a1b8b575",
+      "6b369dc5": "4ed9e5d4",
+      "b0bd1888": "99b53598",
+      "e1a080e9": "12f8efab",
+      "f24cefbb": "68a0ef81"
+    },
+    "source": "weaponpreset_tacrifle_marksman_ambient_kfish_01",
+    "sourceFile": "weapon_tacrifle_marksman/weaponinfo"
+  },
+  {
+    "id": "06d4222d",
+    "weapon": "cf339c0d",
+    "kit": "14212680",
+    "parts": {
+      "03d6567c": "8e0a16bb",
+      "05a62561": "b5951bc6",
+      "0c099f66": "73c8c3f9",
+      "14e01e0c": "047bb728",
+      "36dd6930": "432ea7c3",
+      "4ca05bd2": "a6729db2",
+      "b0bd1888": "99b53598",
+      "c3689853": "1735499b",
+      "e1a080e9": "00ad4b14",
+      "e83ed135": "d8219bcd",
+      "eef28d5a": "23526d59",
+      "f05f4e82": "3866518b",
+      "f234daf9": "483d54b5"
+    },
+    "source": "06d4222d",
+    "sourceFile": "weapon_tacrifle_marksman/weaponinfo"
+  },
+  {
+    "id": "fd950faf",
+    "weapon": "cf339c0d",
+    "kit": "14212680",
+    "parts": {
+      "03d6567c": "8e0a16bb",
+      "05a62561": "b5951bc6",
+      "0c099f66": "73c8c3f9",
+      "14e01e0c": "e060be6e",
+      "36dd6930": "432ea7c3",
+      "4ca05bd2": "a6729db2",
+      "b0bd1888": "99b53598",
+      "c3689853": "1735499b",
+      "e1a080e9": "00ad4b14",
+      "e83ed135": "d8219bcd",
+      "eef28d5a": "23526d59",
+      "f05f4e82": "3866518b",
+      "f234daf9": "483d54b5"
+    },
+    "source": "fd950faf",
+    "sourceFile": "weapon_tacrifle_marksman/weaponinfo"
+  },
+  {
+    "id": "6c92d176",
+    "weapon": "acbf3e81",
+    "kit": "388f0b4f",
+    "parts": {
+      "03d6567c": "ff4df941",
+      "130043f4": "18cfe777",
+      "14e01e0c": "e060be6e",
+      "4ca05bd2": "a6729db2",
+      "505f0d2c": "a1b8b575",
+      "b0bd1888": "99b53598",
+      "e1a080e9": "00ad4b14",
+      "f24cefbb": "68a0ef81"
+    },
+    "source": "6c92d176",
+    "sourceFile": "weapon_tacrifle_marksman/weaponinfo"
+  },
+  {
+    "id": "1d618841",
+    "weapon": "acbf3e81",
+    "kit": "388f0b4f",
+    "parts": {
+      "03d6567c": "ff4df941",
+      "130043f4": "18cfe777",
+      "14e01e0c": "e060be6e",
+      "4ca05bd2": "a6729db2",
+      "505f0d2c": "a1b8b575",
+      "b0bd1888": "99b53598",
+      "e1a080e9": "23be111d",
+      "f24cefbb": "5570491c"
+    },
+    "source": "1d618841",
+    "sourceFile": "weapon_tacrifle_marksman/weaponinfo"
+  }
+]

@@ -219,6 +219,8 @@ In **Standouts**, choose **Mark kits collected** to edit the separate kit flags.
 
 ## Weapons
 
+In Weapons, open the gun setup for a standard kit and look for Source parts configurations. Search the listed components and inspect what is fitted, available or missing before adding changes. The 209 configurations cover 41 weapon specifications with 5 to 14 listed parts apiece. Unlisted slots stay untouched. Character, ownership and available kit space determine which changes are available.
+
 For a Klose K17, look for the MCD Deever Tech Suppressor in the standard kit shop. The VF-G1 can switch between compatible optics already held on its standard kit. The Aftermath Suppressor and AdB FRA Brighthour Tactical also require an existing compatible part.
 
 In **Melee → Optional melee weapons**, choose an individual item or filter by golf clubs, knives or tools. Select Lucia, Jason or both for a missing-only grant. The tool preserves existing unowned rows and shows them separately because the ordinary grant cannot convert them. These additions leave discovery, awards and variants intact. Equip behavior still needs console verification.

@@ -7895,15 +7895,25 @@ function gunSetup(row,caption,record,width,index){
         }
       }
       const recipeRefresh=[],recipeAnchor=owner.querySelector(".gun-kit");
-      function recipePanel(recipes,title,choiceLabel,isShop){
+      function recipePanel(recipes,title,choiceLabel,isShop,isSpec=false){
         if(!recipes?.length)return;
-        const box=add(owner,"details","gun-kit "+(isShop?"gun-shop-builds":title==="Standard components"?"gun-stock-fits":"gun-reward-fits"));
+        const box=add(owner,"details","gun-kit "+(isSpec?"gun-spec-fits":isShop?"gun-shop-builds":title==="Standard components"?"gun-stock-fits":"gun-reward-fits"));
         if(recipeAnchor)owner.insertBefore(box,recipeAnchor);
         add(box,"summary","",title+" · "+recipes.length);
         jump(title,box);
-        add(box,"p","muted","Match the specified parts on this standard kit. Existing optional components and the active kit stay as saved. Unmatched parts are skipped; no weapon or award history is granted.");
+        add(box,"p","muted",isSpec?"Parts-only configurations from 209 source presets. This list shows configurations matching the current standard kit. Eligible parts can be fitted individually or staged together. Unlisted slots, appearance groups and the active kit are preserved. In-game fitting effects remain unverified.":"Match the specified parts on this standard kit. Existing optional components and the active kit stay as saved. Unmatched parts are skipped; no weapon or award history is granted.");
+        let search;
+        if(isSpec){
+          search=add(box,"input");search.type="search";search.placeholder="Search configurations or parts";search.setAttribute("aria-label",setup.owner+" · Find source configurations");
+        }
         const choice=add(box,"select");choice.setAttribute("aria-label",setup.owner+" · "+choiceLabel);
-        recipes.forEach((r,i)=>choice.add(new Option(r.label,String(i))));
+        function optionLabel(recipe){
+          if(!isSpec)return recipe.label;
+          const named=recipe.parts.filter(p=>!p.name.startsWith("Unnamed"));
+          const distinctive=[...named.filter(p=>/optic|muzzle|sight/i.test(p.label)),...named.filter(p=>!/optic|muzzle|sight/i.test(p.label))].slice(0,2);
+          return recipe.label+" · "+recipe.parts.length+" parts"+(distinctive.length?" · "+distinctive.map(p=>p.name).join(" / "):"");
+        }
+        recipes.forEach((r,i)=>choice.add(new Option(optionLabel(r),String(i))));
         const status=add(box,"p","muted");status.setAttribute("aria-live","polite");
         const grid=add(box,"div","reward-fit-parts");
         const stage=add(box,"button","secondary","Stage matching parts");stage.type="button";
@@ -7912,7 +7922,8 @@ function gunSetup(row,caption,record,width,index){
         const pendingFor=slot=>slotFields(slot).map(item=>state.pending.get(pendingKey(item))).filter(Boolean);
         const same=(edit,row)=>edit.item.path===row.path&&(row.state==="Add"?edit.value===true&&(edit.item.buyFit||edit.item.firstFit&&!edit.item.ownOnly):edit.value===row.value);
         function draw(){
-          const recipe=recipes[Number(choice.value)||0];grid.replaceChildren();planned=[];
+          const recipe=choice.value===""?null:recipes[Number(choice.value)];grid.replaceChildren();planned=[];
+          if(!recipe){status.textContent="No matching configurations";stage.disabled=true;stage.textContent="No matching changes to stage";return;}
           let matched=0,unmatched=0,pending=0,eligible=0;const accounted=new Map();
           const shopOrders=(setup.shop||[]).filter(v=>!v.value&&state.pending.has(pendingKey(v))).length;
           const freed=(setup.shop||[]).filter(v=>v.removable&&state.pending.get(pendingKey(v))?.value===false).length;
@@ -7951,11 +7962,21 @@ function gunSetup(row,caption,record,width,index){
           }
           draw();refresh();
         };
+        if(search)search.oninput=()=>{
+          const old=choice.value,term=search.value.trim().toLowerCase();
+          choice.replaceChildren();
+          recipes.forEach((r,i)=>{
+            if([optionLabel(r),...r.parts.map(p=>p.label+" "+p.name)].join(" ").toLowerCase().includes(term))choice.add(new Option(optionLabel(r),String(i)));
+          });
+          if([...choice.options].some(o=>o.value===old))choice.value=old;
+          draw();
+        };
         choice.onchange=draw;owner.addEventListener("change",draw);recipeRefresh.push(draw);draw();
       }
       recipePanel(setup.stockFits,"Standard components","Standard components",false);
       recipePanel(setup.rewardFits,"Reward configurations","Reward configuration",false);
       recipePanel(setup.shopBuilds,"Shop builds","Shop build",true);
+      recipePanel(setup.specFits,"Source parts configurations","Source parts configuration",false,true);
       refreshRewardFits=()=>recipeRefresh.forEach(draw=>draw());
       function mark(expand){
         for(const {kit,box,status} of panels){
