@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Add 12 special valuables and three documents to either character with individual quantities or filtered grants.
+
 Find 1,653 interior sites in the Atlas, including 1,137 with English labels, and jump to nearby pins.
 
 Compare 285 models including 34 watercraft across ten stock performance parameters in the garage picker.

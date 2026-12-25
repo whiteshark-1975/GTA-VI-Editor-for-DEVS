@@ -1,5 +1,17 @@
 # Equipment, items and slots
 
+## Pocket catalogue cross-check
+
+The 76 distinct Pocket IDs in slot-quantities divide into 14 standard supplies, 45 previously supported optional items, 12 special valuables, three document additions and two independently managed rewards (Rosebud’s Crystal and Old Dossier). Gold Doubloon and Meteorite are separate observed stacks outside these 76.
+
+The document rows 33d398af, 8352c629 and ad3b127e target slot dfb35a06 with limit one. The first is a Bottled Note, numbered six by its lookup. The other two lack verified English labels. The treasure map description follows its internal name. Neither holding a document nor possessing jewelry should be used to infer discovery or quest completion.
+
+## OpenSix valuables and bag contexts
+
+OpenSix loot tables contain 1,962 entry references. Twelve additional valuables match type 5 entries and the Pocket slot dfb35a06 with a catalogue limit of ten. Eleven have labels. Keep the two Fuego Necklace IDs separate. The twelfth uses the generic description of special jewelry 011. None of the twelve appeared in the 43 snapshots. Inventory edits need in-game verification and do not imply a world pickup, mission change or a watch collection flag.
+
+In the same pool, slot e2f17c38 occurs under four bag models. Looking two levels above each item distinguishes 194 trunk rows (23c538be), two carried rows (5e21b84f) and one other row (efae1e3a). Never equate the catalogue slot quantity of 99 with a tested capacity. Neither cash nor pocket ownership follows from a bag row.
+
 ## Wasteland Off-Road Voucher
 
 Award 11eed6a4 specifies one decf76cb (voucher_ie_broken_vehicle_mod_shop_gift_001). One of 25 saves has both the award count of one and one physical voucher for Lucia. All 24 other files have neither. Jason has neither record in the sample. The observed inventory is list 1 directly under Lucia's root at df364e47, quantity one, unequipped, without children. Use the actual saved slot rather than the generic catalogue slot.

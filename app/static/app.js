@@ -6194,7 +6194,7 @@ function renderOptionalPockets(parent){
   const panel=add(parent,"details","","pocket-supplies optional-pockets");
   panel.open=!!query||rows.some(row=>Object.values(row.owners).some(item=>item&&(state.pending.has(pendingKey(item))||state.reviewTarget?.path===item.path)));
   add(panel,"summary",`Optional pocket collection · ${rows.length} items`);
-  add(panel,"p","These catalogue items appear in an additional save that may have been modified. Their in-game effects are unverified. Enter 1 to the listed cap; 0 means no saved pocket entry. Ownership here leaves story, awards and world pickup progress independent.","muted");
+  add(panel,"p","Optional items include records from an additional, potentially modified save and catalogue-only special jewelry and documents. Their in-game effects are unverified. Enter 1 to the listed cap; 0 means no saved pocket entry. Ownership here leaves story, awards and world pickup progress independent.","muted");
   const tools=add(panel,"div","","listing-tools");
   const group=add(add(tools,"label","Group "),"select");group.setAttribute("aria-label","Optional pocket group");
   const groups=["All",...new Set(rows.map(r=>r.group))];for(const title of groups)group.append(new Option(title,title));
@@ -6209,7 +6209,7 @@ function renderOptionalPockets(parent){
   const header=add(add(table,"thead"),"tr");for(const title of ["Item","Lucia","Jason","Cap"])add(header,"th",title).scope="col";
   const body=add(table,"tbody"),controls=[],lines=[];
   for(const row of rows){
-    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";add(label,"small",row.group,"muted document-note");lines.push({row,tr});
+    const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";add(label,"small",row.group+(row.catalogueOnly?" · Catalogue only":""),"muted document-note");lines.push({row,tr});
     for(const [who,title] of [["lucia","Lucia"],["jason","Jason"]]){
       const cell=add(tr,"td"),item=row.owners[who];if(!item){add(cell,"span","Unknown","muted");continue;}
       const input=inputFor(item);input.setAttribute("aria-label",`Quantity · ${title} · ${row.label}`);cell.append(input);bindPendingInput(input,item);

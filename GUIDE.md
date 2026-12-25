@@ -296,6 +296,8 @@ Select **Hunting**, **Fishing**, **Mammals**, **Cats & Dogs**, **Reptiles & Amph
 
 ## Equipment
 
+Open Optional pocket items and select Special jewelry or Catalogue documents. Choose an owner and review the filtered list before staging one of each. Keep the two Fuego necklaces separate. These 15 items use catalogue definitions. In-game use is unverified. They do not update world pickups or mission records.
+
 Open **Safehouse stock** to adjust food, drinks and supplies. Filter by group or availability. **Fill missing observed stock** uses one or two units for the visible missing items with ordinary examples. Existing quantities stay intact. The 39 items seen only at 999 in one additional save require individual selection. The editor keeps pocket copies separate.
 
 Open **Extra tools → Optional tools** for either character. Choose one item or **Add optional missing tools** for the seven extra tools. Each adds one unequipped copy if missing. The normal bulk action skips them. The Candy Cane Lure remains an individual choice. These items occur in additional saves that may have been modified. Their gameplay effects remain unverified.

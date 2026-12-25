@@ -19,6 +19,25 @@ CAPS = {0x11b52f05:3, 0x2d06662e:5, 0x3c9c3511:40, 0x2c9435b6:3,
         0xa6d437af:2, 0x98c9086d:10}
 assert set(CAPS)==set(cs.MOST)
 COLLECTIBLES={0xfceaca6e:("Gold Doubloon",4),0x11fc3a9d:("Meteorite",5)}
+SPECIAL_JEWELRY={
+    0xfb475529:('Crowex Watch','Special jewelry',10),
+    0x0984f1a4:('Vangelico Ring','Special jewelry',10),
+    0x1eb41c02:('Covgari Plate Chain','Special jewelry',10),
+    0x2cfab88f:('Amethyst Necklace','Special jewelry',10),
+    0xae3a3b10:('Fuego Necklace · Variant 005','Special jewelry',10),
+    0xb47d4796:('Fuego Necklace · Variant 006','Special jewelry',10),
+    0xc1b6e209:('Buffalo Skull Chain','Special jewelry',10),
+    0xd8010e9d:('Novak Watch','Special jewelry',10),
+    0x5dfb9ad8:('Gold Blammer','Special jewelry',10),
+    0xd8fa9db4:('Diamond Ring','Special jewelry',10),
+    0x2d4e4656:('Special jewelry 011','Special jewelry',10),
+    0x69ed8f60:("Miss Mojo's Diamond Dog Collar",'Special jewelry',10),
+}
+CATALOGUE_DOCUMENTS={
+    0x33d398af:('Bottled Note 6','Catalogue documents',1),
+    0x8352c629:('Untranslated document · 02','Catalogue documents',1),
+    0xad3b127e:('Treasure hunt map','Catalogue documents',1),
+}
 OPTIONAL={
     0xafe9dbaa:('Acid Baggie','Goods',10),
     0xf60e30db:('Rare Cuban Champagne','Goods',1),
@@ -65,8 +84,10 @@ OPTIONAL={
     0x11b6ea1e:('Personal Data','Valuables',10),
     0x84648fa4:('Smart Phone','Valuables',99),
     0x8c3a2101:('VIP Data','Valuables',10),
+    **SPECIAL_JEWELRY,
+    **CATALOGUE_DOCUMENTS,
 }
-assert len(OPTIONAL)==45 and not OPTIONAL.keys() & (CAPS.keys()|COLLECTIBLES.keys())
+assert len(OPTIONAL)==60 and not OPTIONAL.keys() & (CAPS.keys()|COLLECTIBLES.keys())
 STORAGE_MAX=(1<<63)-1
 
 
@@ -164,7 +185,7 @@ def optional_snapshot(save):
         except READ_ERRORS:views[who]=None
     rows=[]
     for item,(label,group,cap) in OPTIONAL.items():
-        row=dict(label=label,group=group,cap=cap,owners={})
+        row=dict(label=label,group=group,cap=cap,owners={},catalogueOnly=item in SPECIAL_JEWELRY or item in CATALOGUE_DOCUMENTS)
         for who,view in views.items():
             try:
                 if view is None:raise fl.FeatureError('collectible_pocket_layout')

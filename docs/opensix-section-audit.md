@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Jewelry and pocket documents
+
+Open Optional pocket items and select Special jewelry or Catalogue documents. Choose an owner and review the filtered list before staging one of each. Keep the two Fuego necklaces separate. These 15 items use catalogue definitions. In-game use is unverified. They do not update world pickups or mission records.
+
 ## Interior places on the Atlas
 
 Expand Interior place references in the Atlas. Search 1,137 English-labelled sites, or include locations without an English name for all 1,653 sites. Select a result to focus the map and see nearby pins. An interior location may be above or below ground. It does not imply access or change progress.
