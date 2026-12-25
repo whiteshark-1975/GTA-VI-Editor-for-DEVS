@@ -157,6 +157,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Open Wardrobe → Body and select the look you want to change. Recorded RPG shapes have nine Jason and eleven Lucia options. Seven additional Lucia adjustments use a layout observed in a modified save. They are unverified in-game. Changing one look leaves training stats and other looks untouched.
+
 Use Estimate with GTA+ in the wardrobe bulk planner to compare your budget under a 10% reduction on eligible items. The estimate rounds each charge up to the nearest dollar. The planner uses catalogue prices by default and keeps full price for unmatched pieces. No subscription check or wallet edit is performed.
 
 Look for six extra Lucia styles in the barber controls. They update both appearance and wardrobe records. Straight Lob & Wide Headband has a matching example in a modified save. The extra styles still need console checks.

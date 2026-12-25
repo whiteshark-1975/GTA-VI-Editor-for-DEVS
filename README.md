@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Choose Jason or Lucia’s body shape per saved look and adjust seven additional categories on matching Lucia looks.
+
 Preview 209 additional source part sets and use exact specification matches to expand standard weapon fittings.
 
 Search OpenSix styling references for 783 model and part combinations across 90 models.

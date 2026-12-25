@@ -3132,6 +3132,12 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .gun-shop-builds .reward-fit-parts{max-height:430px;overflow:auto;padding-right:6px}
 .gun-owner .gun-spec-fits>input,.gun-owner .gun-spec-fits>select{display:block;width:100%;max-width:100%;min-width:0;margin:6px 0}
 .gun-spec-fits .reward-fit-parts{max-height:430px;overflow:auto;padding-right:6px}
+.body-shapes{margin:12px 0}
+.body-shapes>h3{margin:0 0 8px}
+.body-shapes>label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.body-shapes select{max-width:100%;min-width:0}
+.body-shapes th small{display:block;margin-top:3px;font-weight:400}
+.body-shapes td[data-changed=true]{background:#153a41}
 
 .wd-pack-list {max-height:30dvh;overflow:auto;display:grid;gap:6px;min-width:0}
 .wd-pack-row {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px;padding:8px;border:1px solid #283b4e;border-radius:6px;overflow-wrap:anywhere}

@@ -1122,6 +1122,8 @@ def _batch(editor, body, verify, preview=False):
     if any(c["mode"]==message_history.MODE for c in changes):message_history.check_conflicts(changes,EditorError)
     import phone_settings
     if any(c["mode"]==phone_settings.MODE for c in changes):phone_settings.check_conflicts(changes,EditorError)
+    import body_shapes
+    if any(c["mode"]==body_shapes.MODE for c in changes):body_shapes.check_conflicts(changes,EditorError)
     import character_schedules
     if any(c["mode"]==character_schedules.MODE for c in changes):character_schedules.check_conflicts(changes,EditorError)
     import house_paint
@@ -1375,7 +1377,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', phone_settings.MODE, message_history.MODE, 'story_hair', 'shop_intro', 'help_gate', story_unlocks.MODE, house_paint.MODE, character_schedules.MODE, 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, tutorial_prompts.MODE, saved_media.MODE, social_feed.MODE, tackle_fields.MODE, dacity_coin.MODE, safehouse_stock.MODE, key_cloner_access.MODE, tool_access.MODE, optional_cheats.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, phone_items.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', phone_settings.MODE, message_history.MODE, 'story_hair', 'shop_intro', 'help_gate', story_unlocks.MODE, house_paint.MODE, character_schedules.MODE, body_shapes.MODE, 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, tutorial_prompts.MODE, saved_media.MODE, social_feed.MODE, tackle_fields.MODE, dacity_coin.MODE, safehouse_stock.MODE, key_cloner_access.MODE, tool_access.MODE, optional_cheats.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, phone_items.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1627,6 +1629,8 @@ def _batch(editor, body, verify, preview=False):
         if house_edits:effects.extend(house_paint.apply(stage,original,house_edits,EditorError))
         schedule_edits=[c for c in changes if c.get("mode")==character_schedules.MODE]
         if schedule_edits:effects.extend(character_schedules.apply(stage,original,schedule_edits,EditorError))
+        shape_edits=[c for c in changes if c.get("mode")==body_shapes.MODE]
+        if shape_edits:effects.extend(body_shapes.apply(stage,original,shape_edits,EditorError))
         waiver_changes=[c for c in changes if c.get("mode")=="range_waiver"]
         if waiver_changes:
             import range_waivers

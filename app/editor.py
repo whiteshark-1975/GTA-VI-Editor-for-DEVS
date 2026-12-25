@@ -1864,6 +1864,8 @@ class SaveEditor:
             current = self.working_path.read_bytes()
             page = wardrobe_fields.snapshot(current, subnav)
             page["body"] = wardrobe_fields.body_fields.snapshot(current, page["who"], self.original_path.read_bytes())
+            import body_shapes
+            page["bodyShapes"]=body_shapes.snapshot(self._save,page["who"])
             import tattoo_fields
             page["tattoos"]=tattoo_fields.snapshot(current)[page["who"]]
             import tattoo_reward_sets

@@ -1,0 +1,4809 @@
+[
+  {
+    "setId": "257e5bac",
+    "owner": "jason",
+    "category": "4b46cda3",
+    "label": "RPG shape",
+    "default": "00000000",
+    "variables": [
+      {
+        "id": "9c0e774c",
+        "name": "weight",
+        "min": 0,
+        "max": 9
+      }
+    ],
+    "type": 0,
+    "priority": 0,
+    "source": 1,
+    "options": [
+      {
+        "id": "be097ca3",
+        "name": "bodyshape_ovr_player_jason_rpg_heavytomuscle_00",
+        "label": "Heavy to muscle",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 0
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "d88fe72d",
+        "name": "bodyshape_ovr_player_jason_rpg_heavyhigh_00",
+        "label": "Heavy high",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 1
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "ac77002e",
+        "name": "bodyshape_ovr_player_jason_rpg_heavymid_00",
+        "label": "Heavy medium",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 2
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "be8672b5",
+        "name": "bodyshape_ovr_player_jason_rpg_heavylow_00",
+        "label": "Heavy low",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 3
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "3d95302f",
+        "name": "bodyshape_ovr_player_jason_rpg_default_00",
+        "label": "Default",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 4
+        },
+        "observedFiles": 25
+      },
+      {
+        "id": "154286cd",
+        "name": "bodyshape_ovr_player_jason_rpg_musclelow_00",
+        "label": "Muscle low",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 5
+        },
+        "observedFiles": 1
+      },
+      {
+        "id": "8595c4c1",
+        "name": "bodyshape_ovr_player_jason_rpg_musclemid_00",
+        "label": "Muscle medium",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 6
+        },
+        "observedFiles": 23
+      },
+      {
+        "id": "01b58f25",
+        "name": "bodyshape_ovr_player_jason_rpg_musclehigh_00",
+        "label": "Muscle high",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 7
+        },
+        "observedFiles": 3
+      },
+      {
+        "id": "d6304f1e",
+        "name": "bodyshape_ovr_player_jason_rpg_muscletoheavy_00",
+        "label": "Muscle to heavy",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 9
+        },
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "jason",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 9,
+        "evidenceGroups": [
+          "999%",
+          "Modified morph donor",
+          "Other retained save"
+        ]
+      },
+      {
+        "owner": "jason",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 27,
+        "evidenceGroups": [
+          "999%",
+          "Modified morph donor",
+          "Other retained save"
+        ]
+      },
+      {
+        "owner": "jason",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 43,
+        "evidenceGroups": [
+          "999%",
+          "Genesis",
+          "Modified morph donor",
+          "Other retained save"
+        ]
+      },
+      {
+        "owner": "jason",
+        "slot": "a714bf1a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Other retained save"
+        ]
+      }
+    ],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "2fe5af54",
+    "owner": "lucia",
+    "category": "4b46cda3",
+    "label": "RPG shape",
+    "default": "00000000",
+    "variables": [
+      {
+        "id": "9c0e774c",
+        "name": "weight",
+        "min": 0,
+        "max": 10
+      }
+    ],
+    "type": 0,
+    "priority": 0,
+    "source": 1,
+    "options": [
+      {
+        "id": "d3dd051d",
+        "name": "bodyshape_ovr_player_lucia_rpg_heavytomuscle_00",
+        "label": "Heavy to muscle",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 0
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "29a6278b",
+        "name": "bodyshape_ovr_player_lucia_rpg_heavyhigh_00",
+        "label": "Heavy high",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 1
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "22a15897",
+        "name": "bodyshape_ovr_player_lucia_rpg_heavymid_00",
+        "label": "Heavy medium",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 2
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "0493f95d",
+        "name": "bodyshape_ovr_player_lucia_rpg_heavylow_00",
+        "label": "Heavy low",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 3
+        },
+        "observedFiles": 0
+      },
+      {
+        "id": "9d40f390",
+        "name": "bodyshape_ovr_player_lucia_rpg_default_00",
+        "label": "Default",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 4
+        },
+        "observedFiles": 32
+      },
+      {
+        "id": "e3213548",
+        "name": "bodyshape_ovr_player_lucia_rpg_musclelow_00",
+        "label": "Muscle low",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 5
+        },
+        "observedFiles": 1
+      },
+      {
+        "id": "595dfcfc",
+        "name": "bodyshape_ovr_player_lucia_rpg_musclemid_00",
+        "label": "Muscle medium",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 6
+        },
+        "observedFiles": 8
+      },
+      {
+        "id": "4f23a9d1",
+        "name": "bodyshape_ovr_player_lucia_rpg_musclehigh_00",
+        "label": "Muscle high",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 7
+        },
+        "observedFiles": 9
+      },
+      {
+        "id": "4eec8703",
+        "name": "bodyshape_ovr_player_lucia_musclebodybuilder_00",
+        "label": "Bodybuilder 1",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 8
+        },
+        "observedFiles": 1
+      },
+      {
+        "id": "60b2aa8f",
+        "name": "bodyshape_ovr_player_lucia_musclebodybuilder_01",
+        "label": "Bodybuilder 2",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 8
+        },
+        "observedFiles": 1
+      },
+      {
+        "id": "7a9cf563",
+        "name": "bodyshape_ovr_player_lucia_rpg_muscletoheavy_00",
+        "label": "Muscle to heavy",
+        "amount": null,
+        "variables": {
+          "9c0e774c": 9
+        },
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 9,
+        "evidenceGroups": [
+          "999%",
+          "Modified morph donor",
+          "Other retained save"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 27,
+        "evidenceGroups": [
+          "999%",
+          "Modified morph donor",
+          "Other retained save"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 43,
+        "evidenceGroups": [
+          "999%",
+          "Genesis",
+          "Modified morph donor",
+          "Other retained save"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "9d26590d",
+        "slotSamples": 43,
+        "shapeFiles": 16,
+        "evidenceGroups": [
+          "Genesis",
+          "Other retained save"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "a714bf1a",
+        "slotSamples": 43,
+        "shapeFiles": 8,
+        "evidenceGroups": [
+          "999%",
+          "Other retained save"
+        ]
+      }
+    ],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "03db2f78",
+    "label": "Belly",
+    "default": "e602bd89",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "d850f1ac",
+        "name": "bodyshape_trt_weight-belly_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "dc319bf7",
+        "name": "bodyshape_trt_weight-belly_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "eb86be41",
+        "name": "bodyshape_trt_weight-belly_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "27f135a5",
+        "name": "bodyshape_trt_weight-belly_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bc186131",
+        "name": "bodyshape_trt_weight-belly_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4ccf78c9",
+        "name": "bodyshape_trt_weight-belly_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "05a96d9a",
+        "name": "bodyshape_trt_weight-belly_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c6c1ef24",
+        "name": "bodyshape_trt_weight-belly_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4a2ef8e4",
+        "name": "bodyshape_trt_weight-belly_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e661280a",
+        "name": "bodyshape_trt_weight-belly_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e602bd89",
+        "name": "bodyshape_trt_weight-belly_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "507d342c",
+        "name": "bodyshape_trt_weight-belly_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "84e79dec",
+        "name": "bodyshape_trt_weight-belly_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "da8a2fc7",
+        "name": "bodyshape_trt_weight-belly_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "abdc539c",
+        "name": "bodyshape_trt_weight-belly_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9a172612",
+        "name": "bodyshape_trt_weight-belly_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "609c31b9",
+        "name": "bodyshape_trt_weight-belly_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5e42ac26",
+        "name": "bodyshape_trt_weight-belly_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e742bd00",
+        "name": "bodyshape_trt_weight-belly_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "16ea241a",
+        "name": "bodyshape_trt_weight-belly_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c5c3ad9c",
+        "name": "bodyshape_trt_weight-belly_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "0565f6ec",
+    "label": "Muscle Obliques",
+    "default": "8cac8378",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "8cac8378",
+        "name": "bodyshape_trt_muscle-obliques_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "042bbbc9",
+        "name": "bodyshape_trt_muscle-obliques_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cef84f6f",
+        "name": "bodyshape_trt_muscle-obliques_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e9c38bc1",
+        "name": "bodyshape_trt_muscle-obliques_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4cd94fab",
+        "name": "bodyshape_trt_muscle-obliques_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "41255628",
+        "name": "bodyshape_trt_muscle-obliques_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "222cd051",
+    "label": "Hip Height",
+    "default": "a26315f1",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "5c3bd966",
+        "name": "bodyshape_trt_hip-height_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9356d783",
+        "name": "bodyshape_trt_hip-height_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b98321b7",
+        "name": "bodyshape_trt_hip-height_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b5be17ed",
+        "name": "bodyshape_trt_hip-height_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "55e755a9",
+        "name": "bodyshape_trt_hip-height_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a26315f1",
+        "name": "bodyshape_trt_hip-height_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f21716c8",
+        "name": "bodyshape_trt_hip-height_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 1
+      },
+      {
+        "id": "a5ae809c",
+        "name": "bodyshape_trt_hip-height_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a904805c",
+        "name": "bodyshape_trt_hip-height_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "60f504ce",
+        "name": "bodyshape_trt_hip-height_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "da044454",
+        "name": "bodyshape_trt_hip-height_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      }
+    ],
+    "genericDonorOnly": true
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "2e736b7f",
+    "label": "Hip Width Muscle",
+    "default": "b4914774",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "b4914774",
+        "name": "bodyshape_trt_muscle-hip-width_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "20d5bef1",
+        "name": "bodyshape_trt_muscle-hip-width_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "39eafc9b",
+        "name": "bodyshape_trt_muscle-hip-width_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c9d80c77",
+        "name": "bodyshape_trt_muscle-hip-width_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "46370feb",
+        "name": "bodyshape_trt_muscle-hip-width_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ab0ce5d8",
+        "name": "bodyshape_trt_muscle-hip-width_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "2f7d70f5",
+    "label": "Hip Width",
+    "default": "67d1240a",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "8a20f7ef",
+        "name": "bodyshape_trt_weight-hip-width_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9b2c97b1",
+        "name": "bodyshape_trt_weight-hip-width_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "49fafaf7",
+        "name": "bodyshape_trt_weight-hip-width_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6634b4d2",
+        "name": "bodyshape_trt_weight-hip-width_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8081ee58",
+        "name": "bodyshape_trt_weight-hip-width_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a927382a",
+        "name": "bodyshape_trt_weight-hip-width_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "55bc168d",
+        "name": "bodyshape_trt_weight-hip-width_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "537b1373",
+        "name": "bodyshape_trt_weight-hip-width_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7e496ecb",
+        "name": "bodyshape_trt_weight-hip-width_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a2632eda",
+        "name": "bodyshape_trt_weight-hip-width_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "67d1240a",
+        "name": "bodyshape_trt_weight-hip-width_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c568d313",
+        "name": "bodyshape_trt_weight-hip-width_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e50b1137",
+        "name": "bodyshape_trt_weight-hip-width_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ef2513c3",
+        "name": "bodyshape_trt_weight-hip-width_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f2a89be2",
+        "name": "bodyshape_trt_weight-hip-width_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "59d3f793",
+        "name": "bodyshape_trt_weight-hip-width_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "722ca710",
+        "name": "bodyshape_trt_weight-hip-width_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "efc1259f",
+        "name": "bodyshape_trt_weight-hip-width_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9e8401fe",
+        "name": "bodyshape_trt_weight-hip-width_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c22bb2bd",
+        "name": "bodyshape_trt_weight-hip-width_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9329c037",
+        "name": "bodyshape_trt_weight-hip-width_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "37418674",
+    "label": "Back",
+    "default": "740776e6",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "eff80fdd",
+        "name": "bodyshape_trt_weight-back_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f7f3b859",
+        "name": "bodyshape_trt_weight-back_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5846efea",
+        "name": "bodyshape_trt_weight-back_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "04e549d0",
+        "name": "bodyshape_trt_weight-back_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6dd01854",
+        "name": "bodyshape_trt_weight-back_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6b9514fe",
+        "name": "bodyshape_trt_weight-back_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0f0dea89",
+        "name": "bodyshape_trt_weight-back_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "363aba16",
+        "name": "bodyshape_trt_weight-back_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0300d05b",
+        "name": "bodyshape_trt_weight-back_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "00cccd13",
+        "name": "bodyshape_trt_weight-back_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "740776e6",
+        "name": "bodyshape_trt_weight-back_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3da66ca2",
+        "name": "bodyshape_trt_weight-back_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "32175688",
+        "name": "bodyshape_trt_weight-back_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "32d95948",
+        "name": "bodyshape_trt_weight-back_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "33185b2a",
+        "name": "bodyshape_trt_weight-back_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6c15d080",
+        "name": "bodyshape_trt_weight-back_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "95bfa0bf",
+        "name": "bodyshape_trt_weight-back_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6681da2c",
+        "name": "bodyshape_trt_weight-back_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "72566ea5",
+        "name": "bodyshape_trt_weight-back_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0e43ac21",
+        "name": "bodyshape_trt_weight-back_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "507502c0",
+        "name": "bodyshape_trt_weight-back_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "3b6765c5",
+    "label": "Neck",
+    "default": "cc1be5c1",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "23cd389c",
+        "name": "bodyshape_trt_weight-neck_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "066f791f",
+        "name": "bodyshape_trt_weight-neck_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "871c7953",
+        "name": "bodyshape_trt_weight-neck_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "07c1795f",
+        "name": "bodyshape_trt_weight-neck_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f40ad0f6",
+        "name": "bodyshape_trt_weight-neck_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "35305228",
+        "name": "bodyshape_trt_weight-neck_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "472b74da",
+        "name": "bodyshape_trt_weight-neck_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2a64ba2d",
+        "name": "bodyshape_trt_weight-neck_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "63232aad",
+        "name": "bodyshape_trt_weight-neck_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "91050550",
+        "name": "bodyshape_trt_weight-neck_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cc1be5c1",
+        "name": "bodyshape_trt_weight-neck_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "61a642b9",
+        "name": "bodyshape_trt_weight-neck_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "265a4aba",
+        "name": "bodyshape_trt_weight-neck_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "01d67bf7",
+        "name": "bodyshape_trt_weight-neck_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f8d7e922",
+        "name": "bodyshape_trt_weight-neck_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "aabed009",
+        "name": "bodyshape_trt_weight-neck_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "96f9a79f",
+        "name": "bodyshape_trt_weight-neck_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4b5e0aa5",
+        "name": "bodyshape_trt_weight-neck_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "02ccf820",
+        "name": "bodyshape_trt_weight-neck_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a2713b0e",
+        "name": "bodyshape_trt_weight-neck_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "08d89ab2",
+        "name": "bodyshape_trt_weight-neck_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "4bdd96aa",
+    "label": "Calf Muscle",
+    "default": "ba26c63b",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "ba26c63b",
+        "name": "bodyshape_trt_muscle-calf_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c411ae2b",
+        "name": "bodyshape_trt_muscle-calf_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8c15bc00",
+        "name": "bodyshape_trt_muscle-calf_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "28f2d850",
+        "name": "bodyshape_trt_muscle-calf_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d760c515",
+        "name": "bodyshape_trt_muscle-calf_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2b7db278",
+        "name": "bodyshape_trt_muscle-calf_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "4e8cbbcf",
+    "label": "Breast/Chest",
+    "default": "c1ab5a6f",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "7961f455",
+        "name": "bodyshape_trt_weight-breast-chest_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "448f47e1",
+        "name": "bodyshape_trt_weight-breast-chest_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0fbbdb13",
+        "name": "bodyshape_trt_weight-breast-chest_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d0b1ddf4",
+        "name": "bodyshape_trt_weight-breast-chest_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "079147b6",
+        "name": "bodyshape_trt_weight-breast-chest_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "50e95bc9",
+        "name": "bodyshape_trt_weight-breast-chest_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e0621b4c",
+        "name": "bodyshape_trt_weight-breast-chest_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e1a19f27",
+        "name": "bodyshape_trt_weight-breast-chest_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "51f8fc3c",
+        "name": "bodyshape_trt_weight-breast-chest_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c441e20c",
+        "name": "bodyshape_trt_weight-breast-chest_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c1ab5a6f",
+        "name": "bodyshape_trt_weight-breast-chest_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "11c8cc14",
+        "name": "bodyshape_trt_weight-breast-chest_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "917f47d3",
+        "name": "bodyshape_trt_weight-breast-chest_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b0b8830d",
+        "name": "bodyshape_trt_weight-breast-chest_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1d7862a3",
+        "name": "bodyshape_trt_weight-breast-chest_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a968f6c6",
+        "name": "bodyshape_trt_weight-breast-chest_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a595fd5c",
+        "name": "bodyshape_trt_weight-breast-chest_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "45593dc4",
+        "name": "bodyshape_trt_weight-breast-chest_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d101d677",
+        "name": "bodyshape_trt_weight-breast-chest_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "840ebdce",
+        "name": "bodyshape_trt_weight-breast-chest_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3c950c9c",
+        "name": "bodyshape_trt_weight-breast-chest_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "5435d7a8",
+    "label": "Breast Cosmetic",
+    "default": "43c60459",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "43c60459",
+        "name": "bodyshape_trt_breast-cosmetic-volume_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9cea2dd4",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0a4780c5",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8dcf88df",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 1
+      },
+      {
+        "id": "1592fccf",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1ca109c3",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "512c7f8d",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7ad9d1d3",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "94e6fffd",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8a0be93b",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "05f22a05",
+        "name": "bodyshape_trt_breast-cosmetic-volume_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      }
+    ],
+    "genericDonorOnly": true
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "5742f36a",
+    "label": "Weight Obliques",
+    "default": "c275d7b4",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "60f230a5",
+        "name": "bodyshape_trt_weight-obliques_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f08878e9",
+        "name": "bodyshape_trt_weight-obliques_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d450919a",
+        "name": "bodyshape_trt_weight-obliques_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5c732539",
+        "name": "bodyshape_trt_weight-obliques_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ebd5c74c",
+        "name": "bodyshape_trt_weight-obliques_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7fab696d",
+        "name": "bodyshape_trt_weight-obliques_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3845e72b",
+        "name": "bodyshape_trt_weight-obliques_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8f911918",
+        "name": "bodyshape_trt_weight-obliques_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0a287f71",
+        "name": "bodyshape_trt_weight-obliques_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bebc752e",
+        "name": "bodyshape_trt_weight-obliques_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c275d7b4",
+        "name": "bodyshape_trt_weight-obliques_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bcbdc322",
+        "name": "bodyshape_trt_weight-obliques_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b323aee6",
+        "name": "bodyshape_trt_weight-obliques_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "946df4df",
+        "name": "bodyshape_trt_weight-obliques_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bece486b",
+        "name": "bodyshape_trt_weight-obliques_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "90106548",
+        "name": "bodyshape_trt_weight-obliques_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "822a4874",
+        "name": "bodyshape_trt_weight-obliques_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4cb3cefc",
+        "name": "bodyshape_trt_weight-obliques_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a45cfd31",
+        "name": "bodyshape_trt_weight-obliques_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d179e3b2",
+        "name": "bodyshape_trt_weight-obliques_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "244d4dde",
+        "name": "bodyshape_trt_weight-obliques_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "5d1a9fa1",
+    "label": "Triceps",
+    "default": "5c398b98",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "5c398b98",
+        "name": "bodyshape_trt_tricep-volume_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "25386d04",
+        "name": "bodyshape_trt_tricep-volume_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cc6eb932",
+        "name": "bodyshape_trt_tricep-volume_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "24f96806",
+        "name": "bodyshape_trt_tricep-volume_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "951ec607",
+        "name": "bodyshape_trt_tricep-volume_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a74ebb70",
+        "name": "bodyshape_trt_tricep-volume_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "67b98c71",
+    "label": "Forearm",
+    "default": "73042db1",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "5c7c7244",
+        "name": "bodyshape_trt_weight-forearm_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4e3dcb9d",
+        "name": "bodyshape_trt_weight-forearm_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c4cd3892",
+        "name": "bodyshape_trt_weight-forearm_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b0360bc4",
+        "name": "bodyshape_trt_weight-forearm_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "401cacbf",
+        "name": "bodyshape_trt_weight-forearm_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "55d45e0a",
+        "name": "bodyshape_trt_weight-forearm_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "22df1f5d",
+        "name": "bodyshape_trt_weight-forearm_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e06e1984",
+        "name": "bodyshape_trt_weight-forearm_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4a8df156",
+        "name": "bodyshape_trt_weight-forearm_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ab85b1e4",
+        "name": "bodyshape_trt_weight-forearm_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "73042db1",
+        "name": "bodyshape_trt_weight-forearm_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "fdc48c88",
+        "name": "bodyshape_trt_weight-forearm_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "304b6df1",
+        "name": "bodyshape_trt_weight-forearm_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1f79cdae",
+        "name": "bodyshape_trt_weight-forearm_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bd7b0612",
+        "name": "bodyshape_trt_weight-forearm_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "88699d38",
+        "name": "bodyshape_trt_weight-forearm_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "097e9bd8",
+        "name": "bodyshape_trt_weight-forearm_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e056587c",
+        "name": "bodyshape_trt_weight-forearm_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "62fd5f28",
+        "name": "bodyshape_trt_weight-forearm_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "31e5f95a",
+        "name": "bodyshape_trt_weight-forearm_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ee3791e9",
+        "name": "bodyshape_trt_weight-forearm_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "689794d9",
+    "label": "Breast Spacing",
+    "default": "a7ca9b1f",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "347fc23f",
+        "name": "bodyshape_trt_breast-spacing_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3aae85ba",
+        "name": "bodyshape_trt_breast-spacing_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f8467e9f",
+        "name": "bodyshape_trt_breast-spacing_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "29dfdf79",
+        "name": "bodyshape_trt_breast-spacing_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e11dcb82",
+        "name": "bodyshape_trt_breast-spacing_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a7ca9b1f",
+        "name": "bodyshape_trt_breast-spacing_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c16b785b",
+        "name": "bodyshape_trt_breast-spacing_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 1
+      },
+      {
+        "id": "1283a1ae",
+        "name": "bodyshape_trt_breast-spacing_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3fb179c9",
+        "name": "bodyshape_trt_breast-spacing_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "110cd8f4",
+        "name": "bodyshape_trt_breast-spacing_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "74c897e3",
+        "name": "bodyshape_trt_breast-spacing_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      }
+    ],
+    "genericDonorOnly": true
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "6f4f0f81",
+    "label": "Butt Muscle",
+    "default": "5fc43ddb",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "5fc43ddb",
+        "name": "bodyshape_trt_muscle-butt_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3c70ef3c",
+        "name": "bodyshape_trt_muscle-butt_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 1
+      },
+      {
+        "id": "e180d739",
+        "name": "bodyshape_trt_muscle-butt_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4ad6ac1f",
+        "name": "bodyshape_trt_muscle-butt_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e48058f0",
+        "name": "bodyshape_trt_muscle-butt_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2de666db",
+        "name": "bodyshape_trt_muscle-butt_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      }
+    ],
+    "genericDonorOnly": true
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "7fb9a082",
+    "label": "Belly Muscle",
+    "default": "d4b52569",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "d4b52569",
+        "name": "bodyshape_trt_muscle-belly_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c5591e92",
+        "name": "bodyshape_trt_muscle-belly_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "28cadf0c",
+        "name": "bodyshape_trt_muscle-belly_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a3c60b08",
+        "name": "bodyshape_trt_muscle-belly_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f10db4ee",
+        "name": "bodyshape_trt_muscle-belly_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "07168619",
+        "name": "bodyshape_trt_muscle-belly_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "82acda48",
+    "label": "Upper Thigh Width",
+    "default": "fe029ee3",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "fe029ee3",
+        "name": "bodyshape_trt_upper-thigh-width_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e16c7c32",
+        "name": "bodyshape_trt_upper-thigh-width_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e0ca00f5",
+        "name": "bodyshape_trt_upper-thigh-width_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "830441f3",
+        "name": "bodyshape_trt_upper-thigh-width_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "10ab62cb",
+        "name": "bodyshape_trt_upper-thigh-width_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 1
+      },
+      {
+        "id": "00fb4013",
+        "name": "bodyshape_trt_upper-thigh-width_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e98904df",
+        "name": "bodyshape_trt_upper-thigh-width_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a93712f0",
+        "name": "bodyshape_trt_upper-thigh-width_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bc2d2c58",
+        "name": "bodyshape_trt_upper-thigh-width_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "86e0be5c",
+        "name": "bodyshape_trt_upper-thigh-width_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ff83119d",
+        "name": "bodyshape_trt_upper-thigh-width_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      }
+    ],
+    "genericDonorOnly": true
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "83ce2983",
+    "label": "Shoulders",
+    "default": "dd4657eb",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "b9f9b723",
+        "name": "bodyshape_trt_weight-shoulder_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "041a18ff",
+        "name": "bodyshape_trt_weight-shoulder_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4929a8d5",
+        "name": "bodyshape_trt_weight-shoulder_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cf2d2ce2",
+        "name": "bodyshape_trt_weight-shoulder_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "07e4a424",
+        "name": "bodyshape_trt_weight-shoulder_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a0fc5799",
+        "name": "bodyshape_trt_weight-shoulder_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "55b34694",
+        "name": "bodyshape_trt_weight-shoulder_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "10bf34e5",
+        "name": "bodyshape_trt_weight-shoulder_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3e6c15d6",
+        "name": "bodyshape_trt_weight-shoulder_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1eb1d72e",
+        "name": "bodyshape_trt_weight-shoulder_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "dd4657eb",
+        "name": "bodyshape_trt_weight-shoulder_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "749ec04d",
+        "name": "bodyshape_trt_weight-shoulder_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ef691e9f",
+        "name": "bodyshape_trt_weight-shoulder_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "69689ccc",
+        "name": "bodyshape_trt_weight-shoulder_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6f1b9bc2",
+        "name": "bodyshape_trt_weight-shoulder_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a3608563",
+        "name": "bodyshape_trt_weight-shoulder_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cb67e3cd",
+        "name": "bodyshape_trt_weight-shoulder_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7ccdbeb2",
+        "name": "bodyshape_trt_weight-shoulder_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2d67258e",
+        "name": "bodyshape_trt_weight-shoulder_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cb306246",
+        "name": "bodyshape_trt_weight-shoulder_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1a9d67f6",
+        "name": "bodyshape_trt_weight-shoulder_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "8861a443",
+    "label": "Biceps",
+    "default": "dd6b31c0",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "dd6b31c0",
+        "name": "bodyshape_trt_bicep-volume_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2484bc76",
+        "name": "bodyshape_trt_bicep-volume_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8b938886",
+        "name": "bodyshape_trt_bicep-volume_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a02925f9",
+        "name": "bodyshape_trt_bicep-volume_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "effbd5b5",
+        "name": "bodyshape_trt_bicep-volume_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0f29664d",
+        "name": "bodyshape_trt_bicep-volume_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "9135ef33",
+    "label": "Butt Additive",
+    "default": "a9949b0e",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "a9949b0e",
+        "name": "bodyshape_trt_butt-volume_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e3a5b95a",
+        "name": "bodyshape_trt_butt-volume_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "76dc7729",
+        "name": "bodyshape_trt_butt-volume_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "61e84f1d",
+        "name": "bodyshape_trt_butt-volume_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f2c26caf",
+        "name": "bodyshape_trt_butt-volume_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e0b949c9",
+        "name": "bodyshape_trt_butt-volume_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4f49ac80",
+        "name": "bodyshape_trt_butt-volume_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4fccae9a",
+        "name": "bodyshape_trt_butt-volume_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 1
+      },
+      {
+        "id": "dba1c2ee",
+        "name": "bodyshape_trt_butt-volume_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b9eb80aa",
+        "name": "bodyshape_trt_butt-volume_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2aa94b1d",
+        "name": "bodyshape_trt_butt-volume_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      }
+    ],
+    "genericDonorOnly": true
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "9c0e774c",
+    "label": "Weight",
+    "default": "00cc9f4b",
+    "variables": [],
+    "type": 0,
+    "priority": 0,
+    "source": 1,
+    "options": [
+      {
+        "id": "810ae21c",
+        "name": "bodyshape_prm_weight_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1bd112a7",
+        "name": "bodyshape_prm_weight_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "271caca6",
+        "name": "bodyshape_prm_weight_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "16828a7a",
+        "name": "bodyshape_prm_weight_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "87c37056",
+        "name": "bodyshape_prm_weight_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4f4dfe20",
+        "name": "bodyshape_prm_weight_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "36fad0fe",
+        "name": "bodyshape_prm_weight_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "975690c4",
+        "name": "bodyshape_prm_weight_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "edec524e",
+        "name": "bodyshape_prm_weight_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2dbd62d3",
+        "name": "bodyshape_prm_weight_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "00cc9f4b",
+        "name": "bodyshape_prm_weight_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "029a864c",
+        "name": "bodyshape_prm_weight_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c8679107",
+        "name": "bodyshape_prm_weight_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6624cb13",
+        "name": "bodyshape_prm_weight_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c0177e17",
+        "name": "bodyshape_prm_weight_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "656a50c6",
+        "name": "bodyshape_prm_weight_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "db2f3af2",
+        "name": "bodyshape_prm_weight_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4f4ea24f",
+        "name": "bodyshape_prm_weight_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "31c1e632",
+        "name": "bodyshape_prm_weight_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "14e8a1e0",
+        "name": "bodyshape_prm_weight_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5fa94a74",
+        "name": "bodyshape_prm_weight_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "aee6614d",
+    "label": "Thigh",
+    "default": "5fcb936c",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "ae5cd45a",
+        "name": "bodyshape_trt_weight-thigh_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "65e96669",
+        "name": "bodyshape_trt_weight-thigh_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5af8cfe8",
+        "name": "bodyshape_trt_weight-thigh_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ed696a27",
+        "name": "bodyshape_trt_weight-thigh_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8a76a35b",
+        "name": "bodyshape_trt_weight-thigh_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "fb580cc8",
+        "name": "bodyshape_trt_weight-thigh_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1020b55d",
+        "name": "bodyshape_trt_weight-thigh_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e3a52d1f",
+        "name": "bodyshape_trt_weight-thigh_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "94ba9707",
+        "name": "bodyshape_trt_weight-thigh_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5d6e2763",
+        "name": "bodyshape_trt_weight-thigh_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5fcb936c",
+        "name": "bodyshape_trt_weight-thigh_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "111d886e",
+        "name": "bodyshape_trt_weight-thigh_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e619434a",
+        "name": "bodyshape_trt_weight-thigh_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "eb20cc79",
+        "name": "bodyshape_trt_weight-thigh_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "78dbdd55",
+        "name": "bodyshape_trt_weight-thigh_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "778859ce",
+        "name": "bodyshape_trt_weight-thigh_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "534a1046",
+        "name": "bodyshape_trt_weight-thigh_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "afe7c820",
+        "name": "bodyshape_trt_weight-thigh_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d0857bc6",
+        "name": "bodyshape_trt_weight-thigh_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7a003dd1",
+        "name": "bodyshape_trt_weight-thigh_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "59a1f2b7",
+        "name": "bodyshape_trt_weight-thigh_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "b619e60b",
+    "label": "Butt",
+    "default": "3519b9d9",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "acea30cd",
+        "name": "bodyshape_trt_weight-butt_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d24cfe8d",
+        "name": "bodyshape_trt_weight-butt_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "327041ea",
+        "name": "bodyshape_trt_weight-butt_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d8ff1ffd",
+        "name": "bodyshape_trt_weight-butt_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f8f84887",
+        "name": "bodyshape_trt_weight-butt_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e136982c",
+        "name": "bodyshape_trt_weight-butt_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "68ac2a29",
+        "name": "bodyshape_trt_weight-butt_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0959eaa2",
+        "name": "bodyshape_trt_weight-butt_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7835c27c",
+        "name": "bodyshape_trt_weight-butt_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "97e8810d",
+        "name": "bodyshape_trt_weight-butt_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3519b9d9",
+        "name": "bodyshape_trt_weight-butt_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "87704992",
+        "name": "bodyshape_trt_weight-butt_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1959e557",
+        "name": "bodyshape_trt_weight-butt_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "614a7a97",
+        "name": "bodyshape_trt_weight-butt_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "01f83d44",
+        "name": "bodyshape_trt_weight-butt_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1d936876",
+        "name": "bodyshape_trt_weight-butt_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0ff1d707",
+        "name": "bodyshape_trt_weight-butt_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4216af3c",
+        "name": "bodyshape_trt_weight-butt_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "715e8f1f",
+        "name": "bodyshape_trt_weight-butt_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1fc7e8ff",
+        "name": "bodyshape_trt_weight-butt_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ccab89e0",
+        "name": "bodyshape_trt_weight-butt_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "ba36579a",
+    "label": "Muscle",
+    "default": "53f4f9b8",
+    "variables": [],
+    "type": 0,
+    "priority": 0,
+    "source": 1,
+    "options": [
+      {
+        "id": "53f4f9b8",
+        "name": "bodyshape_prm_muscle_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "900f9e51",
+        "name": "bodyshape_prm_muscle_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "75d96b01",
+        "name": "bodyshape_prm_muscle_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d1812c67",
+        "name": "bodyshape_prm_muscle_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f63c6e35",
+        "name": "bodyshape_prm_muscle_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b452eb93",
+        "name": "bodyshape_prm_muscle_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a1264612",
+        "name": "bodyshape_prm_muscle_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b94a92df",
+        "name": "bodyshape_prm_muscle_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b49b8869",
+        "name": "bodyshape_prm_muscle_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c9e0b64b",
+        "name": "bodyshape_prm_muscle_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "dbae3055",
+        "name": "bodyshape_prm_muscle_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "bfc2ea51",
+    "label": "Back Muscle",
+    "default": "7ef83ef3",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "7ef83ef3",
+        "name": "bodyshape_trt_muscle-back_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5d4a9ff1",
+        "name": "bodyshape_trt_muscle-back_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "52e888ed",
+        "name": "bodyshape_trt_muscle-back_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c2516e7d",
+        "name": "bodyshape_trt_muscle-back_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e0b6a8d3",
+        "name": "bodyshape_trt_muscle-back_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bb53d042",
+        "name": "bodyshape_trt_muscle-back_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "c098ed92",
+    "label": "Forearm Muscle",
+    "default": "edd14c8a",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "edd14c8a",
+        "name": "bodyshape_trt_muscle-forearm_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6ea43d5e",
+        "name": "bodyshape_trt_muscle-forearm_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2d02bc5c",
+        "name": "bodyshape_trt_muscle-forearm_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "44c4dc7c",
+        "name": "bodyshape_trt_muscle-forearm_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b74d436f",
+        "name": "bodyshape_trt_muscle-forearm_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0c24c77c",
+        "name": "bodyshape_trt_muscle-forearm_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "c25ca2d3",
+    "label": "Neck Muscle",
+    "default": "22fa097d",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "22fa097d",
+        "name": "bodyshape_trt_muscle-neck_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2d3c0db5",
+        "name": "bodyshape_trt_muscle-neck_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7a8a216c",
+        "name": "bodyshape_trt_muscle-neck_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4c57c780",
+        "name": "bodyshape_trt_muscle-neck_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cd69fc43",
+        "name": "bodyshape_trt_muscle-neck_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3b5365db",
+        "name": "bodyshape_trt_muscle-neck_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "c51d8869",
+    "label": "Thigh Muscle",
+    "default": "ca9a0cef",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "ca9a0cef",
+        "name": "bodyshape_trt_muscle-thigh_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "37bd1cac",
+        "name": "bodyshape_trt_muscle-thigh_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "cec44cd0",
+        "name": "bodyshape_trt_muscle-thigh_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d19dc1cf",
+        "name": "bodyshape_trt_muscle-thigh_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "14d7cb92",
+        "name": "bodyshape_trt_muscle-thigh_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4db43c13",
+        "name": "bodyshape_trt_muscle-thigh_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "d560043d",
+    "label": "Breast Lift",
+    "default": "1cf9908b",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "51170dbc",
+        "name": "bodyshape_trt_breast-lift_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "7da6f09a",
+        "name": "bodyshape_trt_breast-lift_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4b63fc1d",
+        "name": "bodyshape_trt_breast-lift_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "53f9a174",
+        "name": "bodyshape_trt_breast-lift_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0246007a",
+        "name": "bodyshape_trt_breast-lift_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1cf9908b",
+        "name": "bodyshape_trt_breast-lift_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d495c9cc",
+        "name": "bodyshape_trt_breast-lift_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "178bb5f3",
+        "name": "bodyshape_trt_breast-lift_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a1c5ccdd",
+        "name": "bodyshape_trt_breast-lift_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "530fa87a",
+        "name": "bodyshape_trt_breast-lift_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "599bcfd4",
+        "name": "bodyshape_trt_breast-lift_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "dff41484",
+    "label": "Arm Upper",
+    "default": "f8cd0eeb",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "550f62c7",
+        "name": "bodyshape_trt_weight-arm-upper_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2295229b",
+        "name": "bodyshape_trt_weight-arm-upper_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6fbbbde7",
+        "name": "bodyshape_trt_weight-arm-upper_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "66592c6a",
+        "name": "bodyshape_trt_weight-arm-upper_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b60e8237",
+        "name": "bodyshape_trt_weight-arm-upper_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4dbca9d5",
+        "name": "bodyshape_trt_weight-arm-upper_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5200b37d",
+        "name": "bodyshape_trt_weight-arm-upper_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6a2764ea",
+        "name": "bodyshape_trt_weight-arm-upper_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "535c3858",
+        "name": "bodyshape_trt_weight-arm-upper_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "8d3200df",
+        "name": "bodyshape_trt_weight-arm-upper_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f8cd0eeb",
+        "name": "bodyshape_trt_weight-arm-upper_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d72ba480",
+        "name": "bodyshape_trt_weight-arm-upper_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "969e1dea",
+        "name": "bodyshape_trt_weight-arm-upper_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0b028595",
+        "name": "bodyshape_trt_weight-arm-upper_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "c4ae7c26",
+        "name": "bodyshape_trt_weight-arm-upper_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e6343e11",
+        "name": "bodyshape_trt_weight-arm-upper_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a6373898",
+        "name": "bodyshape_trt_weight-arm-upper_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "402e6b6c",
+        "name": "bodyshape_trt_weight-arm-upper_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "50278e9a",
+        "name": "bodyshape_trt_weight-arm-upper_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "43bf74aa",
+        "name": "bodyshape_trt_weight-arm-upper_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "fb969d19",
+        "name": "bodyshape_trt_weight-arm-upper_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "e00b98c9",
+    "label": "Breast/Chest Muscle",
+    "default": "54fb4746",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "54fb4746",
+        "name": "bodyshape_trt_muscle-breast-chest_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "265cffcd",
+        "name": "bodyshape_trt_muscle-breast-chest_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5bd25f27",
+        "name": "bodyshape_trt_muscle-breast-chest_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0b4b4c93",
+        "name": "bodyshape_trt_muscle-breast-chest_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "49683ef3",
+        "name": "bodyshape_trt_muscle-breast-chest_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ae407e41",
+        "name": "bodyshape_trt_muscle-breast-chest_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "e10be900",
+    "label": "Arms Upper Muscle",
+    "default": "579064ce",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "579064ce",
+        "name": "bodyshape_trt_muscle-arm-upper_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a9024134",
+        "name": "bodyshape_trt_muscle-arm-upper_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1d70a417",
+        "name": "bodyshape_trt_muscle-arm-upper_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ef4f4a05",
+        "name": "bodyshape_trt_muscle-arm-upper_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "62f1a97c",
+        "name": "bodyshape_trt_muscle-arm-upper_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "128a6180",
+        "name": "bodyshape_trt_muscle-arm-upper_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "e8d14f86",
+    "label": "Shoulder Muscle",
+    "default": "7e784350",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "7e784350",
+        "name": "bodyshape_trt_muscle-shoulder_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bff1f698",
+        "name": "bodyshape_trt_muscle-shoulder_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d39ea025",
+        "name": "bodyshape_trt_muscle-shoulder_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "57e6185a",
+        "name": "bodyshape_trt_muscle-shoulder_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "66a13844",
+        "name": "bodyshape_trt_muscle-shoulder_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bec15f6b",
+        "name": "bodyshape_trt_muscle-shoulder_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "ecfe6800",
+    "label": "Calf",
+    "default": "5f8cbaf6",
+    "variables": [],
+    "type": 0,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "be9ff163",
+        "name": "bodyshape_trt_weight-calf_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ebd62fc0",
+        "name": "bodyshape_trt_weight-calf_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "b1d3c7ec",
+        "name": "bodyshape_trt_weight-calf_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "172d88ae",
+        "name": "bodyshape_trt_weight-calf_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "fb971e2e",
+        "name": "bodyshape_trt_weight-calf_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a3de6d52",
+        "name": "bodyshape_trt_weight-calf_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f4c409ac",
+        "name": "bodyshape_trt_weight-calf_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2d29021d",
+        "name": "bodyshape_trt_weight-calf_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "72f74860",
+        "name": "bodyshape_trt_weight-calf_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ec953a4a",
+        "name": "bodyshape_trt_weight-calf_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "5f8cbaf6",
+        "name": "bodyshape_trt_weight-calf_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d5a26b69",
+        "name": "bodyshape_trt_weight-calf_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e2cf81e3",
+        "name": "bodyshape_trt_weight-calf_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "ad2717eb",
+        "name": "bodyshape_trt_weight-calf_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6f1721d8",
+        "name": "bodyshape_trt_weight-calf_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "103e6500",
+        "name": "bodyshape_trt_weight-calf_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2a819682",
+        "name": "bodyshape_trt_weight-calf_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "36cdaffa",
+        "name": "bodyshape_trt_weight-calf_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a17d42f0",
+        "name": "bodyshape_trt_weight-calf_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6ea95c31",
+        "name": "bodyshape_trt_weight-calf_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4fcb2f11",
+        "name": "bodyshape_trt_weight-calf_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "ef7097e6",
+    "label": "Breast/Chest Additive",
+    "default": "65fe1695",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "f952674d",
+        "name": "bodyshape_trt_breast-chest-volume_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bd2201ed",
+        "name": "bodyshape_trt_breast-chest-volume_-090",
+        "label": "-90",
+        "amount": -90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "54aeafa4",
+        "name": "bodyshape_trt_breast-chest-volume_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0d4da003",
+        "name": "bodyshape_trt_breast-chest-volume_-070",
+        "label": "-70",
+        "amount": -70,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "729ff2a2",
+        "name": "bodyshape_trt_breast-chest-volume_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "4c982533",
+        "name": "bodyshape_trt_breast-chest-volume_-050",
+        "label": "-50",
+        "amount": -50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d49f3457",
+        "name": "bodyshape_trt_breast-chest-volume_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "3a54fe6d",
+        "name": "bodyshape_trt_breast-chest-volume_-030",
+        "label": "-30",
+        "amount": -30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "32a6f6a9",
+        "name": "bodyshape_trt_breast-chest-volume_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9adb4624",
+        "name": "bodyshape_trt_breast-chest-volume_-010",
+        "label": "-10",
+        "amount": -10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "65fe1695",
+        "name": "bodyshape_trt_breast-chest-volume_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "03266a09",
+        "name": "bodyshape_trt_breast-chest-volume_+010",
+        "label": "+10",
+        "amount": 10,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "1045854b",
+        "name": "bodyshape_trt_breast-chest-volume_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e8ac2e5d",
+        "name": "bodyshape_trt_breast-chest-volume_+030",
+        "label": "+30",
+        "amount": 30,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "a58d2940",
+        "name": "bodyshape_trt_breast-chest-volume_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "96dc8cff",
+        "name": "bodyshape_trt_breast-chest-volume_+050",
+        "label": "+50",
+        "amount": 50,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "f944e496",
+        "name": "bodyshape_trt_breast-chest-volume_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9c73231c",
+        "name": "bodyshape_trt_breast-chest-volume_+070",
+        "label": "+70",
+        "amount": 70,
+        "variables": {},
+        "observedFiles": 1
+      },
+      {
+        "id": "8418f394",
+        "name": "bodyshape_trt_breast-chest-volume_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "6b8d4395",
+        "name": "bodyshape_trt_breast-chest-volume_+090",
+        "label": "+90",
+        "amount": 90,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "452ea98b",
+        "name": "bodyshape_trt_breast-chest-volume_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [
+      {
+        "owner": "lucia",
+        "slot": "13cbed55",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "2750d0b2",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      },
+      {
+        "owner": "lucia",
+        "slot": "3db5f65a",
+        "slotSamples": 43,
+        "shapeFiles": 1,
+        "evidenceGroups": [
+          "Modified morph donor"
+        ]
+      }
+    ],
+    "genericDonorOnly": true
+  },
+  {
+    "setId": "cdb7c33f",
+    "owner": "",
+    "category": "f7de01c9",
+    "label": "Chest Height",
+    "default": "bb2f7204",
+    "variables": [],
+    "type": 1,
+    "priority": 2,
+    "source": 1,
+    "options": [
+      {
+        "id": "dae385f0",
+        "name": "bodyshape_trt_breast-chest-height_+100",
+        "label": "+100",
+        "amount": 100,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "420a1643",
+        "name": "bodyshape_trt_breast-chest-height_+080",
+        "label": "+80",
+        "amount": 80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "2f1c72b8",
+        "name": "bodyshape_trt_breast-chest-height_+060",
+        "label": "+60",
+        "amount": 60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "58157bcd",
+        "name": "bodyshape_trt_breast-chest-height_+040",
+        "label": "+40",
+        "amount": 40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "0a1e6220",
+        "name": "bodyshape_trt_breast-chest-height_+020",
+        "label": "+20",
+        "amount": 20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "bb2f7204",
+        "name": "bodyshape_trt_breast-chest-height_0",
+        "label": "0",
+        "amount": 0,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "62edb869",
+        "name": "bodyshape_trt_breast-chest-height_-020",
+        "label": "-20",
+        "amount": -20,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "9187134f",
+        "name": "bodyshape_trt_breast-chest-height_-040",
+        "label": "-40",
+        "amount": -40,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "03ff7512",
+        "name": "bodyshape_trt_breast-chest-height_-060",
+        "label": "-60",
+        "amount": -60,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "e5e43420",
+        "name": "bodyshape_trt_breast-chest-height_-080",
+        "label": "-80",
+        "amount": -80,
+        "variables": {},
+        "observedFiles": 0
+      },
+      {
+        "id": "d5e5c291",
+        "name": "bodyshape_trt_breast-chest-height_-100",
+        "label": "-100",
+        "amount": -100,
+        "variables": {},
+        "observedFiles": 0
+      }
+    ],
+    "observedTargets": [],
+    "genericDonorOnly": false
+  }
+]

@@ -1,5 +1,13 @@
 # Wardrobe, appearance and tattoos
 
+## Player body shapes from kit settings
+
+The game defines 486 shape kits in 38 groups. This includes nine Jason RPG choices, eleven Lucia RPG choices and 466 generic entries in 36 groups. 432 of 438 IDs from the earlier external table match. Keep distinct choices with the same weight. Avoid interpreting the suffix on a kit name as a percentage.
+
+The comparison found 204 appearance rows in 43 snapshots. Both owners have an RPG kit on the base look (3db5f65a). Other looks may use a different kit. Preserve each independently. KitName 65121749 stores the choice and StateName 3eaddcd7 uses base 44e21c90. None of the 86 owner caches contain those shape IDs. No update to training, inventory or progression follows.
+
+One modified Lucia save has seven extra categories on looks 13cbed55, 2750d0b2 and 3db5f65a, supporting 82 game-defined values across those groups. The modified file demonstrates layout only. The other generic groups have no matching saved example here. Do not equate body shapes with surface records. The two material sources contain 25,000 records and 49,008 texture references. All 1,154 earlier weapon-build surface references match, without a direct saved colour mapping.
+
 ## Wardrobe budget eligibility
 
 Match modifier 10058d87, condition d6a24f9e, tier c96fec6b and currency 7c407083 with the same base amount and item ID. The condition references unlock_gtaplus and unlock_gtaplus_rewards. The matching factor is 0.9 on 4,529 items. The other 106 keep their original price. Three items also have a rule at another tier. Never stack them.

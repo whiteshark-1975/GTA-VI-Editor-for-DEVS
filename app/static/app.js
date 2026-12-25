@@ -12692,6 +12692,7 @@ function pendingDetails(c) {
   if(item.mode==="message_history")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]};
   if(item.mode==="house_paint")return {title:"Bedroom paint",change:state.housePaint.paints[item.value]+" → "+state.housePaint.paints[value]};
   if(item.mode==="character_schedule")return {title:item.recordName,change:item.options[item.value]+" → "+item.options[value]};
+  if(item.mode==="body_shape")return {title:item.recordName,change:item.options[item.value]+" → "+item.options[value]};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
@@ -13174,7 +13175,7 @@ $("#applyChanges").addEventListener("click", async () => {
     }
     const rangeResults=changes.some(c=>["range_medal","range_completed"].includes(c.mode));
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
-    const hairEdits=changes.some(c=>c.mode==="story_hair");
+    const hairEdits=changes.some(c=>c.mode==="story_hair"||c.mode==="body_shape");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro"||c.mode==="tutorial_prompt"||c.mode==="saved_media");
     const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="house_paint"||c.mode==="character_schedule"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
@@ -14473,6 +14474,45 @@ function renderWardrobe(list) {
       button(bar,"Discard body change",()=>selectLook(null));
     }
     add(summary,"p","muted","Changes appearance while keeping "+(who==="jason"?"Jason":"Lucia")+" as the story character. Apply separately from clothing edits. Restore uses this session’s original appearance and outfit.");
+    const shapes=page.bodyShapes;
+    if(shapes){
+      const shapeBox=add(results,"section","body-card body-shapes");
+      add(shapeBox,"h3","","Body shape · Saved look");
+      add(shapeBox,"p","muted","Change shape components on one saved look at a time. Training stats, other looks, clothing pieces and render cache are preserved. Numeric values are exact source choices with unverified units. Donor-derived shapes require in-game testing.");
+      if(shapes.problem)add(shapeBox,"p","muted",shapes.problem);
+      else if(shapes.looks.length){
+        const label=add(shapeBox,"label","","Saved look ");
+        const look=add(label,"select");look.setAttribute("aria-label","Body shape saved look");
+        shapes.looks.forEach((g,i)=>look.append(new Option(g.name,String(i))));
+        const target=shapes.looks.findIndex(g=>g.rows.some(r=>r.control?.path===state.reviewTarget?.path&&state.reviewTarget));
+        if(target>=0)look.value=String(target);
+        const table=add(add(shapeBox,"div","phone-table-wrap"),"table","phone-table");
+        const head=add(add(table,"thead"),"tr");
+        for(const label of ["Shape component","Saved value","New value"])add(head,"th","",label).scope="col";
+        const body=add(table,"tbody");
+        function drawShapes(){
+          const group=shapes.looks[Number(look.value)];body.replaceChildren();
+          for(const row of group.rows){
+            const tr=add(body,"tr"),label=add(tr,"th","",row.label);label.scope="row";
+            if(row.donor)add(label,"small","muted document-note","Donor-derived");
+            else if(row.problem)add(label,"small","muted document-note",row.problem);
+            const item=row.control;
+            if(!item){add(tr,"td","muted","Unavailable");add(tr,"td","muted","—");continue;}
+            add(tr,"td","",item.options[item.value]);
+            const cell=add(tr,"td"),input=inputFor(item);cell.append(input);
+            input.setAttribute("aria-label","Shape · "+group.name+" · "+row.label);
+            input.onchange=()=>{
+              const key=pendingKey(item);
+              if(input.value===item.value)state.pending.delete(key);
+              else state.pending.set(key,{item,value:input.value,expected:item.expected,origin:{area:"wardrobe",tab:who,wardrobe:"Body"}});
+              cell.dataset.changed=String(state.pending.has(key));refreshApplyButton();
+            };
+            cell.dataset.changed=String(state.pending.has(pendingKey(item)));
+          }
+        }
+        look.onchange=drawShapes;drawShapes();
+      }else add(shapeBox,"p","muted","No verified shape component in the saved looks.");
+    }
     const layout=add(results,"div","body-layout");
     const browse=add(layout,"div","body-card");
     const panel=add(layout,"div","body-card");
