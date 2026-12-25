@@ -581,6 +581,7 @@ async function readFields(request){
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
   state.socialFeed = payload.socialFeed || null;
+  state.phoneCases = payload.phoneCases || null;
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
   state.missionTotals = payload.missionTotals || [];
@@ -3249,7 +3250,7 @@ function renderFields() {
       list.append(section);
       if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
     }
-    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query);
+    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneCases(list,state.phoneCases,query);
     if(state.fields.length)renderContacts(list,state.fields);
     else if(!totals.length&&!phoneMatches){
       const reset=document.createElement("button");
@@ -4821,6 +4822,81 @@ function renderSocialFeed(list,data,query=""){
   prev.onclick=()=>{offset-=size;draw();};next.onclick=()=>{offset+=size;draw();};
   const review=records.findIndex(r=>Object.values(r.owners).some(c=>c?.path===state.reviewTarget?.path&&c));
   if(review>=0)offset=Math.floor(review/size)*size;
+  draw();return records.length;
+}
+
+function renderPhoneCases(list,data,query=""){
+  if(!data)return 0;
+  const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;};
+  const ownerName=who=>who[0].toUpperCase()+who.slice(1);
+  const searchText=row=>[row.label,row.kind,ownerName(row.owner),row.state,"phone cases"].join(" ").toLowerCase();
+  const records=data.rows.filter(row=>searchText(row).includes(query));
+  if(query&&!records.length)return 0;
+  const panel=add(list,"details",null,"phone-panel phone-cases");
+  add(panel,"summary",`Phone cases · ${data.rows.filter(r=>r.state==="Owned").length} / ${data.rows.length} owned`);
+  panel.open=!!query||records.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+  add(panel,"p","Adds missing case inventory only. Extra designs are catalogue-based and their in-game visibility is unverified. The current case, wallpaper, tints, and balances remain separate. Listed prices are informational.","muted");
+  const tools=add(panel,"div",null,"phone-filters");
+  const search=add(tools,"input");search.type="search";search.placeholder="Find a phone case";search.setAttribute("aria-label",search.placeholder);
+  const owner=add(tools,"select");owner.setAttribute("aria-label","Phone case owner");
+  for(const [k,v] of [["both","Both characters"],["lucia","Lucia"],["jason","Jason"]])owner.add(new Option(v,k));
+  const design=add(tools,"select");design.setAttribute("aria-label","Case design");
+  for(const label of ["All designs","Plain Color","Camo","Patterned","Branded"])design.add(new Option(label,label));
+  const status=add(tools,"select");status.setAttribute("aria-label","Case ownership");
+  for(const label of ["All","Missing","Owned","Unknown"])status.add(new Option(label,label));
+  const bulk=add(panel,"div",null,"phone-bulk");
+  const stage=add(bulk,"button","Add matching missing cases","secondary"),clear=add(bulk,"button","Clear matching drafts","secondary");
+  stage.type=clear.type="button";
+  const tally=add(panel,"p",null,"muted");tally.setAttribute("aria-live","polite");
+  const prices=add(panel,"div",null,"feed-metrics");
+  const table=add(add(panel,"div",null,"phone-table-wrap"),"table",null,"phone-table");
+  const head=add(add(table,"thead"),"tr");for(const label of ["Case design","Character","Listed price","Saved ownership","Add"])add(head,"th",label).scope="col";
+  const body=add(table,"tbody"),footer=add(panel,"div",null,"phone-pages");
+  const prev=add(footer,"button","Previous","secondary"),count=add(footer,"span",null,"muted"),next=add(footer,"button","Next","secondary");
+  prev.type=next.type="button";let offset=0;const size=12;
+  const matching=()=>records.filter(r=>searchText(r).includes(search.value.trim().toLowerCase())&&(owner.value==="both"||r.owner===owner.value)&&
+    (design.value==="All designs"||r.kind===design.value)&&(status.value==="All"||r.state===status.value));
+  const editable=()=>matching().filter(r=>r.control);
+  const priceText=rows=>{
+    const subtotal=rows.reduce((n,r)=>n+(r.price??0),0),unpriced=rows.filter(r=>r.price==null).length;
+    return "$"+subtotal.toLocaleString()+(unpriced?` · ${unpriced} no listed price`:"");
+  };
+  function update(){
+    const matches=editable(),missing=matches.filter(r=>!state.pending.has(pendingKey(r.control)));
+    tally.textContent=`${matches.length} matching missing cases · ${missing.length} available to add · ${priceText(missing)} listed prices`;
+    stage.disabled=!missing.length;clear.disabled=!matches.some(r=>state.pending.has(pendingKey(r.control)));
+    prices.replaceChildren();
+    for(const who of ["lucia","jason"]){
+      const selected=data.rows.filter(r=>r.owner===who&&r.control&&state.pending.has(pendingKey(r.control)));
+      add(prices,"span",`${ownerName(who)} · ${selected.length} pending · ${priceText(selected)}`);
+    }
+  }
+  function draw(){
+    const found=matching();offset=Math.min(offset,Math.max(0,Math.floor((found.length-1)/size)*size));body.replaceChildren();
+    for(const row of found.slice(offset,offset+size)){
+      const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";
+      add(label,"small",row.observed?"Observed default":"Catalogue-based design","muted coupon-note");
+      add(tr,"td",ownerName(row.owner));add(tr,"td",row.price==null?"—":"$"+row.price.toLocaleString());
+      add(tr,"td",row.state,row.state==="Owned"?"good":"muted");const cell=add(tr,"td");
+      if(row.control){
+        const item=row.control,wrap=add(cell,"label"),input=inputFor(item);
+        input.setAttribute("aria-label",`Add ${row.label} · ${ownerName(row.owner)}`);wrap.append(input);
+        const label=add(wrap,"span","Add");bindPendingInput(input,item);
+        const refresh=()=>{label.textContent=state.pending.has(pendingKey(item))?"Pending add":"Add";update();};
+        input.addEventListener("change",refresh);refresh();
+      }else if(row.reason)add(cell,"small",row.reason,"muted");
+    }
+    count.textContent=found.length?`${offset+1}–${Math.min(offset+size,found.length)} of ${found.length} cases`:"No matching cases";
+    prev.disabled=offset===0;next.disabled=offset+size>=found.length;update();
+  }
+  stage.onclick=()=>{
+    for(const row of editable())if(!state.pending.has(pendingKey(row.control))){const item=row.control;state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"contacts"}});}
+    draw();refreshApplyButton();
+  };
+  clear.onclick=()=>{for(const r of editable())state.pending.delete(pendingKey(r.control));draw();refreshApplyButton();};
+  search.oninput=owner.onchange=design.onchange=status.onchange=()=>{offset=0;draw();};
+  prev.onclick=()=>{offset-=size;draw();};next.onclick=()=>{offset+=size;draw();};
+  const review=records.findIndex(r=>r.control?.path===state.reviewTarget?.path&&r.control);if(review>=0)offset=Math.floor(review/size)*size;
   draw();return records.length;
 }
 
@@ -11621,6 +11697,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
   if(item.mode==="weapon_coupon")return {title:"Jason · "+item.recordName,change:"Missing → Add coupon"+(item.inferred?" · Catalogue-based layout, in-game unverified":"")};
   if(item.mode==="equipment_tool_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped tool"+(item.catalogueOnly?" · Catalogue-based, in-game unverified":"")};
   if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};

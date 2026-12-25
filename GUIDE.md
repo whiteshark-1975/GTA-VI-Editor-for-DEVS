@@ -358,6 +358,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+Use **Phone cases** to add missing designs to each character’s inventory. Prices are for reference and no money is spent. The default cases were observed in saves. The other designs follow the catalogue and still need in-game verification. Adding one does not select it as the active design.
+
 Search **Social feed** for caption text and change read history for Lucia or Jason. A shared post can stay unread on one phone. Check the filtered list before applying a group change. The editor keeps event clues separate and never creates posts or changes delivery.
 
 The phone directory shows which phones receive a contact. Add missing contacts or restore removed assignments individually or together. Raina targets Nate only. Adding a name does not complete a mission or guarantee a call. Search published news by headline and change read flags for one or more articles. Future stories remain unpublished.

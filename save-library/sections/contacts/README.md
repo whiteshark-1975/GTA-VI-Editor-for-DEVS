@@ -1,5 +1,13 @@
 # Contacts and social events
 
+## Phone case inventory
+
+The phone-cases table links 44 items to slot 851847c4 using /0622eda3/c53812ff. All carry b5044a89. Tag 207ec4af and the female case names match Lucia’s default 075e9cd4. Tag ba83522e and the male names match Jason’s default 840502d0. Each set has one default, seven plain colours, five patterns, five branded designs and four camouflage designs. The numbers distinguish catalogue variants. Prices of 30 to 120 describe base offers only.
+
+Across 19 distinct saves Jason’s default was present 19 times and Lucia’s four times. Each was an unequipped list 1 child of that character’s phone_mod_container with quantity one. Preserve the parent, tints, home backgrounds, ringtone and every existing case. No case ID occurred in the saved unlock lists on the early, Company Cars and reference saves. No evidence connects a new inventory row to the active design.
+
+The 42 other designs use the same catalogue slot. The older engine lists Jason’s Patterned Phone Case 4 as edited. It is not a game-written example. Capture one purchase and then a separate change of active design on each phone. Compare inventory, phone settings and unlocks after each action and after reloading.
+
 ## Social feed read history
 
 ScriptSocialMedia 557e6aef stores 2,176 slots under 480afae2. Each post has an ID (08a36043) and flags (56350faf). A registered ID alone does not establish delivery. Check Lucia’s delivery mask 2 before changing mask 1. For Jason use 131072 and 65536 respectively. A shared post occupies one slot. Combine changes before writing the integer, preserve all other bits and compare the entire table after export.

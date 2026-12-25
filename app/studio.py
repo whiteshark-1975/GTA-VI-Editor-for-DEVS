@@ -1053,6 +1053,7 @@ def _batch(editor, body, verify, preview=False):
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
     import tackle_fields
     import weapon_coupons
+    import phone_cases
     import social_feed
     feed_edits=[c for c in changes if c["mode"]==social_feed.MODE]
     if feed_edits and any(c["mode"]!=social_feed.MODE and (str(c.get("section", "")).lower().removeprefix("0x")==social_feed.SECTION or c["mode"]=="studio" and c["path"]=="story-event/collab1010") for c in changes):
@@ -1312,7 +1313,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, weapon_coupons.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, weapon_coupons.MODE, phone_cases.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1583,6 +1584,8 @@ def _batch(editor, body, verify, preview=False):
         if tool_grants:effects.extend(tackle_fields.apply(stage,original,tool_grants,EditorError))
         coupon_grants=[c for c in changes if c["mode"]==weapon_coupons.MODE]
         if coupon_grants:effects.extend(weapon_coupons.apply(stage,original,coupon_grants,EditorError))
+        case_grants=[c for c in changes if c["mode"]==phone_cases.MODE]
+        if case_grants:effects.extend(phone_cases.apply(stage,original,case_grants,EditorError))
         built = stage.working_path.read_bytes()
         robbery_fields.verify_completion_sums(featurelib.Save(built),robbery_sums,EditorError)
         for key,signature in robbery_sums.items():
