@@ -1,5 +1,25 @@
 # OpenSix editor coverage
 
+## What still needs a fresh capture
+
+The comparison pool contains 43 distinct readable snapshots, including related checkpoints and modified saves. Counts describe the pool. They are not independent trials.
+
+| Question | Next useful evidence | What to keep unchanged |
+| --- | --- | --- |
+| What changes at Chapter 3? | Save immediately before the transition and again at the first opportunity afterwards. Check the house and garage separately. | Same playthrough and characters. No other edits. |
+| When does the punching bag unlock? | Save when the prompt first appears and after the repair. | The rest of the house and bedroom colour. |
+| Which phone app changes after Lab Fees? | Photograph the app grid and save before and after the deposit. | Phone owner, theme and other app settings. |
+| Which message status means read? | Save with an unread message and again after reading just that conversation. | Avoid replies, purchases and new missions. |
+| How do doors persist? | Take a save on each side of one lock change and verify it after reload. | Same property, chapter and ownership. No matching direct door identifiers were found in this pool. |
+| What price does a shop actually charge? | Record the price and balance for one eligible garment with a fractional discounted price. | Use an ordinary wallet. Stacked wallets are preservation fixtures. |
+| Which screen or episode is this? | Record the location or episode title and change a single channel or playback position before saving. | Keep other displays and series untouched. |
+
+An existing field can be edited without proving every in-game consequence. Browser export and Undo check the saved data. They cannot establish a game's reload behaviour.
+
+## Wardrobe budget estimates
+
+Use Estimate with GTA+ in the wardrobe bulk planner to compare your budget under a 10% reduction on eligible items. The estimate rounds each charge up to the nearest dollar. The planner uses catalogue prices by default and keeps full price for unmatched pieces. No subscription check or wallet edit is performed.
+
 ## Character schedules and house repairs
 
 Story Recap shows repair, flow and interaction evidence for six tasks. The house can be complete while the punching bag is unfinished. Advanced schedule edits replace an existing Jason and Lucia pair with a recorded pair from Chapter 2, 4 or 5. This changes their schedules only. Mission progress and safehouse access are separate. Check in-game behaviour on a spare copy. The early single-character layout stays intact.

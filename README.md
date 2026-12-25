@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Plan a wardrobe budget with an optional GTA+ estimate on 4,529 matched garments.
+
 Cross-check house repairs and edit matched character schedules separately from mission progress.
 
 Edit podcast playback across six series and set power, volume and channels for recorded displays.

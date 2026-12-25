@@ -151,6 +151,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Use Estimate with GTA+ in the wardrobe bulk planner to compare your budget under a 10% reduction on eligible items. The estimate rounds each charge up to the nearest dollar. The planner uses catalogue prices by default and keeps full price for unmatched pieces. No subscription check or wallet edit is performed.
+
 Look for six extra Lucia styles in the barber controls. They update both appearance and wardrobe records. Straight Lob & Wide Headband has a matching example in a modified save. The extra styles still need console checks.
 
 Search **Catalogue combinations** by garment and choose one look or several. The selection counts each missing piece once per character. Two motocross looks keep their chest guards separate. If the character already owns every piece of a supported look, select a free saved outfit slot and choose **Load owned pieces into outfit draft**. Review the draft before applying. Acquiring clothes alone leaves your worn outfit untouched.

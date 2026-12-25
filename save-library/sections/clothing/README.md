@@ -1,5 +1,11 @@
 # Wardrobe, appearance and tattoos
 
+## Wardrobe budget eligibility
+
+Match modifier 10058d87, condition d6a24f9e, tier c96fec6b and currency 7c407083 with the same base amount and item ID. The condition references unlock_gtaplus and unlock_gtaplus_rewards. The matching factor is 0.9 on 4,529 items. The other 106 keep their original price. Three items also have a rule at another tier. Never stack them.
+
+The optional planner rounds each estimated charge up to whole dollars. A $35 item therefore counts as $32. This is a conservative planning convention. The actual shop rounding and account eligibility need in-game evidence. Neither ownership nor wallet rows establish eligibility.
+
 ## Ownership comparison · 43 snapshots
 
 Across 458 varying garment unlock IDs, 123 have at least one identical flag value (14 or 15) both with and without the matching item in either playable inventory. There are 6,365 observations of 15 without the item and 2,743 with it. These include related and modified files. Retain the independent ownership check. No shop access rule follows from bit 0.

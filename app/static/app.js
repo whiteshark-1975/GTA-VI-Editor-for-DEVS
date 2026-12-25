@@ -13464,12 +13464,17 @@ function wardrobeEvidenceLabel(row){
   return row.unlockState===0?"Unlock row · Zero state":"Unlock row · Nonzero state";
 }
 
-function wardrobePrice(row){
-  return Number.isSafeInteger(row.cataloguePrice)&&row.cataloguePrice>=0?row.cataloguePrice:null;
+function wardrobePrice(row,estimate=false){
+  const base=row.cataloguePrice;
+  if(!Number.isSafeInteger(base)||base<0)return null;
+  return estimate&&row.gtaPlusEligible===true?base-Math.floor(base/10):base;
 }
-function wardrobePriceLabel(row){
-  const price=wardrobePrice(row);
-  return price===null?"Price unavailable":"$"+price.toLocaleString("en-US");
+function wardrobePriceLabel(row,estimate=false){
+  const price=wardrobePrice(row,estimate);
+  if(price===null)return "Price unavailable";
+  const amount="$"+price.toLocaleString("en-US");
+  if(!estimate)return amount;
+  return row.gtaPlusEligible===true?amount+" GTA+ est. (base $"+row.cataloguePrice.toLocaleString("en-US")+")":amount+" base price";
 }
 function planWardrobeBulk(pages, filter, options, pending) {
   const wardrobeDrafts=[...pending.values()].filter(change=>change.item.mode==="wardrobe");
@@ -13486,11 +13491,11 @@ function planWardrobeBulk(pages, filter, options, pending) {
       verifiedRemaining:(page.bulkVerifiedRoom??page.bulkRoom??0)-alreadyAdding.size};
   });
   const candidates=contexts.flatMap(context=>context.page.clothes.filter(row=>filter(row,context.page.who)).map(garment=>({context,garment})));
-  if(budgeted)candidates.sort((a,b)=>(wardrobePrice(a.garment)??Infinity)-(wardrobePrice(b.garment)??Infinity));
+  if(budgeted)candidates.sort((a,b)=>(wardrobePrice(a.garment,options.gtaPlus)??Infinity)-(wardrobePrice(b.garment,options.gtaPlus)??Infinity));
   for(const {context,garment} of candidates){
     const {page,planned}=context,who=page.who;
     const {id,name,group}=garment;
-    const row={id,name,group,who,owned:garment.owned,cataloguePrice:wardrobePrice(garment)};
+    const row={id,name,group,who,owned:garment.owned,cataloguePrice:wardrobePrice(garment),gtaPlusEligible:garment.gtaPlusEligible===true,planPrice:wardrobePrice(garment,options.gtaPlus)};
     const item={mode:"wardrobe",section:"d3f59a5e",path:who+"/item/"+id,label:name,sectionName:who,
       expected:page.expected,value:garment.owned,bulkWardrobe:true,bulkExtra:garment.extra};
     const key=pendingKey(item);
@@ -13505,14 +13510,14 @@ function planWardrobeBulk(pages, filter, options, pending) {
     else if(garment.luxury&&!options.watches) reason="Luxury-watch reward";
     else if(garment.extra&&(!options.extra||options.scope!=="selected")) reason="Select an experimental item individually";
     else if(garment.extra&&extraReady) reason="Only one experimental database item per batch";
-    else if(budgeted&&row.cataloguePrice===null) reason="Catalogue price unavailable";
-    else if(budgeted&&row.cataloguePrice>budgetLeft) reason="Over budget";
+    else if(budgeted&&row.planPrice===null) reason="Catalogue price unavailable";
+    else if(budgeted&&row.planPrice>budgetLeft) reason="Over budget";
     else if(context.remaining<=0) reason="Inventory capacity reserved or reached";
     if(reason) output.push({...row,reason});
     else{
       planned.add(id);
       context.remaining--;
-      if(budgeted)budgetLeft-=row.cataloguePrice;
+      if(budgeted)budgetLeft-=row.planPrice;
       if(garment.extra) extraReady=true;
       const warnings=[garment.missionSensitive||garment.story?"Mission-sensitive":null,
         garment.luxury?"May affect hideout credit":null,garment.experimental?"Experimental":null,
@@ -13670,7 +13675,9 @@ function renderWardrobe(list) {
     add(budgetToggle.parentElement,"span","","Use catalogue budget");
     const budgetLabel=add(budgetBox,"label","wd-budget-input","Budget ($) ");
     const budgetInput=add(budgetLabel,"input");budgetInput.type="text";budgetInput.inputMode="numeric";budgetInput.value="1000";budgetInput.disabled=true;budgetInput.setAttribute("aria-label","Catalogue budget in dollars");
-    add(budgetBox,"p","muted","Plan by lowest known base catalogue price first, within your scope and inventory room. Store offers may vary. Grants leave balances unchanged.");
+    const estimateToggle=add(add(budgetBox,"label","wd-budget-toggle"),"input");estimateToggle.type="checkbox";estimateToggle.setAttribute("aria-label","Estimate with GTA+");
+    add(estimateToggle.parentElement,"span","","Estimate with GTA+");
+    add(budgetBox,"p","muted","Plan by lowest known price first, within your scope and inventory room. GTA+ estimates subtract 10% for matching items, rounding each price up to a whole dollar. Eligibility and actual shop prices are unverified. Grants leave balances unchanged.");
     const budgetSummary=add(budgetBox,"p","wd-budget-summary");budgetSummary.setAttribute("aria-live","polite");
     const budgetValue=()=>!budgetToggle.checked?null:/^\d+$/.test(budgetInput.value.trim())?Number(budgetInput.value.trim()):NaN;
     const validBudget=()=>budgetValue()===null||Number.isSafeInteger(budgetValue())&&budgetValue()>=0;
@@ -13797,7 +13804,7 @@ function renderWardrobe(list) {
     function setMatching(on){
       if(on){
         const candidates=planWardrobeBulk(activePages,pickerMatches,
-          {scope:"selected",story:story.checked,watches:watches.checked,extra:extra.checked,budget:budgetValue()},state.pending);
+          {scope:"selected",story:story.checked,watches:watches.checked,extra:extra.checked,budget:budgetValue(),gtaPlus:estimateToggle.checked},state.pending);
         for(const candidate of candidates)if(candidate.change||budgetToggle.checked&&["Over budget","Catalogue price unavailable","Inventory capacity reserved or reached"].includes(candidate.reason))
           state.wardrobeSelection.add(selectionKey(candidate.who,candidate.id));
       }else{
@@ -13810,15 +13817,19 @@ function renderWardrobe(list) {
     const packFilter=(row,owner)=>activePacks.some(pack=>pack.who===owner&&selectedPacks.has(pack.key)&&pack.items.includes(row.id));
     const plan=()=>planWardrobeBulk(activePages,scope.value==="all"?()=>true:scope.value==="current"?localFilter:
       scope.value==="reward-sets"?rewardFilter:scope.value==="costume-packs"?packFilter:selectionFilter,
-      {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked,budget:budgetValue()},state.pending);
+      {scope:scope.value,story:story.checked,watches:watches.checked,extra:extra.checked,budget:budgetValue(),gtaPlus:estimateToggle.checked},state.pending);
     function preview(){
       extra.parentElement.hidden=scope.value!=="selected";
       if(loading) return;
       const data=plan();
       const ready=data.filter(row=>row.change);
-      const subtotal=ready.reduce((sum,row)=>sum+BigInt(row.cataloguePrice??0),0n);
-      const unpriced=ready.filter(row=>row.cataloguePrice===null).length;
-      let totalLabel=`Catalogue subtotal $${subtotal.toLocaleString("en-US")}${unpriced?` · ${unpriced} selected without prices`:""}`;
+      const subtotal=ready.reduce((sum,row)=>sum+BigInt(row.planPrice??0),0n);
+      const unpriced=ready.filter(row=>row.planPrice===null).length;
+      let totalLabel=`${estimateToggle.checked?"GTA+ estimated":"Catalogue"} subtotal $${subtotal.toLocaleString("en-US")}${unpriced?` · ${unpriced} selected without prices`:""}`;
+      if(estimateToggle.checked){
+        const base=ready.reduce((sum,row)=>sum+BigInt(row.cataloguePrice??0),0n);
+        totalLabel+=` · $${(base-subtotal).toLocaleString("en-US")} estimated savings · ${ready.filter(r=>r.gtaPlusEligible).length} price-rule matches`;
+      }
       if(budgetToggle.checked){
         if(!validBudget())totalLabel="Enter a whole, non-negative dollar budget.";
         else totalLabel+=` · $${(BigInt(budgetValue())-subtotal).toLocaleString("en-US")} remaining · ${data.filter(row=>row.reason==="Over budget").length} over budget · ${data.filter(row=>row.reason==="Catalogue price unavailable").length} unpriced skipped`;
@@ -13831,7 +13842,7 @@ function renderWardrobe(list) {
       stage.disabled=!ready.length||!validBudget();
       lines.replaceChildren();
       if(detail.open) for(const row of data)
-        add(lines,"li",row.reason?"muted":"",ownerLabel(row.who)+" · "+row.name+" · "+wardrobePriceLabel(row)+" — "+(row.reason||row.change.description));
+        add(lines,"li",row.reason?"muted":"",ownerLabel(row.who)+" · "+row.name+" · "+wardrobePriceLabel(row,estimateToggle.checked)+" — "+(row.reason||row.change.description));
       if(scope.value==="costume-packs")drawPackDraft();
       if(scope.value==="reward-sets"){
         rewardContents.replaceChildren();
@@ -13845,7 +13856,7 @@ function renderWardrobe(list) {
           const list=add(rewardContents,"ul");
           for(const row of pieces){
             const line=add(list,"li","wd-reward-piece");
-            add(line,"span","",row.name+" · "+wardrobePriceLabel(row));
+            add(line,"span","",row.name+" · "+wardrobePriceLabel(row,estimateToggle.checked));
             add(line,"small",row.change?"good":"muted",row.reason||row.change.description);
           }
         }
@@ -13895,7 +13906,7 @@ function renderWardrobe(list) {
         const key=selectionKey(who,row.id);
         tick.checked=state.wardrobeSelection.has(key);
         const text=add(line,"span","",ownerLabel(who)+" · "+row.name);
-        add(text,"small","muted",[row.owned?"Owned":"Missing",wardrobePriceLabel(row),wardrobeEvidenceLabel(row),row.awardItem?"Item grant in award catalogue":""].filter(Boolean).join(" · "));
+        add(text,"small","muted",[row.owned?"Owned":"Missing",wardrobePriceLabel(row,estimateToggle.checked),wardrobeEvidenceLabel(row),row.awardItem?"Item grant in award catalogue":""].filter(Boolean).join(" · "));
         tick.onchange=()=>{
           if(tick.checked) state.wardrobeSelection.add(key);
           else state.wardrobeSelection.delete(key);
@@ -13942,6 +13953,7 @@ function renderWardrobe(list) {
     owner.onchange=scope.onchange=load;
     story.onchange=watches.onchange=extra.onchange=preview;
     budgetToggle.onchange=()=>{budgetInput.disabled=!budgetToggle.checked;preview();};
+    estimateToggle.onchange=()=>{drawChoices();preview();};
     budgetInput.oninput=preview;
     search.oninput=selectEvidence.onchange=()=>{pickerPage=0;drawChoices();};
     packSearch.oninput=()=>{drawPacks();preview();};
