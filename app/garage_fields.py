@@ -135,8 +135,10 @@ def snapshot(data):
     result["models"] = dict(sorted(models.items(), key=lambda pair: pair[1].casefold()))
     import shop_intro_fields
     import garage_shop_services
+    import garage_listings
     result["shopIntros"]=shop_intro_fields.snapshot(data)
     result["shopServices"]=garage_shop_services.snapshot(garage.fl.Save(data))
+    result["catalogueListings"]=garage_listings.snapshot(save,info["properties"])
     relevant = set(models) | {v["model"] for v in info["vehicles"]}
     result["modelRatings"] = {key: value for key, value in vehicle_ratings.catalog().items() if key in relevant}
 

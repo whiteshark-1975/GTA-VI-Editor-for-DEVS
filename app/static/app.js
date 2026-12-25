@@ -11754,6 +11754,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
@@ -12242,7 +12243,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    const serviceEdits=changes.some(c=>c.mode==="garage_service");
+    const serviceEdits=changes.some(c=>c.mode==="garage_service"||c.mode==="garage_listing");
     const heistEdits=changes.some(c=>c.mode==="heist_prep");
     const mapEdits=changes.some(c=>c.mode==="social_feed"||c.mode==="ambient_interaction"||c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
     const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
@@ -14225,6 +14226,66 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
   const free = spaces.filter(s=>s.free).length;
   const usable=spaces.filter(s=>s.add).length;
   add(body,"p","muted",`${spaces.length-free} of ${spaces.length} indoor parking records occupied or reserved · ${usable} available to add${free>usable?" · "+(free-usable)+" empty but unsupported":""}. Outdoor parking is listed separately.`);
+  if(page.catalogueListings&&(!query||"garage catalogue availability listings".includes(query)||page.catalogueListings.rows.some(r=>r.label.toLowerCase().includes(query)))){
+    const data=page.catalogueListings;
+    const panel=add(body,"details","garage-catalogue-listings");
+    const heading=add(panel,"summary","",`Garage catalogue availability · ${data.rows.filter(r=>r.state==="Listed").length} / ${data.rows.length} listed`);
+    panel.open=!!query||data.rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
+    add(panel,"p","muted","Saved listing flags are independent of parking ownership, vehicles and purchase history. Menu visibility after editing is unverified. Non-vanilla listings require explicit inclusion in bulk.");
+    const tools=add(panel,"div","listing-tools");
+    const search=add(tools,"input");search.type="search";search.placeholder="Find catalogue listing";search.setAttribute("aria-label","Find catalogue listing");
+    const filter=add(tools,"select");filter.setAttribute("aria-label","Catalogue listing filter");
+    for(const [key,label] of [["all","All listings"],["listed","Listed in save"],["unlisted","Unlisted in save"],["owned","Owned parking"],["unowned","No owned parking"],["nonvanilla","Non-vanilla"]])filter.add(new Option(label,key));
+    const include=add(tools,"label","listing-opt");const tick=add(include,"input");tick.type="checkbox";tick.setAttribute("aria-label","Include non-vanilla in bulk");include.append("Include non-vanilla in bulk");
+    const actions=add(panel,"div","listing-tools");
+    const mark=add(actions,"button","secondary","List matching"),clear=add(actions,"button","secondary","Clear matching listings");mark.type=clear.type="button";
+    const count=add(actions,"span","muted");count.setAttribute("aria-live","polite");
+    const table=add(add(panel,"div","phone-table-wrap"),"table","phone-table");
+    const head=add(add(table,"thead"),"tr");for(const label of ["Garage listing","Saved availability","Parking ownership","Listed"])add(head,"th","",label).scope="col";
+    const rows=add(table,"tbody");
+    const conflict=item=>[...state.pending.values()].some(p=>{
+      if(p.item.mode!=="garage"||!p.value)return false;
+      const key=item.path.split("/").at(-1),path=p.item.path;
+      return path===`give/${key}`||path===`unown/${key}`||path===`remove/${key}`||path.startsWith(`add/${key}:`);
+    });
+    const match=()=>data.rows.filter(r=>(!query||"garage catalogue availability listings".includes(query)||r.label.toLowerCase().includes(query))&&r.label.toLowerCase().includes(search.value.trim().toLowerCase())&&
+      (filter.value==="all"||filter.value==="listed"&&r.state==="Listed"||filter.value==="unlisted"&&r.state==="Unlisted"||filter.value==="owned"&&r.owned===true||filter.value==="unowned"&&r.owned===false||filter.value==="nonvanilla"&&r.nonVanilla));
+    const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+    const scoped=()=>match().filter(r=>r.control&&(!r.nonVanilla||tick.checked)&&!conflict(r.control));
+    function update(){
+      const available=scoped();mark.disabled=!available.some(r=>!current(r.control));clear.disabled=!available.some(r=>current(r.control));
+      count.textContent=`${available.length} editable in bulk · ${match().filter(r=>r.control&&state.pending.has(pendingKey(r.control))).length} pending in matching rows`;
+    }
+    function draw(){
+      rows.replaceChildren();
+      for(const row of match()){
+        const tr=add(rows,"tr"),label=add(tr,"th","",row.label);label.scope="row";
+        if(row.nonVanilla)add(label,"small","listing-nonvanilla","Non-vanilla");else if(row.story)add(label,"small","muted document-note","Story-associated location");
+        add(tr,"td",row.state==="Listed"?"good":"muted",row.state);
+        add(tr,"td",row.owned?"good":"muted",row.owned==null?"Unknown":row.owned?"Owned":"Not owned");
+        const cell=add(tr,"td");
+        if(row.control){
+          const item=row.control,wrap=add(cell,"label"),input=inputFor(item);
+          input.setAttribute("aria-label","Catalogue listed · "+row.label);wrap.append(input);
+          const status=add(wrap,"span","","Saved");
+          bindPendingInput(input,item);input.disabled=conflict(item);
+          if(input.disabled)add(cell,"small","muted","Review pending ownership or parking edit separately.");
+          const refresh=()=>{const pending=state.pending.get(pendingKey(item));status.textContent=pending?(pending.value?"List pending":"Clear pending"):"Saved";update();};
+          input.addEventListener("change",refresh);refresh();
+        }else add(cell,"small","muted",row.reason);
+      }
+      update();
+    }
+    function setMatching(desired){
+      for(const {control:item} of scoped()){
+        const key=pendingKey(item);if(desired===item.value)state.pending.delete(key);
+        else if(current(item)!==desired)state.pending.set(key,{item,expected:item.expected,value:desired,origin:{area:"garage"}});
+      }
+      draw();refreshApplyButton();
+    }
+    search.oninput=filter.onchange=draw;tick.onchange=update;
+    mark.onclick=()=>setMatching(true);clear.onclick=()=>setMatching(false);draw();
+  }
   if(page.shopServices&&(!query||"garage shop services vehicle registration tracker removal".includes(query)||page.shopServices.rows.some(r=>r.title.toLowerCase().includes(query)))){
     const data=page.shopServices;
     const panel=add(body,"details","garage-shop-services");

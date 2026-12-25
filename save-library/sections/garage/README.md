@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Garage catalogue flags
+
+The 13 shared property records are 03a8c82a, 1d285cdb, 1d2920c4, 25797657, 3bb3ec12, 4035403b, 6a1e2fa5, 7223969a, 846ae545, ba1ca319, d11302f8, 4b6dc92f and 3ce76600. Fifteen of 19 distinct snapshots had zero on all 13. Four had 15 on all 13, with 11, 11, 11 and 9 owned respectively. These include related checkpoints and modified saves.
+
+Award d8a0b3e4 references eleven of these properties plus 6b73f22b, Port Gellhorn Station Garage, absent in all 19. Store n' Bolt and Mitchel Auto Center have separate targets. Changing listings alone cannot establish that the group award fired. Ocean Beach and Big Pine are non-vanilla. Check the real estate site before and after toggling one unowned property, then purchase it separately to compare parking and ledger changes.
+
 ## Garage shop services
 
 Award 7e6fb4fa pairs the vehicle registration fee 4e3a9baf with service c5148b35. Award a2e37de1 enables standard tracker removal 9e77f306. Each rule sets visible, purchasable and unlocked. All three are in the shared unlock list 7f587594 on the comparison saves. The observed available byte is 15. Preserve 14 when its three availability bits are already present.

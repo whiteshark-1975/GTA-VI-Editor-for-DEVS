@@ -446,6 +446,8 @@ This copies one measured world pickup and its captured expiration when present. 
 
 ## Garage service and rim settings
 
+Open **Garage catalogue availability** to change a listing while keeping its parking spaces and cars as they are. Search by location or filter by ownership. **List matching** and **Clear matching listings** skip Ocean Beach and Big Pine unless you include non-vanilla garages. Apply ownership changes for the same property separately. Story restrictions may still affect the real estate site.
+
 Change vehicle registration and standard tracker removal availability from Garage. Registration includes its fee entry. You can also record the associated awards for both characters. These choices leave existing cars, their trackers, account balances and the advanced tracker mission untouched.
 
 Open a vehicle in **Garage → Garage & service**. Fuel and dirt appear above the vehicle details. Enter a percentage from 0 to 100 with up to two decimals, or choose Refuel or Clean. Use one method per reading. An absent reading stays absent. Setting the repair price to zero leaves actual damage unchanged.
