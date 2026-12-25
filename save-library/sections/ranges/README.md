@@ -10,7 +10,7 @@ The first 64-bit lane of MurmurHash3 x64 128 over each little-endian UUID identi
 
 All 42 shooting range tiers join by exact ID and English course label to the Stats owner and difficulty. The previous positional pairing mislabelled all 12 pools. The engine's underlying pool memberships were correct. Use activities2.RANGE_TIER_CONTENT, including its 64-bit IDs, and generated/contentpools-race-range-map.json. Preserve separate stats, map results and reward history.
 
-Of 41 racing records, 39 have exact Stats qualifiers. Keep acr_sr_vc_sl and csc_srs_meet_jason_only distinct without borrowing another course's stats. Gellhorn uses three pools. Drone records resolve to 42 internal identities with no verified per-route Stats bridge.
+Of 41 racing records, 39 have exact Stats qualifiers. Keep acr_sr_vc_sl and csc_srs_meet_jason_only distinct without borrowing another course's stats. Gellhorn uses three pools. The 42 drone tokens now have a unique launch-hub and route-letter crosswalk. Individual-flight verification remains open.
 
 ## Range waiver documents
 

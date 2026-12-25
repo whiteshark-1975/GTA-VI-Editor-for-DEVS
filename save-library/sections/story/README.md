@@ -1,5 +1,11 @@
 # Story, missions and heists
 
+## World event unlock identities
+
+Applying the same UUID derivation to the 4,454 indexed records explains all 1,489 distinct members of UnlockedWorldEvents in 43 snapshots. There are 687 independently hashed internal names and 136 distinct entries with catalogue labels. Other records keep their type and stable identity. No duplicate members were observed. The smallest sample has 49 entries and the largest has 1,268. These counts are observations, not a limit or a progress total.
+
+Read section 749dffa7, field 948aee30, int64_array. Use unsigned 64-bit precision. Preserve other members and the adjacent CooldownGroups, FamilyCooldowns and FamilyEngagement structures. Membership is separate from mission completion, discovery and the 125 activity pool identities. The remaining derived IDs lack a demonstrated use in either array. Do not grant the complete DATB registry.
+
 ## Story and activity identifiers
 
 A 24-byte entry starts with a 16-byte little-endian identifier followed by the four-byte ID and type. The main table identifies 4,412 entries across 26 repeated types. Adjacent runs contribute 42 more including 28 real estate entries. All 4,454 identifiers are distinct. 341 match other retained resources, including all 293 noninteractive events. One apparent aftermath ID (440d2da0) belongs to a run of eight-byte pairs and was excluded. The 1,739 indexed pairs are separate.

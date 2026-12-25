@@ -1,5 +1,11 @@
 # Sports, games, drones and pools
 
+## Drone launch hubs and route identities
+
+Each of 14 act_drn launch hub labels reduces to an exact Stats owner. Every matching drn route token supplies one of the letters A, B and C. This gives a unique catalogue crosswalk for all 42 routes. For example, act_drn_dai labels Dalton Island while act_drn_di labels Draper Island.
+
+Of 1,806 comparisons, 1,428 show state zero with neither saved milestone and 378 show state three with both. This provides no mixed route example to disambiguate a swap. Treat individual assignments as catalogue-derived until verified by one isolated flight. Preserve independent route controls and do not write pool history based on these matches alone.
+
 [All topics](../README.md) · [AI file list](index.json)
 
 A content ID can be 64 bits. Preserve the original value as text. A pool may be absent until the first visit.

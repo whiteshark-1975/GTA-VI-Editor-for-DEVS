@@ -3480,8 +3480,8 @@
     "sha256": "02b04ee56d700b952b0cad30a312606b94c52d6fd46bbfae30a988aff9254a21"
   },
   "sections/activities/README.md": {
-    "bytes": 8296,
-    "sha256": "47b984469575ecadad32c214774a5b1154b990650f79e71d6013a18ef8a0402e"
+    "bytes": 8981,
+    "sha256": "fd5d82a7ad79fda70601eae2b08fed712980798575fb2907d4d5b7fbd793951e"
   },
   "sections/activities/access-flags.tsv": {
     "bytes": 2362,
@@ -4044,8 +4044,8 @@
     "sha256": "cecd69b30d66282730823074346da4e29d273291eb4785d9c80686f67b21fa92"
   },
   "sections/ranges/README.md": {
-    "bytes": 3094,
-    "sha256": "665895ff70b60bbe05458b076f6d3ff1c5d62ce83a82bee736afdf9918923ef9"
+    "bytes": 3127,
+    "sha256": "e28460109ba1e8d02e01f0fc16cc2d7b4b8877b70216c00ef8f23f7a42c20038"
   },
   "sections/ranges/field-guide.md": {
     "bytes": 1770,
