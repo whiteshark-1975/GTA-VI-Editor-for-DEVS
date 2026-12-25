@@ -1,5 +1,22 @@
 # OpenSix source review · 25 December 2026
 
+## Retained source audit
+
+This review covers 10,654 export entries and 43 distinct save snapshots. The local ledger assigns every entry a source family and a use or evidence gap. All 6,766 metadata paths have a digest link to research tables. Those paths represent 6,577 unique payloads. Of the other entries, 2,347 are English tables, 746 are script indexes and 795 have names only. A matching digest proves a file was accounted for. It does not mean every field is understood.
+
+### What changed after the first review
+
+- A 672,576-byte DATB contained 4,454 distinct 16-byte identifiers. Each identifier precedes the four-byte record ID and type. Reading it after the type attached it to the next record. The corrected layout independently links all 293 noninteractive events. One apparent aftermath ID belonged to repeated eight-byte pairs and was excluded.
+- Using the first 64-bit lane of MurmurHash3 x64 128 over the little-endian UUID matched all 1,489 distinct UnlockedWorldEvents members and all 125 ContentIds observed in activity pools. The other 2,840 source IDs have no demonstrated membership in those arrays. They are excluded from the grant list. A literal search of UUID text or halves missed this relationship.
+- The previous range map paired a sorted pool list with a separately ordered course list. All 12 labels were wrong. Rebuilding by ID and difficulty reproduced all 42 tier relationships. The 999% reference contains all four milestones on each tier plus two DNF records and one failed attempt. Historical attempts are preserved.
+- Of 41 racing entries, 39 have exact Stats qualifiers. Two retain their own pool identity without a verified Stats course. The three Gellhorn pools stay distinct. Fourteen drone launch hubs match three route letters each. All samples have either every milestone or none. Test an individual flight before linking writes.
+- All 4,076 LSCH documents yielded structure records. A scan of 3,801,737 hash fields against inventory and saved unlocks found 12,600 distinct relationships grouped by source, structure, field and ID. This overlaps the earlier four-family scan. Values that appeared in edited saves remain examples. For money, a stack of wallets is separate from the ordinary per-wallet limit.
+- Mission planning trees contain nine exact links among 13 ContentId attributes. The retained files do not establish complete branch conditions, character moves or later rewards. No chapter rewind is implied.
+
+### How to check these findings
+
+Start in the dataset with datb-identities, datb-save-links and world-unlock-links. Compare activity-content-stat-joins with range-pool-corrections, drone-route-joins and the library's generated/contentpools-race-range-map.json. For physical builds use preset-coverage and preset-parts. For other items use schema-item-matches, weapon-missing-item-slot-leads and garment-shop-links. The save history includes modded snapshots. Repeat observations in related saves are not independent game tests.
+
 ## Drone route comparisons
 
 Use Top Fun to find differences between a route result and saved finish or par records. The catalogue pairs 14 named launch hubs with route letters A, B and C. All 43 saves had all or none of the milestones. An isolated flight is still needed to verify the individual pairings in game. Editing Stats preserves the milestone history.
@@ -60,7 +77,7 @@ The local source ledger has 10,654 rows. All 6,766 metadata paths join to at lea
 
 ### Regression scope
 
-The later full run passed 669 tests. The three modules added after discovery (persistent characters, shop colours and watch records) passed six further tests together on the final editor. The packaged smoke test read 90 views and exported its sample byte-for-byte. The preview passed search and anchor checks across 100 sections with 107 valid images. The 999% reference and original library sample retained their baseline checksums.
+The final discovery run passed 690 of 691 tests. A remaining test expected numbered race labels. Its replacement checks all 205 edit paths by exact identity and passed separately. Both affected browser checks passed. The packaged editor read 90 views and exported its sample unchanged. The local gallery verified 108 sections and 115 images. The 999% reference and original library sample retained their baseline checksums. No PS5 behaviour is implied by these checks.
 
 Focused tests supplement the full suite. Body, gun, handling, named death records and outfit groups passed export and Undo checks on working copies. The shop regression group passed 33 tests and the 25 encoded clothing groups each rebuilt and parsed on the reference copy. Console behaviour remains a separate check.
 
@@ -90,7 +107,7 @@ The 619 weapon specification and runtime slot pairs each connect to one inventor
 
 The parser identified the structure of 4,076 PSIN payloads with LSCH descriptors. A further 59 use PMAP. Reading the structure is the first step. Each field still requires a verified meaning and an exact match to the editor.
 
-The 112 weaponinfo files supplied 168 specifications, 825 presets, 256 recipes and 121 damage profiles. The 1,081 direct preset and recipe links agree with all 268 prior adjacency matches and add 813 associations. Six unrelated unresolved references stay open.
+The 112 weaponinfo files supplied 168 specifications, 825 presets, 256 recipes and 121 damage profiles. The 1,081 direct preset and recipe links agree with all 268 prior adjacency matches and add 813 associations. One indirect name refers to another loadout. Five names occur only in loadouts.meta without a retained preset or recipe definition.
 
 Of 2,055 component references, 1,584 match the existing engine’s kit, part and slot checks. That includes 496 additional matches across 44 weapons. The 209 selected configurations describe 1,943 part entries across 41 specifications. No full variant or mission is awarded.
 
@@ -124,7 +141,7 @@ The source inventory includes 10,654 paths. They comprise 6,766 metadata files, 
 | Zero prefix | 1,942 | Includes nonempty binary structures. A zero prefix does not indicate an empty resource. |
 | RBF0 | 24 | Separate binary layout. |
 | JSON | 20 | Export and entry manifests. |
-| Other | 23 | Format undetermined. |
+| Other | 23 | Reviewed individually in other-payload-structure. The large DATB supplied activity, story and event identities. Rendering tables still have unknown fields. |
 
 The retained decoded database contains 23 documents with 173,757 indexed entries across 21 populated documents. The other two contain empty loot arrays. See the dataset tables plain-xml-sources and decoded-sections. The private evidence ledger stays outside the release. No original archive is required to reproduce the XML comparison from the retained SQLite database.
 
