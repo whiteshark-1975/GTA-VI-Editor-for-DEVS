@@ -1,5 +1,22 @@
 # Cash and ledger
 
+## Savings interest thresholds
+
+OpenSix award 70b4654d names the savings account path and currency_cash. Resolve its seven modifier references through /94f14fc3/d3ae52cd and the conditions through /94f14fc3/e7a3009e. Six use the savings path with inclusive lower and upper balances. The remaining modifier 1ff0c4e5 has no balance interval. The savings-interest dataset records the condition and modifier IDs.
+
+| Savings balance | Catalogue baseRate |
+| --- | ---: |
+| 0–4,999 | 0 |
+| 5,000–99,999 | 2,000 |
+| 100,000–499,999 | 20,000 |
+| 500,000–999,999 | 100,000 |
+| 1,000,000–1,999,999 | 200,000 |
+| 2,000,000 | 200,000 |
+
+Use the shared savings balance. The early save has zero personal savings counters and no editable shared account. Company Cars has 1,000,000 in shared savings and one personal counter at 500,000. Preserve unrelated discrepancies and all checking stacks. A target changes only the ordinary savings input through the existing wallet writer.
+
+The baseRate is a catalogue parameter. To measure payment timing and amount, compare equal in-game intervals from a common baseline with 4,999 and 5,000 in savings. Avoid deposits, spending and mission payouts. Compare the first labelled interest transaction and total earned on both copies. Verify the cap separately before interpreting a missing credit at 2,000,000.
+
 ## Stacked checking balances
 
 Read the saved rows before assigning a limit. The regular full checking tier totals $2,000,000 across boxes of $15,000, $85,000, $400,000 and $1,500,000. Lower tiers can have fewer boxes. The ordinary cash limit is $20,000 per character. Over-limit balances can be intentional. Never infer corruption or delete rows solely from a high total.

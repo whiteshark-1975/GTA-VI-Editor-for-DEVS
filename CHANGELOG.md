@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Choose an editable savings target in Wallet and compare the current and proposed interest bands. No interest payment is added.
+
 - Add phone cases by character with separate ownership and catalogue prices. The 42 non-default designs await in-game verification.
 
 - Restore missing gun shop coupons for Jason. The weapon coupon is based on the catalogue and awaits an in-game check.

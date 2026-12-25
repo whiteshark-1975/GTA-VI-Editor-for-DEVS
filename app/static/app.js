@@ -741,6 +741,21 @@ async function readFields(request){
   }
 }
 
+// Inclusive savings thresholds and catalogue base-rate values from award_flow_story000_bank_savings_interest.
+const SAVINGS_TIERS=Object.freeze([[0,4999,0],[5000,99999,2000],[100000,499999,20000],
+  [500000,999999,100000],[1000000,1999999,200000],[2000000,2000000,200000]]);
+function savingsTier(value){
+  if(!/^\d+$/.test(String(value)))return null;
+  const amount=BigInt(value);
+  const index=SAVINGS_TIERS.findIndex(([lower,upper])=>amount>=BigInt(lower)&&amount<=BigInt(upper));
+  if(index<0)return null;
+  const [lower,upper,baseRate]=SAVINGS_TIERS[index];
+  return {tier:index+1,lower,upper,baseRate};
+}
+function savingsThresholds(minimum,maximum){
+  return SAVINGS_TIERS.map(([lower])=>lower).filter(lower=>BigInt(lower)>=BigInt(minimum)&&BigInt(lower)<=BigInt(maximum));
+}
+
 function formattedStat(unit, value) {
   const raw = String(value);
   if (!/^[+-]?\d+$/.test(raw)) return raw;
@@ -15760,6 +15775,41 @@ function renderCharacter(list) {
     };
     watch(f,syncCash);
     f.input.addEventListener("change",syncCash);
+    if(account==="savings"){
+      const planner=add(box,"section","savings-tier-planner");
+      add(planner,"strong","","Savings tier planner");
+      const facts=add(planner,"div","savings-tier-facts");
+      const savedTier=add(facts,"div"),draftTier=add(facts,"div");
+      const title=add(planner,"label","","Choose a balance threshold");title.htmlFor="savings-tier-target";
+      const row=add(planner,"div","savings-tier-select");
+      const targets=add(row,"select");targets.id="savings-tier-target";targets.setAttribute("aria-label","Savings tier threshold");
+      targets.add(new Option("Choose a threshold…",""));
+      for(const amount of savingsThresholds(f.item.minimum,f.item.maximum)){
+        const tier=savingsTier(amount);
+        targets.add(new Option(`Tier ${tier.tier} · $${formattedStat("money",amount)}`,String(amount)));
+      }
+      const stage=button(row,"Set threshold",()=>{if(targets.value!=="")updateCash(targets.value);},"Set savings tier threshold");
+      add(planner,"small","muted","Catalogue base-rate values are reference data. Payout timing and amount require in-game verification.");
+      function describe(host,label,amount){
+        host.replaceChildren();add(host,"small","muted",label);
+        const tier=savingsTier(amount);
+        if(!tier){add(host,"strong","","Outside observed bands");return;}
+        add(host,"strong","","Tier "+tier.tier+" / 6");
+        const range="$"+formattedStat("money",tier.lower)+(tier.lower===tier.upper?"":" – $"+formattedStat("money",tier.upper));
+        add(host,"small","",range);
+        add(host,"small","muted","Base rate value · "+formattedStat("money",tier.baseRate));
+      }
+      describe(savedTier,"Saved",f.item.value);
+      function syncTier(){
+        const draft=state.pending.get(pendingKey(f.item));
+        draftTier.hidden=!draft;
+        if(draft?.error){draftTier.replaceChildren();add(draftTier,"small","crew-warning","Pending amount is invalid");}
+        else if(draft)describe(draftTier,"Pending",draft.value);
+        stage.disabled=targets.value===""||(!draft?.error&&String(draft?.value??f.item.value)===targets.value);
+      }
+      targets.onchange=syncTier;
+      watch(f,syncTier);f.input.addEventListener("change",syncTier);
+    }
     if(account==="bank"&&f.item.checkingStackInfo){
       const info=f.item.checkingStackInfo;
       const facts=add(box,"small","wallet-stack-facts");

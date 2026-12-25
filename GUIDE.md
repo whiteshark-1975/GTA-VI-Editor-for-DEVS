@@ -72,6 +72,8 @@ Choose **Stats → All Stats → Edit deaths by cause**, or **Combat → Deaths*
 
 ## Character
 
+In **Wallet**, choose a savings threshold to fill the existing savings field. You can still type any supported amount before applying. The interest bands describe catalogue conditions. They do not predict when the game will pay interest. Early saves without an editable savings account have no target control.
+
 Under Profile & gear, choose a first vest and whether to wear it. Existing wardrobe and locker rows can be recoloured individually. Keep wardrobe colours distinct. If several torso rows exist, the generic Wear action cannot choose one safely. Check the linked outfits before applying.
 
 In Wallet, expand stacked checking to inspect the saved rows. Changing a stacked balance requires a separate opt-in. The preview shows the target and any counters left unchanged. Rewriting can zero balances on existing rows and redistribute the target into $85,000 stacks. Check the ledger and keep your original. Console spending above the regular limit is unverified.
