@@ -1051,6 +1051,10 @@ def _batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    import social_feed
+    feed_edits=[c for c in changes if c["mode"]==social_feed.MODE]
+    if feed_edits and any(c["mode"]!=social_feed.MODE and (str(c.get("section", "")).lower().removeprefix("0x")==social_feed.SECTION or c["mode"]=="studio" and c["path"]=="story-event/collab1010") for c in changes):
+        raise EditorError("bad_request","Review social feed flags separately from the dedicated story event or raw social section.")
     import ambient_interactions
     ambient_edits=[c for c in changes if c["mode"]==ambient_interactions.MODE]
     if ambient_edits and any(c["mode"]!=ambient_interactions.MODE and str(c.get("section", "")).lower().removeprefix("0x")==ambient_interactions.SECTION for c in changes):
@@ -1306,7 +1310,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1397,6 +1401,7 @@ def _batch(editor, body, verify, preview=False):
         story_events.stage(stage,original,story_reoffers,EditorError)
         if heist_edits:effects.extend(heist_fields.apply(stage,original,heist_edits,EditorError))
         if ambient_edits:effects.extend(ambient_interactions.apply(stage,original,ambient_edits,EditorError))
+        if feed_edits:effects.extend(social_feed.apply(stage,original,feed_edits,EditorError))
         if health_rewards:
             original_rewards=health_race_rewards(editor)
             current_rewards=health_race_rewards(stage)

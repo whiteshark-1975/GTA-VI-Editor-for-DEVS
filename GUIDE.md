@@ -354,6 +354,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+Search **Social feed** for caption text and change read history for Lucia or Jason. A shared post can stay unread on one phone. Check the filtered list before applying a group change. The editor keeps event clues separate and never creates posts or changes delivery.
+
 The phone directory shows which phones receive a contact. Add missing contacts or restore removed assignments individually or together. Raina targets Nate only. Adding a name does not complete a mission or guarantee a call. Search published news by headline and change read flags for one or more articles. Future stories remain unpublished.
 
 Randy Kozlov’s export list and Tyrone Russo’s Kitty Litter task now show saved progress alongside their independent counters. On Bret Vogel’s card, choose **View hunting totals** to edit Species sold in Animals. **View Bret Vogel** takes you back to the same draft.

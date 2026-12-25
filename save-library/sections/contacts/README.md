@@ -1,5 +1,13 @@
 # Contacts and social events
 
+## Social feed read history
+
+ScriptSocialMedia 557e6aef stores 2,176 slots under 480afae2. Each post has an ID (08a36043) and flags (56350faf). A registered ID alone does not establish delivery. Check Lucia’s delivery mask 2 before changing mask 1. For Jason use 131072 and 65536 respectively. A shared post occupies one slot. Combine changes before writing the integer, preserve all other bits and compare the entire table after export.
+
+Exclude dedicated event announcements, mural clues, closing posts and other event evidence. The 999% reference contains 2,061 registered IDs, 231 delivered posts and 225 eligible posts. Six delivered posts are reserved. Chapter 1 starts with 14 eligible posts and has 16 after the rent checkpoints. In-game verification needs one delivered post opened on one phone and a comparison with the other character’s phone.
+
+For 1,954 entries the script name reproduces the post ID and adding _caption reproduces a unique English caption ID. See post-captions in the dataset. This supplies 60 additional captions on top of 1,998 existing labels. The three remaining IDs lack confirmed captions and were never delivered in the 17 inspected saves.
+
 ## Phone directory and published news
 
 The ten progress contacts track activities. The phone list uses section `96f1a1c3`, contact rows `3c6eac0e` and target SIMs `6c35465f`. An empty target list and an absent contact require different actions. Restore only where the recipient list is known. Add a missing contact with its observed SIMs and keep names, saved order and existing marks intact. Adding someone does not advance their missions or guarantee they will answer.

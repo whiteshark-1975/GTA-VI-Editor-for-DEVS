@@ -579,6 +579,7 @@ async function readFields(request){
   state.huntingSales = payload.huntingSales || null;
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
+  state.socialFeed = payload.socialFeed || null;
   state.studiedCounters = payload.studiedCounters || [];
   state.stuntTotals = payload.stuntTotals;
   state.missionTotals = payload.missionTotals || [];
@@ -3245,7 +3246,7 @@ function renderFields() {
       list.append(section);
       if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
     }
-    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query);
+    const phoneMatches=renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query);
     if(state.fields.length)renderContacts(list,state.fields);
     else if(!totals.length&&!phoneMatches){
       const reset=document.createElement("button");
@@ -4742,6 +4743,82 @@ function renderPhoneRecords(list, data, query=""){
     draw();
   }
   return matches;
+}
+
+function renderSocialFeed(list,data,query=""){
+  if(!data)return 0;
+  const add=(parent,tag,text,cls)=>{
+    const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;
+  };
+  const owners=[["lucia","Lucia"],["jason","Jason"]];
+  const text=row=>["Social feed",row.name,...owners.filter(([who])=>row.owners[who]).map(([,name])=>name)].join(" ").toLowerCase();
+  const records=data.rows.filter(row=>text(row).includes(query));
+  if(query&&!records.length)return 0;
+  const panel=add(list,"details",null,"phone-panel social-feed");
+  add(panel,"summary",data.problem?"Social feed":`Social feed · ${data.rows.length} delivered posts`);
+  if(data.problem){add(panel,"p",data.problem,"muted");return 0;}
+  panel.open=!!query||records.some(r=>Object.values(r.owners).some(c=>c&&(state.pending.has(pendingKey(c))||state.reviewTarget?.path===c.path)));
+  add(panel,"p","Only posts already delivered to each character can be marked read or unread. Dedicated story-event posts are excluded; their controls are in Story Recap. Captions may contain spoilers.","muted");
+  const metrics=add(panel,"div",null,"feed-metrics");
+  for(const [who,title] of owners)add(metrics,"span",`${title} · ${data.totals[who].delivered} delivered · ${data.totals[who].unread} unread`);
+  if(data.excluded)add(panel,"p",`${data.excluded} delivered story-event posts are kept separate.`,"muted");
+  const tools=add(panel,"div",null,"phone-filters");
+  const search=add(tools,"input");search.type="search";search.placeholder="Find a feed caption";search.setAttribute("aria-label",search.placeholder);
+  const owner=add(tools,"select");owner.setAttribute("aria-label","Feed character scope");
+  for(const [k,v] of [["both","Both characters"],...owners])owner.add(new Option(v,k));
+  const filter=add(tools,"select");filter.setAttribute("aria-label","Feed read status");
+  for(const [k,v] of [["all","All delivered"],["unread","Saved unread"],["read","Saved read"]])filter.add(new Option(v,k));
+  const bulk=add(panel,"div",null,"phone-bulk");
+  const mark=add(bulk,"button","Mark matching read","secondary"),unmark=add(bulk,"button","Mark matching unread","secondary");
+  mark.type=unmark.type="button";
+  const status=add(bulk,"span",null,"muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div",null,"phone-table-wrap"),"table",null,"phone-table");
+  const head=add(add(table,"thead"),"tr");for(const caption of ["Post caption","Lucia · Read","Jason · Read"])add(head,"th",caption).scope="col";
+  const body=add(table,"tbody"),footer=add(panel,"div",null,"phone-pages");
+  const prev=add(footer,"button","Previous","secondary"),count=add(footer,"span",null,"muted"),next=add(footer,"button","Next","secondary");
+  prev.type=next.type="button";
+  const size=12;let offset=0;
+  const matchesOwner=(who,item)=>item&&(owner.value==="both"||owner.value===who)&&
+    (filter.value==="all"||item.value===(filter.value==="read"));
+  const matching=()=>records.filter(r=>text(r).includes(search.value.trim().toLowerCase())&&owners.some(([who])=>matchesOwner(who,r.owners[who])));
+  const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+  const scoped=()=>matching().flatMap(r=>owners.filter(([who])=>matchesOwner(who,r.owners[who])).map(([who])=>r.owners[who]));
+  function update(){
+    const items=scoped(),scope=owner.options[owner.selectedIndex]?.textContent||"Both characters";
+    status.textContent=`${scope} · ${items.length} matching delivered states · ${items.filter(i=>state.pending.has(pendingKey(i))).length} pending`;
+    mark.disabled=!items.some(i=>!current(i));unmark.disabled=!items.some(i=>current(i));
+  }
+  function draw(){
+    const filtered=matching();offset=Math.min(offset,Math.max(0,Math.floor((filtered.length-1)/size)*size));body.replaceChildren();
+    for(const row of filtered.slice(offset,offset+size)){
+      const tr=add(body,"tr");add(tr,"th",row.name).scope="row";
+      for(const [who,title] of owners){
+        const cell=add(tr,"td"),item=row.owners[who];
+        if(!item){add(cell,"span","Not delivered","muted");continue;}
+        const label=add(cell,"label"),input=inputFor(item);
+        input.setAttribute("aria-label",title+" · Read · "+row.name);label.append(input);
+        const saved=add(label,"span",item.value?"Read":"Unread","muted");
+        const refresh=()=>{const pending=state.pending.get(pendingKey(item));saved.textContent=pending?(pending.value?"Pending read":"Pending unread"):(item.value?"Read":"Unread");update();};
+        bindPendingInput(input,item);input.disabled=!matchesOwner(who,item);input.addEventListener("change",refresh);refresh();
+      }
+    }
+    count.textContent=filtered.length?`${offset+1}–${Math.min(offset+size,filtered.length)} of ${filtered.length} posts`:"No matching posts";
+    prev.disabled=offset===0;next.disabled=offset+size>=filtered.length;update();
+  }
+  function setMatching(desired){
+    for(const item of scoped()){
+      const key=pendingKey(item);
+      if(desired===item.value)state.pending.delete(key);
+      else if(current(item)!==desired)state.pending.set(key,{item,value:desired,expected:item.expected,origin:{area:"contacts"}});
+    }
+    draw();refreshApplyButton();
+  }
+  search.oninput=owner.onchange=filter.onchange=()=>{offset=0;draw();};
+  mark.onclick=()=>setMatching(true);unmark.onclick=()=>setMatching(false);
+  prev.onclick=()=>{offset-=size;draw();};next.onclick=()=>{offset+=size;draw();};
+  const review=records.findIndex(r=>Object.values(r.owners).some(c=>c?.path===state.reviewTarget?.path&&c));
+  if(review>=0)offset=Math.floor(review/size)*size;
+  draw();return records.length;
 }
 
 function renderContacts(list, contacts) {
@@ -11461,6 +11538,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="social_feed")return {title:item.recordName+" · "+item.label,change:value?"Unread → Read":"Read → Unread"};
   if(item.mode==="ambient_interaction")return {title:item.recordName+" · "+item.label,change:value?"Not recorded → Recorded":"Recorded → Not recorded"};
   if(item.mode==="heist_prep")return {title:item.label,change:item.path.endsWith("/towers")?item.value+" → "+value+" towers · paired records":"Missing → Recorded · Monty’s intel"};
   if(item.mode==="studio"&&item.path==="fog")return {title:"Map discovery",change:item.label};
@@ -11944,7 +12022,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
     const heistEdits=changes.some(c=>c.mode==="heist_prep");
-    const mapEdits=changes.some(c=>c.mode==="ambient_interaction"||c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
+    const mapEdits=changes.some(c=>c.mode==="social_feed"||c.mode==="ambient_interaction"||c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
     const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
     if (heistEdits || mapEdits || inventoryEdits || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {

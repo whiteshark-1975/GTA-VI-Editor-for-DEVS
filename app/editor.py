@@ -76,6 +76,7 @@ import guns  # noqa: E402
 import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
 import phone_records  # noqa: E402
+import social_feed  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
 import range_waivers  # noqa: E402
@@ -2181,7 +2182,8 @@ class SaveEditor:
                 "encounterCooldowns":encounter_fields.snapshot(self._save)}
                if domain == "story-recap" and not raw else {}),
             **({"contactTotals": category_views.contact_totals(self),
-                "phoneRecords": phone_records.snapshot(self.working_path.read_bytes())} if domain == "contacts" and not raw else {}),
+                "phoneRecords": phone_records.snapshot(self.working_path.read_bytes()),
+                "socialFeed": social_feed.snapshot(self._save)} if domain == "contacts" and not raw else {}),
             **({"additionalStats": additional_stats.rows(self._save, domain, subnav)} if not raw else {}),
             "menu": menu,
             "offset": offset,
