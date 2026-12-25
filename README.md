@@ -1,78 +1,24 @@
 # GTA VI Editor for DEVS
 
-## New editing options
+[Download Preview 12 for Windows x64](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-12) · [Guide](GUIDE.md) · [Changelog](CHANGELOG.md)
 
-Compare 42 drone routes with recorded milestones and filter mismatches without overwriting history.
+## What changed since Preview 11
 
-Search and edit 1,489 observed world event unlocks individually or by visible page.
+- **Garage and vehicles** — Browse 3,514 builds. Filter to 2,094 available for placement and see why the others are comparison only. Compare fitted parts and distinguish non-vanilla garages from story locations.
+- **Story Recap** — Search 437 content flags, filter missions by type and manage 1,489 world event unlocks separately from mission progress. Check Chapter 1 repairs and change an existing bedroom paint choice.
+- **Activities** — Review the 42 shooting range difficulty records, correct missing milestones on existing pools and compare 42 drone routes with recorded milestones. Twelve range pool labels were corrected.
+- **Wardrobe and phone** — Find 63 garments by shop, inspect saved app layouts and change message status or the last chat for each character.
+- **Advanced** — Compare values observed across saves. Some examples come from modified saves. They do not establish normal gameplay limits.
 
-Name race results and compare every shooting range tier with its saved milestones. Add missing milestones to match the saved medal.
+Extract the complete Windows ZIP and run **Whiteshark GTA VI Editor.exe**. Open a decrypted story save, review pending edits and export a separate copy. Keep your original. Local checks do not confirm every outcome on PS5.
 
-Filter Story Recap by source type, including story missions, flow tasks and contact missions. Compare source types alongside saved branch records.
-
-Compare advanced unlock values with recorded examples for 2,045 exact IDs before applying a change.
-
-Wardrobe can filter 63 garments by nine shop labels and scope bulk grants to matching items.
-
-Browse 3,514 source builds, select eligible configurations and customize vehicles with 468 additional distinct mods.
-
-Search and change 437 named active content flags with independent saved-state indicators.
-
-Edit 13 watch pickup locations independently of watch inventory and rewards.
-
-Filter by native shop colours and add 25 encoded clothing combinations while retaining unrelated outfit layers.
-
-Review and edit 18 named character death records individually or by filtered group.
-
-Compare four handling parameters before choosing a vehicle and identify two additional Comet S2 race builds.
-
-Choose Jason or Lucia’s body shape per saved look and adjust seven additional categories on matching Lucia looks.
-
-Preview 209 additional source part sets and use exact specification matches to expand standard weapon fittings.
-
-Search OpenSix styling references for 783 model and part combinations across 90 models.
-
-Add 12 special valuables and three documents to either character with individual quantities or filtered grants.
-
-Find 1,653 interior sites in the Atlas, including 1,137 with English labels, and jump to nearby pins.
-
-Compare 285 models including 34 watercraft across ten stock performance parameters in the garage picker.
-
-Plan a wardrobe budget with an optional GTA+ estimate on 4,529 matched garments.
-
-Cross-check house repairs and edit matched character schedules separately from mission progress.
-
-Edit podcast playback across six series and set power, volume and channels for recorded displays.
-
-Manage 257 tutorial prompts with individual controls, filtered actions and separate escalation records.
-
-Search saved messages and change individual status values observed for that exact message.
-
-Set the most recent chat for each character and preview a saved app layout before changing any flags.
-
-Filter garage listings to budget for unowned properties at base prices or compare the conditional bank discount.
-
-In **Story recap → Chapter 1**, check Jason’s house repairs and switch an existing bedroom colour between Tropical Green, Stormy Blue and Pastel Peach.
-
-| Start here | What you can change |
-| --- | --- |
-| [World](GUIDE.md#tools-and-map) | Edit house tasks and property prompts. Leave one region for a final trip or mark visits independently of map visibility. |
-| [Stats](GUIDE.md#stats) and [Character](GUIDE.md#character) | Set flamingo and playlist progress independently. Choose a savings threshold and review stacked checking before changing it. |
-| [Wardrobe](GUIDE.md#wardrobe) | Unlock 208 shop offers, build outfits from catalogue combinations, preview inventory space, grant reward sets, change garment states, switch hair styles and colours, unlock tattoo sets, edit tattoos and replace linked nail polish. |
-| [Garage](GUIDE.md#garage) and [shop unlocks](GUIDE.md#progression-review) | Edit listings and property rewards separately from ownership, unlock garage services, compare stock ratings, choose a vehicle, unlock shop items and manage workshop tutorials. |
-| [Weapons](GUIDE.md#weapons), [Equipment](GUIDE.md#equipment) and [Activities](GUIDE.md#activities) | Preview 62 shop builds and fit seven reward configurations, choose linked shop rewards and individual reward flags, restore Jason’s gun shop coupons, grant variant awards, set pocket treasures and supplies, copy mission weapon selections and add range waivers. |
-| [Animals](GUIDE.md#animals) and [Collections](GUIDE.md#collections) | Unlock treasure sites, change detector range, restore reward documents, record hunting sales, review variant studies, manage radio mixes and check playlist locations. |
-| [Contacts](GUIDE.md#contacts) and [Story recap](GUIDE.md#story-recap) | Manage bank payees, payment flags, contacts, phone case inventory, social feed read status and news history, adjust Help records, plan bank heist preparation and reset encounter cooldowns. |
-
-**Unreleased source changes** · [Progression review](GUIDE.md#progression-review) adds editable Auto-set counters, linked cheat unlocks, 62 reversible cheat switches including Super Jump, local awards, individual and bulk collection review, 43 additional discoveries and mission branch comparisons.
-
-**New in Preview 11** · [Grant one card, a selection or all 480](GUIDE.md#cards) with linked pickup records. Repair older collections without changing inventory.
+**Collections** · [Grant one card, a selection or all 480](GUIDE.md#cards) with linked pickup records. Repair older collections without changing inventory.
 
 [Card pickup hotfix 1.0.0](docs/CARD-HOTFIX.md) · Apply world records to a new decrypted save copy while keeping your card inventory intact.
 
-**Whiteshark Gaming · Windows x64 · Developer Preview 11**
+**Whiteshark Gaming · Windows x64 · Developer Preview 12**
 
-[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Download Preview 11](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-11)
+[All Windows releases](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases) | [Version history](CHANGELOG.md) | [Download Preview 12](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-12)
 
 [Editor coverage by section](docs/opensix-section-audit.md) · Tests, supported changes and remaining gameplay checks.
 
@@ -82,7 +28,7 @@ Read a decrypted GTA VI story save, explore its progress on the offline map and 
 
 The [developer lookup](save-library/sections/hashes/lookup.md) now covers 622,175 IDs in the working source. Use it to identify labels such as Off-Road Mod Shop. A label alone does not establish a writable field.
 
-## Try Preview 11 locally
+## Try Preview 12 locally
 
 [Reuse your selections](docs/preset-import.png) across saves with **999% Me**. Check eligible choices, skipped items and linked rewards before applying.
 
@@ -109,7 +55,7 @@ Extract the whole ZIP before starting **Whiteshark GTA VI Editor.exe**.
 
 ## Explore the editor
 
-[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-11) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
+[Outfit editor and body changer](#outfit-editor-and-body-changer) · [Windows download](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-12) · [Explore a real 100% save](https://github.com/whiteshark-1975/GTA-VI-999-Story-Save#explore-the-save)
 
 | Section | What to look for |
 |---|---|

@@ -4,7 +4,19 @@
 
 Each published build has a permanent tag and a complete Windows ZIP. The root `VERSION` file holds the tag. Developer previews use consecutive numbers such as `dev-preview-05` and `dev-preview-06`. Stable builds will use `vMAJOR.MINOR.PATCH`, starting at `v1.0.0`. The engine has its own Git history. Each editor release pins its engine source.
 
-## Unreleased
+## [Developer Preview 12](https://github.com/whiteshark-1975/GTA-VI-Editor-for-DEVS/releases/tag/dev-preview-12) · 2026-12-25
+
+### What changed since Preview 11
+
+- **Garage and vehicles** — Browse 3,514 builds. Filter to 2,094 available for placement and see why the others are comparison only. Compare fitted parts and distinguish non-vanilla garages from story locations.
+- **Story Recap** — Search 437 content flags, filter missions by type and manage 1,489 world event unlocks separately from mission progress. Check Chapter 1 repairs and change an existing bedroom paint choice.
+- **Activities** — Review the 42 shooting range difficulty records, correct missing milestones on existing pools and compare 42 drone routes with recorded milestones. Twelve range pool labels were corrected.
+- **Wardrobe and phone** — Find 63 garments by shop, inspect saved app layouts and change message status or the last chat for each character.
+- **Advanced** — Compare values observed across saves. Some examples come from modified saves. They do not establish normal gameplay limits.
+
+Extract the complete Windows ZIP and run **Whiteshark GTA VI Editor.exe**. Open a decrypted story save, review pending edits and export a separate copy. Keep your original. Local checks do not confirm every outcome on PS5.
+
+### Detailed changes
 
 - Compare 42 drone routes with recorded milestones and filter mismatches without overwriting history.
 
