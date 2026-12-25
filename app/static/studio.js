@@ -1437,6 +1437,82 @@ function ambientInteractions(parent,data){
   }
   draw();
 }
+function tutorialPrompts(parent,data){
+  if(!data)return;
+  const panel=node(parent,"details","","ambient-interactions tutorial-prompts");
+  panel.open=data.rows.some(r=>Object.values(r.controls).some(c=>state.pending.has(pendingKey(c))||state.reviewTarget?.path===c.path));
+  node(panel,"summary",`Tutorial prompts · ${data.rows.length} named records`);
+  if(data.problem){node(panel,"p",data.problem,"caution");return;}
+  node(panel,"p","Manage saved tutorial availability and exhaustion. Prompt suppression and replay still need in-game confirmation. Existing escalation rows use observed paired choices and are excluded from bulk actions.","muted");
+  if(data.unknown)node(panel,"p",data.unknown+" unidentified saved entries preserved.","muted");
+  const tools=row(panel),query=search(tools,"Search tutorial prompts",reset);
+  const scope=select(tools,"Tutorial filter",[["all","All prompts"],["unlocked","Unlocked"],["exhausted","Exhausted"],["available","Has membership controls"],["paired","Escalation records"]],reset);
+  const actions=row(panel);
+  const unlock=button(actions,"Unlock matching",()=>bulk("unlocked",true));
+  const suppress=button(actions,"Suppress matching",()=>bulk("exhausted",true));
+  const restore=button(actions,"Restore matching",()=>bulk("exhausted",false));
+  const pager=row(panel),prev=button(pager,"Previous",()=>{offset-=10;draw();}),next=button(pager,"Next",()=>{offset+=10;draw();});
+  const count=node(pager,"span","","muted");count.setAttribute("aria-live","polite");
+  const table=node(node(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=node(node(table,"thead"),"tr");
+  for(const [name,width] of [["Prompt","62%"],["Unlocked","10%"],["Exhausted","10%"],["Escalation","18%"]]){
+    const th=node(head,"th",name);th.scope="col";th.style.width=width;
+  }
+  const body=node(table,"tbody");let offset=0;
+  const current=item=>state.pending.get(pendingKey(item))?.value??item.value;
+  function matching(){
+    const term=query.value.trim().toLowerCase();
+    return data.rows.filter(r=>(r.name+" "+r.text).toLowerCase().includes(term)&&
+      (scope.value==="all"||scope.value==="paired"&&r.paired||scope.value==="available"&&(r.controls.unlocked||r.controls.exhausted)||scope.value==="unlocked"&&r.unlocked||scope.value==="exhausted"&&r.exhausted));
+  }
+  function stage(item,value){
+    const key=pendingKey(item);
+    if(value===item.value)state.pending.delete(key);
+    else state.pending.set(key,{item,value,expected:item.expected,origin:{area:"world"}});
+    refreshApplyButton();
+  }
+  function bulk(group,value){
+    for(const row of matching()){
+      const item=row.controls[group];
+      if(item&&current(item)!==value)stage(item,value);
+    }
+    draw();
+  }
+  function reset(){offset=0;draw();}
+  function draw(){
+    if(!panel.open)return;
+    const matches=matching();
+    offset=Math.max(0,Math.min(offset,Math.floor(Math.max(0,matches.length-1)/10)*10));
+    body.replaceChildren();
+    for(const entry of matches.slice(offset,offset+10)){
+      const tr=node(body,"tr"),label=node(tr,"th",entry.name);label.scope="row";
+      if(entry.text){
+        const prompt=node(label,"small",entry.text.replace(/~[a-z]~/gi,"").replace(/~([^~]+)~/g,(_,token)=>"["+token.replace(/^INPUT_/,"").replaceAll("_"," ").toLowerCase()+"]"),"muted");
+        prompt.style.display="block";prompt.style.marginTop="4px";prompt.style.fontWeight="400";
+      }
+      for(const field of ["unlocked","exhausted","level"]){
+        const cell=node(tr,"td"),item=entry.controls[field];
+        if(item){
+          const input=inputFor(item);input.setAttribute("aria-label",item.label+" · "+entry.name);
+          cell.append(input);
+          input.onchange=()=>{stage(item,item.type==="boolean"?input.checked:Number(input.value));update();};
+        }else node(cell,"span",field==="level"?(entry.level??"—"):(entry[field]?"Recorded":"—"),"muted");
+      }
+    }
+    function update(){
+      unlock.disabled=!matches.some(r=>r.controls.unlocked&&!current(r.controls.unlocked));
+      suppress.disabled=!matches.some(r=>r.controls.exhausted&&!current(r.controls.exhausted));
+      restore.disabled=!matches.some(r=>r.controls.exhausted&&current(r.controls.exhausted));
+      prev.disabled=offset===0;next.disabled=offset+10>=matches.length;
+      const pending=matches.reduce((n,r)=>n+Object.values(r.controls).filter(c=>state.pending.has(pendingKey(c))).length,0);
+      count.textContent=(matches.length?`${offset+1}–${Math.min(offset+10,matches.length)} of ${matches.length} matching`:"No matching prompts")+` · ${pending} pending`;
+    }
+    update();
+  }
+  panel.addEventListener("toggle",draw);
+  if(panel.open)draw();
+}
+
 function world(data,tool,options={}){
   const {clock}=data.world,f=data.fog;
   const time=[clock.hour,clock.minute,clock.second].map(x=>String(x).padStart(2,"0")).join(":");
@@ -1493,6 +1569,7 @@ function world(data,tool,options={}){
   const conflict=node(fog,"p","","caution");
   conflict.setAttribute("role","status");
   ambientInteractions(body,data.ambientInteractions);
+  tutorialPrompts(body,data.tutorialPrompts);
   node(body,"h3","Recorded region visits");
   node(body,"p","Visit edits change only the saved visit flags. Existing map visibility is preserved. Choose unvisited regions using the filter or change an individual checkbox.","muted");
   const controls=row(body);

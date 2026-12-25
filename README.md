@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Manage 257 tutorial prompts with individual controls, filtered actions and separate escalation records.
+
 Search saved messages and change individual status values observed for that exact message.
 
 Set the most recent chat for each character and preview a saved app layout before changing any flags.

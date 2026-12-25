@@ -1,5 +1,11 @@
 # Story, missions and heists
 
+## Separate tutorial visibility and exhaustion
+
+Across 43 snapshots, all 257 nonzero tutorial IDs have names and 232 have English prompts. There are 95 distinct unlock IDs and 230 exhaustion IDs.
+
+ScriptTutorials f0e30b1d stores independent unlocked f97544d0 and exhausted 1ebcf9c3 arrays. Entries use e30a73b2.$data. Escalations f5f9b274 pair ea9ac82e.$data with level ff72c0fd. Preserve the zero placeholder. Six named escalation prompts have level evidence. Compare previous level and exhaustion together, keeping these separate from bulk edits. For example, RespawnAfterBoot occurs at levels 1 and 2 without exhaustion and at 3 with exhaustion. These flags describe tutorial records, not mission results.
+
 ## Chapter 1 bedroom paint and repairs
 
 Read active content tags through socialposts._tag_ids. C01-003, 004 and 005 each start from C01-002. Among the five tracked story fields, only the colour tags distinguish those three deltas. Replace only the existing colour ID in the active tag row. Require one known colour, a matching prior value and unchanged repair evidence. Reject duplicates and concurrent writes to the same section. Leave the two common paint markers 1b7c6663 and 99a53e04 intact.

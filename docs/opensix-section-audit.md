@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Tutorial prompts
+
+Open World → Tutorial prompts and filter by name, prompt or state. Bulk actions affect matching ordinary entries. Existing escalating prompts use their own observed levels and exhaustion states. Restoring a prompt does not replay a mission. In-game display timing remains unverified.
+
 ## Saved messages
 
 In Contacts, open Saved messages. Search for text or choose Editable statuses. Only a unique saved ID with multiple recorded states gets a selector. The reference save has 204 such records out of 1,894. Technical codes are optional. The effect of each status on gameplay needs confirmation. No chat or message is added.

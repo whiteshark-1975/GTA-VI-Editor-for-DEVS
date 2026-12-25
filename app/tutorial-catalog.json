@@ -1,0 +1,1817 @@
+{
+ "008fa96f": {
+  "name": "MeditationMagazine",
+  "text": "You've discovered new spots to ~b~meditate ~1b~~b~ with your partner.",
+  "unlocked": 27,
+  "exhausted": 0,
+  "levels": []
+ },
+ "012d7cd2": {
+  "name": "PocketCashHighPreBuckMe",
+  "text": "You're carrying a lot of cash. Keep it safer by stashing it at home ~BLIP_STYLE_SAFEHOUSE~",
+  "unlocked": 16,
+  "exhausted": 0,
+  "levels": []
+ },
+ "015ff4b7": {
+  "name": "FuelCan",
+  "text": "Use gas cans to start fires. Hold ~INPUT_WEAPON_SUB_ACTION~ to pour the fuel.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "0448f76d": {
+  "name": "GymFailKettle",
+  "text": "Get into a rhythm of holding and releasing ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to continuously swing the kettlebell.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "092e74b7": {
+  "name": "CollectibleCardWarning",
+  "text": "~b~Collectible cards~b~ you find can be viewed here, but will be removed if sold. You can always view them in the Progress menu.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "09332b8f": {
+  "name": "ObtainUniqueVehicle",
+  "text": "You've found a ~b~standout vehicle~b~. Some of its parts may be unique and can't be reapplied if modified.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "094bd408": {
+  "name": "GymLiftTire",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ and press ~INPUT_SCRIPT_RDOWN~ to lift and flip the tire.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "099e84bd": {
+  "name": "ObtainUnownedWeapon",
+  "text": "~b~Unowned weapons~b~ are lost if dropped. Any you own can be recovered from a weapon locker.",
+  "unlocked": 33,
+  "exhausted": 27,
+  "levels": []
+ },
+ "0af7dc5f": {
+  "name": "PlayerSleeping",
+  "text": "You can sleep at your house ~BLIP_STYLE_SAFEHOUSE~ to restore energy and wait until Lucia is released tomorrow.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "0b30c2fd": {
+  "name": "VehicleRecoveryReminderSparky",
+  "text": "",
+  "unlocked": 27,
+  "exhausted": 0,
+  "levels": []
+ },
+ "0b7ed6db": {
+  "name": "StealingVehicleWithMilitaryTrackerExplained",
+  "text": "This vehicle has a military tracker ~BLIP_STYLE_VEHICLE_STAT_TRK_ADV~ installed. Cops will always be able to locate it.",
+  "unlocked": 43,
+  "exhausted": 9,
+  "levels": []
+ },
+ "0c97877e": {
+  "name": "TemperamentIncapacitateFocus",
+  "text": "Incapacitations will increase your focus bar ~BLIP_STYLE_PSI_SPECIAL_ABILITY~ depending on your criminal profile.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "0e1a0046": {
+  "name": "CarWashUnsuitableVehicle",
+  "text": "You can't use the car wash in this vehicle.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "0e42ed11": {
+  "name": "ModShopHeat",
+  "text": "You can't enter a mod shop in a heat area while in a known vehicle.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "1132a6ab": {
+  "name": "RacingAcceptChallenge",
+  "text": "Hold ~ACTION_INTERACT~ to accept the challenge.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "149fd44e": {
+  "name": "SaveFoundHeadwear",
+  "text": "Save found accessories in your wardrobe ~BLIP_AMBIENT_WARDROBE~ so you can always recover them if dropped.",
+  "unlocked": 0,
+  "exhausted": 2,
+  "levels": []
+ },
+ "16a26ab4": {
+  "name": "PartnerRobberies",
+  "text": "Hold ~INPUT_SHOW_SWITCH_CHARACTER~ if you want to call ~1~ for backup.",
+  "unlocked": 27,
+  "exhausted": 1,
+  "levels": []
+ },
+ "19fb1adc": {
+  "name": "SaveVehicleInGarage",
+  "text": "Park within the space ~BLIP_STYLE_PARKING_SPOT~ and exit the vehicle to temporarily store it.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "1d29dca0": {
+  "name": "GellhornMotelReceptionShootingRangeLeaflet",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "1d8c2349": {
+  "name": "CriminalProfileAgroActionLucia",
+  "text": "Lucia now has a ~b~hardened ~BLIP_EMOJI_TEMPERAMENT_03~~b~ criminal profile as a result of aggressive behavior.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "1e00987f": {
+  "name": "PlayerSpottedByCCTV",
+  "text": "~b~CCTV~b~ footage ~BLIP_STYLE_HEAT_CCTV_ACTIVE~ can be destroyed if it's on site. ~b~Cloud CCTV ~BLIP_STYLE_HEAT_CCTV_CLOUD~~b~ can't be destroyed and will eventually raise an alarm.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "213c7d39": {
+  "name": "GeneralVehicleTheft",
+  "text": "Some vehicles will have security features installed that you can't bypass yet.",
+  "unlocked": 16,
+  "exhausted": 25,
+  "levels": []
+ },
+ "23941fde": {
+  "name": "SellToAddict",
+  "text": "You can now drop off stolen goods at Dunk's trailer ~1b~",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "23fc1f41": {
+  "name": "FirstWymanVehicleFound",
+  "text": "Hold ~INPUT_PHONE~ to open WAiNK ~BLIP_APP_AI_ASSISTANT~ and scan the Transgressor for Wyman.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "24239f28": {
+  "name": "FishingReelInFishSlowly",
+  "text": "Hold ~INPUT_AIM~ and slowly rotate ~INPUTGROUP_MINIGAME_FISHING_RSTICK_ALL~ to attract fish. Press ~INPUT_ATTACK~ when you feel a bite.",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": []
+ },
+ "266dee19": {
+  "name": "FirstTimeUnderwater",
+  "text": "Press ~INPUT_SPRINT~ to swim faster, and press again to speed up further. Hold ~INPUT_AIM~ to strafe in the water or swim backwards.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "28531a68": {
+  "name": "UsingParachutePt1",
+  "text": "Pull down ~INPUTGROUP_MOVE~ to glide and push it up to dive.",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": []
+ },
+ "285e0bc5": {
+  "name": "CriminalProfileIntro",
+  "text": "Your actions will affect your ~b~criminal profile ~1b~~b~ and may have a lasting impact. Hold ~INPUT_SHOW_SWITCH_CHARACTER~ to check your current status.",
+  "unlocked": 0,
+  "exhausted": 30,
+  "levels": []
+ },
+ "2889893d": {
+  "name": "HotVehicleRemoveHeat",
+  "text": "The cops are on the lookout for your vehicle. Visiting a Pay 'n' Spray ~1b~ could help.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "299b0815": {
+  "name": "ObtainSnapGun",
+  "text": "You can now use the ~b~snap gun~b~ to break into locked doors quietly.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "29e329fe": {
+  "name": "specialobjective",
+  "text": "",
+  "unlocked": 7,
+  "exhausted": 0,
+  "levels": []
+ },
+ "2ad525f8": {
+  "name": "ObtainedBodyArmor",
+  "text": "Manage your ~b~body armor~b~ from your items loadout ~INPUT_OPEN_WHEEL_MENU~",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "2af21045": {
+  "name": "CriminalProfileViolentAction",
+  "text": "Indiscriminate violence will contribute toward a ~b~violent ~BLIP_EMOJI_TEMPERAMENT_02~~b~ criminal profile.",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "2b3181a0": {
+  "name": "RadarStationToolingUpReminder",
+  "text": "You can manage your loadout in your trunk ~1b~ or any Ammu-Nation ~2b~ ahead of a job.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "2bb1cad2": {
+  "name": "MovedClothesToTrunk",
+  "text": "Put on stored outfits in the loadout section of your trunk ~BLIP_STYLE_PERSONAL_VEHICLE~",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "2c286b0c": {
+  "name": "PlayerEquippedCarriableBag",
+  "text": "Stow bags and items in any vehicle trunk, including your ~b~personal vehicle ~BLIP_STYLE_PERSONAL_VEHICLE~~b~ for easy transport.",
+  "unlocked": 16,
+  "exhausted": 30,
+  "levels": []
+ },
+ "2c76480b": {
+  "name": "TrunkFull",
+  "text": "Sell your stash bags at a ~b~drop-off~b~ to avoid losing them and free up trunk space.",
+  "unlocked": 27,
+  "exhausted": 26,
+  "levels": []
+ },
+ "2dc30526": {
+  "name": "CriminalProfileProAction",
+  "text": "Clean criminal actions with limited aggression will contribute toward a ~b~professional ~BLIP_EMOJI_TEMPERAMENT_04~~b~ criminal profile.",
+  "unlocked": 0,
+  "exhausted": 31,
+  "levels": []
+ },
+ "2e71ec39": {
+  "name": "PocketCashHighPostBuckMe",
+  "text": "You're carrying a lot of cash. Deposit at an ATM ~BLIP_AMBIENT_ATM~ to keep it safe.",
+  "unlocked": 16,
+  "exhausted": 0,
+  "levels": []
+ },
+ "2fc6b785": {
+  "name": "SpecialEditionWeaponsAvailable",
+  "text": "~b~Ultimate Edition~b~ weapons are now available. Pick them up from your trunk ~BLIP_STYLE_PERSONAL_VEHICLE~ or at an Ammu-Nation ~1b~ weapon locker.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "308b2892": {
+  "name": "AcquiredJammer",
+  "text": "You can now save vehicles that contain a standard tracker ~BLIP_STYLE_VEHICLE_STAT_TRK_INT~",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "319e96db": {
+  "name": "FirstTimeRentingVehicles",
+  "text": "Rented vehicles have limited services, and can't be registered, sold, or recovered.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "31cc08a2": {
+  "name": "BuffApplied",
+  "text": "Some items and actions will temporarily extend your health ~BLIP_STYLE_PSI_HEALTH~ stamina ~BLIP_STYLE_PSI_STAMINA~ or focus ~BLIP_STYLE_PSI_SPECIAL_ABILITY~",
+  "unlocked": 0,
+  "exhausted": 34,
+  "levels": []
+ },
+ "325d967b": {
+  "name": "SpecialEditionVehicleAvailable",
+  "text": "The ~b~Ultimate Edition~b~ '95 Grotti Cheetah is now available at Pegassi Residences ~1b~",
+  "unlocked": 10,
+  "exhausted": 10,
+  "levels": []
+ },
+ "34af66af": {
+  "name": "PVCriticallyDamaged",
+  "text": "Repair your vehicle at any Pay 'n' Spray ~2b~ or mod shop ~1b~",
+  "unlocked": 30,
+  "exhausted": 11,
+  "levels": []
+ },
+ "35962908": {
+  "name": "FishingControl",
+  "text": "Use ~INPUT_MINIGAME_FISHING_LEFT_AXIS_X~ to control the fish while it's struggling.",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "3695dbf3": {
+  "name": "BrianLockupPart2",
+  "text": "Stow bags and items in any vehicle trunk, including your ~b~personal vehicle ~BLIP_STYLE_PERSONAL_VEHICLE~~b~ for easy transport.",
+  "unlocked": 0,
+  "exhausted": 30,
+  "levels": []
+ },
+ "37672ec6": {
+  "name": "CriminalProfileAgroAction",
+  "text": "Jason now has a ~b~hardened ~BLIP_EMOJI_TEMPERAMENT_03~~b~ criminal profile as a result of aggressive behavior.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "387ca2ea": {
+  "name": "SellingVehicleCargo",
+  "text": "Vehicles with cargo sell for a higher price. Scanning with WAiNK ~BLIP_APP_AI_ASSISTANT~ will show its details and value.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "38bf52df": {
+  "name": "StoryPlusUnlocked",
+  "text": "Track 100% completion in the Stats section of ~b~Progress~b~. Cheats can also be unlocked.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "3a5d91b3": {
+  "name": "HuntingOutfitDetection",
+  "text": "Hunting outfits help camouflage you from animals.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "3a604c9a": {
+  "name": "EmptyFridgeReminder",
+  "text": "Check the ~b~Story~b~ section in the map ~INPUT_MAP~ for tasks to do next.",
+  "unlocked": 16,
+  "exhausted": 27,
+  "levels": []
+ },
+ "3a8ae65c": {
+  "name": "CollectValuablesReminder",
+  "text": "Search the area ~1b~ for valuables.",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": [
+   2
+  ]
+ },
+ "3aa6ff03": {
+  "name": "SafeRobberyTipBank",
+  "text": "A ~b~safe code~b~ is sometimes kept at the location or known by staff. Focus ~INPUT_SPECIAL_ABILITY~ to see which staff members may know it.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "3cf65185": {
+  "name": "dyepackjammer",
+  "text": "",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "3da6d879": {
+  "name": "PocketCashHighChapter4",
+  "text": "You're carrying a lot of cash. Deposit at an ATM ~BLIP_AMBIENT_ATM~ to keep it safe.",
+  "unlocked": 11,
+  "exhausted": 0,
+  "levels": []
+ },
+ "3e35fc82": {
+  "name": "HitchApp",
+  "text": "You can call Paradise Taxi from your Contacts ~BLIP_APP_CONTACTS~ to get a ride anywhere, like to your house ~BLIP_STYLE_SAFEHOUSE~ or vehicle ~BLIP_STYLE_PERSONAL_VEHICLE~",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "438fb55d": {
+  "name": "BaysideMap",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "446be9fe": {
+  "name": "CashCassettesSecurityVan",
+  "text": "Any cash cassettes you find need to be broken open to get the ~b~marked bills~b~ inside.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "44adc1e8": {
+  "name": "RespawnWeaponsAndVehicle",
+  "text": "You can recover owned longarms from your trunk ~BLIP_STYLE_PERSONAL_VEHICLE~ after you die in a populated area.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "450ba398": {
+  "name": "UnlockingRydeMe",
+  "text": "You can use the ~b~RydeMe~b~ app ~BLIP_APP_TAXI~ to order a ride.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "45292e98": {
+  "name": "GtaPlusAvailable",
+  "text": "~b~GTA+~b~ content is now available. Head to your new garage ~1b~ to collect your vehicle anytime.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "47b71ed1": {
+  "name": "WymanVehicleRegistrationPostRegistration",
+  "text": "Store or register Wyman's car to keep it. It'll be returned to his scrapyard if it isn't saved.",
+  "unlocked": 11,
+  "exhausted": 0,
+  "levels": []
+ },
+ "47c3c7a9": {
+  "name": "FirstKentonMeteoriteOrDoubloonCollected",
+  "text": "~b~Doubloons~b~ and ~b~meteorites~b~ can be found across Leonida. Sell any to Kenton ~1b~ or at a pawn shop ~2b~",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "4803a82a": {
+  "name": "SellToPilot",
+  "text": "Donnie's trailer ~1b~ is now a ~b~drop-off~b~. View all drop-offs in the ~b~Robberies~b~ section of the map.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "49dfa864": {
+  "name": "RespawnAfterBoot",
+  "text": "Unowned vehicles, weapons, or items that weren't stored during your last session were lost.",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": [
+   1,
+   2,
+   3
+  ]
+ },
+ "4a1657fa": {
+  "name": "WymanVehicleRegistrationPreRegistration",
+  "text": "Store or register Wyman's car to keep it. It'll be returned to his scrapyard if it isn't saved.",
+  "unlocked": 32,
+  "exhausted": 0,
+  "levels": []
+ },
+ "4a2daf55": {
+  "name": "ObtainLootBagPreMechanic",
+  "text": "You'll need to hold on to these stolen goods until you find a place to sell them.",
+  "unlocked": 0,
+  "exhausted": 16,
+  "levels": []
+ },
+ "4c2f42ce": {
+  "name": "SafehouseDroneUnlocked",
+  "text": "A drone is now available to use at Pegassi Residences ~1b~",
+  "unlocked": 9,
+  "exhausted": 9,
+  "levels": []
+ },
+ "4de391f3": {
+  "name": "SavedVehicleToGarage",
+  "text": "Vehicles parked here will be safe until you take them out again.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "4e9d5183": {
+  "name": "CollectedMoneyFromMailboxPostBuckMe",
+  "text": "Keep cash safe by storing it in your stash ~BLIP_AMBIENT_SAFEHOUSE_STASH~ or by depositing it into BuckMe at an ATM ~BLIP_AMBIENT_ATM~",
+  "unlocked": 27,
+  "exhausted": 26,
+  "levels": []
+ },
+ "4ffa7cc2": {
+  "name": "PlayerChangedWeaponKit",
+  "text": "You can only carry one of each weapon. Switch between weapons and ~b~unique variants ~BLIP_STYLE_PICKUP_WEAP_COLLECT~~b~ at a locker ~BLIP_STYLE_PERSON_WEAPON_LOCKER~",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "53c7a472": {
+  "name": "KayakControls",
+  "text": "Hold ~INPUT_VEH_OAR_DRIVEN_BOAT_ACCELERATE~ to paddle.~n~Repeatedly tap ~INPUT_VEH_OAR_DRIVEN_BOAT_SPRINT~ to speed up.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "57132801": {
+  "name": "GymLiftDumbbells",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and/or ~INPUT_SCRIPT_RT~ to lift a dumbbell and gradually release to lower.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "588e88be": {
+  "name": "FirstStreetArtScan",
+  "text": "Street art by ~b~Ahol Sniffs Glue~b~ can be found around Leonida. Scan all of them to unlock a reward.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "58d2e942": {
+  "name": "RespawnVehicleImpounded",
+  "text": "Jason's vehicle ~1b~ was recognized by the cops and impounded. Check the ~b~map ~INPUT_MAP~~b~ to locate it.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": [
+   1,
+   3
+  ]
+ },
+ "5910e44e": {
+  "name": "TemperamentHeadshotFocus",
+  "text": "Headshots will increase your focus bar ~BLIP_STYLE_PSI_SPECIAL_ABILITY~ depending on your criminal profile.",
+  "unlocked": 27,
+  "exhausted": 10,
+  "levels": []
+ },
+ "594dc248": {
+  "name": "PreCarCollateralWantedLevel",
+  "text": "Lose the cops ~BLIP_WANTED_STAR~ by hiding or escaping their search area.",
+  "unlocked": 16,
+  "exhausted": 2,
+  "levels": []
+ },
+ "5a625e01": {
+  "name": "KentonTreasureScuba",
+  "text": "Use the scuba gear on Kenton's boat to dive at shipwrecks ~1b~ He will also leave some scuba gear on your boat.",
+  "unlocked": 26,
+  "exhausted": 26,
+  "levels": []
+ },
+ "5b43b586": {
+  "name": "AvoidHeatWithMaskPt2",
+  "text": "Put on accessories or steal a new outfit to make it harder for cops to recognize you ~BLIP_STYLE_HEAT_APPEARANCE~~BLIP_STYLE_HEAT_OUTFIT~",
+  "unlocked": 16,
+  "exhausted": 27,
+  "levels": []
+ },
+ "5f22ada9": {
+  "name": "GarageSellToTyroneAndDook",
+  "text": "Stolen goods can now be left at your garage ~BLIP_STYLE_GARAGE~ for pick-up, but Tyrone will take a larger cut.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "5fb9c3eb": {
+  "name": "GymPushHandles",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to push the handles and gradually release to return.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "63125724": {
+  "name": "SafeRobberyTipSmashAndGrab",
+  "text": "A ~b~safe code~b~ is sometimes kept at the location or known by staff. Focus ~INPUT_SPECIAL_ABILITY~ to see which staff members may know it.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "631caee6": {
+  "name": "StuntJumpComplete",
+  "text": "Each stunt jump has a unique challenge. Check the ~b~Exploration~b~ section of the map index ~INPUT_MAP~ for more information.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "64e2779c": {
+  "name": "PartnerSplitUpHeat",
+  "text": "Hold ~INPUT_SHOW_SWITCH_CHARACTER~ and ask ~1~ to distract the cops while you escape.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "658549b9": {
+  "name": "FirstPhotoOpCollected",
+  "text": "~b~WAiNK locations ~BLIP_AMBIENT_AI_ASSISTANT~~b~ can be found across Leonida. Scan each to learn more about them.",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "6588f613": {
+  "name": "HUDReminder",
+  "text": "Press ~INPUT_REVEAL_HUD~ to view your current health ~BLIP_STYLE_PSI_HEALTH~ stamina ~BLIP_STYLE_PSI_STAMINA~ and focus ~BLIP_STYLE_PSI_SPECIAL_ABILITY~ and check your cash balance.",
+  "unlocked": 16,
+  "exhausted": 27,
+  "levels": []
+ },
+ "65d8843f": {
+  "name": "ObtainUnownedHat",
+  "text": "~b~Found accessories~b~ are lost if dropped. You can keep items by saving them in your wardrobe.",
+  "unlocked": 43,
+  "exhausted": 28,
+  "levels": []
+ },
+ "66f733c6": {
+  "name": "CollectMoneyFromMailbox",
+  "text": "Collect cash from completed jobs from your mailbox ~BLIP_STYLE_MAILBOX_COLLECT_MONEY~",
+  "unlocked": 41,
+  "exhausted": 41,
+  "levels": []
+ },
+ "69551035": {
+  "name": "CarWashTooBig",
+  "text": "This vehicle is too big to use the car wash.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "6a037ca3": {
+  "name": "SuspectUnknown",
+  "text": "You weren't identified by the cops ~BLIP_STYLE_WANTED_UNKNOWN~ Keep a low profile to avoid any attention.",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "6aa3231f": {
+  "name": "TemperamentVehicleIncapacitation",
+  "text": "Disabling a pursuing cop vehicle without casualties will contribute toward a ~b~hardened ~BLIP_EMOJI_TEMPERAMENT_03~~b~ criminal profile.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "6c963af4": {
+  "name": "StripClubATM",
+  "text": "Dancers will only take cash. Withdraw some at an ATM ~BLIP_AMBIENT_ATM~ to pay for any services.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "6d99da32": {
+  "name": "AvoidHeatWithMaskPt1",
+  "text": "You can equip a ~b~mask~b~ from your loadout before a crime to conceal your identity ~BLIP_STYLE_HEAT_APPEARANCE~",
+  "unlocked": 16,
+  "exhausted": 27,
+  "levels": []
+ },
+ "6ddb9262": {
+  "name": "PartnerHandOff",
+  "text": "Hold ~INPUT_SHOW_SWITCH_CHARACTER~ then press ~INPUT_SCRIPT_RRIGHT~ next to your partner to hand over a bag.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "6f091769": {
+  "name": "GymPullBar",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to pull the bar and gradually release to return.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "6fc7e803": {
+  "name": "WainkProximity",
+  "text": "There's a WAiNK ~BLIP_APP_AI_ASSISTANT~ scan nearby. When in range, hold ~INPUT_PHONE~ to open the WAiNK app and scan it.",
+  "unlocked": 0,
+  "exhausted": 30,
+  "levels": []
+ },
+ "70651093": {
+  "name": "GymLiftBar",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to lift the bar and gradually release to lower.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "71280b74": {
+  "name": "KentonDoubloonOrMeteoriteCollected",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 24,
+  "levels": []
+ },
+ "715e726e": {
+  "name": "SetWapypointNavigationPt2",
+  "text": "You can also hold ~INPUT_REVEAL_HUD~ to view nearby locations and set a destination.",
+  "unlocked": 0,
+  "exhausted": 34,
+  "levels": []
+ },
+ "71666395": {
+  "name": "LuciaReleaseEarlyReminder",
+  "text": "You'll need to pick up Lucia ~1b~ at the prison soon. She's set to be released.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "72541ef0": {
+  "name": "DriveThruStand",
+  "text": "Approach the speaker ~BLIP_AMBIENT_INTERCOM~ to order from the drive-thru.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "72ce5119": {
+  "name": "DayonePackCollected",
+  "text": "The '55 Stanier and Shore Court garage ~BLIP_STYLE_GARAGE~ are now yours. New outfits are also in your wardrobe.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "75968e2b": {
+  "name": "FitnessApp",
+  "text": "Strength training and cardio impacts your health ~BLIP_STYLE_PSI_HEALTH~ and stamina ~BLIP_STYLE_PSI_STAMINA~ Track progress in the ~b~Fitness~b~ app ~BLIP_APP_FITNESS~",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "766de5ea": {
+  "name": "RustyAnchorBulletin",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 16,
+  "levels": []
+ },
+ "77fb2d5c": {
+  "name": "PoolStartJason",
+  "text": "Speak to Jason to play a game of pool ~BLIP_AMBIENT_ACTIVITY_POOL~",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "781eb08e": {
+  "name": "AcquiredImmobilizerBypass",
+  "text": "You can now save vehicles that contain an advanced tracker ~BLIP_STYLE_VEHICLE_STAT_TRK_ADV~",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "782ecd15": {
+  "name": "CriminalProfileProGrading",
+  "text": "A skilled and controlled approach will contribute toward a ~b~professional ~BLIP_EMOJI_TEMPERAMENT_04~~b~ criminal profile.",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "787e12da": {
+  "name": "RespawnVehicleImpoundedLucia",
+  "text": "Lucia's vehicle ~1b~ was recognized by the cops and impounded. Check the ~b~map ~INPUT_MAP~~b~ to locate it.",
+  "unlocked": 0,
+  "exhausted": 0,
+  "levels": [
+   2
+  ]
+ },
+ "79f64b53": {
+  "name": "PocketCashMaxPreBuckMe",
+  "text": "",
+  "unlocked": 16,
+  "exhausted": 0,
+  "levels": []
+ },
+ "7b26e870": {
+  "name": "SpecialEditionExclusiveLookAvailablePt2",
+  "text": "New tattoo designs are available at most parlors ~1b~",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "7bd27596": {
+  "name": "LeavingBoatIdle",
+  "text": "Double tap ~INPUT_VEH_EXIT~ while driving to leave the wheel but maintain course. You can also anchor the boat from the vehicle menu ~INPUT_VEH_OPEN_VEHICLE_MENU~",
+  "unlocked": 27,
+  "exhausted": 24,
+  "levels": []
+ },
+ "7bf5c1ac": {
+  "name": "UsingParachutePt2",
+  "text": "Use ~INPUT_PARACHUTE_BRAKE_LEFT~ ~INPUT_PARACHUTE_BRAKE_RIGHT~ to control the left and right steering lines.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "7ccb108d": {
+  "name": "FishingCastFailTooHigh",
+  "text": "You can't cast out when standing too high above water.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "7d925462": {
+  "name": "FishingReelInFish",
+  "text": "Quickly rotate ~INPUTGROUP_MINIGAME_FISHING_RSTICK_ALL~ to reel in the fish while it's tired.",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "7e9777e4": {
+  "name": "HuntingXLAnimalLeaveArea",
+  "text": "Bret will pick up the animal and send payment when you move on.",
+  "unlocked": 10,
+  "exhausted": 9,
+  "levels": []
+ },
+ "7efc4eaf": {
+  "name": "HuntingStoringMoreHides",
+  "text": "Transport animals to Bret ~1b~ to sell. Larger trucks can stow more carcasses in the trunk.",
+  "unlocked": 10,
+  "exhausted": 9,
+  "levels": []
+ },
+ "801221e4": {
+  "name": "SafeRobberyTipLoan",
+  "text": "A ~b~safe code~b~ is sometimes kept at the location or known by staff. Focus ~INPUT_SPECIAL_ABILITY~ to see which staff members may know it.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "8376ef60": {
+  "name": "CashCassettesCompounds",
+  "text": "Any cash cassettes you find need to be broken open to get the ~b~marked bills~b~ inside.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "87be3f7f": {
+  "name": "AmmunationPurchaseRestrictions",
+  "text": "Ammu-Nations only accept cash ~BLIP_STYLE_CASH_TYPE_POCKET~ for minor purchases.",
+  "unlocked": 10,
+  "exhausted": 0,
+  "levels": []
+ },
+ "87c48969": {
+  "name": "StashReminder",
+  "text": "Put extra cash in your stash ~BLIP_STYLE_CASH_TYPE_STASH~ to keep it safe if you're arrested or killed.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "87f4c742": {
+  "name": "SellToShowroomAdv",
+  "text": "Pay 'n' Sprays ~BLIP_STYLE_STORE_PAYNSPRAY~ will now buy and register any vehicle that has an advanced tracker ~BLIP_STYLE_VEHICLE_STAT_TRK_ADV~",
+  "unlocked": 10,
+  "exhausted": 10,
+  "levels": []
+ },
+ "8adaaa60": {
+  "name": "AcquiredPlateChanger",
+  "text": "You can now change plates at your safehouse.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "8af2bc2c": {
+  "name": "BikeControls",
+  "text": "Hold ~INPUT_VEH_PUSHBIKE_PEDAL_ALT~ to pedal.~n~Repeatedly tap or hold ~INPUT_VEH_PUSHBIKE_SPRINT_ALT~ to speed up.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "8c3d3eac": {
+  "name": "EncounterSecurityVan",
+  "text": "~b~Security vans~b~ transport valuables you can steal. Damage the back doors to break in.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "8c9183ad": {
+  "name": "PostRadarWaypoint",
+  "text": "Hold ~INPUT_REVEAL_HUD~ to quickly view nearby tasks and locations.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "8cc580d7": {
+  "name": "PayRentWithATM",
+  "text": "Linda will only accept cash for the rent payment. You can withdraw cash from the ATM ~BLIP_AMBIENT_ATM~",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "8e19c78e": {
+  "name": "PersonalVehicleOutOfFuelJoey",
+  "text": "You're out of gas. Call Joey from your ~b~Contacts~b~ ~BLIP_APP_CONTACTS~ to request a tow and fuel up your vehicle.",
+  "unlocked": 3,
+  "exhausted": 0,
+  "levels": []
+ },
+ "8f83068b": {
+  "name": "PocketCashMediumPreBuckMe",
+  "text": "Cash is safer stored at home ~BLIP_STYLE_SAFEHOUSE~",
+  "unlocked": 16,
+  "exhausted": 0,
+  "levels": []
+ },
+ "8fca05b3": {
+  "name": "NitrousVehicle",
+  "text": "Hold ~INPUT_VEH_QUICK_ABILITY_TAP~ to activate nitrous ~BLIP_STYLE_VEHICLE_STAT_BST_ON~",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "900dd947": {
+  "name": "SonarPingFocusMode",
+  "text": "~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to locate the source of noises.",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "9053aebf": {
+  "name": "InstallWinch",
+  "text": "Some ATMs ~1b~ can be ripped out with a winch. Install a winch on certain trucks at mod shops ~2b~",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "90ee7a69": {
+  "name": "RespawnWeaponsLost",
+  "text": "Unowned weapons are lost after you die in combat or get arrested.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": [
+   1,
+   3
+  ]
+ },
+ "910448d3": {
+  "name": "BuckMePayoutPt1",
+  "text": "You can now deposit cash into ~b~BuckMe~b~ at an ATM ~BLIP_AMBIENT_ATM~ instead of using your stash.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "917c5bcb": {
+  "name": "HowToEquipHelmet",
+  "text": "Hold ~INPUT_OPEN_WHEEL_MENU~ then press ~INPUT_SELECT_NEXT_WHEEL~ to access your ~b~helmet~b~ from your loadout.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "91a4a1fc": {
+  "name": "FencingJewelry",
+  "text": "~b~Jewelry~b~ can be sold at Dunk's trailer ~1b~ and any other available drop-offs.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "91cc3070": {
+  "name": "HotVehicle",
+  "text": "",
+  "unlocked": 43,
+  "exhausted": 0,
+  "levels": []
+ },
+ "94461ad5": {
+  "name": "AirbornControlsExplained",
+  "text": "Hold ~INPUT_VEH_PLANE_YAW_LEFT~ or ~INPUT_VEH_PLANE_YAW_RIGHT~ to yaw left or right.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "961564f5": {
+  "name": "RobbingBankStealth",
+  "text": "Attempting ~b~Bank Jobs ~1b~~b~ and other robberies discreetly can attract less attention and help avoid security.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "97fa6f57": {
+  "name": "SecurityVanIntro",
+  "text": "Rob the security van ~1b~ or tail it to a bank to hit the vault.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "984df447": {
+  "name": "RelationshipTaskCompleted",
+  "text": "Some actions and tasks will help build your relationship ~BLIP_EMOJI_RELATIONSHIP_INC_POSITIVE_STATIC~ with Lucia.",
+  "unlocked": 40,
+  "exhausted": 39,
+  "levels": []
+ },
+ "9877785b": {
+  "name": "CriminalProfilePsychoAction",
+  "text": "Extremely violent behavior will contribute toward a ~b~psycho ~BLIP_EMOJI_TEMPERAMENT_01~~b~ criminal profile.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "98b3d3cf": {
+  "name": "FirstCollectibleCardSold",
+  "text": "Any ~b~collectible cards~b~ you sell will be removed from your collection box at your safehouse.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "99a2a8fe": {
+  "name": "SellToShowroom",
+  "text": "Randy ~1b~ will register vehicles with standard trackers ~BLIP_STYLE_VEHICLE_STAT_TRK_INT~ and buy any he's looking for.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "99ce59c2": {
+  "name": "FirstKentonTreasureCollected",
+  "text": "Take treasure to Kenton ~1b~ to sell.",
+  "unlocked": 27,
+  "exhausted": 25,
+  "levels": []
+ },
+ "9b5a5b9e": {
+  "name": "ReturnToSafehouseCh2",
+  "text": "Continue to explore with your partner or return to the motel room ~1b~ to finish hanging out.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "9d549b95": {
+  "name": "EnterModShop",
+  "text": "~b~Mod shops~b~ in Leonida each specialize ~BLIP_STYLE_MOD_SPECIALIST~ in different cosmetic and performance mods.",
+  "unlocked": 0,
+  "exhausted": 31,
+  "levels": []
+ },
+ "9e159036": {
+  "name": "GymLiftCab",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to pull the handles and gradually release to return.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "9e3ca95b": {
+  "name": "StealingFromShippingContainers",
+  "text": "You can now use the ~b~cut-off tool~b~ to break into Scoop shipping containers.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "9ecb5aae": {
+  "name": "VehicleFocusSecurity",
+  "text": "~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to check a vehicle's security and if there's anything valuable in the trunk.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "a094d2bb": {
+  "name": "HuntingUniqueAnimalRuined",
+  "text": "This unique animal carcass is ruined ~BLIP_HUNTING_QUALITY_1~ and Bret won't buy it. Try hunting it again later.",
+  "unlocked": 10,
+  "exhausted": 8,
+  "levels": []
+ },
+ "a1185f15": {
+  "name": "HuntingXLAnimalLucia",
+  "text": "Bret will need to pick up large animals. Switch to Jason, approach the carcass ~BLIP_AMBIENT_PHOTO~ and take a photo of it.",
+  "unlocked": 10,
+  "exhausted": 8,
+  "levels": []
+ },
+ "a1ac2009": {
+  "name": "CriminalProfileHaloAction",
+  "text": "Thoughtful actions will increase your focus bar ~BLIP_STYLE_PSI_SPECIAL_ABILITY~ depending on your criminal profile.",
+  "unlocked": 0,
+  "exhausted": 34,
+  "levels": []
+ },
+ "a2592e4d": {
+  "name": "PersonalVehicleDestroyedPreJoey",
+  "text": "You'll need to head to a nearby mod shop ~1b~ to request a tow.",
+  "unlocked": 12,
+  "exhausted": 0,
+  "levels": []
+ },
+ "a2867fb2": {
+  "name": "FishingMissedSmallBite",
+  "text": "Wait until you feel the fish take a stronger bite.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "a42c7668": {
+  "name": "PersonalVehicleDestroyedAndTowedJoey",
+  "text": "",
+  "unlocked": 3,
+  "exhausted": 25,
+  "levels": []
+ },
+ "a4aea06f": {
+  "name": "LuciaReleaseLateReminder",
+  "text": "You'll need to pick up Lucia ~1b~ at the prison soon. She's set to be released.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "a503515d": {
+  "name": "PocketCashMediumPostBuckMe",
+  "text": "Your cash will be safer if deposited at an ATM ~BLIP_AMBIENT_ATM~",
+  "unlocked": 16,
+  "exhausted": 0,
+  "levels": []
+ },
+ "a53916dc": {
+  "name": "WainkIntro",
+  "text": "Use the ~b~WAiNK~b~ app ~BLIP_APP_AI_ASSISTANT~ to scan vehicles and points of interest for additional info.",
+  "unlocked": 43,
+  "exhausted": 28,
+  "levels": []
+ },
+ "a58725c5": {
+  "name": "punchingbag",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "a5ab5e2e": {
+  "name": "ShootingRangeLeaflet",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "a5ee01d0": {
+  "name": "ReturnHome",
+  "text": "Head back home ~1b~ when you're ready.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "a6b0a437": {
+  "name": "SellToDealer",
+  "text": "Tyrone now buys stolen goods at his apartment ~1b~ Fences will offer different prices based on what you have.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "a820bbc2": {
+  "name": "StuntJumpSlowMo",
+  "text": "~INPUT_VEH_MOVE_LR~ Control vehicle in air~n~~INPUT_VEH_SLOWMO_UD~ Change camera speed~n~~INPUT_STUNT_JUMP_CANCEL_CINEMATIC_CAMERA~ Exit cinematic camera",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": []
+ },
+ "a8dc79d0": {
+  "name": "SetWapypointNavigation",
+  "text": "Check the map index ~INPUT_MAP~ to view tasks and locations you've found across Leonida.",
+  "unlocked": 43,
+  "exhausted": 34,
+  "levels": []
+ },
+ "a995869d": {
+  "name": "CubanSecurityVanTip",
+  "text": "Yasmani now offers security van tips for a fee. Call him or visit his shop ~1b~ to get one.",
+  "unlocked": 10,
+  "exhausted": 10,
+  "levels": []
+ },
+ "ac6cbc80": {
+  "name": "WeaponHeatTutorial",
+  "text": "",
+  "unlocked": 27,
+  "exhausted": 0,
+  "levels": []
+ },
+ "b221693f": {
+  "name": "PlayerReplacedKitWeapon",
+  "text": "A weapon you bought has replaced a ~b~unique variant ~BLIP_STYLE_PICKUP_WEAP_COLLECT~~b~ you were carrying. Switch between them at a locker ~BLIP_STYLE_PERSON_WEAPON_LOCKER~",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": []
+ },
+ "b2276918": {
+  "name": "SafeRobberyTipStickUp",
+  "text": "A ~b~safe code~b~ is sometimes kept at the location or known by staff. Focus ~INPUT_SPECIAL_ABILITY~ to see which staff members may know it.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "b232b8c0": {
+  "name": "FlippedVehicleOver",
+  "text": "Use ~INPUT_MOVE_UP_ONLY~ near the roof of your vehicle then hold ~INPUT_SHOVE~ to try shoving it back on its wheels.",
+  "unlocked": 43,
+  "exhausted": 0,
+  "levels": []
+ },
+ "b3d8d3f0": {
+  "name": "temperament",
+  "text": "",
+  "unlocked": 43,
+  "exhausted": 0,
+  "levels": []
+ },
+ "b4f72994": {
+  "name": "FirstUniqueLookTattooCollected",
+  "text": "You've unlocked a new tattoo style available at any tattoo parlor.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "b5a04d97": {
+  "name": "ExitCinematicCamera",
+  "text": "Hold ~INPUT_CINEMATIC_CAM_EXIT~ to exit ~b~cinematic camera~b~.",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "b5b914e7": {
+  "name": "PersonalVehicleOutOfFuel",
+  "text": "You're out of gas. Use the ~b~Scooter Bros~b~ app ~BLIP_APP_VEHICLE_MANAGEMENT~ to repair your vehicle and add some fuel.",
+  "unlocked": 27,
+  "exhausted": 0,
+  "levels": []
+ },
+ "b5dbe3c5": {
+  "name": "BreakLockMiniGame",
+  "text": "Use ~INPUTGROUP_LOCKPICK_SINGLE_STICK_ALL~ to find the right spot to fill the circle quickly and break the lock.",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "b70096e8": {
+  "name": "UseWeaponFlashlight",
+  "text": "Press ~INPUT_WEAPON_SPECIAL~ while aiming to toggle your tactical flashlight.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "b7d5e69e": {
+  "name": "KentonTreasureCollected",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "b8674e58": {
+  "name": "BaseJumpNoParachute",
+  "text": "Equip a parachute to attempt this base jump ~BLIP_AMBIENT_ACTIVITY_BASE_JUMP~ ~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to see the cones that mark the jumping-off point.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": [
+   3
+  ]
+ },
+ "b87f2f73": {
+  "name": "HuntingXLAnimalRuined",
+  "text": "Bret won't buy ruined carcasses ~BLIP_HUNTING_QUALITY_1~",
+  "unlocked": 10,
+  "exhausted": 9,
+  "levels": []
+ },
+ "b8a68af9": {
+  "name": "FirstUniqueLookLuciaMakeupCollected",
+  "text": "You've unlocked a new makeup style for Lucia available at any salon.",
+  "unlocked": 0,
+  "exhausted": 17,
+  "levels": []
+ },
+ "b9851d25": {
+  "name": "StickyBombPurchaseReminder",
+  "text": "You can get ~b~sticky bombs~b~ from Yasmani ~1b~ or by purchasing them at an Ammu-Nation ~2b~",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "b9e89930": {
+  "name": "SellToKeysBoss",
+  "text": "Bring stolen goods to ~b~drop-offs~b~ like Brian's lockup ~1b~ You'll get paid after they're collected.",
+  "unlocked": 30,
+  "exhausted": 29,
+  "levels": []
+ },
+ "bac62d36": {
+  "name": "PlayerDyedFromDyePacks",
+  "text": "Dye packs are often hidden in stacks of marked bills and will ruin your take when they detonate.",
+  "unlocked": 43,
+  "exhausted": 8,
+  "levels": []
+ },
+ "bb700072": {
+  "name": "LuciaClothesMovedToTrunk",
+  "text": "Lucia's clothes were moved to your trunk and can be picked up anytime.",
+  "unlocked": 0,
+  "exhausted": 16,
+  "levels": []
+ },
+ "bb8b59bd": {
+  "name": "PreCarCollateralVehicleHeat",
+  "text": "The cops are searching for you ~BLIP_STYLE_WANTED_STAR_HEAT~ and they have your description ~1b~~2b~~3b~",
+  "unlocked": 16,
+  "exhausted": 27,
+  "levels": []
+ },
+ "bbb6d13a": {
+  "name": "RobberyCarriableBagWarning",
+  "text": "Stash bags you're carrying or any in your trunk ~BLIP_STYLE_PERSONAL_VEHICLE~ may be lost if you don't escape the cops after hitting a location.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "bc4aac5f": {
+  "name": "DayonePackAvailable",
+  "text": "~b~Vintage Vice City Pack~b~ content is now available. Head to Ocean View Hotel ~1b~ to collect exclusive items anytime.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "bcc9a791": {
+  "name": "headphones",
+  "text": "Headphones",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "bd4676ce": {
+  "name": "ObtainLootBagPostMechanic",
+  "text": "You can store these stolen goods in a personal vehicle ~BLIP_STYLE_PERSONAL_VEHICLE~ until you find a place to sell them.",
+  "unlocked": 0,
+  "exhausted": 18,
+  "levels": []
+ },
+ "be2a7978": {
+  "name": "StealingWardrobe",
+  "text": "~b~Throwaway outfits~b~ will be lost if you're arrested or die. Take it off anytime from your items loadout.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "bed55a8e": {
+  "name": "FishingCastFailWater",
+  "text": "Ensure you are very close to the water with nothing blocking your cast out.",
+  "unlocked": 0,
+  "exhausted": 24,
+  "levels": []
+ },
+ "bf4ed020": {
+  "name": "TasksForLucia",
+  "text": "You have time ahead of Lucia's release. Check the map index ~INPUT_MAP~ for any tasks to do.",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "c0bd3d2d": {
+  "name": "VehicleRecoveryReminderJoey",
+  "text": "",
+  "unlocked": 3,
+  "exhausted": 0,
+  "levels": []
+ },
+ "c1559b64": {
+  "name": "FirstUniqueLookJasonFacialHairCollected",
+  "text": "You've unlocked a new beard style for Jason available at any salon.",
+  "unlocked": 0,
+  "exhausted": 16,
+  "levels": []
+ },
+ "c2bd3fe2": {
+  "name": "TemperamentPsychoLucia",
+  "text": "Lucia is now ~b~psycho ~BLIP_EMOJI_TEMPERAMENT_01~~b~ Refrain from further acts of extreme violence to recover.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "c5693cfc": {
+  "name": "GtaPlusCollected",
+  "text": "The Annis Venturas BLVD Elegy and Caledonia Boulevard Garage ~BLIP_STYLE_GARAGE~ are now yours as part of ~b~GTA+~b~.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "c6bbe09f": {
+  "name": "FishingMagazine",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "c84b9fd1": {
+  "name": "PartnerBackupReminder",
+  "text": "Hold ~INPUT_SHOW_SWITCH_CHARACTER~ to meet up with your partner and access other partner actions.",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ },
+ "caf190bb": {
+  "name": "KeyCloneBreakIntoCar",
+  "text": "You're not currently able to start ~b~keyless vehicles~b~ ~BLIP_STYLE_VEH_STAT_KEYLESS_OFF~",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "cb5a1cff": {
+  "name": "PlayerCollectedMarkedBills",
+  "text": "You have some ~b~marked bills ~BLIP_FENCE_ITEM_CASH~~b~ Take them to a drop-off to sell for usable cash.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "cc1f3e6f": {
+  "name": "PayNSprayRegisterVehicles",
+  "text": "Pay 'n' Sprays ~1b~ now buy and register untracked vehicles and any with a standard tracker ~BLIP_STYLE_VEHICLE_STAT_TRK_INT~",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "cd21356d": {
+  "name": "AltimeterWanted",
+  "text": "Flying at a lower altitude can reduce your chance of being spotted by law enforcement.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "cdd78baf": {
+  "name": "FirstUniqueLookJasonHairCollected",
+  "text": "You've unlocked a new hairstyle for Jason available at any salon.",
+  "unlocked": 0,
+  "exhausted": 16,
+  "levels": []
+ },
+ "ce8db9c6": {
+  "name": "PocketCashMaxChapter2",
+  "text": "",
+  "unlocked": 16,
+  "exhausted": 0,
+  "levels": []
+ },
+ "cf30503f": {
+  "name": "FirstUniqueLookAny",
+  "text": "Scan certain magazines with ~b~WAiNK ~BLIP_APP_AI_ASSISTANT~~b~ to unlock new styles at selected stores.",
+  "unlocked": 0,
+  "exhausted": 18,
+  "levels": []
+ },
+ "cf84b831": {
+  "name": "DayonePackCollectedPt2",
+  "text": "Free new styles are available at any salon ~1b~ and a weapon wrap is available at any Ammu-Nation ~2b~",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "d0bcf9a0": {
+  "name": "BasketballShooting",
+  "text": "To shoot, aim with ~INPUT_AIM~ and hold ~INPUT_ATTACK~ until the rings overlap, then release.",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": []
+ },
+ "d24a6062": {
+  "name": "Ch1SafehouseVehicleDestroyed",
+  "text": "Jason's ~1~ will be repaired and returned to his house soon.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "d2eeeb31": {
+  "name": "TemperamentWantedProfileChange",
+  "text": "Getting a wanted level doesn't affect your criminal profile, but how you choose to deal with the cops will.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "d537a6e8": {
+  "name": "GymLiftYourself",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to lift yourself and gradually release to lower.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "d544c705": {
+  "name": "PartnerRobberyRegroup",
+  "text": "Hold ~INPUT_SHOW_SWITCH_CHARACTER~ and ask ~1~ to help you out.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "d8618277": {
+  "name": "StealingVehicleWithAdvancedTrackerCanRemove",
+  "text": "Pay 'n' Sprays now offer services for vehicles with ~b~advanced trackers ~BLIP_STYLE_VEHICLE_STAT_TRK_ADV~~b~",
+  "unlocked": 0,
+  "exhausted": 2,
+  "levels": []
+ },
+ "d93f7597": {
+  "name": "SellToCuban",
+  "text": "Yasmani now buys stolen goods at his shop ~1b~",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "d9bb5c1f": {
+  "name": "QuickSwapWeapon",
+  "text": "Press ~INPUT_QUICK_SWAP_WEAPON~ while aiming to quickly swap between weapons.",
+  "unlocked": 43,
+  "exhausted": 0,
+  "levels": []
+ },
+ "db6eb2ba": {
+  "name": "UnsavedOutfit",
+  "text": "You can save custom outfits ~BLIP_STYLE_WARNING_UNREGISTERED~ and add them to your trunk ~BLIP_STYLE_PERSONAL_VEHICLE~ from your wardrobe.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "dc475539": {
+  "name": "PocketCashMaxChapter4",
+  "text": "",
+  "unlocked": 11,
+  "exhausted": 0,
+  "levels": []
+ },
+ "de6afdea": {
+  "name": "RaceHubEngineDiscovery",
+  "text": "Racing in Leonida requires a vehicle with a certain street ~BLIP_STYLE_RACING_CLASS_STREET~ or off-road ~BLIP_STYLE_RACING_CLASS_OFFROAD~ ~b~rating~b~. Check your engine to view its ratings.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "de88ae83": {
+  "name": "HuntingXLAnimal",
+  "text": "Bret will need to pick up large animals. Approach the carcass ~BLIP_AMBIENT_PHOTO~ and take a photo of it.",
+  "unlocked": 10,
+  "exhausted": 0,
+  "levels": []
+ },
+ "e07060ff": {
+  "name": "PocketCashMediumChapter4",
+  "text": "Your cash will be safer if deposited at an ATM ~BLIP_AMBIENT_ATM~",
+  "unlocked": 11,
+  "exhausted": 0,
+  "levels": []
+ },
+ "e0a1d678": {
+  "name": "RelationshipNuances",
+  "text": "Jason and Lucia have to both put in an effort to continue growing their relationship ~BLIP_EMOJI_RELATIONSHIP_04~",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "e127e21b": {
+  "name": "FarmMonsterManFlyer",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "e143ce8a": {
+  "name": "GarageSellToYasmani",
+  "text": "Stolen goods can now be left at your garage ~BLIP_STYLE_GARAGE~ for pick-up, but Yasmani will take a larger cut.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "e2deba64": {
+  "name": "PersonalVehicleDestroyedAndTowed",
+  "text": "",
+  "unlocked": 27,
+  "exhausted": 0,
+  "levels": []
+ },
+ "e401d713": {
+  "name": "GellhornMotelReceptionMiniGolfLeaflet",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 24,
+  "levels": []
+ },
+ "e5560cb3": {
+  "name": "GarageDriveOutPVSwap",
+  "text": "You can only have one active ~b~personal vehicle ~BLIP_STYLE_PERSONAL_VEHICLE~~b~ Your ~1~ was sent to another garage.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "e575251f": {
+  "name": "RobberySafeReinforcedUnknownKeyCode",
+  "text": "Find the code to unlock this reinforced safe.",
+  "unlocked": 0,
+  "exhausted": 25,
+  "levels": []
+ },
+ "e64df690": {
+  "name": "BusTrainSkipJourney",
+  "text": "Take a seat and choose a stop to skip your journey.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "e6a9d634": {
+  "name": "CanUseMosesGarage",
+  "text": "Your garage ~1b~ can store an extra vehicle. Use the ~b~Vice City Real Estate~b~ app ~BLIP_APP_PROPERTY~ to purchase more properties.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "e8747e77": {
+  "name": "PersonalVehicleImpounded",
+  "text": "Your vehicle was identified by the cops and impounded ~1b~ You can try to steal it back from the lot.",
+  "unlocked": 0,
+  "exhausted": 2,
+  "levels": []
+ },
+ "e9d9fff3": {
+  "name": "UseGymEquipment",
+  "text": "Working out regularly will help improve your physique and stats.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "ec40be4a": {
+  "name": "BankVaultNotAvailable",
+  "text": "Some banks have vaults ~BLIP_AMBIENT_VAULT~ which can't be accessed yet.",
+  "unlocked": 1,
+  "exhausted": 1,
+  "levels": []
+ },
+ "ecfd170b": {
+  "name": "CriminalProfileHardGrading",
+  "text": "Frequently using lethal force against enemies will contribute toward a ~b~hardened ~BLIP_EMOJI_TEMPERAMENT_03~~b~ criminal profile.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "ed136a66": {
+  "name": "GymLiftWeight",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to lift the weight and gradually release to lower.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "ee4b8e13": {
+  "name": "UseFlashlight",
+  "text": "Use your flashlight to look around.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "f093a9a6": {
+  "name": "DealerSummons",
+  "text": "You can call Dook ~BLIP_APP_CONTACTS~ to arrange a pick-up for the take you're carrying, but a small cut will be taken.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "f09c5f76": {
+  "name": "ProteinRecoveryEffect",
+  "text": "Consuming protein after a workout will reduce the recovery period by 50%",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "f0b93853": {
+  "name": "GymIntroKettle",
+  "text": "Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to swing the kettlebell up and release at the top of the rep to lower.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "f0f3e318": {
+  "name": "WeaponsDisabledJasonsSafehouse",
+  "text": "You can't equip a weapon while in your neighborhood.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "f29c453c": {
+  "name": "HuntingWrongCalibre",
+  "text": "Use the ~1~ to get a perfect kill on this animal. Study animals to see if a weapon is recommended.",
+  "unlocked": 10,
+  "exhausted": 10,
+  "levels": []
+ },
+ "f40c8971": {
+  "name": "RuinCarcass",
+  "text": "You can't sell ruined carcasses ~BLIP_HUNTING_QUALITY_1~ to Bret. Hunt with an appropriate weapon to improve the kill quality.",
+  "unlocked": 10,
+  "exhausted": 9,
+  "levels": []
+ },
+ "f4dc6190": {
+  "name": "FishingCastingPower",
+  "text": "Hold ~INPUT_ATTACK~ for longer before releasing to cast the line further.",
+  "unlocked": 0,
+  "exhausted": 27,
+  "levels": []
+ },
+ "f5773308": {
+  "name": "RespawnWeaponsNoVehicle",
+  "text": "You can recover owned longarms from a ~b~weapon locker ~BLIP_STYLE_PERSON_WEAPON_LOCKER~~b~ after you die in a populated area.",
+  "unlocked": 0,
+  "exhausted": 10,
+  "levels": []
+ },
+ "f57d272c": {
+  "name": "CollectedMoneyFromMailboxPreBuckMe",
+  "text": "Keep cash safe by storing it in your stash ~BLIP_STYLE_CASH_TYPE_STASH~ at home.",
+  "unlocked": 16,
+  "exhausted": 32,
+  "levels": []
+ },
+ "f6189db9": {
+  "name": "SpecialEditionExclusiveLookAvailable",
+  "text": "New ~b~Ultimate Edition~b~ clothing is in your wardrobe. A boat ~BLIP_BOAT~ is also available by the Y Hotel.",
+  "unlocked": 11,
+  "exhausted": 11,
+  "levels": []
+ },
+ "f6d49df6": {
+  "name": "GymCardioSelectProgram",
+  "text": "Score 90 or above to pass.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "f78e467a": {
+  "name": "BasketballStart",
+  "text": "Score at least five hoops within the time limit.",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "f8791aba": {
+  "name": "Discovered1010Mural",
+  "text": "You've discovered a 1010 artist mark. Take a photo of the nearby mural and send it to him.",
+  "unlocked": 0,
+  "exhausted": 9,
+  "levels": []
+ },
+ "f8cf6952": {
+  "name": "GellhornMapShop",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": []
+ },
+ "f9cbeeb9": {
+  "name": "PoolStartLucia",
+  "text": "Speak to Lucia to play a game of pool ~BLIP_AMBIENT_ACTIVITY_POOL~",
+  "unlocked": 0,
+  "exhausted": 1,
+  "levels": []
+ },
+ "fc1c7056": {
+  "name": "HotwireCar",
+  "text": "Bring together ~INPUTGROUP_LOCKPICK_LSTICK_ALL~ and ~INPUTGROUP_LOCKPICK_RSTICK_ALL~ at the right spots to fill the semi-circles and hotwire the vehicle.",
+  "unlocked": 0,
+  "exhausted": 11,
+  "levels": []
+ },
+ "fc96d48e": {
+  "name": "PlayerObtainedKitWeapon",
+  "text": "You've unlocked a ~b~unique weapon variant ~BLIP_STYLE_PICKUP_WEAP_COLLECT~~b~ If lost, all owned weapons can be recovered at a locker ~BLIP_STYLE_PERSON_WEAPON_LOCKER~",
+  "unlocked": 0,
+  "exhausted": 28,
+  "levels": []
+ },
+ "fec6e3f6": {
+  "name": "HuntingXLAnimalCooldown",
+  "text": "Bret still needs time to deal with your last animal pick-up.",
+  "unlocked": 10,
+  "exhausted": 8,
+  "levels": []
+ },
+ "feea0af2": {
+  "name": "BoatChaseStealthMode",
+  "text": "Crouch ~INPUT_DUCK~ and move quietly to stay hidden.",
+  "unlocked": 0,
+  "exhausted": 42,
+  "levels": []
+ },
+ "ff3bcbe9": {
+  "name": "FirstUniqueLookLuciaHairCollected",
+  "text": "You've unlocked a new hairstyle for Lucia available at any salon.",
+  "unlocked": 0,
+  "exhausted": 17,
+  "levels": []
+ },
+ "ff529c46": {
+  "name": "GellhornMotelReceptionRacewayLeaflet",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 26,
+  "levels": []
+ },
+ "ff566436": {
+  "name": "ScooterBrosRecovery",
+  "text": "You can get your vehicle delivered to you using the ~b~Scooter Bros~b~ app ~BLIP_APP_VEHICLE_MANAGEMENT~",
+  "unlocked": 27,
+  "exhausted": 27,
+  "levels": []
+ },
+ "ff992f08": {
+  "name": "shootingrange",
+  "text": "",
+  "unlocked": 0,
+  "exhausted": 8,
+  "levels": []
+ }
+}
