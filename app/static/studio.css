@@ -1689,6 +1689,10 @@ dialog.linked-rewards[open]{display:flex;flex-direction:column;max-height:90dvh;
 .garage-decal div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
 .garage-decal small{display:block}
 .garage-decal.changed strong{color:#ffce79}
+.garage-style-reference{padding:10px 12px;border:1px solid #28546b;border-radius:10px;margin:12px 0;background:#102338;min-width:0}
+.garage-style-reference>summary{cursor:pointer;color:#72e0d5;font-weight:650;font-size:13px}
+.garage-style-reference>p{font-size:12px;line-height:1.45}
+.garage-style-results .garage-decal button{max-width:100%;white-space:normal}
 .garage-options select{flex:1 1 210px;max-width:100%;min-width:0}
 .course-picker:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:#a6e5fa}
 #fieldList .course-picker select{max-width:100%;width:min(100%,390px);min-width:0}

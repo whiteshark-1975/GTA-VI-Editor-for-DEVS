@@ -16354,7 +16354,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         const custom=new Option("Edited directly","");
         custom.disabled=true;
         select.add(custom);
-        for(const [id,name] of Object.entries(ref.options))select.add(new Option(name,id));
+        for(const [id,name] of Object.entries(ref.options)){
+          const names=(ref.optionStyles?.[id]||[]).map(style=>style.name);
+          const label=names.length?name+" · "+names.slice(0,2).join(" / ")+(names.length>2?" +"+(names.length-2):""):name;
+          const option=new Option(label,id);option.title=names.join(" · ");select.add(option);
+        }
         const sync=()=>{
           custom.text=el.value?"Edited directly":"Part removed";
           select.value=Object.hasOwn(ref.options,el.value)?el.value:"";
@@ -16368,7 +16372,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         sync();
         entry.swap={section,el:select};
         Object.assign(entry,{label:title,area,origin:"Installed part",display:ref.options[saved]});
-        entry.search+=" "+normalize([title,...Object.values(ref.options)].join(" "));
+        entry.search+=" "+normalize([title,...Object.values(ref.options),...Object.values(ref.optionStyles||{}).flat().map(style=>style.name)].join(" "));
       }
       const decals=(c.liveryReferences||[]).map(ref=>({ref,entry:controls.find(x=>x.el.dataset.garagePath===ref.path)}))
         .filter(x=>x.entry);
@@ -16389,6 +16393,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
           if(ref.requiredRows)caption.push(ref.requiredRows+" conditional");
           if(ref.blockedRows)caption.push(ref.blockedRows+" with exclusions");
           add(info,"small","muted",caption.join(" · "));
+          if(ref.sourceStyles?.length){
+            const names=ref.sourceStyles.map(style=>style.name);
+            add(info,"small","muted","Source styles · "+names.join(" / "));
+            entry.search+=" "+normalize(names.join(" "));
+          }
           const inspect=add(row,"button","secondary","Inspect field");
           inspect.type="button";
           inspect.onclick=()=>reveal(entry,true);
@@ -16407,6 +16416,63 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
           el.addEventListener("input",sync);
           sync();
         }
+      }
+      const styleRows=[];
+      for(const {ref,entry} of decals)if(ref.sourceStyles?.length)
+        styleRows.push({label:ref.label,slot:ref.slotLabel,styles:ref.sourceStyles,entry,installed:true});
+      for(const ref of c.componentChoices||[]){
+        const entry=controls.find(x=>x.el.dataset.garagePath===ref.path);
+        if(!entry?.swap)continue;
+        const saved=String(page.controls[ref.path].value);
+        for(const [id,styles] of Object.entries(ref.optionStyles||{})){
+          if(id===saved&&styleRows.some(r=>r.entry===entry&&r.installed))continue;
+          styleRows.push({label:ref.options[id],slot:ref.slotLabel,styles,entry,id,installed:id===saved});
+        }
+      }
+      if(styleRows.length){
+        const paint=[...body.querySelectorAll(".studio-page")].find(s=>s.querySelector("h3").textContent==="Vinyls & paint");
+        const panel=add(paint,"details","garage-style-reference");
+        paint.querySelector("h3").after(panel);
+        add(panel,"summary","","Source style references · "+styleRows.length+" matched parts");
+        add(panel,"p","muted","Names are derived from source recipe identifiers. These links describe individual parts. Required and blocked recipe rules may affect decal visibility; a part choice does not apply the full recipe or change paint.");
+        const tools=add(panel,"div","garage-rating-filters");
+        const search=add(tools,"input");search.type="search";search.placeholder="Find style, brand or part";search.setAttribute("aria-label","Find source styles");
+        const scope=add(tools,"select");scope.setAttribute("aria-label","Source style part scope");
+        for(const [value,name] of [["all","All matched parts"],["installed","Installed parts"],["choice","Replacement choices"]])scope.append(new Option(name,value));
+        const results=add(panel,"div","garage-style-results");
+        const footer=add(panel,"div","garage-rating-pages");
+        const prev=add(footer,"button","secondary","Previous");prev.type="button";
+        const count=add(footer,"small","muted");count.setAttribute("aria-live","polite");
+        const next=add(footer,"button","secondary","Next");next.type="button";
+        let offset=0;
+        function drawStyles(){
+          if(!panel.open)return;
+          const terms=normalize(search.value.trim()).split(/\s+/);
+          const matches=styleRows.filter(r=>(scope.value==="all"||(scope.value==="installed")===r.installed)&&terms.every(t=>normalize([r.label,r.slot,...r.styles.map(s=>s.name)].join(" ")).includes(t)));
+          offset=Math.max(0,Math.min(offset,Math.floor(Math.max(0,matches.length-1)/8)*8));
+          results.replaceChildren();
+          for(const row of matches.slice(offset,offset+8)){
+            const line=add(results,"div","garage-decal");
+            const info=add(line,"div");add(info,"strong","",row.label);
+            add(info,"small","muted",row.slot+" · "+(row.installed?"Installed":"Exact slot option"));
+            for(const style of row.styles){
+              const details=[style.name];
+              if(style.required)details.push(style.required+" required-condition rows");
+              if(style.blocked)details.push(style.blocked+" blocked-condition rows");
+              add(info,"small","muted",details.join(" · "));
+            }
+            const inspect=add(line,"button","secondary",row.id&&!row.installed?"Open part choice":"Inspect field");
+            inspect.type="button";inspect.onclick=()=>{
+              reveal(row.entry,!(row.id&&!row.installed));
+              if(row.id&&!row.installed)row.entry.swap.el.focus({preventScroll:true});
+            };
+          }
+          prev.disabled=offset===0;next.disabled=offset+8>=matches.length;
+          count.textContent=matches.length?`${offset+1}–${Math.min(offset+8,matches.length)} of ${matches.length} parts`:"No matching styles";
+        }
+        search.oninput=scope.onchange=()=>{offset=0;drawStyles();};
+        prev.onclick=()=>{offset-=8;drawStyles();};next.onclick=()=>{offset+=8;drawStyles();};
+        panel.addEventListener("toggle",drawStyles);
       }
       find.type="search";
       find.placeholder="Find a field, part or available option";

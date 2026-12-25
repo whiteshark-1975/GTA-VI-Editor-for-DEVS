@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Search OpenSix styling references for 783 model and part combinations across 90 models.
+
 Add 12 special valuables and three documents to either character with individual quantities or filtered grants.
 
 Find 1,653 interior sites in the Atlas, including 1,137 with English labels, and jump to nearby pins.

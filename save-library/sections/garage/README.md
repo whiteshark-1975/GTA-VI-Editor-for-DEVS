@@ -1,5 +1,11 @@
 # Garage, parts and paint
 
+## Vehicle style and part associations
+
+The 324 model groups in compressedRecipeTints.meta have 3,739 combinations and 1,762 distinct secondary names. Matching both the lowercase model ID and secondary name ID to the model and brand columns in the livery rules gives 2,009 rows across 90 models and 307 names. This is a new relationship between previously known names, not a discovery of new hashes.
+
+All 783 matched model and part pairs exist in the decal reference index. Of these, 130 pairs on 42 models occur in existing replacement lists. Keep exact model and slot restrictions. A name match cannot establish that the saved vehicle has an entire style or that a palette value is a saved paint colour. Preserve required and blocked conditions.
+
 ## Conditional shop prices
 
 Join catalog_price_sp /83866adb item links to /855decc8 modifiers, /93a312c3 conditions and /11f28028 costs by item, tier and currency. Keep both modifiers when present. The dataset table conditional-prices contains 23,036 matches. Eight garage costs use 2591437d at 0.8 with condition 4bb51682 referencing 00fc0216. Use the listing ID and the editor's verified address. For example, 1d2920c4 is Bonita Court, with a base price of $42,500 and a conditional estimate of $34,000.

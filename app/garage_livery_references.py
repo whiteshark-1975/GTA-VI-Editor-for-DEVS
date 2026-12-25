@@ -11,6 +11,7 @@ import re
 HERE = Path(__file__).resolve().parent
 GARAGE_SOURCES = HERE.parent / "save-library/sections/garage"
 INDEX = HERE / "garage-livery-references.json"
+STYLE_INDEX = HERE / "garage-style-references.json"
 HASH32 = re.compile(r"[0-9a-f]{8}")
 
 
@@ -114,6 +115,13 @@ def _load():
     models = _index().get("models")
     return models if isinstance(models, dict) else {}
 
+@lru_cache(maxsize=1)
+def source_styles():
+    try:
+        data=json.loads(STYLE_INDEX.read_bytes()).get("models",{})
+        return data if isinstance(data,dict) else {}
+    except (OSError,ValueError,TypeError):
+        return {}
 
 def installed_options(model, words):
     choices = {}
@@ -122,6 +130,9 @@ def installed_options(model, words):
         hits = [i for i, word in enumerate(words) if word in members]
         if len(hits) == 1 and words[hits[0]] in group["options"]:
             choices[hits[0]] = dict(slotLabel=group["slotLabel"], options=group["options"])
+            styles={key:source_styles().get(model,{}).get(key) for key in group["options"]}
+            styles={key:value for key,value in styles.items() if value}
+            if styles:choices[hits[0]]["optionStyles"]=styles
     return choices
 
 
@@ -129,8 +140,9 @@ def installed(model, words):
     references = _load().get(model, {})
     if not isinstance(references, dict):
         return {}
-    return {i: references[word] for i, word in enumerate(words)
-            if isinstance(references.get(word), dict)}
+    styles=source_styles().get(model,{})
+    return {i: {**references[word],**({"sourceStyles":styles[word]} if word in styles else {})}
+            for i, word in enumerate(words) if isinstance(references.get(word), dict)}
 
 
 if __name__ == "__main__":

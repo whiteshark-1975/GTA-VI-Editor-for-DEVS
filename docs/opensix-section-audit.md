@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Garage styling references
+
+In Garage → Vinyls & paint, look for a brand or styling reference on a supported installed part. A reference describes a decal rule and can depend on other parts. Use the existing matching slot to choose an alternative. Changing one part does not apply the whole style or change the paint palette.
+
 ## Jewelry and pocket documents
 
 Open Optional pocket items and select Special jewelry or Catalogue documents. Choose an owner and review the filtered list before staging one of each. Keep the two Fuego necklaces separate. These 15 items use catalogue definitions. In-game use is unverified. They do not update world pickups or mission records.
