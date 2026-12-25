@@ -22,13 +22,14 @@ def keys():
     result.update({label:fl.h(next(iter(equipment.ITEMS[key][1]))) for label,key in PHYSICAL.items()})
     result.update({label:fl.h(internal) for label,internal in equipment.CATALOG_TOOLS.items()
                    if names.get(fl.hexid(fl.h(internal)))==internal})
+    result.update(equipment.optional_keys())
     return result
 
 
 def _controls(view,who,known):
     root=f"{view['root'] & 0xffffffffffffffff:016x}"
     return {name:dict(section=SECTION,mode=MODE,path=PREFIX+who+'/'+fl.hexid(ident),
-                      label='Add '+name,recordName=name,owner=who,type='boolean',value=False,expected=[0,root],catalogueOnly=name==SPECIAL,objectiveTool=name in PHYSICAL)
+                      label='Add '+name,recordName=name,owner=who,type='boolean',value=False,expected=[0,root],catalogueOnly=name==SPECIAL or name in equipment.OPTIONAL_TOOLS,optionalTool=name in equipment.OPTIONAL_TOOLS,objectiveTool=name in PHYSICAL)
             for name,ident in known.items() if not any(r['item']==ident for r in view['rows'])}
 
 
@@ -59,7 +60,7 @@ def apply(stage,original,changes,error):
                 raise error('stale_field','Review the missing physical tool again. Another edit may have changed it.')
             if c['value'] is not True or path in seen:raise error('bad_value','Choose each missing physical tool once.')
             seen.add(path);who=control['owner'];ident=int(path.rsplit('/',1)[1],16)
-            chosen[who].append(ident);names.append(who.title()+' · '+control['recordName']+' · Add unequipped tool'+(' · Catalogue-based, in-game unverified' if control['catalogueOnly'] else ''))
+            chosen[who].append(ident);names.append(who.title()+' · '+control['recordName']+' · Add unequipped tool'+(' · Additional save example, in-game unverified' if control['catalogueOnly'] else ''))
         built=raw
         for who,ids in chosen.items():built=add(built,who,ids)
         if not chosen:return []

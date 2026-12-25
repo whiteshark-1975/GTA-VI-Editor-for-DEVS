@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Add seven optional tools individually or as a missing-only group for either character. Regular tool selections and the 12 equipment objectives stay separate.
+
 - Change Jason’s and Lucia’s phone settings separately. Review app flags, choose a saved ringtone and adjust the theme without replacing inventory.
 
 - Edit eight individual story unlocks with observed values for guidance. Change one tier without changing the rest of the story.

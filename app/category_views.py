@@ -1876,6 +1876,7 @@ def equipment_usage_rows(editor):
         rows.append(dict(label="Saved inventory outside the checklist", sectionName="Equipment", values=[]))
     rows[0]["extraInventory"] = equipment_inventory.extra_inventory(editor._save)
     rows[0]["extraToolGrants"] = tackle_fields.snapshot(editor._save)
+    rows[0]["optionalToolInventory"] = equipment_inventory.optional_inventory(editor._save)
     rows[0]["keyClonerAccess"] = key_cloner_access.snapshot(editor._save)
     rows[0]["toolAccess"] = tool_access.snapshot(editor._save)
     rows[0]["physicalToolInventory"] = tackle_fields.physical_counts(editor._save)

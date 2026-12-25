@@ -27,6 +27,16 @@ LURES = {
     "Special freshwater lure": "tool_lure_freshwater_special_001",
 }
 CATALOG_TOOLS = {"Relay Box": "tool_relay_box", "Parachute Backpack": "tool_parachute_backpack", **LURES}
+OPTIONAL_TOOLS={
+    'Bolt Cutters':('tool_bolt_cutters',0x291f11d3),
+    'Cable Tie':('tool_cable_tie',0xad4c3faf),
+    'Advanced Jammer':('tool_immobilizer_bypass',0x00829e1b),
+    'Lockpick':('tool_lockpick',0x54e65fba),
+    'Plate Changer':('tool_plate_changer',0x2dec0628),
+    'Tracker Jammer':('tool_tracker_jammer',0x311b5b76),
+    'Flash Drive':('tool_usb_drive',0xddfaae18),
+}
+assert all(fl.h(lookup)==key for lookup,key in OPTIONAL_TOOLS.values())
 TOOL_SLOT = 0xc4de1c03
 CARRIED_HOLDER = 0xadd53a2d
 CARRIED_SLOT = 0x5e21b84f
@@ -119,6 +129,31 @@ def extra_inventory(save):
         result[who] = {"tools": {name: _tool_count(view, 1, {key}) if key is not None else None
                                  for name, key in tools.items()},
                        "carried": _carried_bag(inventory, view)}
+    return result
+
+
+def optional_keys():
+    import progression_catalog
+    names=progression_catalog.catalog()['unlockNames']
+    return {label:key for label,(lookup,key) in OPTIONAL_TOOLS.items() if names.get(fl.hexid(key))==lookup}
+
+
+def optional_inventory(save):
+    """One verified unequipped tool row per character, observed in additional saves."""
+    keys=optional_keys();result={who:dict.fromkeys(OPTIONAL_TOOLS) for who in guns.NTH}
+    for who,inventory,view in _inventories(save):
+        try:
+            quantity=guns._column(inventory[fl.money.K_MAIN][fl.money.K_QTY],False)
+            flags=guns._column(inventory[fl.money.K_MAIN][fl.money.K_FLAG],True)
+            for label,key in keys.items():
+                matches=[r for r in view['rows'] if r['item']==key]
+                if not matches:result[who][label]=0
+                elif len(matches)==1:
+                    r=matches[0];pos=r['pos']
+                    if (r['list']==1 and r['slot']==TOOL_SLOT and r['parent_guid']==view['root'] and quantity[pos]==1 and flags[pos] is False
+                            and not any(child['parent_guid']==r['guid'] for child in view['rows'])):
+                        result[who][label]=1
+        except READ_ERRORS:pass
     return result
 
 

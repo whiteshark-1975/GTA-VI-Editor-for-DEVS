@@ -1,5 +1,22 @@
 # Equipment, items and slots
 
+## Optional tool inventory
+
+The expanded comparison covers 25 distinct files and 400 root tool rows. Both characters have examples of 23 of the 24 catalogue items. The mobile phone tool has no matching row. Treat the SIM and phone mod container separately.
+
+| Item | ID | Files with both owners | Catalogue capacity |
+| --- | --- | ---: | ---: |
+| Advanced Jammer | 00829e1b | 1 | 1 |
+| Bolt Cutters | 291f11d3 | 1 | 1 |
+| Cable Tie | ad4c3faf | 2 | 10 |
+| Flash Drive | ddfaae18 | 1 | 5 |
+| Lockpick | 54e65fba | 1 | 1 |
+| Plate Changer | 2dec0628 | 1 | 1 |
+| Tracker Jammer | 311b5b76 | 1 | 1 |
+| Candy Cane Lure | 4ffa2a05 | 1 | 1 |
+
+All examples above use list 1 under the character root, slot c4de1c03, quantity one and unequipped. These saves may be modified. Do not infer use in gameplay or write the catalogue capacity as a default. Keep the seven tools separate from normal bulk additions and the lure separate from both. To verify each, reload a copy after adding one item and check the corresponding action prompt or lure menu. Save again to check persistence.
+
 ## Five linked equipment grants
 
 Seven two-entry awards each specify an unlock and a physical item with the same ID. The following masks describe the bits requested by the award. They do not replace the entire byte.
@@ -54,7 +71,7 @@ Set only the requested bits. The three shop flags use mask 14. Preserve bit zero
 
 The tool-slots dataset covers all 24 slotid_tool (c4de1c03) catalogue definitions. In 19 distinct saves, 232 rows representing 15 items use list 1 directly under the recipient’s root. Every quantity was one. One small saltwater lure was equipped. The other 231 were unequipped. A missing grant adds one unequipped row without changing current equipment, usage, catch history, unlocks or discovery. Check every inventory list for an existing copy first.
 
-For the Candy Cane Lure (4ffa2a05) all six lure templates under /77378909 match after replacing item IDs. In /0622eda3/c53812ff all use the same tool slot and quantity one. Award bc41916e has two quantity-one entries with distinct ad8a7ab5 values 7249abf4 and 807f485f. They do not prove that one character gets two copies. No positive inventory example exists in this comparison. Offer the catalogue-based grant separately. Verify with a before and after of the actual reward, then compare both characters’ inventory and fishing selection after reload.
+For the Candy Cane Lure (4ffa2a05) all six lure templates under /77378909 match after replacing item IDs. In /0622eda3/c53812ff all use the same tool slot and quantity one. Award bc41916e has two quantity-one entries with distinct ad8a7ab5 values 7249abf4 and 807f485f. They do not prove that one character gets two copies. The original 19 files had no positive example. The expanded comparison above adds one file. Keep the grant separate. Verify with a before and after of the actual reward, then compare both characters’ inventory and fishing selection after reload.
 
 The eight other absent tools have no demonstrated save layout in these samples. For each, save before obtaining it, after receiving it and after using it to distinguish temporary mission items from persistent equipment. A catalogue quantity of three on the parachute does not justify adding three copies.
 
