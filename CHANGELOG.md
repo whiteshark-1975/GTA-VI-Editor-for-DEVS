@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Review 36 linked shop entries, including 16 new controls. Choose hunting offers by wearer, reveal the Elegy preset independently and unlock selected appearance offers without equipping them.
+
 - Preview seven reward configurations across four guns. Fit compatible parts to the selected standard kit and see exactly which slots still need attention.
 
 - Choose Blue or Green Berserker Rush liveries for the Sanchez. Completing 130 stunt jumps offers both missing colours for review.

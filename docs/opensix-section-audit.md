@@ -1,5 +1,13 @@
 # OpenSix editor coverage
 
+## Reward parts and linked offers
+
+The nested award table adds 689 entries beyond 3,962 direct items. Among those entries, 101 weapon parts form 15 installations and seven distinct configurations across four standard kits. All seven passed preview, export, reopen and byte-exact Undo on eligible 999% copies. A separate partial test staged five parts on Lucia’s first Duke while preserving the second. Jason’s early K17 has four unmatched parts. The editor keeps these visible.
+
+The weapon shop adds eleven availability controls. Stunt jumps offer two Sanchez liveries at 130 completions. Their award contains a payment definition whose timing remains unverified. Compare the pending payment and wallet immediately before and after jump 130 and after collection.
+
+Linked shop controls cover 36 targets. Twenty already had individual controls, including 19 garments and the Induction Cut. Fifteen additional three-flag targets belong to the 585-row availability comparison. The sixteenth addition is the Elegy visibility bit, outside that comparison.
+
 ## Availability, ownership and payment records
 
 The dataset now compares 585 individual targets across 19 distinct snapshots. Each target has a rule that enables all three availability bits and examples with and without the full mask. Several snapshots are related or modified. Counts below describe what changed in the editor.

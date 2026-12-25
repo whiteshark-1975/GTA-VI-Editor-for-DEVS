@@ -474,6 +474,8 @@ Discover Airport Bus, Bus, Dashound, Rental Bus, Seacab and Stanley Furrow indiv
 
 ## Progression review
 
+Under **Progression review → Linked shop offers**, choose a group to review the individual items it affects. You can select one wearer’s hunting outfit and its five garments, day-one appearance offers, the signature haircut, the Dye Pack Jammer, the Bathrobe, Lucia’s chapter 3 wardrobe entry or the Venturas BLVD Pro Racer livery and Elegy visibility. The Elegy change only reveals its preset. It leaves garage ownership and vehicle discovery untouched.
+
 Choose **Shop unlocks** for cosmetics, grooming and vehicle modifications. Search for a name and select individual rows or **Unlock visible**. Clear the filters first to include every supported row. Check the selection across tabs, choose **Add to changes**, then **Apply changes**. The editor sets the saved availability flags. It leaves inventory, fitted parts, award history and story progress alone. A location can still have its own access requirements.
 
 Open **Challenges → Profile & action awards**, **Cheats → Review cheat requirements**, **Collections → Explore collection groups** or **Story Recap → Compare story branches**. These shortcuts open the same review on the relevant tab. Filters change the visible list. Selections stay across tabs until you clear them or close the review. Expand **Review selection across tabs** to remove individual picks. **Add to changes** stages the selection. Use the main **Apply changes** button and review the export.

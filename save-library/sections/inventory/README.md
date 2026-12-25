@@ -1,5 +1,22 @@
 # Equipment, items and slots
 
+## Linked shop availability
+
+The day-one offer ef8feb56 includes nine garment entries, both outfits, two hairstyles, The OG weapon decoration and one face cosmetic. Its two flow markers 688d55f4 and 83a6f855 use separate single-bit rules. Leave them alone when editing shop availability. The engine’s English catalogue identifies the day-one cosmetic as 80s Soft Smoky Glam (747a2e80). Two separate awards enable 80s Pop Shimmer (1727eef9 → d7286217) and Lilac-Brown 90s Beachy Waves (6b066c06 → cdb118a2).
+
+The Bathrobe e3c07ceb appears in four awards. The chapter 3 Lucia wardrobe entry 1d057a54 belongs to ef23ccc6. Editing the availability of either entry alone leaves the active outfit, chapter, house and wardrobe contents intact. Check the dressing menu before and after purchase to distinguish availability from wardrobe ownership.
+
+Use the unlock rules in the award targets table, independently of direct inventory items. The following comparisons cover 19 distinct snapshots, including modified saves. The distribution establishes which flags occur together. It does not establish a mission trigger.
+
+| Award | Offer | Saved values | Edit scope |
+| --- | --- | --- | --- |
+| 258a4c7e | Venturas BLVD Pro Racer e292c5e3 and Elegy fdc63d86 | 15 pairs at 0 and 11, four at 15 and 15 | The livery has three flags. The Elegy rule sets visibility alone, mask 4. Award b8aab2f3 handles its other two flags separately. |
+| 29aec1fe | Signature hair 9a02c28a and Induction Cut cce8414e | 15 pairs at zero, four at 15 and either 14 or 15 | Link to the existing cut without applying it to the character. |
+| 547e18eb | Hunting outfits 1acf881b and c43151db | 16 sets at zero, three with both costumes at 14 and all ten garments at 15 | Each wearer has a cap, windbreaker, top, cargos and boots. Preserve the opposite wearer when selecting one set. |
+| ce885c01 | Dye Pack Jammer 8642d967 | 15 at zero and four at 15 | Availability is independent of the physical item in either inventory. |
+
+Set only the requested bits. The three shop flags use mask 14. Preserve bit zero even if a later save has it set. Compare the shop before and after the edit, then acquire the item in game and save separately to identify any additional ownership effects.
+
 ## Physical tools and fishing tackle
 
 The tool-slots dataset covers all 24 slotid_tool (c4de1c03) catalogue definitions. In 19 distinct saves, 232 rows representing 15 items use list 1 directly under the recipient’s root. Every quantity was one. One small saltwater lure was equipped. The other 231 were unequipped. A missing grant adds one unequipped row without changing current equipment, usage, catch history, unlocks or discovery. Check every inventory list for an existing copy first.

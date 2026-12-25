@@ -16902,7 +16902,7 @@ function progressionButton(list){
 
 async function openProgression(opener,mission=""){
   const revision=state.revision,session=state.session,domain=state.selectedDomain;
-  const tabs={profile:"Profile awards",action:"Action awards",cheats:"Cheats",counters:"Auto-set counters",collections:"Collections",named:"Shop unlocks",unlocks:"Unlocks",saved:"Advanced states",story:"Story"};
+  const tabs={profile:"Profile awards",action:"Action awards",cheats:"Cheats",counters:"Auto-set counters",collections:"Collections",named:"Shop unlocks",linkedShop:"Linked shop offers",unlocks:"Unlocks",saved:"Advanced states",story:"Story"};
   let active=({challenges:"profile",cheats:"cheats",collections:"collections","story-recap":"story"})[domain];
   const add=(parent,tag,text="",cls="")=>{
     const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
@@ -17005,8 +17005,12 @@ async function openProgression(opener,mission=""){
         ["Item","Category","Saved availability","State preview"],(report.namedUnlocks||[]).map(r=>({
           cells:[r.label,title({name:r.family}),r.value===r.target?"Available":(r.value&14)?"Partial":"Locked",
             r.value===r.target?"Kept":`${r.value} → ${r.target}`],note:r.detail,state:r.family,
-          item:r.value===r.target?null:{section:r.section,path:r.path,label:r.label+" · "+r.detail,type:"integer",value:r.value,mode:"catalog_unlock"},
+          item:r.value===r.target?null:{section:r.section,path:r.path,label:r.label+" · "+r.detail,type:"integer",value:r.value,target:r.target,mode:"catalog_unlock"},
           proposed:r.value===r.target?null:String(r.target)}))],
+      linkedShop:["Select individual offers or use the group filter to unlock all matching missing offers. The Elegy preset changes visibility only. Ownership, discovery, equipped parts and award history remain separate.",
+        ["Offer","Reward group","Saved availability","State preview"],(report.linkedShopOffers||[]).map(r=>({
+          cells:[r.label,r.group,r.state,r.value==null?"—":r.value===r.target?"Kept":`${r.value} → ${r.target}`],note:r.detail,state:r.group,
+          item:r.control?{...r.control,label:r.group+" · "+r.label+" · "+r.detail,type:"integer",mode:"catalog_unlock",visibilityOnly:r.visibilityOnly}:null,proposed:r.control?String(r.target):null}))],
       saved:["Advanced · These numbers combine several flags. Use a known state for the same item. A value of 1 does not mean unlocked for every family. Edit these separately from other changes.",
         ["Saved item","Family","State","New state","Catalogue links"],report.savedUnlocks.map(r=>({
           cells:[pretty(r.name),title({name:r.family}),r.value,"",[r.award?"Award":"",r.price?"Price":""].filter(Boolean).join(" · ")||"—"],
@@ -17189,9 +17193,9 @@ async function openProgression(opener,mission=""){
     function draw(){
       const [description,columns,rows]=sections[active];
       help.textContent=description;
-      const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved"||active==="named";
+      const editable=active==="action"||active==="profile"||active==="cheats"||active==="counters"||active==="saved"||active==="named"||active==="linkedShop";
       select.hidden=!editable||active==="saved"||active==="action";footer.hidden=!editable&&!picks.size;
-      select.textContent=active==="cheats"||active==="named"?"Unlock visible":"Select visible";
+      select.textContent=active==="cheats"||active==="named"||active==="linkedShop"?"Unlock visible":"Select visible";
       lockVisible.hidden=active!=="cheats";
       visible=rows.filter(r=>(!status.value||r.state===status.value)&&(!mission||active!=="story"||r.cells[0]===mission)&&[...r.cells,r.note,r.replayDescription].join(" ").toLowerCase().includes(search.value.trim().toLowerCase()));
       count.textContent=visible.length+" / "+rows.length;
@@ -17297,7 +17301,7 @@ async function openProgression(opener,mission=""){
             add(details,"summary","Replay description · Spoilers");
             add(details,"p",row.replayDescription);
           }
-          if(["Complete","Present","Unlocked","Available"].includes(v))cell.className="pg-good";
+          if(["Complete","Present","Unlocked","Available","Visible"].includes(v))cell.className="pg-good";
         });
       }
       if(start+100<visible.length){
@@ -17354,9 +17358,9 @@ async function openProgression(opener,mission=""){
         }
         for(const [key,r] of chosen)if(r.item.mode==="catalog_unlock"){
           if(pendingItem(r.item))throw Error("Another edit already targets "+r.item.label+".");
-          const item={...r.item,recordName:r.cells[0]},value=item.value|14;
+          const item={...r.item,recordName:r.cells[0]},value=item.target??(item.value|14);
           changes.push({key,change:{item,expected:item.value,value,
-            description:item.label+" · Make visible, unlocked and purchasable · "+item.value+" → "+value,
+            description:item.label+(item.visibilityOnly?" · Make visible only · ":" · Make visible, unlocked and purchasable · ")+item.value+" → "+value,
             origin:{area:domain,tab:state.selectedSubnav}}});
         }
         for(const [key,r] of chosen)if(r.item.maximum){
