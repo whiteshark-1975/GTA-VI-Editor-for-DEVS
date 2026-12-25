@@ -7231,6 +7231,11 @@ function renderStoryRecords(parent,rows){
   const nav=add(bar,"div","story-jump");
   const jump=add(nav,"select","");
   jump.setAttribute("aria-label","Jump to mission or task");
+  const sourceKind=add(bar,"select","");
+  sourceKind.setAttribute("aria-label","Source record type");
+  const sourceKinds=row=>row.sourceKinds||["Unmapped"];
+  sourceKind.add(new Option("All source types",""));
+  for(const kind of [...new Set(rows.flatMap(sourceKinds))].sort())sourceKind.add(new Option(kind,kind));
   const status=add(nav,"span","muted");
   status.setAttribute("aria-live","polite");
   const refreshJump=()=>{
@@ -7266,6 +7271,12 @@ function renderStoryRecords(parent,rows){
     ["Replay text",r=>r.replayDescriptions?.length],
     ["Without results",r=>!r.values.some(v=>v.path&&!v.readOnly)]
   ];
+  let resultFilter=()=>true;
+  const filterRows=()=>{
+    rows.forEach((row,i)=>host.children[i].hidden=!resultFilter(row)||(!!sourceKind.value&&!sourceKinds(row).includes(sourceKind.value)));
+    refreshJump();
+  };
+  sourceKind.onchange=filterRows;
   for(const [name,test] of choices){
     const count=rows.filter(test).length;
     if(!count)continue;
@@ -7274,8 +7285,8 @@ function renderStoryRecords(parent,rows){
     pick.setAttribute("aria-pressed",String(name==="All"));
     pick.onclick=()=>{
       for(const b of bar.querySelectorAll("[aria-pressed]"))b.setAttribute("aria-pressed",String(b===pick));
-      rows.forEach((row,i)=>host.children[i].hidden=!test(row));
-      refreshJump();
+      resultFilter=test;
+      filterRows();
     };
   }
   const expand=add(bar,"button","secondary","Expand results");
@@ -7304,6 +7315,7 @@ function renderStoryRecords(parent,rows){
     const title=add(identity,"span","story-title");
     add(title,"strong","",field.label);
     add(title,"small","muted",field.description);
+    add(title,"small","story-brief","Source types · "+sourceKinds(field).join(" / "));
     const medals=field.values.filter(v=>v.storyResult==="medal");
     const flags=field.values.filter(v=>v.storyResult==="bits");
     const summary=[];
@@ -7338,11 +7350,14 @@ function renderStoryRecords(parent,rows){
         for(const v of edits)state.pending.delete(pendingKey(v));
         const i=rows.indexOf(field);
         const filter=bar.querySelector('[aria-pressed="true"]')?.textContent;
+        const typeFilter=sourceKind.value;
         renderFields();
         refreshApplyButton();
         const root=parent.ownerDocument;
         const selected=Array.from(root.querySelectorAll(".story-find [aria-pressed]")).find(b=>b.textContent===filter);
         if(selected)selected.click();
+        const typeSelect=root.querySelector('.story-find select[aria-label="Source record type"]');
+        if(typeSelect){typeSelect.value=typeFilter;typeSelect.dispatchEvent(new Event("change"));}
         const restored=root.querySelectorAll(".story-ledger .story-item")[i];
         if(restored)restored.open=true;
         restored?.querySelector("summary")?.focus({preventScroll:true});
@@ -7356,7 +7371,8 @@ function renderStoryRecords(parent,rows){
       const evidence=add(panel,"p","muted story-evidence");
       evidence.textContent=field.storyParts.map((part,index)=>{
         const label=part.records.length>1?part.records.length+" completion records":part.evidence;
-        return field.storyParts.length>1?"Part "+(index+1)+" · "+label:label;
+        const types=part.sourceKinds?.join(" / ")||"Unmapped";
+        return (field.storyParts.length>1?"Part "+(index+1)+" · ":"")+label+" · Source: "+types;
       }).join(" / ");
     }
     if(field.replayDescriptions?.length){
@@ -7375,6 +7391,7 @@ function renderStoryRecords(parent,rows){
       const recordName=field.label+" · Record "+(index+1);
       add(label,"strong","",rec.recorded||rec.timeLabel?"Record "+(index+1):"Task");
       add(label,"small","muted",rec.kind?rec.kind[0].toUpperCase()+rec.kind.slice(1):"No completion record");
+      add(label,"small","muted","Source: "+(rec.sourceKind||"Unmapped"));
       const time=rec.timeLabel && times.find(v=>v.label===rec.timeLabel);
       if(time){
         const {control,input}=renderRecordControl({...time,label:"Best time"});
@@ -18452,8 +18469,8 @@ async function openProgression(opener,mission=""){
           state:r.family,item:{section:r.section,path:r.path,label:pretty(r.name),type:"integer",value:r.value,maximum:255,packed:true,mode:"catalog_state"},
           proposed:String(r.value),observations:r.observations||[]}))],
       story:["A completion record belongs to the individual entry. Shared statistics can link related events without establishing a choice or prerequisite.",
-        ["Mission","Chapter","Evidence","Completion record","Type"],report.branches.map(r=>({
-          cells:[r.title,pretty(r.chapter.replace(/-/g," ")),pretty(r.evidence),r.completed==null?"Unknown":r.completed?"Present":"Absent",r.kind?pretty(r.kind):"—"],
+        ["Mission","Chapter","Evidence","Completion record","Saved type","Source type"],report.branches.map(r=>({
+          cells:[r.title,pretty(r.chapter.replace(/-/g," ")),pretty(r.evidence),r.completed==null?"Unknown":r.completed?"Present":"Absent",r.kind?pretty(r.kind):"—",r.sourceKind||"Unmapped"],
           note:branchLabels[r.name]||(r.name?pretty(r.name):"Unnamed entry"),
           replayDescription:r.replayDescription,
           state:r.completed==null?"Unknown":r.completed?"Present":"Absent"}))]

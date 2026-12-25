@@ -494,6 +494,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Story Recap shows the source type for 113 of 115 grouped completion IDs and 130 of 143 branch members. Combine the record type and result filters. A group can contain several types. Unmapped records remain visible. Editing a result does not replay a mission or restore earlier world conditions.
+
 In Story Recap open Active content flags to review or edit one tag at a time. The 437 named flags come from saved membership and verified name lookups. Of these, 21 also have direct TagId references in the typed game resources. A chapter or safehouse flag alone does not reconstruct the associated missions, move the player or restore dependent records.
 
 Story Recap shows the 18 people identified in persistent death records. Search or filter, mark or clear matching records, then use Apply changes. The early test save had none and the 999% reference had 17. These records are independent of mission flags. Clearing an entry has no verified effect on character revival or quest availability.

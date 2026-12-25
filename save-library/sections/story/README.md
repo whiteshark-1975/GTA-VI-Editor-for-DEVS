@@ -1,5 +1,13 @@
 # Story, missions and heists
 
+## Story and activity identifiers
+
+A 24-byte entry starts with a 16-byte little-endian identifier followed by the four-byte ID and type. The main table identifies 4,412 entries across 26 repeated types. Adjacent runs contribute 42 more including 28 real estate entries. All 4,454 identifiers are distinct. 341 match other retained resources, including all 293 noninteractive events. One apparent aftermath ID (440d2da0) belongs to a run of eight-byte pairs and was excluded. The 1,739 indexed pairs are separate.
+
+127 of 145 mission keys occur as story missions (94), contact missions (19), character missions (5) or flow tasks (9). All 16 branch identifiers match. The chapter catalogue and individual content keys are different sets. The three planning documents expose 13 ContentId references. Nine resolve to exact records, including air_final_data_hack_passed and ban_final. The records do not show every consequence of a choice.
+
+The 1,017 shop IDs cover all 651 visit qualifiers, all 634 existing shop labels and 174 of 175 robbery locations. 213 additional identified locations have no matching saved visit or robbery stats across the sample. Checks found 651 visit and 541 robbery relationships. Keep catalogue presence independent from recorded visits and property ownership.
+
 ## Active content tags and typed references
 
 The 43 snapshots contain 10,265 active rows for 781 identifiers. Of those, 437 have a matching unambiguous lookup and the two metadata fields always equal zero. Six unnamed tags vary between snapshots. Preserve all unrecognized metadata. There are no duplicate tag IDs within an observed list.

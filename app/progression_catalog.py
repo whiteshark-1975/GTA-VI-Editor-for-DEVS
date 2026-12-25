@@ -158,6 +158,32 @@ def catalog():
     return json.loads(CATALOG.read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=1)
+def story_source_types():
+    """Source record types keyed by exact typed-record ID."""
+    path = Path(__file__).with_name("story-source-types.json")
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+STORY_TYPE_LABELS = {
+    "activity": "Activity", "activitylaunchhub": "Activity launch hub", "aftermath": "Aftermath",
+    "ambientactivity": "Ambient activity", "arcadegame": "Arcade game", "charactermission": "Character mission",
+    "compoundsandfronts": "Compounds and fronts", "contactinteraction": "Contact interaction",
+    "contactmission": "Contact mission", "contacttip": "Contact tip", "discoverable": "Discoverable",
+    "flowtask": "Flow task", "hangout": "Hangout", "interactiveevent": "Interactive event",
+    "noninteractiveevent": "Noninteractive event", "partnerconversation": "Partner conversation",
+    "permanentinteractiveevent": "Permanent interactive event", "puzzle": "Puzzle", "region": "Region",
+    "secret": "Secret", "shop": "Shop", "spawnscene": "Spawn scene", "storyhub": "Story hub",
+    "storymission": "Story mission", "switchopportunity": "Switch opportunity", "switchscene": "Switch scene",
+}
+
+
+def story_source_kind(key):
+    if isinstance(key, int):
+        key = fl.hexid(key)
+    return STORY_TYPE_LABELS.get(story_source_types().get(key))
+
+
 def build_observed_unlock_states(rows, names):
     """Keep exact item observations, rejecting inconsistent repeated IDs."""
     result = {}
@@ -647,7 +673,7 @@ def read(data, stat_path=None):
 
     branches = [dict(chapter=chapter, title=title, owner=owner, member=member,
                      name=lookup, evidence=evidence, completed=completed(member), kind=kinds.get(member),
-                     replayDescription=meta.get("replayDescriptions", {}).get(member))
+                     replayDescription=meta.get("replayDescriptions", {}).get(member), sourceKind=story_source_kind(member))
                 for chapter, title, owner, member, lookup, evidence in meta["branches"]]
     import linked_shop_offers
     import advanced_reward_flags

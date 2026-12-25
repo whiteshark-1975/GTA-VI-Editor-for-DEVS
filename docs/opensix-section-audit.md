@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Story record types
+
+Story Recap shows the source type for 113 of 115 grouped completion IDs and 130 of 143 branch members. Combine the record type and result filters. A group can contain several types. Unmapped records remain visible. Editing a result does not replay a mission or restore earlier world conditions.
+
 ## Observed unlock states
 
 In Progression review, open the advanced saved unlock list. For 2,045 exact catalogue identities, observed values and counts show how that item appeared across 43 snapshots, including modified saves. A click fills the input. You can still type a different byte. Missing entries are excluded. Observed values do not guarantee an effect.

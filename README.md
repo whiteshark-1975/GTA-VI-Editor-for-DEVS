@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Filter Story Recap by source type, including story missions, flow tasks and contact missions. Compare source types alongside saved branch records.
+
 Compare advanced unlock values with recorded examples for 2,045 exact IDs before applying a change.
 
 Wardrobe can filter 63 garments by nine shop labels and scope bulk grants to matching items.

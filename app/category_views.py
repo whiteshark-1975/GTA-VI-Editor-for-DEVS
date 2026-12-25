@@ -2039,6 +2039,8 @@ def story_rows(editor, data, tab):
 
     def mission(record, owners, members=None):
         # One localized title can cover several owners. A missing stat is not a zero.
+        members = list(owners if members is None else members)
+        record["sourceKinds"] = sorted({progression_catalog.story_source_kind(key) or "Unmapped" for key in members})
         record["storyRecords"] = []
         for n, owner in enumerate(owners, 1):
             suffix = f" {n}" if len(owners) > 1 else ""
@@ -2053,13 +2055,14 @@ def story_rows(editor, data, tab):
             record["storyRecords"].append(dict(
                 recorded=owner in completed,
                 kind=tasks.TYPES.get(completed.get(owner), "Unknown") if owner in completed else None,
+                sourceKind=progression_catalog.story_source_kind(owner),
                 timeLabel=clock["label"] if clock else None,
                 timePath=clock["path"] if clock else None,
                 medalPath=medal["path"] if medal else None,
                 medalCode=str(medal["value"]) if medal else None,
                 bitsPath=bits["path"] if bits else None))
             attach(record, clock, medal, bits)
-        replay_descriptions(record, owners if members is None else members)
+        replay_descriptions(record, members)
         return record
 
     titles = tasks._titles()
@@ -2114,7 +2117,8 @@ def story_rows(editor, data, tab):
             evidence = ("Completion record" if found else "Unverified records" if ambiguous
                         else "Positive saved result" if medal and medal["value"] > 0
                         else "Saved medal is zero" if medal else "No saved evidence")
-            details.append(dict(evidence=evidence, records=[f"{key:08x}" for key in found]))
+            details.append(dict(evidence=evidence, records=[f"{key:08x}" for key in found],
+                                sourceKinds=sorted({progression_catalog.story_source_kind(key) or "Unmapped" for key in branch})))
             # Branch records stay in storyParts even when only their shared replay owner has results.
             for key in dict.fromkeys((owner, *branch)):
                 if (key not in owners and unique_sections
