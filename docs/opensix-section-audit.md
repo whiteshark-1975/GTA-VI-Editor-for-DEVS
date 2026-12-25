@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Saved messages
+
+In Contacts, open Saved messages. Search for text or choose Editable statuses. Only a unique saved ID with multiple recorded states gets a selector. The reference save has 204 such records out of 1,894. Technical codes are optional. The effect of each status on gameplay needs confirmation. No chat or message is added.
+
 ## Chapter 1 house
 
 Three sibling checkpoints isolate the bedroom colour. The editor replaces that tag alone. Four disposable copies passed export, reparse and byte-exact Undo. Confirm the visible room colour on a Chapter 1 reload. The post-story record does not restore access to the house.

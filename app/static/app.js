@@ -583,6 +583,7 @@ async function readFields(request){
   state.contactTotals = payload.contactTotals || [];
   state.phoneRecords = payload.phoneRecords || {};
   state.phoneSettings = payload.phoneSettings || null;
+  state.messageHistory = payload.messageHistory || null;
   state.dacityCoin = payload.dacityCoin || null;
   state.bankPayees = payload.bankPayees || null;
   state.socialFeed = payload.socialFeed || null;
@@ -3337,7 +3338,7 @@ function renderFields() {
       list.append(section);
       if(query)$("#fieldTotal").textContent=(state.fields.length+totals.length)+" matching records";
     }
-    const phoneMatches=renderPhoneSettings(list,state.phoneSettings,query)+renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneItems(list,state.phoneItems,query)+renderPhoneCases(list,state.phoneCases,query)+renderBankPayees(list,state.bankPayees,query);
+    const phoneMatches=renderPhoneSettings(list,state.phoneSettings,query)+renderMessageHistory(list,state.messageHistory,query)+renderPhoneRecords(list,state.phoneRecords,query)+renderSocialFeed(list,state.socialFeed,query)+renderPhoneItems(list,state.phoneItems,query)+renderPhoneCases(list,state.phoneCases,query)+renderBankPayees(list,state.bankPayees,query);
     if(state.fields.length)renderContacts(list,state.fields);
     else if(!totals.length&&!phoneMatches){
       const reset=document.createElement("button");
@@ -4814,6 +4815,66 @@ function renderPhoneSettings(list,data,query=""){
     refresh();
   }
   return data.owners.length;
+}
+
+function renderMessageHistory(list,data,query=""){
+  if(!data)return 0;
+  const globalRows=data.rows.filter(row=>!query||"message history saved text status".includes(query)||row.label.toLowerCase().includes(query));
+  if(query&&!globalRows.length)return 0;
+  const add=(parent,tag,text="",cls="")=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;};
+  const panel=add(list,"details","","phone-panel message-history");
+  add(panel,"summary",`Saved messages · ${data.rows.length} records · ${data.rows.filter(row=>row.control).length} editable`);
+  if(data.problem){add(panel,"p",data.problem,"muted");return 0;}
+  panel.open=!!query||globalRows.some(row=>row.control&&(state.pending.has(pendingKey(row.control))||state.reviewTarget?.path===row.control.path));
+  add(panel,"p","Choose a previously observed status for a unique message record. Status effects in game are unconfirmed. Existing texts and chat threads stay intact.","muted");
+  const tools=add(panel,"div","","listing-tools");
+  const search=add(tools,"input");search.type="search";search.placeholder="Search message text";search.setAttribute("aria-label","Search saved messages");
+  const filter=add(tools,"select");filter.setAttribute("aria-label","Message status filter");
+  filter.append(new Option("All records","all"),new Option("Editable statuses","editable"));
+  const advanced=add(tools,"label","","listing-opt");const codes=add(advanced,"input");codes.type="checkbox";codes.setAttribute("aria-label","Show technical message codes");advanced.append(" Technical codes");
+  const pager=add(panel,"div","","listing-tools"),previous=add(pager,"button","Previous","secondary"),next=add(pager,"button","Next","secondary");
+  previous.type=next.type="button";const status=add(pager,"span","","muted");status.setAttribute("aria-live","polite");
+  const table=add(add(panel,"div","","phone-table-wrap"),"table","","phone-table");
+  const head=add(add(table,"thead"),"tr");
+  for(const [name,width] of [["Saved message","60%"],["Saved status","17%"],["New status","23%"]]){
+    const th=add(head,"th",name);th.scope="col";th.style.width=width;
+  }
+  const body=add(table,"tbody");let offset=0;const limit=10;
+  const reviewIndex=globalRows.findIndex(r=>r.control?.path===state.reviewTarget?.path);
+  if(state.reviewTarget&&reviewIndex>=0)offset=Math.floor(reviewIndex/limit)*limit;
+  function draw(){
+    if(!panel.open)return;
+    const term=search.value.trim().toLowerCase();
+    const rows=globalRows.filter(row=>(filter.value==="all"||row.control)&&(!term||row.label.toLowerCase().includes(term)||(codes.checked&&row.id.includes(term))));
+    offset=Math.min(offset,Math.max(0,Math.floor((rows.length-1)/limit)*limit));
+    body.replaceChildren();
+    for(const row of rows.slice(offset,offset+limit)){
+      const tr=add(body,"tr"),label=add(tr,"th",row.label);label.scope="row";
+      if(codes.checked)add(label,"small","0x"+row.id,"muted");
+      add(tr,"td",row.state+(codes.checked?" · 0x"+row.value.toString(16):""));
+      const cell=add(tr,"td");
+      if(!row.control){add(cell,"span","No alternative","muted");continue;}
+      const item=row.control,select=add(cell,"select");
+      select.setAttribute("aria-label","Message status · "+row.label);
+      for(const [key,name] of Object.entries(item.options))select.append(new Option(name+(codes.checked?" · 0x"+Number(key).toString(16):""),key));
+      const key=pendingKey(item);
+      select.value=String(state.pending.get(key)?.value??item.value);
+      select.onchange=()=>{
+        const value=Number(select.value);
+        if(value===item.value)state.pending.delete(key);
+        else state.pending.set(key,{item,value,expected:item.expected,origin:{area:"contacts"}});
+        refreshApplyButton();
+      };
+    }
+    previous.disabled=offset===0;next.disabled=offset+limit>=rows.length;
+    status.textContent=rows.length?`${offset+1}–${Math.min(offset+limit,rows.length)} of ${rows.length}`:"No matching messages";
+  }
+  search.oninput=filter.onchange=codes.onchange=()=>{offset=0;draw();};
+  previous.onclick=()=>{offset=Math.max(0,offset-limit);draw();};
+  next.onclick=()=>{offset+=limit;draw();};
+  panel.addEventListener("toggle",draw);
+  if(panel.open)draw();
+  return globalRows.length;
 }
 
 function renderPhoneRecords(list, data, query=""){
@@ -12571,6 +12632,7 @@ function pendingDetails(c) {
   if(item.optionalPocket)return {title:item.recordName,change:item.value+" → "+value+(item.value==="0"?" · Add pocket entry":"")};
   if(item.mode==="dacity_coin")return {title:"DacityCoin · Shared inventory",change:item.value+" → "+value+" coins"+(item.value==="0"?" · Add shared entry":"")};
   if(item.mode==="phone_settings")return {title:item.recordName,change:item.options?(item.options[String(item.value)]+" → "+item.options[String(value)]):item.setting==="apps"?"Observed app bits · "+item.value+" → "+value:String(item.value)+" → "+String(value)};
+  if(item.mode==="message_history")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]};
   if(item.mode==="house_paint")return {title:"Bedroom paint",change:state.housePaint.paints[item.value]+" → "+state.housePaint.paints[value]};
   if(item.mode==="story_unlock")return {title:item.recordName+" · Story unlock",change:String(item.value)+" → "+String(value)};
   if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
@@ -13054,7 +13116,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const accountEdits=pending.some(c=>c.item.accountKind || c.item.walletCounter || c.item.mode==="dacity_coin");
     const hairEdits=changes.some(c=>c.mode==="story_hair");
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
-    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="story_unlock"||c.mode==="house_paint"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
+    const gateEdits=changes.some(c=>c.mode==="help_gate"||c.mode==="phone_settings"||c.mode==="message_history"||c.mode==="story_unlock"||c.mode==="house_paint"||c.mode==="key_cloner_access"||c.mode==="equipment_tool_access"||c.mode==="race_access"||c.mode==="optional_cheat"||c.mode==="treasure_unlock"||c.mode==="bank_payment_flag"||c.mode==="top_fun_numbered"||c.mode==="stunt_livery");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
     const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");

@@ -78,6 +78,7 @@ import weaponunlocks  # noqa: E402
 import category_views  # noqa: E402
 import phone_records  # noqa: E402
 import phone_settings  # noqa: E402
+import message_history  # noqa: E402
 import social_feed  # noqa: E402
 import weapon_coupons  # noqa: E402
 import phone_cases  # noqa: E402
@@ -2215,6 +2216,7 @@ class SaveEditor:
             **({"contactTotals": category_views.contact_totals(self),
                 "phoneRecords": phone_records.snapshot(self.working_path.read_bytes()),
                 "phoneSettings":phone_settings.snapshot(self._save),
+                "messageHistory":message_history.snapshot(self._save),
                 "socialFeed": social_feed.snapshot(self._save),
                 "phoneCases": phone_cases.snapshot(self._save),"phoneItems":phone_items.snapshot(self._save),"bankPayees":bank_payees.snapshot(self._save)} if domain == "contacts" and not raw else {}),
             **({"additionalStats": additional_stats.rows(self._save, domain, subnav)} if not raw else {}),

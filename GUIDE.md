@@ -416,6 +416,8 @@ Choose a venue and route. Check attempts, best time and result. Beating par incl
 
 ## Contacts
 
+In Contacts, open Saved messages. Search for text or choose Editable statuses. Only a unique saved ID with multiple recorded states gets a selector. The reference save has 204 such records out of 1,894. Technical codes are optional. The effect of each status on gameplay needs confirmation. No chat or message is added.
+
 Open phone settings to choose a recent chat for Jason or Lucia. The list includes conversations found on that save and previously observed for that character. Switching the pointer leaves message history alone. Preview how many flags a layout will turn on or off before using it.
 
 Restore missing phone items for the chosen character. Lucia’s home background can be absent early in the story. Restoring a ringtone or background does not select it or change the SIM.

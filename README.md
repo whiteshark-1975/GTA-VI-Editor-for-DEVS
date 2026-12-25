@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Search saved messages and change individual status values observed for that exact message.
+
 Set the most recent chat for each character and preview a saved app layout before changing any flags.
 
 Filter garage listings to budget for unowned properties at base prices or compare the conditional bank discount.
