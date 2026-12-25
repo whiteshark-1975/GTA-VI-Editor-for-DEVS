@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Add towers or missing intel on an eligible active bank board. Story Recap explains when an edit is unavailable. Eligible edits tested locally on a simulated board.
+
 - Leave one hidden region for a final trip, or mark filtered regions visited without revealing more of the map.
 - Restore individual Revert for standalone robbery-location visit edits and distinguish out-of-range counts from invalid input.
 

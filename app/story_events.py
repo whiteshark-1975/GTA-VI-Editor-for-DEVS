@@ -2,6 +2,7 @@
 
 import featurelib as fl
 import heistprep
+import heist_fields
 import last_mission
 import socialposts as social
 import storyfixes as fixes
@@ -20,6 +21,8 @@ SECTIONS = {
     "raulCall": (fixes.SEC,),
 }
 ERRORS = last_mission.READ_ERRORS
+BOARD_LABELS={"6fcbf3cf":"Recruited bodybuilders", "fea3d954":"Bags delivered", "38892a36":"TSA hacked",
+              "f452267f":"Lockbox data"}
 
 
 def _read(reader, *args):
@@ -64,13 +67,13 @@ def evidence(save):
     if report and not report.get("problem"):
         for board in report["heists"]:
             entry = dict(name=board["name"], state=board["state"], finale=board["finaleReady"],
-                         steps=[dict(number=s["n"], required=s["required"], recorded=s["done"])
+                         steps=[dict(number=s["n"], required=s["required"], recorded=s["done"],label=BOARD_LABELS.get(s.get("unlock")))
                                 for s in board["steps"] if s["key"] != "towers"])
             if board["key"] == "bank":
                 entry.update(towers=report["towers"]["count"], total=report["towers"]["of"],
-                             intel=report["intel"]["have"])
+                             intel=report["intel"]["have"],preparation=heist_fields.controls(save,report))
             boards.append(entry)
-    return dict(boards=boards, chapter=tags[0] if tags else None, completed=tags[1] if tags else None,
+    return dict(boards=boards, heistProblem=not bool(boards), chapter=tags[0] if tags else None, completed=tags[1] if tags else None,
                 storyCount=len({owner for owner, kind in records if kind in (1, 3)}) if records is not None else None,
                 storyTypes=[len({owner for owner, kind in records if kind == code}) for code in (1, 3)] if records is not None else None,
                 active=len(flow[2]) if flow else None, finished=len(flow[3]) if flow else None,

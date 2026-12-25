@@ -1,5 +1,15 @@
 # Story, missions and heists
 
+## Bank and airport preparation
+
+The indexed-ids dataset links 18,988 nonzero references across 1,002 PSIN source labels to 3,774 distinct pairs. For these files, check the type 22 table length, 8-byte entries and a 16-byte reference with a field type, 32-bit ID, zero-based index and tag 261. The heist unlock table uses field type 459292749. Read the 64-bit entry at that index. Matching spellings exist for both IDs in 1,347 pairs. Another 88 have only a 32-bit lookup. Preserve the other 2,339 without guessed names.
+
+The ordered unlock blocks in 647569357738eafc.zmt and 44bb20d095a4f029.zmt match all 17 bank and nine airport unlocks in heistprep. Monty’s intel at bank index 48 links fa0ce8b8 to 4110d858d709a89c. The label describes a game observation. It is not a recovered internal name. Three airport tasks have paired names for recruited bodybuilders, bags delivered and TSA hacked.
+
+Check ScriptHeist e9bcf3c7 for one active bank board and an unfinished finale. Hidden Charges must have one or two towers already. Each additional tower requires both the global and bank entry. Insert intel only after The Missing Link d27a069b when the existing board permits it. Leave Company Property, finale, airport, chapter and task records alone. Completion never requires writing every possible unlock.
+
+The early save has neither board active. Company Cars has the bank complete and airport pending. Both are complete on the 999% reference. Use a disposable synthetic board to exercise eligible writes. For in-game verification save with one tower after Hidden Charges and with missing intel after The Missing Link, then check the planning board and next mission after each isolated change.
+
 ## Encounter cooldowns
 
 Across 14 Chapter 1 checkpoints, an early save, the reference and a modded Chapter 4 checkpoint, 266 encounter families appeared. Of these, 173 have script names whose hashes reproduce the stored family ID. The remaining 93 are unidentified. Human labels are summaries. Use the family, variation, category and original row when addressing an expiry. Cooldown groups and engagement counters are independent.

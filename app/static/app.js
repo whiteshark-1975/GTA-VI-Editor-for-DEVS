@@ -5851,6 +5851,8 @@ function renderStoryEvidence(parent){
   };
   const panel=add(parent,"details","","story-evidence");
   add(panel,"summary","Story state & events");
+  const activePrep=data.boards?.some(b=>Object.values(b.preparation||{}).some(r=>r.control));
+  if(activePrep)panel.open=true;
   const metrics=add(panel,"dl","","story-evidence-metrics");
   for(const [label,value] of [
     ["Saved chapter tag",data.chapter],["Highest chapter completion tag",data.completed===0?"None recorded":data.completed],
@@ -5865,6 +5867,7 @@ function renderStoryEvidence(parent){
   add(panel,"p","Flow commands can include timers and conditions. These counts do not identify the next playable mission.","muted");
   if(data.boards?.length){
     const heists=add(panel,"details","","heist-progress");
+    if(activePrep)heists.open=true;
     add(heists,"summary","Heist preparation · "+data.boards.filter(b=>b.state==="done").length+" of "+data.boards.length+" completed");
     const grid=add(heists,"div","","heist-boards");
     const stages={not_started:"Not started",started:"Started",active:"Active",done:"Completed"};
@@ -5880,13 +5883,30 @@ function renderStoryEvidence(parent){
       };
       const saved=value=>value?"Recorded":"Not recorded";
       for(const step of board.steps){
-        item("Prep "+step.number+(step.required?"":" · Optional"),saved(step.recorded));
+        item((step.label||"Prep "+step.number)+(step.required?"":" · Optional"),saved(step.recorded));
         if(step.number===1 && board.towers!=null)item("Hidden Charges · Towers",board.towers+" / "+board.total);
       }
       if(board.intel!=null)item("Monty’s intel",saved(board.intel));
       item("Finale requirements",board.finale?"Met":"Not all recorded");
+      if(board.preparation){
+        const form=add(card,"div","","heist-preparation");
+        add(form,"h4","Active bank preparation");
+        if(Object.values(board.preparation).some(r=>r.control))add(form,"p","Experimental. Tower additions write paired records; intel records the Missing Link outcome. Finale outcomes and timers require in-game verification.","muted");
+        for(const [key,title] of [["towers","Raise recorded towers"],["intel","Record Monty’s intel"]]){
+          const info=board.preparation[key];
+          const line=add(form,"div","","heist-control");
+          if(info.control){
+            const label=add(line,"label",title);const input=inputFor(info.control);
+            input.setAttribute("aria-label",title);label.append(input);
+            bindPendingInput(input,info.control);
+          }else{
+            add(line,"strong",title);add(line,"small",info.reason,"muted");
+          }
+        }
+      }
     }
   }
+  if(data.heistProblem)add(panel,"p","Heist preparation is unavailable because the saved board layout could not be verified.","muted");
   const events=add(panel,"div","","story-event-list");
   const statuses={missed:"Missed",unopened:"Unopened",done:"Completed",open:"Open",not_reached:"Not reached",
     no_sign:"No stalled call detected",stuck:"Stalled call detected",armed:"Call ready",unknown:"Unverified"};
@@ -11441,6 +11461,7 @@ function showTrialMap(cell,input,item,recordName){
 function pendingDetails(c) {
   const {item, value} = c;
   if(c.mapRepair)return {title:item.recordName+" · Map result",change:formattedStat(item.unit,item.mapBest)+" → "+formattedStat(item.unit,value)};
+  if(item.mode==="heist_prep")return {title:item.label,change:item.path.endsWith("/towers")?item.value+" → "+value+" towers · paired records":"Missing → Recorded · Monty’s intel"};
   if(item.mode==="studio"&&item.path==="fog")return {title:"Map discovery",change:item.label};
   if(item.mode==="studio"&&item.path==="card-world-transfer")return {title:item.label,change:c.description};
   if(item.mode==="studio"&&item.path.startsWith("/card-pickup/"))return {title:item.recordName,change:c.description};
@@ -11921,16 +11942,17 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
+    const heistEdits=changes.some(c=>c.mode==="heist_prep");
     const mapEdits=changes.some(c=>c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
     const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
-    if (mapEdits || inventoryEdits || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
+    if (heistEdits || mapEdits || inventoryEdits || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || removals.length || rangeResults || pending.some(c=>c.item.linkedLoot||c.item.bulkWardrobe||c.item.bulkAnimalExamined||c.item.bulkCollection||c.item.activityAuto||c.item.contactBulk) || changes.some(c=>vehicleDiscoveryModes.has(c.mode)||["time_record","animal_discovery","weapon_discovery","base_weapon_grant","race_medal","cheat","challenge","stunt_jump","stunt_challenge"].includes(c.mode) || (c.mode==="studio"&&["clock","magazine_styles"].includes(c.path)) ||
         (c.mode==="studio" && c.path==="preset" && c.value.some(x=>["Race Challenges","Stunt jumps","WAiNK · Curiosities"].includes(x))))) {
       const check=await api("/api/studio/preview",{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
       const summary=[...(check.effects||[]),...inventoryCapacityLines(check.inventoryCapacity)];
       const manualResults=rangeResults || changes.some(c=>c.mode==="race_medal");
-      if((mapEdits || check.inventoryCapacity || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
+      if((heistEdits || mapEdits || check.inventoryCapacity || huntingEdits || robberySumEdits || visitEdits || vestEdits || salonEdits || radioEdits || barberEdits || encounterEdits || tattooEdits || waiverEdits || gateEdits || tutorialEdits || hairEdits || accountEdits || trainingEdits || manualResults) && !preset && !check.rewardOffers?.length){
         if(!/^[a-f0-9]{64}$/.test(check.download?.sha256||""))throw Error((tutorialEdits?"Tutorial":hairEdits?"Appearance":accountEdits?"Wallet":trainingEdits?"Training":"Activity")+" preview incomplete. Nothing applied.");
         payload.previewSha256=check.download.sha256;
       }

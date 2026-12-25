@@ -1051,6 +1051,10 @@ def _batch(editor, body, verify, preview=False):
             record_targets.add(target)
     # Raw fields may omit mode. Reward checks must see the same shape as browser edits.
     changes=[c if "mode" in c else dict(c,mode=None) for c in changes]
+    import heist_fields
+    heist_edits=[c for c in changes if c["mode"]==heist_fields.MODE]
+    if heist_edits and any(c["mode"]!=heist_fields.MODE and str(c.get("section", "")).lower().removeprefix("0x")==heist_fields.SECTION for c in changes):
+        raise EditorError("bad_request","Apply the bank preparation separately from raw heist board changes.")
     gate_targets={(c["section"].lower().removeprefix("0x"),c["path"]) for c in changes if c["mode"]=="help_gate"}
     if any(c["mode"]!="help_gate" and (str(c.get("section","")).lower().removeprefix("0x"),c["path"]) in gate_targets for c in changes):
         raise EditorError("bad_request","Choose one edit for each story-linked Help gate.")
@@ -1298,7 +1302,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1387,6 +1391,7 @@ def _batch(editor, body, verify, preview=False):
         robbery_fields.stage_location_bulk(stage,robbery_bulk,EditorError)
         category_views.stage_story_results(stage,story_bulk,EditorError)
         story_events.stage(stage,original,story_reoffers,EditorError)
+        if heist_edits:effects.extend(heist_fields.apply(stage,original,heist_edits,EditorError))
         if health_rewards:
             original_rewards=health_race_rewards(editor)
             current_rewards=health_race_rewards(stage)
