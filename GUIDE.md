@@ -498,6 +498,8 @@ Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Ve
 
 ## Story recap
 
+Story Recap offers 1,489 world event unlocks observed across 43 snapshots. Filter by type, search and presence. Review the visible page before bulk changes. Entries without verified names use numbered labels. Membership can affect which events appear and does not complete a mission or reset an encounter timer.
+
 Story Recap shows the source type for 113 of 115 grouped completion IDs and 130 of 143 branch members. Combine the record type and result filters. A group can contain several types. Unmapped records remain visible. Editing a result does not replay a mission or restore earlier world conditions.
 
 In Story Recap open Active content flags to review or edit one tag at a time. The 437 named flags come from saved membership and verified name lookups. Of these, 21 also have direct TagId references in the typed game resources. A chapter or safehouse flag alone does not reconstruct the associated missions, move the player or restore dependent records.

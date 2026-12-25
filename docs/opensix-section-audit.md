@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## World event unlocks
+
+Story Recap offers 1,489 world event unlocks observed across 43 snapshots. Filter by type, search and presence. Review the visible page before bulk changes. Entries without verified names use numbered labels. Membership can affect which events appear and does not complete a mission or reset an encounter timer.
+
 ## Race and range results
 
 Racing identifies 39 course qualifiers and separates three Gellhorn result pools. Two pool entries lack a verified Stats course. Shooting ranges compare all 42 tiers with their own saved milestones. Match adds missing milestones up to the saved medal for an existing, verified pool. Apply a changed medal first. Existing results, scores, attempts and unrelated courses are preserved. No new pool is created.

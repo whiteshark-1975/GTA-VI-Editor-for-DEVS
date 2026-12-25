@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Search and edit 1,489 observed world event unlocks individually or by visible page.
+
 Name race results and compare every shooting range tier with its saved milestones. Add missing milestones to match the saved medal.
 
 Filter Story Recap by source type, including story missions, flow tasks and contact missions. Compare source types alongside saved branch records.

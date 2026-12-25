@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Search and edit 1,489 observed world event unlocks individually or by visible page.
+
 - Range milestones keep prior DNF and failed attempts separate, even on a gold result.
 
 - Name race results and compare every shooting range tier with its saved milestones. Add missing milestones to match the saved medal.
