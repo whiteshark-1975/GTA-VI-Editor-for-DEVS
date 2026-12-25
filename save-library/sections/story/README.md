@@ -1,5 +1,11 @@
 # Story, missions and heists
 
+## Persistent character death records
+
+The PersChars section (56e4cf96) holds DeathInfos (24447d1b). All 18 distinct observed character IDs match named definitions among 3,689 persistent characters. The 43-snapshot review found 194 entries, including repeated checkpoints. The observed entry has d8469403 wrapping the character ID in $data and 1f9173b0 set to true. Remove the entry to clear recorded membership. A false row was never observed.
+
+ReviveInfos (11aa129d) was empty throughout. Preserve it together with decals, mission flags, rewards and schedules. Changing a death entry has no proven effect on an active mission, a character's availability or subsequent story logic.
+
 ## Distinguish character schedules and house repairs
 
 Across 43 snapshots, each repair marker agreed with its paired flow tag and interaction record. The punching bag has a distinct triplet (af1d92ea, e0cd1902, 5d7be327). It appears in 25 files. Nine of the 34 files marked house complete lack it. Avoid adding the bag from house completion alone.

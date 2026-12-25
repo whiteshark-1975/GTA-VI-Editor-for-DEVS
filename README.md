@@ -2,6 +2,8 @@
 
 ## New editing options
 
+Review and edit 18 named character death records individually or by filtered group.
+
 Compare four handling parameters before choosing a vehicle and identify two additional Comet S2 race builds.
 
 Choose Jason or Lucia’s body shape per saved look and adjust seven additional categories on matching Lucia looks.

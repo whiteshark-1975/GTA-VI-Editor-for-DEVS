@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Persistent character death records
+
+Story Recap shows the 18 people identified in persistent death records. Search or filter, mark or clear matching records, then use Apply changes. The early test save had none and the 999% reference had 17. These records are independent of mission flags. Clearing an entry has no verified effect on character revival or quest availability.
+
 ## Garage handling comparison
 
 Garage model comparison adds handling values for 281 of the 285 performance entries. Sort to compare stock parameters. Zero is recorded, a dash means no value was established. These are source parameters, not measurements of installed modifications. Two Comet S2 builds can be identified from their saved preset. Their full replacement recipes remain unverified.

@@ -90,6 +90,7 @@ import reward_documents  # noqa: E402
 import mission_loadouts  # noqa: E402
 import help_gates  # noqa: E402
 import story_unlocks  # noqa: E402
+import persistent_character_deaths
 import house_paint  # noqa: E402
 import character_schedules  # noqa: E402
 import range_waivers  # noqa: E402
@@ -2213,6 +2214,7 @@ class SaveEditor:
             **({"missionTotals": mission_totals.rows(self), "lastMission": last_mission.control(self._save),
                 "storyEvidence": story_events.evidence(self._save),"helpGates":help_gates.snapshot(self._save),
                 "storyUnlocks":story_unlocks.snapshot(self._save),
+                "characterDeaths":persistent_character_deaths.snapshot(self._save),
                 "housePaint":house_paint.snapshot(self._save),
                 "characterSchedules":character_schedules.snapshot(self._save),
                 "encounterCooldowns":encounter_fields.snapshot(self._save)}

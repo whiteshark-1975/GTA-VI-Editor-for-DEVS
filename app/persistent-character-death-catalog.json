@@ -1,0 +1,146 @@
+{
+  "0c5b75fb": {
+    "name": "Nate",
+    "internal": "nate",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "00000000",
+    "scheduleSetId": "24095ad6"
+  },
+  "24fb352a": {
+    "name": "Raina",
+    "internal": "raina",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "012bf6dc",
+    "scheduleSetId": "00000000"
+  },
+  "2b393413": {
+    "name": "Linda",
+    "internal": "linda",
+    "observedFiles": 11,
+    "current999": true,
+    "scheduleId": "00000000",
+    "scheduleSetId": "cbe426eb"
+  },
+  "2cb23b15": {
+    "name": "Danny",
+    "internal": "danny",
+    "observedFiles": 11,
+    "current999": true,
+    "scheduleId": "fe1cf8ca",
+    "scheduleSetId": "00000000"
+  },
+  "3a5a51d5": {
+    "name": "Francisco",
+    "internal": "francisco_delgado",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "452b7c33",
+    "scheduleSetId": "00000000"
+  },
+  "48af935a": {
+    "name": "Vinny",
+    "internal": "vinny",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "22e152cf",
+    "scheduleSetId": "00000000"
+  },
+  "715d2c95": {
+    "name": "Donnie",
+    "internal": "donnie",
+    "observedFiles": 27,
+    "current999": true,
+    "scheduleId": "a5a452fa",
+    "scheduleSetId": "00000000"
+  },
+  "8576521b": {
+    "name": "Raul",
+    "internal": "raul",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "44f52e2e",
+    "scheduleSetId": "00000000"
+  },
+  "873c07c8": {
+    "name": "Kordell",
+    "internal": "kordell_grant",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "00000000",
+    "scheduleSetId": "a0742387"
+  },
+  "89f3b0f2": {
+    "name": "Chester",
+    "internal": "chester",
+    "observedFiles": 11,
+    "current999": true,
+    "scheduleId": "00000000",
+    "scheduleSetId": "944d6b33"
+  },
+  "95fb24e0": {
+    "name": "Liz",
+    "internal": "liz",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "22e152cf",
+    "scheduleSetId": "00000000"
+  },
+  "9f7837e4": {
+    "name": "Bush",
+    "internal": "bush",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "22e152cf",
+    "scheduleSetId": "00000000"
+  },
+  "bf1039af": {
+    "name": "Shanese",
+    "internal": "shanese",
+    "observedFiles": 11,
+    "current999": true,
+    "scheduleId": "00000000",
+    "scheduleSetId": "907bf000"
+  },
+  "cf27ffc6": {
+    "name": "Gustavo",
+    "internal": "gustavo_herrera",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "22e152cf",
+    "scheduleSetId": "00000000"
+  },
+  "d3d89735": {
+    "name": "Nicole",
+    "internal": "nicole",
+    "observedFiles": 11,
+    "current999": true,
+    "scheduleId": "53dbb7f9",
+    "scheduleSetId": "00000000"
+  },
+  "db158746": {
+    "name": "Karim",
+    "internal": "karim",
+    "observedFiles": 10,
+    "current999": true,
+    "scheduleId": "57e0050c",
+    "scheduleSetId": "00000000"
+  },
+  "e71c90bb": {
+    "name": "Vicki",
+    "internal": "vicki",
+    "observedFiles": 11,
+    "current999": true,
+    "scheduleId": "00000000",
+    "scheduleSetId": "13141cb4"
+  },
+  "fe9b1ce8": {
+    "name": "Felipe",
+    "internal": "felipe",
+    "observedFiles": 1,
+    "current999": false,
+    "scheduleId": "a82209df",
+    "scheduleSetId": "00000000"
+  }
+}

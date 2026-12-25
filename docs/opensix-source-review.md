@@ -1,5 +1,9 @@
 # OpenSix source review · 25 December 2026
 
+## Persistent character death records
+
+Story Recap shows the 18 people identified in persistent death records. Search or filter, mark or clear matching records, then use Apply changes. The early test save had none and the 999% reference had 17. These records are independent of mission flags. Clearing an entry has no verified effect on character revival or quest availability.
+
 ## Vehicle model sets and handling
 
 The four PSIN families contain 3,505 sets with 7,039 vehicle rows. Of 816 single-model preset links, 198 confirm earlier standout identities and 618 establish other relationships. Another 25 recipe IDs identify a single model. Across 43 snapshots, 70 saved rows match. Two distinct Comet S2 race builds appear in the donor saves.
