@@ -7396,7 +7396,7 @@ function gunSetup(row,caption,record,width,index){
       const recipeRefresh=[],recipeAnchor=owner.querySelector(".gun-kit");
       function recipePanel(recipes,title,choiceLabel,isShop){
         if(!recipes?.length)return;
-        const box=add(owner,"details","gun-kit "+(isShop?"gun-shop-builds":"gun-reward-fits"));
+        const box=add(owner,"details","gun-kit "+(isShop?"gun-shop-builds":title==="Standard components"?"gun-stock-fits":"gun-reward-fits"));
         if(recipeAnchor)owner.insertBefore(box,recipeAnchor);
         add(box,"summary","",title+" · "+recipes.length);
         jump(title,box);
@@ -7452,6 +7452,7 @@ function gunSetup(row,caption,record,width,index){
         };
         choice.onchange=draw;owner.addEventListener("change",draw);recipeRefresh.push(draw);draw();
       }
+      recipePanel(setup.stockFits,"Standard components","Standard components",false);
       recipePanel(setup.rewardFits,"Reward configurations","Reward configuration",false);
       recipePanel(setup.shopBuilds,"Shop builds","Shop build",true);
       refreshRewardFits=()=>recipeRefresh.forEach(draw=>draw());

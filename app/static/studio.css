@@ -3104,8 +3104,8 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .offer-count{margin-left:8px}
 .reward-fit-parts{display:grid;gap:6px;margin:10px 0}
 .reward-fit-line{display:grid;grid-template-columns:1fr;gap:3px;padding:6px 0;border-bottom:1px solid var(--border,#344456)}
-.gun-reward-fits>select{width:100%;margin:6px 0}
-.gun-owner .gun-reward-fits>select{width:100%;max-width:100%;min-width:0}
+.gun-stock-fits>select,.gun-reward-fits>select{width:100%;margin:6px 0}
+.gun-owner .gun-stock-fits>select,.gun-owner .gun-reward-fits>select{width:100%;max-width:100%;min-width:0}
 .reward-fit-line{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:6px;padding:5px 0}
 @media(max-width:550px){.reward-fit-line{grid-template-columns:1fr}}
 .gun-owner .gun-shop-builds>select{width:100%;max-width:100%;min-width:0;margin:6px 0}

@@ -17,13 +17,13 @@ def catalogue():
     return [dict(row,label=name) for name,row in zip(NAMES,rows,strict=True)]
 
 
-def recipes(gun,card,permitted,display_name,verified_slot,shop_build=False):
+def recipes(gun,card,permitted,display_name,verified_slot,shop_build=False,stock=False):
     if gun.std is None:return []
     weapon,kit=map(fl.hexid,(gun.w,gun.std['item']))
     actual=gun.kids(gun.std['guid']);base=next(k for k in card['kits'] if k['standard']);result=[]
-    if shop_build:
+    if shop_build or stock:
         import gun_shop_builds
-        source=gun_shop_builds.labelled(display_name)
+        source=gun_shop_builds.stock_catalogue() if stock else gun_shop_builds.labelled(display_name)
     else:source=catalogue()
     for recipe in source:
         if (recipe['weapon'],recipe['kit'])!=(weapon,kit):continue
@@ -34,7 +34,7 @@ def recipes(gun,card,permitted,display_name,verified_slot,shop_build=False):
             for field in base['parts']:
                 if not field.get('recipe'):continue
                 zone=field['path'].rsplit('/',1)[1];slots=k17_appearance.zone_slots(zone)
-                if any(p['slot'] in slots and p['slot'] not in desired for p in actual):continue
+                if zone.endswith('wrap') and any(p['slot'] in slots and p['slot'] not in desired for p in actual):continue
                 wanted={(s,i) for s,i in desired.items() if s in slots}
                 if not wanted:continue
                 for option in field['options']:
@@ -49,10 +49,15 @@ def recipes(gun,card,permitted,display_name,verified_slot,shop_build=False):
             fitted=[p for p in parts if gun.st.eq.get(p['guid']) is True]
             field=next((p for p in base['parts'] if p.get('slotKey')==slot),None)
             offer=next((p for p in card['shop'] if p['slotKey']==slot and p['path'].rsplit('/',1)[1]==target),None)
-            name=display_name(int(target,16)) or ('Saved reward decoration' if not shop_build and slot=='39a25e94' else 'Unnamed catalogue part' if shop_build else 'Unnamed reward part')
+            name=display_name(int(target,16)) or recipe.get('partLabels',{}).get(slot) or ('Saved reward decoration' if not shop_build and slot=='39a25e94' else 'Unnamed standard component' if stock else 'Unnamed catalogue part' if shop_build else 'Unnamed reward part')
             label=verified_slot(int(slot,16)) or (field or {}).get('label','Part')
             row=dict(slot=slot,label=label,name=name,desired=target,state='Unmatched',reason='No verified fitting for this copy and slot.')
-            if len(fitted)==1 and fl.hexid(fitted[0]['item'])==target and all(type(gun.st.eq.get(p['guid'])) is bool for p in parts):
+            # A matching single finish is still incomplete if another tint is fitted.
+            scope=set(recipe.get('partScopes',{}).get(slot,[]))
+            stray_tint=any(fl.hexid(p['slot']) in scope and fl.hexid(p['slot']) not in recipe['parts']
+                           and gun.st.eq.get(p['guid']) is True for p in actual)
+            if (not stray_tint and len(fitted)==1 and fl.hexid(fitted[0]['item'])==target
+                    and all(type(gun.st.eq.get(p['guid'])) is bool for p in parts)):
                 row.update(state='Matched',reason='Already fitted')
                 if slot in appearance:
                     finish,option,_=appearance[slot]

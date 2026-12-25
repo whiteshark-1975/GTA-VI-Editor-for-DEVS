@@ -53,6 +53,28 @@ for weapon,kit,material,name,pairs,count,engine_match in OBSERVED_FINISHES:
         raise ValueError("Unexpected appearance slot")
     ZONES[channel][1]["-".join(f"{i:08x}" for _,i in pairs)]=(name,pairs)
 
+# Exact shop templates supplement observed material combinations. A coating
+# with no tint is represented atomically by its one finish row.
+from gun_shop_builds import material_recipes, material_label
+SHOP_FINISHES=set()
+for weapon,kit,material,pairs,group in material_recipes():
+    slots={fl.h('slotid_weapondeco_material_'+material+'_'+kind) for kind in ('finish','tint')}
+    channels=CHANNELS.setdefault((weapon,kit),[])
+    channel=next((z for z in channels if SLOTS[z]==slots),None)
+    if channel is None:
+        channel=f"{weapon:08x}-{kit:08x}-{material}"
+        channels.append(channel)
+        SLOTS[channel]=slots
+        ZONES[channel]=(LABELS[material],{})
+    choices=ZONES[channel][1]
+    if any(set(known)==set(pairs) for _,known in choices.values()):
+        continue
+    label=' · '.join(material_label(group[kind]) for kind in ('finish','tint') if kind in group)
+    key='-'.join(f'{item:08x}' for _,item in pairs)
+    choices[key]=(label,pairs)
+    SHOP_FINISHES.add((weapon,kit,material,pairs))
+
+
 # Existing rows only. The save must contain the pattern and topcoat on this
 # exact standard kit. These are experimental fits, never new inventory grants.
 OWNED_ONLY={

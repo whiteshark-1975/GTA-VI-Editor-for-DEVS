@@ -390,6 +390,7 @@ def catalog(data,entries=None,*,compare_slots=None,appearance=None):
                                              parts=sorted(parts,key=part_order)))
                 card["rewardFits"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot)
                 card["shopBuilds"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot,shop_build=True)
+                card["stockFits"]=gun_reward_fits.recipes(gun,card,can_decorate,display_name,verified_slot,stock=True)
     return cards,targets
 
 

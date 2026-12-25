@@ -1,12 +1,20 @@
 # Weapons, variants and ammo
 
+## Standard component sets
+
+The populated slot defaults in the item template table give two independent paths to a standard component. One starts with the weapon and follows its child kit. The other starts at the kit itself. For 46 weapons, both lists and the engine agree on all 356 slot and item pairs. Use this exact intersection to offer standard fittings on a selected copy. Preserve optional parts outside these slots and the active variant. A custom build can legitimately differ from its defaults.
+
+Of the remaining eight kits with default parts, two belong to the flashlight and fishing rod. The Morgan has a direct kit template only. Both hunter sniper versions differ between paths. The advanced version even has two different bolt choices. The military burst pistol, advanced marksman rifle and heavy GPMG differ from the engine list. Keep the existing manual choices for those guns. For each disagreement, capture a first purchase before fitting anything and compare its standard children with both template paths.
+
+Shop materials must use the exact weapon, kit and material slots. A paired tint and finish form one operation. The six common colour bundles contain 75 decoration entries without weapon-specific slot assignments. A colour name alone cannot establish compatibility across guns. Compare a purchase of the same colourway on two standard kits to check material coverage before offering an entire colourway.
+
 ## Gun shop builds
 
 Match the shop item to its /77378909 template, then follow the weapon, standard kit and part slots in that order. All 62 shop builds have different slot and item combinations across 41 standard kits. Each part has quantity one and is marked equipped in the template. The 573 modifications and 452 decoration entries use unique slots within each build. The editor adds 34 part choices beyond the existing observations and two earlier award suppressors. Each addition requires the engine to confirm the same gun and slot.
 
 Preview one weapon copy at a time. A finish can affect several materials. Only use a whole finish operation when its pairs agree with the requested slots and it preserves other saved parts. Unsupported parts remain in the preview. Owning a gun with an active variant does not prove that the standard copy can accept every part.
 
-On the reference save, 24 builds already matched at least one copy. One additional build could be matched completely by changing a copy. The other 37 were partial. A separate count found 55 builds with edits on at least one copy, including copies of builds already matched elsewhere. All 55 passed isolated preview, export, reparse and Undo. The early save offered four build previews across two weapons. For an unmatched finish, save before and after buying that finish on the same standard kit and compare the affected slots.
+On the reference save, 24 builds already matched at least one copy. With exact material pairs, 11 more builds can be matched completely, up from one. The remaining 27 have at least one unmatched slot. Across the saved copies, unsupported part comparisons fell from 901 to 642. A separate count found 55 builds with edits on at least one copy, including copies of builds already matched elsewhere. All 55 passed isolated preview, export, reparse and Undo. The early save offered four build previews across two weapons. For an unmatched finish, save before and after buying that finish on the same standard kit and compare the affected slots.
 
 ## Fitted reward configurations
 
