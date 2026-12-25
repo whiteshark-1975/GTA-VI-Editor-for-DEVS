@@ -102,6 +102,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+Garage model comparison adds handling values for 281 of the 285 performance entries. Sort to compare stock parameters. Zero is recorded, a dash means no value was established. These are source parameters, not measurements of installed modifications. Two Comet S2 builds can be identified from their saved preset. Their full replacement recipes remain unverified.
+
 In Garage → Vinyls & paint, look for a brand or styling reference on a supported installed part. A reference describes a decal rule and can depend on other parts. Use the existing matching slot to choose an alternative. Changing one part does not apply the whole style or change the paint palette.
 
 In the Garage model selector, compare the current vehicle with a candidate, search or sort by a performance parameter and choose a supported model. The two OpenSix VehiclePerformanceData maps supply 285 records. Their raw parameters have no verified unit conversion. They do not predict custom tuning. Models without a picker entry remain comparison references.

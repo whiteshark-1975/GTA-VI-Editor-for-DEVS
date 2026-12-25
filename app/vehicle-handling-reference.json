@@ -1,0 +1,2286 @@
+{
+  "00abb0c0": {
+    "model": "carbonrs",
+    "mass": 265.0,
+    "brake_force": 1.0499999523162842,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "00e83c17": {
+    "model": "hermes",
+    "mass": 1900.0,
+    "brake_force": 0.3400000035762787,
+    "steering_lock": 0.6399999856948853,
+    "drive_bias_front": 0.0
+  },
+  "015e402d": {
+    "model": "eboost",
+    "mass": 140.0,
+    "brake_force": 0.550000011920929,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "01ae51fc": {
+    "model": "blazer4_mission",
+    "mass": 260.0,
+    "brake_force": 0.39500001072883606,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "0273c534": {
+    "model": "flatdeck",
+    "mass": 400000.0
+  },
+  "02e19879": {
+    "model": "tiptruck",
+    "mass": 5200.0,
+    "brake_force": 0.2800000011920929,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "0443b4f4": {
+    "model": "declasse500",
+    "mass": 1640.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.5400000214576721,
+    "drive_bias_front": 0.0
+  },
+  "045b363c": {
+    "model": "",
+    "mass": 15000.0,
+    "brake_force": 0.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "04ce68ac": {
+    "model": "dominator",
+    "mass": 1580.0,
+    "brake_force": 0.41499999165534973,
+    "steering_lock": 0.7300000190734863,
+    "drive_bias_front": 0.0
+  },
+  "05071b2d": {
+    "model": "duster2",
+    "mass": 2180.0,
+    "brake_force": 0.33000001311302185,
+    "steering_lock": 0.8500000238418579,
+    "drive_bias_front": 0.0
+  },
+  "0535315e": {
+    "model": "Pulsebike",
+    "mass": 300.0,
+    "brake_force": 1.2999999523162842,
+    "steering_lock": 0.5400000214576721,
+    "drive_bias_front": 0.0
+  },
+  "067bc037": {
+    "model": "coquette",
+    "mass": 1500.0,
+    "brake_force": 0.46000000834465027,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "070da056": {
+    "model": "wymankitcar",
+    "mass": 910.0,
+    "brake_force": 0.41999998688697815,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "07f1287f": {
+    "model": "muckspreader",
+    "mass": 3000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "08852855": {
+    "model": "baller2",
+    "mass": 1800.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "08a1e122": {
+    "model": "traileruld1",
+    "mass": 550.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "0a90ed5c": {
+    "model": "phantom3",
+    "mass": 10000.0,
+    "brake_force": 0.23999999463558197,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "0aaa8b43": {
+    "model": "sovereign107",
+    "mass": 380.0,
+    "brake_force": 0.875,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "0b6cd7a4": {
+    "model": "bandito",
+    "mass": 960.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.7950000166893005,
+    "drive_bias_front": 0.0
+  },
+  "0bba2261": {
+    "model": "elegy",
+    "mass": 1430.0,
+    "brake_force": 0.46000000834465027,
+    "steering_lock": 0.7350000143051147,
+    "drive_bias_front": 0.0
+  },
+  "0bee388d": {
+    "model": "digger",
+    "mass": 22500.0,
+    "brake_force": 0.20000000298023224,
+    "steering_lock": 0.44999998807907104,
+    "drive_bias_front": 0.0
+  },
+  "0d4e5f4d": {
+    "model": "cheetah2",
+    "mass": 1630.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.6449999809265137,
+    "drive_bias_front": 0.0
+  },
+  "0d84c659": {
+    "model": "bison3800_mission",
+    "mass": 5600.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "0de67a4d": {
+    "model": "",
+    "mass": 3800.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "1004eda4": {
+    "model": "tulip2",
+    "mass": 1425.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "1044926f": {
+    "model": "tempesta",
+    "mass": 1575.0,
+    "brake_force": 0.5249999761581421,
+    "steering_lock": 0.6775000095367432,
+    "drive_bias_front": 0.0
+  },
+  "11598105": {
+    "model": "trotter",
+    "mass": 6500.0,
+    "brake_force": 0.27000001072883606,
+    "steering_lock": 0.6200000047683716,
+    "drive_bias_front": 0.0
+  },
+  "11cbc051": {
+    "model": "verus",
+    "mass": 365.0,
+    "brake_force": 0.4449999928474426,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "12516aec": {
+    "model": "swamp",
+    "mass": 5000.0,
+    "brake_force": 0.25999999046325684,
+    "steering_lock": 0.5600000023841858,
+    "drive_bias_front": 0.0
+  },
+  "14d69010": {
+    "model": "chino",
+    "mass": 2400.0,
+    "brake_force": 0.33500000834465027,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "1517d4d9": {
+    "model": "polmav",
+    "mass": 2250.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "16186345": {
+    "model": "chavosxs",
+    "mass": 1530.0,
+    "brake_force": 0.4399999976158142,
+    "steering_lock": 0.7149999737739563,
+    "drive_bias_front": 0.0
+  },
+  "1635c007": {
+    "model": "vigero3",
+    "mass": 1790.0,
+    "brake_force": 0.4449999928474426,
+    "steering_lock": 0.7549999952316284,
+    "drive_bias_front": 0.0
+  },
+  "1677cbb9": {
+    "model": "granger3600lx",
+    "mass": 2455.0,
+    "brake_force": 0.4050000011920929,
+    "steering_lock": 0.7149999737739563,
+    "drive_bias_front": 0.0
+  },
+  "16c43d15": {
+    "model": "montagnexl",
+    "mass": 1900.0,
+    "brake_force": 0.38999998569488525,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "17420102": {
+    "model": "cliffhanger",
+    "mass": 350.0,
+    "brake_force": 1.0299999713897705,
+    "steering_lock": 0.8199999928474426,
+    "drive_bias_front": 0.0
+  },
+  "1779bdf3": {
+    "model": "yougaxl",
+    "mass": 2160.0,
+    "brake_force": 0.36500000953674316,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "17b17bf8": {
+    "model": "bison1800",
+    "mass": 2235.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "17df5ec2": {
+    "model": "squalo",
+    "mass": 3350.0
+  },
+  "185e2ff3": {
+    "model": "outlaw",
+    "mass": 780.0,
+    "brake_force": 0.4350000023841858,
+    "steering_lock": 0.800000011920929,
+    "drive_bias_front": 0.0
+  },
+  "194c4397": {
+    "model": "blast",
+    "mass": 760.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6800000071525574,
+    "drive_bias_front": 0.0
+  },
+  "194ee929": {
+    "model": "traincar2",
+    "mass": 50000.0,
+    "brake_force": 0.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "196f9418": {
+    "model": "dominator7",
+    "mass": 1625.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.7599999904632568,
+    "drive_bias_front": 0.0
+  },
+  "1aba13b5": {
+    "model": "cruiser",
+    "mass": 100.0,
+    "brake_force": 0.699999988079071,
+    "steering_lock": 0.8799999952316284,
+    "drive_bias_front": 0.0
+  },
+  "1b8165d3": {
+    "model": "jubilee",
+    "mass": 2660.0,
+    "brake_force": 0.6100000143051147,
+    "steering_lock": 0.6940000057220459,
+    "drive_bias_front": 0.0
+  },
+  "1f3d44b5": {
+    "model": "boattrailer",
+    "mass": 850.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "20898aff": {
+    "model": "crusher",
+    "mass": 85.0,
+    "brake_force": 0.6499999761581421,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "20fe4623": {
+    "model": "pmp700",
+    "mass": 2000.0,
+    "brake_force": 0.41499999165534973,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "2189d250": {
+    "model": "APC",
+    "mass": 17000.0,
+    "brake_force": 0.10999999940395355,
+    "steering_lock": 0.23999999463558197,
+    "drive_bias_front": 0.0
+  },
+  "21eee87d": {
+    "model": "packer",
+    "mass": 9500.0,
+    "brake_force": 0.20999999344348907,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "220b7718": {
+    "model": "pontoon",
+    "mass": 180000.0
+  },
+  "23ca25f2": {
+    "model": "hustler",
+    "mass": 1100.0,
+    "brake_force": 0.2800000011920929,
+    "steering_lock": 0.6349999904632568,
+    "drive_bias_front": 0.0
+  },
+  "255fc509": {
+    "model": "fortune",
+    "mass": 18000.0
+  },
+  "25676eaf": {
+    "model": "fcr",
+    "mass": 230.0,
+    "brake_force": 0.8799999952316284,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "258c9364": {
+    "model": "astron",
+    "mass": 1920.0,
+    "brake_force": 0.46000000834465027,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "26321e67": {
+    "model": "lectro",
+    "mass": 280.0,
+    "brake_force": 1.25,
+    "steering_lock": 0.7599999904632568,
+    "drive_bias_front": 0.0
+  },
+  "270b486f": {
+    "model": "bombora",
+    "mass": 990.0
+  },
+  "28b67aca": {
+    "model": "contender",
+    "mass": 2850.0,
+    "brake_force": 0.42500001192092896,
+    "steering_lock": 0.7149999737739563,
+    "drive_bias_front": 0.0
+  },
+  "28eab80f": {
+    "model": "drafter",
+    "mass": 1800.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "2954a08a": {
+    "model": "iota",
+    "mass": 3450.0,
+    "brake_force": 0.3149999976158142,
+    "steering_lock": 0.6050000190734863,
+    "drive_bias_front": 0.0
+  },
+  "2a083060": {
+    "model": "lasso",
+    "mass": 1530.0,
+    "brake_force": 0.4099999964237213,
+    "steering_lock": 0.6650000214576721,
+    "drive_bias_front": 0.0
+  },
+  "2a54c47d": {
+    "model": "supervolito",
+    "mass": 2000.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "2a72beab": {
+    "model": "trailersmall",
+    "mass": 750.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "2b7f9de3": {
+    "model": "slamvan",
+    "mass": 3030.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "2bd3b846": {
+    "model": "stanier55",
+    "mass": 1530.0,
+    "brake_force": 0.3400000035762787,
+    "steering_lock": 0.6700000166893005,
+    "drive_bias_front": 0.0
+  },
+  "2cc3f420": {
+    "model": "",
+    "mass": 8200.0,
+    "brake_force": 0.23000000417232513,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "2d6d913b": {
+    "model": "alvinov1",
+    "mass": 260.0,
+    "brake_force": 1.0499999523162842,
+    "steering_lock": 0.7749999761581421,
+    "drive_bias_front": 0.0
+  },
+  "2ea68690": {
+    "model": "RHINO",
+    "mass": 53000.0,
+    "brake_force": 0.2199999988079071,
+    "steering_lock": 0.4000000059604645,
+    "drive_bias_front": 0.0
+  },
+  "2ef89e46": {
+    "model": "sanchez",
+    "mass": 210.0,
+    "brake_force": 0.9399999976158142,
+    "steering_lock": 0.8899999856948853,
+    "drive_bias_front": 0.0
+  },
+  "2f03547b": {
+    "model": "buzzard",
+    "mass": 900.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "315268c0": {
+    "model": "",
+    "mass": 525.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "32b91ae8": {
+    "model": "biff",
+    "mass": 5500.0,
+    "brake_force": 0.20000000298023224,
+    "steering_lock": 0.6800000071525574,
+    "drive_bias_front": 0.0
+  },
+  "32e37f93": {
+    "model": "Airgator",
+    "mass": 850.0
+  },
+  "32f45821": {
+    "model": "arcturus",
+    "mass": 1700.0,
+    "brake_force": 0.36500000953674316,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "33f2dea5": {
+    "model": "stanierg2",
+    "mass": 1875.0,
+    "brake_force": 0.39500001072883606,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "34cfa6fa": {
+    "model": "schutzen",
+    "mass": 2250.0,
+    "brake_force": 0.41999998688697815,
+    "steering_lock": 0.6700000166893005,
+    "drive_bias_front": 0.0
+  },
+  "34dd8aa1": {
+    "model": "intruder",
+    "mass": 1885.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.7450000047683716,
+    "drive_bias_front": 0.0
+  },
+  "35ed670b": {
+    "model": "mule",
+    "mass": 5050.0,
+    "brake_force": 0.3199999928474426,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "36848602": {
+    "model": "mesa",
+    "mass": 1680.0,
+    "brake_force": 0.4350000023841858,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "36e13b7a": {
+    "model": "trailerwyman",
+    "mass": 950.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "36f2d2cf": {
+    "model": "buffalo6",
+    "mass": 2000.0,
+    "brake_force": 0.44999998807907104,
+    "steering_lock": 0.7450000047683716,
+    "drive_bias_front": 0.0
+  },
+  "375e35b9": {
+    "model": "furrowTC2350",
+    "mass": 6750.0,
+    "brake_force": 0.20000000298023224,
+    "steering_lock": 0.5649999976158142,
+    "drive_bias_front": 0.0
+  },
+  "3944d5a0": {
+    "model": "furia",
+    "mass": 1465.0,
+    "brake_force": 0.47999998927116394,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "39d6779e": {
+    "model": "duster",
+    "mass": 1250.0,
+    "brake_force": 0.08500000089406967,
+    "steering_lock": 0.8999999761581421,
+    "drive_bias_front": 0.0
+  },
+  "39da2754": {
+    "model": "sultan",
+    "mass": 1360.0,
+    "brake_force": 0.4399999976158142,
+    "steering_lock": 0.7599999904632568,
+    "drive_bias_front": 0.0
+  },
+  "39dd8bb8": {
+    "model": "reclaimer",
+    "mass": 2025.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "3a196cea": {
+    "model": "feroci",
+    "mass": 1680.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.7275000214576721,
+    "drive_bias_front": 0.0
+  },
+  "3a23b2a1": {
+    "model": "sprayer",
+    "mass": 2400.0,
+    "brake_force": 0.15000000596046448,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "3adb9758": {
+    "model": "sugoi",
+    "mass": 1300.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "3c4e2113": {
+    "model": "coquette2",
+    "mass": 1410.0,
+    "brake_force": 0.36500000953674316,
+    "steering_lock": 0.7300000190734863,
+    "drive_bias_front": 0.0
+  },
+  "3c7261b2": {
+    "model": "blade500",
+    "mass": 1990.0
+  },
+  "3c88a599": {
+    "model": "",
+    "mass": 15000.0,
+    "brake_force": 0.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "3cc7f596": {
+    "model": "graintrailer",
+    "mass": 3800.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "3d29cd2b": {
+    "model": "youga2",
+    "mass": 2150.0,
+    "brake_force": 0.3199999928474426,
+    "steering_lock": 0.6480000019073486,
+    "drive_bias_front": 0.0
+  },
+  "3d8bfbdc": {
+    "model": "trailerbox",
+    "mass": 750.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "3d961290": {
+    "model": "dinghy",
+    "mass": 1550.0
+  },
+  "3dee5eda": {
+    "model": "blista2",
+    "mass": 920.0,
+    "brake_force": 0.35499998927116394,
+    "steering_lock": 0.6974999904632568,
+    "drive_bias_front": 0.0
+  },
+  "3e3d1f59": {
+    "model": "thrax",
+    "mass": 1960.0,
+    "brake_force": 0.5600000023841858,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "3e5dc117": {
+    "model": "moocher",
+    "mass": 4535.0,
+    "brake_force": 0.27000001072883606,
+    "steering_lock": 0.6449999809265137,
+    "drive_bias_front": 0.0
+  },
+  "3f119114": {
+    "model": "jet",
+    "mass": 38000.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "3fc5d440": {
+    "model": "bobcatxl",
+    "mass": 1800.0,
+    "brake_force": 0.3449999988079071,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "42bd8f69": {
+    "model": "mobilityscooter_race",
+    "mass": 180.0,
+    "brake_force": 0.20000000298023224,
+    "steering_lock": 0.47999998927116394,
+    "drive_bias_front": 0.0
+  },
+  "4339cd69": {
+    "model": "tribike",
+    "mass": 80.0,
+    "brake_force": 0.800000011920929,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "43779c54": {
+    "model": "bmx",
+    "mass": 90.0,
+    "brake_force": 5.0,
+    "steering_lock": 0.7350000143051147,
+    "drive_bias_front": 0.0
+  },
+  "440851d8": {
+    "model": "comet7",
+    "mass": 1700.0,
+    "brake_force": 0.4699999988079071,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "44546439": {
+    "model": "bfinjection4",
+    "mass": 930.0,
+    "brake_force": 0.4050000011920929,
+    "steering_lock": 0.8149999976158142,
+    "drive_bias_front": 0.0
+  },
+  "44623884": {
+    "model": "caddy",
+    "mass": 400.0,
+    "brake_force": 0.3449999988079071,
+    "steering_lock": 0.6000000238418579,
+    "drive_bias_front": 0.0
+  },
+  "4543b74d": {
+    "model": "rumpo",
+    "mass": 2350.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "457926d1": {
+    "model": "riataclassic",
+    "mass": 1450.0,
+    "brake_force": 0.33000001311302185,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "45990315": {
+    "model": "ridgway",
+    "mass": 14000.0,
+    "brake_force": 0.25,
+    "steering_lock": 0.6000000238418579,
+    "drive_bias_front": 0.0
+  },
+  "45d56ada": {
+    "model": "ambulance",
+    "mass": 3350.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.6349999904632568,
+    "drive_bias_front": 0.0
+  },
+  "462fe277": {
+    "model": "dubsta",
+    "mass": 2600.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "47bbcf2e": {
+    "model": "xls",
+    "mass": 1955.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "4912da6a": {
+    "model": "hemming",
+    "mass": 7000.0
+  },
+  "49863e9c": {
+    "model": "marshall",
+    "mass": 5000.0,
+    "brake_force": 0.3799999952316284,
+    "steering_lock": 0.46000000834465027,
+    "drive_bias_front": 0.0
+  },
+  "4b70d427": {
+    "model": "nightblade2",
+    "mass": 300.0,
+    "brake_force": 0.699999988079071,
+    "steering_lock": 0.7900000214576721,
+    "drive_bias_front": 0.0
+  },
+  "4c3fff49": {
+    "model": "deviant",
+    "mass": 1550.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.7350000143051147,
+    "drive_bias_front": 0.0
+  },
+  "4c80eb0e": {
+    "model": "airbus",
+    "mass": 9200.0,
+    "brake_force": 0.23000000417232513,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "4dc079d7": {
+    "model": "growler",
+    "mass": 1420.0,
+    "brake_force": 0.4099999964237213,
+    "steering_lock": 0.6240000128746033,
+    "drive_bias_front": 0.0
+  },
+  "4e393796": {
+    "model": "montagnepu",
+    "mass": 2205.0,
+    "brake_force": 0.41999998688697815,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "4e4efe36": {
+    "model": "sfb1000",
+    "mass": 260.0,
+    "brake_force": 1.149999976158142,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "4ec25b53": {
+    "model": "lombike",
+    "mass": 100.0,
+    "brake_force": 0.699999988079071,
+    "steering_lock": 0.9200000166893005,
+    "drive_bias_front": 0.0
+  },
+  "4ee74355": {
+    "model": "emerus",
+    "mass": 1374.0,
+    "brake_force": 0.550000011920929,
+    "steering_lock": 0.6650000214576721,
+    "drive_bias_front": 0.0
+  },
+  "50a8bee2": {
+    "model": "bison3800",
+    "mass": 2980.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "50f2d941": {
+    "model": "dibnah",
+    "mass": 43000.0
+  },
+  "5255a737": {
+    "model": "sandkingxt",
+    "mass": 3855.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "52db01e0": {
+    "model": "rancher",
+    "mass": 2015.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.6850000023841858,
+    "drive_bias_front": 0.0
+  },
+  "56cdee7d": {
+    "model": "vstr",
+    "mass": 1880.0,
+    "brake_force": 0.41999998688697815,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "56d42971": {
+    "model": "tulip",
+    "mass": 1700.0,
+    "brake_force": 0.4099999964237213,
+    "steering_lock": 0.7580000162124634,
+    "drive_bias_front": 0.0
+  },
+  "57a536c6": {
+    "model": "lowline",
+    "mass": 1980.0,
+    "brake_force": 0.4099999964237213,
+    "steering_lock": 0.7049999833106995,
+    "drive_bias_front": 0.0
+  },
+  "58e49664": {
+    "model": "Forklift",
+    "mass": 4000.0,
+    "brake_force": 0.30000001192092896,
+    "steering_lock": 0.6100000143051147,
+    "drive_bias_front": 0.0
+  },
+  "59b35f0c": {
+    "model": "transgressor",
+    "mass": 1700.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "59e0fbf3": {
+    "model": "picador",
+    "mass": 1740.0,
+    "brake_force": 0.36500000953674316,
+    "steering_lock": 0.7599999904632568,
+    "drive_bias_front": 0.0
+  },
+  "5a82f9ae": {
+    "model": "hauler",
+    "mass": 10000.0,
+    "brake_force": 0.2199999988079071,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "5a9ec131": {
+    "model": "brigade",
+    "mass": 17000.0,
+    "brake_force": 0.6200000047683716,
+    "steering_lock": 0.6000000238418579,
+    "drive_bias_front": 0.0
+  },
+  "5b653ef6": {
+    "model": "",
+    "mass": 1000.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "5c27aa11": {
+    "model": "trailer",
+    "mass": 7000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "5d0aac8f": {
+    "model": "airtug",
+    "mass": 1900.0,
+    "brake_force": 0.3199999928474426,
+    "steering_lock": 0.800000011920929,
+    "drive_bias_front": 0.0
+  },
+  "5dbbf4ba": {
+    "model": "telehandler",
+    "mass": 12300.0,
+    "brake_force": 0.20000000298023224,
+    "steering_lock": 0.6200000047683716,
+    "drive_bias_front": 0.0
+  },
+  "5e2e6cb6": {
+    "model": "crane",
+    "mass": 70000.0,
+    "brake_force": 0.2199999988079071,
+    "steering_lock": 0.6499999761581421,
+    "drive_bias_front": 0.0
+  },
+  "5f1cde43": {
+    "model": "spritz",
+    "mass": 3450.0,
+    "brake_force": 0.30000001192092896,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "5f677ec0": {
+    "model": "shasa",
+    "mass": 7500.0
+  },
+  "612a0778": {
+    "model": "",
+    "mass": 750.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "615872f5": {
+    "model": "parkland",
+    "mass": 2220.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "6182bf35": {
+    "model": "",
+    "mass": 80000.0,
+    "brake_force": 0.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "62d848c4": {
+    "model": "walton",
+    "mass": 1455.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "63171d46": {
+    "model": "mambagt",
+    "mass": 1050.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "635d0e90": {
+    "model": "DZY80",
+    "mass": 0.30000001192092896,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "65770e12": {
+    "model": "trailerjetfuel",
+    "mass": 1400.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "65bca221": {
+    "model": "firetruk2",
+    "mass": 13000.0,
+    "brake_force": 0.25999999046325684,
+    "steering_lock": 0.6700000166893005,
+    "drive_bias_front": 0.0
+  },
+  "65ec9656": {
+    "model": "seaenchantress",
+    "mass": 8000.0
+  },
+  "6827cf72": {
+    "model": "stockade",
+    "mass": 7100.0,
+    "brake_force": 0.33000001311302185,
+    "steering_lock": 0.6349999904632568,
+    "drive_bias_front": 0.0
+  },
+  "6882fa73": {
+    "model": "enduro",
+    "mass": 210.0,
+    "brake_force": 0.9399999976158142,
+    "steering_lock": 0.8299999833106995,
+    "drive_bias_front": 0.0
+  },
+  "68874308": {
+    "model": "cretacean",
+    "mass": 22000.0
+  },
+  "68a5d1ef": {
+    "model": "cypher",
+    "mass": 1550.0,
+    "brake_force": 0.46000000834465027,
+    "steering_lock": 0.800000011920929,
+    "drive_bias_front": 0.0
+  },
+  "69f61675": {
+    "model": "clarion",
+    "mass": 5300.0
+  },
+  "6abd326b": {
+    "model": "",
+    "mass": 64300.0,
+    "brake_force": 0.07999999821186066,
+    "steering_lock": 0.47999998927116394,
+    "drive_bias_front": 0.0
+  },
+  "6c2bb75f": {
+    "model": "calder",
+    "mass": 40000.0
+  },
+  "6e7590fc": {
+    "model": "reclaimertow",
+    "mass": 2730.0,
+    "brake_force": 0.32499998807907104,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "6e85dd0b": {
+    "model": "",
+    "mass": 800.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "6f946279": {
+    "model": "yosemite",
+    "mass": 2000.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "7074f39d": {
+    "model": "BULLDOZER",
+    "mass": 21425.0,
+    "brake_force": 0.20000000298023224,
+    "steering_lock": 0.4000000059604645,
+    "drive_bias_front": 0.0
+  },
+  "7324e3d9": {
+    "model": "erode",
+    "mass": 125.0,
+    "brake_force": 0.7799999713897705,
+    "steering_lock": 0.7149999737739563,
+    "drive_bias_front": 0.0
+  },
+  "734c5e50": {
+    "model": "gauntlet4",
+    "mass": 1945.0,
+    "brake_force": 0.44999998807907104,
+    "steering_lock": 0.7350000143051147,
+    "drive_bias_front": 0.0
+  },
+  "737daec2": {
+    "model": "willard",
+    "mass": 1700.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6884999871253967,
+    "drive_bias_front": 0.0
+  },
+  "744ca80d": {
+    "model": "taco",
+    "mass": 4500.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.6299999952316284,
+    "drive_bias_front": 0.0
+  },
+  "74b7bc25": {
+    "model": "reclaimerclassiccargo",
+    "mass": 2730.0,
+    "brake_force": 0.32499998807907104,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "77f52591": {
+    "model": "golfcarthotrod",
+    "mass": 400.0,
+    "brake_force": 0.32499998807907104,
+    "steering_lock": 0.6200000047683716,
+    "drive_bias_front": 0.0
+  },
+  "7836ce2f": {
+    "model": "futo",
+    "mass": 1000.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.7300000190734863,
+    "drive_bias_front": 0.0
+  },
+  "78529595": {
+    "model": "vitello",
+    "mass": 1575.0,
+    "brake_force": 0.4950000047683716,
+    "steering_lock": 0.6700000166893005,
+    "drive_bias_front": 0.0
+  },
+  "794cb30c": {
+    "model": "esskey",
+    "mass": 240.0,
+    "brake_force": 0.9900000095367432,
+    "steering_lock": 0.7900000214576721,
+    "drive_bias_front": 0.0
+  },
+  "7a61b330": {
+    "model": "benson",
+    "mass": 6250.0,
+    "brake_force": 0.23000000417232513,
+    "steering_lock": 0.5899999737739563,
+    "drive_bias_front": 0.0
+  },
+  "7b8ab45f": {
+    "model": "carbonizzare",
+    "mass": 1540.0,
+    "brake_force": 0.4749999940395355,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "7c0d5fbd": {
+    "model": "speeder700gt",
+    "mass": 5300.0
+  },
+  "7e84a23f": {
+    "model": "trailerboats5",
+    "mass": 1300.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "7eaac5f4": {
+    "model": "grouse",
+    "mass": 1320.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "809683a6": {
+    "model": "trailerfood",
+    "mass": 1600.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "812a4f6f": {
+    "model": "traileradvert",
+    "mass": 800.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "81634188": {
+    "model": "manana",
+    "mass": 1980.0,
+    "brake_force": 0.3700000047683716,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "817afaad": {
+    "model": "gauntlet5",
+    "mass": 1540.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "81e38f7f": {
+    "model": "Avarus",
+    "mass": 380.0,
+    "brake_force": 0.699999988079071,
+    "steering_lock": 0.625,
+    "drive_bias_front": 0.0
+  },
+  "825a9f4c": {
+    "model": "guardian",
+    "mass": 6800.0,
+    "brake_force": 0.2800000011920929,
+    "steering_lock": 0.6800000071525574,
+    "drive_bias_front": 0.0
+  },
+  "8316534f": {
+    "model": "216cstreamer",
+    "mass": 3400.0,
+    "brake_force": 0.15000000596046448,
+    "steering_lock": 0.5199999809265137,
+    "drive_bias_front": 0.0
+  },
+  "831a21d5": {
+    "model": "phoenix",
+    "mass": 1660.0,
+    "brake_force": 0.375,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "8332a49a": {
+    "model": "lurepredator",
+    "mass": 2900.0
+  },
+  "843b73de": {
+    "model": "tractor2",
+    "mass": 6500.0,
+    "brake_force": 0.18000000715255737,
+    "steering_lock": 0.5600000023841858,
+    "drive_bias_front": 0.0
+  },
+  "84718d34": {
+    "model": "coach",
+    "mass": 16500.0,
+    "brake_force": 0.23000000417232513,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "85e85c24": {
+    "model": "bison3800_tow",
+    "mass": 2980.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "875550ce": {
+    "model": "shuttle",
+    "mass": 2350.0,
+    "brake_force": 0.5600000023841858,
+    "steering_lock": 0.6800000071525574,
+    "drive_bias_front": 0.0
+  },
+  "8777ee43": {
+    "model": "akane",
+    "mass": 1295.0,
+    "brake_force": 0.33000001311302185,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "88093e1b": {
+    "model": "elegywidebody",
+    "mass": 1385.0,
+    "brake_force": 0.5199999809265137,
+    "steering_lock": 0.7300000190734863,
+    "drive_bias_front": 0.0
+  },
+  "88790415": {
+    "model": "",
+    "mass": 1700.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6884999871253967,
+    "drive_bias_front": 0.0
+  },
+  "898eccea": {
+    "model": "boxville",
+    "mass": 3850.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.6299999952316284,
+    "drive_bias_front": 0.0
+  },
+  "8a6354b8": {
+    "model": "meritlx",
+    "mass": 1715.0,
+    "brake_force": 0.39500001072883606,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "8a7c7ac3": {
+    "model": "ragno",
+    "mass": 220.0,
+    "brake_force": 0.6899999976158142,
+    "steering_lock": 0.7749999761581421,
+    "drive_bias_front": 0.0
+  },
+  "8ba251f2": {
+    "model": "quadtrailer",
+    "mass": 850.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "8c0b8052": {
+    "model": "mallard",
+    "mass": 575.0,
+    "brake_force": 0.42500001192092896,
+    "steering_lock": 0.5,
+    "drive_bias_front": 0.0
+  },
+  "8c308d16": {
+    "model": "nepa",
+    "mass": 2700.0
+  },
+  "8cf5cae1": {
+    "model": "windsor2",
+    "mass": 2380.0,
+    "brake_force": 0.49000000953674316,
+    "steering_lock": 0.7049999833106995,
+    "drive_bias_front": 0.0
+  },
+  "8e08ec82": {
+    "model": "wastelander",
+    "mass": 5850.0,
+    "brake_force": 0.33500000834465027,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "8e6971d3": {
+    "model": "jet2",
+    "mass": 28000.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "8ef5e388": {
+    "model": "yosemite1500",
+    "mass": 2050.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "91ca96ee": {
+    "model": "neon",
+    "mass": 2295.0,
+    "brake_force": 0.4449999928474426,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "920016f1": {
+    "model": "volatus",
+    "mass": 4200.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "9260426b": {
+    "model": "enclosedtrailer",
+    "mass": 2000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "928c8bbc": {
+    "model": "skivvy",
+    "mass": 550.0
+  },
+  "9370b19f": {
+    "model": "mb210_delivery",
+    "mass": 10000.0,
+    "brake_force": 0.3199999928474426,
+    "steering_lock": 0.6700000166893005,
+    "drive_bias_front": 0.0
+  },
+  "9628879c": {
+    "model": "granger",
+    "mass": 2345.0,
+    "brake_force": 0.3799999952316284,
+    "steering_lock": 0.7049999833106995,
+    "drive_bias_front": 0.0
+  },
+  "97e55d11": {
+    "model": "mammatus",
+    "mass": 1100.0,
+    "brake_force": 0.2849999964237213,
+    "steering_lock": 0.3499999940395355,
+    "drive_bias_front": 0.0
+  },
+  "98f65a5e": {
+    "model": "coquette4",
+    "mass": 1600.0,
+    "brake_force": 0.5,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "9a0dc77f": {
+    "model": "seacab",
+    "mass": 8000.0
+  },
+  "9a5b1dcc": {
+    "model": "rubble",
+    "mass": 12836.0,
+    "brake_force": 0.30000001192092896,
+    "steering_lock": 0.6779999732971191,
+    "drive_bias_front": 0.0
+  },
+  "9c46d824": {
+    "model": "mb210",
+    "mass": 10000.0,
+    "brake_force": 0.3199999928474426,
+    "steering_lock": 0.6700000166893005,
+    "drive_bias_front": 0.0
+  },
+  "9c669788": {
+    "model": "double",
+    "mass": 280.0,
+    "brake_force": 1.0499999523162842,
+    "steering_lock": 0.7300000190734863,
+    "drive_bias_front": 0.0
+  },
+  "9d0450ca": {
+    "model": "maverick",
+    "mass": 1000.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "9d45fc69": {
+    "model": "montagne_police",
+    "mass": 2100.0,
+    "brake_force": 0.41200000047683716,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "a09e15fd": {
+    "model": "valkyrie",
+    "mass": 3600.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "a42fc3a5": {
+    "model": "vectre",
+    "mass": 1830.0,
+    "brake_force": 0.4399999976158142,
+    "steering_lock": 0.7749999761581421,
+    "drive_bias_front": 0.0
+  },
+  "a4a4e453": {
+    "model": "riata",
+    "mass": 2030.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.7149999737739563,
+    "drive_bias_front": 0.0
+  },
+  "a4d99b7d": {
+    "model": "raiden",
+    "mass": 2100.0,
+    "brake_force": 0.42399999499320984,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "a5325278": {
+    "model": "manchez",
+    "mass": 220.0,
+    "brake_force": 0.9599999785423279,
+    "steering_lock": 0.875,
+    "drive_bias_front": 0.0
+  },
+  "a5be6c3c": {
+    "model": "bison4",
+    "mass": 2400.0,
+    "brake_force": 0.3799999952316284,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "a6a7128a": {
+    "model": "stallion",
+    "mass": 1560.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "a774b5a6": {
+    "model": "schafter3",
+    "mass": 2250.0,
+    "brake_force": 0.4050000011920929,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "a7ede74d": {
+    "model": "stanier",
+    "mass": 1825.0,
+    "brake_force": 0.3799999952316284,
+    "steering_lock": 0.7120000123977661,
+    "drive_bias_front": 0.0
+  },
+  "a85f3a53": {
+    "model": "trailergenerator",
+    "mass": 1250.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "a91f52d1": {
+    "model": "nimbe",
+    "mass": 190.0,
+    "brake_force": 0.6200000047683716,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "a9cd7aa5": {
+    "model": "mobilityscooter",
+    "mass": 180.0,
+    "brake_force": 0.20000000298023224,
+    "steering_lock": 0.5099999904632568,
+    "drive_bias_front": 0.0
+  },
+  "aa8e730d": {
+    "model": "torlan",
+    "mass": 14850.0
+  },
+  "aae49679": {
+    "model": "crake",
+    "mass": 1050.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "ab092c04": {
+    "model": "bison900",
+    "mass": 1980.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "ac33179c": {
+    "model": "infernus2",
+    "mass": 1575.0,
+    "brake_force": 0.4650000035762787,
+    "steering_lock": 0.6974999904632568,
+    "drive_bias_front": 0.0
+  },
+  "acfad21b": {
+    "model": "",
+    "mass": 100000.0,
+    "brake_force": 0.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "ae2cc02a": {
+    "model": "vivanite",
+    "mass": 2180.0,
+    "brake_force": 0.41999998688697815,
+    "steering_lock": 0.6725000143051147,
+    "drive_bias_front": 0.0
+  },
+  "ae679517": {
+    "model": "shifter",
+    "mass": 2350.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.6399999856948853,
+    "drive_bias_front": 0.0
+  },
+  "afbb2ca4": {
+    "model": "burrito",
+    "mass": 2350.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.6600000262260437,
+    "drive_bias_front": 0.0
+  },
+  "afca1a4f": {
+    "model": "aphid",
+    "mass": 140.0,
+    "brake_force": 0.6800000071525574,
+    "steering_lock": 0.8399999737739563,
+    "drive_bias_front": 0.0
+  },
+  "b0fa08f4": {
+    "model": "",
+    "mass": 3450.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.6299999952316284,
+    "drive_bias_front": 0.0
+  },
+  "b12314e0": {
+    "model": "towtruck",
+    "mass": 5000.0,
+    "brake_force": 0.4050000011920929,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "b2cf7250": {
+    "model": "nimbus",
+    "mass": 6850.0,
+    "brake_force": 0.10000000149011612,
+    "steering_lock": 0.47999998927116394,
+    "drive_bias_front": 0.0
+  },
+  "b39b0ae6": {
+    "model": "lazer",
+    "mass": 9500.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6499999761581421,
+    "drive_bias_front": 0.0
+  },
+  "b460ae42": {
+    "model": "mule_delivery",
+    "mass": 5050.0,
+    "brake_force": 0.3199999928474426,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "b5d306a4": {
+    "model": "tailgater2",
+    "mass": 1525.0,
+    "brake_force": 0.42500001192092896,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "b66ead61": {
+    "model": "Azure",
+    "mass": 410.0
+  },
+  "b79c1bf5": {
+    "model": "shamal",
+    "mass": 6000.0,
+    "brake_force": 0.10000000149011612,
+    "steering_lock": 0.6499999761581421,
+    "drive_bias_front": 0.0
+  },
+  "b802dd46": {
+    "model": "rebel",
+    "mass": 1580.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.6700000166893005,
+    "drive_bias_front": 0.0
+  },
+  "b822a1aa": {
+    "model": "riot",
+    "mass": 17500.0,
+    "brake_force": 0.33000001311302185,
+    "steering_lock": 0.6349999904632568,
+    "drive_bias_front": 0.0
+  },
+  "b8e2ae18": {
+    "model": "zion2",
+    "mass": 1710.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "b91f76b2": {
+    "model": "inflatableflamingo",
+    "mass": 120.0
+  },
+  "b98738f8": {
+    "model": "animus",
+    "mass": 1970.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.7260000109672546,
+    "drive_bias_front": 0.0
+  },
+  "b9ab1496": {
+    "model": "reclaimerclassic",
+    "mass": 2730.0,
+    "brake_force": 0.32499998807907104,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "b9c8d333": {
+    "model": "wheelchair",
+    "mass": 100.0,
+    "brake_force": 0.6000000238418579,
+    "steering_lock": 0.6600000262260437,
+    "drive_bias_front": 0.0
+  },
+  "ba5334ac": {
+    "model": "toros",
+    "mass": 2200.0,
+    "brake_force": 0.44999998807907104,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "bb6b404f": {
+    "model": "primo",
+    "mass": 1830.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "bb78956a": {
+    "model": "italirsx",
+    "mass": 1770.0,
+    "brake_force": 0.5149999856948853,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "bdfea41a": {
+    "model": "tao",
+    "mass": 1500.0
+  },
+  "be819c63": {
+    "model": "rentalbus",
+    "mass": 3450.0,
+    "brake_force": 0.30000001192092896,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "c05db7e1": {
+    "model": "trailertip",
+    "mass": 950.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "c189e231": {
+    "model": "cometretro",
+    "mass": 1340.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.6800000071525574,
+    "drive_bias_front": 0.0
+  },
+  "c1ce1183": {
+    "model": "marquis",
+    "mass": 12000.0
+  },
+  "c1e908d2": {
+    "model": "banshee",
+    "mass": 1565.0,
+    "brake_force": 0.44999998807907104,
+    "steering_lock": 0.7350000143051147,
+    "drive_bias_front": 0.0
+  },
+  "c2974024": {
+    "model": "seashark",
+    "mass": 441.0
+  },
+  "c29f8f4e": {
+    "model": "cavalcade3",
+    "mass": 2830.0,
+    "brake_force": 0.4399999976158142,
+    "steering_lock": 0.7149999737739563,
+    "drive_bias_front": 0.0
+  },
+  "c2cfe624": {
+    "model": "inflatabletowring",
+    "mass": 120.0
+  },
+  "c4a0e84a": {
+    "model": "trailersmoker",
+    "mass": 1100.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "c50e1fdc": {
+    "model": "yakuruna",
+    "mass": 65000.0
+  },
+  "c69dd688": {
+    "model": "trailercar",
+    "mass": 850.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "c9c60901": {
+    "model": "dzy200",
+    "mass": 1.7999999523162842,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "ca495705": {
+    "model": "dodo",
+    "mass": 1233.0,
+    "brake_force": 0.08500000089406967,
+    "steering_lock": 0.44999998807907104,
+    "drive_bias_front": 0.0
+  },
+  "caeaccef": {
+    "model": "trailerfuel",
+    "mass": 1100.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "cb84df29": {
+    "model": "ganado",
+    "mass": 1490.0,
+    "brake_force": 0.42500001192092896,
+    "steering_lock": 0.7925000190734863,
+    "drive_bias_front": 0.0
+  },
+  "cc891feb": {
+    "model": "sungrazer",
+    "mass": 1200.0,
+    "brake_force": 0.3400000035762787,
+    "steering_lock": 0.6850000023841858,
+    "drive_bias_front": 0.0
+  },
+  "cc8a305c": {
+    "model": "baller8",
+    "mass": 2615.0,
+    "brake_force": 0.4350000023841858,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "cd935ef9": {
+    "model": "ripley",
+    "mass": 50000.0,
+    "brake_force": 0.18000000715255737,
+    "steering_lock": 0.7300000190734863,
+    "drive_bias_front": 0.0
+  },
+  "ce0b9f22": {
+    "model": "landstalker2",
+    "mass": 2720.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6880000233650208,
+    "drive_bias_front": 0.0
+  },
+  "cf37bcc3": {
+    "model": "crawler",
+    "mass": 1350.0,
+    "brake_force": 0.3499999940395355,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "cfb3870c": {
+    "model": "speedo",
+    "mass": 2350.0,
+    "brake_force": 0.33000001311302185,
+    "steering_lock": 0.6850000023841858,
+    "drive_bias_front": 0.0
+  },
+  "cff986eb": {
+    "model": "schafters",
+    "mass": 1575.0,
+    "brake_force": 0.46000000834465027,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "d09e6bcd": {
+    "model": "AMBULANCE2",
+    "mass": 3980.0,
+    "brake_force": 0.3100000023841858,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "d0cac6ca": {
+    "model": "trailerboats4",
+    "mass": 1100.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "d1abb666": {
+    "model": "freighttrailer",
+    "mass": 7000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "d2389392": {
+    "model": "dorado",
+    "mass": 2150.0,
+    "brake_force": 0.38999998569488525,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "d3be5f0c": {
+    "model": "penumbraff",
+    "mass": 1330.0,
+    "brake_force": 0.3700000047683716,
+    "steering_lock": 0.6970000267028809,
+    "drive_bias_front": 0.0
+  },
+  "d3d366b1": {
+    "model": "asterope2",
+    "mass": 1350.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "d4ae63d9": {
+    "model": "seasparrow",
+    "mass": 1200.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6108649969100952,
+    "drive_bias_front": 0.0
+  },
+  "d577c962": {
+    "model": "bus",
+    "mass": 9000.0,
+    "brake_force": 0.23000000417232513,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "d7278283": {
+    "model": "emperor",
+    "mass": 1775.0,
+    "brake_force": 0.5,
+    "steering_lock": 0.7300000190734863,
+    "drive_bias_front": 0.0
+  },
+  "d756460c": {
+    "model": "buccaneer",
+    "mass": 1910.0,
+    "brake_force": 0.33500000834465027,
+    "steering_lock": 0.7440000176429749,
+    "drive_bias_front": 0.0
+  },
+  "d757d97d": {
+    "model": "zorrusso",
+    "mass": 1600.0,
+    "brake_force": 0.5199999809265137,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "d77e5276": {
+    "model": "reblagts",
+    "mass": 2360.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "d7c7b446": {
+    "model": "gresleyxt",
+    "mass": 2500.0,
+    "brake_force": 0.44999998807907104,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "d80f4a44": {
+    "model": "patriot3",
+    "mass": 3430.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "d9484c05": {
+    "model": "trailermotorbike",
+    "mass": 900.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "dcbe2e3f": {
+    "model": "woodland",
+    "mass": 1240.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "dd9ae4f2": {
+    "model": "brigade_finale",
+    "mass": 17000.0,
+    "brake_force": 0.6200000047683716,
+    "steering_lock": 0.6000000238418579,
+    "drive_bias_front": 0.0
+  },
+  "ddc0337e": {
+    "model": "sandking_4dr",
+    "mass": 3700.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "de05fb87": {
+    "model": "zombieb",
+    "mass": 295.0,
+    "brake_force": 0.7450000047683716,
+    "steering_lock": 0.7450000047683716,
+    "drive_bias_front": 0.0
+  },
+  "dff0594c": {
+    "model": "caddy2",
+    "mass": 455.0,
+    "brake_force": 0.3449999988079071,
+    "steering_lock": 0.6000000238418579,
+    "drive_bias_front": 0.0
+  },
+  "e1b7c320": {
+    "model": "montagne",
+    "mass": 2100.0,
+    "brake_force": 0.41200000047683716,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "e1ffe934": {
+    "model": "trailerboats3",
+    "mass": 1000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "e2234987": {
+    "model": "dominatorclassic",
+    "mass": 1400.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.7450000047683716,
+    "drive_bias_front": 0.0
+  },
+  "e36b87a2": {
+    "model": "Sedna",
+    "mass": 441.0
+  },
+  "e3788bb1": {
+    "model": "impaler5",
+    "mass": 1840.0,
+    "brake_force": 0.42500001192092896,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "e43c11e5": {
+    "model": "fr36",
+    "mass": 1520.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "e550775b": {
+    "model": "paragon",
+    "mass": 2160.0,
+    "brake_force": 0.4650000035762787,
+    "steering_lock": 0.7250000238418579,
+    "drive_bias_front": 0.0
+  },
+  "e593f7e3": {
+    "model": "kayak",
+    "mass": 190.0
+  },
+  "e5b3aca1": {
+    "model": "dominator9",
+    "mass": 1820.0,
+    "brake_force": 0.4699999988079071,
+    "steering_lock": 0.7350000143051147,
+    "drive_bias_front": 0.0
+  },
+  "e5ba6858": {
+    "model": "blazer4",
+    "mass": 260.0,
+    "brake_force": 0.39500001072883606,
+    "steering_lock": 0.75,
+    "drive_bias_front": 0.0
+  },
+  "e5bf99c0": {
+    "model": "",
+    "mass": 7500.0,
+    "brake_force": 0.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "e679feaa": {
+    "model": "",
+    "mass": 14000.0,
+    "brake_force": 0.0,
+    "steering_lock": 0.0,
+    "drive_bias_front": 0.0
+  },
+  "e82ae656": {
+    "model": "baletrailer",
+    "mass": 5000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "e8ee6ce3": {
+    "model": "allander",
+    "mass": 1650.0,
+    "brake_force": 0.6100000143051147,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "e9805550": {
+    "model": "penumbra",
+    "mass": 1500.0,
+    "brake_force": 0.39500001072883606,
+    "steering_lock": 0.6850000023841858,
+    "drive_bias_front": 0.0
+  },
+  "ea6a047f": {
+    "model": "hellion",
+    "mass": 1980.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "ea794ba2": {
+    "model": "trailerlivestock",
+    "mass": 1000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "ebc24df2": {
+    "model": "swift",
+    "mass": 1600.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6499999761581421,
+    "drive_bias_front": 0.0
+  },
+  "ed7eada4": {
+    "model": "minivan",
+    "mass": 2050.0,
+    "brake_force": 0.38999998569488525,
+    "steering_lock": 0.6850000023841858,
+    "drive_bias_front": 0.0
+  },
+  "edb3aebd": {
+    "model": "greta",
+    "mass": 1390.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "edd516c6": {
+    "model": "buffalo",
+    "mass": 1880.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.7450000047683716,
+    "drive_bias_front": 0.0
+  },
+  "ee6d0531": {
+    "model": "reclaimerflatbed",
+    "mass": 2730.0,
+    "brake_force": 0.32499998807907104,
+    "steering_lock": 0.7099999785423279,
+    "drive_bias_front": 0.0
+  },
+  "f0e46aee": {
+    "model": "coastguard",
+    "mass": 4200.0
+  },
+  "f219af13": {
+    "model": "rhode",
+    "mass": 6800.0
+  },
+  "f26ceff9": {
+    "model": "ruiner",
+    "mass": 1415.0,
+    "brake_force": 0.3700000047683716,
+    "steering_lock": 0.7400000095367432,
+    "drive_bias_front": 0.0
+  },
+  "f38c4245": {
+    "model": "jugular",
+    "mass": 1745.0,
+    "brake_force": 0.4399999976158142,
+    "steering_lock": 0.722000002861023,
+    "drive_bias_front": 0.0
+  },
+  "f3a5f200": {
+    "model": "caracara4x4",
+    "mass": 2340.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  },
+  "f4ad296a": {
+    "model": "trailergooseneck",
+    "mass": 7000.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "f4e1aa15": {
+    "model": "scorcher",
+    "mass": 115.0,
+    "brake_force": 0.6200000047683716,
+    "steering_lock": 0.8500000238418579,
+    "drive_bias_front": 0.0
+  },
+  "f55d2f7a": {
+    "model": "impaler6",
+    "mass": 1640.0,
+    "brake_force": 0.36000001430511475,
+    "steering_lock": 0.699999988079071,
+    "drive_bias_front": 0.0
+  },
+  "f57463bb": {
+    "model": "bus2",
+    "mass": 10000.0,
+    "brake_force": 0.23000000417232513,
+    "steering_lock": 0.6949999928474426,
+    "drive_bias_front": 0.0
+  },
+  "f589baf2": {
+    "model": "traileruld2",
+    "mass": 600.0,
+    "brake_force": 2.0,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "f8c2e0e7": {
+    "model": "kamacho",
+    "mass": 3000.0,
+    "brake_force": 0.38999998569488525,
+    "steering_lock": 0.6850000023841858,
+    "drive_bias_front": 0.0
+  },
+  "f8d48e7a": {
+    "model": "journey",
+    "mass": 4000.0,
+    "brake_force": 0.32499998807907104,
+    "steering_lock": 0.675000011920929,
+    "drive_bias_front": 0.0
+  },
+  "fa9d4065": {
+    "model": "devanity",
+    "mass": 2220.0,
+    "brake_force": 0.36500000953674316,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "fc878c91": {
+    "model": "sentinelclassic2",
+    "mass": 1300.0,
+    "brake_force": 0.3700000047683716,
+    "steering_lock": 0.7329999804496765,
+    "drive_bias_front": 0.0
+  },
+  "fcfcb68b": {
+    "model": "cargobob",
+    "mass": 17500.0,
+    "brake_force": 0.4000000059604645,
+    "steering_lock": 0.6499999761581421,
+    "drive_bias_front": 0.0
+  },
+  "fd128dfd": {
+    "model": "vamos",
+    "mass": 1560.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.7200000286102295,
+    "drive_bias_front": 0.0
+  },
+  "fdaebf27": {
+    "model": "aleutian",
+    "mass": 2550.0,
+    "brake_force": 0.4300000071525574,
+    "steering_lock": 0.6850000023841858,
+    "drive_bias_front": 0.0
+  },
+  "fe6d9e0b": {
+    "model": "dominatorbuggy",
+    "mass": 1300.0,
+    "brake_force": 0.41999998688697815,
+    "steering_lock": 0.8450000286102295,
+    "drive_bias_front": 0.0
+  },
+  "fefd644f": {
+    "model": "bison",
+    "mass": 2130.0,
+    "brake_force": 0.699999988079071,
+    "steering_lock": 0.7149999737739563,
+    "drive_bias_front": 0.0
+  },
+  "ff2cd77b": {
+    "model": "bogan",
+    "mass": 1450.0,
+    "brake_force": 0.38499999046325684,
+    "steering_lock": 0.6899999976158142,
+    "drive_bias_front": 0.0
+  }
+}

@@ -1,5 +1,13 @@
 # Garage, parts and paint
 
+## Vehicle handling and model-set evidence
+
+The four model-set families contain 3,505 sets and 7,039 model rows. Among 816 unambiguous preset-to-model links, 198 match prior standout labels and 618 establish only the associated model. A further 25 unique recipe links identify one model each.
+
+There are 1,097 handling definitions with 1,096 unique names. Resolve each parameter independently through its parent and retain the source ID. The 340 reference rows include 281 exact performance matches. Independent checks agreed on all 325 mass, 263 brake and 263 steering values compared. A missing value is distinct from zero.
+
+Across 43 snapshots, 70 saved observations match model-set references. The extra matches include two Comet S2 race presets (6996f73d and 4b45d516, model 440851d8). Keep full saved parts separate from a reference to a preset. Never promote a model-set reference to a standout reward.
+
 ## Vehicle style and part associations
 
 The 324 model groups in compressedRecipeTints.meta have 3,739 combinations and 1,762 distinct secondary names. Matching both the lowercase model ID and secondary name ID to the model and brand columns in the livery rules gives 2,009 rows across 90 models and 307 names. This is a new relationship between previously known names, not a discovery of new hashes.

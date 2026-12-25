@@ -1,5 +1,9 @@
 # Weapons, variants and ammo
 
+## Weapon slot evidence and outstanding part IDs
+
+All 619 observed pairs of specification and runtime slot map to one inventory slot each. The same mapping gives 45 catalogue items a candidate destination. These 45 have no item representation in the current engine. A slot alone does not establish an ownership record, capacity, part dependencies or a valid equip operation. Capture an acquired and fitted example before adding writes.
+
 ## Typed weapon specifications and part sets
 
 The retained OpenSix weaponinfo files contain 112 primary definitions and 168 specifications. The 96 recognized editor specifications are a subset. The primary type is 454c2e3b and the specification type is bc92474a. Field 43ab621f lists component references. Preset field 8be4f909 lists individual items. The direct specification field replaces proximity as evidence for matching references. Of 1,081 links, 268 agree with previous adjacent pairs and 813 extend the table. Six previously unresolved references remain unresolved.

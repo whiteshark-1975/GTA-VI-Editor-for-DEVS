@@ -1,5 +1,9 @@
 # OpenSix editor coverage
 
+## Garage handling comparison
+
+Garage model comparison adds handling values for 281 of the 285 performance entries. Sort to compare stock parameters. Zero is recorded, a dash means no value was established. These are source parameters, not measurements of installed modifications. Two Comet S2 builds can be identified from their saved preset. Their full replacement recipes remain unverified.
+
 ## Body shape by saved look
 
 Open Wardrobe → Body and select the look you want to change. Recorded RPG shapes have nine Jason and eleven Lucia options. Seven additional Lucia adjustments use a layout observed in a modified save. They are unverified in-game. Changing one look leaves training stats and other looks untouched.

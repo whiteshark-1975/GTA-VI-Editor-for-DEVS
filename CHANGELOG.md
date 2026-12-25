@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Compare four handling parameters before choosing a vehicle and identify two additional Comet S2 race builds.
+
 - Choose Jason or Lucia’s body shape per saved look and adjust seven additional categories on matching Lucia looks.
 
 - Preview 209 additional source part sets and use exact specification matches to expand standard weapon fittings.

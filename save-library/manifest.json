@@ -3840,8 +3840,8 @@
     "sha256": "bcf184963e3188873fb1712eafbad76a08f978fee43e66bf50b7287b3b1e8ab5"
   },
   "sections/garage/README.md": {
-    "bytes": 28953,
-    "sha256": "6f1d22212c009f422d014f004fd24f0f50dd662df7d40f63c5407a969c7c1969"
+    "bytes": 29864,
+    "sha256": "cf1e4a9527795f8f5a584dd37017e0f89f7366a655a8be89bd808e072a8edb8c"
   },
   "sections/garage/garage-livery-references.json": {
     "bytes": 561195,
@@ -3872,8 +3872,8 @@
     "sha256": "b5e0900b5c909e223cc76a17127ae5ddea08d955379e537f390e667d12b5df6d"
   },
   "sections/guns/README.md": {
-    "bytes": 21977,
-    "sha256": "8037e33863f3396396dd174cc2767ac8a876ab41f30ab5e6c0029420dedd387b"
+    "bytes": 22414,
+    "sha256": "3f76ee332d1ae0984f813853f17f4073aef298c15f14426fa39ab854fe996c02"
   },
   "sections/guns/additional.tsv": {
     "bytes": 1877,

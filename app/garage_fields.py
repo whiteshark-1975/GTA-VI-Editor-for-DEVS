@@ -194,6 +194,11 @@ def snapshot(data):
     except (OSError,ValueError,TypeError,KeyError):
         result["modelPerformance"] = {}
 
+    try:
+        result["modelHandling"] = vehicle_performance.handling_catalog()
+    except (OSError,ValueError,TypeError,KeyError):
+        result["modelHandling"] = {}
+
     def control(key, label, value="", options=None, **metadata):
         result["controls"][key] = dict(label=label, value=value, options=options, **metadata)
         return key
@@ -277,7 +282,7 @@ def snapshot(data):
             if type(v["spot"]) is int:
                 car["propertyLabel"]+=f" · Slot {v['spot']+1}"
         car["model"] = v["model"]
-        car["presetName"] = special or ("No saved preset" if presets.get(guid)=="00000000" else "Unidentified preset")
+        car["presetName"] = special or vehicle_performance.OBSERVED_PRESET_NAMES.get((v["model"], presets.get(guid))) or ("No saved preset" if presets.get(guid)=="00000000" else "Unidentified preset")
         car["registrationItem"] = any(row["slot"]==garage.J("slotid_registration") and
                                       row["item"]==garage.J("vehiclemod_registration_001")
                                       for row in children.get(guid, []))

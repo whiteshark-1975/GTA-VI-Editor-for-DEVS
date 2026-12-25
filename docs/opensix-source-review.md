@@ -1,6 +1,20 @@
 # OpenSix source review · 25 December 2026
 
+## Vehicle model sets and handling
+
+The four PSIN families contain 3,505 sets with 7,039 vehicle rows. Of 816 single-model preset links, 198 confirm earlier standout identities and 618 establish other relationships. Another 25 recipe IDs identify a single model. Across 43 snapshots, 70 saved rows match. Two distinct Comet S2 race builds appear in the donor saves.
+
+Handling inheritance resolves 340 reference rows. Of the 285 performance entries, 281 have a direct name match. The existing values agree on 325 mass, 263 brake and 263 steering comparisons. Missing reference values stay blank.
+
+## Appearance and wardrobe
+
+OpenSix kit_settings ties 486 kits to 38 groups and independently confirms 432 of 438 existing reference entries. The editor offers nine Jason and eleven Lucia body choices on individual looks. Seven additional Lucia categories with 82 values come from the modified donor. Their presence in a save establishes a separate editing case and does not prove normal gameplay availability.
+
+The surface catalogue maps 25,000 entries to 49,008 texture references. It covers the 1,154 prior weapon surface IDs. No direct saved inventory match establishes a new editable texture slot.
+
 ## Typed weapon data
+
+The 619 weapon specification and runtime slot pairs each connect to one inventory slot. The 45 additional item candidates lack a verified engine item representation. See the dataset tables weapon-runtime-slot-bridges and weapon-missing-item-slot-leads for the evidence.
 
 The parser identified the structure of 4,076 PSIN payloads with LSCH descriptors. A further 59 use PMAP. Reading the structure is the first step. Each field still requires a verified meaning and an exact match to the editor.
 
@@ -21,9 +35,13 @@ The 999% test fixture gained 1,224 available fitting actions across copies plus 
 
 ## Where the evidence came from
 
+The full test run started after the livery changes and passed all 664 tests. Later weapon and body changes have separate regression and browser coverage. The packaged editor loaded 90 views and exported its sample unchanged after the body editor was added.
+
 Bedroom paint choices and the repair sequence came from the player's Chapter 1 checkpoints. Playback state, message status, phone presets and schedule pairs came from saved records. They are separate from archive-derived improvements. Reusing an existing name in a newly established relationship does not count as a new hash.
 
 ## Inventory and limits
+
+Of the 1,942 unique zero-prefix payloads, 1,941 share the 0DRP marker at offset 16, the value 122 at offset 20 and a valid internal reference at offset 8 relative to 0x50000000. One lacks that layout. These structural checks establish a family of records. A link to a saved field still requires typed identifiers.
 
 The source inventory includes 10,654 paths. They comprise 6,766 metadata files, 2,347 English resources, 746 scripts and 795 archive or media entries retained as inventory only. Repeated metadata accounts for the difference between 6,766 paths and 6,577 unique payloads.
 

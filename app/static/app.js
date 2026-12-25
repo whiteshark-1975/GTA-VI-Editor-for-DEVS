@@ -15640,11 +15640,18 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     }
   }
   function performancePicker(parent,input,vehicle){
-    const models=page.modelPerformance||{},entries=Object.entries(models);
+    const models={...page.modelPerformance};
+    for(const [id,handling] of Object.entries(page.modelHandling||{})){
+      const existing=models[id];
+      if(existing||Object.hasOwn(page.models,id)){
+        models[id]={...handling,...existing};
+      }
+    }
+    const entries=Object.entries(models);
     if(!entries.length)return;
     const box=add(parent,"details","garage-performance");
     add(box,"summary","","Compare source performance · "+entries.length+" models");
-    add(box,"p","muted","Raw stock parameters from the source vehicle records. Units and in-game performance are unverified. Only exact models supported by the existing garage picker can be chosen.");
+    add(box,"p","muted","Raw stock performance and handling parameters from exact source vehicle records. Units and in-game performance are unverified. A dash means no source value.");
     const filters=add(box,"div","garage-rating-filters");
     const search=add(filters,"input");search.type="search";search.placeholder="Find performance models";search.setAttribute("aria-label","Find performance models");
     const category=add(filters,"select");category.setAttribute("aria-label","Performance category");
@@ -15654,7 +15661,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     surface.append(new Option("All source surfaces",""),new Option("Water-classified","water"),new Option("Non-water","nonWater"));
     const supported=add(filters,"select");supported.setAttribute("aria-label","Performance picker support");
     supported.append(new Option("All source models",""),new Option("Available in this picker","yes"),new Option("Compare only","no"));
-    const metrics=[["topSpeed","Top speed"],["accelZeroTwenty","Acceleration 0–20"],["accelZeroSixty","Acceleration 0–60"],["brakingSixtyZero","Braking 60–0"],["turnRadius","Turn radius"],["maxGforceLateral","Maximum lateral G-force"],["maxGforceSteering","Maximum steering G-force"],["idlePitchAngle","Idle pitch angle"],["buoyancyOffsetZ","Buoyancy Z offset"],["takeOffSpeed","Take-off speed"]];
+    const metrics=[["topSpeed","Top speed"],["accelZeroTwenty","Acceleration 0–20"],["accelZeroSixty","Acceleration 0–60"],["brakingSixtyZero","Braking 60–0"],["turnRadius","Turn radius"],["maxGforceLateral","Maximum lateral G-force"],["maxGforceSteering","Maximum steering G-force"],["idlePitchAngle","Idle pitch angle"],["buoyancyOffsetZ","Buoyancy Z offset"],["takeOffSpeed","Take-off speed"],["mass","Mass"],["brake_force","Brake force"],["steering_lock","Steering lock"],["drive_bias_front","Front drive bias"]];
     const sort=add(filters,"select");sort.setAttribute("aria-label","Sort performance by");
     sort.append(new Option("Name","name"),...metrics.map(([key,label])=>new Option(label,key)));
     const direction=add(filters,"select");direction.setAttribute("aria-label","Performance sort direction");
@@ -15680,11 +15687,11 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       if(vehicle)add(summary,"span","","Saved · "+vehicle.name+(models[vehicle.model]?"":" · No exact source performance"));
       if(input.value)add(summary,"span","","Selected · "+modelName(input.value));
       if(comparison)add(summary,"span","","Compare · "+modelName(comparison));
-      else add(summary,"span","muted","Choose Compare beside any model to inspect all ten values.");
+      else add(summary,"span","muted","Choose Compare beside any model to inspect the available source values.");
       compareBody.replaceChildren();
       for(const [key,label] of metrics){
         const row=add(compareBody,"tr");add(row,"th","",label).scope="row";
-        for(const id of [vehicle?.model,input.value,comparison])add(row,"td","",models[id]?String(models[id][key]):"—");
+        for(const id of [vehicle?.model,input.value,comparison])add(row,"td","",models[id]?.[key]===undefined?"—":String(models[id][key]));
       }
     }
     function draw(){
@@ -15693,13 +15700,21 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
       const matches=entries.filter(([id,r])=>(!category.value||(r.group||"Other models")===category.value)&&(!surface.value||r.surface===surface.value)&&
         (!supported.value||(supported.value==="yes")===eligible(id))&&terms.every(t=>(modelName(id)+" "+r.label+" "+r.model+" "+(r.group||"")).toLowerCase().includes(t)));
       const order=direction.value==="asc"?1:-1;
-      matches.sort((a,b)=>(sort.value==="name"?modelName(a[0]).localeCompare(modelName(b[0])):(a[1][sort.value]-b[1][sort.value]))*order||modelName(a[0]).localeCompare(modelName(b[0])));
+      matches.sort((a,b)=>{
+        const av=a[1][sort.value],bv=b[1][sort.value];
+        if(sort.value!=="name"){
+          if(av===undefined&&bv!==undefined)return 1;
+          if(bv===undefined&&av!==undefined)return -1;
+          if(av!==undefined&&bv!==undefined&&av!==bv)return (av-bv)*order;
+        }
+        return modelName(a[0]).localeCompare(modelName(b[0]))*(sort.value==="name"?order:1);
+      });
       offset=Math.min(offset,Math.max(0,Math.floor((matches.length-1)/size)*size));body.replaceChildren();
       for(const [id,r] of matches.slice(offset,offset+size)){
         const row=add(body,"tr",id===comparison?"chosen":"");
         const label=add(row,"th","",modelName(id));label.scope="row";
-        add(row,"td","",r.surface==="water"?"Water":"Non-water");
-        add(row,"td","ranked",sort.value==="name"?"—":String(r[sort.value]));
+        add(row,"td","",r.surface==="water"?"Water":r.surface==="nonWater"?"Non-water":"—");
+        add(row,"td","ranked",sort.value==="name"||r[sort.value]===undefined?"—":String(r[sort.value]));
         const inspect=add(add(row,"td"),"button","secondary","Compare");inspect.type="button";inspect.disabled=comparison===id;
         inspect.setAttribute("aria-label","Compare "+modelName(id));inspect.onclick=()=>{comparison=id;draw();};
         const cell=add(row,"td");
