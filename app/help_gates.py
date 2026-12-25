@@ -20,6 +20,20 @@ CATALOG={
     "05be160e":("Vehicle key cloner",6,("Vehicle key cloner phone plugin",)),
     "a91daa7f":("Selling goods to fences",6,("Selling goods",)),
 }
+TRIGGERS={
+    "ac89b6e5":("unlock_flow_chapter_001_bank","Chapter 1 bank"),
+    "eaf13728":("unlock_flow_intro_plane_dinner_date","Intro plane dinner date"),
+    "ce0da2ba":("unlock_flow_keys_boss_car_collateral_completed","Keys boss car collateral completed"),
+    "82f3759e":("unlock_flow_robbery_montage","Robbery montage"),
+    "bf441acf":("unlock_flow_story000_hunting","Hunting"),
+    "e0a9593a":("unlock_flow_story000_kenton_treasure_charter","Kenton treasure charter"),
+    "64b18256":("unlock_flow_story000_meditation","Meditation"),
+    "2b6320a2":("unlock_motel_wake_up","Motel wake-up"),
+    "e698e437":("unlock_mo_tier_1","Mo tier 1"),
+    "05be160e":("unlock_randy_tier_3","Randy tier 3"),
+    "a91daa7f":("unlock_shop_rent_and_motel","Shop rent and motel"),
+}
+assert TRIGGERS.keys()==CATALOG.keys() and all(fl.h(name)==int(key,16) for key,(name,label) in TRIGGERS.items())
 READ_ERRORS=(fl.FeatureError,fl.money.SaveError,ValueError,TypeError,KeyError,IndexError)
 
 
@@ -31,7 +45,8 @@ def snapshot(save):
         values={}
     rows=[]
     for key,(title,reference,topics) in CATALOG.items():
-        row=dict(key=key,title=title,topics=topics,early=0,reference=reference,value=values.get(key))
+        row=dict(key=key,title=title,topics=topics,early=0,reference=reference,value=values.get(key),
+                 triggerLookup=TRIGGERS[key][0],storyTrigger=TRIGGERS[key][1])
         if key in values and key in paths:
             section,path=paths[key]
             row["control"]=dict(section=section,path=path,mode=MODE,label="Saved gate byte",recordName=title,type="integer",value=values[key],expected=values[key],minimum=0,maximum=255)

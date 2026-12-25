@@ -1,5 +1,9 @@
 # Garage, parts and paint
 
+## Pay ’n’ Spray vehicle sales
+
+Award 9081d91e sets the first two availability flags on 9dea54fb. Fifteen snapshots had zero and four had 6. This is separate from ce0da2ba for the Pay ’n’ Spray Help topic and e698e437 for Vehicle management. The record carries no sale price, vehicle identity or wallet adjustment. Compare the Sell option on the same eligible vehicle before and after the service becomes available, without selling the vehicle.
+
 ## Property reward flags
 
 These records describe catalogue or storage availability. Count ownership from the inventory. Activating a property record alone does not establish a parking space, an accessible interior or a change of chapter. All counts below cover the same 19 snapshots, including modified saves.

@@ -3840,8 +3840,8 @@
     "sha256": "bcf184963e3188873fb1712eafbad76a08f978fee43e66bf50b7287b3b1e8ab5"
   },
   "sections/garage/README.md": {
-    "bytes": 25166,
-    "sha256": "1d315970abbb19436e53a88c85187f1c9437b7a47c47c948e25b7e54cd23663f"
+    "bytes": 25620,
+    "sha256": "e637be4dd66ca7cfd8c3e9205408021e4005750beba9b5d5e1b006590904fd23"
   },
   "sections/garage/garage-livery-references.json": {
     "bytes": 561195,
@@ -4160,8 +4160,8 @@
     "sha256": "cb62451fe4ef9a8d9b927955a8e31a800aa05f73da544f192b2646c50925da4e"
   },
   "sections/story/README.md": {
-    "bytes": 13183,
-    "sha256": "929b2fb3a71f9d4bd54e1db66f1093d1298e78cccddb08980bee5d4f6f26edd9"
+    "bytes": 14652,
+    "sha256": "3a4d9cb393719067537b59b187c0bc7de25fc29b62181514e55d4b2615d7ee15"
   },
   "sections/story/capture-guide.md": {
     "bytes": 3668,

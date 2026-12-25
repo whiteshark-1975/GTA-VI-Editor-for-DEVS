@@ -3136,3 +3136,5 @@ details.card-world-transfer{margin:8px 0 12px;min-width:0;border:1px solid #344d
 .shared-tool-sets input[type=checkbox]{width:18px;height:18px;accent-color:#58dcca}
 .shared-tool-sets label{display:inline-flex;align-items:center;gap:5px}
 .shared-tool-sets td small,.shared-tool-sets th small{display:block;font-size:11px}
+
+.help-gate-table .help-story-trigger{color:#8ed8cc;font-weight:600}

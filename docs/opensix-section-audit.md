@@ -101,6 +101,10 @@ The table distinguishes catalogue definitions from saved records. A matching unl
 
 ## Verification
 
+The full Python suite through standard component sets completed 613 tests successfully in 2,330.674 seconds. Later additions have separate checks. The Key Cloner, race access, Top Fun and equipment set browser checks ran on early and reference copies with export, reopen and Undo. The early equipment set staged eight missing tools and four shared flags. Clearing the three reversible flags on the reference copy preserved both inventories. A mixed race test combined a Waning Sands score edit with access flags. Both payment views reference the same paid records for all 14 venues.
+
+Against revision `5d29192`, `app/studio.py` at `53aeb9d` calls 46 distinct qualified functions whose names start with apply, up from 17. Thirty calls were added. The earlier direct fog call moved into the region visit code. This comparison counts distinct function names in the change handler. Several actions can share a single function.
+
 The browser checks used working copies and compared exported records with the requested edits. Undo restored the original bytes. Tests covered filtered counter targets, training points, selected garment grants, five standout discoveries, two selected garage unlocks, weapon kit collection, lure catch counts and a mission result. These are editor checks. In-game behavior requires separate observation.
 
 ## What would resolve the remaining questions

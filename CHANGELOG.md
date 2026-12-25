@@ -6,6 +6,8 @@ Each published build has a permanent tag and a complete Windows ZIP. The root `V
 
 ## Unreleased
 
+- Edit Pay ’n’ Spray vehicle sales availability independently. Review the story triggers behind all 11 Help records before changing them.
+
 - Choose missing equipment for one character or both. Include shared access for the Slim Jim, Snap Gun and Cut-Off Tool and the existing Dye Pack Jammer shop offer, or add physical tools alone.
 
 - Manage Top Fun offers across 14 drone venues. Stage missing offers for unpaid venues and optionally add the shared recipient. The separate numbered payment stays outside bulk changes.

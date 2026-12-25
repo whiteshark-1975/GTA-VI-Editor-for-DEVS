@@ -8,6 +8,9 @@ import weaponunlocks
 import rangerewards
 
 MODE='garage_service'
+SALES_MODE='garage_sales'
+SALES_KEY='9dea54fb'
+assert fl.h('unlock_paynspray_sell_vehicles')==int(SALES_KEY,16)
 SECTION='7f587594'
 HISTORY_SECTION=fl.hexid(guns.SEC)
 PREFIX='/garage_service/'
@@ -61,7 +64,7 @@ def snapshot(save):
                 expected=expected+list(counts.values()),label='Record missing '+title+' award history',recordName=title)
         elif any(count is None for count in counts.values()):row['historyReason']='One or both saved award arrays could not be verified.'
         rows.append(row)
-    return dict(rows=rows)
+    return dict(rows=rows,sales=sales_snapshot(save))
 
 
 def check_conflicts(save,changes,error):
@@ -127,3 +130,48 @@ def apply(stage,original,changes,error):
         return effects
     except READ_ERRORS as exc:
         raise error('not_editable','The saved garage service records could not be verified. No changes applied.') from exc
+
+
+def sales_snapshot(save):
+    row=dict(title='Pay \u2019n\u2019 Spray vehicle sales',state='Unknown')
+    try:
+        states,paths=unlocks(save);value=states.get(SALES_KEY)
+        if value in (0,6) and SALES_KEY in paths:
+            section,path=paths[SALES_KEY]
+            row['state']='Available' if value else 'Unavailable'
+            row['control']=dict(mode=SALES_MODE,section=section,path=path,type='boolean',value=value==6,expected=value,
+                                label='Vehicle sales availability',recordName=row['title'])
+    except READ_ERRORS:pass
+    return row
+
+
+def check_sales_conflicts(changes,error):
+    targets={(c['section'].lower().removeprefix('0x'),c['path']) for c in changes if c['mode']==SALES_MODE}
+    for c in changes:
+        if c['mode']==SALES_MODE:continue
+        section=str(c.get('section','')).lower().removeprefix('0x');other=c['path']
+        if any(section==s and (p==other or p.startswith(other.rstrip('/')+'/') or other.startswith(p+'/')) for s,p in targets):
+            raise error('bad_request','Review vehicle sales availability separately from overlapping unlock edits.')
+
+
+def apply_sales(stage,original,changes,error):
+    try:
+        save=fl.Save(stage.working_path.read_bytes());before=sales_snapshot(fl.Save(original));current=sales_snapshot(save)
+        if len(changes)!=1:raise error('bad_value','Choose the vehicle sales availability once.')
+        c=changes[0];control=before.get('control')
+        if not control or before!=current or c['section']!=control['section'] or c['path']!=control['path'] or type(c['expected']) is not int or c['expected']!=control['expected']:
+            raise error('stale_field','Review the saved vehicle sales availability again.')
+        if type(c['value']) is not bool or c['value']==control['value']:
+            raise error('bad_value','Choose a different vehicle sales availability state.')
+        value=6 if c['value'] else 0;states,_=unlocks(save)
+        sec=int(c['section'],16);text=save.text(sec);tokens=c['path'].split('/')[1:]
+        start,_=fl.walk(text,*tokens[:-1]);left,right=fl.elements(text,start)[int(tokens[-1])]
+        if text[left:right]!=str(control['expected']).encode('ascii'):raise fl.FeatureError('verify_failed')
+        save.set_text(sec,fl.splice(text,left,right,str(value).encode('ascii')))
+        built=save.build();parsed=fl.Save(built)
+        if parsed.secs!=save.secs or unlocks(parsed)[0]!=states|{SALES_KEY:value}:raise fl.FeatureError('verify_failed')
+        effects=[before['title']+' \u00b7 '+('Unlock' if value else 'Lock')+' availability']
+        stage._commit(built,SALES_MODE,'/garage_sales','Vehicle sales availability',None,effects)
+        return effects
+    except READ_ERRORS as exc:
+        raise error('not_editable','Saved vehicle sales availability could not be verified. No changes applied.') from exc

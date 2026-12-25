@@ -1094,6 +1094,7 @@ def _batch(editor, body, verify, preview=False):
         advanced_reward_flags.check_conflicts(featurelib.Save(original),changes,EditorError)
     if any(c["mode"]==garage_listings.MODE for c in changes):
         garage_listings.check_conflicts(featurelib.Save(original),changes,EditorError)
+    if any(c["mode"]==garage_shop_services.SALES_MODE for c in changes):garage_shop_services.check_sales_conflicts(changes,EditorError)
     if any(c["mode"]==garage_shop_services.MODE for c in changes):
         garage_shop_services.check_conflicts(featurelib.Save(original),changes,EditorError)
     import social_feed
@@ -1355,7 +1356,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, key_cloner_access.MODE, tool_access.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, key_cloner_access.MODE, tool_access.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_shop_services.SALES_MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1640,6 +1641,8 @@ def _batch(editor, body, verify, preview=False):
         if document_grants:effects.extend(reward_documents.apply(stage,original,document_grants,EditorError))
         service_grants=[c for c in changes if c["mode"]==garage_shop_services.MODE]
         if service_grants:effects.extend(garage_shop_services.apply(stage,original,service_grants,EditorError))
+        sales_edits=[c for c in changes if c["mode"]==garage_shop_services.SALES_MODE]
+        if sales_edits:effects.extend(garage_shop_services.apply_sales(stage,original,sales_edits,EditorError))
         listing_edits=[c for c in changes if c["mode"]==garage_listings.MODE]
         if listing_edits:effects.extend(garage_listings.apply(stage,original,listing_edits,EditorError))
         property_edits=[c for c in changes if c["mode"]==property_rewards.MODE]

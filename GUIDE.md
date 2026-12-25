@@ -94,6 +94,8 @@ Select Lucia or Jason before changing personal values. Review the shared relatio
 
 ## Garage
 
+In **Mod shop services**, use the Pay ’n’ Spray vehicle sales checkbox to edit the saved service flag. This leaves parked vehicles, registration, cash, award history and Help records intact. In-game availability may still depend on the vehicle and story.
+
 Open **Property reward availability** to compare six garage rewards with saved ownership. Select an individual reward or filter the list before staging a group. Salton changes its property and container together. Tick **Include non-vanilla Salton in bulk** to include it in a group. Choose the big house stash separately. Its partial state occurs in real saves, including the reference save. These switches leave cars, parking ownership, chapter progress and house condition untouched.
 
 Open **Mod shop tutorials**. Search by shop name and mark one or the matching set as seen. Clearing a seen record lets the game decide whether to offer the introduction again. Shop access and vehicle storage are independent.
@@ -431,6 +433,8 @@ Start with the numbered objectives. Choose Review completions to preview the cur
 Browse Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival and Vehicle. **Complete** updates supported progress and counters. Completed records have no supported reset. A standalone counter edit leaves the challenge history unchanged. Review linked rewards when offered. The example save has 80 completed challenges while the checklist requires 70.
 
 ## Story recap
+
+Review the story trigger beside each Help topic before changing its saved value. For example, Vehicle management shares a record with Mo tier 1, and the Key Cloner Help topic shares a record with Randy tier 3. Use Equipment to give someone a Key Cloner. A Help change can affect progression.
 
 Expand **Heist preparation** while the bank board is active. After Hidden Charges, increase one or two recorded towers up to three. Add missing intel from Monty when The Missing Link is recorded and the board permits it. Preview either change or both before applying. This leaves mission completion and the airport board untouched. The eligible case was tested on a simulated active board and still needs in-game confirmation.
 

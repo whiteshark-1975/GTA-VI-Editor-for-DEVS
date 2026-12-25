@@ -1,5 +1,25 @@
 # Story, missions and heists
 
+## Help topics share story records
+
+These are the same saved bytes used by the Help references and the named reward targets. A topic title alone does not describe the consequences of changing one. A matching title does not prove a mission has completed. For example, the Vehicle key cloner topic uses Randy tier 3. The actual Key Cloner access flag is a different record, 80718941.
+
+| Help topic | Record | Reward lookup | 999% state |
+| --- | --- | --- | ---: |
+| Bank accounts and ATMs | ac89b6e5 | unlock_flow_chapter_001_bank | 6 |
+| Combat focus | eaf13728 | unlock_flow_intro_plane_dinner_date | 6 |
+| Pay ’n’ Spray | ce0da2ba | unlock_flow_keys_boss_car_collateral_completed | 6 |
+| Teamwork and switching | 82f3759e | unlock_flow_robbery_montage | 6 |
+| Hunting | bf441acf | unlock_flow_story000_hunting | 2 |
+| Treasure hunting | e0a9593a | unlock_flow_story000_kenton_treasure_charter | 15 |
+| Meditation | 64b18256 | unlock_flow_story000_meditation | 0 |
+| Relationship level | 2b6320a2 | unlock_motel_wake_up | 6 |
+| Vehicle management | e698e437 | unlock_mo_tier_1 | 6 |
+| Vehicle key cloner | 05be160e | unlock_randy_tier_3 | 6 |
+| Selling goods to fences | a91daa7f | unlock_shop_rent_and_motel | 6 |
+
+To isolate a trigger, compare a save before the event, one after the event before opening Help and one after reading the topic. Compare the next available task as well as the Help entry. Do not equate the reference state with an unlock-all value.
+
 ## Bank and airport preparation
 
 The indexed-ids dataset links 18,988 nonzero references across 1,002 PSIN source labels to 3,774 distinct pairs. For these files, check the type 22 table length, 8-byte entries and a 16-byte reference with a field type, 32-bit ID, zero-based index and tag 261. The heist unlock table uses field type 459292749. Read the 64-bit entry at that index. Matching spellings exist for both IDs in 1,347 pairs. Another 88 have only a 32-bit lookup. Preserve the other 2,339 without guessed names.

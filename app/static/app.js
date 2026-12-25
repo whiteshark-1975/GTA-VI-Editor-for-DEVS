@@ -6167,7 +6167,7 @@ function renderHelpGates(parent){
   const panel=add(parent,"details","","help-gates");
   add(panel,"summary","Story-linked Help gates · "+rows.filter(r=>r.control).length+" / "+rows.length+" available");
   panel.open=rows.some(r=>r.control&&(state.pending.has(pendingKey(r.control))||state.reviewTarget?.path===r.control.path));
-  add(panel,"p","Saved gate bytes are shared with story systems and may affect gameplay outside Help. A gate value does not establish mission completion. Choose exact values or copy an observed reference profile.","muted");
+  add(panel,"p","Help and story share these records. Changing a gate may affect story progression and gameplay outside Help. A gate value does not establish mission completion. Choose exact values or copy an observed reference profile.","muted");
   const tools=add(panel,"div","","help-gate-tools");
   const profile=add(tools,"select");profile.setAttribute("aria-label","Observed Help gate profile");
   profile.add(new Option("Early story save","early"));profile.add(new Option("999% reference save","reference"));
@@ -6193,6 +6193,7 @@ function renderHelpGates(parent){
     const tr=add(body,"tr");
     const tick=add(add(tr,"td"),"input");tick.type="checkbox";tick.disabled=!row.control||blocked(row.control);tick.checked=!tick.disabled;tick.setAttribute("aria-label","Select "+row.title);
     const title=add(tr,"th");title.scope="row";add(title,"strong",row.title);add(title,"small",row.topics.join(" · "),"muted");
+    if(row.storyTrigger){const trigger=add(title,"small","Shared story trigger · "+row.storyTrigger,"help-story-trigger");trigger.title=row.triggerLookup||"";}
     add(tr,"td",String(row.value??"Unavailable"));add(tr,"td",String(row.early));add(tr,"td",String(row.reference));
     const cell=add(tr,"td");let input;
     if(row.control){
@@ -12199,6 +12200,7 @@ function pendingDetails(c) {
   if(item.mode==="treasure_unlock")return {title:item.recordName,change:value?"Locked → Unlocked availability":"Unlocked → Locked availability"};
   if(item.mode==="property_reward")return {title:item.recordName,change:item.options[String(item.value)]+" → "+item.options[String(value)]+" · Reward availability"};
   if(item.mode==="garage_listing")return {title:item.recordName,change:value?"Unlisted → Listed · Parking ownership preserved":"Listed → Unlisted · Parking ownership preserved"};
+  if(item.mode==="garage_sales")return {title:item.recordName,change:value?"Unavailable → Available":"Available → Unavailable"};
   if(item.mode==="garage_service")return {title:item.recordName,change:item.path.endsWith("/history")?"Record missing award history for both characters":"Unlock missing shop service flags"};
   if(item.mode==="reward_document")return {title:item.recordName,change:"Missing → Add physical document"};
   if(item.mode==="phone_case_grant")return {title:item.owner[0].toUpperCase()+item.owner.slice(1)+" · "+item.recordName,change:"Missing → Add unequipped case"+(item.price==null?" · No listed price":" · Listed $"+item.price+" · No charge")+(item.observed?"":" · Catalogue-based, in-game unverified")};
@@ -12690,7 +12692,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const encounterEdits=changes.some(c=>c.mode==="encounter_expiry");
     const trainingEdits=pending.some(c=>c.item.mode==="character" && /\/(cardio|focus|muscle|weight|repair|muscleSessions|cardioSessions|musclePoints|cardioPoints|focusPoints)$/.test(c.item.path));
     const removals=pending.filter(c=>c.item.mode==="variant_owner" && c.value===false);
-    const serviceEdits=changes.some(c=>c.mode==="garage_service"||c.mode==="garage_listing"||c.mode==="property_reward");
+    const serviceEdits=changes.some(c=>c.mode==="garage_service"||c.mode==="garage_sales"||c.mode==="garage_listing"||c.mode==="property_reward");
     const heistEdits=changes.some(c=>c.mode==="heist_prep");
     const mapEdits=changes.some(c=>c.mode==="social_feed"||c.mode==="ambient_interaction"||c.mode==="region_visit"||c.mode==="studio"&&c.path==="fog");
     const inventoryEdits=changes.some(c=>String(c.section||"").toLowerCase().replace(/^0x/,"")==="d3f59a5e" || ["wardrobe","garage","gun_setup","variant_owner","base_weapon_grant","card","gym_membership","range_waiver","pocket_supply","tattoo_edit","barber_edit","salon_edit","vest_colour","story_hair","variant_award_history","range_award","preset_award"].includes(c.mode) || c.mode==="character"&&Object.keys(c.value||{}).some(path=>/\/(cash|vest|bank|bankStacks|savings|pending|stash)$/.test(path)) || c.mode==="studio"&&c.path==="preset");
@@ -14941,11 +14943,12 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
     }
     search.oninput=filter.onchange=draw;tick.onchange=update;bulk.onclick=()=>{for(const row of eligible())stage(row.control,row.availableState);draw();refreshApplyButton();};draw();
   }
-  if(page.shopServices&&(!query||"garage shop services vehicle registration tracker removal".includes(query)||page.shopServices.rows.some(r=>r.title.toLowerCase().includes(query)))){
+  if(page.shopServices&&(!query||"garage shop services vehicle registration tracker removal vehicle sales".includes(query)||page.shopServices.rows.some(r=>r.title.toLowerCase().includes(query))||page.shopServices.sales?.title.toLowerCase().includes(query))){
     const data=page.shopServices;
     const panel=add(body,"details","garage-shop-services");
+    const sales=data.sales;
     const heading=add(panel,"summary","",`Mod shop services · ${data.rows.filter(r=>r.state==="Available").length} / ${data.rows.length} available`);
-    panel.open=!!query||data.rows.some(r=>[r.unlockControl,r.historyControl].some(c=>c&&(state.pending.has(pendingKey(c))||state.reviewTarget?.path===c.path)));
+    panel.open=!!query||Boolean(sales?.control&&(state.pending.has(pendingKey(sales.control))||state.reviewTarget?.path===sales.control.path))||data.rows.some(r=>[r.unlockControl,r.historyControl].some(c=>c&&(state.pending.has(pendingKey(c))||state.reviewTarget?.path===c.path)));
     add(panel,"p","muted","Unlock the registration pair or standard tracker removal service. Existing cars, their trackers, advanced tracker storyline and registration records stay separate. Award history is an optional additional edit.");
     const bulk=add(panel,"button","secondary","Unlock both missing services");bulk.type="button";
     const grid=add(panel,"div","shop-service-grid"),entries=[];
@@ -14966,8 +14969,20 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         entry[kind]={item,tick};
       }
     }
+    let saleTick,saleStatus;
+    if(sales){
+      const card=add(grid,"section","shop-service-card");add(card,"h4","",sales.title);
+      saleStatus=add(card,"strong",sales.state==="Available"?"good":"muted",sales.state);
+      add(card,"p","muted","Shared sales availability. Editing does not sell a vehicle, change your balance or record history. Story effects are unverified.");
+      if(sales.control){
+        const item=sales.control,label=add(card,"label","shop-service-control");saleTick=inputFor(item);saleTick.setAttribute("aria-label",item.label);label.append(saleTick);add(label,"span","","Enable vehicle sales");
+        bindPendingInput(saleTick,item);saleTick.disabled=[...state.pending.values()].some(p=>p.item.mode!==item.mode&&p.item.section===item.section&&p.item.path===item.path);saleTick.addEventListener("change",update);
+      }else add(card,"small","muted","Saved availability unverified");
+    }
     function update(){
       let missing=0,pending=0;
+      if(saleTick){const edit=state.pending.get(pendingKey(sales.control));saleTick.checked=edit?.value??sales.control.value;
+        saleStatus.textContent=sales.state+(edit?(edit.value?" · Unlock pending":" · Lock pending"):"");if(edit)pending++;}
       for(const {row,unlock,history,savedStatus} of entries){
         const unlocked=row.state==="Available"||!!(unlock&&state.pending.has(pendingKey(unlock.item)));
         if(unlock){unlock.tick.checked=state.pending.has(pendingKey(unlock.item));if(!unlock.tick.checked)missing++;else pending++;}
@@ -14978,7 +14993,7 @@ function renderGarage(list, page=state.fields[0], selectedCars=null) {
         }
       }
       bulk.disabled=!missing;bulk.textContent="Unlock missing services · "+missing;
-      heading.textContent=`Mod shop services · ${data.rows.filter(r=>r.state==="Available").length} / ${data.rows.length} available`+(pending?` · ${pending} pending`:"");
+      heading.textContent=`Mod shop services · ${data.rows.filter(r=>r.state==="Available").length} / ${data.rows.length} available`+(sales?` · Vehicle sales ${sales.state.toLowerCase()}`:"")+(pending?` · ${pending} pending`:"");
       refreshApplyButton();
     }
     bulk.onclick=()=>{for(const {unlock} of entries)if(unlock&&!state.pending.has(pendingKey(unlock.item))){const item=unlock.item;state.pending.set(pendingKey(item),{item,expected:item.expected,value:true,origin:{area:"garage"}});}update();};
