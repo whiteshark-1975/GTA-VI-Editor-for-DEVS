@@ -1079,7 +1079,7 @@ def _batch(editor, body, verify, preview=False):
     if any(c["mode"]==stunt_liveries.MODE for c in changes):stunt_liveries.check_conflicts(featurelib.Save(original),changes,EditorError)
     import treasure_unlocks
     import bank_payees
-    if any(c["mode"]==bank_payees.FLAG_MODE for c in changes):bank_payees.check_conflicts(changes,EditorError)
+    if any(c["mode"] in (bank_payees.FLAG_MODE,bank_payees.TOP_FUN_MODE) for c in changes):bank_payees.check_conflicts(changes,EditorError,featurelib.Save(original))
     if any(c["mode"]==treasure_unlocks.MODE for c in changes):treasure_unlocks.check_conflicts(changes,EditorError)
     if any(c["mode"]=="catalog_unlock" for c in changes):
         import clothing_shop
@@ -1353,7 +1353,7 @@ def _batch(editor, body, verify, preview=False):
                 continue
             if mode=="memory_flag" and change["path"] in examinations:
                 continue
-            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, key_cloner_access.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, stunt_liveries.MODE, property_rewards.MODE,
+            if mode in ('vehicle_discovery', 'standout_discovery', 'animal_discovery', 'kit_collected', 'catalog_unlock', 'pocket_supply', 'variant_award_history', 'phone_contact', 'phone_news', 'story_hair', 'shop_intro', 'help_gate', 'range_waiver', 'tattoo_edit', 'encounter_expiry', 'barber_edit', 'radio_unlock', 'salon_edit', 'vest_colour', 'hunting_sale', region_visits.MODE, heist_fields.MODE, ambient_interactions.MODE, social_feed.MODE, tackle_fields.MODE, key_cloner_access.MODE, race_access.MODE, weapon_coupons.MODE, phone_cases.MODE, reward_documents.MODE, garage_shop_services.MODE, garage_listings.MODE, treasure_unlocks.MODE, bank_payees.PAYEE_MODE, bank_payees.FLAG_MODE, bank_payees.TOP_FUN_MODE, stunt_liveries.MODE, property_rewards.MODE,
                         base_weapon_grants.MODE, weapon_discovery.MODE, progress_fields.COLLECTION_TIME_MODE) or (
                     preset and mode in ("preset_stunts", "preset_medals", "range_award")):
                 continue
@@ -1642,7 +1642,7 @@ def _batch(editor, body, verify, preview=False):
         if property_edits:effects.extend(property_rewards.apply(stage,original,property_edits,EditorError))
         treasure_edits=[c for c in changes if c["mode"]==treasure_unlocks.MODE]
         if treasure_edits:effects.extend(treasure_unlocks.apply(stage,original,treasure_edits,EditorError))
-        bank_edits=[c for c in changes if c["mode"] in (bank_payees.PAYEE_MODE,bank_payees.FLAG_MODE)]
+        bank_edits=[c for c in changes if c["mode"] in (bank_payees.PAYEE_MODE,bank_payees.FLAG_MODE,bank_payees.TOP_FUN_MODE)]
         if bank_edits:effects.extend(bank_payees.apply(stage,original,bank_edits,EditorError))
         livery_edits=[c for c in changes if c["mode"]==stunt_liveries.MODE]
         if livery_edits:effects.extend(stunt_liveries.apply(stage,original,livery_edits,EditorError))

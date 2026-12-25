@@ -382,6 +382,8 @@ Choose **Stunt Jumps**, **Under the Bridge**, **Knife Flights** or **BASE Jumps*
 
 ### Top Fun Drones
 
+For payment offers, open **Contacts → Bank payees and payment flags**. Each of the 14 locations has an offer and a paid flag. Use **Edit fee-paid flags in Top Fun Drones** to change the payment in Activities. Contacts shows the saved and pending payment state. You can include Top Fun as a payee once for all offers. The separate **Top Fun 001** entry has three choices because its two award rules each clear the opposite flag. Its location is unknown. The offer records have game definitions, but their effect has yet to be verified on console.
+
 Choose a venue and route. Check attempts, best time and result. Beating par includes a finish. Venue discovery, fee paid, counters, overall results and map flags are separate. Changing the fee flag leaves the wallet unchanged.
 
 ## Contacts

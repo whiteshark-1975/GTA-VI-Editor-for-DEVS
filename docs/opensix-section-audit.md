@@ -2,6 +2,10 @@
 
 ## Award targets compared with actual saves
 
+The 1,480 varying targets break down into 585 availability records, 511 Chapter 3 records, 146 single-bit rules, two chapter starts with additional instructions and 236 other targets. The latter consist of 145 transitions between 14 and 15 and one between 30 and 31 where only the low bit varies, 62 offer targets with conditional or partial rules, 24 records changing between 0 and 6, two chapter bank add-ons, an Elegy visibility record and a food fee. Preserve unrelated low bits. The two bank add-on awards include distinct savings items. Compare fresh chapter boundary saves before creating either account on an existing ledger.
+
+All 14 named Top Fun offers were clear even in three snapshots with every venue marked paid. Their enable rules each include the same payee. Use the existing payment table for the exact IDs and separate numbered rule. An offer before and after paying at the same venue is still needed for console confirmation.
+
 Of 26,770 distinct unlock targets, 24,820 had no row in the unlock lists from 19 saves. Of 1,950 represented targets, 470 never varied and 1,480 varied. Related checkpoints and modified saves are part of the sample. Absence from these lists does not rule out a record in another section.
 
 Award `a4cf342d` covers the Chapter 3 start marker and 510 card entries. All 511 states agreed in each snapshot, with 15 snapshots at zero and four at 18. Only 477 entries match playable card inventory IDs. The other 33 are Reparator entries, while the three Feminem editions have separate IDs outside the award. Do not write the chapter marker or this award when granting cards. To isolate the story effect, compare the last Chapter 2 save to the first Chapter 3 save before collecting a card, then collect one and compare again.
