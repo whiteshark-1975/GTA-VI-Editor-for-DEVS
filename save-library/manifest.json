@@ -164,8 +164,8 @@
     "sha256": "2a1a722c40f857680a03e5eedeca17f151705e45956ab005c63894f117755848"
   },
   "engine/activities2.py": {
-    "bytes": 107814,
-    "sha256": "98808561cf8b41e14926bd5177124a35e9ba94ac8b0aa87974f8aa532467e94b"
+    "bytes": 111188,
+    "sha256": "3b4f93ad5ddeb5ed4fc379aad756e99d73dcf6c6e1c3775ecb00e036f826e29d"
   },
   "engine/ammo.py": {
     "bytes": 12513,
@@ -848,8 +848,8 @@
     "sha256": "003f38b0afefbb59a85977d4eb68b991371c1f83cddb00b2ccc4ab04aa64f4bd"
   },
   "generated/contentpools-race-range-map.json": {
-    "bytes": 8186,
-    "sha256": "bc9aebdc5afe6f86e139feab6210100490b50c4afb0a0462f7c9d51f9c783324"
+    "bytes": 10083,
+    "sha256": "83706f06801fff9b9cde99fa9b44dec3c3d214947fa6ca9ebf8d21f3634102ad"
   },
   "generated/discovery-catalog.json": {
     "bytes": 528,
@@ -4025,7 +4025,7 @@
   },
   "sections/racing/records.md": {
     "bytes": 4587,
-    "sha256": "c05c5c5c60b0eedf30ddf4f9a704dadd938817f4875f8cffb8194c85fbcc2245"
+    "sha256": "1763c63232a0b577b45fc9585efc925f8ef680cb4bd6aecf0506b29651085c27"
   },
   "sections/racing/trials-fields.tsv": {
     "bytes": 4566,

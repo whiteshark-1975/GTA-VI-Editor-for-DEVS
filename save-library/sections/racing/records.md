@@ -55,8 +55,8 @@ The standalone Windows hotfix accepts a decrypted JSAV under any slot name. Only
 
 | Venue | Courses (pool ids) |
 |-------|--------------------|
-| **griffin** (Balsero) | 3point `04568609`, hook `221f58b9`, loop `29599ac6`, compound `497a0275`, maze `63acff42`, villa `757835cd` |
-| **rodgers** (Port Gellhorn) | alien `7dd2739b`, copsandrobbers `b3583c6e`, hunting `b4f50292`, market `d18158f7`, saloon `e4621753`, undead `eafc3832` |
+| **griffin** (Balsero) | 3point `221f58b9`, compound `757835cd`, hook `e4621753`, loop `d18158f7`, maze `7dd2739b`, villa `b4f50292` |
+| **rodgers** (Port Gellhorn) | alien `29599ac6`, copsandrobbers `eafc3832`, hunting `04568609`, market `497a0275`, saloon `b3583c6e`, undead `63acff42` |
 
 Gold medals line = **42** (= sum of tier challenges). All-gold rewards: Nightmare KZ-59 (Rodgers), Pocketblast DSG (Griffin), M306 TMR (Gear Up + all).
 

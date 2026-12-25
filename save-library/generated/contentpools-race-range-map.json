@@ -144,6 +144,29 @@
       "pool": "04568609",
       "engine_name": "0x04568609",
       "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "hunting",
+      "course_label": "Hunting Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4,
+      "content_by_tier": {
+        "beginner": "17755525892020059654",
+        "intermediate": "1266998497607000677",
+        "advanced": "7112492926169769459",
+        "master": "6342875203752408810"
+      }
+    },
+    {
+      "pool": "221f58b9",
+      "engine_name": "0x221f58b9",
+      "label": "Shooting range",
       "venue": "griffin",
       "course": "3point",
       "course_label": "3-Point Range",
@@ -152,93 +175,18 @@
         "intermediate",
         "advanced"
       ],
-      "n_contents": 4,
-      "present_in_sample": true,
-      "won_all_places": 4
-    },
-    {
-      "pool": "221f58b9",
-      "engine_name": "0x221f58b9",
-      "label": "Shooting range",
-      "venue": "griffin",
-      "course": "hook",
-      "course_label": "Hook Range",
-      "tiers": [
-        "beginner",
-        "intermediate",
-        "advanced"
-      ],
       "n_contents": 3,
       "present_in_sample": true,
-      "won_all_places": 3
+      "won_all_places": 3,
+      "content_by_tier": {
+        "beginner": "16522880508720091561",
+        "intermediate": "4286371680943094641",
+        "advanced": "2908334972579631325"
+      }
     },
     {
       "pool": "29599ac6",
       "engine_name": "0x29599ac6",
-      "label": "Shooting range",
-      "venue": "griffin",
-      "course": "loop",
-      "course_label": "Loop Range",
-      "tiers": [
-        "beginner",
-        "intermediate",
-        "advanced"
-      ],
-      "n_contents": 4,
-      "present_in_sample": true,
-      "won_all_places": 4
-    },
-    {
-      "pool": "497a0275",
-      "engine_name": "0x497a0275",
-      "label": "Shooting range",
-      "venue": "griffin",
-      "course": "compound",
-      "course_label": "Compound Range",
-      "tiers": [
-        "intermediate",
-        "advanced",
-        "master"
-      ],
-      "n_contents": 4,
-      "present_in_sample": true,
-      "won_all_places": 4
-    },
-    {
-      "pool": "63acff42",
-      "engine_name": "0x63acff42",
-      "label": "Shooting range",
-      "venue": "griffin",
-      "course": "maze",
-      "course_label": "Maze Range",
-      "tiers": [
-        "intermediate",
-        "advanced",
-        "master"
-      ],
-      "n_contents": 4,
-      "present_in_sample": true,
-      "won_all_places": 4
-    },
-    {
-      "pool": "757835cd",
-      "engine_name": "0x757835cd",
-      "label": "Shooting range",
-      "venue": "griffin",
-      "course": "villa",
-      "course_label": "Villa Range",
-      "tiers": [
-        "intermediate",
-        "advanced",
-        "master"
-      ],
-      "n_contents": 3,
-      "present_in_sample": true,
-      "won_all_places": 3
-    },
-    {
-      "pool": "7dd2739b",
-      "engine_name": "0x7dd2739b",
       "label": "Shooting range",
       "venue": "rodgers",
       "course": "alien",
@@ -249,47 +197,19 @@
         "advanced",
         "master"
       ],
-      "n_contents": 3,
-      "present_in_sample": true,
-      "won_all_places": 3
-    },
-    {
-      "pool": "b3583c6e",
-      "engine_name": "0xb3583c6e",
-      "label": "Shooting range",
-      "venue": "rodgers",
-      "course": "copsandrobbers",
-      "course_label": "Cops & Robbers Range",
-      "tiers": [
-        "beginner",
-        "intermediate",
-        "advanced",
-        "master"
-      ],
       "n_contents": 4,
       "present_in_sample": true,
-      "won_all_places": 4
+      "won_all_places": 4,
+      "content_by_tier": {
+        "beginner": "18234754049824416322",
+        "intermediate": "6850977082086619714",
+        "advanced": "13058373672855897417",
+        "master": "9192273206800276847"
+      }
     },
     {
-      "pool": "b4f50292",
-      "engine_name": "0xb4f50292",
-      "label": "Shooting range",
-      "venue": "rodgers",
-      "course": "hunting",
-      "course_label": "Hunting Range",
-      "tiers": [
-        "beginner",
-        "intermediate",
-        "advanced",
-        "master"
-      ],
-      "n_contents": 3,
-      "present_in_sample": true,
-      "won_all_places": 3
-    },
-    {
-      "pool": "d18158f7",
-      "engine_name": "0xd18158f7",
+      "pool": "497a0275",
+      "engine_name": "0x497a0275",
       "label": "Shooting range",
       "venue": "rodgers",
       "course": "market",
@@ -300,30 +220,19 @@
         "advanced",
         "master"
       ],
-      "n_contents": 3,
+      "n_contents": 4,
       "present_in_sample": true,
-      "won_all_places": 3
+      "won_all_places": 4,
+      "content_by_tier": {
+        "beginner": "4093830732807198962",
+        "intermediate": "9592705838641115843",
+        "advanced": "12518284252023920304",
+        "master": "383217073626607894"
+      }
     },
     {
-      "pool": "e4621753",
-      "engine_name": "0xe4621753",
-      "label": "Shooting range",
-      "venue": "rodgers",
-      "course": "saloon",
-      "course_label": "Saloon Range",
-      "tiers": [
-        "beginner",
-        "intermediate",
-        "advanced",
-        "master"
-      ],
-      "n_contents": 3,
-      "present_in_sample": true,
-      "won_all_places": 3
-    },
-    {
-      "pool": "eafc3832",
-      "engine_name": "0xeafc3832",
+      "pool": "63acff42",
+      "engine_name": "0x63acff42",
       "label": "Shooting range",
       "venue": "rodgers",
       "course": "undead",
@@ -336,7 +245,164 @@
       ],
       "n_contents": 4,
       "present_in_sample": true,
-      "won_all_places": 4
+      "won_all_places": 4,
+      "content_by_tier": {
+        "beginner": "16888870782849082784",
+        "intermediate": "10557320226159751714",
+        "advanced": "16602979514217345571",
+        "master": "16150325733209210039"
+      }
+    },
+    {
+      "pool": "757835cd",
+      "engine_name": "0x757835cd",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "compound",
+      "course_label": "Compound Range",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3,
+      "content_by_tier": {
+        "intermediate": "10345690698236803592",
+        "advanced": "1269590257762147020",
+        "master": "2399550262736985747"
+      }
+    },
+    {
+      "pool": "7dd2739b",
+      "engine_name": "0x7dd2739b",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "maze",
+      "course_label": "Maze Range",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3,
+      "content_by_tier": {
+        "intermediate": "3955991114221052024",
+        "advanced": "14598885440337317649",
+        "master": "10223261383821064265"
+      }
+    },
+    {
+      "pool": "b3583c6e",
+      "engine_name": "0xb3583c6e",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "saloon",
+      "course_label": "Saloon Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4,
+      "content_by_tier": {
+        "beginner": "10900087899059952685",
+        "intermediate": "9245209368774687383",
+        "advanced": "12599801405407404151",
+        "master": "3909298865207905063"
+      }
+    },
+    {
+      "pool": "b4f50292",
+      "engine_name": "0xb4f50292",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "villa",
+      "course_label": "Villa Range",
+      "tiers": [
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3,
+      "content_by_tier": {
+        "intermediate": "4988272920934956961",
+        "advanced": "5947786715749315982",
+        "master": "1541248851683874159"
+      }
+    },
+    {
+      "pool": "d18158f7",
+      "engine_name": "0xd18158f7",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "loop",
+      "course_label": "Loop Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3,
+      "content_by_tier": {
+        "beginner": "8229224806223751813",
+        "intermediate": "10443663353677035379",
+        "advanced": "12798492895183194883"
+      }
+    },
+    {
+      "pool": "e4621753",
+      "engine_name": "0xe4621753",
+      "label": "Shooting range",
+      "venue": "griffin",
+      "course": "hook",
+      "course_label": "Hook Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "n_contents": 3,
+      "present_in_sample": true,
+      "won_all_places": 3,
+      "content_by_tier": {
+        "beginner": "15480239481353023918",
+        "intermediate": "12372877472561642149",
+        "advanced": "12717927685298038575"
+      }
+    },
+    {
+      "pool": "eafc3832",
+      "engine_name": "0xeafc3832",
+      "label": "Shooting range",
+      "venue": "rodgers",
+      "course": "copsandrobbers",
+      "course_label": "Cops & Robbers Range",
+      "tiers": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "master"
+      ],
+      "n_contents": 4,
+      "present_in_sample": true,
+      "won_all_places": 4,
+      "content_by_tier": {
+        "beginner": "2885215567372060597",
+        "intermediate": "3255546525470252280",
+        "advanced": "8243069277582074320",
+        "master": "11545445617655797326"
+      }
     }
   ],
   "race_pools": [
