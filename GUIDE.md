@@ -135,6 +135,8 @@ Compare the installed part with a candidate for the same model and slot. The pic
 
 ## Wardrobe
 
+Under **Tattoos**, open **Tattoo shop reward sets**. Search by design or select a wearer to find sets that include them. Unlocking a set includes every wearer listed for that set. Review the individual offers before applying. This leaves worn designs, tattoo ownership, award history and activity progress alone.
+
 Check Review changes before applying a large selection. Inventory space shows the cost for each character. Both characters’ vehicles use Lucia’s entries. If a selection exceeds the editor allowance, remove some pending additions and preview again. The allowance is an editing safeguard. It does not establish a console limit.
 
 Use a budget to pick missing garments by base price. Review selected items, exclusions and the total before applying. Prices can vary in shops. The editor leaves cash and bank balances untouched. Clear the budget to include items without known prices.

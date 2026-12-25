@@ -12232,7 +12232,7 @@ $("#applyChanges").addEventListener("click", async () => {
     const tutorialEdits=changes.some(c=>c.mode==="shop_intro");
     const gateEdits=changes.some(c=>c.mode==="help_gate");
     const waiverEdits=changes.some(c=>c.mode==="range_waiver");
-    const tattooEdits=changes.some(c=>c.mode==="tattoo_edit");
+    const tattooEdits=changes.some(c=>c.mode==="tattoo_edit"||c.mode==="catalog_unlock");
     const huntingEdits=changes.some(c=>c.mode==="hunting_sale");
     const robberySumEdits=changes.some(c=>c.robberySum);
     const visitEdits=changes.some(c=>c.mode==="shop_stat"&&c.expected?.[0]===0xd283bea7||c.mode==="robbery"&&c.path.endsWith("/visits"));
@@ -12647,7 +12647,7 @@ function renderWardrobe(list) {
   let evidence=view.evidence||"all";
   const target=state.reviewTarget;
   if(who==="lucia"&&target?.mode==="story_hair")group="Story hair";
-  if(target?.mode==="tattoo_edit")group="Tattoos";
+  if(target?.mode==="tattoo_edit"||target?.mode==="catalog_unlock"&&page.tattooRewardSets?.some(g=>g.targets.some(t=>t.control?.path===target.path)))group="Tattoos";
   if(target?.mode==="barber_edit")group="Barber";
   if(who==="lucia"&&target?.mode==="salon_edit")group="Salon";
   let clothingTarget;
@@ -13111,6 +13111,49 @@ function renderWardrobe(list) {
     add(box,"h3","",who==="lucia"?"Lucia’s tattoos":"Jason’s tattoos");
     if(!data||data.problem){add(box,"p","muted",data?.problem||"Tattoo records unavailable.");return;}
     add(box,"p","muted","Adding or removing a tattoo updates its inventory and appearance together. Select one style per design and review the projected look size.");
+    if(page.tattooRewardSets?.length){
+      const groups=page.tattooRewardSets;
+      const panel=add(box,"details","tattoo-reward-sets");
+      add(panel,"summary","","Tattoo shop reward sets · "+groups.length+" sets");
+      panel.open=groups.some(g=>g.targets.some(t=>t.control&&t.control.path===state.reviewTarget?.path));
+      add(panel,"p","muted","Unlock the linked shop offers for the wearers listed. Tattoo ownership, appearance, reward requirements and recorded award history are unchanged.");
+      const filters=add(panel,"div","listing-tools");
+      const find=add(filters,"input");find.type="search";find.placeholder="Find reward set";find.setAttribute("aria-label","Find tattoo reward set");
+      const scope=add(filters,"select");scope.setAttribute("aria-label","Tattoo reward wearer");
+      for(const [v,n] of [["all","All wearers"],["lucia","Includes Lucia"],["jason","Includes Jason"]])scope.add(new Option(n,v));
+      const bulk=add(filters,"button","secondary","Unlock matching sets");bulk.type="button";
+      const status=add(panel,"p","muted");status.setAttribute("aria-live","polite");
+      const body=add(panel,"div","tattoo-reward-list");
+      const item=t=>({...t.control,mode:"catalog_unlock",type:"integer",label:t.owner[0].toUpperCase()+t.owner.slice(1)+" · "+t.name,recordName:t.name});
+      const pending=t=>t.control&&state.pending.has(pendingKey(item(t)));
+      const blocked=t=>t.control&&[...state.pending.values()].some(c=>c.item.section===t.control.section&&c.item.path===t.control.path);
+      const missing=g=>g.targets.filter(t=>t.control&&!blocked(t));
+      const matches=()=>groups.filter(g=>(scope.value==="all"||g.targets.some(t=>t.owner===scope.value))&&g.title.toLowerCase().includes(find.value.trim().toLowerCase()));
+      const queue=sets=>{
+        for(const g of sets)for(const t of missing(g)){
+          const field=item(t);state.pending.set(pendingKey(field),{item:field,expected:field.value,value:field.target,
+            description:"Unlock tattoo shop offer · "+field.label,origin:{area:"wardrobe",tab:who}});
+        }
+        draw();refreshApplyButton();
+      };
+      function draw(){
+        const found=matches();body.replaceChildren();const count=found.reduce((n,g)=>n+missing(g).length,0);
+        status.textContent=found.length+" matching sets · "+count+" missing offers to unlock";bulk.disabled=count===0;
+        for(const g of found){
+          const row=add(body,"article","tattoo-reward-row"),info=add(row,"div");
+          add(info,"strong","",g.title);
+          const list=add(info,"ul");
+          for(const t of g.targets){
+            const owner=t.owner[0].toUpperCase()+t.owner.slice(1);
+            add(list,"li",pending(t)?"good":"muted",owner+" · "+t.name+" · "+(pending(t)?"Unlock pending":blocked(t)?"Other pending edit":t.state));
+          }
+          add(info,"small","muted","Saved award history · "+Object.entries(g.history).map(([name,n])=>name[0].toUpperCase()+name.slice(1)+": "+(n==null?"Unknown":n)).join(" · "));
+          const btn=add(row,"button","secondary","Unlock set");btn.type="button";btn.disabled=!missing(g).length;
+          btn.setAttribute("aria-label","Unlock set · "+g.title);btn.onclick=()=>queue([g]);
+        }
+      }
+      find.oninput=scope.onchange=draw;bulk.onclick=()=>queue(matches());draw();
+    }
     const keyFor=row=>pendingKey({mode:"tattoo_edit",section:"d3f59a5e",path:"/tattoo_edit/"+who+"/"+row.id});
     const draft=row=>state.pending.get(keyFor(row))?.value;
     const saved=row=>row.owned&&row.worn?"Owned · Worn":row.owned?"Owned · Not worn":row.worn?"Worn · Inventory missing":row.present?"Other saved look only":"Not owned";

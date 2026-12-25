@@ -1,5 +1,11 @@
 # Jason and Lucia
 
+## Tattoo shop rewards and history
+
+Thirty-five OpenSix awards point to 66 unique tattoo offers. Each offer has one unlock rule source in the award table. Compare the three availability bits (mask 14) separately from the low bit. Zero on all targets coincided with no history. With the three bits on, ten awards appeared only for Lucia, eight only for Jason and seventeen for both in 19 distinct snapshots. These are observations across related checkpoints and modified saves. They cannot establish who earned the award in another playthrough.
+
+The tattoo offer catalogue assigns 34 targets to Jason and 32 to Lucia. Nine Jason offers belong to awards recorded only for Lucia, and eight Lucia offers to awards recorded only for Jason. Use the catalogue for the wearer. Separate shop availability, recorded award history and wearing the tattoo. Check an untouched race reward by winning as the opposite character, comparing both histories and checking both shops. Keep Griffin award histories under their existing range requirements.
+
 ## Body armour colours
 
 Four direct awards each pair a Lucia and a Jason vest. Award order differs between colours. Match the character stem and the wardrobe slot, never the numerical position within the award.

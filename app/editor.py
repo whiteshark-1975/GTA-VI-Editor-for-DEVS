@@ -1852,6 +1852,8 @@ class SaveEditor:
             page["body"] = wardrobe_fields.body_fields.snapshot(current, page["who"], self.original_path.read_bytes())
             import tattoo_fields
             page["tattoos"]=tattoo_fields.snapshot(current)[page["who"]]
+            import tattoo_reward_sets
+            page["tattooRewardSets"]=tattoo_reward_sets.snapshot(current)
             import barber_fields
             page["barber"]=barber_fields.snapshot(current)[page["who"]]
             if page["who"]=="lucia":

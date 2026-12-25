@@ -6,7 +6,7 @@
 | --- | --- |
 | [World](GUIDE.md#tools-and-map) | Edit house tasks and property prompts. Leave one region for a final trip or mark visits independently of map visibility. |
 | [Stats](GUIDE.md#stats) and [Character](GUIDE.md#character) | Set flamingo and playlist progress independently. Choose a savings threshold and review stacked checking before changing it. |
-| [Wardrobe](GUIDE.md#wardrobe) | Preview inventory space, grant reward sets, change garment states, switch hair styles and colours, edit tattoos and replace linked nail polish. |
+| [Wardrobe](GUIDE.md#wardrobe) | Preview inventory space, grant reward sets, change garment states, switch hair styles and colours, unlock tattoo sets, edit tattoos and replace linked nail polish. |
 | [Garage](GUIDE.md#garage) and [shop unlocks](GUIDE.md#progression-review) | Edit listings separately from ownership, unlock garage services, compare stock ratings, choose a vehicle, unlock shop items and manage workshop tutorials. |
 | [Weapons](GUIDE.md#weapons), [Equipment](GUIDE.md#equipment) and [Activities](GUIDE.md#activities) | Restore Jason’s gun shop coupons, grant variant awards, set pocket treasures and supplies, copy mission weapon selections and add range waivers. |
 | [Animals](GUIDE.md#animals) and [Collections](GUIDE.md#collections) | Restore reward documents, record hunting sales, review variant studies, manage radio mixes and check playlist locations. |

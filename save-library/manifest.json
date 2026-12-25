@@ -3668,8 +3668,8 @@
     "sha256": "6b2c9f4a3396610869b4e63bc469707a0f5c9ffab6f1475ea2683eab152b2598"
   },
   "sections/characters/README.md": {
-    "bytes": 9835,
-    "sha256": "1e175f58732d093327156aa659d32bae2d38a2513eeda9f4105923a405b46587"
+    "bytes": 10869,
+    "sha256": "595f8e10b76066485be1802a7380519e8054385f7e015e37fadca4a529ce5dde"
   },
   "sections/characters/character-fields.tsv": {
     "bytes": 8202,
